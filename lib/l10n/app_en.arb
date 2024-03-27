@@ -2,5 +2,42 @@
     "welcome": "Welcome",
     "@welcome": {
         "description": "Bienvenue"
+    },
+    "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
+    "@onBoardingMotivation": {
+        "description": "Révèle le potentiel qui est en toi !"
+    },
+    "onBoardingInformation": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil",
+    "@onBoardingMotivation": {
+        "description": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil"
+    },
+    "connect": "Je me connect",
+    "@connect": {
+        "description": "Je me connect"
+    },
+    "createAccount": "Créer un compte",
+    "@createAccount": {
+        "description": "Créer un compte"
+    },
+    "signInWithFacebook": "Continue with Facebook",
+    "@signInWithFacebook": {
+        "description": "Continue with Facebook"
+    },
+    "signInWithGoogle": "Continue with Google",
+    "@signInWithFacebook": {
+        "description": "Continue with Google"
+    },
+    "signInWithApple": "Continue with Apple",
+    "@signInWithFacebook": {
+        "description": "Continue with Apple"
+    },
+    "forgotPassword": "Récupérer mon mot de passe",
+    "@forgotPassword": {
+        "description": "Récupérer mon mot de passe"
+    },
+    "or": "or",
+    "@or": {
+        "description": "or"
     }
+
 }

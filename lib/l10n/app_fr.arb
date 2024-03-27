@@ -1,3 +1,12 @@
 {
-    "welcome": "Bienvenue"
+    "welcome": "Bienvenue",
+    "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
+    "onBoardingInformation": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil",
+    "connect": "Je me connect",
+    "createAccount": "Créer un compte",
+    "signInWithFacebook": "Continue with Facebook",
+    "signInWithGoogle": "Continue with Google",
+    "signInWithApple": "Continue with Apple",
+    "forgotPassword": "Récupérer mon mot de passe",
+    "or": "ou"
 }
