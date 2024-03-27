@@ -32,7 +32,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           children: [
             Positioned.fill(
               child: Image.asset(
-                AppAssets.background,
+                AppAssets.backgroundGif,
                 fit: BoxFit.cover,
               ),
             ),
