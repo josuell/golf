@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
-import 'package:inside_golf_mobile/app/screen/on_boarding/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/screen/auth/on_boarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 
 void main() {

@@ -8,5 +8,15 @@
     "signInWithGoogle": "Continue with Google",
     "signInWithApple": "Continue with Apple",
     "forgotPassword": "Récupérer mon mot de passe",
-    "or": "ou"
+    "or": "ou",
+    "createMyAccount": "Je créer mon compte",
+    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’OPP GOLF Academy.",
+    "enterEmail": "Entrer votre email",
+    "password": "Mot de passe",
+    "yourFirstName": "Your first name",
+    "yourName": "Your name",
+    "phoneNumber": "Phone number",
+    "registered": "S'inscrire",
+    "createAccountInstruction": "En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application",
+    "caseEmptyError": "Ce champs ne doit pas être vide!"
 }

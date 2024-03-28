@@ -38,6 +38,46 @@
     "or": "or",
     "@or": {
         "description": "or"
+    },
+    "createMyAccount": "Je créer mon compte",
+    "@createMyAccount": {
+        "description": "Je créer mon compte"
+    },
+    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’OPP GOLF Academy.",
+    "@createAccountInfo": {
+        "description": "Créé votre compte pour accéder à toutes les fonctionalités d’OPP GOLF Academy."
+    },
+    "enterEmail": "Entrer votre email",
+    "@enterEmail": {
+        "description": "Entrer votre email"
+    },
+    "password": "Mot de passe",
+    "@password": {
+        "description": "Mot de passe"
+    },
+    "yourFirstName": "Your first name",
+    "@yourFirstName": {
+        "description": "Your first name"
+    },
+    "yourName": "Your name",
+    "@yourName": {
+        "description": "Your name"
+    },
+    "phoneNumber": "Phone number",
+    "@phoneNumber": {
+        "description": "Phone number"
+    },
+    "registered": "S'inscrire",
+    "@registered": {
+        "description": "S'inscrire"
+    },
+    "createAccountInstruction": "En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application",
+    "@createAccountInstruction": {
+        "description": "S'En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application"
+    },
+    "caseEmptyError": "Ce champs ne doit pas être vide!",
+    "@caseEmptyError": {
+        "description": "Ce champs ne doit pas être vide!"
     }
 
 }
