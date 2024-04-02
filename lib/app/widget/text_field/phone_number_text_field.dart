@@ -20,10 +20,23 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return IntlPhoneField(
+      dropdownDecoration: BoxDecoration(
+        borderRadius: BorderRadius.circular(14),
+        border: Border.all(
+          width: 0.8,
+          style: BorderStyle.solid,
+          color: AppColors.grey,
+        ),
+      ),
       decoration: InputDecoration(
-        labelText: 'Phone Number',
+        labelText: word.phoneNumber,
         border: OutlineInputBorder(
-          borderSide: BorderSide(),
+          borderSide: const BorderSide(
+            width: 0.8,
+            style: BorderStyle.solid,
+            color: AppColors.grey,
+          ),
+          borderRadius: BorderRadius.circular(16),
         ),
       ),
       initialCountryCode: isoCode,
@@ -55,14 +68,14 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     //             useEmoji: true,
     //             setSelectorButtonAsPrefixIcon: true,
     //           ),
-    //           inputBorder: OutlineInputBorder(
-    //             borderSide: const BorderSide(
-    //               width: 0.8,
-    //               style: BorderStyle.solid,
-    //               color: AppColors.grey,
-    //             ),
-    //             borderRadius: BorderRadius.circular(16),
-    //           ),
+    // inputBorder: OutlineInputBorder(
+    //   borderSide: const BorderSide(
+    //     width: 0.8,
+    //     style: BorderStyle.solid,
+    //     color: AppColors.grey,
+    //   ),
+    //   borderRadius: BorderRadius.circular(16),
+    // ),
     //           autoValidateMode: AutovalidateMode.always,
     //           selectorTextStyle: const TextStyle(color: Colors.black),
     //           textFieldController: TextEditingController(),
