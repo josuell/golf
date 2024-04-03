@@ -11,4 +11,5 @@ class AppAssets {
 
   // Icon
   static String eyeIcon = "$basePath/eye_icon.png";
+  static String cheveronDownIcon = "$basePath/cheveron_down.png";
 }

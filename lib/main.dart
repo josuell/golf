@@ -1,27 +1,57 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
+import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 
 void main() {
-  runApp(const MyApp());
+  runApp(const InsideGolfApp());
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+class InsideGolfApp extends StatefulWidget {
+  const InsideGolfApp({super.key});
 
-  // This widget is the root of your application.
+  @override
+  State<InsideGolfApp> createState() => _InsideGolfAppState();
+}
+
+class _InsideGolfAppState extends State<InsideGolfApp> {
+  void changeStatusBarColor() {
+    // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
+    FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [
+      SystemUiOverlay.top,
+    ]);
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    changeStatusBarColor();
+  }
+
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
       title: 'Flutter Demo',
+      debugShowCheckedModeBanner: false,
       theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
+        colorScheme: ColorScheme.fromSeed(
+          seedColor: AppColors.darkBlue,
+          surfaceTint: Colors.white,
+        ),
         useMaterial3: true,
         fontFamily: "RedHatDisplay",
         textTheme: const TextTheme(
           titleLarge: TextStyle(
             fontSize: 36,
+            fontWeight: FontWeight.bold,
+            color: Colors.black,
+          ),
+          titleMedium: TextStyle(
+            fontSize: 30,
             fontWeight: FontWeight.bold,
             color: Colors.black,
           ),

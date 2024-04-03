@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 
@@ -20,6 +21,8 @@ class CustomTextField extends StatefulWidget {
   final void Function(String value)? onSubmit;
   final TextEditingController? controller;
   final int? maxLines;
+  final int? maxLength;
+  final List<TextInputFormatter>? inputFormateurs;
 
   const CustomTextField({
     Key? key,
@@ -40,6 +43,8 @@ class CustomTextField extends StatefulWidget {
     this.onSubmit,
     this.inputAction,
     this.maxLines = 1,
+    this.inputFormateurs,
+    this.maxLength,
   }) : super(key: key);
 
   @override
@@ -69,6 +74,8 @@ class _CustomTextFieldState extends State<CustomTextField> {
       obscureText: widget.obscureText! ? passwordVisible : widget.obscureText!,
       enabled: widget.enableInput,
       style: textTheme.displayMedium!,
+      inputFormatters: widget.inputFormateurs ?? [],
+      cursorColor: AppColors.darkBlue,
       decoration: InputDecoration(
         suffixIcon: widget.obscureText!
             ? IconButton(
@@ -77,37 +84,63 @@ class _CustomTextFieldState extends State<CustomTextField> {
                     passwordVisible = !passwordVisible;
                   });
                 },
-                icon: passwordVisible
-                    ? Image.asset(
-                        AppAssets.eyeIcon,
-                      )
-                    : Image.asset(
-                        AppAssets.eyeIcon,
-                      ))
+                icon: SizedBox(
+                  height: 16,
+                  width: 16,
+                  child: passwordVisible
+                      ? Image.asset(
+                          AppAssets.eyeIcon,
+                        )
+                      : Image.asset(
+                          AppAssets.eyeIcon,
+                        ),
+                ),
+              )
             : (widget.suffixIcon),
         hintText: widget.hintText,
         hintStyle:
             textTheme.displayMedium!.copyWith(color: AppColors.greyAccent),
         border: OutlineInputBorder(
           borderSide: const BorderSide(
-              width: 0.8,
-              style: BorderStyle.solid,
-              color: AppColors.greyAccent),
+            width: 1,
+            style: BorderStyle.solid,
+            color: AppColors.lightGrey,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         errorBorder: OutlineInputBorder(
           borderSide: const BorderSide(
-              width: 0.8, style: BorderStyle.solid, color: Colors.red),
+            width: 1,
+            style: BorderStyle.solid,
+            color: Colors.red,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
         enabledBorder: OutlineInputBorder(
           borderSide: const BorderSide(
-              width: 0.8,
-              style: BorderStyle.solid,
-              color: AppColors.greyAccent),
+            width: 1,
+            style: BorderStyle.solid,
+            color: AppColors.lightGrey,
+          ),
           borderRadius: BorderRadius.circular(16),
         ),
-        contentPadding: const EdgeInsets.all(14),
+        disabledBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            width: 1,
+            style: BorderStyle.solid,
+            color: AppColors.lightGrey,
+          ),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        focusedBorder: OutlineInputBorder(
+          borderSide: const BorderSide(
+            width: 1,
+            style: BorderStyle.solid,
+            color: AppColors.darkBlue,
+          ),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        contentPadding: const EdgeInsets.all(16),
         isDense: true,
         filled: true,
         fillColor: Colors.white,

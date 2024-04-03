@@ -11,9 +11,9 @@
     "@onBoardingMotivation": {
         "description": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil"
     },
-    "connect": "Je me connect",
+    "connect": "Se connecter",
     "@connect": {
-        "description": "Je me connect"
+        "description": "Se connecter"
     },
     "createAccount": "Créer un compte",
     "@createAccount": {
@@ -39,13 +39,13 @@
     "@or": {
         "description": "or"
     },
-    "createMyAccount": "Je créer mon compte",
+    "createMyAccount": "Je crée mon compte",
     "@createMyAccount": {
-        "description": "Je créer mon compte"
+        "description": "Je crée mon compte"
     },
-    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’OPP GOLF Academy.",
+    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf",
     "@createAccountInfo": {
-        "description": "Créé votre compte pour accéder à toutes les fonctionalités d’OPP GOLF Academy."
+        "description": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf."
     },
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
@@ -78,6 +78,29 @@
     "caseEmptyError": "Ce champs ne doit pas être vide!",
     "@caseEmptyError": {
         "description": "Ce champs ne doit pas être vide!"
+    },
+    "emailInvalid": "Email Invalid!",
+    "@emailInvalid": {
+        "description": "Email Invalid!"
+    },
+    "lowPasswordSecurity": "Mot de passe faible",
+    "@lowPasswordSecurity": {
+        "description": "Mot de passe faible"
+    },
+    "cancel": "Cancel",
+    "@cancel": {
+        "description": "Cancel"
+    },
+    "wantConnect": "Je me connecte",
+    "@wantConnect": {
+        "description": "Je me connecte"
+    },
+    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
+    "@connectInstruction": {
+        "description": "Cancel"
+    },
+    "connect": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
+    "@connectInstruction": {
+        "description": "Cancel"
     }
-
 }
