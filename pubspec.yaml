@@ -50,8 +50,6 @@ dependencies:
   calendar_date_picker2: ^0.5.5
   flutter_statusbarcolor_ns: ^0.5.0
   email_validator: ^2.1.17
-  # intl_phone_number_input: ^0.7.4
-  # intl_phone_field: ^3.2.0
 
 dev_dependencies:
   flutter_test:
@@ -79,6 +77,7 @@ flutter:
   # To add assets to your application, add an assets section, like this:
   assets:
     - assets/images/
+    - assets/icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/assets-and-images/#resolution-aware

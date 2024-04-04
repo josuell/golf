@@ -1,9 +1,12 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/screen/auth/question_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widget/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/phone_number_text_field.dart';
 import 'package:intl/intl.dart';
@@ -64,6 +67,43 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
+              Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  Expanded(
+                    child: CustomTextField(
+                      labelText: "Prénom",
+                      hintText: word.yourFirstName,
+                      onChange: (value) {},
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return word.caseEmptyError;
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 16,
+                  ),
+                  Expanded(
+                    child: CustomTextField(
+                      labelText: "Nom",
+                      hintText: word.yourName,
+                      onChange: (value) {},
+                      validator: (value) {
+                        if (value!.isEmpty) {
+                          return word.caseEmptyError;
+                        }
+                        return null;
+                      },
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 20,
+              ),
               GestureDetector(
                 onTap: () async {
                   List<DateTime?>? datePicked =
@@ -77,6 +117,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   });
                 },
                 child: CustomTextField(
+                  labelText: "Date",
                   controller: dateInputController,
                   hintText: "DD/MM/YYYY",
                   enableInput: false,
@@ -93,6 +134,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 20,
               ),
               CustomTextField(
+                labelText: "E-mail",
                 hintText: word.enterEmail,
                 onChange: (value) {},
                 validator: (value) {
@@ -107,7 +149,20 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(
                 height: 20,
               ),
+              PhoneNumberTextField(
+                onValueChanged: (value) {},
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return word.caseEmptyError;
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(
+                height: 10,
+              ),
               CustomTextField(
+                labelText: "Mot de passe",
                 hintText: word.password,
                 obscureText: true,
                 onChange: (value) {},
@@ -123,62 +178,33 @@ class _SignupScreenState extends State<SignupScreen> {
               const SizedBox(
                 height: 20,
               ),
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  Expanded(
-                    child: CustomTextField(
-                      hintText: word.yourFirstName,
-                      onChange: (value) {},
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return word.caseEmptyError;
-                        }
-                        return null;
-                      },
-                    ),
-                  ),
-                  const SizedBox(
-                    width: 16,
-                  ),
-                  Expanded(
-                    child: CustomTextField(
-                      hintText: word.yourName,
-                      onChange: (value) {},
-                      validator: (value) {
-                        if (value!.isEmpty) {
-                          return word.caseEmptyError;
-                        }
-                        return null;
-                      },
-                    ),
-                  ),
-                ],
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              PhoneNumberTextField(
-                onValueChanged: (value) {},
+              CustomTextField(
+                labelText: "Mot de passe",
+                hintText: word.password,
+                obscureText: true,
+                onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
                     return word.caseEmptyError;
+                  } else if (value.length < 8) {
+                    return word.lowPasswordSecurity;
                   }
                   return null;
                 },
               ),
               const SizedBox(
-                height: 25,
+                height: 20,
               ),
               CustomTextButton(
-                text: word.registered,
-                backgroundColor: AppColors.green,
-                onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    print("Mety");
+                  text: word.registered,
+                  backgroundColor: AppColors.green,
+                  onPressed: () {
+                    // if (_formKey.currentState!.validate()) {
+                    Navigator.of(context).pop();
+                    showQuestionDialog();
                   }
-                },
-              ),
+                  // },
+                  ),
             ],
           ),
         ),
@@ -231,5 +257,20 @@ class _SignupScreenState extends State<SignupScreen> {
       borderRadius: BorderRadius.circular(30),
     );
     return dateSelected;
+  }
+
+  void showQuestionDialog() {
+    showDialog(
+        context: context,
+        barrierDismissible: false,
+        builder: (_) {
+          return PopScope(
+            canPop: false,
+            child: MessageDialog(
+              text: 'Votre compte a été créé avec succès',
+              buttonText: 'Je découvre',
+            ),
+          );
+        });
   }
 }

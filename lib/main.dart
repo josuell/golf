@@ -51,7 +51,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
             color: Colors.black,
           ),
           titleMedium: TextStyle(
-            fontSize: 30,
+            fontSize: 28,
             fontWeight: FontWeight.bold,
             color: Colors.black,
           ),

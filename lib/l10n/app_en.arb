@@ -97,10 +97,6 @@
     },
     "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
     "@connectInstruction": {
-        "description": "Cancel"
-    },
-    "connect": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
-    "@connectInstruction": {
-        "description": "Cancel"
+        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf"
     }
 }

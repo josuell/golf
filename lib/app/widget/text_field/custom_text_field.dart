@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/constants/app_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 
 class CustomTextField extends StatefulWidget {
+  final String? labelText;
   final String hintText;
   final double? size;
   final double? iconSize;
@@ -45,6 +46,7 @@ class CustomTextField extends StatefulWidget {
     this.maxLines = 1,
     this.inputFormateurs,
     this.maxLength,
+    this.labelText = "",
   }) : super(key: key);
 
   @override
@@ -57,94 +59,104 @@ class _CustomTextFieldState extends State<CustomTextField> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return TextFormField(
-      controller: widget.controller,
-      maxLines: widget.maxLines,
-      scrollPhysics: const BouncingScrollPhysics(),
-      validator: (value) {
-        return widget.validator(value);
-      },
-      onFieldSubmitted: (value) {
-        if (widget.onSubmit != null) {
-          widget.onSubmit!(value);
-        }
-      },
-      onChanged: (value) => widget.onChange(value),
-      keyboardType: widget.inputType ?? TextInputType.text,
-      obscureText: widget.obscureText! ? passwordVisible : widget.obscureText!,
-      enabled: widget.enableInput,
-      style: textTheme.displayMedium!,
-      inputFormatters: widget.inputFormateurs ?? [],
-      cursorColor: AppColors.darkBlue,
-      decoration: InputDecoration(
-        suffixIcon: widget.obscureText!
-            ? IconButton(
-                onPressed: () {
-                  setState(() {
-                    passwordVisible = !passwordVisible;
-                  });
-                },
-                icon: SizedBox(
-                  height: 16,
-                  width: 16,
-                  child: passwordVisible
-                      ? Image.asset(
-                          AppAssets.eyeIcon,
-                        )
-                      : Image.asset(
-                          AppAssets.eyeIcon,
-                        ),
-                ),
-              )
-            : (widget.suffixIcon),
-        hintText: widget.hintText,
-        hintStyle:
-            textTheme.displayMedium!.copyWith(color: AppColors.greyAccent),
-        border: OutlineInputBorder(
-          borderSide: const BorderSide(
-            width: 1,
-            style: BorderStyle.solid,
-            color: AppColors.lightGrey,
-          ),
-          borderRadius: BorderRadius.circular(16),
+    return Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Visibility(
+          visible: widget.labelText!.isNotEmpty,
+          child: Text(widget.labelText!),
         ),
-        errorBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            width: 1,
-            style: BorderStyle.solid,
-            color: Colors.red,
+        TextFormField(
+          controller: widget.controller,
+          maxLines: widget.maxLines,
+          scrollPhysics: const BouncingScrollPhysics(),
+          validator: (value) {
+            return widget.validator(value);
+          },
+          onFieldSubmitted: (value) {
+            if (widget.onSubmit != null) {
+              widget.onSubmit!(value);
+            }
+          },
+          onChanged: (value) => widget.onChange(value),
+          keyboardType: widget.inputType ?? TextInputType.text,
+          obscureText:
+              widget.obscureText! ? passwordVisible : widget.obscureText!,
+          enabled: widget.enableInput,
+          style: textTheme.displayMedium!,
+          inputFormatters: widget.inputFormateurs ?? [],
+          cursorColor: AppColors.darkBlue,
+          decoration: InputDecoration(
+            suffixIcon: widget.obscureText!
+                ? IconButton(
+                    onPressed: () {
+                      setState(() {
+                        passwordVisible = !passwordVisible;
+                      });
+                    },
+                    icon: SizedBox(
+                      height: 16,
+                      width: 16,
+                      child: passwordVisible
+                          ? Image.asset(
+                              AppAssets.eyeIcon,
+                            )
+                          : Image.asset(
+                              AppAssets.eyeIcon,
+                            ),
+                    ),
+                  )
+                : (widget.suffixIcon),
+            hintText: widget.hintText,
+            hintStyle:
+                textTheme.displayMedium!.copyWith(color: AppColors.greyAccent),
+            border: OutlineInputBorder(
+              borderSide: const BorderSide(
+                width: 1,
+                style: BorderStyle.solid,
+                color: AppColors.lightGrey,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            errorBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                width: 1,
+                style: BorderStyle.solid,
+                color: Colors.red,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            enabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                width: 1,
+                style: BorderStyle.solid,
+                color: AppColors.lightGrey,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            disabledBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                width: 1,
+                style: BorderStyle.solid,
+                color: AppColors.lightGrey,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            focusedBorder: OutlineInputBorder(
+              borderSide: const BorderSide(
+                width: 1,
+                style: BorderStyle.solid,
+                color: AppColors.darkBlue,
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
+            contentPadding: const EdgeInsets.all(16),
+            isDense: true,
+            filled: true,
+            fillColor: Colors.white,
           ),
-          borderRadius: BorderRadius.circular(16),
         ),
-        enabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            width: 1,
-            style: BorderStyle.solid,
-            color: AppColors.lightGrey,
-          ),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        disabledBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            width: 1,
-            style: BorderStyle.solid,
-            color: AppColors.lightGrey,
-          ),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        focusedBorder: OutlineInputBorder(
-          borderSide: const BorderSide(
-            width: 1,
-            style: BorderStyle.solid,
-            color: AppColors.darkBlue,
-          ),
-          borderRadius: BorderRadius.circular(16),
-        ),
-        contentPadding: const EdgeInsets.all(16),
-        isDense: true,
-        filled: true,
-        fillColor: Colors.white,
-      ),
+      ],
     );
   }
 }
