@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
@@ -26,7 +27,10 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("Téléphone"),
+        Text(
+          word.phone,
+          style: textTheme.displayMedium!.copyWith(color: AppColors.darkBlue),
+        ),
         Row(
           children: [
             Expanded(
@@ -41,7 +45,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                   color: Colors.white,
                 ),
                 child: const Padding(
-                  padding: const EdgeInsets.only(left: 16, right: 10),
+                  padding: EdgeInsets.only(left: 16, right: 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
@@ -56,7 +60,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                         flagWidth: 35,
                         showCountryOnly: false,
                         alignLeft: false,
-                        padding: const EdgeInsets.all(0),
+                        padding: EdgeInsets.all(0),
                       ),
                     ],
                   ),
@@ -92,10 +96,23 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
           visible: !phoneNumberValidate,
           child: Padding(
             padding: const EdgeInsets.only(left: 15),
-            child: Text(
-              word.caseEmptyError,
-              style: textTheme.displaySmall!
-                  .copyWith(color: Colors.red[900], fontSize: 12),
+            child: Row(
+              children: [
+                Icon(
+                  TextFieldUtils.inputFormIcon(InputFormType.error),
+                  size: 12.8,
+                  color: TextFieldUtils.inputFormColor(InputFormType.error),
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Text(
+                  word.caseEmptyError,
+                  style: textTheme.displaySmall!.copyWith(
+                    color: AppColors.red,
+                  ),
+                ),
+              ],
             ),
           ),
         ),

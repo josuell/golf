@@ -1,7 +1,10 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/screen/auth/login_screen.dart';
+import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/screen/auth/signup_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
@@ -210,24 +213,32 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       const SizedBox(
                         height: 12,
                       ),
-                      IconTextButton(
-                        text: word.signInWithApple,
-                        backgroundColor: Colors.black,
-                        icon: Image.asset(
-                          AppAssets.apple,
+                      Visibility(
+                        visible: Platform.isIOS,
+                        child: IconTextButton(
+                          text: word.signInWithApple,
+                          backgroundColor: Colors.black,
+                          icon: Image.asset(
+                            AppAssets.apple,
+                          ),
+                          onPressed: () {},
                         ),
-                        onPressed: () {},
                       ),
                       const SizedBox(
                         height: 28,
                       ),
-                      Text(
-                        word.forgotPassword,
-                        style: textTheme.displayLarge!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          decoration: TextDecoration.underline,
-                          decorationColor: Colors.white,
-                          color: Colors.white,
+                      GestureDetector(
+                        onTap: () {
+                          resetModalBottomSheet();
+                        },
+                        child: Text(
+                          word.forgotPassword,
+                          style: textTheme.displayLarge!.copyWith(
+                            fontWeight: FontWeight.bold,
+                            decoration: TextDecoration.underline,
+                            decorationColor: Colors.white,
+                            color: Colors.white,
+                          ),
                         ),
                       ),
                       const SizedBox(
@@ -242,6 +253,50 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         ),
       ),
     );
+  }
+
+  loginModalBottomSheet() {
+    showModalBottomSheet(
+        isScrollControlled: true,
+        context: (context),
+        clipBehavior: Clip.antiAlias,
+        shape: const RoundedRectangleBorder(
+          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+        ),
+        builder: (_) {
+          return AnimatedPadding(
+            padding: MediaQuery.of(context).viewInsets,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.decelerate,
+            child: Container(
+              color: Colors.white,
+              height: MediaQuery.of(context).size.height - 100,
+              child: Column(
+                children: [
+                  Container(
+                    width: 140,
+                    height: 2,
+                    margin: const EdgeInsets.only(top: 30),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      color: AppColors.darkBlue,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Expanded(
+                    child: LoginScreen(
+                      onResetPassword: () {
+                        resetModalBottomSheet();
+                      },
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          );
+        });
   }
 
   signupModalBottomSheet() {
@@ -285,7 +340,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         });
   }
 
-  loginModalBottomSheet() {
+  resetModalBottomSheet() {
     showModalBottomSheet(
         isScrollControlled: true,
         context: (context),
@@ -316,7 +371,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     height: 5,
                   ),
                   const Expanded(
-                    child: LoginScreen(),
+                    child: ResetPasswordScreen(),
                   ),
                 ],
               ),

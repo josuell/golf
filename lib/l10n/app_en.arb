@@ -98,5 +98,55 @@
     "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
     "@connectInstruction": {
         "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf"
+    },
+    "firstName": "Prénom",
+    "@firstName": {
+        "description": "Prénom"
+    },
+    "name": "Nom",
+    "@name": {
+        "description": "Nom"
+    },
+    "phone": "Téléphone",
+    "@phone": {
+        "description": "Téléphone"
+    },
+    "confirmPassword": "Confirmation du mot de passe",
+    "@confirmPassword": {
+        "description": "Confirmation du mot de passe"
+    },
+    "id": "Identifiant",
+    "@id": {
+        "description": "Identifiant"
+    },
+    "userCreatedSuccess": "Votre compte a été créé avec succès",
+    "@userCreatedSuccess": {
+        "description": "Votre compte a été créé avec succès"
+    },
+    "passwordEmailSended": "Votre mot de passe a été envoyé par email",
+    "@passwordEmailSended": {
+        "description": "Votre mot de passe a été envoyé par email"
+    },
+    "resetMyPassword": "Récupérer mon mot de passe",
+    "@resetMyPassword": {
+        "description": "Récupérer mon mot de passe"
+    },
+    "resetPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@resetPasswordInstruction": {
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "askMeLater": "Me demander plus tard",
+    "@askMeLater": {
+        "description": "Me demander plus tard"
+    },
+    "questionWithParams" : "Question N°{number}",
+    "@questionWithParams" : {
+        "description" : "Question",
+        "placeholders" : {
+            "number" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
     }
 }

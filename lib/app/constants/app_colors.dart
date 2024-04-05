@@ -4,6 +4,8 @@ class AppColors {
   static const Color green = Color(0xff0EB076);
   static const Color darkBlue = Color(0xff092652);
   static const Color blue = Color(0xff1877F2);
+  static const Color red = Color(0xffE71D36);
+  static const Color gold = Color(0xffF9A62A);
 
   // Grey
   static const Color grey = Color(0xff606876);

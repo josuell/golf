@@ -23,5 +23,16 @@
     "lowPasswordSecurity": "Mot de passe faible",
     "cancel": "Annuler",
     "wantConnect": "Je me connecte",
-    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf"
+    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
+    "firstName": "Prénom",
+    "name": "Nom",
+    "phone": "Téléphone",
+    "confirmPassword": "Confirmation du mot de passe",
+    "id": "Identifiant",
+    "userCreatedSuccess": "Votre compte a été créé avec succès",
+    "passwordEmailSended": "Votre mot de passe a été envoyé par email",
+    "resetMyPassword": "Récupérer mon mot de passe",
+    "resetPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "askMeLater": "Me demander plus tard",
+    "questionWithParams" : "Question N°{number}"
 }

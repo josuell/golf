@@ -9,6 +9,8 @@ class AppAssets {
   static String facebook = "$imageBasePath/facebook.png";
   static String google = "$imageBasePath/google.png";
   static String apple = "$imageBasePath/apple.png";
+  static String arc1 = "$imageBasePath/arc1.png";
+  static String arc2 = "$imageBasePath/arc2.png";
 
   // Icon
   static String eyeIcon = "$iconBasePath/eye_icon.png";

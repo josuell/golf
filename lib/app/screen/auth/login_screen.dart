@@ -2,11 +2,16 @@ import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
 
 class LoginScreen extends StatefulWidget {
-  const LoginScreen({super.key});
+  final void Function() onResetPassword;
+  const LoginScreen({
+    super.key,
+    required this.onResetPassword,
+  });
 
   @override
   State<LoginScreen> createState() => _LoginScreenState();
@@ -47,13 +52,18 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomTextField(
+                labelText: word.id,
                 hintText: word.enterEmail,
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return word.caseEmptyError;
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (!EmailValidator.validate(value)) {
-                    return word.emailInvalid;
+                    return {
+                      InputFormType.error: word.emailInvalid,
+                    };
                   }
                   return null;
                 },
@@ -62,14 +72,23 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 20,
               ),
               CustomTextField(
+                labelText: word.password,
                 hintText: word.password,
                 obscureText: true,
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return word.caseEmptyError;
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (value.length < 8) {
-                    return word.lowPasswordSecurity;
+                    return {
+                      InputFormType.warning: word.caseEmptyError,
+                    };
+                  } else if (value.length >= 8) {
+                    return {
+                      InputFormType.success: word.userCreatedSuccess,
+                    };
                   }
                   return null;
                 },
@@ -80,13 +99,7 @@ class _LoginScreenState extends State<LoginScreen> {
               GestureDetector(
                 onTap: () {
                   Navigator.of(context).pop();
-                  showModalBottomSheet(
-                      context: context,
-                      builder: (_) {
-                        return Container(
-                          child: Center(child: Text("Bonjour")),
-                        );
-                      });
+                  widget.onResetPassword();
                 },
                 child: Text(
                   word.forgotPassword,

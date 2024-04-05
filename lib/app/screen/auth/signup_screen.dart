@@ -1,10 +1,9 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
-import 'package:inside_golf_mobile/app/screen/auth/question_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
@@ -27,6 +26,7 @@ class _SignupScreenState extends State<SignupScreen> {
   String name = "";
   String phoneNumber = "";
   final _formKey = GlobalKey<FormState>();
+  RegExp regExp = RegExp(r"^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$");
 
   @override
   Widget build(BuildContext context) {
@@ -72,12 +72,14 @@ class _SignupScreenState extends State<SignupScreen> {
                 children: [
                   Expanded(
                     child: CustomTextField(
-                      labelText: "Prénom",
+                      labelText: word.firstName,
                       hintText: word.yourFirstName,
                       onChange: (value) {},
                       validator: (value) {
                         if (value!.isEmpty) {
-                          return word.caseEmptyError;
+                          return {
+                            InputFormType.error: word.caseEmptyError,
+                          };
                         }
                         return null;
                       },
@@ -88,12 +90,14 @@ class _SignupScreenState extends State<SignupScreen> {
                   ),
                   Expanded(
                     child: CustomTextField(
-                      labelText: "Nom",
+                      labelText: word.name,
                       hintText: word.yourName,
                       onChange: (value) {},
                       validator: (value) {
                         if (value!.isEmpty) {
-                          return word.caseEmptyError;
+                          return {
+                            InputFormType.error: word.caseEmptyError,
+                          };
                         }
                         return null;
                       },
@@ -124,7 +128,9 @@ class _SignupScreenState extends State<SignupScreen> {
                   onChange: (value) {},
                   validator: (value) {
                     if (value!.isEmpty) {
-                      return word.caseEmptyError;
+                      return {
+                        InputFormType.error: word.caseEmptyError,
+                      };
                     }
                     return null;
                   },
@@ -139,9 +145,13 @@ class _SignupScreenState extends State<SignupScreen> {
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return word.caseEmptyError;
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (!EmailValidator.validate(value)) {
-                    return word.emailInvalid;
+                    return {
+                      InputFormType.error: word.emailInvalid,
+                    };
                   }
                   return null;
                 },
@@ -162,15 +172,19 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 10,
               ),
               CustomTextField(
-                labelText: "Mot de passe",
+                labelText: word.password,
                 hintText: word.password,
                 obscureText: true,
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return word.caseEmptyError;
-                  } else if (value.length < 8) {
-                    return word.lowPasswordSecurity;
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (!regExp.hasMatch(value)) {
+                    return {
+                      InputFormType.warning: word.lowPasswordSecurity,
+                    };
                   }
                   return null;
                 },
@@ -179,15 +193,19 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 20,
               ),
               CustomTextField(
-                labelText: "Mot de passe",
+                labelText: word.confirmPassword,
                 hintText: word.password,
                 obscureText: true,
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return word.caseEmptyError;
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (value.length < 8) {
-                    return word.lowPasswordSecurity;
+                    return {
+                      InputFormType.warning: word.lowPasswordSecurity,
+                    };
                   }
                   return null;
                 },

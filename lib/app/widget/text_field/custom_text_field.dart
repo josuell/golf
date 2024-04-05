@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 
 class CustomTextField extends StatefulWidget {
   final String? labelText;
@@ -17,7 +18,7 @@ class CustomTextField extends StatefulWidget {
   final TextInputAction? inputAction;
   final bool? obscureText;
   final bool? enableInput;
-  final String? Function(String?) validator;
+  final Map<InputFormType, String>? Function(String?) validator;
   final void Function(String value) onChange;
   final void Function(String value)? onSubmit;
   final TextEditingController? controller;
@@ -55,6 +56,9 @@ class CustomTextField extends StatefulWidget {
 
 class _CustomTextFieldState extends State<CustomTextField> {
   bool passwordVisible = true;
+  InputFormType inputFormType = InputFormType.normal;
+  String errorMessage = "";
+  Map<InputFormType, String>? validatorValue;
 
   @override
   Widget build(BuildContext context) {
@@ -64,14 +68,27 @@ class _CustomTextFieldState extends State<CustomTextField> {
       children: [
         Visibility(
           visible: widget.labelText!.isNotEmpty,
-          child: Text(widget.labelText!),
+          child: Text(
+            widget.labelText!,
+            style: textTheme.displayMedium!.copyWith(color: AppColors.darkBlue),
+          ),
+        ),
+        const SizedBox(
+          height: 5,
         ),
         TextFormField(
           controller: widget.controller,
           maxLines: widget.maxLines,
           scrollPhysics: const BouncingScrollPhysics(),
           validator: (value) {
-            return widget.validator(value);
+            validatorValue = widget.validator(value);
+            if (validatorValue != null) {
+              setState(() {
+                inputFormType = validatorValue!.keys.first;
+                errorMessage = validatorValue!.values.first;
+              });
+            }
+            return null;
           },
           onFieldSubmitted: (value) {
             if (widget.onSubmit != null) {
@@ -119,10 +136,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderRadius: BorderRadius.circular(16),
             ),
             errorBorder: OutlineInputBorder(
-              borderSide: const BorderSide(
+              borderSide: BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: Colors.red,
+                color: TextFieldUtils.inputFormColor(inputFormType),
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -134,6 +151,26 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
               borderRadius: BorderRadius.circular(16),
             ),
+            error: inputFormType != InputFormType.normal
+                ? Row(
+                    children: [
+                      Icon(
+                        TextFieldUtils.inputFormIcon(inputFormType),
+                        size: 12.8,
+                        color: TextFieldUtils.inputFormColor(inputFormType),
+                      ),
+                      const SizedBox(
+                        width: 8,
+                      ),
+                      Text(
+                        errorMessage,
+                        style: textTheme.displaySmall!.copyWith(
+                          color: TextFieldUtils.inputFormColor(inputFormType),
+                        ),
+                      ),
+                    ],
+                  )
+                : null,
             disabledBorder: OutlineInputBorder(
               borderSide: const BorderSide(
                 width: 1,
