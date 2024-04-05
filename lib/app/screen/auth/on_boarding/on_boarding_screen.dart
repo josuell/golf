@@ -307,7 +307,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
         ),
-        useSafeArea: true,
         builder: (_) {
           return AnimatedPadding(
             padding: MediaQuery.of(context).viewInsets,
@@ -315,7 +314,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             curve: Curves.decelerate,
             child: Container(
               color: Colors.white,
-              height: double.maxFinite,
+              height: MediaQuery.of(context).size.height - 40,
               child: Column(
                 children: [
                   Container(

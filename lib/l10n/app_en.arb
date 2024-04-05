@@ -123,21 +123,45 @@
     "@userCreatedSuccess": {
         "description": "Votre compte a été créé avec succès"
     },
+    "discover": "Je découvre",
+    "@discover": {
+        "description": "Je découvre"
+    },
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "@passwordEmailSended": {
         "description": "Votre mot de passe a été envoyé par email"
+    },
+    "passwordNotMatch": "Les mots de passe ne corréspondent pas",
+    "@passwordNotMatch": {
+        "description": "Les mots de passe ne corréspondent pas"
+    },
+    "passwordMatch": "Les mots de passe se corréspondent",
+    "@passwordMatch": {
+        "description": "Les mots de passe se corréspondent"
+    },
+    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@passwordRequirement": {
+        "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
     "resetMyPassword": "Récupérer mon mot de passe",
     "@resetMyPassword": {
         "description": "Récupérer mon mot de passe"
     },
-    "resetPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "resetPasswordInstruction": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire.",
     "@resetPasswordInstruction": {
-        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+        "description": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire."
+    },
+    "renterYourEmail": "Rentrez votre adresse mail",
+    "@renterYourEmail": {
+        "description": "Rentrez votre adresse mail"
     },
     "askMeLater": "Me demander plus tard",
     "@askMeLater": {
         "description": "Me demander plus tard"
+    },
+    "validate": "Valider",
+    "@validate": {
+        "description": "Valider"
     },
     "questionWithParams" : "Question N°{number}",
     "@questionWithParams" : {

@@ -74,7 +74,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     child: CustomTextField(
                       labelText: word.firstName,
                       hintText: word.yourFirstName,
-                      onChange: (value) {},
+                      onChange: (value) {
+                        setState(() {
+                          firstName = value;
+                        });
+                      },
                       validator: (value) {
                         if (value!.isEmpty) {
                           return {
@@ -92,7 +96,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     child: CustomTextField(
                       labelText: word.name,
                       hintText: word.yourName,
-                      onChange: (value) {},
+                      onChange: (value) {
+                        setState(() {
+                          name = value;
+                        });
+                      },
                       validator: (value) {
                         if (value!.isEmpty) {
                           return {
@@ -141,8 +149,13 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               CustomTextField(
                 labelText: "E-mail",
+                inputType: TextInputType.emailAddress,
                 hintText: word.enterEmail,
-                onChange: (value) {},
+                onChange: (value) {
+                  setState(() {
+                    email = value;
+                  });
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return {
@@ -160,7 +173,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 20,
               ),
               PhoneNumberTextField(
-                onValueChanged: (value) {},
+                onValueChanged: (value) {
+                  setState(() {
+                    phoneNumber = value;
+                  });
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return word.caseEmptyError;
@@ -175,7 +192,11 @@ class _SignupScreenState extends State<SignupScreen> {
                 labelText: word.password,
                 hintText: word.password,
                 obscureText: true,
-                onChange: (value) {},
+                onChange: (value) {
+                  setState(() {
+                    password = value;
+                  });
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return {
@@ -190,11 +211,19 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
               ),
               const SizedBox(
+                height: 10,
+              ),
+              Text(
+                word.passwordRequirement,
+                style:
+                    textTheme.displaySmall!.copyWith(color: AppColors.darkBlue),
+              ),
+              const SizedBox(
                 height: 20,
               ),
               CustomTextField(
                 labelText: word.confirmPassword,
-                hintText: word.password,
+                hintText: word.confirmPassword,
                 obscureText: true,
                 onChange: (value) {},
                 validator: (value) {
@@ -202,9 +231,13 @@ class _SignupScreenState extends State<SignupScreen> {
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
-                  } else if (value.length < 8) {
+                  } else if (value != password) {
                     return {
-                      InputFormType.warning: word.lowPasswordSecurity,
+                      InputFormType.error: word.passwordNotMatch,
+                    };
+                  } else if (value == password) {
+                    return {
+                      InputFormType.success: word.passwordMatch,
                     };
                   }
                   return null;
@@ -219,7 +252,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   onPressed: () {
                     // if (_formKey.currentState!.validate()) {
                     Navigator.of(context).pop();
-                    showQuestionDialog();
+                    showQuestionDialog(word);
                   }
                   // },
                   ),
@@ -277,7 +310,7 @@ class _SignupScreenState extends State<SignupScreen> {
     return dateSelected;
   }
 
-  void showQuestionDialog() {
+  void showQuestionDialog(AppLocalizations word) {
     showDialog(
         context: context,
         barrierDismissible: false,
@@ -285,8 +318,8 @@ class _SignupScreenState extends State<SignupScreen> {
           return PopScope(
             canPop: false,
             child: MessageDialog(
-              text: 'Votre compte a été créé avec succès',
-              buttonText: 'Je découvre',
+              text: word.userCreatedSuccess,
+              buttonText: word.discover,
             ),
           );
         });

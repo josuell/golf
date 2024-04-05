@@ -112,7 +112,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 20,
               ),
               CustomTextButton(
-                text: word.connect,
+                text: word.validate,
                 backgroundColor: AppColors.green,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {

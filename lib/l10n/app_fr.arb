@@ -30,9 +30,15 @@
     "confirmPassword": "Confirmation du mot de passe",
     "id": "Identifiant",
     "userCreatedSuccess": "Votre compte a été créé avec succès",
+    "discover": "Je découvre",
+    "passwordNotMatch": "Les mots de passe ne corréspondent pas",
+    "passwordMatch": "Les mots de passe se corréspondent",
+    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "resetMyPassword": "Récupérer mon mot de passe",
-    "resetPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "resetPasswordInstruction": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire.",
+    "renterYourEmail": "Rentrez votre adresse mail",
     "askMeLater": "Me demander plus tard",
+    "validate": "Valider",
     "questionWithParams" : "Question N°{number}"
 }

@@ -1,10 +1,12 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
+import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
   final void Function(String value) onValueChanged;
@@ -19,6 +21,24 @@ class PhoneNumberTextField extends StatefulWidget {
 class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
   bool phoneNumberValidate = true;
   String isoCode = "FR";
+  List<CountryWithPhoneCode> countries = [];
+
+  @override
+  void initState() {
+    super.initState();
+    countries = CountryManager().countries;
+    print(countries);
+  }
+
+  List<LibPhonenumberTextFormatter> phoneNumberTextFormat() {
+    List<LibPhonenumberTextFormatter> list = [];
+    for (var element in countries) {
+      list.add(
+        LibPhonenumberTextFormatter(country: element),
+      );
+    }
+    return phoneNumberTextFormat();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -75,6 +95,9 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 hintText: word.phoneNumber,
                 maxLength: 15,
                 inputType: TextInputType.phone,
+                inputFormateurs: [
+                  LibPhonenumberTextFormatter(country: countries.first)
+                ],
                 onChange: (value) => widget.onValueChanged(value),
                 validator: (value) {
                   if (value!.isEmpty) {

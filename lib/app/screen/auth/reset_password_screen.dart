@@ -48,7 +48,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomTextField(
+                labelText: word.renterYourEmail,
                 hintText: word.enterEmail,
+                inputType: TextInputType.emailAddress,
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
@@ -62,24 +64,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               const SizedBox(
                 height: 20,
               ),
-              CustomTextField(
-                hintText: word.password,
-                obscureText: true,
-                onChange: (value) {},
-                validator: (value) {
-                  if (value!.isEmpty) {
-                    return {InputFormType.error: word.caseEmptyError};
-                  } else if (value.length < 8) {
-                    return {InputFormType.warning: word.lowPasswordSecurity};
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(
-                height: 20,
-              ),
               CustomTextButton(
-                text: word.connect,
+                text: word.validate,
                 backgroundColor: AppColors.green,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
