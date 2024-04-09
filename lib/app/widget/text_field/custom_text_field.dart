@@ -60,7 +60,7 @@ class CustomTextField extends StatefulWidget {
 }
 
 class _CustomTextFieldState extends State<CustomTextField> {
-  bool passwordVisible = true;
+  bool passwordVisible = false;
   InputFormType inputFormType = InputFormType.normal;
   String errorMessage = "";
   Map<InputFormType, String>? validatorValue;
@@ -148,7 +148,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       width: 16,
                       child: passwordVisible
                           ? Image.asset(
-                              AppAssets.eyeIcon,
+                              AppAssets.eyeSlashIcon,
                             )
                           : Image.asset(
                               AppAssets.eyeIcon,

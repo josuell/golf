@@ -312,16 +312,17 @@ class _SignupScreenState extends State<SignupScreen> {
 
   void showQuestionDialog(AppLocalizations word) {
     showDialog(
-        context: context,
-        barrierDismissible: true,
-        builder: (_) {
-          return PopScope(
-            canPop: true,
-            child: MessageDialog(
-              text: word.userCreatedSuccess,
-              dialogType: DialogType.error,
-            ),
-          );
-        });
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: word.userCreatedSuccess,
+            dialogType: DialogType.error,
+          ),
+        );
+      },
+    );
   }
 }

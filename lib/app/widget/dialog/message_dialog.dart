@@ -138,21 +138,21 @@ class _MessageDialogState extends State<MessageDialog>
       case DialogType.success:
         return AppAssets.checkIcon;
       case DialogType.info:
-        return AppAssets.errorIcon;
+        return AppAssets.questionIcon;
 
       default:
-        return AppAssets.checkIcon;
+        return AppAssets.questionIcon;
     }
   }
 
   Color dialogColor() {
     switch (widget.dialogType) {
       case DialogType.error:
-        return AppColors.red40;
+        return AppColors.red70;
       case DialogType.success:
         return AppColors.green60;
       case DialogType.info:
-        return AppColors.orange60;
+        return AppColors.blue80;
 
       default:
         return AppColors.green60;
