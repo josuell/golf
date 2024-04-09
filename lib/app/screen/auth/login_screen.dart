@@ -104,7 +104,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 child: Text(
                   word.forgotPassword,
                   style: textTheme.displaySmall!.copyWith(
-                    color: AppColors.darkBlue,
+                    color: AppColors.blue80,
                   ),
                 ),
               ),
@@ -113,7 +113,7 @@ class _LoginScreenState extends State<LoginScreen> {
               ),
               CustomTextButton(
                 text: word.validate,
-                backgroundColor: AppColors.green,
+                backgroundColor: AppColors.green60,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     print("Mety");

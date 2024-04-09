@@ -155,6 +155,22 @@
     "@renterYourEmail": {
         "description": "Rentrez votre adresse mail"
     },
+    "createYourNewPassword": "Créer votre nouveau mot de passe",
+    "@createYourNewPassword": {
+        "description": "Créer votre nouveau mot de passe"
+    },
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@createYourNewPasswordInstruction": {
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "renterYourPassword": "Rentrez votre nouveau mot de passe",
+    "@renterYourPassword": {
+        "description": "Rentrez votre nouveau mot de passe"
+    },
+    "confirmNewPassword": "Confirmer votre nouveau mot de passe",
+    "@confirmNewPassword": {
+        "description": "Confirmer votre nouveau mot de passe"
+    },
     "askMeLater": "Me demander plus tard",
     "@askMeLater": {
         "description": "Me demander plus tard"

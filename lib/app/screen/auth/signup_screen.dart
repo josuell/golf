@@ -2,6 +2,7 @@ import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/screen/auth/question_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
@@ -26,7 +27,6 @@ class _SignupScreenState extends State<SignupScreen> {
   String name = "";
   String phoneNumber = "";
   final _formKey = GlobalKey<FormState>();
-  RegExp regExp = RegExp(r"^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$");
 
   @override
   Widget build(BuildContext context) {
@@ -202,7 +202,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
-                  } else if (!regExp.hasMatch(value)) {
+                  } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
                     return {
                       InputFormType.warning: word.lowPasswordSecurity,
                     };
@@ -216,7 +216,7 @@ class _SignupScreenState extends State<SignupScreen> {
               Text(
                 word.passwordRequirement,
                 style:
-                    textTheme.displaySmall!.copyWith(color: AppColors.darkBlue),
+                    textTheme.displaySmall!.copyWith(color: AppColors.blue80),
               ),
               const SizedBox(
                 height: 20,
@@ -248,7 +248,7 @@ class _SignupScreenState extends State<SignupScreen> {
               ),
               CustomTextButton(
                   text: word.registered,
-                  backgroundColor: AppColors.green,
+                  backgroundColor: AppColors.green60,
                   onPressed: () {
                     // if (_formKey.currentState!.validate()) {
                     Navigator.of(context).pop();
@@ -271,24 +271,24 @@ class _SignupScreenState extends State<SignupScreen> {
       config: CalendarDatePicker2WithActionButtonsConfig(
         calendarType: CalendarDatePicker2Type.single,
         centerAlignModePicker: true,
-        selectedDayHighlightColor: AppColors.darkBlue,
-        selectedRangeHighlightColor: AppColors.darkBlue,
+        selectedDayHighlightColor: AppColors.blue80,
+        selectedRangeHighlightColor: AppColors.blue80,
         todayTextStyle: textTheme.displayMedium!.copyWith(
-          color: AppColors.darkBlue,
+          color: AppColors.blue80,
           fontWeight: FontWeight.bold,
         ),
         controlsTextStyle: textTheme.titleSmall!.copyWith(
-          color: AppColors.darkBlue,
+          color: AppColors.blue80,
           fontWeight: FontWeight.bold,
         ),
         weekdayLabelTextStyle: textTheme.displayMedium!.copyWith(
-          color: AppColors.darkBlue,
+          color: AppColors.blue80,
           fontWeight: FontWeight.bold,
         ),
         cancelButton: Text(
           word.cancel,
           style: textTheme.displayMedium!.copyWith(
-            color: AppColors.darkBlue,
+            color: AppColors.blue80,
             fontWeight: FontWeight.bold,
           ),
         ),
@@ -297,7 +297,7 @@ class _SignupScreenState extends State<SignupScreen> {
           child: Text(
             "OK",
             style: textTheme.displayMedium!.copyWith(
-              color: AppColors.darkBlue,
+              color: AppColors.blue80,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -313,13 +313,13 @@ class _SignupScreenState extends State<SignupScreen> {
   void showQuestionDialog(AppLocalizations word) {
     showDialog(
         context: context,
-        barrierDismissible: false,
+        barrierDismissible: true,
         builder: (_) {
           return PopScope(
-            canPop: false,
+            canPop: true,
             child: MessageDialog(
               text: word.userCreatedSuccess,
-              buttonText: word.discover,
+              dialogType: DialogType.error,
             ),
           );
         });

@@ -9,7 +9,7 @@ class CustomTextButton extends StatelessWidget {
   const CustomTextButton({
     super.key,
     required this.text,
-    this.backgroundColor = AppColors.green,
+    this.backgroundColor = AppColors.green60,
     this.foregroundColor = Colors.white,
     required this.onPressed,
   });

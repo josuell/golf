@@ -10,7 +10,7 @@ class IconTextButton extends StatelessWidget {
   const IconTextButton({
     super.key,
     required this.text,
-    this.backgroundColor = AppColors.green,
+    this.backgroundColor = AppColors.green60,
     this.foregroundColor = Colors.white,
     required this.onPressed,
     required this.icon,

@@ -42,27 +42,27 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.darkBlue,
+          seedColor: AppColors.blue80,
           surfaceTint: Colors.white,
         ),
         useMaterial3: true,
         fontFamily: "RedHatDisplay",
         textTheme: const TextTheme(
           titleLarge: TextStyle(
-            fontSize: 36,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
+              fontSize: 36,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+              height: 1),
           titleMedium: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
+              fontSize: 28,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+              height: 1),
           titleSmall: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
-            color: Colors.black,
-          ),
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+              color: Colors.black,
+              height: 1),
           displayLarge: TextStyle(
             fontSize: 16,
             color: Colors.black,

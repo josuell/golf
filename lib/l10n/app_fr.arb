@@ -38,6 +38,10 @@
     "resetMyPassword": "Récupérer mon mot de passe",
     "resetPasswordInstruction": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire.",
     "renterYourEmail": "Rentrez votre adresse mail",
+    "createYourNewPassword": "Créer votre nouveau mot de passe",
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "renterYourPassword": "Rentrez votre nouveau mot de passe",
+    "confirmNewPassword": "Confirmer votre nouveau mot de passe",
     "askMeLater": "Me demander plus tard",
     "validate": "Valider",
     "questionWithParams" : "Question N°{number}"

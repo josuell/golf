@@ -7,7 +7,11 @@ import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
-  const ResetPasswordScreen({super.key});
+  final bool isEmailScreen;
+  const ResetPasswordScreen({
+    super.key,
+    required this.isEmailScreen,
+  });
 
   @override
   State<ResetPasswordScreen> createState() => _ResetPasswordScreenState();
@@ -15,6 +19,8 @@ class ResetPasswordScreen extends StatefulWidget {
 
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
+  String password = "";
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -25,9 +31,23 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            Text(word.resetMyPassword, style: textTheme.titleSmall!),
-            Text(word.resetPasswordInstruction, style: textTheme.displayLarge!),
-            resetPasswordForm(word, textTheme),
+            Text(
+              widget.isEmailScreen
+                  ? word.resetMyPassword
+                  : word.createYourNewPassword,
+              style: textTheme.titleSmall!,
+            ),
+            const SizedBox(
+              height: 5,
+            ),
+            Text(
+                widget.isEmailScreen
+                    ? word.resetPasswordInstruction
+                    : word.createYourNewPasswordInstruction,
+                style: textTheme.displayLarge!),
+            widget.isEmailScreen
+                ? sendMailForm(word, textTheme)
+                : resetPasswordForm(word, textTheme),
             const SizedBox(
               height: 20,
             ),
@@ -37,7 +57,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     );
   }
 
-  Widget resetPasswordForm(AppLocalizations word, TextTheme textTheme) {
+  Widget sendMailForm(AppLocalizations word, TextTheme textTheme) {
     return SingleChildScrollView(
       child: Form(
         key: _formKey,
@@ -66,7 +86,84 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               ),
               CustomTextButton(
                 text: word.validate,
-                backgroundColor: AppColors.green,
+                backgroundColor: AppColors.green60,
+                onPressed: () {
+                  if (_formKey.currentState!.validate()) {
+                    print("Mety");
+                  }
+                },
+              ),
+            ],
+          ),
+        ),
+      ),
+    );
+  }
+
+  Widget resetPasswordForm(AppLocalizations word, TextTheme textTheme) {
+    return SingleChildScrollView(
+      child: Form(
+        key: _formKey,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomTextField(
+                labelText: word.renterYourPassword,
+                hintText: word.renterYourPassword,
+                obscureText: true,
+                showInfoIcon: true,
+                onChange: (value) {
+                  setState(() {
+                    password = value;
+                  });
+                },
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
+                    return {
+                      InputFormType.warning: word.lowPasswordSecurity,
+                    };
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomTextField(
+                labelText: word.confirmNewPassword,
+                hintText: word.confirmNewPassword,
+                obscureText: true,
+                onChange: (value) {},
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (value != password) {
+                    return {
+                      InputFormType.error: word.passwordNotMatch,
+                    };
+                  } else if (value == password) {
+                    return {
+                      InputFormType.success: word.passwordMatch,
+                    };
+                  }
+                  return null;
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomTextButton(
+                text: word.validate,
+                backgroundColor: AppColors.green60,
                 onPressed: () {
                   if (_formKey.currentState!.validate()) {
                     print("Mety");

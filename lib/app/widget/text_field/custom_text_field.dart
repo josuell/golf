@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 
 class CustomTextField extends StatefulWidget {
   final String? labelText;
+  final bool? showInfoIcon;
   final String hintText;
+  final String? tooltipMessage;
   final double? size;
   final double? iconSize;
   final bool? showPrefixIcon;
@@ -48,6 +51,8 @@ class CustomTextField extends StatefulWidget {
     this.inputFormateurs,
     this.maxLength,
     this.labelText = "",
+    this.showInfoIcon = false,
+    this.tooltipMessage = "",
   }) : super(key: key);
 
   @override
@@ -67,10 +72,37 @@ class _CustomTextFieldState extends State<CustomTextField> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Visibility(
-          visible: widget.labelText!.isNotEmpty,
-          child: Text(
-            widget.labelText!,
-            style: textTheme.displayMedium!.copyWith(color: AppColors.darkBlue),
+          visible: widget.labelText!.isNotEmpty || widget.showInfoIcon!,
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Visibility(
+                visible: widget.labelText!.isNotEmpty,
+                child: Expanded(
+                  child: Text(
+                    widget.labelText!,
+                    style: textTheme.displayMedium!
+                        .copyWith(color: AppColors.blue80),
+                  ),
+                ),
+              ),
+              Visibility(
+                visible:
+                    widget.showInfoIcon! && widget.tooltipMessage!.isNotEmpty,
+                child: Tooltip(
+                  message: widget.tooltipMessage,
+                  triggerMode: TooltipTriggerMode.tap,
+                  child: const SizedBox(
+                    width: 20,
+                    child: Icon(
+                      FontAwesomeIcons.circleQuestion,
+                      size: 12.8,
+                      color: AppColors.blue80,
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
         const SizedBox(
@@ -102,7 +134,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           enabled: widget.enableInput,
           style: textTheme.displayMedium!,
           inputFormatters: widget.inputFormateurs ?? [],
-          cursorColor: AppColors.darkBlue,
+          cursorColor: AppColors.blue80,
           decoration: InputDecoration(
             suffixIcon: widget.obscureText!
                 ? IconButton(
@@ -126,12 +158,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 : (widget.suffixIcon),
             hintText: widget.hintText,
             hintStyle:
-                textTheme.displayMedium!.copyWith(color: AppColors.greyAccent),
+                textTheme.displayMedium!.copyWith(color: AppColors.grey70),
             border: OutlineInputBorder(
               borderSide: const BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: AppColors.lightGrey,
+                color: AppColors.grey,
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -147,7 +179,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderSide: const BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: AppColors.lightGrey,
+                color: AppColors.grey,
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -175,7 +207,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderSide: const BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: AppColors.lightGrey,
+                color: AppColors.grey,
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -183,7 +215,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderSide: const BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: AppColors.darkBlue,
+                color: AppColors.blue80,
               ),
               borderRadius: BorderRadius.circular(16),
             ),

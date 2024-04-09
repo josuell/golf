@@ -2,6 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widget/dropdown/label_with_dropdown.dart';
+import 'package:inside_golf_mobile/app/widget/dropdown/tag_with_dropdown.dart';
+import 'package:inside_golf_mobile/app/widget/tag/selection_tag.dart';
 
 class QuestionScreen extends StatefulWidget {
   const QuestionScreen({super.key});
@@ -19,7 +22,8 @@ class _QuestionScreenState extends State<QuestionScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return AlertDialog(
-      insetPadding: EdgeInsets.all(24),
+      insetPadding: const EdgeInsets.all(24),
+      backgroundColor: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(16),
       ),
@@ -36,42 +40,52 @@ class _QuestionScreenState extends State<QuestionScreen> {
         child: SingleChildScrollView(
           child: Column(
             children: [
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
-              Text("Bonjour"),
+              Text(
+                "Quel est l'objectif de score ou niveau que vous aimeriez atteindre ?",
+                style: textTheme.displayMedium!.copyWith(
+                  fontWeight: FontWeight.bold,
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              GridView.builder(
+                itemCount: 7,
+                shrinkWrap: true,
+                physics: const NeverScrollableScrollPhysics(),
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 20,
+                  mainAxisExtent: 55,
+                ),
+                itemBuilder: (context, index) {
+                  return const SelectionTag(text: "-de 72");
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              const Divider(
+                color: AppColors.grey,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              const TagWithDropdown(
+                dropdownList: const [
+                  "1 HPC",
+                  "2 HPC",
+                  "3 HPC",
+                  "4 HPC",
+                  "5 HPC"
+                ],
+                tagText: "Mobilité",
+                preffixText: "/10",
+              ),
+              const SizedBox(
+                height: 20,
+              ),
             ],
           ),
         ),
@@ -101,10 +115,12 @@ class _QuestionScreenState extends State<QuestionScreen> {
           width: MediaQuery.of(context).size.width,
           child: CustomTextButton(
             text: "Précèdent",
-            backgroundColor: AppColors.greyButton,
+            backgroundColor: AppColors.grey40,
             onPressed: () {
               setState(() {
-                questionIndex--;
+                if (questionIndex > 0) {
+                  questionIndex--;
+                }
               });
             },
           ),
@@ -128,8 +144,8 @@ class _QuestionScreenState extends State<QuestionScreen> {
               style: textTheme.displayLarge!.copyWith(
                 fontWeight: FontWeight.bold,
                 decoration: TextDecoration.underline,
-                decorationColor: AppColors.greyTextButton,
-                color: AppColors.greyTextButton,
+                decorationColor: AppColors.grey60,
+                color: AppColors.grey60,
               ),
             ),
           ),

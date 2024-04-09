@@ -37,7 +37,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
         LibPhonenumberTextFormatter(country: element),
       );
     }
-    return phoneNumberTextFormat();
+    return list;
   }
 
   @override
@@ -49,7 +49,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
       children: [
         Text(
           word.phone,
-          style: textTheme.displayMedium!.copyWith(color: AppColors.darkBlue),
+          style: textTheme.displayMedium!.copyWith(color: AppColors.blue80),
         ),
         Row(
           children: [
@@ -58,7 +58,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 height: 48,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: AppColors.lightGrey,
+                    color: AppColors.grey,
                     width: 0.8,
                   ),
                   borderRadius: BorderRadius.circular(16),
@@ -72,7 +72,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                       Icon(
                         FontAwesomeIcons.chevronDown,
                         size: 16,
-                        color: AppColors.darkBlue,
+                        color: AppColors.blue80,
                       ),
                       CountryCodePicker(
                         onChanged: print,
@@ -96,7 +96,8 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 maxLength: 15,
                 inputType: TextInputType.phone,
                 inputFormateurs: [
-                  LibPhonenumberTextFormatter(country: countries.first)
+                  LengthLimitingTextInputFormatter(10),
+                  // LibPhonenumberTextFormatter(country: countries.first)
                 ],
                 onChange: (value) => widget.onValueChanged(value),
                 validator: (value) {
@@ -132,7 +133,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 Text(
                   word.caseEmptyError,
                   style: textTheme.displaySmall!.copyWith(
-                    color: AppColors.red,
+                    color: AppColors.red40,
                   ),
                 ),
               ],
