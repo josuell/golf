@@ -188,5 +188,63 @@
                 "example" : "1"
             }
         }
+    },
+    "myPlan": "Mon Plan",
+    "@myPlan": {
+        "description": "Mon Plan"
+    },
+    "testing": "Testing",
+    "@testing": {
+        "description": "Testing"
+    },
+    "training": "Training",
+    "@training": {
+        "description": "Training"
+    },
+    "video": "Video",
+    "@video": {
+        "description": "Video"
+    },
+    "profil": "Profile",
+    "@profil": {
+        "description": "Profile"
+    },
+    "allProgram": "Tous nos programmes",
+    "@allProgram": {
+        "description": "Tous nos programmes"
+    },
+    "top": "Top {number}",
+    "@top" : {
+        "description" : "Top",
+        "placeholders" : {
+            "number" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "trainingFault": "Training fautes",
+    "@trainingFault": {
+        "description": "Training fautes"
+    },
+    "morphotypes": "Morphotypes",
+    "@morphotypes": {
+        "description": "Morphotypes"
+    },
+    "freeVideo": "Vidéos gratuites",
+    "@freeVideo": {
+        "description": "Vidéos gratuites"
+    },
+    "videoPerPro": "Vidéo par pro",
+    "@videoPerPro": {
+        "description": "Vidéo par pro"
+    },
+    "see": "Voir",
+    "@see": {
+        "description": "Voir"
+    },
+    "searchYourProgram": "Trouve ton programme / ta séance",
+    "@searchYourProgram": {
+        "description": "Trouve ton programme / ta séance"
     }
 }

@@ -2,7 +2,7 @@ import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
-import 'package:inside_golf_mobile/app/screen/auth/question_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';

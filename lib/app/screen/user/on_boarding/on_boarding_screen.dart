@@ -1,11 +1,11 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/app_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
-import 'package:inside_golf_mobile/app/screen/auth/login_screen.dart';
-import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
-import 'package:inside_golf_mobile/app/screen/auth/signup_screen.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/screen/user/auth/login_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/auth/reset_password_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/auth/signup_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/button/icon_text_button.dart';
@@ -42,7 +42,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             children: [
               Positioned.fill(
                 child: Image.asset(
-                  AppAssets.backgroundGif,
+                  AppImageAssets.backgroundGif,
                   fit: BoxFit.cover,
                 ),
               ),
@@ -58,7 +58,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                     child: Column(
                       children: [
                         Image.asset(
-                          AppAssets.logo,
+                          AppImageAssets.logo,
                           fit: BoxFit.cover,
                         ),
                         const SizedBox(
@@ -197,7 +197,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           text: word.signInWithFacebook,
                           backgroundColor: AppColors.blueFacebook,
                           icon: Image.asset(
-                            AppAssets.facebook,
+                            AppImageAssets.facebook,
                           ),
                           onPressed: () {},
                         ),
@@ -209,7 +209,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           backgroundColor: Colors.white,
                           foregroundColor: AppColors.grey80,
                           icon: Image.asset(
-                            AppAssets.google,
+                            AppImageAssets.google,
                           ),
                           onPressed: () {},
                         ),
@@ -222,7 +222,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             text: word.signInWithApple,
                             backgroundColor: Colors.black,
                             icon: Image.asset(
-                              AppAssets.apple,
+                              AppImageAssets.apple,
                             ),
                             onPressed: () {},
                           ),

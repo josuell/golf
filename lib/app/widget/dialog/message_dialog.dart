@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/app_assets.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
@@ -134,14 +134,14 @@ class _MessageDialogState extends State<MessageDialog>
   String dialogIconPath() {
     switch (widget.dialogType) {
       case DialogType.error:
-        return AppAssets.errorIcon;
+        return AppIconAssets.errorIcon;
       case DialogType.success:
-        return AppAssets.checkIcon;
+        return AppIconAssets.checkIcon;
       case DialogType.info:
-        return AppAssets.questionIcon;
+        return AppIconAssets.questionIcon;
 
       default:
-        return AppAssets.questionIcon;
+        return AppIconAssets.questionIcon;
     }
   }
 

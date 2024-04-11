@@ -1,0 +1,16 @@
+class AppIconAssets {
+  static String iconBasePath = "assets/icons";
+  // Icon
+  static String eyeIcon = "$iconBasePath/eye_icon.png";
+  static String eyeSlashIcon = "$iconBasePath/eye_slash_icon.png";
+  static String cheveronDownIcon = "$iconBasePath/cheveron_down.png";
+  static String checkIcon = "$iconBasePath/check_icon.png";
+  static String errorIcon = "$iconBasePath/error_icon.png";
+  static String questionIcon = "$iconBasePath/question_icon.png";
+  static String calendarIcon = "$iconBasePath/calendar_icon.png";
+  static String testingIcon = "$iconBasePath/testing_icon.png";
+  static String trainingIcon = "$iconBasePath/training_icon.png";
+  static String videoIcon = "$iconBasePath/video_icon.png";
+  static String searchIcon = "$iconBasePath/search_icon.png";
+  static String lockIcon = "$iconBasePath/lock_icon.png";
+}

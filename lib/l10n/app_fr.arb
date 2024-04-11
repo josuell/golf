@@ -44,5 +44,17 @@
     "confirmNewPassword": "Confirmer votre nouveau mot de passe",
     "askMeLater": "Me demander plus tard",
     "validate": "Valider",
-    "questionWithParams" : "Question N°{number}"
+    "questionWithParams" : "Question N°{number}",
+    "myPlan": "Mon Plan",
+    "testing": "Testing",
+    "training": "Training",
+    "video": "Video",
+    "profil": "Profile",
+    "allProgram": "Tous nos programmes",
+    "top": "Top {number}",
+    "morphotypes": "Morphotypes",
+    "freeVideo": "Vidéos gratuites",
+    "videoPerPro": "Vidéo par pro",
+    "see": "Voir",
+    "searchYourProgram": "Trouve ton programme / ta séance"
 }

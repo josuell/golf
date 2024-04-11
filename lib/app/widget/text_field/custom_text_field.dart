@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:inside_golf_mobile/app/constants/app_assets.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 
@@ -148,10 +148,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       width: 16,
                       child: passwordVisible
                           ? Image.asset(
-                              AppAssets.eyeSlashIcon,
+                              AppIconAssets.eyeSlashIcon,
                             )
                           : Image.asset(
-                              AppAssets.eyeIcon,
+                              AppIconAssets.eyeIcon,
                             ),
                     ),
                   )

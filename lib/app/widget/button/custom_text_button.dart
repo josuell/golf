@@ -6,18 +6,20 @@ class CustomTextButton extends StatelessWidget {
   final Color? backgroundColor;
   final Color? foregroundColor;
   final void Function() onPressed;
+  final double? height;
   const CustomTextButton({
     super.key,
     required this.text,
     this.backgroundColor = AppColors.green60,
     this.foregroundColor = Colors.white,
     required this.onPressed,
+    this.height = 48,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 48,
+      height: height,
       width: double.maxFinite,
       child: TextButton(
         onPressed: () => onPressed(),
