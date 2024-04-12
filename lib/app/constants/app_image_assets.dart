@@ -3,6 +3,7 @@ class AppImageAssets {
 
   // Image
   static String logo = "$imageBasePath/logo.png";
+  static String logo2 = "$imageBasePath/logo2.png";
   static String background = "$imageBasePath/background.png";
   static String backgroundGif = "$imageBasePath/background.gif";
   static String facebook = "$imageBasePath/facebook.png";
