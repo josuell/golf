@@ -1,0 +1,250 @@
+{
+    "welcome": "Welcome",
+    "@welcome": {
+        "description": "Bienvenue"
+    },
+    "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
+    "@onBoardingMotivation": {
+        "description": "Révèle le potentiel qui est en toi !"
+    },
+    "onBoardingInformation": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil",
+    "@onBoardingMotivation": {
+        "description": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil"
+    },
+    "connect": "Se connecter",
+    "@connect": {
+        "description": "Se connecter"
+    },
+    "createAccount": "Créer un compte",
+    "@createAccount": {
+        "description": "Créer un compte"
+    },
+    "signInWithFacebook": "Continue with Facebook",
+    "@signInWithFacebook": {
+        "description": "Continue with Facebook"
+    },
+    "signInWithGoogle": "Continue with Google",
+    "@signInWithFacebook": {
+        "description": "Continue with Google"
+    },
+    "signInWithApple": "Continue with Apple",
+    "@signInWithFacebook": {
+        "description": "Continue with Apple"
+    },
+    "forgotPassword": "Récupérer mon mot de passe",
+    "@forgotPassword": {
+        "description": "Récupérer mon mot de passe"
+    },
+    "or": "or",
+    "@or": {
+        "description": "or"
+    },
+    "createMyAccount": "Je crée mon compte",
+    "@createMyAccount": {
+        "description": "Je crée mon compte"
+    },
+    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf",
+    "@createAccountInfo": {
+        "description": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf."
+    },
+    "enterEmail": "Entrer votre email",
+    "@enterEmail": {
+        "description": "Entrer votre email"
+    },
+    "password": "Mot de passe",
+    "@password": {
+        "description": "Mot de passe"
+    },
+    "yourFirstName": "Your first name",
+    "@yourFirstName": {
+        "description": "Your first name"
+    },
+    "yourName": "Your name",
+    "@yourName": {
+        "description": "Your name"
+    },
+    "phoneNumber": "Phone number",
+    "@phoneNumber": {
+        "description": "Phone number"
+    },
+    "registered": "S'inscrire",
+    "@registered": {
+        "description": "S'inscrire"
+    },
+    "createAccountInstruction": "En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application",
+    "@createAccountInstruction": {
+        "description": "S'En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application"
+    },
+    "caseEmptyError": "Ce champs ne doit pas être vide!",
+    "@caseEmptyError": {
+        "description": "Ce champs ne doit pas être vide!"
+    },
+    "emailInvalid": "Email Invalid!",
+    "@emailInvalid": {
+        "description": "Email Invalid!"
+    },
+    "lowPasswordSecurity": "Mot de passe faible",
+    "@lowPasswordSecurity": {
+        "description": "Mot de passe faible"
+    },
+    "cancel": "Cancel",
+    "@cancel": {
+        "description": "Cancel"
+    },
+    "wantConnect": "Je me connecte",
+    "@wantConnect": {
+        "description": "Je me connecte"
+    },
+    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
+    "@connectInstruction": {
+        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf"
+    },
+    "firstName": "Prénom",
+    "@firstName": {
+        "description": "Prénom"
+    },
+    "name": "Nom",
+    "@name": {
+        "description": "Nom"
+    },
+    "phone": "Téléphone",
+    "@phone": {
+        "description": "Téléphone"
+    },
+    "confirmPassword": "Confirmation du mot de passe",
+    "@confirmPassword": {
+        "description": "Confirmation du mot de passe"
+    },
+    "id": "Identifiant",
+    "@id": {
+        "description": "Identifiant"
+    },
+    "userCreatedSuccess": "Votre compte a été créé avec succès",
+    "@userCreatedSuccess": {
+        "description": "Votre compte a été créé avec succès"
+    },
+    "discover": "Je découvre",
+    "@discover": {
+        "description": "Je découvre"
+    },
+    "passwordEmailSended": "Votre mot de passe a été envoyé par email",
+    "@passwordEmailSended": {
+        "description": "Votre mot de passe a été envoyé par email"
+    },
+    "passwordNotMatch": "Les mots de passe ne corréspondent pas",
+    "@passwordNotMatch": {
+        "description": "Les mots de passe ne corréspondent pas"
+    },
+    "passwordMatch": "Les mots de passe se corréspondent",
+    "@passwordMatch": {
+        "description": "Les mots de passe se corréspondent"
+    },
+    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@passwordRequirement": {
+        "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "resetMyPassword": "Récupérer mon mot de passe",
+    "@resetMyPassword": {
+        "description": "Récupérer mon mot de passe"
+    },
+    "resetPasswordInstruction": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire.",
+    "@resetPasswordInstruction": {
+        "description": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire."
+    },
+    "renterYourEmail": "Rentrez votre adresse mail",
+    "@renterYourEmail": {
+        "description": "Rentrez votre adresse mail"
+    },
+    "createYourNewPassword": "Créer votre nouveau mot de passe",
+    "@createYourNewPassword": {
+        "description": "Créer votre nouveau mot de passe"
+    },
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@createYourNewPasswordInstruction": {
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "renterYourPassword": "Rentrez votre nouveau mot de passe",
+    "@renterYourPassword": {
+        "description": "Rentrez votre nouveau mot de passe"
+    },
+    "confirmNewPassword": "Confirmer votre nouveau mot de passe",
+    "@confirmNewPassword": {
+        "description": "Confirmer votre nouveau mot de passe"
+    },
+    "askMeLater": "Me demander plus tard",
+    "@askMeLater": {
+        "description": "Me demander plus tard"
+    },
+    "validate": "Valider",
+    "@validate": {
+        "description": "Valider"
+    },
+    "questionWithParams" : "Question N°{number}",
+    "@questionWithParams" : {
+        "description" : "Question",
+        "placeholders" : {
+            "number" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "myPlan": "Mon Plan",
+    "@myPlan": {
+        "description": "Mon Plan"
+    },
+    "testing": "Testing",
+    "@testing": {
+        "description": "Testing"
+    },
+    "training": "Training",
+    "@training": {
+        "description": "Training"
+    },
+    "video": "Video",
+    "@video": {
+        "description": "Video"
+    },
+    "profil": "Profile",
+    "@profil": {
+        "description": "Profile"
+    },
+    "allProgram": "Tous nos programmes",
+    "@allProgram": {
+        "description": "Tous nos programmes"
+    },
+    "top": "Top {number}",
+    "@top" : {
+        "description" : "Top",
+        "placeholders" : {
+            "number" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "trainingFault": "Training fautes",
+    "@trainingFault": {
+        "description": "Training fautes"
+    },
+    "morphotypes": "Morphotypes",
+    "@morphotypes": {
+        "description": "Morphotypes"
+    },
+    "freeVideo": "Vidéos gratuites",
+    "@freeVideo": {
+        "description": "Vidéos gratuites"
+    },
+    "videoPerPro": "Vidéo par pro",
+    "@videoPerPro": {
+        "description": "Vidéo par pro"
+    },
+    "see": "Voir",
+    "@see": {
+        "description": "Voir"
+    },
+    "searchYourProgram": "Trouve ton programme / ta séance",
+    "@searchYourProgram": {
+        "description": "Trouve ton programme / ta séance"
+    }
+}
