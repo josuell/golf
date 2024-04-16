@@ -4,9 +4,11 @@ import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/features/auth/presentation/pages/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
-import 'package:inside_golf_mobile/app/screen/user/on_boarding/on_boarding_screen.dart';
+
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/core/theme/theme.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -41,43 +43,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
     return MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: ThemeData(
-        colorScheme: ColorScheme.fromSeed(
-          seedColor: AppColors.blue80,
-          surfaceTint: Colors.white,
-        ),
-        useMaterial3: true,
-        fontFamily: "RedHatDisplay",
-        textTheme: const TextTheme(
-          titleLarge: TextStyle(
-              fontSize: 36,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-              height: 1),
-          titleMedium: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-              height: 1),
-          titleSmall: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-              color: Colors.black,
-              height: 1),
-          displayLarge: TextStyle(
-            fontSize: 16,
-            color: Colors.black,
-          ),
-          displayMedium: TextStyle(
-            fontSize: 14,
-            color: Colors.black,
-          ),
-          displaySmall: TextStyle(
-            fontSize: 12.8,
-            color: Colors.black,
-          ),
-        ),
-      ),
+      theme: AppTheme.appTheme,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,
@@ -88,7 +54,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         Locale('en'),
         Locale('fr'),
       ],
-      home: const NavbarMainScreen(),
+      home: OnBoardingScreen(),
     );
   }
 }
