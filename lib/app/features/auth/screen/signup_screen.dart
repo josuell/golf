@@ -2,6 +2,7 @@ import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
@@ -32,27 +33,30 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+
     return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(word.createMyAccount, style: textTheme.titleSmall!),
-            Text(word.createAccountInfo, style: textTheme.displayLarge!),
-            signupForm(word, textTheme),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              word.createAccountInstruction,
-              textAlign: TextAlign.center,
-              style: textTheme.displaySmall!,
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-          ],
+      child: Consumer<AuthAppProvider>(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(word.createMyAccount, style: textTheme.titleSmall!),
+              Text(word.createAccountInfo, style: textTheme.displayLarge!),
+              signupForm(word, textTheme),
+              const SizedBox(
+                height: 20,
+              ),
+              Text(
+                word.createAccountInstruction,
+                textAlign: TextAlign.center,
+                style: textTheme.displaySmall!,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+            ],
+          ),
         ),
       ),
     );

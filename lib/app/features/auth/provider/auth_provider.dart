@@ -1,6 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
+import 'package:inside_golf_mobile/app/utils/common.dart';
 
-class AuthAppProvider with ChangeNotifier {}
+class AuthAppProvider with ChangeNotifier {
+  final AuthService authService = AuthService();
+  String errorMessage = "";
+  Future<void> register(BuildContext context, Map<String, String> user) async {
+    try {
+      await authService.signUpService(user);
+      notifyListeners();
+    } catch (error) {
+      if (error.toString() == "422") {
+        // errorMessage = AppLocalizations.of(context)!.emailExist;
+        errorMessage = "Email already exist";
+      } else {
+        errorMessage = "Unexpected error";
+      }
+    }
+  }
+}
 
 
 // import 'package:dio/dio.dart';
