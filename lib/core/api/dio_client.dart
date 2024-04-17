@@ -1,141 +1,99 @@
 import 'package:dio/dio.dart';
-import 'package:fpdart/fpdart.dart';
-import 'package:inside_golf_mobile/core/api/dio_interceptor.dart';
-import 'package:inside_golf_mobile/core/api/isolate_parser.dart';
-import 'package:inside_golf_mobile/core/error/failures.dart';
-import 'package:inside_golf_mobile/utils/services/hive/main_box.dart';
+import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
-typedef ResponseConverter<T> = T Function(dynamic response);
-
-class DioClient with MainBoxMixin {
+class DioClient {
   String baseUrl =
       const String.fromEnvironment("http://54.37.227.218:5001/api/");
 
-  String? _auth;
-  bool _isUnitTest = false;
-  late Dio _dio;
+  Dio api = Dio();
+  String? _token = "";
+  String? _refreshToken = "";
+  bool isRefreshing = false;
 
-  DioClient({bool isUnitTest = false}) {
-    _isUnitTest = isUnitTest;
+  int tokenUtilsIndex = 0;
+  int refreshTokenUtilsIndex = 1;
 
-    try {
-      _auth = getData(MainBoxKeys.token);
-    } catch (_) {}
+  final prefs = SharedPreferencesUtils.instance;
 
-    _dio = _createDio();
-
-    if (!_isUnitTest) _dio.interceptors.add(DioInterceptor());
+  Future<void> accessToken() async {
+    if (isRefreshing) {
+      await prefs.setStringValue('access_token', "");
+    }
+    _token = await prefs.getStringValue('access_token');
+    _refreshToken = await prefs.getStringValue("refresh_token");
   }
 
-  Dio get dio {
-    if (_isUnitTest) {
-      /// Return static dio if is unit test
-      return _dio;
+  Future<void> updateToken(newToken, newRefreshToken) async {
+    await prefs.setStringValue('access_token', newToken);
+    await prefs.setStringValue('refresh_token', newRefreshToken);
+    _token = await prefs.getStringValue('access_token');
+    _refreshToken = await prefs.getStringValue("refresh_token");
+  }
+
+  Future<void> deleteToken() async {
+    await prefs.setStringValue('access_token', "");
+    await prefs.setStringValue('refresh_token', "");
+  }
+
+  Future<Dio> dio() async {
+    await accessToken();
+    // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
+
+    api.interceptors
+        .add(InterceptorsWrapper(onRequest: (options, handler) async {
+      if (!options.path.contains('https')) {
+        options.path = options.path;
+      }
+
+      options.baseUrl = baseUrl;
+      options.headers['Accept'] = "application/json";
+
+      if (_token!.isNotEmpty) {
+        options.headers['Authorization'] = "Bearer $_token";
+      }
+
+      return handler.next(options);
+    }, onError: (DioException error, handler) async {
+      if (error.response?.statusCode == 401 &&
+          (error.response?.data['message'] == "Expired JWT Token")) {
+        if (_refreshToken!.isNotEmpty) {
+          isRefreshing = true;
+          await refreshToken();
+          return handler.resolve(await _retry(error.requestOptions));
+        }
+      } else if (error.response?.statusCode == 401 &&
+          (error.response?.data['errorCode'] == 2)) {
+        print(_token);
+      } else if (error.response?.statusCode == 401 &&
+          (error.response?.data['errorCode'] == 3)) {
+        print(_token);
+      }
+      return handler.next(error);
+    }));
+    return api;
+  }
+
+  Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
+    final options =
+        Options(method: requestOptions.method, headers: requestOptions.headers);
+    return dio().then((method) => method.request<dynamic>(requestOptions.path,
+        data: requestOptions.data,
+        queryParameters: requestOptions.queryParameters,
+        options: options));
+  }
+
+  Future<void> refreshToken() async {
+    final response = await dio().then((method) =>
+        method.post('/token/refresh', data: {'refresh_token': _refreshToken}));
+
+    if (response.statusCode == 200) {
+      isRefreshing = false;
+      String newToken = response.data['token'];
+      String newRefreshToken = response.data['refresh_token'];
+      await updateToken(newToken, newRefreshToken);
     } else {
-      /// We need to recreate dio to avoid token issue after login
-      try {
-        _auth = getData(MainBoxKeys.token);
-      } catch (_) {}
-
-      final dio = _createDio();
-
-      if (!_isUnitTest) dio.interceptors.add(DioInterceptor());
-
-      return dio;
-    }
-  }
-
-  Dio _createDio() => Dio(
-        BaseOptions(
-          baseUrl: baseUrl,
-          headers: {
-            'Content-Type': 'application/json',
-            'Accept': 'application/json',
-            if (_auth != null) ...{
-              'Authorization': _auth,
-            },
-          },
-          receiveTimeout: const Duration(minutes: 1),
-          connectTimeout: const Duration(minutes: 1),
-          validateStatus: (int? status) {
-            return status! > 0;
-          },
-        ),
-      );
-
-  Future<Either<Failure, T>> getRequest<T>(
-    String url, {
-    Map<String, dynamic>? queryParameters,
-    required ResponseConverter<T> converter,
-    bool isIsolate = true,
-  }) async {
-    try {
-      final response = await dio.get(url, queryParameters: queryParameters);
-      if ((response.statusCode ?? 0) < 200 ||
-          (response.statusCode ?? 0) > 201) {
-        throw DioException(
-          requestOptions: response.requestOptions,
-          response: response,
-        );
-      }
-
-      if (!isIsolate) {
-        return Right(converter(response.data));
-      }
-      final isolateParse = IsolateParser<T>(
-        response.data as Map<String, dynamic>,
-        converter,
-      );
-      final result = await isolateParse.parseInBackground();
-      return Right(result);
-    } on DioException catch (e, stackTrace) {
-      if (!_isUnitTest) {
-        print("error: e, stackTrace: stackTrace");
-        // nonFatalError(error: e, stackTrace: stackTrace);
-      }
-      return Left(
-        ServerFailure(
-          e.response?.data['error'] as String? ?? e.message,
-        ),
-      );
-    }
-  }
-
-  Future<Either<Failure, T>> postRequest<T>(
-    String url, {
-    Map<String, dynamic>? data,
-    required ResponseConverter<T> converter,
-    bool isIsolate = true,
-  }) async {
-    try {
-      final response = await dio.post(url, data: data);
-      if ((response.statusCode ?? 0) < 200 ||
-          (response.statusCode ?? 0) > 201) {
-        throw DioException(
-          requestOptions: response.requestOptions,
-          response: response,
-        );
-      }
-
-      if (!isIsolate) {
-        return Right(converter(response.data));
-      }
-      final isolateParse = IsolateParser<T>(
-        response.data as Map<String, dynamic>,
-        converter,
-      );
-      final result = await isolateParse.parseInBackground();
-      return Right(result);
-    } on DioException catch (e, stackTrace) {
-      if (!_isUnitTest) {
-        // nonFatalError(error: e, stackTrace: stackTrace);
-        print("error: $e");
-      }
-      return Left(
-        ServerFailure(
-          e.response?.data['error'] as String? ?? e.message,
-        ),
-      );
+      _token = null;
+      await deleteToken();
     }
   }
 }

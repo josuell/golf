@@ -58,6 +58,7 @@ dependencies:
   fpdart: ^1.1.0
   hive_flutter: ^1.1.0
   freezed_annotation: ^2.4.1
+  shared_preferences: ^2.0.18
 
 dev_dependencies:
   flutter_test:
