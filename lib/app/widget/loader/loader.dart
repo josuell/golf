@@ -1,15 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_animated_loadingkit/flutter_animated_loadingkit.dart';
+import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 
 class Loader extends StatelessWidget {
-  const Loader({super.key});
+  final Color? color;
+  const Loader({super.key, this.color = AppColors.blue70});
 
   @override
   Widget build(BuildContext context) {
-    return const AnimatedLoadingSpiralLines(
+    return AnimatedLoadingSpiralLines(
       numberOfLines: 2,
       strokeWidth: 3,
-      color: Colors.white,
+      color: color!,
     );
   }
 }

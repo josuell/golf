@@ -105,7 +105,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                     setState(() {
                       phoneNumberValidate = false;
                     });
-                    return null;
+                    // return null;
                   }
                   return null;
                 },
@@ -116,30 +116,30 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
         const SizedBox(
           height: 10,
         ),
-        Visibility(
-          visible: !phoneNumberValidate,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 15),
-            child: Row(
-              children: [
-                Icon(
-                  TextFieldUtils.inputFormIcon(InputFormType.error),
-                  size: 12.8,
-                  color: TextFieldUtils.inputFormColor(InputFormType.error),
-                ),
-                const SizedBox(
-                  width: 8,
-                ),
-                Text(
-                  word.caseEmptyError,
-                  style: textTheme.displaySmall!.copyWith(
-                    color: AppColors.red40,
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
+        // Visibility(
+        //   visible: !phoneNumberValidate,
+        //   child: Padding(
+        //     padding: const EdgeInsets.only(left: 15),
+        //     child: Row(
+        //       children: [
+        //         Icon(
+        //           TextFieldUtils.inputFormIcon(InputFormType.error),
+        //           size: 12.8,
+        //           color: TextFieldUtils.inputFormColor(InputFormType.error),
+        //         ),
+        //         const SizedBox(
+        //           width: 8,
+        //         ),
+        //         Text(
+        //           word.caseEmptyError,
+        //           style: textTheme.displaySmall!.copyWith(
+        //             color: AppColors.red40,
+        //           ),
+        //         ),
+        //       ],
+        //     ),
+        //   ),
+        // ),
       ],
     );
   }

@@ -34,7 +34,8 @@ class _SignupScreenState extends State<SignupScreen> {
   TextEditingController lastnameControllerTxt = TextEditingController();
   TextEditingController phonControllerTxt = TextEditingController();
   TextEditingController passwordControllerTxt = TextEditingController();
-
+  TextEditingController confirmPasswordControllerTxt = TextEditingController();
+  bool passwordNotSimilar = false;
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -75,6 +76,18 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget signupForm(AppLocalizations word, TextTheme textTheme) {
     AuthProvider authProvider =
         Provider.of<AuthProvider>(context, listen: false);
+
+    register() async {
+      await authProvider.register(context, {
+        'email': emailControllerTxt.text,
+        'password': passwordControllerTxt.text,
+        'firstname': firstNameControllerTxt.text,
+        'lastname': lastnameControllerTxt.text,
+        'phone': phonControllerTxt.text,
+        'birthdate': '2024-04-16'
+      });
+    }
+
     return SingleChildScrollView(
       child: Form(
         key: _formKey,
@@ -101,8 +114,11 @@ class _SignupScreenState extends State<SignupScreen> {
                           return {
                             InputFormType.error: word.caseEmptyError,
                           };
+                        } else {
+                          return {
+                            InputFormType.normal: "",
+                          };
                         }
-                        return null;
                       },
                     ),
                   ),
@@ -123,8 +139,9 @@ class _SignupScreenState extends State<SignupScreen> {
                           return {
                             InputFormType.error: word.caseEmptyError,
                           };
+                        } else {
+                          return {InputFormType.normal: ""};
                         }
-                        return null;
                       },
                     ),
                   ),
@@ -161,8 +178,11 @@ class _SignupScreenState extends State<SignupScreen> {
                       return {
                         InputFormType.error: word.caseEmptyError,
                       };
+                    } else {
+                      return {
+                        InputFormType.normal: "",
+                      };
                     }
-                    return null;
                   },
                 ),
               ),
@@ -187,8 +207,11 @@ class _SignupScreenState extends State<SignupScreen> {
                     return {
                       InputFormType.error: word.emailInvalid,
                     };
+                  } else {
+                    return {
+                      InputFormType.normal: "",
+                    };
                   }
-                  return null;
                 },
               ),
               const SizedBox(
@@ -201,10 +224,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   });
                 },
                 validator: (value) {
-                  if (value!.isEmpty) {
-                    return word.caseEmptyError;
-                  }
-                  return null;
+                  // if (value!.isEmpty) {
+                  //   return word.caseEmptyError;
+                  // } else {
+                  //   return '';
+                  // }
                 },
               ),
               const SizedBox(
@@ -225,12 +249,15 @@ class _SignupScreenState extends State<SignupScreen> {
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
-                  } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
+                  } else if (value.length < 8) {
                     return {
                       InputFormType.warning: word.lowPasswordSecurity,
                     };
+                  } else {
+                    return {
+                      InputFormType.normal: '',
+                    };
                   }
-                  return null;
                 },
               ),
               const SizedBox(
@@ -245,6 +272,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 height: 20,
               ),
               CustomTextField(
+                controller: confirmPasswordControllerTxt,
                 labelText: word.confirmPassword,
                 hintText: word.confirmPassword,
                 obscureText: true,
@@ -258,12 +286,13 @@ class _SignupScreenState extends State<SignupScreen> {
                     return {
                       InputFormType.error: word.passwordNotMatch,
                     };
-                  } else if (value == password) {
+                  } else if (value != confirmPasswordControllerTxt.text) {
                     return {
                       InputFormType.success: word.passwordMatch,
                     };
+                  } else {
+                    return {InputFormType.normal: ''};
                   }
-                  return null;
                 },
               ),
               const SizedBox(
@@ -273,21 +302,12 @@ class _SignupScreenState extends State<SignupScreen> {
                   text: word.registered,
                   backgroundColor: AppColors.green60,
                   onPressed: () async {
-                    await authProvider.register(context, {
-                      'email': emailControllerTxt.text,
-                      'password': passwordControllerTxt.text,
-                      'firstname': firstNameControllerTxt.text,
-                      'lastname': lastnameControllerTxt.text,
-                      'phone': phonControllerTxt.text,
-                      'birthdate': '2024-04-16'
-                    });
-                    // if (_formKey.currentState!.validate()) {
-                    // Navigator.of(context).pop();
-
-                    // showQuestionDialog(word);
-                  }
-                  // },
-                  ),
+                    if (_formKey.currentState!.validate()) {
+                      // register();
+                      // Navigator.of(context).pop();
+                      // showQuestionDialog(word);
+                    }
+                  }),
             ],
           ),
         ),
