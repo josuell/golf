@@ -1,10 +1,12 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
+import 'package:provider/provider.dart';
 
 class LoginScreen extends StatefulWidget {
   final void Function() onResetPassword;
@@ -20,6 +22,8 @@ class LoginScreen extends StatefulWidget {
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
   int i = 0;
+  TextEditingController emailControllerTxt = TextEditingController();
+  TextEditingController passwordControllerTxt = TextEditingController();
 
   @override
   Widget build(BuildContext context) {
@@ -44,6 +48,9 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   Widget loginForm(AppLocalizations word, TextTheme textTheme) {
+    AuthProvider authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
+
     return SingleChildScrollView(
       child: Form(
         key: _formKey,
@@ -54,17 +61,24 @@ class _LoginScreenState extends State<LoginScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               CustomTextField(
+                controller: emailControllerTxt,
                 labelText: word.id,
                 hintText: word.enterEmail,
-                onChange: (value) {},
+                onChange: (value) {
+                  emailControllerTxt.text = value;
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
-                  } else if (!EmailValidator.validate(value)) {
+                  } else if (!EmailValidator.validate(value.trim())) {
                     return {
                       InputFormType.error: word.emailInvalid,
+                    };
+                  } else if (EmailValidator.validate(value.trim())) {
+                    return {
+                      InputFormType.normal: "",
                     };
                   }
                   return null;
@@ -74,10 +88,13 @@ class _LoginScreenState extends State<LoginScreen> {
                 height: 20,
               ),
               CustomTextField(
+                controller: passwordControllerTxt,
                 labelText: word.password,
                 hintText: word.password,
                 obscureText: true,
-                onChange: (value) {},
+                onChange: (value) {
+                  passwordControllerTxt.text = value;
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return {
@@ -116,9 +133,12 @@ class _LoginScreenState extends State<LoginScreen> {
               CustomTextButton(
                 text: word.validate,
                 backgroundColor: AppColors.green60,
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    print("Mety");
+                    await authProvider.login(context, {
+                      'email': emailControllerTxt.text,
+                      'password': passwordControllerTxt.text
+                    });
                   }
                 },
               ),

@@ -60,7 +60,7 @@ class CustomTextField extends StatefulWidget {
 }
 
 class _CustomTextFieldState extends State<CustomTextField> {
-  bool passwordVisible = false;
+  bool passwordVisible = true;
   InputFormType inputFormType = InputFormType.normal;
   String errorMessage = "";
   Map<InputFormType, String>? validatorValue;
