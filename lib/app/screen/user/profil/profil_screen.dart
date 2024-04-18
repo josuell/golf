@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/widget/nav/custom_tab_model.dart';
+import 'package:inside_golf_mobile/app/widget/nav/custom_tab_view.dart';
 
 class ProfilScreen extends StatefulWidget {
   const ProfilScreen({super.key});
@@ -10,10 +12,26 @@ class ProfilScreen extends StatefulWidget {
 class _ProfilScreenState extends State<ProfilScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: Center(
-        child: Text("Profil screen"),
-      ),
-    );
+    return Scaffold(
+        body: SafeArea(
+            child: CustomTabView(
+      items: [
+        TabItem(
+            text: "PROFIL",
+            widget: const Center(
+              child: Text("CHILD"),
+            )),
+        TabItem(
+            text: "MA PROGRESSION",
+            widget: const Center(
+              child: Text("CHILD"),
+            )),
+        TabItem(
+            text: "ABONNEMENT",
+            widget: const Center(
+              child: Text("CHILD"),
+            ))
+      ],
+    )));
   }
 }
