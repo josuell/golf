@@ -8,6 +8,7 @@
     "signInWithGoogle": "Continue with Google",
     "signInWithApple": "Continue with Apple",
     "forgotPassword": "Récupérer mon mot de passe",
+    "emailExist": "Email déjà existante.",
     "or": "ou",
     "createMyAccount": "Je crée mon compte",
     "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf.",

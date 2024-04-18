@@ -2,7 +2,7 @@ import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
-import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
@@ -10,6 +10,7 @@ import 'package:inside_golf_mobile/app/widget/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/app/widget/text_field/phone_number_text_field.dart';
 import 'package:intl/intl.dart';
+import 'package:provider/provider.dart';
 
 class SignupScreen extends StatefulWidget {
   const SignupScreen({super.key});
@@ -19,7 +20,6 @@ class SignupScreen extends StatefulWidget {
 }
 
 class _SignupScreenState extends State<SignupScreen> {
-  TextEditingController dateInputController = TextEditingController();
   late DateTime date;
   String email = "";
   String password = "";
@@ -28,37 +28,53 @@ class _SignupScreenState extends State<SignupScreen> {
   String phoneNumber = "";
   final _formKey = GlobalKey<FormState>();
 
+  TextEditingController dateInputController = TextEditingController();
+  TextEditingController emailControllerTxt = TextEditingController();
+  TextEditingController firstNameControllerTxt = TextEditingController();
+  TextEditingController lastnameControllerTxt = TextEditingController();
+  TextEditingController phonControllerTxt = TextEditingController();
+  TextEditingController passwordControllerTxt = TextEditingController();
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(word.createMyAccount, style: textTheme.titleSmall!),
-            Text(word.createAccountInfo, style: textTheme.displayLarge!),
-            signupForm(word, textTheme),
-            const SizedBox(
-              height: 20,
-            ),
-            Text(
-              word.createAccountInstruction,
-              textAlign: TextAlign.center,
-              style: textTheme.displaySmall!,
-            ),
-            const SizedBox(
-              height: 20,
-            ),
-          ],
+
+    signUp() async {
+      // await
+    }
+
+    return Consumer<AuthProvider>(builder: (context, auth, _) {
+      return SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(word.createMyAccount, style: textTheme.titleSmall!),
+              Text(word.createAccountInfo, style: textTheme.displayLarge!),
+              signupForm(word, textTheme),
+              const SizedBox(
+                height: 20,
+              ),
+              Text(
+                word.createAccountInstruction,
+                textAlign: TextAlign.center,
+                style: textTheme.displaySmall!,
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Widget signupForm(AppLocalizations word, TextTheme textTheme) {
+    AuthProvider authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
     return SingleChildScrollView(
       child: Form(
         key: _formKey,
@@ -72,11 +88,12 @@ class _SignupScreenState extends State<SignupScreen> {
                 children: [
                   Expanded(
                     child: CustomTextField(
+                      controller: firstNameControllerTxt,
                       labelText: word.firstName,
                       hintText: word.yourFirstName,
                       onChange: (value) {
                         setState(() {
-                          firstName = value;
+                          firstNameControllerTxt.text = value;
                         });
                       },
                       validator: (value) {
@@ -98,7 +115,7 @@ class _SignupScreenState extends State<SignupScreen> {
                       hintText: word.yourName,
                       onChange: (value) {
                         setState(() {
-                          name = value;
+                          lastnameControllerTxt.text = value;
                         });
                       },
                       validator: (value) {
@@ -123,9 +140,10 @@ class _SignupScreenState extends State<SignupScreen> {
 
                   setState(() {
                     String formattedDateString =
-                        DateFormat("dd/MM/yyyy", "fr_FR")
+                        DateFormat("yyyy/MM/dd", "fr_FR")
                             .format(datePicked![0]!);
                     dateInputController.text = formattedDateString;
+                    print('here ${dateInputController.text}');
                   });
                 },
                 child: CustomTextField(
@@ -133,7 +151,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   controller: dateInputController,
                   hintText: "DD/MM/YYYY",
                   enableInput: false,
-                  onChange: (value) {},
+                  onChange: (value) {
+                    setState(() {
+                      dateInputController.text = value;
+                    });
+                  },
                   validator: (value) {
                     if (value!.isEmpty) {
                       return {
@@ -153,7 +175,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 hintText: word.enterEmail,
                 onChange: (value) {
                   setState(() {
-                    email = value;
+                    emailControllerTxt.text = value;
                   });
                 },
                 validator: (value) {
@@ -175,7 +197,7 @@ class _SignupScreenState extends State<SignupScreen> {
               PhoneNumberTextField(
                 onValueChanged: (value) {
                   setState(() {
-                    phoneNumber = value;
+                    phonControllerTxt.text = value;
                   });
                 },
                 validator: (value) {
@@ -195,6 +217,7 @@ class _SignupScreenState extends State<SignupScreen> {
                 onChange: (value) {
                   setState(() {
                     password = value;
+                    passwordControllerTxt.text = value;
                   });
                 },
                 validator: (value) {
@@ -231,7 +254,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
-                  } else if (value != password) {
+                  } else if (passwordControllerTxt.text != value) {
                     return {
                       InputFormType.error: word.passwordNotMatch,
                     };
@@ -249,10 +272,19 @@ class _SignupScreenState extends State<SignupScreen> {
               CustomTextButton(
                   text: word.registered,
                   backgroundColor: AppColors.green60,
-                  onPressed: () {
+                  onPressed: () async {
+                    await authProvider.register(context, {
+                      'email': emailControllerTxt.text,
+                      'password': passwordControllerTxt.text,
+                      'firstname': firstNameControllerTxt.text,
+                      'lastname': lastnameControllerTxt.text,
+                      'phone': phonControllerTxt.text,
+                      'birthdate': '2024-04-16'
+                    });
                     // if (_formKey.currentState!.validate()) {
-                    Navigator.of(context).pop();
-                    showQuestionDialog(word);
+                    // Navigator.of(context).pop();
+
+                    // showQuestionDialog(word);
                   }
                   // },
                   ),
