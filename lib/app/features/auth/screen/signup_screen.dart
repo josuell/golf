@@ -303,7 +303,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   backgroundColor: AppColors.green60,
                   onPressed: () async {
                     if (_formKey.currentState!.validate()) {
-                      // register();
+                      register();
                       // Navigator.of(context).pop();
                       // showQuestionDialog(word);
                     }
