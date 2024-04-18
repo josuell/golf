@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "277461807902",
+    "project_id": "inside-golf",
+    "storage_bucket": "inside-golf.appspot.com"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:277461807902:android:a612724ead4788871a4f0f",
+        "android_client_info": {
+          "package_name": "com.idevshop.oppgolf"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "277461807902-dugsmie9v5qg3vsa9hkildt71dp9aqh7.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAhET6_69DDD654uoUtU2dHCJ7NVHeydmw"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "277461807902-dugsmie9v5qg3vsa9hkildt71dp9aqh7.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

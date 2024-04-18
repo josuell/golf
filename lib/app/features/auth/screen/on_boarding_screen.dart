@@ -3,9 +3,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/screen/user/auth/login_screen.dart';
-import 'package:inside_golf_mobile/app/screen/user/auth/reset_password_screen.dart';
-import 'package:inside_golf_mobile/app/screen/user/auth/signup_screen.dart';
+import 'package:inside_golf_mobile/app/features/auth/screen/login_screen.dart';
+import 'package:inside_golf_mobile/app/features/auth/screen/reset_password_screen.dart';
+import 'package:inside_golf_mobile/app/features/auth/screen/signup_screen.dart';
+
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/button/icon_text_button.dart';
