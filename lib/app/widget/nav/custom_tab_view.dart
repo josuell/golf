@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/nav/custom_tab_item.dart';
 import 'package:inside_golf_mobile/app/widget/nav/custom_tab_model.dart';
 
@@ -23,17 +24,35 @@ class _CustomTabViewState extends State<CustomTabView>
 
   @override
   Widget build(BuildContext context) {
+    TextTheme textTheme = Theme.of(context).textTheme;
     return Column(
       children: [
-        Container(
+        Padding(
           padding: const EdgeInsets.all(8),
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16), color: AppColors.grey70),
-          child: TabBar(
-              controller: _tabController,
-              dividerColor: Colors.transparent,
-              indicatorSize: TabBarIndicatorSize.tab,
-              tabs: widget.items.map((item) => CustomTab(item: item)).toList()),
+          child: Container(
+            padding: const EdgeInsets.all(8),
+            decoration: BoxDecoration(
+                borderRadius: BorderRadius.circular(16), color: AppColors.grey),
+            child: TabBar(
+                controller: _tabController,
+                dividerColor: Colors.transparent,
+                indicatorSize: TabBarIndicatorSize.tab,
+                indicator: BoxDecoration(
+                    borderRadius: BorderRadius.circular(16),
+                    color: Colors.white,
+                    boxShadow: [
+                      BoxShadow(
+                          blurRadius: 5,
+                          offset: const Offset(0, 4),
+                          spreadRadius: 0,
+                          color: Colors.black.withOpacity(0.06))
+                    ]),
+                unselectedLabelColor: AppColors.grey70,
+                labelColor: AppColors.green60,
+                labelStyle:
+                    textTheme.labelSmall!.copyWith(color: AppColors.green60),
+                tabs: widget.items.map((item) => Text(item.text)).toList()),
+          ),
         ),
         const SizedBox(
           height: 10,

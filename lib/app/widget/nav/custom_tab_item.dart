@@ -13,14 +13,14 @@ class CustomTab extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
-          color: AppColors.grey70,
+          color: AppColors.grey,
         ),
         child: Text(
           item.text,
           style: const TextStyle(
-            color: AppColors.grey70,
-            fontWeight: FontWeight.bold,
-          ),
+              color: AppColors.grey60,
+              fontWeight: FontWeight.bold,
+              fontSize: 12.8),
         ),
       ),
     );
