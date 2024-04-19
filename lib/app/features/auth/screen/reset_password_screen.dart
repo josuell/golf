@@ -73,11 +73,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 inputType: TextInputType.emailAddress,
                 onChange: (value) {},
                 validator: (value) {
-                  if (value!.isEmpty) {
-                    return {InputFormType.error: word.caseEmptyError};
-                  } else if (!EmailValidator.validate(value)) {
-                    return {InputFormType.error: word.emailInvalid};
-                  }
+                  // if (value!.isEmpty) {
+                  //   return {InputFormType.error: word.caseEmptyError};
+                  // } else if (!EmailValidator.validate(value)) {
+                  //   return {InputFormType.error: word.emailInvalid};
+                  // }
                   return null;
                 },
               ),
@@ -122,13 +122,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 },
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return {
-                      InputFormType.error: word.caseEmptyError,
-                    };
-                  } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
-                    return {
-                      InputFormType.warning: word.lowPasswordSecurity,
-                    };
+                    //   return {
+                    //     InputFormType.error: word.caseEmptyError,
+                    //   };
+                    // } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
+                    //   return {
+                    //     InputFormType.warning: word.lowPasswordSecurity,
+                    //   };
                   }
                   return null;
                 },
@@ -143,17 +143,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    return {
-                      InputFormType.error: word.caseEmptyError,
-                    };
-                  } else if (value != password) {
-                    return {
-                      InputFormType.error: word.passwordNotMatch,
-                    };
-                  } else if (value == password) {
-                    return {
-                      InputFormType.success: word.passwordMatch,
-                    };
+                    //   return {
+                    //     InputFormType.error: word.caseEmptyError,
+                    //   };
+                    // } else if (value != password) {
+                    //   return {
+                    //     InputFormType.error: word.passwordNotMatch,
+                    //   };
+                    // } else if (value == password) {
+                    //   return {
+                    //     InputFormType.success: word.passwordMatch,
+                    //   };
                   }
                   return null;
                 },

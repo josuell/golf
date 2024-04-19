@@ -12,8 +12,14 @@ class AuthProvider with ChangeNotifier {
   Future<void> register(BuildContext context, Map<String, String> user) async {
     try {
       await authService.signUpService(user);
+
+      // ignore: use_build_context_synchronously
+      await login(context, {
+        "email": user['email'].toString(),
+        "password": user['password'].toString(),
+      });
+
       notifyListeners();
-      print("signin done");
     } catch (error) {
       if (error.toString() == "422") {
         // errorMessage = AppLocalizations.of(context)!.emailExist;
@@ -26,9 +32,9 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> login(BuildContext context, Map<String, String> user) async {
     try {
-      var response = await authService.login(user);
+      dynamic response = await authService.login(user);
+      await saveToken(response['token'], response['refresh_token']);
       print("response login: $response");
-      await saveToken(response.token, response.refresh_token);
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
         errorMessage = "Email or password incorrect.";

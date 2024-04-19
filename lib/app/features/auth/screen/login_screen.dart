@@ -27,6 +27,14 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailControllerTxt = TextEditingController();
   TextEditingController passwordControllerTxt = TextEditingController();
   bool isLoading = false;
+
+  @override
+  void dispose() {
+    emailControllerTxt.dispose();
+    passwordControllerTxt.dispose();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -56,17 +64,7 @@ class _LoginScreenState extends State<LoginScreen> {
     AuthProvider authProvider =
         Provider.of<AuthProvider>(context, listen: false);
 
-    signIn() async {
-      try {
-        setState(() => isLoading = true);
-        await authProvider.login(context, {
-          'email': emailControllerTxt.text,
-          'password': passwordControllerTxt.text
-        });
-      } finally {
-        setState(() => isLoading = false);
-      }
-    }
+    signIn() async {}
 
     return SingleChildScrollView(
       child: Form(
@@ -92,10 +90,6 @@ class _LoginScreenState extends State<LoginScreen> {
                   } else if (!EmailValidator.validate(value.trim())) {
                     return {
                       InputFormType.error: word.emailInvalid,
-                    };
-                  } else if (EmailValidator.validate(value.trim())) {
-                    return {
-                      InputFormType.normal: "",
                     };
                   }
                   return null;
@@ -152,7 +146,15 @@ class _LoginScreenState extends State<LoginScreen> {
                 backgroundColor: AppColors.green60,
                 onPressed: () async {
                   if (_formKey.currentState!.validate()) {
-                    signIn();
+                    try {
+                      setState(() => isLoading = true);
+                      await authProvider.login(context, {
+                        'email': emailControllerTxt.text,
+                        'password': passwordControllerTxt.text
+                      });
+                    } finally {
+                      setState(() => isLoading = false);
+                    }
                   }
                 },
               ),
