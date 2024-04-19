@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/profil_tab.dart';
 import 'package:inside_golf_mobile/app/widget/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widget/nav/custom_tab_view.dart';
 
@@ -19,7 +20,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
         TabItem(
             text: "PROFIL",
             widget: const Center(
-              child: Text("CHILD"),
+              child: ProfilTab(),
             )),
         TabItem(
             text: "MA PROGRESSION",
