@@ -5,6 +5,7 @@ class IconTextButton extends StatelessWidget {
   final String text;
   final Color? backgroundColor;
   final Color? foregroundColor;
+  final bool? iconNearText;
   final Widget icon;
   final void Function() onPressed;
   const IconTextButton({
@@ -14,6 +15,7 @@ class IconTextButton extends StatelessWidget {
     this.foregroundColor = Colors.white,
     required this.onPressed,
     required this.icon,
+    this.iconNearText,
   });
 
   @override
@@ -34,11 +36,12 @@ class IconTextButton extends StatelessWidget {
           crossAxisAlignment: CrossAxisAlignment.center,
           mainAxisAlignment: MainAxisAlignment.spaceAround,
           children: [
-            SizedBox(
-              height: 24,
-              width: 24,
-              child: icon,
-            ),
+            if (iconNearText == false)
+              SizedBox(
+                height: 24,
+                width: 24,
+                child: icon,
+              ),
             Expanded(
               child: Text(
                 text.toUpperCase(),
