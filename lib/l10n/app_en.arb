@@ -254,5 +254,41 @@
   "favorites": "Mes favoris",
   "@favorites": {
     "description": "Mes favoris"
+  },
+  "age": "Age",
+  "@age": {
+    "description": "Age"
+  },
+  "city": "Ville",
+  "@city": {
+    "description": "Ville"
+  },
+  "country": "Pays",
+  "@country": {
+    "description": "Pays"
+  },
+  "email": "Email",
+  "@email": {
+    "description": "Email"
+  },
+  "subscription": "Abonnement",
+  "@subscription": {
+    "description": "Abonnement"
+  },
+  "updateInfo": "Modifer mes infos",
+  "@updateInfo": {
+    "description": "Modifier mes infos"
+  },
+  "logout": "Me déconnecter",
+  "@logout": {
+    "description": "Me déconnecter"
+  },
+  "inviteFriends": "Inviter vos amis !",
+  "@inviteFriends": {
+    "description": "Inviter vos amis !"
+  },
+  "inviteFriends2": "et partager vos statistiques",
+  "@inviteFriends2": {
+    "description": "et partager vos statistiques"
   }
 }

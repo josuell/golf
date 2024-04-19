@@ -59,5 +59,14 @@
   "see": "Voir",
   "searchYourProgram": "Trouve ton programme / ta séance",
   "membership": "Membre depuis",
-  "favorites": "Mes Favoris"
+  "favorites": "Mes Favoris",
+  "age":"Age",
+  "city":"Ville",
+  "country":"Pays",
+  "email":"Email",
+  "subscription":"Abonnement",
+  "updateInfo":"Modifer mes infos",
+  "logout":"Me déconnecter",
+  "inviteFriends":"Inviter vos amis !",
+  "inviteFriends2":"et partager vos statistiques"
 }
