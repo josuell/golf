@@ -9,7 +9,7 @@ class Loader extends StatelessWidget {
     return const AnimatedLoadingSpiralLines(
       numberOfLines: 2,
       strokeWidth: 3,
-      color: Colors.white,
+      color: Colors.black,
     );
   }
 }

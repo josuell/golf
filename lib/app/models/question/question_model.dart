@@ -1,0 +1,58 @@
+import 'package:inside_golf_mobile/app/models/question/question_parameters_model.dart';
+
+class QuestionModel {
+  Map<String, dynamic>? objectives;
+  List<double>? hcp;
+  Map<String, dynamic>? trainingTime;
+  Map<String, dynamic>? trainingTimeValue;
+  Map<String, dynamic>? gameSectorImprovement;
+  Map<String, dynamic>? gameSectorImprovementValue;
+  Map<String, dynamic>? improvementTechnic;
+  Map<String, dynamic>? improvementPhysic;
+  List<double>? improvementPhysicValue;
+  Map<String, dynamic>? improvementTactic;
+  Map<String, dynamic>? improvementMental;
+  QuestionParametersModel? questionParameters;
+  bool? isAnsweredQuestion;
+
+  QuestionModel(
+      {this.objectives,
+      this.hcp,
+      this.trainingTime,
+      this.trainingTimeValue,
+      this.gameSectorImprovement,
+      this.gameSectorImprovementValue,
+      this.improvementTechnic,
+      this.improvementPhysic,
+      this.improvementPhysicValue,
+      this.improvementTactic,
+      this.improvementMental});
+
+  QuestionModel.fromJson(Map<String, dynamic> json) {
+    objectives = json['objectives'];
+    if (json['hcp'] != null) {
+      hcp = [];
+      json['hcp'].forEach((v) {
+        double value = double.parse(v.toString());
+        hcp!.add(value);
+      });
+    }
+    trainingTime = json['trainingTime'];
+    trainingTimeValue = json['trainingTimeValue'];
+    gameSectorImprovement = json['gameSectorImprovement'];
+    gameSectorImprovementValue = json['gameSectorImprovementValue'];
+    improvementTechnic = json['improvementTechnic'];
+    improvementPhysic = json['improvementPhysic'];
+    if (json['improvementPhysicValue'] != null) {
+      improvementPhysicValue = [];
+      json['improvementPhysicValue'].forEach((v) {
+        double value = double.parse(v.toString());
+        improvementPhysicValue!.add(value);
+      });
+    }
+    improvementTactic = json['improvementTactic'];
+    improvementMental = json['improvementMental'];
+    questionParameters = json['questionParameters'];
+    isAnsweredQuestion = json['isAnsweredQuestion'] ?? false;
+  }
+}

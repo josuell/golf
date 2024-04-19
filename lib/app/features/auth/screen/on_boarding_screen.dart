@@ -6,6 +6,8 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/auth/screen/login_screen.dart';
 import 'package:inside_golf_mobile/app/features/auth/screen/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/features/auth/screen/signup_screen.dart';
+import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
@@ -146,7 +148,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         CustomTextButton(
                           text: word.wantConnect,
                           onPressed: () {
-                            loginModalBottomSheet();
+                            // loginModalBottomSheet();
+                            Navigator.of(context).push(
+                              MaterialPageRoute(
+                                builder: (_) => const NavbarMainScreen(),
+                              ),
+                            );
                           },
                         ),
                         const SizedBox(

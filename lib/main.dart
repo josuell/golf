@@ -6,6 +6,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/auth/screen/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/theme.dart';
 import 'package:provider/provider.dart';
@@ -17,11 +18,19 @@ void main() async {
   await Firebase.initializeApp(
       // options: DefaultFirebaseOptions.currentPlatform,
       );
-  runApp(MultiProvider(providers: [
-    ChangeNotifierProvider(
-      create: (context) => AuthProvider(),
-    )
-  ], child: const InsideGolfApp()));
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => AuthProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => UserProvider(),
+        ),
+      ],
+      child: const InsideGolfApp(),
+    ),
+  );
 }
 
 class InsideGolfApp extends StatefulWidget {

@@ -50,19 +50,19 @@ class DefaultFirebaseOptions {
   }
 
   static const FirebaseOptions android = FirebaseOptions(
-    apiKey: 'AIzaSyAhET6_69DDD654uoUtU2dHCJ7NVHeydmw',
-    appId: '1:277461807902:android:a612724ead4788871a4f0f',
-    messagingSenderId: '277461807902',
-    projectId: 'inside-golf',
-    storageBucket: 'inside-golf.appspot.com',
+    apiKey: 'AIzaSyAMC4e3YOfgNCqQ3C9diWFS9bmo5pzvnjg',
+    appId: '1:769927311243:android:7415d709b948ca47f0c98e',
+    messagingSenderId: '769927311243',
+    projectId: 'inside-golf-3c0a4',
+    storageBucket: 'inside-golf-3c0a4.appspot.com',
   );
 
   static const FirebaseOptions ios = FirebaseOptions(
-    apiKey: 'AIzaSyDUmqBv58Eai_dZeMrQYSinnsgTNnFP1DA',
-    appId: '1:277461807902:ios:49b5c21b75afb1691a4f0f',
-    messagingSenderId: '277461807902',
-    projectId: 'inside-golf',
-    storageBucket: 'inside-golf.appspot.com',
+    apiKey: 'AIzaSyA_igQ9CsVlCjoedOEMmzwgZOs6Ydtvm3M',
+    appId: '1:769927311243:ios:a1783bf9d51f02dff0c98e',
+    messagingSenderId: '769927311243',
+    projectId: 'inside-golf-3c0a4',
+    storageBucket: 'inside-golf-3c0a4.appspot.com',
     iosBundleId: 'com.idevshop.oppgolf',
   );
 }

@@ -1,26 +1,29 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/app_colors.dart';
-import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/core/theme/app_pallete.dart';
 
 class CustomCircleAvatar extends StatelessWidget {
-  const CustomCircleAvatar({super.key});
+  final bool? isActivate;
+  final String? imageUrl;
+  const CustomCircleAvatar({
+    super.key,
+    this.isActivate,
+    this.imageUrl,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 37,
-      height: 37,
-      clipBehavior: Clip.antiAlias,
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(100),
-        border: Border.all(
-          width: 2,
-          color: AppColors.grey60,
+    return CircleAvatar(
+      child: CircleAvatar(
+        backgroundImage: AssetImage(imageUrl!),
+        child: Container(
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(50),
+            border: Border.all(
+              color: isActivate! ? AppPallete.green60 : AppPallete.grey60,
+              width: 2,
+            ),
+          ),
         ),
-      ),
-      child: Image.asset(
-        AppImageAssets.background,
-        fit: BoxFit.cover,
       ),
     );
   }

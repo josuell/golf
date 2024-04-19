@@ -2,8 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class DioClient {
-  String baseUrl =
-      const String.fromEnvironment("http://54.37.227.218:5001/api/");
+  String baseUrl = "http://54.37.227.218:5001/api";
 
   Dio api = Dio();
   String? _token = "";

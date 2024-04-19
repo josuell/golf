@@ -1,13 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/models/question/question_model.dart';
+import 'package:inside_golf_mobile/app/screen/user/question/question_form/first_question_form.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
-import 'package:inside_golf_mobile/app/widget/dropdown/label_with_dropdown.dart';
-import 'package:inside_golf_mobile/app/widget/dropdown/tag_with_dropdown.dart';
-import 'package:inside_golf_mobile/app/widget/tag/selection_tag.dart';
 
 class QuestionScreen extends StatefulWidget {
-  const QuestionScreen({super.key});
+  final QuestionModel questionModel;
+  const QuestionScreen({
+    super.key,
+    required this.questionModel,
+  });
 
   @override
   State<QuestionScreen> createState() => _QuestionScreenState();
@@ -15,7 +19,7 @@ class QuestionScreen extends StatefulWidget {
 
 class _QuestionScreenState extends State<QuestionScreen> {
   List<String> questionList = ["Question 1", "Question 2", "Question 3"];
-  int questionIndex = 0;
+  int questionIndex = 1;
 
   @override
   Widget build(BuildContext context) {
@@ -29,7 +33,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
       ),
       title: Center(
         child: Text(
-          questionList[questionIndex],
+          word.questionWithParams(questionIndex),
           textAlign: TextAlign.center,
           style: textTheme.titleMedium,
         ),
@@ -38,55 +42,12 @@ class _QuestionScreenState extends State<QuestionScreen> {
         height: double.maxFinite,
         width: double.maxFinite,
         child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Text(
+          child: FirstQuestionForm(
+            question:
                 "Quel est l'objectif de score ou niveau que vous aimeriez atteindre ?",
-                style: textTheme.displayMedium!.copyWith(
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              GridView.builder(
-                itemCount: 7,
-                shrinkWrap: true,
-                physics: const NeverScrollableScrollPhysics(),
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 20,
-                  mainAxisExtent: 55,
-                ),
-                itemBuilder: (context, index) {
-                  return const SelectionTag(text: "-de 72");
-                },
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              const Divider(
-                color: AppColors.grey,
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              const TagWithDropdown(
-                dropdownList: const [
-                  "1 HPC",
-                  "2 HPC",
-                  "3 HPC",
-                  "4 HPC",
-                  "5 HPC"
-                ],
-                tagText: "Mobilité",
-                preffixText: "/10",
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+            objectives: widget.questionModel.objectives!,
+            questionLabel: 'Quel est votre index ?',
+            hcp: widget.questionModel.hcp!,
           ),
         ),
       ),
@@ -94,12 +55,12 @@ class _QuestionScreenState extends State<QuestionScreen> {
         SizedBox(
           width: MediaQuery.of(context).size.width,
           child: CustomTextButton(
-            text: questionIndex < (questionList.length - 1)
-                ? "Suivant"
-                : "Envoyer",
+            text: questionIndex < ConstantValue.questionNumber
+                ? word.next
+                : word.send,
             onPressed: () {
               setState(() {
-                if (questionIndex < (questionList.length - 1)) {
+                if (questionIndex < ConstantValue.questionNumber) {
                   questionIndex++;
                 } else {
                   Navigator.of(context).pop();
@@ -114,11 +75,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
         SizedBox(
           width: MediaQuery.of(context).size.width,
           child: CustomTextButton(
-            text: "Précèdent",
+            text: word.previous,
             backgroundColor: AppColors.grey40,
             onPressed: () {
               setState(() {
-                if (questionIndex > 0) {
+                if (questionIndex > 1) {
                   questionIndex--;
                 }
               });
@@ -132,7 +93,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
           child: GestureDetector(
             onTap: () {
               setState(() {
-                if (questionIndex < (questionList.length - 1)) {
+                if (questionIndex < ConstantValue.questionNumber) {
                   questionIndex++;
                 } else {
                   Navigator.of(context).pop();

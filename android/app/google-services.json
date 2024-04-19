@@ -1,36 +1,26 @@
 {
   "project_info": {
-    "project_number": "277461807902",
-    "project_id": "inside-golf",
-    "storage_bucket": "inside-golf.appspot.com"
+    "project_number": "769927311243",
+    "project_id": "inside-golf-3c0a4",
+    "storage_bucket": "inside-golf-3c0a4.appspot.com"
   },
   "client": [
     {
       "client_info": {
-        "mobilesdk_app_id": "1:277461807902:android:a612724ead4788871a4f0f",
+        "mobilesdk_app_id": "1:769927311243:android:7415d709b948ca47f0c98e",
         "android_client_info": {
           "package_name": "com.idevshop.oppgolf"
         }
       },
-      "oauth_client": [
-        {
-          "client_id": "277461807902-dugsmie9v5qg3vsa9hkildt71dp9aqh7.apps.googleusercontent.com",
-          "client_type": 3
-        }
-      ],
+      "oauth_client": [],
       "api_key": [
         {
-          "current_key": "AIzaSyAhET6_69DDD654uoUtU2dHCJ7NVHeydmw"
+          "current_key": "AIzaSyAMC4e3YOfgNCqQ3C9diWFS9bmo5pzvnjg"
         }
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": [
-            {
-              "client_id": "277461807902-dugsmie9v5qg3vsa9hkildt71dp9aqh7.apps.googleusercontent.com",
-              "client_type": 3
-            }
-          ]
+          "other_platform_oauth_client": []
         }
       }
     }

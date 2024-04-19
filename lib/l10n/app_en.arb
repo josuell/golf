@@ -8,7 +8,7 @@
         "description": "Révèle le potentiel qui est en toi !"
     },
     "onBoardingInformation": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil",
-    "@onBoardingMotivation": {
+    "@onBoardingInformation": {
         "description": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil"
     },
     "connect": "Se connecter",
@@ -24,11 +24,11 @@
         "description": "Continue with Facebook"
     },
     "signInWithGoogle": "Continue with Google",
-    "@signInWithFacebook": {
+    "@signInWithGoogle": {
         "description": "Continue with Google"
     },
     "signInWithApple": "Continue with Apple",
-    "@signInWithFacebook": {
+    "@signInWithApple": {
         "description": "Continue with Apple"
     },
     "forgotPassword": "Récupérer mon mot de passe",
@@ -246,5 +246,17 @@
     "searchYourProgram": "Trouve ton programme / ta séance",
     "@searchYourProgram": {
         "description": "Trouve ton programme / ta séance"
+    },
+    "next": "Suivant",
+    "@next": {
+        "description": "Suivant"
+    },
+    "previous": "Précèdent",
+    "@previous": {
+        "description": "Précèdent"
+    },
+    "send": "Envoyer",
+    "@send": {
+        "description": "Envoyer"
     }
 }
