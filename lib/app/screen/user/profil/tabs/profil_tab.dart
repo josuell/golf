@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
@@ -192,27 +193,39 @@ class _ProfilTabState extends State<ProfilTab> {
                         color: AppColors.blue,
                         borderRadius: BorderRadius.circular(16)),
                     child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
-                        const Spacer(),
+                        Expanded(
+                            child: Container(
+                          height: 43,
+                          padding: const EdgeInsets.all(4),
+                          child: Stack(
+                            alignment: Alignment.centerLeft,
+                            children: List.generate(
+                                4, (index) => userAvatarWidget(index)),
+                          ),
+                        )),
                         Container(
                           height: double.maxFinite,
                           width: 2,
                           color: AppColors.blue80,
                         ),
-                        Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              word.inviteFriends,
-                              style:
-                                  textTheme.titleSmall!.copyWith(fontSize: 18),
-                            ),
-                            Text(
-                              word.inviteFriends2,
-                              style: textTheme.labelLarge,
-                            )
-                          ],
+                        Expanded(
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                word.inviteFriends,
+                                style: textTheme.titleSmall!
+                                    .copyWith(fontSize: 18),
+                              ),
+                              Text(
+                                word.inviteFriends2,
+                                style: textTheme.labelLarge,
+                              )
+                            ],
+                          ),
                         )
                       ],
                     ),
@@ -246,11 +259,7 @@ class _ProfilTabState extends State<ProfilTab> {
               )
             ],
           ),
-          Row(
-            children: [
-              buildAvatar(context),
-            ],
-          ),
+          const Spacer(),
           const Divider(
             color: AppColors.grey30,
             height: 1,
@@ -260,10 +269,21 @@ class _ProfilTabState extends State<ProfilTab> {
     );
   }
 
-  Widget buildAvatar(BuildContext context) {
-    return const FractionallySizedBox(
-      widthFactor: 0.5,
-      child: CustomCircleAvatar(),
+  Widget userAvatarWidget(int index) {
+    return Positioned(
+      left: index == 0 ? 0 : index * 20,
+      child: Container(
+        width: 40,
+        height: 40,
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(100),
+          color: AppColors.grey60,
+        ),
+        child: const Padding(
+          padding: EdgeInsets.all(3),
+          child: CircleAvatar(),
+        ),
+      ),
     );
   }
 }
