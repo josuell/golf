@@ -31,6 +31,7 @@ class _CustomTabViewState extends State<CustomTabView>
           padding: const EdgeInsets.all(8),
           child: Container(
             padding: const EdgeInsets.all(8),
+            height: 49,
             decoration: BoxDecoration(
                 borderRadius: BorderRadius.circular(16), color: AppColors.grey),
             child: TabBar(
