@@ -1,0 +1,38 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+
+class VideoThumbnail extends StatefulWidget {
+  final Image? thumbnail;
+  const VideoThumbnail({super.key, this.thumbnail});
+
+  @override
+  State<VideoThumbnail> createState() => _VideoThumbnailState();
+}
+
+class _VideoThumbnailState extends State<VideoThumbnail> {
+  @override
+  Widget build(BuildContext context) {
+    return GestureDetector(
+      child: Container(
+        width: 170,
+        height: 170,
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            widget.thumbnail ??
+                Image.asset(
+                  AppImageAssets.backgroundGif,
+                  fit: BoxFit.cover,
+                ),
+            const Icon(
+              Icons.play_arrow_rounded,
+              size: 92,
+              color: Colors.white,
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}

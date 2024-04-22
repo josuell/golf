@@ -334,5 +334,9 @@
   "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
   "@months": {
     "description": "Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre"
+  },
+  "importVideo": "Importer une vidéo",
+  "@importVideo": {
+    "description": "Importer une vidéo"
   }
 }

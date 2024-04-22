@@ -1,11 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/widget/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widget/divider/default_divider.dart';
+import 'package:inside_golf_mobile/app/widget/gallery/video/video_thumbnail.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 
 class ProgressionTab extends StatefulWidget {
@@ -32,7 +32,59 @@ class _ProgressionTabState extends State<ProgressionTab> {
               defaultContainer(const ScoreContainer()),
               defaultContainer(const ScoringGoal()),
               currentLevelSection(),
-              monthlyProgress()
+              monthlyProgress(),
+              defaultContainer(Column(
+                children: [
+                  Text(
+                    word!.momentSwing,
+                    style: theme!.titleSmall,
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceAround,
+                    children: [
+                      const VideoThumbnail(),
+                      GestureDetector(
+                        child: Container(
+                          width: 170,
+                          height: 170,
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              color: AppColors.blue80),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              const SizedBox(
+                                height: 66,
+                                width: 66,
+                                child: CircleAvatar(
+                                  backgroundColor: AppColors.green60,
+                                  child: Icon(
+                                    Icons.add,
+                                    color: AppColors.blue80,
+                                    size: 29,
+                                  ),
+                                ),
+                              ),
+                              Text(
+                                word!.importVideo,
+                                style: theme!.labelLarge!.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
+                  )
+                ],
+              )),
+              Container(
+                  margin: const EdgeInsets.symmetric(vertical: 25),
+                  child: const ShareWithFriendsButton())
             ]),
       ),
     );
