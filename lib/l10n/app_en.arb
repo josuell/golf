@@ -290,5 +290,45 @@
   "inviteFriends2": "et partager vos statistiques",
   "@inviteFriends2": {
     "description": "et partager vos statistiques"
+  },
+  "scores": "Mes notes",
+  "@scores": {
+    "description": "Mes notes"
+  },
+  "scoresDescription": "Vos notes par secteurs de jeu à ne pas manquer !",
+  "@scoresDescription": {
+    "description": "Vos notes par secteurs de jeu à ne pas manquer !"
+  },
+  "scoringGoal": "Mon objectif scoring",
+  "@scoringGoal": {
+    "description": "Mon objectif scoring"
+  },
+  "scoringGoalDescription": "Cliquer sur l'objectif que vous souhaitez jouer !",
+  "@scoringGoalDescription": {
+    "description": "Cliquer sur l'objectif que vous souhaitez jouer !"
+  },
+  "currentLevent": "Mon niveau de jeu actuel",
+  "@currentLevent": {
+    "description": "Mon niveau de jeu actuel"
+  },
+  "practice": "Practice",
+  "@practice": {
+    "description": "Practice"
+  },
+  "course": "Parcours",
+  "@course": {
+    "description": "Parcours"
+  },
+  "monthlyProgress": "Ma progression mensuelle",
+  "@monthlyProgress": {
+    "description": "Ma progression mensuelle"
+  },
+  "monthlyProgressDescription": "Bilan du niveau en HCP sur vos entrainements practice et parcours!",
+  "@monthlyProgressDescription": {
+    "description": "Bilan du niveau en HCP sur vos entrainements practice et parcours!"
+  },
+  "momentSwing": "Mon swing du moment à retenir (garder le bon mind-set)",
+  "@momentSwing": {
+    "description": "Mon swing du moment à retenir (garder le bon mind-set)"
   }
 }
