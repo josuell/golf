@@ -330,5 +330,9 @@
   "momentSwing": "Mon swing du moment à retenir (garder le bon mind-set)",
   "@momentSwing": {
     "description": "Mon swing du moment à retenir (garder le bon mind-set)"
+  },
+  "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
+  "@months": {
+    "description": "Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre"
   }
 }
