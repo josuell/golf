@@ -277,7 +277,7 @@ class _ProfilTabState extends State<ProfilTab> {
         child: SizedBox(
           // color: Colors.black,
           height: 43,
-          width: (totalItems * 30),
+          width: (totalItems * 40),
           // padding: const EdgeInsets.all(4),
           child: Stack(
             alignment: Alignment.center,
@@ -291,7 +291,7 @@ class _ProfilTabState extends State<ProfilTab> {
   Widget userAvatarWidget(int index) {
     // double offsetX = (index - totalItems ~/ 2) * 20.0;
     return Positioned(
-      left: index == 0 ? 0 : index * 25,
+      left: index == 0 ? 0 : index * 30,
       child: Container(
         width: 43,
         height: 43,
