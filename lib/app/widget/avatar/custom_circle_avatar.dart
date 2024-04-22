@@ -3,25 +3,38 @@ import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 
 class CustomCircleAvatar extends StatelessWidget {
-  const CustomCircleAvatar({super.key});
+  final Widget? image;
+  final double? width;
+  final double? height;
+  final Color? borderColor;
+  final EdgeInsetsGeometry? padding;
+  const CustomCircleAvatar(
+      {super.key,
+      this.image,
+      this.width,
+      this.height,
+      this.padding,
+      this.borderColor});
 
   @override
   Widget build(BuildContext context) {
     return Container(
-      width: 37,
-      height: 37,
+      width: width ?? 37,
+      height: height ?? 37,
+      padding: padding ?? const EdgeInsets.all(0),
       clipBehavior: Clip.antiAlias,
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(100),
         border: Border.all(
           width: 2,
-          color: AppColors.grey60,
+          color: borderColor ?? AppColors.grey60,
         ),
       ),
-      child: Image.asset(
-        AppImageAssets.background,
-        fit: BoxFit.cover,
-      ),
+      child: image ??
+          Image.asset(
+            AppImageAssets.background,
+            fit: BoxFit.fill,
+          ),
     );
   }
 }
