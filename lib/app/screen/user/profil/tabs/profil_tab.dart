@@ -25,7 +25,7 @@ class _ProfilTabState extends State<ProfilTab> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Padding(
-            padding: const EdgeInsets.all(8.0),
+            padding: const EdgeInsets.symmetric(horizontal: 12),
             child: Text(
               word.profil,
               style: textTheme.titleMedium,
@@ -57,52 +57,55 @@ class _ProfilTabState extends State<ProfilTab> {
                 ),
                 Positioned(
                   bottom: 0,
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "Thomas Dupond",
-                        style: textTheme.titleSmall,
-                      ),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      Text(
-                        "${word.membership} 12/05/2022",
-                        style: textTheme.labelMedium,
-                      )
-                    ],
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 12),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          "Thomas Dupond",
+                          style: textTheme.titleSmall,
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          "${word.membership} 12/05/2022",
+                          style: textTheme.labelLarge,
+                        )
+                      ],
+                    ),
                   ),
                 )
               ],
             ),
           ),
           Padding(
-            padding: const EdgeInsets.all(10),
+            padding: const EdgeInsets.all(12),
             child: Column(children: [
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Container(
-                    margin: const EdgeInsets.only(right: 20),
-                    child: Column(
-                      children: [
-                        Text(
-                          "5",
-                          style: textTheme.titleSmall,
-                        ),
-                        Text(
-                          "HCP",
-                          style: textTheme.labelMedium,
-                        )
-                      ],
-                    ),
+                  const Spacer(),
+                  Column(
+                    children: [
+                      Text(
+                        "5",
+                        style: textTheme.titleSmall,
+                      ),
+                      Text(
+                        "HCP",
+                        style: textTheme.labelMedium,
+                      )
+                    ],
                   ),
+                  const Spacer(),
                   Container(
                     height: 40,
                     width: 1,
                     color: AppColors.grey20,
                   ),
+                  const Spacer(),
                   Container(
                     margin: const EdgeInsets.symmetric(horizontal: 20),
                     child: Column(
@@ -118,11 +121,13 @@ class _ProfilTabState extends State<ProfilTab> {
                       ],
                     ),
                   ),
+                  const Spacer(),
                   Container(
                     height: 40,
                     width: 1,
                     color: AppColors.grey20,
                   ),
+                  const Spacer(),
                   Container(
                     margin: const EdgeInsets.only(left: 20),
                     child: Column(
@@ -138,6 +143,7 @@ class _ProfilTabState extends State<ProfilTab> {
                       ],
                     ),
                   ),
+                  const Spacer()
                 ],
               ),
               Padding(
@@ -193,40 +199,36 @@ class _ProfilTabState extends State<ProfilTab> {
                         color: AppColors.blue,
                         borderRadius: BorderRadius.circular(16)),
                     child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                       children: [
+                        avatarsContainer(4),
                         Expanded(
-                            child: Container(
-                          height: 43,
-                          padding: const EdgeInsets.all(4),
-                          child: Stack(
-                            alignment: Alignment.centerLeft,
-                            children: List.generate(
-                                4, (index) => userAvatarWidget(index)),
-                          ),
-                        )),
-                        Container(
-                          height: double.maxFinite,
-                          width: 2,
-                          color: AppColors.blue80,
-                        ),
-                        Expanded(
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            crossAxisAlignment: CrossAxisAlignment.start,
+                          child: Row(
                             children: [
-                              Text(
-                                word.inviteFriends,
-                                style: textTheme.titleSmall!
-                                    .copyWith(fontSize: 18),
+                              Container(
+                                height: double.maxFinite,
+                                width: 2,
+                                color: AppColors.blue80,
                               ),
-                              Text(
-                                word.inviteFriends2,
-                                style: textTheme.labelLarge,
-                              )
+                              const Spacer(),
+                              Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    word.inviteFriends,
+                                    style: textTheme.titleSmall!
+                                        .copyWith(fontSize: 18),
+                                  ),
+                                  Text(
+                                    word.inviteFriends2,
+                                    style: textTheme.labelLarge,
+                                  )
+                                ],
+                              ),
+                              const Spacer(),
                             ],
                           ),
-                        )
+                        ),
                       ],
                     ),
                   ),
@@ -269,20 +271,40 @@ class _ProfilTabState extends State<ProfilTab> {
     );
   }
 
+  Widget avatarsContainer(int totalItems) {
+    return Expanded(
+      child: Center(
+        child: SizedBox(
+          // color: Colors.black,
+          height: 43,
+          width: (totalItems * 30),
+          // padding: const EdgeInsets.all(4),
+          child: Stack(
+            alignment: Alignment.center,
+            children: List.generate(4, (index) => userAvatarWidget(index)),
+          ),
+        ),
+      ),
+    );
+  }
+
   Widget userAvatarWidget(int index) {
+    // double offsetX = (index - totalItems ~/ 2) * 20.0;
     return Positioned(
-      left: index == 0 ? 0 : index * 20,
+      left: index == 0 ? 0 : index * 25,
       child: Container(
-        width: 40,
-        height: 40,
+        width: 43,
+        height: 43,
         decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(100),
-          color: AppColors.grey60,
-        ),
-        child: const Padding(
-          padding: EdgeInsets.all(3),
-          child: CircleAvatar(),
-        ),
+            borderRadius: BorderRadius.circular(100), color: AppColors.blue),
+        child: Padding(
+            padding: const EdgeInsets.all(3),
+            child: CustomCircleAvatar(
+              image: Image.asset(
+                AppImageAssets.photo,
+                fit: BoxFit.cover,
+              ),
+            )),
       ),
     );
   }
