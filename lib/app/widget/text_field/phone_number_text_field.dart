@@ -10,9 +10,14 @@ import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
   final void Function(String value) onValueChanged;
-  final String? Function(String? value) validator;
+  final String? Function(String? value)? validator;
+  final void Function(CountryCode)? onCountryCodeChange;
+
   const PhoneNumberTextField(
-      {super.key, required this.onValueChanged, required this.validator});
+      {super.key,
+      required this.onValueChanged,
+      this.validator,
+      required this.onCountryCodeChange});
 
   @override
   State<PhoneNumberTextField> createState() => _PhoneNumberTextFieldState();
@@ -57,30 +62,27 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
               child: Container(
                 height: 48,
                 decoration: BoxDecoration(
-                  border: Border.all(
-                    color: AppColors.grey,
-                    width: 0.8,
-                  ),
+                  border: Border.all(color: AppColors.grey, width: 0.8),
                   borderRadius: BorderRadius.circular(16),
                   color: Colors.white,
                 ),
-                child: const Padding(
-                  padding: EdgeInsets.only(left: 16, right: 10),
+                child: Padding(
+                  padding: const EdgeInsets.only(left: 16, right: 10),
                   child: Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
-                      Icon(
+                      const Icon(
                         FontAwesomeIcons.chevronDown,
                         size: 16,
                         color: AppColors.blue80,
                       ),
                       CountryCodePicker(
-                        onChanged: print,
+                        onChanged: widget.onCountryCodeChange,
                         initialSelection: 'FR',
                         flagWidth: 35,
                         showCountryOnly: false,
                         alignLeft: false,
-                        padding: EdgeInsets.all(0),
+                        padding: const EdgeInsets.all(0),
                       ),
                     ],
                   ),

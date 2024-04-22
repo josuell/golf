@@ -34,6 +34,7 @@ class _SignupScreenState extends State<SignupScreen> {
   TextEditingController firstNameControllerTxt = TextEditingController();
   TextEditingController lastnameControllerTxt = TextEditingController();
   TextEditingController phonControllerTxt = TextEditingController();
+  String countryCode = '';
   TextEditingController passwordControllerTxt = TextEditingController();
   TextEditingController confirmPasswordControllerTxt = TextEditingController();
   bool passwordNotSimilar = false;
@@ -78,20 +79,28 @@ class _SignupScreenState extends State<SignupScreen> {
   Widget signupForm(AppLocalizations word, TextTheme textTheme) {
     AuthProvider authProvider =
         Provider.of<AuthProvider>(context, listen: false);
+    bool fieldHasError = true;
 
     register() async {
-      try {
-        setState(() => isLoading = true);
-        await authProvider.register(context, {
-          'email': emailControllerTxt.text,
-          'password': passwordControllerTxt.text,
-          'firstname': firstNameControllerTxt.text,
-          'lastname': lastnameControllerTxt.text,
-          'phone': phonControllerTxt.text,
-          'birthdate': dateInputController.text
-        });
-      } finally {
-        setState(() => isLoading = false);
+      if (_formKey.currentState!.validate()) {
+        if (fieldHasError) {
+          return;
+        }
+        try {
+          setState(() => isLoading = true);
+          await authProvider.register(context, {
+            'email': emailControllerTxt.text,
+            'password': passwordControllerTxt.text,
+            'firstname': firstNameControllerTxt.text,
+            'lastname': lastnameControllerTxt.text,
+            'phone': phonControllerTxt.text,
+            'birthdate': dateInputController.text
+          });
+        } finally {
+          setState(() => isLoading = false);
+          Navigator.of(context).pop();
+          showQuestionDialog(word);
+        }
       }
     }
 
@@ -118,13 +127,15 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       validator: (value) {
                         if (value!.isEmpty) {
-                          // return {
-                          //   InputFormType.error: word.caseEmptyError,
-                          // };
+                          setState(() => fieldHasError = true);
+                          return {
+                            InputFormType.error: word.caseEmptyError,
+                          };
                         } else {
-                          // return {
-                          //   InputFormType.normal: "",
-                          // };
+                          setState(() => fieldHasError = false);
+                          return {
+                            InputFormType.normal: "",
+                          };
                         }
                       },
                     ),
@@ -143,11 +154,13 @@ class _SignupScreenState extends State<SignupScreen> {
                       },
                       validator: (value) {
                         if (value!.isEmpty) {
-                          // return {
-                          //   InputFormType.error: word.caseEmptyError,
-                          // };
+                          setState(() => fieldHasError = true);
+                          return {
+                            InputFormType.error: word.caseEmptyError,
+                          };
                         } else {
-                          // return {InputFormType.normal: ""};
+                          setState(() => fieldHasError = false);
+                          return {InputFormType.normal: ""};
                         }
                       },
                     ),
@@ -182,13 +195,15 @@ class _SignupScreenState extends State<SignupScreen> {
                   },
                   validator: (value) {
                     if (value!.isEmpty) {
-                      // return {
-                      //   InputFormType.error: word.caseEmptyError,
-                      // };
+                      setState(() => fieldHasError = true);
+                      return {
+                        InputFormType.error: word.caseEmptyError,
+                      };
                     } else {
-                      // return {
-                      //   InputFormType.normal: "",
-                      // };
+                      setState(() => fieldHasError = false);
+                      return {
+                        InputFormType.normal: "",
+                      };
                     }
                   },
                 ),
@@ -207,17 +222,20 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
                 validator: (value) {
                   if (value!.isEmpty) {
-                    // return {
-                    //   InputFormType.error: word.caseEmptyError,
-                    // };
+                    setState(() => fieldHasError = true);
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (!EmailValidator.validate(value)) {
-                    // return {
-                    //   InputFormType.error: word.emailInvalid,
-                    // };
+                    setState(() => fieldHasError = true);
+                    return {
+                      InputFormType.error: word.emailInvalid,
+                    };
                   } else {
-                    // return {
-                    //   InputFormType.normal: "",
-                    // };
+                    setState(() => fieldHasError = false);
+                    return {
+                      InputFormType.normal: "",
+                    };
                   }
                 },
               ),
@@ -227,15 +245,12 @@ class _SignupScreenState extends State<SignupScreen> {
               PhoneNumberTextField(
                 onValueChanged: (value) {
                   setState(() {
-                    phonControllerTxt.text = value;
+                    phonControllerTxt.text = countryCode + value;
                   });
                 },
-                validator: (value) {
-                  // if (value!.isEmpty) {
-                  //   return word.caseEmptyError;
-                  // } else {
-                  //   return '';
-                  // }
+                onCountryCodeChange: (value) {
+                  setState(() => countryCode = value as String);
+
                 },
               ),
               const SizedBox(
@@ -253,17 +268,20 @@ class _SignupScreenState extends State<SignupScreen> {
                 },
                 validator: (value) {
                   if (value!.isEmpty) {
-                    // return {
-                    //   InputFormType.error: word.caseEmptyError,
-                    // };
+                    setState(() => fieldHasError = true);
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (value.length < 8) {
-                    // return {
-                    //   InputFormType.warning: word.lowPasswordSecurity,
-                    // };
+                    setState(() => fieldHasError = true);
+                    return {
+                      InputFormType.warning: word.lowPasswordSecurity,
+                    };
                   } else {
-                    // return {
-                    //   InputFormType.normal: '',
-                    // };
+                    setState(() => fieldHasError = false);
+                    return {
+                      InputFormType.normal: '',
+                    };
                   }
                 },
               ),
@@ -286,19 +304,22 @@ class _SignupScreenState extends State<SignupScreen> {
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    // return {
-                    //   InputFormType.error: word.caseEmptyError,
-                    // };
+                    setState(() => fieldHasError = true);
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
                   } else if (passwordControllerTxt.text != value) {
-                    // return {
-                    //   InputFormType.error: word.passwordNotMatch,
-                    // };
+                    setState(() => fieldHasError = true);
+                    return {
+                      InputFormType.error: word.passwordNotMatch,
+                    };
                   } else if (value != confirmPasswordControllerTxt.text) {
-                    // return {
-                    //   InputFormType.success: word.passwordMatch,
-                    // };
+                    setState(() => fieldHasError = false);
+                    return {
+                      InputFormType.success: word.passwordMatch,
+                    };
                   } else {
-                    // return {InputFormType.normal: ''};
+                    return {InputFormType.normal: ''};
                   }
                 },
               ),
@@ -309,11 +330,8 @@ class _SignupScreenState extends State<SignupScreen> {
                   text: word.registered,
                   backgroundColor: AppColors.green60,
                   onPressed: () async {
-                    if (_formKey.currentState!.validate()) {
-                      register();
-                      // Navigator.of(context).pop();
-                      // showQuestionDialog(word);
-                    }
+                    register();
+
                   }),
             ],
           ),

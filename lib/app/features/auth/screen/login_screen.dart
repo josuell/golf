@@ -63,8 +63,24 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget loginForm(AppLocalizations word, TextTheme textTheme) {
     AuthProvider authProvider =
         Provider.of<AuthProvider>(context, listen: false);
+    bool fieldHasError = false;
 
-    signIn() async {}
+    signIn() async {
+      if (_formKey.currentState!.validate()) {
+        if (fieldHasError) {
+          return;
+        }
+        try {
+          setState(() => isLoading = true);
+          await authProvider.login(context, {
+            'email': emailControllerTxt.text,
+            'password': passwordControllerTxt.text
+          });
+        } finally {
+          setState(() => isLoading = false);
+        }
+      }
+    }
 
     return SingleChildScrollView(
       child: Form(
@@ -84,15 +100,19 @@ class _LoginScreenState extends State<LoginScreen> {
                 },
                 validator: (value) {
                   if (value!.isEmpty) {
+                    setState(() => fieldHasError = true);
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
                   } else if (!EmailValidator.validate(value.trim())) {
+                    setState(() => fieldHasError = true);
                     return {
                       InputFormType.error: word.emailInvalid,
                     };
+                  } else {
+                    setState(() => fieldHasError = false);
+                    return {InputFormType.normal: ''};
                   }
-                  return null;
                 },
               ),
               const SizedBox(
@@ -108,16 +128,19 @@ class _LoginScreenState extends State<LoginScreen> {
                 },
                 validator: (value) {
                   if (value!.isEmpty) {
+                    setState(() => fieldHasError = true);
                     return {
                       InputFormType.error: word.caseEmptyError,
                     };
                   } else if (value.length < 8) {
+                    setState(() => fieldHasError = true);
                     return {
                       InputFormType.warning: word.fieldNotEnougthLength,
                     };
                   } else if (value.length >= 8) {
+                    setState(() => fieldHasError = false);
                     return {
-                      InputFormType.success: '',
+                      InputFormType.normal: '',
                     };
                   }
                   return null;
@@ -145,17 +168,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 text: word.validate,
                 backgroundColor: AppColors.green60,
                 onPressed: () async {
-                  if (_formKey.currentState!.validate()) {
-                    try {
-                      setState(() => isLoading = true);
-                      await authProvider.login(context, {
-                        'email': emailControllerTxt.text,
-                        'password': passwordControllerTxt.text
-                      });
-                    } finally {
-                      setState(() => isLoading = false);
-                    }
-                  }
+                  signIn();
                 },
               ),
             ],
