@@ -54,6 +54,8 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: selectionIndexes.length,
             itemBuilder: (context, sectorIndex) {
+              int index =
+                  int.parse(selectionIndexes.keys.elementAt(sectorIndex));
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(
@@ -63,10 +65,19 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
                           .elementAt(valueIndex)),
                   labelText: widget.gameSectorImprovement.values
                       .elementAt(sectorIndex),
+                  selectedValue: userProvider.gameSectorResponse.isNotEmpty
+                      ? widget.gameSectorImprovementValue[
+                          (userProvider.gameSectorResponse[index.toString()])
+                              .toString()]
+                      : null,
                   onChange: (dropIndex, value) {
                     setState(() {
-                      selectionIndexes.values.elementAt(sectorIndex) ==
-                          dropIndex;
+                      if (userProvider.gameSectorResponse.isNotEmpty) {
+                        selectionIndexes.clear();
+                        selectionIndexes
+                            .addAll(userProvider.gameSectorResponse);
+                      }
+                      selectionIndexes[index.toString()] = (dropIndex + 1);
                     });
                     userProvider.setGameSectorResponse(selectionIndexes);
                   },

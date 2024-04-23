@@ -88,10 +88,19 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                       (valueTimeIndex) => widget.trainingTimeValue.values
                           .elementAt(valueTimeIndex)),
                   labelText: widget.trainingDay.values.elementAt(index),
+                  selectedValue: userProvider.trainingTimeResponse.isNotEmpty
+                      ? widget.trainingTimeValue[
+                          (userProvider.trainingTimeResponse[index.toString()])
+                              .toString()]
+                      : null,
                   onChange: (dropIndex, value) {
                     setState(() {
-                      selectionIndexes.values.elementAt(trainingIndex) ==
-                          (dropIndex + 1);
+                      if (userProvider.trainingTimeResponse.isNotEmpty) {
+                        selectionIndexes.clear();
+                        selectionIndexes
+                            .addAll(userProvider.trainingTimeResponse);
+                      }
+                      selectionIndexes[index.toString()] = (dropIndex + 1);
                     });
                     userProvider.setTrainingTimeResponse(selectionIndexes);
                   },

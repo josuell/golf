@@ -78,8 +78,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                   .toList(),
               value: selectedValue!,
               onChanged: (value) {
-                print("Tonga ato");
-                // setState(() {
+                selectedValue = value;
                 for (var i = 0; i < widget.dropdownList.length; i++) {
                   if (widget.dropdownList[i] == value) {
                     setState(() {
@@ -87,8 +86,6 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                     });
                   }
                 }
-                // });
-                print("Tonga ato");
                 widget.onChange(selectedIndex, value!);
               },
               iconStyleData: const IconStyleData(

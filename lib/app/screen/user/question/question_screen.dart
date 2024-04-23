@@ -25,6 +25,7 @@ class QuestionScreen extends StatefulWidget {
 
 class _QuestionScreenState extends State<QuestionScreen> {
   int questionIndex = 0;
+  bool isValidate = false;
 
   @override
   Widget build(BuildContext context) {
@@ -58,10 +59,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
               text: questionIndex < ConstantValue.questionNumber
                   ? word.next
                   : word.send,
+              backgroundColor: nextButtonColorStatus(userProvider),
               onPressed: () {
                 setState(() {
                   if (questionIndex < (ConstantValue.questionNumber - 1)) {
-                    questionIndex++;
+                    nextButtonAction(userProvider);
                   } else {
                     Navigator.of(context).pop();
                   }
@@ -116,6 +118,52 @@ class _QuestionScreenState extends State<QuestionScreen> {
     });
   }
 
+  void nextButtonAction(UserProvider userProvider) {
+    if (questionIndex == 0) {
+      if (userProvider.objectifResponse > 1) {
+        questionIndex++;
+      }
+    } else if (questionIndex == 1) {
+      if (userProvider.trainingDayResponse.isNotEmpty) {
+        questionIndex++;
+      }
+    } else if (questionIndex == 4) {
+      if (userProvider.technicResponse.isNotEmpty &&
+          userProvider.tacticResponse.isNotEmpty &&
+          userProvider.mentalResponse.isNotEmpty) {
+        questionIndex++;
+      }
+    } else {
+      questionIndex++;
+    }
+  }
+
+  Color nextButtonColorStatus(UserProvider userProvider) {
+    if (questionIndex == 0) {
+      if (userProvider.objectifResponse > 1) {
+        return ColorsPallete.green60;
+      } else {
+        return ColorsPallete.grey60;
+      }
+    } else if (questionIndex == 1) {
+      if (userProvider.trainingDayResponse.isNotEmpty) {
+        return ColorsPallete.green60;
+      } else {
+        return ColorsPallete.grey60;
+      }
+    } else if (questionIndex == 4) {
+      if (userProvider.technicResponse.isNotEmpty &&
+          userProvider.tacticResponse.isNotEmpty &&
+          userProvider.mentalResponse.isNotEmpty) {
+        return ColorsPallete.green60;
+      } else {
+        return ColorsPallete.grey60;
+      }
+    } else {
+      return ColorsPallete.green60;
+    }
+  }
+
   Widget currentQuestion(
       UserProvider userProvider, QuestionModel questionModel) {
     List<Widget> questionListScreen = [
@@ -152,4 +200,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
 
     return questionListScreen[questionIndex];
   }
+
+  
+
 }

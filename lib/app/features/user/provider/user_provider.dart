@@ -95,7 +95,8 @@ class UserProvider with ChangeNotifier {
   }
 
   void setPhysicResponse(Map<String, int> response) {
-    physicResponse = response;
+    physicResponse.clear();
+    physicResponse.addAll(response);
     notifyListeners();
   }
 
