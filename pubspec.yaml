@@ -60,6 +60,7 @@ dependencies:
   firebase_messaging: any
   percent_indicator: ^4.2.3
   google_sign_in: ^6.2.1
+  decimal: ^2.3.3
 
 dev_dependencies:
   flutter_test:
