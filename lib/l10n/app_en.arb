@@ -79,9 +79,9 @@
     "@fieldNotEnougthLength" :{
         "description" : "This field must contain at least 8 characters."
     },
-    "caseEmptyError": "Ce champs ne doit pas être vide!",
+    "caseEmptyError": "Ce champ ne doit pas être vide!",
     "@caseEmptyError": {
-        "description": "Ce champs ne doit pas être vide!"
+        "description": "Ce champ ne doit pas être vide!"
     },
     "emailInvalid": "Email Invalid!",
     "@emailInvalid": {

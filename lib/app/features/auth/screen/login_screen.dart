@@ -48,6 +48,7 @@ class _LoginScreenState extends State<LoginScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(word.wantConnect, style: textTheme.titleSmall!),
+              const SizedBox(height: 8,),
               Text(word.connectInstruction, style: textTheme.displayLarge!),
               loginForm(word, textTheme),
               const SizedBox(

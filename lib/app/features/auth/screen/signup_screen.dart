@@ -55,6 +55,7 @@ class _SignupScreenState extends State<SignupScreen> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(word.createMyAccount, style: textTheme.titleSmall!),
+                const SizedBox(height: 8,),
                 Text(word.createAccountInfo, style: textTheme.displayLarge!),
                 signupForm(word, textTheme),
                 const SizedBox(
