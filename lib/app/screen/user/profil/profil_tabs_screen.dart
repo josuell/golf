@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/profil_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
@@ -29,7 +30,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
         TabItem(
             text: word.subscriptionTabTitle,
             widget: const Center(
-              child: Text("CHILD"),
+              child: SubscriptionScreen(),
             ))
       ],
     )));
