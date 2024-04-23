@@ -68,5 +68,17 @@
   "updateInfo":"Modifer mes infos",
   "logout":"Me déconnecter",
   "inviteFriends":"Inviter vos amis !",
-  "inviteFriends2":"et partager vos statistiques"
+  "inviteFriends2":"et partager vos statistiques",
+  "scores":"Mes notes",
+  "scoresDescription":"Vos notes par secteurs de jeu à ne pas manquer !",
+  "scoringGoal":"Mon objectif scoring",
+  "scoringGoalDescription":"Cliquer sur l'objectif que vous souhaitez jouer !",
+  "currentLevent":"Mon niveau de jeu actuel",
+  "practice":"Practice",
+  "course":"Parcours",
+  "monthlyProgress":"Ma progression mensuelle",
+  "monthlyProgressDescription":"Bilan du niveau en HCP sur vos entrainements practice et parcours!",
+  "momentSwing":"Mon swing du moment à retenir (garder le bon mind-set)",
+  "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
+  "importVideo":"Importer une vidéo"
 }

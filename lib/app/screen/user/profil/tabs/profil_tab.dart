@@ -7,6 +7,7 @@ import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widget/button/icon_text_button.dart';
+import 'package:inside_golf_mobile/app/widget/button/share_friends_button.dart';
 
 class ProfilTab extends StatefulWidget {
   const ProfilTab({super.key});
@@ -189,51 +190,9 @@ class _ProfilTabState extends State<ProfilTab> {
                   backgroundColor: AppColors.blue80,
                 ),
               ),
-              Padding(
-                padding: const EdgeInsets.symmetric(vertical: 8),
-                child: GestureDetector(
-                  child: Container(
-                    padding: const EdgeInsets.all(8),
-                    height: 59,
-                    decoration: BoxDecoration(
-                        color: AppColors.blue,
-                        borderRadius: BorderRadius.circular(16)),
-                    child: Row(
-                      children: [
-                        avatarsContainer(4),
-                        Expanded(
-                          child: Row(
-                            children: [
-                              Container(
-                                height: double.maxFinite,
-                                width: 2,
-                                color: AppColors.blue80,
-                              ),
-                              const Spacer(),
-                              Column(
-                                mainAxisAlignment: MainAxisAlignment.center,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    word.inviteFriends,
-                                    style: textTheme.titleSmall!
-                                        .copyWith(fontSize: 18),
-                                  ),
-                                  Text(
-                                    word.inviteFriends2,
-                                    style: textTheme.labelLarge,
-                                  )
-                                ],
-                              ),
-                              const Spacer(),
-                            ],
-                          ),
-                        ),
-                      ],
-                    ),
-                  ),
-                ),
-              )
+              const Padding(
+                  padding: EdgeInsets.symmetric(vertical: 8),
+                  child: ShareWithFriendsButton())
             ]),
           ),
         ],
@@ -267,44 +226,6 @@ class _ProfilTabState extends State<ProfilTab> {
             height: 1,
           )
         ],
-      ),
-    );
-  }
-
-  Widget avatarsContainer(int totalItems) {
-    return Expanded(
-      child: Center(
-        child: SizedBox(
-          // color: Colors.black,
-          height: 43,
-          width: (totalItems * 40),
-          // padding: const EdgeInsets.all(4),
-          child: Stack(
-            alignment: Alignment.center,
-            children: List.generate(4, (index) => userAvatarWidget(index)),
-          ),
-        ),
-      ),
-    );
-  }
-
-  Widget userAvatarWidget(int index) {
-    // double offsetX = (index - totalItems ~/ 2) * 20.0;
-    return Positioned(
-      left: index == 0 ? 0 : index * 30,
-      child: Container(
-        width: 43,
-        height: 43,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(100), color: AppColors.blue),
-        child: Padding(
-            padding: const EdgeInsets.all(3),
-            child: CustomCircleAvatar(
-              image: Image.asset(
-                AppImageAssets.photo,
-                fit: BoxFit.cover,
-              ),
-            )),
       ),
     );
   }
