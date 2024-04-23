@@ -53,7 +53,9 @@ class _CustomTabViewState extends State<CustomTabView>
                 labelColor: ColorsPallete.green60,
                 labelStyle: textTheme.labelSmall!
                     .copyWith(color: ColorsPallete.green60),
-                tabs: widget.items.map((item) => Text(item.text)).toList()),
+                tabs: widget.items
+                    .map((item) => Text(item.text.toUpperCase()))
+                    .toList()),
           ),
         ),
         const SizedBox(
