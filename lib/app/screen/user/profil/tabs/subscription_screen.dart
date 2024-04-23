@@ -1,0 +1,199 @@
+import 'package:decimal/decimal.dart';
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/models/profil/subscription_model.dart';
+import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
+import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+
+class SubscriptionScreen extends StatefulWidget {
+  const SubscriptionScreen({super.key});
+
+  @override
+  State<SubscriptionScreen> createState() => _SubscriptionScreenState();
+}
+
+class _SubscriptionScreenState extends State<SubscriptionScreen> {
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return CustomTabView(items: [
+      TabItem(
+          text: word.subscriptionSliver,
+          widget: subscriptionTab(Subscription.defaultSubscriptions[0])),
+      TabItem(
+          text: word.subscriptionPremium,
+          widget: subscriptionTab(Subscription.defaultSubscriptions[1]))
+    ]);
+  }
+
+  Widget subscriptionTab(Subscription sub) {
+    return SingleChildScrollView(
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 20),
+        child: subscription(sub),
+      ),
+    );
+  }
+
+  Widget subscription(Subscription subscription) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme theme = Theme.of(context).textTheme;
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 12),
+      padding: const EdgeInsets.all(20),
+      decoration: BoxDecoration(
+          color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(18)),
+      child: Column(
+        children: [
+          Container(
+            padding: const EdgeInsets.all(12),
+            width: double.maxFinite,
+            decoration: BoxDecoration(
+                color: Colors.white,
+                border: Border.all(color: ColorsPallete.green60, width: 2),
+                borderRadius: BorderRadius.circular(16)),
+            child: Column(
+              children: [
+                Text(
+                  "${word.subscription} ${subscription.name}".toUpperCase(),
+                  style: theme.titleSmall!.copyWith(fontSize: 18),
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                Container(
+                  child: subscription.fixedPrice
+                      ? fixedPrice(subscription, theme)
+                      : multipleOffers(subscription, theme),
+                ),
+              ],
+            ),
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: List.generate(subscription.plans.length, (index) {
+              return planContainer(subscription.plans[index].list, theme);
+            }),
+          )
+        ],
+      ),
+    );
+  }
+
+  Widget fixedPrice(Subscription subscription, TextTheme theme) {
+    return Column(
+      children: [
+        Text(
+          "${subscription.crossedOutPrice}\$/mois",
+          style: theme.titleSmall!
+              .copyWith(fontSize: 18, decoration: TextDecoration.lineThrough),
+        ),
+        Text(
+          "${subscription.price}\$/mois",
+          style: theme.titleSmall!
+              .copyWith(fontSize: 18, color: ColorsPallete.red40),
+        ),
+        Text(
+          "soit ${subscription.price! * Decimal.parse("12")} pour 1 ans",
+          style: theme.labelSmall,
+        ),
+        Text(
+          "${subscription.promotionalOffer}",
+          style: theme.labelMedium!
+              .copyWith(color: ColorsPallete.red40, fontSize: 8),
+        ),
+        Text(
+          "${subscription.promotionalOfferDescription}",
+          style: theme.labelLarge!.copyWith(fontWeight: FontWeight.bold),
+        )
+      ],
+    );
+  }
+
+  Widget multipleOffers(Subscription subscription, TextTheme theme) {
+    Decimal? selectedValue;
+    return Column(
+      children: List.generate(subscription.offers!.length, (index) {
+        SubscriptionOffer offer = subscription.offers![index];
+        return RadioListTile(
+          value: offer.price,
+          groupValue: selectedValue,
+          onChanged: (value) {},
+          title: Column(
+            children: [
+              Text(
+                offer.title,
+                style: theme.titleSmall!.copyWith(fontSize: 16),
+              ),
+              Text(
+                offer.description,
+                style: theme.labelSmall,
+              )
+            ],
+          ),
+        );
+      }),
+    );
+  }
+
+  Widget planContainer(List<OfferPlan> list, TextTheme theme) {
+    return Container(
+      margin: const EdgeInsets.symmetric(vertical: 10),
+      child: Column(
+        children: [
+          Column(
+              mainAxisAlignment: MainAxisAlignment.start,
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: List.generate(list.length, (index) {
+                OfferPlan plan = list[index];
+                return Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Row(
+                      children: [
+                        Icon(
+                          plan.include ? Icons.check : Icons.close,
+                          size: 21,
+                          color: plan.include
+                              ? ColorsPallete.green60
+                              : ColorsPallete.red70,
+                        ),
+                        Text(
+                          "${plan.title} :",
+                          style: theme.labelMedium!.copyWith(
+                              fontWeight: FontWeight.bold, color: Colors.white),
+                        ),
+                      ],
+                    ),
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.end,
+                      children:
+                          List.generate(plan.descriptions.length, (index) {
+                        return Text(
+                          plan.descriptions[index],
+                          style: theme.labelSmall!.copyWith(
+                              fontWeight: FontWeight.bold, color: Colors.white),
+                        );
+                      }),
+                    )
+                  ],
+                );
+              })),
+          const SizedBox(
+            height: 10,
+          ),
+          const Divider(
+            height: 1,
+            color: Colors.white,
+          )
+        ],
+      ),
+    );
+  }
+}
