@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class IconTextButton extends StatelessWidget {
   final String text;
   final Color? backgroundColor;
   final Color? foregroundColor;
-  final bool? iconNearText;
+  final bool? isExpanded;
   final Widget icon;
   final void Function() onPressed;
   const IconTextButton({
@@ -16,7 +15,7 @@ class IconTextButton extends StatelessWidget {
     this.foregroundColor = Colors.white,
     required this.onPressed,
     required this.icon,
-    this.iconNearText,
+    this.isExpanded = true,
   });
 
   @override
@@ -33,19 +32,23 @@ class IconTextButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(25),
             ),
           ),
-          child: iconNearText == false
-              ? iconOnStartButton(context)
-              : iconNearTextRow(context)),
+          child: isExpanded!
+              ? buttonExpanded(context)
+              : buttonUnexpanded(context)),
     );
   }
 
-  Widget iconNearTextRow(BuildContext context) {
+  Widget buttonUnexpanded(BuildContext context) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 4),
-          child: icon,
+          padding: const EdgeInsets.symmetric(horizontal: 8),
+          child: SizedBox(
+            height: 24,
+            width: 24,
+            child: icon,
+          ),
         ),
         Text(
           text.toUpperCase(),
@@ -59,10 +62,10 @@ class IconTextButton extends StatelessWidget {
     );
   }
 
-  Widget iconOnStartButton(BuildContext context) {
+  Widget buttonExpanded(BuildContext context) {
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
-      mainAxisAlignment: MainAxisAlignment.spaceAround,
+      mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
         SizedBox(
           height: 24,
