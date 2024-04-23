@@ -258,5 +258,47 @@
     "send": "Envoyer",
     "@send": {
         "description": "Envoyer"
+    },
+    "atGolf": "Au Golf",
+    "@atGolf": {
+        "description": "Au Golf"
+    },
+    "inHouse": "À la maison",
+    "@inHouse": {
+        "description": "À la maison"
+    },
+    "technical": "Technique",
+    "@technical": {
+        "description": "Technique"
+    },
+    "physical": "Physique",
+    "@physical": {
+        "description": "Physique"
+    },
+    "tactical": "Tactique",
+    "@tactical": {
+        "description": "Tactique"
+    },
+    "mental": "Mental",
+    "@mental": {
+        "description": "Mental"
+    },
+    "improvementPhysicDescription": "Quantifier vos qualités physique entre {firstInterval} et {lastInterval}",
+    "@improvementPhysicDescription": {
+        "description": "Quantifier vos qualités physique",
+        "placeholders" : {
+            "firstInterval" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "lastInterval" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "improvementPhysicDescriptionExp": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis",
+    "@improvementPhysicDescriptionExp": {
+        "description": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis"
     }
 }

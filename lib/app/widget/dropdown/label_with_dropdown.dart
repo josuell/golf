@@ -7,13 +7,15 @@ class LabelWithDropdown extends StatefulWidget {
   final String? labelText;
   final String? preffixText;
   final List<String> dropdownList;
-  final void Function(String?) onCallback;
+  final void Function(int index, String value) onChange;
+  final String? selectedValue;
   const LabelWithDropdown({
     super.key,
     this.labelText = "",
     required this.dropdownList,
-    required this.onCallback,
+    required this.onChange,
     this.preffixText = "",
+    this.selectedValue,
   });
 
   @override
@@ -22,12 +24,17 @@ class LabelWithDropdown extends StatefulWidget {
 
 class _LabelWithDropdownState extends State<LabelWithDropdown> {
   final List<DropdownMenuItem<String>> dropdownItems = [];
-  String selectedValue = "";
+  String? selectedValue;
+  int selectedIndex = 0;
 
   @override
   void initState() {
     super.initState();
-    selectedValue = widget.dropdownList[0];
+    if (widget.selectedValue != null) {
+      selectedValue = widget.selectedValue!;
+    } else {
+      selectedValue = widget.dropdownList[0];
+    }
   }
 
   @override
@@ -48,10 +55,15 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
         ),
         Expanded(
           child: DropdownButtonHideUnderline(
-            child: DropdownButton2<String>(
+            child: DropdownButtonFormField2<String>(
               isExpanded: true,
+              decoration: const InputDecoration(
+                  border: InputBorder.none, contentPadding: EdgeInsets.all(0)),
               items: widget.dropdownList
-                  .map((e) => DropdownMenuItem<String>(
+                  .map((
+                    e,
+                  ) =>
+                      DropdownMenuItem<String>(
                         value: e,
                         child: Center(
                           child: Text(
@@ -64,12 +76,20 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                         ),
                       ))
                   .toList(),
-              value: selectedValue,
+              value: selectedValue!,
               onChanged: (value) {
-                setState(() {
-                  selectedValue = value!;
-                });
-                widget.onCallback(value);
+                print("Tonga ato");
+                // setState(() {
+                for (var i = 0; i < widget.dropdownList.length; i++) {
+                  if (widget.dropdownList[i] == value) {
+                    setState(() {
+                      selectedIndex = i;
+                    });
+                  }
+                }
+                // });
+                print("Tonga ato");
+                widget.onChange(selectedIndex, value!);
               },
               iconStyleData: const IconStyleData(
                 icon: Icon(

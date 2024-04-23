@@ -13,6 +13,7 @@ class TrainingHomeScreen extends StatefulWidget {
 }
 
 class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
+  bool isQuestionOnScreen = false;
   @override
   Widget build(BuildContext context) {
     return Consumer<UserProvider>(builder: (context, userProvider, _) {
@@ -30,7 +31,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(UserProvider userProvider) {
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (userProvider.questionModel != null) {
+      if (userProvider.questionModel != null && !isQuestionOnScreen) {
+        isQuestionOnScreen = true;
         showDialog(
           context: context,
           barrierDismissible: true,

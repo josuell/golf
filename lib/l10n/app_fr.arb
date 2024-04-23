@@ -60,5 +60,13 @@
     "searchYourProgram": "Trouve ton programme / ta séance",
     "next": "Suivant",
     "previous": "Précèdent",
-    "send": "Envoyer"
+    "send": "Envoyer",
+    "atGolf": "Au Golf",
+    "inHouse": "À la maison",
+    "technical": "Technique",
+    "physical": "Physique",
+    "tactical": "Tactique",
+    "mental": "Mental",
+    "improvementPhysicDescription": "Quantifier vos qualités physique entre {firstInterval} et {lastInterval}",
+    "improvementPhysicDescriptionExp": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis"
 }

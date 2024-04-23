@@ -14,11 +14,11 @@ class QuestionParametersModel {
   });
 
   QuestionParametersModel.fromJson(Map<String, dynamic> json) {
-    section1 = ParametersModel.fromJson(json['1']);
-    section2 = ParametersModel.fromJson(json['2']);
-    section3 = ParametersModel.fromJson(json['3']);
-    section4 = ParametersModel.fromJson(json['4']);
-    section5 = ParametersModel.fromJson(json['5']);
+    section1 = ParametersModel.fromJson(json['section1']);
+    section2 = ParametersModel.fromJson(json['section2']);
+    section3 = ParametersModel.fromJson(json['section3']);
+    section4 = ParametersModel.fromJson(json['section4']);
+    section5 = ParametersModel.fromJson(json['section5']);
   }
 }
 

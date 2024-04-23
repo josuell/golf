@@ -3,13 +3,13 @@ import 'package:inside_golf_mobile/app/models/question/question_parameters_model
 class QuestionModel {
   Map<String, dynamic>? objectives;
   List<double>? hcp;
-  Map<String, dynamic>? trainingTime;
+  Map<String, dynamic>? trainingDay;
   Map<String, dynamic>? trainingTimeValue;
   Map<String, dynamic>? gameSectorImprovement;
   Map<String, dynamic>? gameSectorImprovementValue;
   Map<String, dynamic>? improvementTechnic;
   Map<String, dynamic>? improvementPhysic;
-  List<double>? improvementPhysicValue;
+  List<int>? improvementPhysicValue;
   Map<String, dynamic>? improvementTactic;
   Map<String, dynamic>? improvementMental;
   QuestionParametersModel? questionParameters;
@@ -18,7 +18,7 @@ class QuestionModel {
   QuestionModel(
       {this.objectives,
       this.hcp,
-      this.trainingTime,
+      this.trainingDay,
       this.trainingTimeValue,
       this.gameSectorImprovement,
       this.gameSectorImprovementValue,
@@ -37,7 +37,7 @@ class QuestionModel {
         hcp!.add(value);
       });
     }
-    trainingTime = json['trainingTime'];
+    trainingDay = json['trainingTime'];
     trainingTimeValue = json['trainingTimeValue'];
     gameSectorImprovement = json['gameSectorImprovement'];
     gameSectorImprovementValue = json['gameSectorImprovementValue'];
@@ -46,13 +46,14 @@ class QuestionModel {
     if (json['improvementPhysicValue'] != null) {
       improvementPhysicValue = [];
       json['improvementPhysicValue'].forEach((v) {
-        double value = double.parse(v.toString());
+        int value = int.parse(v.toString());
         improvementPhysicValue!.add(value);
       });
     }
     improvementTactic = json['improvementTactic'];
     improvementMental = json['improvementMental'];
-    questionParameters = json['questionParameters'];
+    questionParameters =
+        QuestionParametersModel.fromJson(json['questionParameters']);
     isAnsweredQuestion = json['isAnsweredQuestion'] ?? false;
   }
 }

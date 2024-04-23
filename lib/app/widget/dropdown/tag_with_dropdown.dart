@@ -2,36 +2,36 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/widget/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widget/tag/selection_tag.dart';
 
-class TagWithDropdown extends StatefulWidget {
+class TagWithDropdown extends StatelessWidget {
   final List<String> dropdownList;
   final String tagText;
   final String? preffixText;
+  final String? selectedValue;
+  final void Function(int index, String value) onCallback;
   const TagWithDropdown({
     super.key,
     required this.dropdownList,
     required this.tagText,
     this.preffixText = "",
+    required this.onCallback,
+    this.selectedValue,
   });
 
-  @override
-  State<TagWithDropdown> createState() => _TagWithDropdownState();
-}
-
-class _TagWithDropdownState extends State<TagWithDropdown> {
   @override
   Widget build(BuildContext context) {
     return Row(
       children: [
-        Expanded(child: SelectionTag(text: widget.tagText)),
+        Expanded(child: SelectionTag(text: tagText)),
         const SizedBox(
           width: 10,
         ),
         Expanded(
           child: LabelWithDropdown(
-              dropdownList: widget.dropdownList,
-              preffixText: widget.preffixText,
-              onCallback: (value) {
-                print(value);
+              dropdownList: dropdownList,
+              preffixText: preffixText,
+              selectedValue: selectedValue,
+              onChange: (index, value) {
+                onCallback(index, value);
               }),
         ),
       ],

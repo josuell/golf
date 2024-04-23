@@ -1,13 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widget/dropdown/label_with_dropdown.dart';
+import 'package:inside_golf_mobile/core/theme/app_pallete.dart';
+import 'package:provider/provider.dart';
 
 class ThirdQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> trainingTimeValue;
+  final Map<String, dynamic> trainingDay;
+  final List<String> trainingTimeResponse;
   const ThirdQuestionForm({
     super.key,
     required this.question,
     required this.trainingTimeValue,
+    required this.trainingDay,
+    required this.trainingTimeResponse,
   });
 
   @override
@@ -15,74 +23,120 @@ class ThirdQuestionForm extends StatefulWidget {
 }
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
-  int? selectionIndex;
+  Map<String, int> selectionIndexes = {};
+  Map<String, int> selectionHomeIndex = {};
+
+  @override
+  void initState() {
+    super.initState();
+    initDaySelected();
+  }
+
+  void initDaySelected() {
+    for (var element in widget.trainingTimeResponse) {
+      selectionIndexes.addAll({
+        element: 1,
+      });
+    }
+    for (var element in widget.trainingTimeResponse) {
+      selectionHomeIndex.addAll({
+        element: 1,
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        Text(
-          widget.question,
-          style: textTheme.displayMedium!.copyWith(
-            fontWeight: FontWeight.bold,
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+      return Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            widget.question,
+            textAlign: TextAlign.center,
+            style: textTheme.displayMedium!.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        ListView(
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          children: [
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Lundi",
-              onCallback: (value) {},
+          const SizedBox(
+            height: 20,
+          ),
+          Text(
+            word.atGolf,
+            style: textTheme.displayMedium!.copyWith(
+              color: AppPallete.green50,
+              fontWeight: FontWeight.bold,
             ),
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Mardi",
-              onCallback: (value) {},
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          ListView.builder(
+            shrinkWrap: true,
+            itemCount: selectionIndexes.length,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, trainingIndex) {
+              int index =
+                  int.parse(selectionIndexes.keys.elementAt(trainingIndex));
+              return Container(
+                margin: const EdgeInsets.only(bottom: 16),
+                child: LabelWithDropdown(
+                  dropdownList: List.generate(
+                      widget.trainingTimeValue.length,
+                      (valueTimeIndex) => widget.trainingTimeValue.values
+                          .elementAt(valueTimeIndex)),
+                  labelText: widget.trainingDay.values.elementAt(index),
+                  onChange: (dropIndex, value) {
+                    setState(() {
+                      selectionIndexes.values.elementAt(trainingIndex) ==
+                          (dropIndex + 1);
+                    });
+                    userProvider.setTrainingTimeResponse(selectionIndexes);
+                  },
+                ),
+              );
+            },
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          Text(
+            word.inHouse,
+            style: textTheme.displayMedium!.copyWith(
+              color: AppPallete.green50,
+              fontWeight: FontWeight.bold,
             ),
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Mercredi",
-              onCallback: (value) {},
-            ),
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Jeudi",
-              onCallback: (value) {},
-            ),
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Vendredi",
-              onCallback: (value) {},
-            ),
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Dimanche",
-              onCallback: (value) {},
-            ),
-            LabelWithDropdown(
-              dropdownList: List.generate(widget.trainingTimeValue.length,
-                  (index) => widget.trainingTimeValue.values.elementAt(index)),
-              labelText: "Lundi",
-              onCallback: (value) {},
-            ),
-          ],
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-      ],
-    );
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+          LabelWithDropdown(
+            dropdownList: List.generate(widget.trainingTimeValue.length,
+                (index) => widget.trainingTimeValue.values.elementAt(index)),
+            selectedValue: userProvider.trainingTimeHomeResponse["8"] != null
+                ? widget.trainingTimeValue.values
+                    .elementAt(userProvider.trainingTimeHomeResponse["8"]!)
+                : null,
+            onChange: (dropIndex, value) {
+              setState(() {
+                if (selectionHomeIndex.containsKey("8")) {
+                  selectionHomeIndex["8"] == (dropIndex);
+                } else {
+                  selectionHomeIndex.addAll({
+                    "8": (dropIndex),
+                  });
+                }
+              });
+              userProvider.setTrainingTimeHomeResponse(selectionHomeIndex);
+            },
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+        ],
+      );
+    });
   }
 }

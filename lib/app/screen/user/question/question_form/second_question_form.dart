@@ -1,13 +1,15 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/widget/tag/selection_tag.dart';
+import 'package:provider/provider.dart';
 
 class SecondQuestionForm extends StatefulWidget {
   final String question;
-  final Map<String, dynamic> trainingTime;
+  final Map<String, dynamic> trainingDayTime;
   const SecondQuestionForm({
     super.key,
     required this.question,
-    required this.trainingTime,
+    required this.trainingDayTime,
   });
 
   @override
@@ -15,42 +17,47 @@ class SecondQuestionForm extends StatefulWidget {
 }
 
 class _SecondQuestionFormState extends State<SecondQuestionForm> {
-  int? selectionIndex;
+  bool isValidate = false;
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        Text(
-          widget.question,
-          style: textTheme.displayMedium!.copyWith(
-            fontWeight: FontWeight.bold,
+    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+      return Column(
+        children: [
+          Text(
+            widget.question,
+            textAlign: TextAlign.center,
+            style: textTheme.displayMedium!.copyWith(
+              fontWeight: FontWeight.bold,
+            ),
           ),
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        ListView.builder(
-          itemCount: widget.trainingTime.length,
-          shrinkWrap: true,
-          physics: const NeverScrollableScrollPhysics(),
-          itemBuilder: (context, index) {
-            return SelectionTag(
-              isSelected: selectionIndex == index,
-              onTap: () {
-                setState(() {
-                  selectionIndex = index;
-                });
-              },
-              text: widget.trainingTime.values.elementAt(index),
-            );
-          },
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-      ],
-    );
+          const SizedBox(
+            height: 20,
+          ),
+          ListView.builder(
+            itemCount: widget.trainingDayTime.length,
+            shrinkWrap: true,
+            physics: const NeverScrollableScrollPhysics(),
+            itemBuilder: (context, index) {
+              return Container(
+                margin: const EdgeInsets.only(bottom: 20),
+                child: SelectionTag(
+                  isSelected: userProvider.trainingDayResponse
+                      .contains(widget.trainingDayTime.keys.elementAt(index)),
+                  onTap: () {
+                    userProvider.setTrainingDayResponse((index + 1).toString());
+                  },
+                  text: widget.trainingDayTime.values.elementAt(index),
+                ),
+              );
+            },
+          ),
+          const SizedBox(
+            height: 20,
+          ),
+        ],
+      );
+    });
   }
 }
