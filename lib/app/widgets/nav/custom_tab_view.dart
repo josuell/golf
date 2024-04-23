@@ -28,7 +28,7 @@ class _CustomTabViewState extends State<CustomTabView>
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(8),
+          padding: const EdgeInsets.all(20),
           child: Container(
             padding: const EdgeInsets.all(8),
             height: 49,
