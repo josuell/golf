@@ -1,6 +1,8 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/widget/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class AuthProvider with ChangeNotifier {
@@ -10,6 +12,13 @@ class AuthProvider with ChangeNotifier {
   Future<void> register(BuildContext context, Map<String, String> user) async {
     try {
       await authService.signUpService(user);
+
+      // ignore: use_build_context_synchronously
+      await login(context, {
+        "email": user['email'].toString(),
+        "password": user['password'].toString(),
+      });
+
       notifyListeners();
     } catch (error) {
       if (error.toString() == "422") {
@@ -23,14 +32,20 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> login(BuildContext context, Map<String, String> user) async {
     try {
-      var response = await authService.login(user);
+      dynamic response = await authService.login(user);
+      await saveToken(response['token'], response['refresh_token']);
       print("response login: $response");
-      await saveToken(response.token, response.refresh_token);
-    } catch (error) {
-      if (error != null) {
-        errorMessage = "Verify email & password";
-      } else {
-        errorMessage = 'Unexpected error';
+    } on DioException catch (error) {
+      if (error.response?.data["code"] == 401) {
+        errorMessage = "Email or password incorrect.";
+        // ignore: use_build_context_synchronously
+        showDialog(
+          context: context,
+          builder: (_) => MessageDialog(
+            text: errorMessage,
+            dialogType: DialogType.error,
+          ),
+        );
       }
     }
   }

@@ -194,10 +194,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
                       const SizedBox(
                         width: 8,
                       ),
-                      Text(
-                        errorMessage,
-                        style: textTheme.displaySmall!.copyWith(
-                          color: TextFieldUtils.inputFormColor(inputFormType),
+                      Expanded(
+                        child: Text(
+                          errorMessage,
+                          style: textTheme.displaySmall!.copyWith(
+                            color: TextFieldUtils.inputFormColor(inputFormType),
+                          ),
                         ),
                       ),
                     ],
