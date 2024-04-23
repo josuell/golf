@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="gcm_defaultSenderId" translatable="false">769927311243</string>
+    <string name="google_api_key" translatable="false">AIzaSyAMC4e3YOfgNCqQ3C9diWFS9bmo5pzvnjg</string>
+    <string name="google_app_id" translatable="false">1:769927311243:android:7415d709b948ca47f0c98e</string>
+    <string name="google_crash_reporting_api_key" translatable="false">AIzaSyAMC4e3YOfgNCqQ3C9diWFS9bmo5pzvnjg</string>
+    <string name="google_storage_bucket" translatable="false">inside-golf-3c0a4.appspot.com</string>
+    <string name="project_id" translatable="false">inside-golf-3c0a4</string>
+</resources>
