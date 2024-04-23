@@ -1,22 +1,37 @@
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/features/auth/screen/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/theme.dart';
 import 'package:provider/provider.dart';
+// import 'package:inside_golf_mobile/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   await init();
-  runApp(MultiProvider(providers: [
-    ChangeNotifierProvider(
-      create: (context) => AuthProvider(),
-    )
-  ], child: const InsideGolfApp()));
+  await Firebase.initializeApp(
+      // options: DefaultFirebaseOptions.currentPlatform,
+      );
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => AuthProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => UserProvider(),
+        ),
+      ],
+      child: const InsideGolfApp(),
+    ),
+  );
 }
 
 class InsideGolfApp extends StatefulWidget {
@@ -57,7 +72,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         Locale('en'),
         Locale('fr'),
       ],
-      home: OnBoardingScreen(),
+      home: const OnBoardingScreen(),
     );
   }
 }

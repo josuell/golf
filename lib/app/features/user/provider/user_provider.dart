@@ -1,0 +1,110 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/user/service/user/user_service.dart';
+import 'package:inside_golf_mobile/app/models/question/question_model.dart';
+
+class UserProvider with ChangeNotifier {
+  QuestionModel? questionModel;
+  UserService userService = UserService();
+  bool isLoading = false;
+
+  int objectifResponse = -1;
+  double hcpResponse = 1;
+  List<String> trainingDayResponse = [];
+  Map<String, int> trainingTimeResponse = {};
+  Map<String, int> trainingTimeHomeResponse = {};
+  Map<String, int> gameSectorResponse = {};
+  List<int> technicResponse = [];
+  List<int> tacticResponse = [];
+  Map<String, int> physicResponse = {};
+  List<int> mentalResponse = [];
+
+  UserProvider() {
+    getQuestion();
+  }
+
+  void onLoading(bool isLoading) {
+    this.isLoading = isLoading;
+    notifyListeners();
+  }
+
+  Future<void> getQuestion() async {
+    try {
+      onLoading(true);
+      QuestionModel question = await userService.getQuestion();
+      questionModel = question;
+    } catch (e) {
+      throw Exception();
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  void setObjectifResponse(int response) {
+    objectifResponse = response;
+    notifyListeners();
+  }
+
+  void setHcpResponse(double response) {
+    hcpResponse = response;
+    notifyListeners();
+  }
+
+  void setTrainingDayResponse(String response) {
+    if (trainingDayResponse.contains(response)) {
+      trainingDayResponse.remove(response);
+    } else {
+      trainingDayResponse.add(response);
+    }
+    notifyListeners();
+  }
+
+  void setTrainingTimeResponse(Map<String, int> response) {
+    trainingTimeResponse.clear();
+    trainingTimeResponse.addAll(response);
+    notifyListeners();
+  }
+
+  void setTrainingTimeHomeResponse(Map<String, int> response) {
+    trainingTimeHomeResponse.clear();
+    trainingTimeHomeResponse.addAll(response);
+    notifyListeners();
+  }
+
+  void setGameSectorResponse(Map<String, int> response) {
+    gameSectorResponse.clear();
+    gameSectorResponse.addAll(response);
+    notifyListeners();
+  }
+
+  void setTechnicResponse(int response) {
+    if (technicResponse.contains(response)) {
+      technicResponse.remove(response);
+    } else {
+      technicResponse.add(response);
+    }
+    notifyListeners();
+  }
+
+  void setTacticResponse(int response) {
+    if (tacticResponse.contains(response)) {
+      tacticResponse.remove(response);
+    } else {
+      tacticResponse.add(response);
+    }
+    notifyListeners();
+  }
+
+  void setPhysicResponse(Map<String, int> response) {
+    physicResponse = response;
+    notifyListeners();
+  }
+
+  void setMentalResponse(int response) {
+    if (mentalResponse.contains(response)) {
+      mentalResponse.remove(response);
+    } else {
+      mentalResponse.add(response);
+    }
+    notifyListeners();
+  }
+}

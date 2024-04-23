@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 
-class ColorPallete {
+class ColorsPallete {
   static const Color green = Color(0xff6CFFCA);
   static const Color green10 = Color(0xff17F8A7);
   static const Color green20 = Color(0xff17E098);

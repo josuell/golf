@@ -38,8 +38,6 @@ dependencies:
   # The following adds the Cupertino Icons font to your application.
   # Use with the CupertinoIcons class for iOS style icons.
   cupertino_icons: ^1.0.2
-  flutter_bloc: ^8.1.5
-  equatable: ^2.0.5
   dio: ^5.4.2
   persistent_bottom_nav_bar_v2: ^5.2.0
   better_player: ^0.0.83
@@ -60,6 +58,7 @@ dependencies:
   flutter_local_notifications: ^17.0.1
   firebase_core: any
   firebase_messaging: any
+  percent_indicator: ^4.2.3
   google_sign_in: ^6.2.1
 
 dev_dependencies:
@@ -106,7 +105,6 @@ flutter:
         - asset: assets/fonts/RedHatDisplay-Regular.ttf
         - asset: assets/fonts/RedHatDisplay-Bold.ttf
           weight: 700
-
   #
   # For details regarding fonts from package dependencies,
   # see https://flutter.dev/custom-fonts/#from-packages
