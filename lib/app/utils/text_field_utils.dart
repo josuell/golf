@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TextFieldUtils {
   static RegExp passwordRegExp =
@@ -9,13 +9,13 @@ class TextFieldUtils {
   static Color inputFormColor(InputFormType type) {
     switch (type) {
       case InputFormType.error:
-        return AppColors.red40;
+        return ColorsPallete.red40;
       case InputFormType.warning:
-        return AppColors.orange60;
+        return ColorsPallete.orange60;
       case InputFormType.success:
-        return AppColors.green60;
+        return ColorsPallete.green60;
       case InputFormType.normal:
-        return AppColors.green60;
+        return ColorsPallete.green60;
     }
   }
 

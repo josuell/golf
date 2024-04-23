@@ -1,4 +1,4 @@
 class AuthEndPoint {
-  static String signup = 'http://54.37.227.218:5001/api/user/register';
-  static String signin = 'http://54.37.227.218:5001/api/login_check';
+  static String signup = '/user/register';
+  static String signin = '/login_check';
 }

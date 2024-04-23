@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
-import 'package:inside_golf_mobile/app/widget/dropdown/label_with_dropdown.dart';
-import 'package:inside_golf_mobile/core/theme/app_pallete.dart';
+import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
 
 class ThirdQuestionForm extends StatefulWidget {
@@ -66,7 +66,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           Text(
             word.atGolf,
             style: textTheme.displayMedium!.copyWith(
-              color: AppPallete.green50,
+              color: ColorsPallete.green50,
               fontWeight: FontWeight.bold,
             ),
           ),
@@ -105,7 +105,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           Text(
             word.inHouse,
             style: textTheme.displayMedium!.copyWith(
-              color: AppPallete.green50,
+              color: ColorsPallete.green50,
               fontWeight: FontWeight.bold,
             ),
           ),

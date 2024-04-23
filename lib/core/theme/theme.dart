@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class AppTheme {
   static final appTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
-      seedColor: AppColors.blue80,
+      seedColor: ColorsPallete.blue80,
       surfaceTint: Colors.white,
     ),
     useMaterial3: true,

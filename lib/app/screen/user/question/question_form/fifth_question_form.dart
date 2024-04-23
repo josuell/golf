@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
-import 'package:inside_golf_mobile/app/widget/dropdown/tag_with_dropdown.dart';
-import 'package:inside_golf_mobile/app/widget/tag/selection_tag.dart';
-import 'package:inside_golf_mobile/core/theme/app_pallete.dart';
+import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
+import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
 
 class FifthQuestionForm extends StatefulWidget {
@@ -120,7 +120,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     style: textTheme.displaySmall!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      color: AppPallete.grey80,
+                      color: ColorsPallete.grey80,
                     ),
                   ),
                   Text(
@@ -128,7 +128,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 8,
-                      color: AppPallete.grey70,
+                      color: ColorsPallete.grey70,
                     ),
                   ),
                 ],

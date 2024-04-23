@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
-import 'package:inside_golf_mobile/app/widget/dropdown/label_with_dropdown.dart';
+import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:provider/provider.dart';
 
 class FourthQuestionForm extends StatefulWidget {

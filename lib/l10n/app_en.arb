@@ -77,6 +77,7 @@
     },
     "fieldNotEnougthLength" : "This field must contain at least 8 characters.",
     "@fieldNotEnougthLength" :{
+
         "description" : "This field must contain at least 8 characters."
     },
     "caseEmptyError": "Ce champ ne doit pas être vide!",
@@ -304,5 +305,97 @@
     "improvementPhysicDescriptionExp": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis",
     "@improvementPhysicDescriptionExp": {
         "description": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis"
+    },
+    "membership": "Membre depuis",
+    "@membership": {
+        "description": "Membre depuis"
+    },
+    "favorites": "Mes favoris",
+    "@favorites": {
+        "description": "Mes favoris"
+    },
+    "age": "Age",
+    "@age": {
+        "description": "Age"
+    },
+    "city": "Ville",
+    "@city": {
+        "description": "Ville"
+    },
+    "country": "Pays",
+    "@country": {
+        "description": "Pays"
+    },
+    "email": "Email",
+    "@email": {
+        "description": "Email"
+    },
+    "subscription": "Abonnement",
+    "@subscription": {
+        "description": "Abonnement"
+    },
+    "updateInfo": "Modifer mes infos",
+    "@updateInfo": {
+        "description": "Modifier mes infos"
+    },
+    "logout": "Me déconnecter",
+    "@logout": {
+        "description": "Me déconnecter"
+    },
+    "inviteFriends": "Inviter vos amis !",
+    "@inviteFriends": {
+        "description": "Inviter vos amis !"
+    },
+    "inviteFriends2": "et partager vos statistiques",
+    "@inviteFriends2": {
+        "description": "et partager vos statistiques"
+    },
+    "scores": "Mes notes",
+    "@scores": {
+        "description": "Mes notes"
+    },
+    "scoresDescription": "Vos notes par secteurs de jeu à ne pas manquer !",
+    "@scoresDescription": {
+        "description": "Vos notes par secteurs de jeu à ne pas manquer !"
+    },
+    "scoringGoal": "Mon objectif scoring",
+    "@scoringGoal": {
+        "description": "Mon objectif scoring"
+    },
+    "scoringGoalDescription": "Cliquer sur l'objectif que vous souhaitez jouer !",
+    "@scoringGoalDescription": {
+        "description": "Cliquer sur l'objectif que vous souhaitez jouer !"
+    },
+    "currentLevent": "Mon niveau de jeu actuel",
+    "@currentLevent": {
+        "description": "Mon niveau de jeu actuel"
+    },
+    "practice": "Practice",
+    "@practice": {
+        "description": "Practice"
+    },
+    "course": "Parcours",
+    "@course": {
+        "description": "Parcours"
+    },
+    "monthlyProgress": "Ma progression mensuelle",
+    "@monthlyProgress": {
+        "description": "Ma progression mensuelle"
+    },
+    "monthlyProgressDescription": "Bilan du niveau en HCP sur vos entrainements practice et parcours!",
+    "@monthlyProgressDescription": {
+        "description": "Bilan du niveau en HCP sur vos entrainements practice et parcours!"
+    },
+    "momentSwing": "Mon swing du moment à retenir (garder le bon mind-set)",
+    "@momentSwing": {
+        "description": "Mon swing du moment à retenir (garder le bon mind-set)"
+    },
+    "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
+    "@months": {
+        "description": "Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre"
+    },
+    "importVideo": "Importer une vidéo",
+    "@importVideo": {
+        "description": "Importer une vidéo"
     }
 }

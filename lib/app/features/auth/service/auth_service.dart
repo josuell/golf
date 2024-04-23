@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:inside_golf_mobile/app/features/auth/models/user/token.dart';
+import 'package:inside_golf_mobile/app/models/user/token.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_end_point.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 

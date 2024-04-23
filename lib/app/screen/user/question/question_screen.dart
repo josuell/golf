@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/app_colors.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
@@ -9,7 +9,7 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_form/fourth
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/second_question_form.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/third_question_form.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
-import 'package:inside_golf_mobile/app/widget/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:provider/provider.dart';
 
 class QuestionScreen extends StatefulWidget {
@@ -76,7 +76,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
             width: MediaQuery.of(context).size.width,
             child: CustomTextButton(
               text: word.previous,
-              backgroundColor: AppColors.grey40,
+              backgroundColor: ColorsPallete.grey40,
               onPressed: () {
                 setState(() {
                   if (questionIndex > 0) {
@@ -105,8 +105,8 @@ class _QuestionScreenState extends State<QuestionScreen> {
                 style: textTheme.displayLarge!.copyWith(
                   fontWeight: FontWeight.bold,
                   decoration: TextDecoration.underline,
-                  decorationColor: AppColors.grey60,
-                  color: AppColors.grey60,
+                  decorationColor: ColorsPallete.grey60,
+                  color: ColorsPallete.grey60,
                 ),
               ),
             ),
