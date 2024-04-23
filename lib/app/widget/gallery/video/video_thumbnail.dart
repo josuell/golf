@@ -13,24 +13,27 @@ class _VideoThumbnailState extends State<VideoThumbnail> {
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
-      child: Container(
+      child: SizedBox(
         width: 170,
         height: 170,
-        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16)),
-        child: Stack(
-          alignment: Alignment.center,
-          children: [
-            widget.thumbnail ??
-                Image.asset(
-                  AppImageAssets.backgroundGif,
-                  fit: BoxFit.cover,
-                ),
-            const Icon(
-              Icons.play_arrow_rounded,
-              size: 92,
-              color: Colors.white,
-            )
-          ],
+        child: ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: Stack(
+            fit: StackFit.expand,
+            alignment: Alignment.center,
+            children: [
+              widget.thumbnail ??
+                  Image.asset(
+                    AppImageAssets.backgroundGif,
+                    fit: BoxFit.cover,
+                  ),
+              const Icon(
+                Icons.play_arrow_rounded,
+                size: 92,
+                color: Colors.white,
+              )
+            ],
+          ),
         ),
       ),
     );
