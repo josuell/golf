@@ -31,11 +31,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(UserProvider userProvider) {
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (userProvider.questionModel != null && !isQuestionOnScreen) {
+      if (userProvider.questionModel != null &&
+          !isQuestionOnScreen &&
+          !userProvider.questionModel!.isAnsweredQuestion!) {
         isQuestionOnScreen = true;
         showDialog(
           context: context,
-          barrierDismissible: true,
+          barrierDismissible: false,
           builder: (_) => QuestionScreen(
             questionModel: userProvider.questionModel!,
           ),

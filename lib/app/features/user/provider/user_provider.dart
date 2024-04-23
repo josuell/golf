@@ -39,6 +39,30 @@ class UserProvider with ChangeNotifier {
     }
   }
 
+  Future<void> postQuestionResponse() async {
+    try {
+      onLoading(true);
+      Map<String, int> trainingTime = {};
+      trainingTime.addAll(trainingTimeResponse);
+      trainingTime.addAll(trainingTimeHomeResponse);
+      Map<String, dynamic> data = QuestionModel.toJson(
+        objectif: objectifResponse,
+        hcp: hcpResponse,
+        trainingTime: trainingTime,
+        gameSector: gameSectorResponse,
+        technic: technicResponse,
+        physic: physicResponse,
+        tactic: tacticResponse,
+        mental: mentalResponse,
+      );
+      await userService.postQuestion(data);
+    } catch (e) {
+      throw Exception();
+    } finally {
+      onLoading(false);
+    }
+  }
+
   void setObjectifResponse(int response) {
     objectifResponse = response;
     notifyListeners();
