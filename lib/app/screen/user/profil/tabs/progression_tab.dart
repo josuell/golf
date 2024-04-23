@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/app_colors.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/widget/button/import_video_button.dart';
 import 'package:inside_golf_mobile/app/widget/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widget/divider/default_divider.dart';
 import 'package:inside_golf_mobile/app/widget/gallery/video/video_thumbnail.dart';
@@ -46,38 +47,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
                     mainAxisAlignment: MainAxisAlignment.spaceAround,
                     children: [
                       const VideoThumbnail(),
-                      GestureDetector(
-                        child: Container(
-                          width: 170,
-                          height: 170,
-                          decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              color: AppColors.blue80),
-                          child: Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              const SizedBox(
-                                height: 66,
-                                width: 66,
-                                child: CircleAvatar(
-                                  backgroundColor: AppColors.green60,
-                                  child: Icon(
-                                    Icons.add,
-                                    color: AppColors.blue80,
-                                    size: 29,
-                                  ),
-                                ),
-                              ),
-                              Text(
-                                word!.importVideo,
-                                style: theme!.labelLarge!.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
-                              )
-                            ],
-                          ),
-                        ),
-                      )
+                      ImportVideoButton(onImportVideo: () {})
                     ],
                   )
                 ],
