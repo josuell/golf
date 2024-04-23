@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -8,6 +9,11 @@ import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
+  final GoogleSignIn googleSignIn = GoogleSignIn(
+    scopes: <String>[
+      'email',
+    ],
+  );
 
   Future<void> register(BuildContext context, Map<String, String> user) async {
     try {
@@ -54,5 +60,27 @@ class AuthProvider with ChangeNotifier {
     final prefs = SharedPreferencesUtils.instance;
     await prefs.setStringValue('access_token', newToken);
     await prefs.setStringValue('refresh_token', newRefreshToken);
+  }
+
+  Future<void> deleteToken() async {
+    final prefs = SharedPreferencesUtils.instance;
+    await prefs.setStringValue('access_token', "");
+    await prefs.setStringValue('refresh_token', "");
+  }
+
+  Future<void> googleLogin() async {
+    GoogleSignInAccount? googleUser;
+    print("google user first: $googleUser");
+    if(googleUser == null){
+      await googleSignIn.signIn();
+    }else{
+      print("mbola tsy misy ao");
+    }
+
+    print("google user: $googleUser");
+  }
+
+  Future<void> googleLogOut()async{
+    googleSignIn.signOut();
   }
 }
