@@ -409,5 +409,13 @@
     "subscriptionTabTitle": "Abonnement",
     "@subscriptionTabTitle": {
         "description": "Abonnement"
+    },
+    "subscriptionSliver": "Sliver",
+    "@subscriptionSliver": {
+        "description": "Sliver"
+    },
+    "subscriptionPremium": "Premium",
+    "@subscriptionPremium": {
+        "description": "Premium"
     }
 }
