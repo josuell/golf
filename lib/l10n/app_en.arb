@@ -397,5 +397,17 @@
     "importVideo": "Importer une vidéo",
     "@importVideo": {
         "description": "Importer une vidéo"
+    },
+    "profilTabTitle": "Profile",
+    "@profilTabTitle": {
+        "description": "Profile"
+    },
+    "progressionTabTitle": "Ma progression",
+    "@progressionTabTitle": {
+        "description": "Ma progression"
+    },
+    "subscriptionTabTitle": "Abonnement",
+    "@subscriptionTabTitle": {
+        "description": "Abonnement"
     }
 }
