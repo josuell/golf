@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -20,13 +21,19 @@ class AuthProvider with ChangeNotifier {
       });
 
       notifyListeners();
-    } catch (error) {
-      if (error.toString() == "422") {
-        // errorMessage = AppLocalizations.of(context)!.emailExist;
-        errorMessage = "Email already exist";
+    } on DioException catch (error) {
+      if (error.response?.statusCode == ConstantValue.emailExistStatusCode) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExist;
       } else {
-        errorMessage = "Unexpected error";
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
+      throw Exception();
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      throw Exception();
     }
   }
 

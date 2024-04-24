@@ -1,4 +1,5 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
+import 'package:dio/dio.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -99,10 +100,15 @@ class _SignupScreenState extends State<SignupScreen> {
             'phone': phonControllerTxt.text,
             'birthdate': dateInputController.text
           });
-        } finally {
-          setState(() => isLoading = false);
+          // ignore: use_build_context_synchronously
           Navigator.of(context).pop();
-          showQuestionDialog(word);
+          successDialog(word.userCreatedSuccess);
+        } catch (error) {
+          errorDialog("User not created");
+        } finally {
+          setState(
+            () => isLoading = false,
+          );
         }
       }
     }
@@ -388,7 +394,7 @@ class _SignupScreenState extends State<SignupScreen> {
     return dateSelected;
   }
 
-  void showQuestionDialog(AppLocalizations word) {
+  void successDialog(String message) {
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -396,7 +402,23 @@ class _SignupScreenState extends State<SignupScreen> {
         return PopScope(
           canPop: true,
           child: MessageDialog(
-            text: word.userCreatedSuccess,
+            text: message,
+            dialogType: DialogType.success,
+          ),
+        );
+      },
+    );
+  }
+
+  void errorDialog(String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
             dialogType: DialogType.error,
           ),
         );
