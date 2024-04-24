@@ -28,7 +28,7 @@ class _CustomTabViewState extends State<CustomTabView>
     return Column(
       children: [
         Padding(
-          padding: const EdgeInsets.all(20),
+          padding: const EdgeInsets.all(18),
           child: Container(
             padding: const EdgeInsets.all(8),
             height: 49,
@@ -51,7 +51,7 @@ class _CustomTabViewState extends State<CustomTabView>
                     ]),
                 unselectedLabelColor: ColorsPallete.grey70,
                 labelColor: ColorsPallete.green60,
-                labelStyle: textTheme.labelSmall!
+                labelStyle: textTheme.displaySmall!
                     .copyWith(color: ColorsPallete.green60),
                 tabs: widget.items
                     .map((item) => Text(item.text.toUpperCase()))
