@@ -2,7 +2,6 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/format_string.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';

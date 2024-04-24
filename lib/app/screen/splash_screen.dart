@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
@@ -10,14 +12,15 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+
   @override
   void initState() {
     super.initState();
-    // navigate();
+
   }
 
-  void navigate() {
-    Future.delayed(const Duration(seconds: 3), () {
+  void navigateToHome() {
+    Future.delayed(const Duration(seconds: 2), () {
       Navigator.of(context)
           .push(MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
     });
@@ -25,11 +28,15 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return SafeArea(
+    Timer(const Duration(seconds: 3), () {
+      navigateToHome();
+      // Navigator.of(context).pushReplacementNamed(MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
+    });
+    return const SafeArea(
       child: Scaffold(
         extendBodyBehindAppBar: true,
         body: Center(
-          // child: Image(image: ''),
+          child: Image(image: AssetImage('assets/images/logo2.png')),
         ),
       ),
     );

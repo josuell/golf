@@ -73,7 +73,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         Locale('en'),
         Locale('fr'),
       ],
-      home: const OnBoardingScreen(),
+      home: const SplashScreen(),
     );
   }
 }
