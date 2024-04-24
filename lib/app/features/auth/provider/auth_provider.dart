@@ -4,16 +4,13 @@ import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/utils/format_string.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
-  final GoogleSignIn googleSignIn = GoogleSignIn(
-    scopes: <String>[
-      'email',
-    ],
-  );
+  final GoogleSignIn googleAuth = GoogleSignIn();
 
   Future<void> register(BuildContext context, Map<String, String> user) async {
     try {
@@ -68,19 +65,46 @@ class AuthProvider with ChangeNotifier {
     await prefs.setStringValue('refresh_token', "");
   }
 
-  Future<void> googleLogin() async {
-    GoogleSignInAccount? googleUser;
-    print("google user first: $googleUser");
-    if(googleUser == null){
-      await googleSignIn.signIn();
-    }else{
-      print("mbola tsy misy ao");
+  Future<void> checkToken() async {
+    final prefs = SharedPreferencesUtils.instance;
+    String token = await prefs.getStringValue('access_token');
+    if (token.isNotEmpty) {
+      //   connected
+    } else {
+      // !connected
     }
-
-    print("google user: $googleUser");
+    notifyListeners();
   }
 
-  Future<void> googleLogOut()async{
-    googleSignIn.signOut();
+  Future<void> googleLogin() async {
+    GoogleSignInAccount? googleUser;
+    Map<String, String> userParams;
+
+    try {
+      googleUser = await googleAuth.signIn();
+      if (googleUser != null) {
+        Map<String, String> displayName =
+            formatFullName(googleUser!.displayName);
+        userParams = {
+          'email': googleUser.email ?? '',
+          'firstname': displayName['firstName'] ?? '',
+          'lastname': displayName['lastName'] ?? '',
+          'googleId': googleUser.id ?? '',
+          'imageUrl': googleUser.photoUrl ?? ''
+        };
+        try {
+          dynamic response = await authService.googleSignService(userParams);
+          await saveToken(response['token'], response['refresh_token']);
+        } catch (e) {
+          errorMessage = e.toString();
+        }
+      }
+    } catch (error) {
+      errorMessage = 'Unexpected error';
+    }
+  }
+
+  Future<void> googleLogOut() async {
+    googleAuth.signOut();
   }
 }

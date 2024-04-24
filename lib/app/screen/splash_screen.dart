@@ -13,7 +13,7 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    navigate();
+    // navigate();
   }
 
   void navigate() {
@@ -25,9 +25,12 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Center(
-        child: Text(AppLocalizations.of(context)!.welcome),
+    return SafeArea(
+      child: Scaffold(
+        extendBodyBehindAppBar: true,
+        body: Center(
+          // child: Image(image: ''),
+        ),
       ),
     );
   }

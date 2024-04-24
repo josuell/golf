@@ -222,15 +222,15 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           icon: Image.asset(
                             AppImageAssets.google,
                           ),
-                          onPressed: () {
-                             authProvider.googleLogin();
+                          onPressed: () async{
+                           await  authProvider.googleLogin();
                           },
                         ),
                         const SizedBox(
                           height: 12,
                         ),
                         Visibility(
-                          visible: Platform.isIOS,
+                          visible: Platform.isAndroid,
                           child: IconTextButton(
                             text: word.signInWithApple,
                             backgroundColor: Colors.black,

@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/theme.dart';
 import 'package:provider/provider.dart';
