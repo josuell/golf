@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/models/profil/subscription_model.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -19,21 +20,27 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
     return CustomTabView(items: [
       TabItem(
           text: word.subscriptionSliver,
-          widget: subscriptionTab(Subscription.defaultSubscriptions[0])),
+          widget: subscriptionTab(
+              context: context, sub: Subscription.defaultSubscriptions[0])),
       TabItem(
           text: word.subscriptionPremium,
-          widget: subscriptionTab(Subscription.defaultSubscriptions[1]))
+          widget: subscriptionTab(
+              context: context, sub: Subscription.defaultSubscriptions[1]))
     ]);
   }
 
-  Widget subscriptionTab(Subscription sub) {
+  Widget subscriptionTab(
+      {required BuildContext context, required Subscription sub}) {
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
-        child: subscription(sub),
+        child: Column(
+          children: [subscription(sub), questionsContainer(context: context)],
+        ),
       ),
     );
   }
@@ -209,6 +216,44 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           )
         ],
       ),
+    );
+  }
+
+  Widget questionsContainer({required BuildContext context}) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Column(
+      children: [
+        Text(
+          word.questionsTitle,
+          style: textTheme.titleSmall,
+        ),
+        ListView.builder(
+            itemCount: 10,
+            shrinkWrap: true,
+            itemBuilder: (context, index) {
+              return Column(
+                children: [
+                  const SizedBox(
+                    height: 10,
+                  ),
+                  CollapsibleBloc(
+                      heading: Text("Put your question here",
+                          style: textTheme.displayMedium),
+                      content: Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 10),
+                          child: Text(
+                            "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements.",
+                            overflow: TextOverflow.clip,
+                            style: textTheme.displaySmall,
+                          ))),
+                  const SizedBox(
+                    height: 10,
+                  )
+                ],
+              );
+            })
+      ],
     );
   }
 }

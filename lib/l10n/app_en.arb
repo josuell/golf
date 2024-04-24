@@ -417,5 +417,9 @@
     "subscriptionPremium": "Premium",
     "@subscriptionPremium": {
         "description": "Premium"
+    },
+    "questionsTitle": "Les questions qui nous sont régulièrement posées ",
+    "@questionsTitle": {
+        "description": "Les questions qui nous sont régulièrement posées "
     }
 }
