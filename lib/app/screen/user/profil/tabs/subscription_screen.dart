@@ -154,33 +154,48 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                 OfferPlan plan = list[index];
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    Row(
-                      children: [
-                        Icon(
-                          plan.include ? Icons.check : Icons.close,
-                          size: 21,
-                          color: plan.include
-                              ? ColorsPallete.green60
-                              : ColorsPallete.red70,
-                        ),
-                        Text(
-                          "${plan.title} :",
-                          style: theme.labelMedium!.copyWith(
-                              fontWeight: FontWeight.bold, color: Colors.white),
-                        ),
-                      ],
+                    Expanded(
+                      child: Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Icon(
+                            plan.include ? Icons.check : Icons.close,
+                            color: plan.include
+                                ? ColorsPallete.green60
+                                : ColorsPallete.red70,
+                          ),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                          Expanded(
+                            child: Text(
+                              "${plan.title} :",
+                              overflow: TextOverflow.clip,
+                              style: theme.displayMedium!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
-                    Column(
-                      crossAxisAlignment: CrossAxisAlignment.end,
-                      children:
-                          List.generate(plan.descriptions.length, (index) {
-                        return Text(
-                          plan.descriptions[index],
-                          style: theme.labelSmall!.copyWith(
-                              fontWeight: FontWeight.bold, color: Colors.white),
-                        );
-                      }),
+                    SizedBox(
+                      width: (MediaQuery.of(context).size.width / 2) - 50,
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children:
+                            List.generate(plan.descriptions.length, (index) {
+                          return Text(
+                            plan.descriptions[index],
+                            textAlign: TextAlign.end,
+                            style: theme.labelSmall!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white),
+                          );
+                        }),
+                      ),
                     )
                   ],
                 );
