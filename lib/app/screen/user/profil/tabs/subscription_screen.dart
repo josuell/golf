@@ -5,6 +5,7 @@ import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/models/profil/subscription_model.dart';
 import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -21,16 +22,41 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return CustomTabView(items: [
-      TabItem(
-          text: word.subscriptionSliver,
-          widget: subscriptionTab(
-              context: context, sub: Subscription.defaultSubscriptions[0])),
-      TabItem(
-          text: word.subscriptionPremium,
-          widget: subscriptionTab(
-              context: context, sub: Subscription.defaultSubscriptions[1]))
-    ]);
+    return Scaffold(
+      body: CustomTabView(items: [
+        TabItem(
+            text: word.subscriptionSliver,
+            widget: subscriptionTab(
+                context: context, sub: Subscription.defaultSubscriptions[0])),
+        TabItem(
+            text: word.subscriptionPremium,
+            widget: subscriptionTab(
+                context: context, sub: Subscription.defaultSubscriptions[1]))
+      ]),
+      bottomSheet: SizedBox(
+        height: 133,
+        child: Padding(
+          padding: const EdgeInsets.all(18),
+          child: Column(
+            children: [
+              CustomTextButton(text: word.chooseOffer, onPressed: () {}),
+              const SizedBox(
+                height: 10,
+              ),
+              SizedBox(
+                width: MediaQuery.of(context).size.width * 0.8,
+                child: Text(
+                  word.chooseOfferDescription,
+                  style: textTheme.displaySmall,
+                  textAlign: TextAlign.center,
+                  overflow: TextOverflow.clip,
+                ),
+              )
+            ],
+          ),
+        ),
+      ),
+    );
   }
 
   Widget subscriptionTab(
@@ -228,31 +254,34 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           word.questionsTitle,
           style: textTheme.titleSmall,
         ),
-        ListView.builder(
-            itemCount: 10,
-            shrinkWrap: true,
-            itemBuilder: (context, index) {
-              return Column(
-                children: [
-                  const SizedBox(
-                    height: 10,
-                  ),
-                  CollapsibleBloc(
-                      heading: Text("Put your question here",
-                          style: textTheme.displayMedium),
-                      content: Padding(
-                          padding: const EdgeInsets.symmetric(vertical: 10),
-                          child: Text(
-                            "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements.",
-                            overflow: TextOverflow.clip,
-                            style: textTheme.displaySmall,
-                          ))),
-                  const SizedBox(
-                    height: 10,
-                  )
-                ],
-              );
-            })
+        Column(
+          //List of question here
+          children: List.generate(10, (index) {
+            return Column(
+              children: [
+                const SizedBox(
+                  height: 10,
+                ),
+                CollapsibleBloc(
+                    //Widget used for the question
+                    heading: Text("Put your question here",
+                        style: textTheme.titleSmall!.copyWith(
+                            fontSize: 18, color: ColorsPallete.blue80)),
+                    //Content of the question
+                    content: Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Text(
+                          "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements.",
+                          overflow: TextOverflow.clip,
+                          style: textTheme.displayMedium,
+                        ))),
+                const SizedBox(
+                  height: 10,
+                )
+              ],
+            );
+          }),
+        )
       ],
     );
   }

@@ -421,5 +421,13 @@
     "questionsTitle": "Les questions qui nous sont régulièrement posées ",
     "@questionsTitle": {
         "description": "Les questions qui nous sont régulièrement posées "
+    },
+    "chooseOffer": "Choisir cette offre",
+    "@chooseOffer": {
+        "description": "Choisir cette offre"
+    },
+    "chooseOfferDescription": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
+    "@chooseOfferDescription": {
+        "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
     }
 }
