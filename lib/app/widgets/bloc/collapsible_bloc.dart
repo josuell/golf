@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CollapsibleBloc extends StatefulWidget {
@@ -18,26 +19,25 @@ class _CollapsiblePanelState extends State<CollapsibleBloc> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            crossAxisAlignment: CrossAxisAlignment.center,
-            children: [
-              widget.heading,
-              IconButton(
-                  onPressed: () {
-                    setState(() {
-                      contentIsShown != contentIsShown;
-                    });
-                  },
-                  icon: Icon(
-                    contentIsShown ? Icons.arrow_upward : Icons.arrow_back,
-                    size: 12,
-                    color: ColorsPallete.blue80,
-                  ))
-            ],
-          ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          crossAxisAlignment: CrossAxisAlignment.center,
+          children: [
+            widget.heading,
+            IconButton(
+                onPressed: () {
+                  setState(() {
+                    contentIsShown = !contentIsShown;
+                  });
+                },
+                icon: Icon(
+                  contentIsShown
+                      ? FontAwesomeIcons.chevronUp
+                      : FontAwesomeIcons.chevronDown,
+                  size: 14,
+                  color: ColorsPallete.blue80,
+                ))
+          ],
         ),
         Visibility(
           visible: contentIsShown,
