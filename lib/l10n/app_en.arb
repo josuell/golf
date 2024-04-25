@@ -397,5 +397,9 @@
     "importVideo": "Importer une vidéo",
     "@importVideo": {
         "description": "Importer une vidéo"
+    },
+    "quitApp":"Click again to exit the application",
+    "@quitApp":{
+        "description":"Click again to exit the application"
     }
 }

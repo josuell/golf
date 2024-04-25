@@ -58,21 +58,18 @@ class AuthProvider with ChangeNotifier {
     await prefs.setStringValue('refresh_token', newRefreshToken);
   }
 
-  Future<void> deleteToken() async {
+  Future<void> logOut() async {
     final prefs = SharedPreferencesUtils.instance;
     await prefs.setStringValue('access_token', "");
     await prefs.setStringValue('refresh_token', "");
   }
 
-  Future<void> checkToken() async {
+  Future<bool> hasToken() async {
     final prefs = SharedPreferencesUtils.instance;
     String token = await prefs.getStringValue('access_token');
-    if (token.isNotEmpty) {
-      //   connected
-    } else {
-      // !connected
-    }
+    bool hasTokenValue = token.isNotEmpty;
     notifyListeners();
+    return hasTokenValue;
   }
 
   Future<void> googleLogin() async {
