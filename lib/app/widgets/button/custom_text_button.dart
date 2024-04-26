@@ -22,7 +22,7 @@ class CustomTextButton extends StatelessWidget {
       height: height,
       width: double.maxFinite,
       child: TextButton(
-        onPressed: () => onPressed(),
+        onPressed:  onPressed,
         style: TextButton.styleFrom(
           backgroundColor: backgroundColor,
           shape: RoundedRectangleBorder(

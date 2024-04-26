@@ -58,4 +58,7 @@ class ColorsPallete {
 
   // Purple
   static const Color purple60 = Color(0xff9B51E0);
+
+  //white
+  static const Color white = Color(0xffFFFFFF);
 }
