@@ -52,7 +52,7 @@ class _SplashScreenState extends State<SplashScreen> {
       child: Scaffold(
         extendBodyBehindAppBar: true,
         body: Center(
-          child: Image(image: AssetImage('assets/images/logo2.png'), fit: BoxFit.cover,),
+          // child: Image(image: AssetImage('assets/images/logo2.png'), fit: BoxFit.cover,),
         ),
       ),
     );
