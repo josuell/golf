@@ -64,7 +64,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           context,
                           MaterialPageRoute(
                               builder: (builder) => ChooseOfferScreen(
-                                    title: selectedSubscription!.name,
+                                    title:
+                                        "${word.subscription} ${selectedSubscription!.name}",
                                     leading: Container(
                                       width: 136,
                                       height: 126,
@@ -94,6 +95,8 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                     ),
                                     content: Text(
                                       selectedOfferModel!.title,
+                                      overflow: TextOverflow.clip,
+                                      textAlign: TextAlign.center,
                                       style: textTheme.displayMedium!.copyWith(
                                           fontWeight: FontWeight.bold,
                                           color: Colors.white),
