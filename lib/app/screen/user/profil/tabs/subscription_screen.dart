@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/models/profil/subscription/subscription_model.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/choose_offer_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart'
+    hide CustomTabView;
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});
@@ -38,7 +41,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
           padding: const EdgeInsets.all(18),
           child: Column(
             children: [
-              CustomTextButton(text: word.chooseOffer, onPressed: () {}),
+              CustomTextButton(
+                  text: word.chooseOffer,
+                  onPressed: () {
+                    pushWithNavBar(
+                        context,
+                        MaterialPageRoute(
+                            builder: (builder) => const ChooseOfferScreen()));
+                  }),
               const SizedBox(
                 height: 10,
               ),
