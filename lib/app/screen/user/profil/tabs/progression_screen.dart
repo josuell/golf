@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/import_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
@@ -82,7 +82,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          word!.currentLevent,
+          word!.currentLevel,
           style: theme!.titleSmall,
         ),
         const SizedBox(

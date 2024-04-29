@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class SplashScreen extends StatefulWidget {
   const SplashScreen({super.key});

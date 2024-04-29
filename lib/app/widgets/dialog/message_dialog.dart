@@ -1,15 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 
 class MessageDialog extends StatefulWidget {
   final String text;
   final String? primaryButtonText;
   final String? secondaryButtonText;
-  final void Function()? primaryButton;
-  final void Function()? secondaryButton;
+  final void Function()? primaryButtonAction;
+  final void Function()? secondaryButtonAction;
   final bool? addCancelButton;
   final bool? closeOnPrimaryClicked;
   final Color? primaryButtonColor;
@@ -20,8 +20,8 @@ class MessageDialog extends StatefulWidget {
     required this.text,
     this.primaryButtonText,
     this.secondaryButtonText = "",
-    this.primaryButton,
-    this.secondaryButton,
+    this.primaryButtonAction,
+    this.secondaryButtonAction,
     this.addCancelButton = false,
     this.closeOnPrimaryClicked = true,
     this.primaryButtonColor,
@@ -96,8 +96,8 @@ class _MessageDialogState extends State<MessageDialog>
                 text: widget.primaryButtonText ?? "OK",
                 backgroundColor: widget.primaryButtonColor ?? dialogColor(),
                 onPressed: () {
-                  if (widget.primaryButton != null) {
-                    widget.primaryButton!();
+                  if (widget.primaryButtonAction != null) {
+                    widget.primaryButtonAction!();
                   }
                   if (widget.closeOnPrimaryClicked!) {
                     _controller.reverse();
@@ -119,8 +119,8 @@ class _MessageDialogState extends State<MessageDialog>
                     AppLocalizations.of(context)!.cancel,
                 backgroundColor: widget.secondaryButtonColor,
                 onPressed: () {
-                  if (widget.primaryButton != null) {
-                    widget.secondaryButton!();
+                  if (widget.primaryButtonAction != null) {
+                    widget.secondaryButtonAction!();
                   }
                 },
               ),

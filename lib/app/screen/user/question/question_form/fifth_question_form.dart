@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';

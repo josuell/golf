@@ -3,7 +3,7 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
+import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 
 class CustomTextField extends StatefulWidget {
   final String? labelText;
@@ -24,6 +24,7 @@ class CustomTextField extends StatefulWidget {
   final Map<InputFormType, String>? Function(String?) validator;
   final void Function(String value) onChange;
   final void Function(String value)? onSubmit;
+  final void Function(bool hasError)? fieldValidatorStatus;
   final TextEditingController? controller;
   final int? maxLines;
   final int? maxLength;
@@ -53,6 +54,7 @@ class CustomTextField extends StatefulWidget {
     this.labelText = "",
     this.showInfoIcon = false,
     this.tooltipMessage = "",
+    this.fieldValidatorStatus,
   }) : super(key: key);
 
   @override
@@ -119,6 +121,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 inputFormType = validatorValue!.keys.first;
                 errorMessage = validatorValue!.values.first;
               });
+              if (widget.fieldValidatorStatus != null) {
+                widget.fieldValidatorStatus!(false);
+              }
+            } else {
+              if (widget.fieldValidatorStatus != null) {
+                widget.fieldValidatorStatus!(true);
+              }
             }
             return null;
           },

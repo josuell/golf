@@ -6,7 +6,7 @@ import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';

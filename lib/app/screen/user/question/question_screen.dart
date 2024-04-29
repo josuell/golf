@@ -10,7 +10,7 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_form/first_
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/fourth_question_form.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/second_question_form.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/third_question_form.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:provider/provider.dart';
 
