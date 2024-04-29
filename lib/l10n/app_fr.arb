@@ -101,7 +101,16 @@
     "subscriptionPremium":"Premium",
     "questionsTitle":"Les questions qui nous sont régulièrement posées ",
     "chooseOffer":"Choisir cette offre",
-    "chooseOfferDescription":"Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois","profilTabTitle":"Profile",
+    "chooseOfferDescription":"Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
+    "profilTabTitle":"Profile",
     "progressionTabTitle":"Ma progression",
-    "subscriptionTabTitle":"Abonnement"
+    "subscriptionTabTitle":"Abonnement",
+    "confirmOfferTitle":"Confirmation d'achat",
+    "reductionCode":"J'ai un code de réduction !",
+    "enterCodePlaceholder":"Entrer mon code",
+    "priceTTC":"Prix TTC",
+    "ht":"HT (hors taxe)",
+    "tva":"TVA (20%)",
+    "paymentMethod":"Mode de paiement",
+    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat."
 }

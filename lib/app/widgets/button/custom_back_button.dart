@@ -7,23 +7,22 @@ class CustomBackButton extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: 38,
-      height: 38,
-      padding: const EdgeInsets.all(8),
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(36),
-          border: Border.all(color: ColorsPallete.blue80, width: 1)),
-      child: ElevatedButton.icon(
-        onPressed: () {
-          Navigator.pop(context);
-        },
-        icon: const Icon(
+    return GestureDetector(
+      onTap: () {
+        Navigator.pop(context);
+      },
+      child: Container(
+        width: 38,
+        height: 38,
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(36),
+            border: Border.all(color: ColorsPallete.blue80, width: 2)),
+        child: const Icon(
           FontAwesomeIcons.chevronLeft,
           color: ColorsPallete.blue80,
-          size: 10,
+          size: 20,
         ),
-        label: Container(),
       ),
     );
   }

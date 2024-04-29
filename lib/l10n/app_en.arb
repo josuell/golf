@@ -438,8 +438,41 @@
     "progressionTabTitle": "Ma progression",
     "@progressionTabTitle": {
         "description": "Ma progression"
-    },"subscriptionTabTitle": "Abonnement",
+    },
+    "subscriptionTabTitle": "Abonnement",
     "@subscriptionTabTitle": {
         "description": "Abonnement"
+    },
+    "confirmOfferTitle":"Confirmation d'achat",
+    "@confirmOfferTitle": {
+        "description": "Confirmation d'achat"
+    },
+    "reductionCode":"J'ai un code de réduction !",
+    "@reductionCode": {
+        "description": "J'ai un code de réduction !"
+    },
+    "enterCodePlaceholder":"Entrer mon code",
+    "@enterCodePlaceholder": {
+        "description": "Entrer mon code"
+    },
+    "priceTTC":"Prix TTC",
+    "@priceTTC": {
+        "description": "Prix TTC"
+    },
+    "ht":"HT (hors taxe)",
+    "@ht": {
+        "description": "HT (hors taxe)"
+    },
+    "tva":"TVA (20%)",
+    "@tva": {
+        "description": "TVA (20%)"
+    },
+    "paymentMethod":"Mode de paiement",
+    "@paymentMethod": {
+        "description": "Mode de paiement"
+    },
+    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
+    "@paymentMethodDescription": {
+        "description": "Choisissez votre mode paiement poour valider votre achat."
     }
 }
