@@ -1,8 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/import_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
@@ -30,11 +33,12 @@ class _ProgressionTabState extends State<ProgressionTab> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.start,
             children: [
-              defaultContainer(const ScoreContainer()),
-              defaultContainer(const ScoringGoal()),
+              defaultContainer(child: const ScoreContainer()),
+              defaultContainer(child: const ScoringGoal()),
               currentLevelSection(),
               monthlyProgress(),
-              defaultContainer(Column(
+              defaultContainer(
+                  child: Column(
                 children: [
                   Text(
                     word!.momentSwing,
@@ -43,12 +47,18 @@ class _ProgressionTabState extends State<ProgressionTab> {
                   const SizedBox(
                     height: 20,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceAround,
-                    children: [
-                      const VideoThumbnail(),
-                      ImportVideoButton(onImportVideo: () {})
-                    ],
+                  SingleChildScrollView(
+                    scrollDirection: Axis.horizontal,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceAround,
+                      children: [
+                        const VideoThumbnail(),
+                        const SizedBox(
+                          width: 20,
+                        ),
+                        ImportVideoButton(onImportVideo: () {})
+                      ],
+                    ),
                   )
                 ],
               )),
@@ -60,7 +70,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
     );
   }
 
-  Widget defaultContainer(Widget child) {
+  Widget defaultContainer({required Widget child}) {
     return Column(
       mainAxisAlignment: MainAxisAlignment.start,
       crossAxisAlignment: CrossAxisAlignment.start,
@@ -78,95 +88,50 @@ class _ProgressionTabState extends State<ProgressionTab> {
   }
 
   Widget currentLevelSection() {
-    return defaultContainer(Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          word!.currentLevent,
-          style: theme!.titleSmall,
-        ),
-        const SizedBox(
-          height: 20,
-        ),
-        Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Column(
+    return defaultContainer(
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            word!.currentLevel,
+            style: theme!.titleSmall,
+          ),
+          const SizedBox(
+            height: 50,
+          ),
+          SizedBox(
+            width: MediaQuery.of(context).size.width,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                Transform.scale(
-                  scale: 0.75,
-                  child: CircularPercentIndicator(
-                    radius: 100,
-                    lineWidth: 18,
-                    backgroundColor: ColorsPallete.grey10,
-                    percent: 0.78,
-                    progressColor: ColorsPallete.blue80,
-                    center: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "28",
-                          style: theme!.titleLarge,
-                        ),
-                        Text(
-                          "HCP",
-                          style: theme!.titleSmall!
-                              .copyWith(fontWeight: FontWeight.normal),
-                        )
-                      ],
-                    ),
+                Expanded(
+                  child: CustomCircularProgress(
+                    labelValue: "28",
+                    labelIndicator: "HCP",
+                    color: ColorsPallete.blue80,
+                    title: word!.practice,
                   ),
                 ),
-                Text(
-                  word!.practice,
-                  style:
-                      theme!.labelMedium!.copyWith(fontWeight: FontWeight.bold),
+                Expanded(
+                  child: CustomCircularProgress(
+                    labelValue: "31",
+                    labelIndicator: "HCP",
+                    title: word!.course,
+                    color: ColorsPallete.blue30,
+                  ),
                 )
               ],
             ),
-            Column(
-              children: [
-                Transform.scale(
-                  scale: 0.75,
-                  child: CircularPercentIndicator(
-                    radius: 100,
-                    lineWidth: 18,
-                    backgroundColor: ColorsPallete.grey10,
-                    percent: 0.78,
-                    progressColor: ColorsPallete.blue30,
-                    center: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          "31",
-                          style: theme!.titleLarge!
-                              .copyWith(color: ColorsPallete.blue30),
-                        ),
-                        Text(
-                          "HCP",
-                          style: theme!.titleSmall!.copyWith(
-                              fontWeight: FontWeight.normal,
-                              color: ColorsPallete.blue30),
-                        )
-                      ],
-                    ),
-                  ),
-                ),
-                Text(
-                  word!.course,
-                  style: theme!.labelMedium!.copyWith(
-                      fontWeight: FontWeight.bold, color: ColorsPallete.blue30),
-                )
-              ],
-            )
-          ],
-        )
-      ],
-    ));
+          )
+        ],
+      ),
+    );
   }
 
   Widget monthlyProgress() {
-    return defaultContainer(Column(
+    return defaultContainer(
+        child: Column(
       children: [
         Text(
           word!.monthlyProgress,

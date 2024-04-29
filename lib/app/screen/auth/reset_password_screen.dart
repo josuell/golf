@@ -1,10 +1,10 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
-import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final bool isEmailScreen;
@@ -20,6 +20,9 @@ class ResetPasswordScreen extends StatefulWidget {
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   String password = "";
+  bool isEmailFieldValidate = false;
+  bool isPasswordFieldValidate = false;
+  bool isConfirmPasswordFieldValidate = false;
 
   @override
   Widget build(BuildContext context) {
@@ -73,12 +76,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 inputType: TextInputType.emailAddress,
                 onChange: (value) {},
                 validator: (value) {
-                  // if (value!.isEmpty) {
-                  //   return {InputFormType.error: word.caseEmptyError};
-                  // } else if (!EmailValidator.validate(value)) {
-                  //   return {InputFormType.error: word.emailInvalid};
-                  // }
+                  if (value!.isEmpty) {
+                    return {InputFormType.error: word.caseEmptyError};
+                  } else if (!EmailValidator.validate(value)) {
+                    return {InputFormType.error: word.emailInvalid};
+                  }
                   return null;
+                },
+                fieldValidatorStatus: (hasError) {
+                  setState(() {
+                    isEmailFieldValidate = hasError;
+                  });
                 },
               ),
               const SizedBox(
@@ -88,8 +96,9 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    print("Mety");
+                  if (_formKey.currentState!.validate() &&
+                      isEmailFieldValidate) {
+                    Navigator.of(context).pop();
                   }
                 },
               ),
@@ -122,15 +131,20 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 },
                 validator: (value) {
                   if (value!.isEmpty) {
-                    //   return {
-                    //     InputFormType.error: word.caseEmptyError,
-                    //   };
-                    // } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
-                    //   return {
-                    //     InputFormType.warning: word.lowPasswordSecurity,
-                    //   };
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (!EmailValidator.validate(value)) {
+                    return {
+                      InputFormType.warning: word.emailInvalid,
+                    };
                   }
                   return null;
+                },
+                fieldValidatorStatus: (hasError) {
+                  setState(() {
+                    isPasswordFieldValidate = hasError;
+                  });
                 },
               ),
               const SizedBox(
@@ -143,19 +157,24 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 onChange: (value) {},
                 validator: (value) {
                   if (value!.isEmpty) {
-                    //   return {
-                    //     InputFormType.error: word.caseEmptyError,
-                    //   };
-                    // } else if (value != password) {
-                    //   return {
-                    //     InputFormType.error: word.passwordNotMatch,
-                    //   };
-                    // } else if (value == password) {
-                    //   return {
-                    //     InputFormType.success: word.passwordMatch,
-                    //   };
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (value != password) {
+                    return {
+                      InputFormType.error: word.passwordNotMatch,
+                    };
+                  } else if (value == password) {
+                    return {
+                      InputFormType.success: word.passwordMatch,
+                    };
                   }
                   return null;
+                },
+                fieldValidatorStatus: (hasError) {
+                  setState(() {
+                    isConfirmPasswordFieldValidate = hasError;
+                  });
                 },
               ),
               const SizedBox(
@@ -165,8 +184,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
                 onPressed: () {
-                  if (_formKey.currentState!.validate()) {
-                    print("Mety");
+                  bool isFormFieldValidate =
+                      isPasswordFieldValidate && isConfirmPasswordFieldValidate;
+                  if (_formKey.currentState!.validate() &&
+                      isFormFieldValidate) {
+                    Navigator.of(context).pop();
                   }
                 },
               ),

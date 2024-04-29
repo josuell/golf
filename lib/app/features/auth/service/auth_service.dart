@@ -18,18 +18,17 @@ class AuthService {
     }
   }
 
-  Future<dynamic> login(Map<String, String> user) async {
+  Future<TokenModel> login(Map<String, String> user) async {
     Response response = await api
         .dio()
         .then((methode) => methode.post(AuthEndPoint.signin, data: user));
-    // return TokenModel(token: response.data.token.toString(), refreshToken: response.data.refresh_token);
-    return response.data;
+    return TokenModel.fromJson(response.data);
   }
 
   Future<dynamic> googleSignService(Map<String, String> user) async {
     Response response = await api
         .dio()
         .then((methode) => methode.post(AuthEndPoint.googleSignin, data: user));
-    return response.data;
+    return TokenModel.fromJson(response.data);
   }
 }

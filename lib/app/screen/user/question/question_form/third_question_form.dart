@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
@@ -88,10 +88,19 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                       (valueTimeIndex) => widget.trainingTimeValue.values
                           .elementAt(valueTimeIndex)),
                   labelText: widget.trainingDay.values.elementAt(index),
+                  selectedValue: userProvider.trainingTimeResponse.isNotEmpty
+                      ? widget.trainingTimeValue[
+                          (userProvider.trainingTimeResponse[index.toString()])
+                              .toString()]
+                      : null,
                   onChange: (dropIndex, value) {
                     setState(() {
-                      selectionIndexes.values.elementAt(trainingIndex) ==
-                          (dropIndex + 1);
+                      if (userProvider.trainingTimeResponse.isNotEmpty) {
+                        selectionIndexes.clear();
+                        selectionIndexes
+                            .addAll(userProvider.trainingTimeResponse);
+                      }
+                      selectionIndexes[index.toString()] = (dropIndex + 1);
                     });
                     userProvider.setTrainingTimeResponse(selectionIndexes);
                   },

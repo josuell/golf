@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/screen/auth/signup_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';

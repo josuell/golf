@@ -1,8 +1,9 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
-import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
@@ -26,6 +27,9 @@ class _LoginScreenState extends State<LoginScreen> {
   TextEditingController emailControllerTxt = TextEditingController();
   TextEditingController passwordControllerTxt = TextEditingController();
   bool isLoading = false;
+
+  bool emailFieldValidate = false;
+  bool passwordFieldValidate = false;
 
   @override
   void dispose() {
@@ -62,121 +66,156 @@ class _LoginScreenState extends State<LoginScreen> {
     );
   }
 
-  Widget loginForm(AppLocalizations word, TextTheme textTheme) {
-    AuthProvider authProvider =
-        Provider.of<AuthProvider>(context, listen: false);
-    bool fieldHasError = false;
-
-    signIn() async {
-      if (_formKey.currentState!.validate()) {
-        if (fieldHasError) {
-          return;
-        }
-        try {
-          setState(() => isLoading = true);
-          await authProvider.login(context, {
-            'email': emailControllerTxt.text,
-            'password': passwordControllerTxt.text
-          });
-        } finally {
-          setState(() => isLoading = false);
-        }
-      }
-    }
-
+  Widget loginForm(
+    AppLocalizations word,
+    TextTheme textTheme,
+  ) {
     return SingleChildScrollView(
-      child: Form(
-        key: _formKey,
-        child: Padding(
-          padding: const EdgeInsets.only(top: 20),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              CustomTextField(
-                controller: emailControllerTxt,
-                labelText: word.id,
-                hintText: word.enterEmail,
-                onChange: (value) {
-                  emailControllerTxt.text = value;
-                },
-                validator: (value) {
-                  if (value!.isEmpty) {
-                    setState(() => fieldHasError = true);
-                    return {
-                      InputFormType.error: word.caseEmptyError,
-                    };
-                  } else if (!EmailValidator.validate(value.trim())) {
-                    setState(() => fieldHasError = true);
-                    return {
-                      InputFormType.error: word.emailInvalid,
-                    };
-                  } else {
-                    setState(() => fieldHasError = false);
-                    return {InputFormType.normal: ''};
-                  }
-                },
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CustomTextField(
-                controller: passwordControllerTxt,
-                labelText: word.password,
-                hintText: word.password,
-                obscureText: true,
-                onChange: (value) {
-                  passwordControllerTxt.text = value;
-                },
-                validator: (value) {
-                  if (value!.isEmpty) {
-                    setState(() => fieldHasError = true);
-                    return {
-                      InputFormType.error: word.caseEmptyError,
-                    };
-                  } else if (value.length < 8) {
-                    setState(() => fieldHasError = true);
-                    return {
-                      InputFormType.warning: word.fieldNotEnougthLength,
-                    };
-                  } else if (value.length >= 8) {
-                    setState(() => fieldHasError = false);
-                    return {
-                      InputFormType.normal: '',
-                    };
-                  }
-                  return null;
-                },
-              ),
-              const SizedBox(
-                height: 5,
-              ),
-              GestureDetector(
-                onTap: () {
-                  Navigator.of(context).pop();
-                  widget.onResetPassword();
-                },
-                child: Text(
-                  word.forgotPassword,
-                  style: textTheme.displaySmall!.copyWith(
-                    color: ColorsPallete.blue80,
+      child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
+        return Form(
+          key: _formKey,
+          child: Padding(
+            padding: const EdgeInsets.only(top: 20),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                CustomTextField(
+                  controller: emailControllerTxt,
+                  labelText: word.id,
+                  hintText: word.enterEmail,
+                  onChange: (value) {
+                    emailControllerTxt.text = value;
+                  },
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return {
+                        InputFormType.error: word.caseEmptyError,
+                      };
+                    } else if (!EmailValidator.validate(value.trim())) {
+                      return {
+                        InputFormType.error: word.emailInvalid,
+                      };
+                    } else {
+                      return {InputFormType.normal: ''};
+                    }
+                  },
+                  fieldValidatorStatus: (hasError) {
+                    setState(() {
+                      emailFieldValidate = hasError;
+                    });
+                  },
+                ),
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextField(
+                  controller: passwordControllerTxt,
+                  labelText: word.password,
+                  hintText: word.password,
+                  obscureText: true,
+                  onChange: (value) {
+                    passwordControllerTxt.text = value;
+                  },
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return {
+                        InputFormType.error: word.caseEmptyError,
+                      };
+                    } else if (value.isNotEmpty) {
+                      return {
+                        InputFormType.normal: '',
+                      };
+                    }
+                    return null;
+                  },
+                  fieldValidatorStatus: (hasError) {
+                    setState(() {
+                      passwordFieldValidate = hasError;
+                    });
+                  },
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                GestureDetector(
+                  onTap: () {
+                    Navigator.of(context).pop();
+                    widget.onResetPassword();
+                  },
+                  child: Text(
+                    word.forgotPassword,
+                    style: textTheme.displaySmall!.copyWith(
+                      color: ColorsPallete.blue80,
+                    ),
                   ),
                 ),
-              ),
-              const SizedBox(
-                height: 20,
-              ),
-              CustomTextButton(
-                text: word.validate,
-                backgroundColor: ColorsPallete.green60,
-                onPressed: () async {
-                  signIn();
-                },
-              ),
-            ],
+                const SizedBox(
+                  height: 20,
+                ),
+                CustomTextButton(
+                  text: word.validate,
+                  backgroundColor: ColorsPallete.green60,
+                  onPressed: () async {
+                    bool isValidate =
+                        emailFieldValidate && passwordFieldValidate;
+                    if (_formKey.currentState!.validate() && isValidate) {
+                      signIn(authProvider);
+                    }
+                  },
+                ),
+              ],
+            ),
           ),
-        ),
-      ),
+        );
+      }),
+    );
+  }
+
+  void signIn(AuthProvider authProvider) async {
+    try {
+      setState(() => isLoading = true);
+      await authProvider.login(context, {
+        'email': emailControllerTxt.text,
+        'password': passwordControllerTxt.text
+      });
+      if (!mounted) return;
+      Navigator.of(context).pop();
+    } catch (error) {
+      errorDialog(authProvider.errorMessage);
+    }
+  }
+
+  void successDialog(String message, {void Function()? onCallback}) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.success,
+            primaryButtonAction: onCallback,
+          ),
+        );
+      },
+    );
+  }
+
+  void errorDialog(String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.error,
+          ),
+        );
+      },
     );
   }
 }

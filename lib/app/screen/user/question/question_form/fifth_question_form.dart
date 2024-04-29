@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -141,6 +141,8 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 itemCount: widget.improvementPhysic.length,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, impPhysicIndex) {
+                  int index = int.parse(
+                      selectionPhysicIndexes.keys.elementAt(impPhysicIndex));
                   return Container(
                     margin: const EdgeInsets.only(bottom: 20),
                     child: TagWithDropdown(
@@ -152,15 +154,21 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                       tagText: widget.improvementPhysic.values
                           .elementAt(impPhysicIndex),
                       selectedValue: userProvider.physicResponse.isNotEmpty
-                          ? userProvider.physicResponse[impPhysicIndex]
+                          ? widget.improvementPhysicValue[(userProvider
+                                      .physicResponse[(index).toString()]!) -
+                                  1]
                               .toString()
                           : null,
                       preffixText: "/${widget.improvementPhysicValue.length}",
                       onCallback: (dropIndex, value) {
                         setState(() {
-                          selectionPhysicIndexes.values
-                                  .elementAt(impPhysicIndex) ==
-                              dropIndex;
+                          if (userProvider.physicResponse.isNotEmpty) {
+                            selectionPhysicIndexes.clear();
+                            selectionPhysicIndexes
+                                .addAll(userProvider.physicResponse);
+                          }
+                          selectionPhysicIndexes[index.toString()] =
+                              (dropIndex + 1);
                         });
                         userProvider.setPhysicResponse(selectionPhysicIndexes);
                       },

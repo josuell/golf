@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/models/user/token.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
@@ -10,9 +12,16 @@ class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
   final GoogleSignIn googleAuth = GoogleSignIn();
+  bool isLoading = false;
+
+  void onLoading(bool isLoading) {
+    this.isLoading = isLoading;
+    notifyListeners();
+  }
 
   Future<void> register(BuildContext context, Map<String, String> user) async {
     try {
+      onLoading(true);
       await authService.signUpService(user);
 
       // ignore: use_build_context_synchronously
@@ -22,33 +31,34 @@ class AuthProvider with ChangeNotifier {
       });
 
       notifyListeners();
-    } catch (error) {
-      if (error.toString() == "422") {
-        // errorMessage = AppLocalizations.of(context)!.emailExist;
-        errorMessage = "Email already exist";
+    } catch (e) {
+      if (e
+          .toString()
+          .contains(ConstantValue.emailExistStatusCode.toString())) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExist;
       } else {
-        errorMessage = "Unexpected error";
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
       }
+      throw Exception();
+    } finally {
+      onLoading(false);
     }
   }
 
   Future<void> login(BuildContext context, Map<String, String> user) async {
     try {
-      dynamic response = await authService.login(user);
-      await saveToken(response['token'], response['refresh_token']);
-      print("response login: $response");
+      onLoading(true);
+      TokenModel response = await authService.login(user);
+      await saveToken(response.token, response.refreshToken);
+      onLoading(false);
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
-        errorMessage = "Email or password incorrect.";
-        // ignore: use_build_context_synchronously
-        showDialog(
-          context: context,
-          builder: (_) => MessageDialog(
-            text: errorMessage,
-            dialogType: DialogType.error,
-          ),
-        );
+        errorMessage = "Email or Password incorrect";
       }
+      onLoading(false);
+      throw Exception();
     }
   }
 
@@ -80,17 +90,18 @@ class AuthProvider with ChangeNotifier {
       googleUser = await googleAuth.signIn();
       if (googleUser != null) {
         Map<String, String> displayName =
-            formatFullName(googleUser!.displayName);
+            formatFullName(googleUser.displayName);
         userParams = {
-          'email': googleUser.email ?? '',
-          'firstname': displayName['firstName'] ?? '',
+          'email': googleUser.email,
+          'firstname': displayName['firstName'] ?? "",
           'lastname': displayName['lastName'] ?? '',
-          'googleId': googleUser.id ?? '',
-          'imageUrl': googleUser.photoUrl ?? ''
+          'googleId': googleUser.id,
+          'imageUrl': googleUser.photoUrl ?? '',
         };
         try {
-          dynamic response = await authService.googleSignService(userParams);
-          await saveToken(response['token'], response['refresh_token']);
+          TokenModel response = await authService.googleSignService(userParams);
+
+          await saveToken(response.token, response.refreshToken);
         } catch (e) {
           errorMessage = e.toString();
         }

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/widgets/tag/circle_text_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class ScoringGoal extends StatefulWidget {
   const ScoringGoal({super.key});
@@ -55,11 +56,12 @@ class _ScoringGoalState extends State<ScoringGoal> {
           width: double.maxFinite,
           child: ListView.builder(
               scrollDirection: Axis.horizontal,
+              shrinkWrap: true,
               itemCount: 5,
               itemBuilder: (context, index) {
                 return Container(
                   margin: const EdgeInsets.symmetric(horizontal: 5),
-                  child: ScoreGoal(
+                  child: CircleTextTag(
                     text: "00",
                     isSelected: selectedIndex == index,
                     onPressed: () {
@@ -73,36 +75,5 @@ class _ScoringGoalState extends State<ScoringGoal> {
         )
       ],
     );
-  }
-}
-
-class ScoreGoal extends StatelessWidget {
-  final String text;
-  final bool isSelected;
-  final Function() onPressed;
-  const ScoreGoal(
-      {super.key,
-      required this.text,
-      required this.isSelected,
-      required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    TextTheme theme = Theme.of(context).textTheme;
-    return GestureDetector(
-        onTap: onPressed,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(42),
-              color: isSelected ? ColorsPallete.blue30 : ColorsPallete.grey),
-          child: Center(
-            child: Text(text,
-                style: theme.labelLarge!.copyWith(
-                    color: isSelected ? Colors.white : ColorsPallete.grey60,
-                    fontWeight: FontWeight.bold)),
-          ),
-        ));
   }
 }

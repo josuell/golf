@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 
 class ShareWithFriendsButton extends StatelessWidget {
@@ -39,7 +39,9 @@ class ShareWithFriendsButton extends StatelessWidget {
                       ),
                       Text(
                         word.inviteFriends2,
-                        style: textTheme.labelLarge,
+                        overflow: TextOverflow.clip,
+                        textAlign: TextAlign.center,
+                        style: textTheme.displaySmall,
                       )
                     ],
                   ),
@@ -83,8 +85,7 @@ class ShareWithFriendsButton extends StatelessWidget {
         child: Padding(
             padding: const EdgeInsets.all(3),
             child: CustomCircleAvatar(
-              imageUrl:
-                AppImageAssets.photo,
+              imageUrl: AppImageAssets.photo,
             )),
       ),
     );

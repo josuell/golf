@@ -91,11 +91,9 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             dropdownList: List.generate(
                 widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
             labelText: "Index",
-            selectedValue: userProvider.objectifResponse != -1
-                ? userProvider.hcpResponse.toString()
-                : null,
+            selectedValue: "${userProvider.hcpResponse.toString()} HPC",
             onChange: (dropIndex, value) {
-              userProvider.setHcpResponse(widget.hcp[dropIndex - 1]);
+              userProvider.setHcpResponse(widget.hcp[dropIndex]);
             },
           ),
           const SizedBox(

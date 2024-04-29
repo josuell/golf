@@ -56,4 +56,25 @@ class QuestionModel {
         QuestionParametersModel.fromJson(json['questionParameters']);
     isAnsweredQuestion = json['isAnsweredQuestion'] ?? false;
   }
+
+  static Map<String, dynamic> toJson({
+    int objectif = 0,
+    double hcp = 0,
+    Map<String, int>? trainingTime,
+    Map<String, int>? gameSector,
+    List<int>? technic,
+    List<int>? tactic,
+    Map<String, int>? physic,
+    List<int>? mental,
+  }) {
+    final Map<String, dynamic> data = {};
+    data["objectif"] = objectif;
+    data["hcp"] = hcp;
+    data["trainingTime"] = trainingTime;
+    data["gameSector"] = gameSector;
+    data["technic"] = technic;
+    data["tactic"] = tactic;
+    data["mental"] = mental;
+    return data;
+  }
 }

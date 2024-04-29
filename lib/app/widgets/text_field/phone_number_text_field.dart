@@ -3,21 +3,22 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
-import 'package:inside_golf_mobile/app/utils/text_field_utils.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
   final void Function(String value) onValueChanged;
-  final String? Function(String? value)? validator;
+  final void Function(bool hasError)? fieldValidatorStatus;
   final void Function(CountryCode)? onCountryCodeChange;
 
-  const PhoneNumberTextField(
-      {super.key,
-      required this.onValueChanged,
-      this.validator,
-      required this.onCountryCodeChange});
+  const PhoneNumberTextField({
+    super.key,
+    required this.onValueChanged,
+    this.fieldValidatorStatus,
+    required this.onCountryCodeChange,
+  });
 
   @override
   State<PhoneNumberTextField> createState() => _PhoneNumberTextFieldState();
@@ -31,8 +32,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
   @override
   void initState() {
     super.initState();
-    countries = CountryManager().countries;
-    print(countries);
+    // countries = CountryManager().countries;
   }
 
   List<LibPhonenumberTextFormatter> phoneNumberTextFormat() {
@@ -107,9 +107,11 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                     setState(() {
                       phoneNumberValidate = false;
                     });
-                    // return null;
                   }
                   return null;
+                },
+                fieldValidatorStatus: (hasError) {
+                  widget.fieldValidatorStatus!(hasError);
                 },
               ),
             ),
@@ -118,30 +120,30 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
         const SizedBox(
           height: 10,
         ),
-        // Visibility(
-        //   visible: !phoneNumberValidate,
-        //   child: Padding(
-        //     padding: const EdgeInsets.only(left: 15),
-        //     child: Row(
-        //       children: [
-        //         Icon(
-        //           TextFieldUtils.inputFormIcon(InputFormType.error),
-        //           size: 12.8,
-        //           color: TextFieldUtils.inputFormColor(InputFormType.error),
-        //         ),
-        //         const SizedBox(
-        //           width: 8,
-        //         ),
-        //         Text(
-        //           word.caseEmptyError,
-        //           style: textTheme.displaySmall!.copyWith(
-        //             color: ColorsPallete.red40,
-        //           ),
-        //         ),
-        //       ],
-        //     ),
-        //   ),
-        // ),
+        Visibility(
+          visible: !phoneNumberValidate,
+          child: Padding(
+            padding: const EdgeInsets.only(left: 15),
+            child: Row(
+              children: [
+                Icon(
+                  TextFieldUtils.inputFormIcon(InputFormType.error),
+                  size: 12.8,
+                  color: TextFieldUtils.inputFormColor(InputFormType.error),
+                ),
+                const SizedBox(
+                  width: 8,
+                ),
+                Text(
+                  word.caseEmptyError,
+                  style: textTheme.displaySmall!.copyWith(
+                    color: ColorsPallete.red40,
+                  ),
+                ),
+              ],
+            ),
+          ),
+        ),
       ],
     );
   }

@@ -14,8 +14,8 @@ class _VideoThumbnailState extends State<VideoThumbnail> {
   Widget build(BuildContext context) {
     return GestureDetector(
       child: SizedBox(
-        width: 170,
-        height: 170,
+        width: MediaQuery.of(context).size.width / 2 - 20,
+        height: MediaQuery.of(context).size.width / 2 - 20,
         child: ClipRRect(
           borderRadius: BorderRadius.circular(16),
           child: Stack(

@@ -1,10 +1,8 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/provider/auth_provider.dart';
@@ -33,16 +31,16 @@ class _SplashScreenState extends State<SplashScreen> {
         });
       }
       Timer(const Duration(seconds: 3), () {
-        Navigator.of(context)
-            .pushReplacement(MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
+        Navigator.of(context).pushReplacement(
+            MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
       });
     });
   }
 
   void navigateToHome() {
     Timer(const Duration(seconds: 3), () {
-      Navigator.of(context)
-          .pushReplacement(MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
+      Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
     });
   }
 
@@ -52,8 +50,8 @@ class _SplashScreenState extends State<SplashScreen> {
       child: Scaffold(
         extendBodyBehindAppBar: true,
         body: Center(
-          // child: Image(image: AssetImage('assets/images/logo2.png'), fit: BoxFit.cover,),
-        ),
+            // child: Image(image: AssetImage('assets/images/logo2.png'), fit: BoxFit.cover,),
+            ),
       ),
     );
   }
