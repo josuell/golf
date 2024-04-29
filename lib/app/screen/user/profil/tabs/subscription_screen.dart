@@ -65,7 +65,39 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                           MaterialPageRoute(
                               builder: (builder) => ChooseOfferScreen(
                                     title: selectedSubscription!.name,
-                                    offer: selectedOfferModel!,
+                                    leading: Container(
+                                      width: 136,
+                                      height: 126,
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          border: Border.all(
+                                              color: ColorsPallete.green30,
+                                              width: 1),
+                                          borderRadius:
+                                              BorderRadius.circular(16)),
+                                      padding: const EdgeInsets.all(8),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.center,
+                                        children: [
+                                          Text(
+                                            "${selectedOfferModel!.price}€",
+                                            style: textTheme.titleSmall,
+                                          ),
+                                          Text(
+                                            selectedOfferModel!.description,
+                                            overflow: TextOverflow.clip,
+                                            style: textTheme.displaySmall,
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                    content: Text(
+                                      selectedOfferModel!.title,
+                                      style: textTheme.displayMedium!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: Colors.white),
+                                    ),
                                   )));
                     }),
                 const SizedBox(
