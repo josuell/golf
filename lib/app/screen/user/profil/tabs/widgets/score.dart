@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -31,73 +33,33 @@ class _ScoreContainerState extends State<ScoreContainer> {
           word.scoresDescription,
           style: theme.labelLarge!.copyWith(fontWeight: FontWeight.bold),
         ),
-        Container(
-          margin: const EdgeInsets.symmetric(vertical: 12),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: List.generate(4, (index) {
-              return ScoreType(
+        const SizedBox(
+          height: 12,
+        ),
+        SizedBox(
+          height: 83,
+          child: ListView.builder(
+            scrollDirection: Axis.horizontal,
+            shrinkWrap: true,
+            itemCount: 4,
+            itemBuilder: (BuildContext context, int index) {
+              return Container(
+                margin: const EdgeInsets.only(right: 10),
+                child: SquareImageButton(
                   text: "test",
                   isSelected: index == selectedNoteIndex,
                   onPressed: () {
                     setState(() {
                       selectedNoteIndex = index;
                     });
-                  });
-            }),
+                  },
+                  image: AppImageAssets.logo,
+                ),
+              );
+            },
           ),
         )
       ],
-    );
-  }
-}
-
-class ScoreType extends StatelessWidget {
-  final String text;
-  final bool isSelected;
-  final Widget? image;
-  final Function() onPressed;
-  const ScoreType(
-      {super.key,
-      required this.text,
-      required this.isSelected,
-      this.image,
-      required this.onPressed});
-
-  @override
-  Widget build(BuildContext context) {
-    TextTheme theme = Theme.of(context).textTheme;
-    return GestureDetector(
-      onTap: onPressed,
-      child: Container(
-        padding: const EdgeInsets.symmetric(horizontal: 8),
-        height: 83,
-        width: 83,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: ColorsPallete.grey10, width: 1),
-            color: isSelected ? ColorsPallete.blue : Colors.transparent),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          crossAxisAlignment: CrossAxisAlignment.center,
-          children: [
-            SizedBox(
-              height: 53,
-              width: 61,
-              child: image ??
-                  Image.asset(
-                    AppImageAssets.logo,
-                    fit: BoxFit.cover,
-                  ),
-            ),
-            Text(
-              text,
-              style: theme.labelMedium!.copyWith(
-                  fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
-            )
-          ],
-        ),
-      ),
     );
   }
 }

@@ -39,7 +39,9 @@ class ShareWithFriendsButton extends StatelessWidget {
                       ),
                       Text(
                         word.inviteFriends2,
-                        style: textTheme.labelLarge,
+                        overflow: TextOverflow.clip,
+                        textAlign: TextAlign.center,
+                        style: textTheme.displaySmall,
                       )
                     ],
                   ),
@@ -83,8 +85,7 @@ class ShareWithFriendsButton extends StatelessWidget {
         child: Padding(
             padding: const EdgeInsets.all(3),
             child: CustomCircleAvatar(
-              imageUrl:
-                AppImageAssets.photo,
+              imageUrl: AppImageAssets.photo,
             )),
       ),
     );

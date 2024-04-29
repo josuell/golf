@@ -410,5 +410,37 @@
     "importVideo": "Importer une vidéo",
     "@importVideo": {
         "description": "Importer une vidéo"
+    },
+    "profilTabTitle": "Profile",
+    "@profilTabTitle": {
+        "description": "Profile"
+    },
+    "progressionTabTitle": "Ma progression",
+    "@progressionTabTitle": {
+        "description": "Ma progression"
+    },
+    "subscriptionTabTitle": "Abonnement",
+    "@subscriptionTabTitle": {
+        "description": "Abonnement"
+    },
+    "subscriptionSliver": "Sliver",
+    "@subscriptionSliver": {
+        "description": "Sliver"
+    },
+    "subscriptionPremium": "Premium",
+    "@subscriptionPremium": {
+        "description": "Premium"
+    },
+    "questionsTitle": "Les questions qui nous sont régulièrement posées ",
+    "@questionsTitle": {
+        "description": "Les questions qui nous sont régulièrement posées "
+    },
+    "chooseOffer": "Choisir cette offre",
+    "@chooseOffer": {
+        "description": "Choisir cette offre"
+    },
+    "chooseOfferDescription": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
+    "@chooseOfferDescription": {
+        "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
     }
 }

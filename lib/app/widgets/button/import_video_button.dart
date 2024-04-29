@@ -12,8 +12,8 @@ class ImportVideoButton extends StatelessWidget {
     TextTheme theme = Theme.of(context).textTheme;
     return GestureDetector(
         child: Container(
-      width: 170,
-      height: 170,
+      width: MediaQuery.of(context).size.width / 2 - 20,
+      height: MediaQuery.of(context).size.width / 2 - 20,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16), color: ColorsPallete.blue80),
       child: Column(
@@ -36,6 +36,9 @@ class ImportVideoButton extends StatelessWidget {
           ),
           Text(
             word.importVideo,
+            textAlign: TextAlign.center,
+            overflow: TextOverflow.ellipsis,
+            maxLines: 2,
             style: theme.labelLarge!
                 .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
           )
