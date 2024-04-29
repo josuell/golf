@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -160,17 +161,54 @@ class _ProfilTabState extends State<ProfilTab> {
                 padding: const EdgeInsets.all(8),
                 child: Column(
                   children: [
-                    informationRow(context, textTheme, word.age, "42 ans"),
-                    informationRow(context, textTheme, word.city, "Paris"),
-                    informationRow(
-                        context, textTheme, word.phone, "06.77.85.43.21"),
-                    informationRow(context, textTheme, word.country, "France"),
-                    informationRow(context, textTheme, word.email,
-                        "thomasdupond@gmail.com"),
-                    informationRow(
-                        context, textTheme, word.password, "*********"),
-                    informationRow(
-                        context, textTheme, word.subscription, "Premium"),
+                    ExpandedTextsBloc(
+                      leading: Text(
+                        word.age,
+                        style: textTheme.displayMedium,
+                      ),
+                      ending: Text("42 ans", style: textTheme.displayMedium),
+                      height: 56,
+                    ),
+                    ExpandedTextsBloc(
+                      leading: Text(
+                        word.city,
+                        style: textTheme.displayMedium,
+                      ),
+                      ending: Text("42 ans", style: textTheme.displayMedium),
+                      height: 56,
+                    ),
+                    ExpandedTextsBloc(
+                      leading: Text(
+                        word.phone,
+                        style: textTheme.displayMedium,
+                      ),
+                      ending: Text("42 ans", style: textTheme.displayMedium),
+                      height: 56,
+                    ),
+                    ExpandedTextsBloc(
+                      leading: Text(
+                        word.country,
+                        style: textTheme.displayMedium,
+                      ),
+                      ending: Text("42 ans", style: textTheme.displayMedium),
+                      height: 56,
+                    ),
+                    ExpandedTextsBloc(
+                      leading: Text(
+                        word.email,
+                        style: textTheme.displayMedium,
+                      ),
+                      ending: Text("42 ans", style: textTheme.displayMedium),
+                      height: 56,
+                    ),
+                    ExpandedTextsBloc(
+                      leading: Text(
+                        word.subscription,
+                        style: textTheme.displayMedium,
+                      ),
+                      ending: Text("42 ans", style: textTheme.displayMedium),
+                      height: 56,
+                    ),
                   ],
                 ),
               ),
@@ -192,36 +230,6 @@ class _ProfilTabState extends State<ProfilTab> {
                   child: ShareWithFriendsButton())
             ]),
           ),
-        ],
-      ),
-    );
-  }
-
-  Widget informationRow(BuildContext context, TextTheme theme,
-      String textToDisplay, String value) {
-    return SizedBox(
-      height: 54,
-      child: Column(
-        children: [
-          const Spacer(),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              Text(
-                textToDisplay,
-                style: theme.labelLarge,
-              ),
-              Text(
-                value,
-                style: theme.labelLarge,
-              )
-            ],
-          ),
-          const Spacer(),
-          const Divider(
-            color: ColorsPallete.grey30,
-            height: 1,
-          )
         ],
       ),
     );
