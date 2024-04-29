@@ -13,4 +13,8 @@ class AppIconAssets {
   static String videoIcon = "$iconBasePath/video_icon.png";
   static String searchIcon = "$iconBasePath/search_icon.png";
   static String lockIcon = "$iconBasePath/lock_icon.png";
+  static String applePay = "$iconBasePath/applepay.svg";
+  static String stripe = "$iconBasePath/Stripe.svg";
+  static String paypal = "$iconBasePath/paypal.svg";
+  static String googlePay = "$iconBasePath/gpay.svg";
 }
