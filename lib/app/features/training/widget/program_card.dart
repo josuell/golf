@@ -45,25 +45,31 @@ class _ProgramCardState extends State<ProgramCard> {
                     const SizedBox(
                       height: 8.0,
                     ),
-                    Row(
-                      children: [
-                        Expanded(
-                          child: CustomTextButton(
-                            text: 'Découvrir',
-                            onPressed: () {},
-                            backgroundColor: ColorsPallete.green60,
-                            foregroundColor: ColorsPallete.white,
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: CustomTextButton(
+                              text: 'Découvrir',
+                              onPressed: () {},
+                              backgroundColor: ColorsPallete.green60,
+                              foregroundColor: ColorsPallete.white,
+                            ),
                           ),
-                        ),
-                        Expanded(
-                          child: CustomTextButton(
-                            text: 'Découvrir',
-                            onPressed: () {},
-                            backgroundColor: ColorsPallete.white,
-                            foregroundColor: ColorsPallete.grey100,
+                          const SizedBox(width: 8.0,),
+                          Expanded(
+                            child: CustomTextButton(
+                              hasIcon: true,
+                              icon: SvgPicture.asset('assets/icons/eye_icon.svg'),
+                              text: 'Découvrir',
+                              onPressed: () {},
+                              backgroundColor: ColorsPallete.white,
+                              foregroundColor: ColorsPallete.grey100,
+                            ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
                   ],
                 ),
