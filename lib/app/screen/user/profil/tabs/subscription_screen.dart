@@ -1,14 +1,11 @@
-import 'package:decimal/decimal.dart';
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:inside_golf_mobile/app/models/profil/subscription_model.dart';
-import 'package:inside_golf_mobile/app/utils/common.dart';
+import 'package:inside_golf_mobile/app/models/profil/subscription/subscription_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   const SubscriptionScreen({super.key});
@@ -27,11 +24,13 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         TabItem(
             text: word.subscriptionSliver,
             widget: subscriptionTab(
-                context: context, sub: Subscription.defaultSubscriptions[0])),
+                context: context,
+                sub: SubscriptionModel.defaultSubscriptions[0])),
         TabItem(
             text: word.subscriptionPremium,
             widget: subscriptionTab(
-                context: context, sub: Subscription.defaultSubscriptions[1]))
+                context: context,
+                sub: SubscriptionModel.defaultSubscriptions[1]))
       ]),
       bottomSheet: SizedBox(
         height: 133,
@@ -60,7 +59,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   }
 
   Widget subscriptionTab(
-      {required BuildContext context, required Subscription sub}) {
+      {required BuildContext context, required SubscriptionModel sub}) {
     return SingleChildScrollView(
       child: Padding(
         padding: const EdgeInsets.symmetric(horizontal: 20),
@@ -71,7 +70,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
   }
 
-  Widget subscription(Subscription subscription) {
+  Widget subscription(SubscriptionModel subscription) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme theme = Theme.of(context).textTheme;
     return Container(
@@ -119,7 +118,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
   }
 
-  Widget fixedPrice(Subscription subscription, TextTheme theme) {
+  Widget fixedPrice(SubscriptionModel subscription, TextTheme theme) {
     return Column(
       children: [
         Text(
@@ -133,7 +132,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               .copyWith(fontSize: 18, color: ColorsPallete.red40),
         ),
         Text(
-          "soit ${subscription.price! * Decimal.parse("12")} pour 1 ans",
+          "soit ${subscription.price! * 12} pour 1 ans",
           style: theme.labelSmall,
         ),
         Text(
@@ -149,11 +148,11 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
   }
 
-  Widget multipleOffers(Subscription subscription, TextTheme theme) {
-    Decimal? selectedValue;
+  Widget multipleOffers(SubscriptionModel subscription, TextTheme theme) {
+    double? selectedValue;
     return Column(
       children: List.generate(subscription.offers!.length, (index) {
-        SubscriptionOffer offer = subscription.offers![index];
+        SubscriptionOfferModel offer = subscription.offers![index];
         return RadioListTile(
           value: offer.price,
           groupValue: selectedValue,
@@ -175,7 +174,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     );
   }
 
-  Widget planContainer(List<OfferPlan> list, TextTheme theme) {
+  Widget planContainer(List<OfferPlanModel> list, TextTheme theme) {
     return Container(
       margin: const EdgeInsets.symmetric(vertical: 10),
       child: Column(
@@ -184,7 +183,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
               mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: List.generate(list.length, (index) {
-                OfferPlan plan = list[index];
+                OfferPlanModel plan = list[index];
                 return Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.start,

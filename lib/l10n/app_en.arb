@@ -430,5 +430,16 @@
     "chooseOfferDescription": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
     "@chooseOfferDescription": {
         "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
+    },
+    "profilTabTitle": "Profile",
+    "@profilTabTitle": {
+        "description": "Profile"
+    },
+    "progressionTabTitle": "Ma progression",
+    "@progressionTabTitle": {
+        "description": "Ma progression"
+    },"subscriptionTabTitle": "Abonnement",
+    "@subscriptionTabTitle": {
+        "description": "Abonnement"
     }
 }
