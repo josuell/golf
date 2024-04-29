@@ -109,8 +109,10 @@
     "reductionCode":"J'ai un code de réduction !",
     "enterCodePlaceholder":"Entrer mon code",
     "priceTTC":"Prix TTC",
+    "priceAfterPromo":"Prix après code promo",
     "ht":"HT (hors taxe)",
     "tva":"TVA (20%)",
     "paymentMethod":"Mode de paiement",
-    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat."
+    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
+    "total":"Total"
 }

@@ -459,6 +459,10 @@
     "@priceTTC": {
         "description": "Prix TTC"
     },
+    "priceAfterPromo":"Prix après code promo",
+    "@priceAfterPromo": {
+        "description": "Prix après code promo"
+    },
     "ht":"HT (hors taxe)",
     "@ht": {
         "description": "HT (hors taxe)"
@@ -474,5 +478,9 @@
     "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
     "@paymentMethodDescription": {
         "description": "Choisissez votre mode paiement poour valider votre achat."
+    },
+    "total":"Total",
+    "@total": {
+        "description": "Total"
     }
 }
