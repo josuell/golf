@@ -24,4 +24,11 @@ class AuthService {
         .then((methode) => methode.post(AuthEndPoint.signin, data: user));
     return TokenModel.fromJson(response.data);
   }
+
+  Future<dynamic> googleSignService(Map<String, String> user) async {
+    Response response = await api
+        .dio()
+        .then((methode) => methode.post(AuthEndPoint.googleSignin, data: user));
+    return TokenModel.fromJson(response.data);
+  }
 }

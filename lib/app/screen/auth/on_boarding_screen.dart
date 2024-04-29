@@ -12,7 +12,10 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+import '../../features/auth/provider/auth_provider.dart';
 
 class OnBoardingScreen extends StatefulWidget {
   const OnBoardingScreen({super.key});
@@ -33,6 +36,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+    AuthProvider authProvider = Provider.of<AuthProvider>(context, listen: false);
     return Scaffold(
       body: LoaderWrapper(
         isLoading: false,
@@ -147,12 +151,12 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                         CustomTextButton(
                           text: word.wantConnect,
                           onPressed: () {
-                            // loginModalBottomSheet();
-                            Navigator.of(context).push(
-                              MaterialPageRoute(
-                                builder: (_) => const NavbarMainScreen(),
-                              ),
-                            );
+                            loginModalBottomSheet();
+                            // Navigator.of(context).push(
+                            //   MaterialPageRoute(
+                            //     builder: (_) => const NavbarMainScreen(),
+                            //   ),
+                            // );
                           },
                         ),
                         const SizedBox(
@@ -218,20 +222,24 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           icon: Image.asset(
                             AppImageAssets.google,
                           ),
-                          onPressed: () {},
+                          onPressed: () async{
+                           await  authProvider.googleLogin();
+                          },
                         ),
                         const SizedBox(
                           height: 12,
                         ),
                         Visibility(
-                          visible: Platform.isIOS,
+                          visible: Platform.isAndroid,
                           child: IconTextButton(
                             text: word.signInWithApple,
                             backgroundColor: Colors.black,
                             icon: Image.asset(
                               AppImageAssets.apple,
                             ),
-                            onPressed: () {},
+                            onPressed: () {
+                              authProvider.googleLogOut();
+                            },
                           ),
                         ),
                         const SizedBox(

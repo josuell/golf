@@ -1,14 +1,17 @@
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/models/user/token.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
+  final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
 
   void onLoading(bool isLoading) {
@@ -63,5 +66,52 @@ class AuthProvider with ChangeNotifier {
     final prefs = SharedPreferencesUtils.instance;
     await prefs.setStringValue('access_token', newToken);
     await prefs.setStringValue('refresh_token', newRefreshToken);
+  }
+
+  Future<void> logOut() async {
+    final prefs = SharedPreferencesUtils.instance;
+    await prefs.setStringValue('access_token', "");
+    await prefs.setStringValue('refresh_token', "");
+  }
+
+  Future<bool> hasToken() async {
+    final prefs = SharedPreferencesUtils.instance;
+    String token = await prefs.getStringValue('access_token');
+    bool hasTokenValue = token.isNotEmpty;
+    notifyListeners();
+    return hasTokenValue;
+  }
+
+  Future<void> googleLogin() async {
+    GoogleSignInAccount? googleUser;
+    Map<String, String> userParams;
+
+    try {
+      googleUser = await googleAuth.signIn();
+      if (googleUser != null) {
+        Map<String, String> displayName =
+            formatFullName(googleUser.displayName);
+        userParams = {
+          'email': googleUser.email,
+          'firstname': displayName['firstName'] ?? "",
+          'lastname': displayName['lastName'] ?? '',
+          'googleId': googleUser.id,
+          'imageUrl': googleUser.photoUrl ?? '',
+        };
+        try {
+          TokenModel response = await authService.googleSignService(userParams);
+
+          await saveToken(response.token, response.refreshToken);
+        } catch (e) {
+          errorMessage = e.toString();
+        }
+      }
+    } catch (error) {
+      errorMessage = 'Unexpected error';
+    }
+  }
+
+  Future<void> googleLogOut() async {
+    googleAuth.signOut();
   }
 }

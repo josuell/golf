@@ -5,8 +5,8 @@ import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/theme.dart';
 import 'package:provider/provider.dart';
@@ -71,7 +71,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         Locale('en'),
         Locale('fr'),
       ],
-      home: const OnBoardingScreen(),
+      home: const SplashScreen(),
     );
   }
 }
