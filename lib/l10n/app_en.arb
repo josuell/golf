@@ -482,5 +482,9 @@
     "total":"Total",
     "@total": {
         "description": "Total"
+    },
+    "payWith":"Payer avec ",
+    "@payWith": {
+        "description": "Payer avec "
     }
 }

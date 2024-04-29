@@ -114,5 +114,6 @@
     "tva":"TVA (20%)",
     "paymentMethod":"Mode de paiement",
     "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
-    "total":"Total"
+    "total":"Total",
+    "payWith":"Payer avec "
 }
