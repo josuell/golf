@@ -30,26 +30,70 @@ class _ProgramCardState extends State<ProgramCard> {
               top: 16,
               right: 16,
               child: SvgPicture.asset('assets/icons/lock_badge.svg')),
-          Positioned(
-            bottom: 10,
-            child: Column(
-              children: [
-                Text('Objectif 90',
-                    style: textTheme.titleLarge?.copyWith(
-                        color: ColorsPallete.white,
-                        fontWeight: FontWeight.w700)),
-                const SizedBox(
-                  height: 8,
+          Positioned.fill(
+              bottom: 10,
+              child: Align(
+                alignment: Alignment.bottomCenter,
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Text('Objectif 90',
+                        style: textTheme.titleLarge?.copyWith(
+                          color: ColorsPallete.white,
+                          fontWeight: FontWeight.w700,
+                        )),
+                    const SizedBox(
+                      height: 8.0,
+                    ),
+                    Row(
+                      children: [
+                        Expanded(
+                          child: CustomTextButton(
+                            text: 'Découvrir',
+                            onPressed: () {},
+                            backgroundColor: ColorsPallete.green60,
+                            foregroundColor: ColorsPallete.white,
+                          ),
+                        ),
+                        Expanded(
+                          child: CustomTextButton(
+                            text: 'Découvrir',
+                            onPressed: () {},
+                            backgroundColor: ColorsPallete.white,
+                            foregroundColor: ColorsPallete.grey100,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ],
                 ),
-                CustomTextButton(
-                  text: 'Découvrir',
-                  onPressed: () {},
-                  backgroundColor: ColorsPallete.white,
-                  foregroundColor: ColorsPallete.green60,
-                )
-              ],
-            ),
-          )
+              )
+              // Column(
+              //   children: [
+              //     Align(
+              //       alignment: Alignment.bottomCenter,
+              //       child: Text('Objectif 90',
+              //           textAlign: TextAlign.center,
+              //           style: textTheme.titleLarge?.copyWith(
+              //             color: ColorsPallete.white,
+              //             fontWeight: FontWeight.w700,
+              //           )),
+              //     ),
+              //     CustomTextButton(
+              //       text: 'Découvrir',
+              //       onPressed: () {},
+              //       backgroundColor: ColorsPallete.green60,
+              //       foregroundColor: ColorsPallete.white,
+              //     ),
+              //     CustomTextButton(
+              //       text: 'Infos',
+              //       onPressed: () {},
+              //       backgroundColor: ColorsPallete.white,
+              //       foregroundColor: ColorsPallete.grey100,
+              //     ),
+              //   ],
+              // ),
+              )
         ],
       ),
     );
