@@ -13,6 +13,7 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
+  SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
   String _accessTokenKey = "access_token";
@@ -76,6 +77,14 @@ class AuthProvider with ChangeNotifier {
     final prefs = SharedPreferencesUtils.instance;
     await prefs.setStringValue(_accessTokenKey, "");
     await prefs.setStringValue(_refreshTokenKey, "");
+
+    switch (signinMethod) {
+      case SigninMethod.google:
+        await googleLogOut();
+        break;
+      default:
+        break;
+    }
   }
 
   Future<bool> hasToken() async {
@@ -105,6 +114,7 @@ class AuthProvider with ChangeNotifier {
         try {
           TokenModel response = await authService.googleSignService(userParams);
           await saveToken(response.token, response.refreshToken);
+          signinMethod = SigninMethod.google;
         } catch (e) {
           errorMessage = e.toString();
         }
@@ -139,6 +149,7 @@ class AuthProvider with ChangeNotifier {
       }
       TokenModel response = await authService.googleSignService(userParams);
       await saveToken(response.token, response.refreshToken);
+      signinMethod = SigninMethod.apple;
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
@@ -151,3 +162,5 @@ class AuthProvider with ChangeNotifier {
     await googleAuth.signOut();
   }
 }
+
+enum SigninMethod { usernamePassword, google, apple, facebook }
