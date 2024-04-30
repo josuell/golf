@@ -5,7 +5,9 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class ProgramCard extends StatefulWidget {
-  const ProgramCard({super.key});
+  final String imagePath;
+
+  const ProgramCard({super.key, required this.imagePath});
 
   @override
   State<ProgramCard> createState() => _ProgramCardState();
@@ -16,8 +18,8 @@ class _ProgramCardState extends State<ProgramCard> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
-      width: MediaQuery.of(context).size.width / 0.5,
-      height: MediaQuery.of(context).size.height / 3.5,
+      // width: MediaQuery.of(context).size.width / 0.5,
+      // height: MediaQuery.of(context).size.height / 3.5,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(24),
           image: const DecorationImage(
@@ -57,12 +59,14 @@ class _ProgramCardState extends State<ProgramCard> {
                               foregroundColor: ColorsPallete.white,
                             ),
                           ),
-                          const SizedBox(width: 8.0,),
+                          const SizedBox(
+                            width: 8.0,
+                          ),
                           Expanded(
                             child: CustomTextButton(
                               hasIcon: true,
-                              icon: SvgPicture.asset('assets/icons/eye_icon.svg'),
-                              text: 'Découvrir',
+                              icon: SvgPicture.asset(widget.imagePath),
+                              text: 'Infos',
                               onPressed: () {},
                               backgroundColor: ColorsPallete.white,
                               foregroundColor: ColorsPallete.grey100,
