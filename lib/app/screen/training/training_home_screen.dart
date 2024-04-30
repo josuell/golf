@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:inside_golf_mobile/app/widgets/search_text_field/search_text_field.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
 

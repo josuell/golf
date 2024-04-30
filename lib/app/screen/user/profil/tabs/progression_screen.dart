@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
@@ -10,7 +8,6 @@ import 'package:inside_golf_mobile/app/widgets/button/import_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_thumbnail.dart';
-import 'package:percent_indicator/percent_indicator.dart';
 
 class ProgressionTab extends StatefulWidget {
   const ProgressionTab({super.key});

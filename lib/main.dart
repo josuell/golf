@@ -1,7 +1,6 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
@@ -14,7 +13,7 @@ import 'package:inside_golf_mobile/config/firebase_options.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  await init();
+  // await init();
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );

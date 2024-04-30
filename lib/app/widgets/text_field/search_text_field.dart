@@ -15,7 +15,7 @@ class SearchTextField extends StatefulWidget {
 class _SearchTextFieldState extends State<SearchTextField> {
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
+    // TextTheme textTheme = Theme.of(context).textTheme;
     BorderRadius borderRadius = BorderRadius.circular(26.0);
     BorderSide borderSide = const BorderSide(
       color: ColorsPallete.grey10,
