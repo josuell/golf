@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
-import 'package:flutter_svg/flutter_svg.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
