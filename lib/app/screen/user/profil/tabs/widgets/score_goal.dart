@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/custom_tooltip.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/circle_text_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -16,7 +17,7 @@ class _ScoringGoalState extends State<ScoringGoal> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    TextTheme theme = Theme.of(context).textTheme;
+    TextTheme textTheme = Theme.of(context).textTheme;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
@@ -25,28 +26,16 @@ class _ScoringGoalState extends State<ScoringGoal> {
           children: [
             Text(
               word.scoringGoal,
-              style: theme.titleSmall,
+              style: textTheme.titleSmall,
             ),
-            IconButton(
-                onPressed: () {},
-                icon: Container(
-                  height: 24,
-                  width: 24,
-                  decoration: BoxDecoration(
-                      border: Border.all(color: ColorsPallete.blue80, width: 2),
-                      borderRadius: BorderRadius.circular(20)),
-                  child: const Center(
-                      child: Icon(
-                    Icons.question_mark,
-                    size: 13,
-                    color: ColorsPallete.blue80,
-                  )),
-                ))
+            const CustomToolTip(
+              message: "test tool tip",
+            )
           ],
         ),
         Text(
           word.scoringGoalDescription,
-          style: theme.labelMedium!.copyWith(fontWeight: FontWeight.bold),
+          style: textTheme.labelMedium!.copyWith(fontWeight: FontWeight.bold),
         ),
         const SizedBox(
           height: 10,
