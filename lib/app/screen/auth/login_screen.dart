@@ -188,6 +188,9 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       );
     } catch (error) {
+      setState(() {
+        isLoading = false;
+      });
       errorDialog(authProvider.errorMessage);
     }
   }
