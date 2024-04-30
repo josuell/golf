@@ -3,17 +3,17 @@ class ProfilModel {
   final String firstname;
   final String lastname;
   final String uuid;
-  final String phone;
-  final String imageUrl;
+  final String? phone;
+  final String? imageUrl;
 
-  factory ProfilModel.fromJson(Map<String, Object> json) {
+  factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
-      email: json["email"] as String,
-      firstname: json["firstname"] as String,
-      lastname: json["lastname"] as String,
-      uuid: json["uuid"] as String,
-      phone: json["phone"] as String,
-      imageUrl: json["imageUrl"] as String,
+      email: json["email"],
+      firstname: json["firstname"],
+      lastname: json["lastname"],
+      uuid: json["uuid"],
+      phone: json["phone"] ?? "",
+      imageUrl: json["imageUrl"] ?? "",
     );
   }
 
