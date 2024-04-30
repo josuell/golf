@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/profil/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -245,7 +247,19 @@ class _ProfilTabState extends State<ProfilTab> {
                     padding: const EdgeInsets.symmetric(vertical: 8.0),
                     child: CustomTextButton(
                       text: word.logout,
-                      onPressed: () {},
+                      onPressed: () async {
+                        profilProvider.onLoading(true);
+                        var authProvider =
+                            Provider.of<AuthProvider>(context, listen: false);
+                        await authProvider.logOut();
+                        profilProvider.onLoading(false);
+                        if (mounted) {
+                          Navigator.pushReplacement(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (_) => const OnBoardingScreen()));
+                        }
+                      },
                       backgroundColor: ColorsPallete.blue80,
                     ),
                   ),
