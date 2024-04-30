@@ -4,6 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/features/profil/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -26,6 +27,7 @@ void main() async {
         ChangeNotifierProvider(
           create: (context) => UserProvider(),
         ),
+        ChangeNotifierProvider(create: (context) => ProfilProvider()),
       ],
       child: const InsideGolfApp(),
     ),
