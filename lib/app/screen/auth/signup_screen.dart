@@ -1,9 +1,8 @@
 import 'dart:async';
-
-import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/date_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -13,7 +12,6 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/phone_number_text_field.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -81,53 +79,6 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
       );
     });
-  }
-
-  Future<List<DateTime?>?> datePicker(
-      AppLocalizations word, TextTheme textTheme) async {
-    List<DateTime?>? dateSelected = await showCalendarDatePicker2Dialog(
-      context: context,
-      dialogBackgroundColor: Colors.white,
-      config: CalendarDatePicker2WithActionButtonsConfig(
-        calendarType: CalendarDatePicker2Type.single,
-        centerAlignModePicker: true,
-        selectedDayHighlightColor: ColorsPallete.blue80,
-        selectedRangeHighlightColor: ColorsPallete.blue80,
-        todayTextStyle: textTheme.displayMedium!.copyWith(
-          color: ColorsPallete.blue80,
-          fontWeight: FontWeight.bold,
-        ),
-        controlsTextStyle: textTheme.titleSmall!.copyWith(
-          color: ColorsPallete.blue80,
-          fontWeight: FontWeight.bold,
-        ),
-        weekdayLabelTextStyle: textTheme.displayMedium!.copyWith(
-          color: ColorsPallete.blue80,
-          fontWeight: FontWeight.bold,
-        ),
-        cancelButton: Text(
-          word.cancel,
-          style: textTheme.displayMedium!.copyWith(
-            color: ColorsPallete.blue80,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        okButton: Padding(
-          padding: const EdgeInsets.only(left: 30, right: 30),
-          child: Text(
-            "OK",
-            style: textTheme.displayMedium!.copyWith(
-              color: ColorsPallete.blue80,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        buttonPadding: const EdgeInsets.symmetric(horizontal: 5),
-      ),
-      dialogSize: const Size(325, 400),
-      borderRadius: BorderRadius.circular(30),
-    );
-    return dateSelected;
   }
 
   Widget signupForm(AppLocalizations word, TextTheme textTheme) {
@@ -204,46 +155,17 @@ class _SignupScreenState extends State<SignupScreen> {
                 const SizedBox(
                   height: 20,
                 ),
-                GestureDetector(
-                  onTap: () async {
-                    List<DateTime?>? datePicked =
-                        await datePicker(word, textTheme);
-
+                DateTextField(
+                  onValueChanged: (value) {
                     setState(() {
-                      String formattedDateString =
-                          DateFormat("yyyy/MM/dd", "fr_FR")
-                              .format(datePicked![0]!);
-                      dateInputController.text = formattedDateString;
-                      print('here ${dateInputController.text}');
+                      dateInputController.text = value;
                     });
                   },
-                  child: CustomTextField(
-                    labelText: "Date",
-                    controller: dateInputController,
-                    hintText: "DD/MM/YYYY",
-                    enableInput: false,
-                    onChange: (value) {
-                      setState(() {
-                        dateInputController.text = value;
-                      });
-                    },
-                    validator: (value) {
-                      if (value!.isEmpty) {
-                        return {
-                          InputFormType.error: word.caseEmptyError,
-                        };
-                      } else {
-                        return {
-                          InputFormType.normal: "",
-                        };
-                      }
-                    },
-                    fieldValidatorStatus: (hasError) {
-                      setState(() {
-                        dateFieldValidate = hasError;
-                      });
-                    },
-                  ),
+                  fieldValidatorStatus: (hasError) {
+                    setState(() {
+                      dateFieldValidate = hasError;
+                    });
+                  },
                 ),
                 const SizedBox(
                   height: 20,
@@ -409,7 +331,6 @@ class _SignupScreenState extends State<SignupScreen> {
         'birthdate': dateInputController.text
       });
       // ignore: use_build_context_synchronously
-      Navigator.of(context).pop();
       successDialog(
         word.userCreatedSuccess,
         onCallback: () {

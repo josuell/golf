@@ -2,6 +2,7 @@ import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -44,28 +45,30 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return LoaderWrapper(
-      isLoading: isLoading,
-      child: SingleChildScrollView(
-        child: Padding(
-          padding: const EdgeInsets.all(16),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(word.wantConnect, style: textTheme.titleSmall!),
-              const SizedBox(
-                height: 8,
-              ),
-              Text(word.connectInstruction, style: textTheme.displayLarge!),
-              loginForm(word, textTheme),
-              const SizedBox(
-                height: 20,
-              ),
-            ],
+    return Consumer<UserProvider>(builder: (context, authProvider, _) {
+      return LoaderWrapper(
+        isLoading: authProvider.isLoading,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(word.wantConnect, style: textTheme.titleSmall!),
+                const SizedBox(
+                  height: 8,
+                ),
+                Text(word.connectInstruction, style: textTheme.displayLarge!),
+                loginForm(word, textTheme),
+                const SizedBox(
+                  height: 20,
+                ),
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   Widget loginForm(

@@ -74,6 +74,7 @@ class QuestionModel {
     data["gameSector"] = gameSector;
     data["technic"] = technic;
     data["tactic"] = tactic;
+    data["physic"] = physic;
     data["mental"] = mental;
     return data;
   }

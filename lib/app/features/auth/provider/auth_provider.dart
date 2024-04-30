@@ -1,5 +1,4 @@
 import 'package:dio/dio.dart';
-import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -32,7 +31,7 @@ class AuthProvider with ChangeNotifier {
         "password": user['password'].toString(),
       });
 
-      notifyListeners();
+      onLoading(false);
     } catch (e) {
       if (e
           .toString()
@@ -43,9 +42,9 @@ class AuthProvider with ChangeNotifier {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
       }
-      throw Exception();
-    } finally {
+
       onLoading(false);
+      throw Exception();
     }
   }
 
@@ -58,6 +57,9 @@ class AuthProvider with ChangeNotifier {
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
         errorMessage = "Email or Password incorrect";
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       onLoading(false);
       throw Exception();
@@ -84,11 +86,12 @@ class AuthProvider with ChangeNotifier {
     return hasTokenValue;
   }
 
-  Future<void> signingWithGoogle() async {
+  Future<void> signingWithGoogle(BuildContext context) async {
     GoogleSignInAccount? googleUser;
     Map<String, String> userParams;
 
     try {
+      onLoading(true);
       googleUser = await googleAuth.signIn();
       if (googleUser != null) {
         Map<String, String> displayName =
@@ -100,15 +103,13 @@ class AuthProvider with ChangeNotifier {
           'googleId': googleUser.id,
           'imageUrl': googleUser.photoUrl ?? '',
         };
-        try {
-          TokenModel response = await authService.googleSignService(userParams);
-          await saveToken(response.token, response.refreshToken);
-        } catch (e) {
-          errorMessage = e.toString();
-        }
+        TokenModel response = await authService.googleSignInService(userParams);
+        await saveToken(response.token, response.refreshToken);
       }
-    } catch (error) {
-      errorMessage = 'Unexpected error';
+    } catch (e) {
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      onLoading(false);
+      throw Exception();
     }
   }
 
@@ -122,26 +123,27 @@ class AuthProvider with ChangeNotifier {
         ],
       );
 
+      print(credential);
+
       Map<String, String> userParams = {
         "accessToken": credential.authorizationCode,
         "userIdentifier": credential.userIdentifier!,
       };
       if ((credential.givenName != null) || (credential.familyName != null)) {
-        final List<Locale> systemLocales = PlatformDispatcher.instance.locales;
-        String isoCountryCode = systemLocales.first.countryCode!;
         userParams.addAll({
           "firstname": credential.givenName!,
           "lastname": credential.familyName!,
-          "language": isoCountryCode
         });
       }
-      TokenModel response = await authService.googleSignService(userParams);
+      TokenModel response = await authService.appleSignInService(userParams);
       await saveToken(response.token, response.refreshToken);
     } catch (e) {
       // ignore: use_build_context_synchronously
+
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-    } finally {
+
       onLoading(false);
+      throw Exception(e);
     }
   }
 

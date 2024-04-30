@@ -115,6 +115,15 @@ class _CustomTextFieldState extends State<CustomTextField> {
           maxLines: widget.maxLines,
           scrollPhysics: const BouncingScrollPhysics(),
           validator: (value) {
+            return null;
+          },
+          onFieldSubmitted: (value) {
+            if (widget.onSubmit != null) {
+              widget.onSubmit!(value);
+            }
+          },
+          onChanged: (value) {
+            widget.onChange(value);
             validatorValue = widget.validator(value);
             if (validatorValue != null) {
               setState(() {
@@ -136,14 +145,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 widget.fieldValidatorStatus!(true);
               }
             }
-            return null;
           },
-          onFieldSubmitted: (value) {
-            if (widget.onSubmit != null) {
-              widget.onSubmit!(value);
-            }
-          },
-          onChanged: (value) => widget.onChange(value),
           keyboardType: widget.inputType ?? TextInputType.text,
           obscureText:
               widget.obscureText! ? passwordVisible : widget.obscureText!,

@@ -154,11 +154,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           text: word.wantConnect,
                           onPressed: () {
                             loginModalBottomSheet();
-                            // Navigator.of(context).push(
-                            //   MaterialPageRoute(
-                            //     builder: (_) => const NavbarMainScreen(),
-                            //   ),
-                            // );
                           },
                         ),
                         const SizedBox(
@@ -226,7 +221,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           ),
                           onPressed: () async {
                             try {
-                              await authProvider.signingWithGoogle();
+                              await authProvider.signingWithGoogle(context);
                               // ignore: use_build_context_synchronously
                               Navigator.of(context).pushReplacement(
                                 MaterialPageRoute(
@@ -242,14 +237,28 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           height: 12,
                         ),
                         Visibility(
-                          visible: Platform.isAndroid,
+                          visible: Platform.isIOS,
                           child: IconTextButton(
                             text: word.signInWithApple,
                             backgroundColor: Colors.black,
                             icon: Image.asset(
                               AppImageAssets.apple,
                             ),
-                            onPressed: () {},
+                            onPressed: () async {
+                              try {
+                                await authProvider.sigingWithApple(context);
+                                // ignore: use_build_context_synchronously
+                                Navigator.of(context).pushReplacement(
+                                  MaterialPageRoute(
+                                    builder: (_) => const NavbarMainScreen(),
+                                  ),
+                                );
+                              } catch (e) {
+                                if (!e.toString().contains("canceled")) {
+                                  errorDialog(authProvider.errorMessage);
+                                }
+                              }
+                            },
                           ),
                         ),
                         const SizedBox(

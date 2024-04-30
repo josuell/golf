@@ -25,10 +25,23 @@ class AuthService {
     return TokenModel.fromJson(response.data);
   }
 
-  Future<dynamic> googleSignService(Map<String, String> user) async {
-    Response response = await api
-        .dio()
-        .then((methode) => methode.post(AuthEndPoint.googleSignin, data: user));
-    return TokenModel.fromJson(response.data);
+  Future<dynamic> googleSignInService(Map<String, String> user) async {
+    try {
+      Response response = await api.dio().then(
+          (methode) => methode.post(AuthEndPoint.googleSignin, data: user));
+      return TokenModel.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
+  Future<dynamic> appleSignInService(Map<String, String> user) async {
+    try {
+      Response response = await api.dio().then(
+          (methode) => methode.post(AuthEndPoint.googleSignin, data: user));
+      return TokenModel.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
   }
 }
