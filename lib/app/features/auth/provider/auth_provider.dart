@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
@@ -7,6 +8,7 @@ import 'package:inside_golf_mobile/app/models/user/token.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
@@ -82,7 +84,7 @@ class AuthProvider with ChangeNotifier {
     return hasTokenValue;
   }
 
-  Future<void> googleLogin() async {
+  Future<void> signingWithGoogle() async {
     GoogleSignInAccount? googleUser;
     Map<String, String> userParams;
 
@@ -100,7 +102,6 @@ class AuthProvider with ChangeNotifier {
         };
         try {
           TokenModel response = await authService.googleSignService(userParams);
-
           await saveToken(response.token, response.refreshToken);
         } catch (e) {
           errorMessage = e.toString();
@@ -111,7 +112,40 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  Future<void> sigingWithApple(BuildContext context) async {
+    try {
+      onLoading(true);
+      final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      Map<String, String> userParams = {
+        "accessToken": credential.authorizationCode,
+        "userIdentifier": credential.userIdentifier!,
+      };
+      if ((credential.givenName != null) || (credential.familyName != null)) {
+        final List<Locale> systemLocales = PlatformDispatcher.instance.locales;
+        String isoCountryCode = systemLocales.first.countryCode!;
+        userParams.addAll({
+          "firstname": credential.givenName!,
+          "lastname": credential.familyName!,
+          "language": isoCountryCode
+        });
+      }
+      TokenModel response = await authService.googleSignService(userParams);
+      await saveToken(response.token, response.refreshToken);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
+    }
+  }
+
   Future<void> googleLogOut() async {
-    googleAuth.signOut();
+    await googleAuth.signOut();
   }
 }

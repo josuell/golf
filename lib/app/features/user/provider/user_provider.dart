@@ -11,11 +11,18 @@ class UserProvider with ChangeNotifier {
   double hcpResponse = 1;
   List<String> trainingDayResponse = [];
   Map<String, int> trainingTimeResponse = {};
-  Map<String, int> trainingTimeHomeResponse = {};
-  Map<String, int> gameSectorResponse = {};
+  Map<String, int> trainingTimeHomeResponse = {"8": 1};
+  Map<String, int> gameSectorResponse = {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1
+  };
   List<int> technicResponse = [];
   List<int> tacticResponse = [];
-  Map<String, int> physicResponse = {};
+  Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
   List<int> mentalResponse = [];
 
   UserProvider() {

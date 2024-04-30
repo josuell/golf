@@ -1,6 +1,8 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
@@ -180,7 +182,11 @@ class _LoginScreenState extends State<LoginScreen> {
         'password': passwordControllerTxt.text
       });
       if (!mounted) return;
-      Navigator.of(context).pop();
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => const NavbarMainScreen(),
+        ),
+      );
     } catch (error) {
       errorDialog(authProvider.errorMessage);
     }

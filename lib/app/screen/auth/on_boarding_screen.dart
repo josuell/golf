@@ -1,12 +1,13 @@
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/auth/login_screen.dart';
 import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/screen/auth/signup_screen.dart';
-import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -36,7 +37,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    AuthProvider authProvider = Provider.of<AuthProvider>(context, listen: false);
+    AuthProvider authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
     return Scaffold(
       body: LoaderWrapper(
         isLoading: false,
@@ -222,8 +224,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           icon: Image.asset(
                             AppImageAssets.google,
                           ),
-                          onPressed: () async{
-                           await  authProvider.googleLogin();
+                          onPressed: () async {
+                            try {
+                              await authProvider.signingWithGoogle();
+                              // ignore: use_build_context_synchronously
+                              Navigator.of(context).pushReplacement(
+                                MaterialPageRoute(
+                                  builder: (_) => const NavbarMainScreen(),
+                                ),
+                              );
+                            } catch (e) {
+                              errorDialog(authProvider.errorMessage);
+                            }
                           },
                         ),
                         const SizedBox(
@@ -237,9 +249,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             icon: Image.asset(
                               AppImageAssets.apple,
                             ),
-                            onPressed: () {
-                              authProvider.googleLogOut();
-                            },
+                            onPressed: () {},
                           ),
                         ),
                         const SizedBox(
@@ -276,46 +286,80 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
 
   loginModalBottomSheet() {
     showModalBottomSheet(
-        isScrollControlled: true,
-        context: (context),
-        clipBehavior: Clip.antiAlias,
-        shape: const RoundedRectangleBorder(
-          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-        ),
-        builder: (_) {
-          return AnimatedPadding(
-            padding: MediaQuery.of(context).viewInsets,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.decelerate,
-            child: Container(
-              color: Colors.white,
-              height: MediaQuery.of(context).size.height - 100,
-              child: Column(
-                children: [
-                  Container(
-                    width: 140,
-                    height: 2,
-                    margin: const EdgeInsets.only(top: 30),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-                      color: ColorsPallete.blue80,
-                    ),
+      isScrollControlled: true,
+      context: (context),
+      clipBehavior: Clip.antiAlias,
+      shape: const RoundedRectangleBorder(
+        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+      ),
+      builder: (_) {
+        return AnimatedPadding(
+          padding: MediaQuery.of(context).viewInsets,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.decelerate,
+          child: Container(
+            color: Colors.white,
+            height: MediaQuery.of(context).size.height - 100,
+            child: Column(
+              children: [
+                Container(
+                  width: 140,
+                  height: 2,
+                  margin: const EdgeInsets.only(top: 30),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: ColorsPallete.blue80,
                   ),
-                  const SizedBox(
-                    height: 5,
+                ),
+                const SizedBox(
+                  height: 5,
+                ),
+                Expanded(
+                  child: LoginScreen(
+                    onResetPassword: () {
+                      resetModalBottomSheet();
+                    },
                   ),
-                  Expanded(
-                    child: LoginScreen(
-                      onResetPassword: () {
-                        resetModalBottomSheet();
-                      },
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-          );
-        });
+          ),
+        );
+      },
+    );
+  }
+
+  void successDialog(String message, {void Function()? onCallback}) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.success,
+            primaryButtonAction: onCallback,
+          ),
+        );
+      },
+    );
+  }
+
+  void errorDialog(String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.error,
+          ),
+        );
+      },
+    );
   }
 
   signupModalBottomSheet() {

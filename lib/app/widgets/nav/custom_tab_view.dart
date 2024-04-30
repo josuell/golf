@@ -79,26 +79,27 @@ class _CustomTabViewState extends State<CustomTabView>
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
         child: TabBar(
-            controller: _tabController,
-            dividerColor: Colors.transparent,
-            indicatorSize: TabBarIndicatorSize.tab,
-            indicator: BoxDecoration(
-                borderRadius: BorderRadius.circular(12),
-                color: Colors.white,
-                boxShadow: [
-                  BoxShadow(
-                      blurRadius: 5,
-                      offset: const Offset(0, 4),
-                      spreadRadius: 0,
-                      color: Colors.black.withOpacity(0.06))
-                ]),
-            unselectedLabelColor: ColorsPallete.grey70,
-            labelColor: ColorsPallete.green60,
-            labelStyle:
-                textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
-            tabs: widget.items
-                .map((item) => Text(item.text.toUpperCase()))
-                .toList()),
+          controller: _tabController,
+          dividerColor: Colors.transparent,
+          indicatorSize: TabBarIndicatorSize.tab,
+          indicator: BoxDecoration(
+              borderRadius: BorderRadius.circular(12),
+              color: Colors.white,
+              boxShadow: [
+                BoxShadow(
+                    blurRadius: 5,
+                    offset: const Offset(0, 4),
+                    spreadRadius: 0,
+                    color: Colors.black.withOpacity(0.06))
+              ]),
+          unselectedLabelColor: ColorsPallete.grey70,
+          labelColor: ColorsPallete.green60,
+          labelStyle:
+              textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
+          tabs: widget.items
+              .map((item) => Text(item.text.toUpperCase()))
+              .toList(),
+        ),
       ),
     );
   }

@@ -121,8 +121,15 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 inputFormType = validatorValue!.keys.first;
                 errorMessage = validatorValue!.values.first;
               });
-              if (widget.fieldValidatorStatus != null) {
-                widget.fieldValidatorStatus!(false);
+              if ((inputFormType == InputFormType.error) ||
+                  (inputFormType == InputFormType.warning)) {
+                if (widget.fieldValidatorStatus != null) {
+                  widget.fieldValidatorStatus!(false);
+                }
+              } else {
+                if (widget.fieldValidatorStatus != null) {
+                  widget.fieldValidatorStatus!(true);
+                }
               }
             } else {
               if (widget.fieldValidatorStatus != null) {

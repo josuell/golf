@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
-import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
   final void Function(String value) onValueChanged;
@@ -27,7 +26,7 @@ class PhoneNumberTextField extends StatefulWidget {
 class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
   bool phoneNumberValidate = true;
   String isoCode = "FR";
-  List<CountryWithPhoneCode> countries = [];
+  // List<CountryWithPhoneCode> countries = [];
 
   @override
   void initState() {
@@ -35,15 +34,15 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     // countries = CountryManager().countries;
   }
 
-  List<LibPhonenumberTextFormatter> phoneNumberTextFormat() {
-    List<LibPhonenumberTextFormatter> list = [];
-    for (var element in countries) {
-      list.add(
-        LibPhonenumberTextFormatter(country: element),
-      );
-    }
-    return list;
-  }
+  // List<LibPhonenumberTextFormatter> phoneNumberTextFormat() {
+  //   List<LibPhonenumberTextFormatter> list = [];
+  //   for (var element in countries) {
+  //     list.add(
+  //       LibPhonenumberTextFormatter(country: element),
+  //     );
+  //   }
+  //   return list;
+  // }
 
   @override
   Widget build(BuildContext context) {

@@ -33,6 +33,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   }
 
   void initDaySelected() {
+    UserProvider userProvider =
+        Provider.of<UserProvider>(context, listen: false);
     for (var element in widget.trainingTimeResponse) {
       selectionIndexes.addAll({
         element: 1,
@@ -43,6 +45,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         element: 1,
       });
     }
+    userProvider.setTrainingTimeResponse(selectionIndexes);
+    userProvider.setTrainingTimeHomeResponse(selectionHomeIndex);
   }
 
   @override

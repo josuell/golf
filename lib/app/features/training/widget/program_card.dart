@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -19,11 +18,12 @@ class _ProgramCardState extends State<ProgramCard> {
       width: MediaQuery.of(context).size.width / 0.5,
       height: MediaQuery.of(context).size.height / 3.5,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(24),
-          image: const DecorationImage(
-            image: AssetImage('assets/images/golf.png'),
-            fit: BoxFit.cover,
-          )),
+        borderRadius: BorderRadius.circular(24),
+        image: const DecorationImage(
+          image: AssetImage('assets/images/golf.png'),
+          fit: BoxFit.cover,
+        ),
+      ),
       child: Stack(
         children: [
           Positioned(
