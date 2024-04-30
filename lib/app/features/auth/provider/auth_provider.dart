@@ -15,6 +15,8 @@ class AuthProvider with ChangeNotifier {
   String errorMessage = "";
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
+  String _accessTokenKey = "access_token";
+  String _refreshTokenKey = "refresh_token";
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -66,19 +68,19 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> saveToken(newToken, newRefreshToken) async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue('access_token', newToken);
-    await prefs.setStringValue('refresh_token', newRefreshToken);
+    await prefs.setStringValue(_accessTokenKey, newToken);
+    await prefs.setStringValue(_refreshTokenKey, newRefreshToken);
   }
 
   Future<void> logOut() async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue('access_token', "");
-    await prefs.setStringValue('refresh_token', "");
+    await prefs.setStringValue(_accessTokenKey, "");
+    await prefs.setStringValue(_refreshTokenKey, "");
   }
 
   Future<bool> hasToken() async {
     final prefs = SharedPreferencesUtils.instance;
-    String token = await prefs.getStringValue('access_token');
+    String token = await prefs.getStringValue(_accessTokenKey);
     bool hasTokenValue = token.isNotEmpty;
     notifyListeners();
     return hasTokenValue;
