@@ -59,10 +59,15 @@ class _ProfilTabState extends State<ProfilTab> {
                     Stack(
                       fit: StackFit.expand,
                       children: [
-                        Image.asset(
-                          AppImageAssets.photo,
-                          fit: BoxFit.cover,
-                        ),
+                        profilProvider.profil.imageUrl != null
+                            ? Image.network(
+                                profilProvider.profil.imageUrl!,
+                                fit: BoxFit.cover,
+                              )
+                            : Image.asset(
+                                AppImageAssets.photo,
+                                fit: BoxFit.cover,
+                              ),
                         Container(
                           decoration: BoxDecoration(
                               gradient: LinearGradient(
@@ -188,8 +193,9 @@ class _ProfilTabState extends State<ProfilTab> {
                             word.age,
                             style: textTheme.displayMedium,
                           ),
-                          ending:
-                              Text("42 ans", style: textTheme.displayMedium),
+                          ending: Text(
+                              "${profilProvider.profil.age!} ${word.years}",
+                              style: textTheme.displayMedium),
                           height: 56,
                         ),
                         ExpandedTextsBloc(
@@ -197,8 +203,8 @@ class _ProfilTabState extends State<ProfilTab> {
                             word.city,
                             style: textTheme.displayMedium,
                           ),
-                          ending:
-                              Text("42 ans", style: textTheme.displayMedium),
+                          ending: Text(profilProvider.profil.city!,
+                              style: textTheme.displayMedium),
                           height: 56,
                         ),
                         ExpandedTextsBloc(
@@ -215,8 +221,8 @@ class _ProfilTabState extends State<ProfilTab> {
                             word.country,
                             style: textTheme.displayMedium,
                           ),
-                          ending:
-                              Text("42 ans", style: textTheme.displayMedium),
+                          ending: Text(profilProvider.profil.country!,
+                              style: textTheme.displayMedium),
                           height: 56,
                         ),
                         ExpandedTextsBloc(
@@ -233,8 +239,8 @@ class _ProfilTabState extends State<ProfilTab> {
                             word.subscription,
                             style: textTheme.displayMedium,
                           ),
-                          ending:
-                              Text("42 ans", style: textTheme.displayMedium),
+                          ending: Text(profilProvider.profil.subscription!,
+                              style: textTheme.displayMedium),
                           height: 56,
                         ),
                       ],
