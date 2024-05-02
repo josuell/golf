@@ -13,7 +13,11 @@ class ProfilProvider with ChangeNotifier {
       lastname: "",
       uuid: "",
       phone: "",
-      imageUrl: "");
+      imageUrl: "",
+      age: 0,
+      city: "",
+      country: "",
+      subscription: "");
   final ProfilService _service = ProfilService();
 
   void onLoading(bool isLoading) {
