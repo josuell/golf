@@ -29,6 +29,7 @@ class CustomTextField extends StatefulWidget {
   final int? maxLines;
   final int? maxLength;
   final List<TextInputFormatter>? inputFormateurs;
+  final Widget? prefixIcon;
 
   const CustomTextField({
     Key? key,
@@ -55,6 +56,7 @@ class CustomTextField extends StatefulWidget {
     this.showInfoIcon = false,
     this.tooltipMessage = "",
     this.fieldValidatorStatus,
+    this.prefixIcon,
   }) : super(key: key);
 
   @override
@@ -154,6 +156,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
           inputFormatters: widget.inputFormateurs ?? [],
           cursorColor: ColorsPallete.blue80,
           decoration: InputDecoration(
+            prefixIcon: widget.prefixIcon,
             suffixIcon: widget.obscureText!
                 ? IconButton(
                     onPressed: () {
