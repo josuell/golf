@@ -115,5 +115,8 @@
     "paymentMethod":"Mode de paiement",
     "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
     "total":"Total",
-    "payWith":"Payer avec "
+    "payWith":"Payer avec ",
+    "logoutMessage":"Voulez-vous déconnecter de l'application?",
+    "yes":"Oui",
+    "no":"Non"
 }

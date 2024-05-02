@@ -119,9 +119,13 @@ class _MessageDialogState extends State<MessageDialog>
                     AppLocalizations.of(context)!.cancel,
                 backgroundColor: widget.secondaryButtonColor,
                 onPressed: () {
-                  if (widget.primaryButtonAction != null) {
+                  if (widget.secondaryButtonAction != null) {
                     widget.secondaryButtonAction!();
                   }
+                  _controller.reverse();
+                  Future.delayed(const Duration(milliseconds: 700), () {
+                    Navigator.of(context).pop();
+                  });
                 },
               ),
             ),

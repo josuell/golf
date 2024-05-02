@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart
 import 'package:inside_golf_mobile/app/features/profil/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
@@ -249,17 +250,34 @@ class _ProfilTabState extends State<ProfilTab> {
                     child: CustomTextButton(
                       text: word.logout,
                       onPressed: () async {
-                        profilProvider.onLoading(true);
-                        var authProvider =
-                            Provider.of<AuthProvider>(context, listen: false);
-                        await authProvider.logOut();
-                        profilProvider.onLoading(false);
-                        if (mounted) {
-                          pushReplacementWithoutNavBar(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (_) => const OnBoardingScreen()));
-                        }
+                        showDialog(
+                            context: context,
+                            barrierDismissible: true,
+                            builder: (_) {
+                              return PopScope(
+                                  child: MessageDialog(
+                                text: word.logoutMessage,
+                                dialogType: DialogType.info,
+                                primaryButtonText: word.no,
+                                secondaryButtonText: word.yes,
+                                closeOnPrimaryClicked: true,
+                                secondaryButtonAction: () async {
+                                  profilProvider.onLoading(true);
+                                  var authProvider = Provider.of<AuthProvider>(
+                                      context,
+                                      listen: false);
+                                  await authProvider.logOut();
+                                  profilProvider.onLoading(false);
+                                  if (mounted) {
+                                    pushReplacementWithoutNavBar(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (_) =>
+                                                const OnBoardingScreen()));
+                                  }
+                                },
+                              ));
+                            });
                       },
                       backgroundColor: ColorsPallete.blue80,
                     ),
