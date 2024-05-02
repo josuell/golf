@@ -2,6 +2,19 @@
 <!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
 <plist version="1.0">
 <dict>
+    <key>GIDClientID</key>
+    <string>769927311243-a8co14r7cliua21372aoa4def5d1vj8h.apps.googleusercontent.com</string>
+    <key>CFBundleURLTypes</key>
+    <array>
+        <dict>
+            <key>CFBundleTypeRole</key>
+            <string>Editor</string>
+            <key>CFBundleURLSchemes</key>
+            <array>
+                <string>com.googleusercontent.apps.769927311243-a8co14r7cliua21372aoa4def5d1vj8h</string>
+            </array>
+        </dict>
+    </array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
 	<key>CADisableMinimumFrameDurationOnPhone</key>

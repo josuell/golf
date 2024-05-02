@@ -139,9 +139,7 @@ class AuthProvider with ChangeNotifier {
       await saveToken(response.token, response.refreshToken);
     } catch (e) {
       // ignore: use_build_context_synchronously
-
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-
       onLoading(false);
       throw Exception(e);
     }
