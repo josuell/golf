@@ -46,11 +46,12 @@ class _LayoutState extends State<Layout> {
               children: [
                 Text(
                   widget.title,
-                  style: textTheme.headlineSmall!.copyWith(
-                      color: !widget.isBackgroundDark
-                          ? ColorsPallete.blue80
-                          : ColorsPallete.white,
-                      fontWeight: FontWeight.w700),
+                  style: textTheme.titleSmall!.copyWith(
+                    color: !widget.isBackgroundDark
+                        ? ColorsPallete.blue80
+                        : ColorsPallete.white,
+                    fontSize: 20,
+                  ),
                 ),
                 const SizedBox(
                   width: 24,
@@ -72,11 +73,12 @@ class _LayoutState extends State<Layout> {
               height: 21,
             ),
             SizedBox(
-                width:
-                    widget.widthCard ?? MediaQuery.of(context).size.width / 0.5,
-                height: widget.heigthCard ??
-                    MediaQuery.of(context).size.height / 3.5,
-                child: widget.cardContent),
+              width:
+                  widget.widthCard ?? MediaQuery.of(context).size.width / 0.5,
+              height:
+                  widget.heigthCard ?? MediaQuery.of(context).size.height / 3.5,
+              child: widget.cardContent,
+            ),
             const SizedBox(
               height: 21,
             ),

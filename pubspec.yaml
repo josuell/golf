@@ -55,8 +55,8 @@ dependencies:
   shared_preferences: ^2.0.18
   provider: ^6.1.2
   flutter_local_notifications: ^17.0.1
-  firebase_core: any
-  firebase_messaging: any
+  firebase_core: ^2.30.1
+  firebase_messaging: ^14.9.1
   percent_indicator: ^4.2.3
   google_sign_in: ^6.2.1
   flutter_svg: ^2.0.10+1
