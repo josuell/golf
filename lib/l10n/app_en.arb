@@ -502,5 +502,17 @@
     "years":"ans",
     "@years": {
         "description": "ans"
+    },
+    "programs":"Tous nos programmes",
+    "@programs": {
+        "description": "Tous nos programmes"
+    },
+    "programsHint":"Trouve ton programme / ta séance",
+    "@programsHint": {
+        "description": "Trouve ton programme / ta séance"
+    },
+    "programsInfo":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
+    "@programsInfo": {
+        "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
     }
 }
