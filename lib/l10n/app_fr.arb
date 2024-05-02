@@ -118,5 +118,6 @@
     "payWith":"Payer avec ",
     "logoutMessage":"Voulez-vous déconnecter de l'application?",
     "yes":"Oui",
-    "no":"Non"
+    "no":"Non",
+    "years":"ans"
 }
