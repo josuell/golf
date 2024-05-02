@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
-
-import '../../../../core/theme/color_pallete.dart';
-import '../../../widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class Layout extends StatefulWidget {
   final String title;
@@ -10,15 +9,18 @@ class Layout extends StatefulWidget {
   final bool isBackgroundDark;
   final double? widthCard;
   final double? heigthCard;
+  final Function()? onButtonPressed;
 
-  const Layout(
-      {super.key,
-      required this.title,
-      required this.buttonText,
-      required this.cardContent,
-      this.isBackgroundDark = true,
-      this.widthCard,
-      this.heigthCard});
+  const Layout({
+    super.key,
+    required this.title,
+    required this.buttonText,
+    required this.cardContent,
+    this.isBackgroundDark = true,
+    this.widthCard,
+    this.heigthCard,
+    this.onButtonPressed,
+  });
 
   @override
   State<Layout> createState() => _LayoutState();
@@ -59,7 +61,11 @@ class _LayoutState extends State<Layout> {
                   width: MediaQuery.of(context).size.width / 3,
                   child: CustomTextButton(
                     text: widget.buttonText,
-                    onPressed: () {},
+                    onPressed: () {
+                      if (widget.onButtonPressed != null) {
+                        widget.onButtonPressed!();
+                      }
+                    },
                     backgroundColor: !widget.isBackgroundDark
                         ? ColorsPallete.blue
                         : ColorsPallete.white,
