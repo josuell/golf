@@ -85,6 +85,7 @@ class ShareWithFriendsButton extends StatelessWidget {
         child: Padding(
             padding: const EdgeInsets.all(3),
             child: CustomCircleAvatar(
+              borderColor: ColorsPallete.blue,
               imageUrl: AppImageAssets.photo,
             )),
       ),
