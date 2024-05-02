@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
@@ -59,10 +60,14 @@ class _ProfilTabState extends State<ProfilTab> {
                     Stack(
                       fit: StackFit.expand,
                       children: [
-                        profilProvider.profil.imageUrl != null
-                            ? Image.network(
-                                profilProvider.profil.imageUrl!,
-                                fit: BoxFit.cover,
+                        profilProvider.profil.imageUrl.isNotEmpty
+                            ? CachedNetworkImage(
+                                imageUrl: profilProvider.profil.imageUrl,
+                                errorWidget: (context, url, error) =>
+                                    Image.asset(
+                                  AppImageAssets.photo,
+                                  fit: BoxFit.cover,
+                                ),
                               )
                             : Image.asset(
                                 AppImageAssets.photo,
