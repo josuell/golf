@@ -1,4 +1,5 @@
 import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -6,8 +7,10 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/shader/custom_shader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class ProgramsScreen extends StatefulWidget {
@@ -82,29 +85,65 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     //   fit: BoxFit.cover,
                     // );
                     return Container(
-                      height: 215,
+                      height: 300,
                       decoration:
                           BoxDecoration(borderRadius: BorderRadius.circular(8)),
                       child: Stack(
+                        alignment: Alignment.center,
                         fit: StackFit.expand,
                         children: [
-                          CachedNetworkImage(
-                            imageUrl: "https://i.pravatar.cc/500",
-                            fit: BoxFit.cover,
-                            height: double.maxFinite,
-                            width: double.maxFinite,
-                            progressIndicatorBuilder:
-                                (context, message, progress) {
-                              return const CustomShader();
-                            },
-                            errorWidget: (context, url, error) => Image.asset(
-                              AppImageAssets.photo,
-                              fit: BoxFit.cover,
-                              alignment: Alignment.center,
-                              height: double.maxFinite,
-                              width: double.maxFinite,
-                            ),
-                          ),
+                          // CachedNetworkImage(
+                          //   imageUrl: "https://i.pravatar.cc/500",
+                          //   fit: BoxFit.cover,
+                          //   progressIndicatorBuilder:
+                          //       (context, message, progress) {
+                          //     return const CustomShader();
+                          //   },
+                          //   imageBuilder: (context, _) {
+                          //     return Image(
+                          //       image: _,
+                          //       fit: BoxFit.cover,
+                          //     );
+                          //   },
+                          //   errorWidget: (context, url, error) => Image.asset(
+                          //     AppImageAssets.photo,
+                          //     fit: BoxFit.cover,
+                          //     alignment: Alignment.center,
+                          //     height: double.maxFinite,
+                          //     width: double.maxFinite,
+                          //   ),
+                          // ),
+                          // Image.network(
+                          //   "https://i.pravatar.cc/1000",
+                          //   fit: BoxFit.cover,
+                          // ),
+                          Positioned(
+                              bottom: 0,
+                              child: Padding(
+                                padding: const EdgeInsets.all(8),
+                                child: Row(
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceEvenly,
+                                  children: [
+                                    CustomTextButton(
+                                        text: "Button", onPressed: () {}),
+                                    Container(
+                                      height: 35,
+                                      width: 35,
+                                      child: IconButton(
+                                        onPressed: () {},
+                                        icon: SvgPicture.asset(
+                                          AppIconAssets.eyeIcon,
+                                          width: 5,
+                                          height: 5,
+                                          fit: BoxFit.cover,
+                                        ),
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ))
                         ],
                       ),
                     );
