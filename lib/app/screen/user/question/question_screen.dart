@@ -65,11 +65,11 @@ class _QuestionScreenState extends State<QuestionScreen> {
                     : word.send,
                 backgroundColor: nextButtonColorStatus(userProvider),
                 onPressed: () async {
-                  setState(() async {
+                  setState(() {
                     if (questionIndex < (ConstantValue.questionNumber - 1)) {
                       nextButtonAction(userProvider);
                     } else {
-                      await userProvider
+                      userProvider
                           .postQuestionResponse()
                           .then((value) => Navigator.of(context).pop())
                           .onError((error, stackTrace) {

@@ -59,13 +59,16 @@ class AuthProvider with ChangeNotifier {
       onLoading(false);
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
-        errorMessage = "Email or Password incorrect";
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.badCredentialMessage;
       } else {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       onLoading(false);
       throw Exception();
+    } finally {
+      onLoading(false);
     }
   }
 
@@ -119,6 +122,7 @@ class AuthProvider with ChangeNotifier {
         signinMethod = SigninMethod.google;
       }
     } catch (e) {
+      // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
       onLoading(false);
       throw Exception();
@@ -134,8 +138,6 @@ class AuthProvider with ChangeNotifier {
           AppleIDAuthorizationScopes.fullName,
         ],
       );
-
-      print(credential);
 
       Map<String, String> userParams = {
         "accessToken": credential.authorizationCode,
@@ -160,6 +162,39 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> googleLogOut() async {
     await googleAuth.signOut();
+  }
+
+  Future<void> sendMailToResetPassword(
+      BuildContext context, Map<String, String> data) async {
+    try {
+      onLoading(true);
+      await authService.sendMailToResetPassword(data);
+      onLoading(false);
+    } on DioException catch (error) {
+      if (error.response?.data["code"] == 404) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailNotExist;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      onLoading(false);
+      throw Exception(error);
+    }
+  }
+
+  Future<void> resetPassword(
+      BuildContext context, Map<String, String> data) async {
+    try {
+      onLoading(true);
+      await authService.resetPassword(data);
+      onLoading(false);
+    } catch (error) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      onLoading(false);
+      throw Exception(error);
+    }
   }
 }
 

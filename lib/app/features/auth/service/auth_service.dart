@@ -13,8 +13,8 @@ class AuthService {
           .then((methode) => methode.post(AuthEndPoint.signup, data: user));
 
       return response.statusCode;
-    } catch (error, stacktrace) {
-      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    } catch (error) {
+      throw Exception(error);
     }
   }
 
@@ -25,23 +25,51 @@ class AuthService {
     return TokenModel.fromJson(response.data);
   }
 
-  Future<dynamic> googleSignInService(Map<String, String> user) async {
+  Future<TokenModel> googleSignInService(Map<String, String> user) async {
     try {
       Response response = await api.dio().then(
           (methode) => methode.post(AuthEndPoint.googleSignin, data: user));
       return TokenModel.fromJson(response.data);
     } catch (e) {
-      throw Exception();
+      throw Exception(e);
     }
   }
 
-  Future<dynamic> appleSignInService(Map<String, String> user) async {
+  Future<TokenModel> appleSignInService(Map<String, String> user) async {
     try {
       Response response = await api.dio().then(
           (methode) => methode.post(AuthEndPoint.googleSignin, data: user));
       return TokenModel.fromJson(response.data);
     } catch (e) {
-      throw Exception();
+      throw Exception(e);
+    }
+  }
+
+  Future<dynamic> sendMailToResetPassword(Map<String, String> data) async {
+    try {
+      Response response = await api.dio().then(
+            (methode) => methode.post(
+              AuthEndPoint.sendMailToReset,
+              data: data,
+            ),
+          );
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<dynamic> resetPassword(Map<String, String> data) async {
+    try {
+      Response response = await api.dio().then(
+            (methode) => methode.put(
+              AuthEndPoint.resetPassword,
+              data: data,
+            ),
+          );
+      return response.statusCode;
+    } catch (e) {
+      throw Exception(e);
     }
   }
 }

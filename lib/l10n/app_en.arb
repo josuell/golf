@@ -129,9 +129,17 @@
     "@userCreatedSuccess": {
         "description": "Votre compte a été créé avec succès"
     },
+    "badCredentialMessage": "Identifiant ou mot de passe erroné.\nVeuillez réessayer!",
+    "@badCredentialMessage": {
+        "description": "Identifiant ou Mot de passe erroné. Veuillez réessayer!"
+    },
     "emailExist": "L'Email que vous avez entrer est déjà utilisé!",
     "@emailExist": {
         "description": "L'Email que vous avez entrer est déjà utilisé!"
+    },
+    "emailNotExist": "L'Email que vous avez saisie n'existe pas!",
+    "@emailNotExist": {
+        "description": "L'Email que vous avez saisie n'existe pas!"
     },
     "userNotCreatedError": "Votre compte n'a pas été créer. Veuillez reessayer!",
     "@userNotCreatedError": {

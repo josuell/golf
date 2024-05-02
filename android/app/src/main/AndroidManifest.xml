@@ -29,8 +29,14 @@
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
                 <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="http" android:host="54.37.227.218:5001" />
-                <data android:scheme="https"/>
+                <data android:scheme="http" />
+                <data android:scheme="https" />
+                <data 
+                    android:host="spin360.madiapps.com" 
+                    android:pathPrefix="/reset"
+                    
+                />
+                <data android:pathPattern="/reset/.*" />
             </intent-filter>
         </activity>
         <!-- Don't delete the meta-data below.

@@ -34,7 +34,7 @@ class DioClient {
     await prefs.setStringValue('refresh_token', "");
   }
 
-  Future<Dio> dio() async {
+  Future<Dio> dio({String? resetPasswordToken = ""}) async {
     await accessToken();
     // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
 
@@ -47,8 +47,9 @@ class DioClient {
       options.baseUrl = baseUrl;
       options.headers['Accept'] = "application/json";
 
-      if (_token!.isNotEmpty) {
-        options.headers['Authorization'] = "Bearer $_token";
+      if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
+        options.headers['Authorization'] =
+            "Bearer ${resetPasswordToken!.isNotEmpty ? resetPasswordToken : _token}";
       }
 
       return handler.next(options);

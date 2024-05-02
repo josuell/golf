@@ -1,16 +1,20 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
+import 'package:provider/provider.dart';
 
 class ResetPasswordScreen extends StatefulWidget {
   final bool isEmailScreen;
+  final String? token;
   const ResetPasswordScreen({
     super.key,
     required this.isEmailScreen,
+    this.token = "",
   });
 
   @override
@@ -20,6 +24,7 @@ class ResetPasswordScreen extends StatefulWidget {
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   String password = "";
+  String email = "";
   bool isEmailFieldValidate = false;
   bool isPasswordFieldValidate = false;
   bool isConfirmPasswordFieldValidate = false;
@@ -28,39 +33,42 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.all(16),
-        child: Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              widget.isEmailScreen
-                  ? word.resetMyPassword
-                  : word.createYourNewPassword,
-              style: textTheme.titleSmall!,
-            ),
-            const SizedBox(
-              height: 5,
-            ),
-            Text(
+    return Consumer<AuthProvider>(builder: (context, authProvider, _) {
+      return SingleChildScrollView(
+        child: Padding(
+          padding: const EdgeInsets.all(16),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Text(
                 widget.isEmailScreen
-                    ? word.resetPasswordInstruction
-                    : word.createYourNewPasswordInstruction,
-                style: textTheme.displayLarge!),
-            widget.isEmailScreen
-                ? sendMailForm(word, textTheme)
-                : resetPasswordForm(word, textTheme),
-            const SizedBox(
-              height: 20,
-            ),
-          ],
+                    ? word.resetMyPassword
+                    : word.createYourNewPassword,
+                style: textTheme.titleSmall!,
+              ),
+              const SizedBox(
+                height: 5,
+              ),
+              Text(
+                  widget.isEmailScreen
+                      ? word.resetPasswordInstruction
+                      : word.createYourNewPasswordInstruction,
+                  style: textTheme.displayLarge!),
+              widget.isEmailScreen
+                  ? sendMailForm(word, textTheme, authProvider)
+                  : resetPasswordForm(word, textTheme, authProvider),
+              const SizedBox(
+                height: 20,
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 
-  Widget sendMailForm(AppLocalizations word, TextTheme textTheme) {
+  Widget sendMailForm(
+      AppLocalizations word, TextTheme textTheme, AuthProvider authProvider) {
     return SingleChildScrollView(
       child: Form(
         key: _formKey,
@@ -74,7 +82,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 labelText: word.renterYourEmail,
                 hintText: word.enterEmail,
                 inputType: TextInputType.emailAddress,
-                onChange: (value) {},
+                onChange: (value) {
+                  setState(() {
+                    email = value;
+                  });
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return {InputFormType.error: word.caseEmptyError};
@@ -95,10 +107,15 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomTextButton(
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
-                onPressed: () {
+                onPressed: () async {
                   if (_formKey.currentState!.validate() &&
                       isEmailFieldValidate) {
-                    Navigator.of(context).pop();
+                    await authProvider
+                        .sendMailToResetPassword(context, {
+                          "email": email,
+                        })
+                        .then((value) => Navigator.of(context).pop())
+                        .onError((error, stackTrace) => null);
                   }
                 },
               ),
@@ -109,7 +126,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     );
   }
 
-  Widget resetPasswordForm(AppLocalizations word, TextTheme textTheme) {
+  Widget resetPasswordForm(
+    AppLocalizations word,
+    TextTheme textTheme,
+    AuthProvider authProvider,
+  ) {
     return SingleChildScrollView(
       child: Form(
         key: _formKey,
@@ -138,8 +159,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     return {
                       InputFormType.warning: word.emailInvalid,
                     };
+                  } else {
+                    return {
+                      InputFormType.normal: "",
+                    };
                   }
-                  return null;
                 },
                 fieldValidatorStatus: (hasError) {
                   setState(() {
@@ -183,12 +207,17 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomTextButton(
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
-                onPressed: () {
+                onPressed: () async {
                   bool isFormFieldValidate =
                       isPasswordFieldValidate && isConfirmPasswordFieldValidate;
                   if (_formKey.currentState!.validate() &&
                       isFormFieldValidate) {
-                    Navigator.of(context).pop();
+                    await authProvider
+                        .resetPassword(context, {
+                          "password": password,
+                        })
+                        .then((value) => Navigator.of(context).pop())
+                        .onError((error, stackTrace) => null);
                   }
                 },
               ),

@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/app/features/profil/provider/profil_provider.
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/core/theme/theme.dart';
+import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/config/firebase_options.dart';
 
@@ -61,7 +61,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
     return MaterialApp(
       title: 'Flutter Demo',
       debugShowCheckedModeBanner: false,
-      theme: AppTheme.appTheme,
+      theme: TextAppTheme.appTheme,
       localizationsDelegates: const [
         AppLocalizations.delegate,
         GlobalMaterialLocalizations.delegate,

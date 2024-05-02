@@ -1,6 +1,9 @@
+import 'dart:async';
 import 'dart:io';
 
+import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -27,226 +30,224 @@ class OnBoardingScreen extends StatefulWidget {
 
 class _OnBoardingScreenState extends State<OnBoardingScreen> {
   int instructionIndex = 0;
+  final _appLinks = AppLinks();
+  late StreamSubscription<Uri> _linkSubscription;
+  Uri? deepLink;
 
   @override
   void initState() {
     super.initState();
+    listenDeepLink();
+  }
+
+  void listenDeepLink() async {
+    deepLink = await _appLinks.getLatestAppLink();
+    _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
+      deepLink = uri;
+    });
+  }
+
+  @override
+  void dispose() {
+    _linkSubscription.cancel();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    AuthProvider authProvider =
-        Provider.of<AuthProvider>(context, listen: false);
-    return Scaffold(
-      body: LoaderWrapper(
-        isLoading: false,
-        child: SizedBox(
-          width: MediaQuery.of(context).size.width,
-          height: MediaQuery.of(context).size.height,
-          child: Stack(
-            alignment: Alignment.center,
-            children: [
-              Positioned.fill(
-                child: Image.asset(
-                  AppImageAssets.backgroundGif,
-                  fit: BoxFit.cover,
+    return Consumer<AuthProvider>(builder: (context, authProvider, _) {
+      SchedulerBinding.instance.addPostFrameCallback(
+        (timeStamp) {
+          if (deepLink != null) {
+            resetModalBottomSheet(token: "Token");
+          }
+        },
+      );
+      return Scaffold(
+        body: LoaderWrapper(
+          isLoading: false,
+          child: SizedBox(
+            width: MediaQuery.of(context).size.width,
+            height: MediaQuery.of(context).size.height,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                Positioned.fill(
+                  child: Image.asset(
+                    AppImageAssets.backgroundGif,
+                    fit: BoxFit.cover,
+                  ),
                 ),
-              ),
-              Positioned.fill(
-                child: Container(
-                  color: Colors.black.withOpacity(0.5),
+                Positioned.fill(
+                  child: Container(
+                    color: Colors.black.withOpacity(0.5),
+                  ),
                 ),
-              ),
-              SafeArea(
-                child: SingleChildScrollView(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        Image.asset(
-                          AppImageAssets.logo,
-                          fit: BoxFit.cover,
-                        ),
-                        const SizedBox(
-                          height: 16,
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(7),
-                          child: Column(
+                SafeArea(
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          Image.asset(
+                            AppImageAssets.logo,
+                            fit: BoxFit.cover,
+                          ),
+                          const SizedBox(
+                            height: 16,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(7),
+                            child: Column(
+                              children: [
+                                Text(
+                                  word.onBoardingMotivation,
+                                  textAlign: TextAlign.center,
+                                  style: textTheme.titleLarge!.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                SizedBox(
+                                  height: 50,
+                                  child: PageView(
+                                      onPageChanged: (value) {
+                                        setState(() {
+                                          instructionIndex = value;
+                                        });
+                                      },
+                                      children: [
+                                        Center(
+                                          child: Text(
+                                            word.onBoardingInformation,
+                                            textAlign: TextAlign.center,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        Center(
+                                          child: Text(
+                                            word.onBoardingInformation,
+                                            textAlign: TextAlign.center,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                        Center(
+                                          child: Text(
+                                            word.onBoardingInformation,
+                                            textAlign: TextAlign.center,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      ]),
+                                ),
+                              ],
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 16,
+                          ),
+                          AnimatedSmoothIndicator(
+                            activeIndex: instructionIndex,
+                            count: 3,
+                            effect: const ExpandingDotsEffect(
+                              expansionFactor: 3,
+                              dotHeight: 10,
+                              dotWidth: 10,
+                              dotColor: Colors.white,
+                              activeDotColor: ColorsPallete.green60,
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 28,
+                          ),
+                          CustomTextButton(
+                            text: word.wantConnect,
+                            onPressed: () {
+                              loginModalBottomSheet();
+                            },
+                          ),
+                          const SizedBox(
+                            height: 28,
+                          ),
+                          Row(
                             children: [
-                              Text(
-                                word.onBoardingMotivation,
-                                textAlign: TextAlign.center,
-                                style: textTheme.titleLarge!.copyWith(
+                              Expanded(
+                                child: Container(
+                                  height: 1,
                                   color: Colors.white,
                                 ),
                               ),
                               const SizedBox(
-                                height: 16,
+                                width: 16,
                               ),
-                              SizedBox(
-                                height: 50,
-                                child: PageView(
-                                    onPageChanged: (value) {
-                                      setState(() {
-                                        instructionIndex = value;
-                                      });
-                                    },
-                                    children: [
-                                      Center(
-                                        child: Text(
-                                          word.onBoardingInformation,
-                                          textAlign: TextAlign.center,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                      Center(
-                                        child: Text(
-                                          word.onBoardingInformation,
-                                          textAlign: TextAlign.center,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                      Center(
-                                        child: Text(
-                                          word.onBoardingInformation,
-                                          textAlign: TextAlign.center,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ),
-                                    ]),
+                              Text(
+                                word.or,
+                                style: textTheme.displayLarge!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: Colors.white),
+                              ),
+                              const SizedBox(
+                                width: 16,
+                              ),
+                              Expanded(
+                                child: Container(
+                                  height: 1,
+                                  color: Colors.white,
+                                ),
                               ),
                             ],
                           ),
-                        ),
-                        const SizedBox(
-                          height: 16,
-                        ),
-                        AnimatedSmoothIndicator(
-                          activeIndex: instructionIndex,
-                          count: 3,
-                          effect: const ExpandingDotsEffect(
-                            expansionFactor: 3,
-                            dotHeight: 10,
-                            dotWidth: 10,
-                            dotColor: Colors.white,
-                            activeDotColor: ColorsPallete.green60,
+                          const SizedBox(
+                            height: 28,
                           ),
-                        ),
-                        const SizedBox(
-                          height: 28,
-                        ),
-                        CustomTextButton(
-                          text: word.wantConnect,
-                          onPressed: () {
-                            loginModalBottomSheet();
-                          },
-                        ),
-                        const SizedBox(
-                          height: 28,
-                        ),
-                        Row(
-                          children: [
-                            Expanded(
-                              child: Container(
-                                height: 1,
-                                color: Colors.white,
-                              ),
-                            ),
-                            const SizedBox(
-                              width: 16,
-                            ),
-                            Text(
-                              word.or,
-                              style: textTheme.displayLarge!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white),
-                            ),
-                            const SizedBox(
-                              width: 16,
-                            ),
-                            Expanded(
-                              child: Container(
-                                height: 1,
-                                color: Colors.white,
-                              ),
-                            ),
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 28,
-                        ),
-                        CustomTextButton(
-                          text: word.createAccount,
-                          backgroundColor: ColorsPallete.grey,
-                          foregroundColor: ColorsPallete.blue80,
-                          onPressed: () {
-                            signupModalBottomSheet();
-                          },
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        IconTextButton(
-                          text: word.signInWithFacebook,
-                          backgroundColor: ColorsPallete.blueFacebook,
-                          icon: Image.asset(
-                            AppImageAssets.facebook,
+                          CustomTextButton(
+                            text: word.createAccount,
+                            backgroundColor: ColorsPallete.grey,
+                            foregroundColor: ColorsPallete.blue80,
+                            onPressed: () {
+                              signupModalBottomSheet();
+                            },
                           ),
-                          onPressed: () {},
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        IconTextButton(
-                          text: word.signInWithGoogle,
-                          backgroundColor: Colors.white,
-                          foregroundColor: ColorsPallete.grey80,
-                          icon: Image.asset(
-                            AppImageAssets.google,
+                          const SizedBox(
+                            height: 12,
                           ),
-                          onPressed: () async {
-                            try {
-                              await authProvider.signingWithGoogle(context);
-                              // ignore: use_build_context_synchronously
-                              Navigator.of(context).pushReplacement(
-                                MaterialPageRoute(
-                                  builder: (_) => const NavbarMainScreen(),
-                                ),
-                              );
-                            } catch (e) {
-                              errorDialog(authProvider.errorMessage);
-                            }
-                          },
-                        ),
-                        const SizedBox(
-                          height: 12,
-                        ),
-                        Visibility(
-                          visible: Platform.isIOS,
-                          child: IconTextButton(
-                            text: word.signInWithApple,
-                            backgroundColor: Colors.black,
+                          IconTextButton(
+                            text: word.signInWithFacebook,
+                            backgroundColor: ColorsPallete.blueFacebook,
                             icon: Image.asset(
-                              AppImageAssets.apple,
+                              AppImageAssets.facebook,
+                            ),
+                            onPressed: () {},
+                          ),
+                          const SizedBox(
+                            height: 12,
+                          ),
+                          IconTextButton(
+                            text: word.signInWithGoogle,
+                            backgroundColor: Colors.white,
+                            foregroundColor: ColorsPallete.grey80,
+                            icon: Image.asset(
+                              AppImageAssets.google,
                             ),
                             onPressed: () async {
                               try {
-                                await authProvider.sigingWithApple(context);
+                                await authProvider.signingWithGoogle(context);
                                 // ignore: use_build_context_synchronously
                                 Navigator.of(context).pushReplacement(
                                   MaterialPageRoute(
@@ -254,43 +255,69 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   ),
                                 );
                               } catch (e) {
-                                if (!e.toString().contains("canceled")) {
-                                  errorDialog(authProvider.errorMessage);
-                                }
+                                errorDialog(authProvider.errorMessage);
                               }
                             },
                           ),
-                        ),
-                        const SizedBox(
-                          height: 28,
-                        ),
-                        GestureDetector(
-                          onTap: () {
-                            resetModalBottomSheet();
-                          },
-                          child: Text(
-                            word.forgotPassword,
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              decoration: TextDecoration.underline,
-                              decorationColor: Colors.white,
-                              color: Colors.white,
+                          const SizedBox(
+                            height: 12,
+                          ),
+                          Visibility(
+                            visible: Platform.isIOS,
+                            child: IconTextButton(
+                              text: word.signInWithApple,
+                              backgroundColor: Colors.black,
+                              icon: Image.asset(
+                                AppImageAssets.apple,
+                              ),
+                              onPressed: () async {
+                                try {
+                                  await authProvider.sigingWithApple(context);
+                                  // ignore: use_build_context_synchronously
+                                  Navigator.of(context).pushReplacement(
+                                    MaterialPageRoute(
+                                      builder: (_) => const NavbarMainScreen(),
+                                    ),
+                                  );
+                                } catch (e) {
+                                  if (!e.toString().contains("canceled")) {
+                                    errorDialog(authProvider.errorMessage);
+                                  }
+                                }
+                              },
                             ),
                           ),
-                        ),
-                        const SizedBox(
-                          height: 16,
-                        ),
-                      ],
+                          const SizedBox(
+                            height: 28,
+                          ),
+                          GestureDetector(
+                            onTap: () {
+                              resetModalBottomSheet();
+                            },
+                            child: Text(
+                              word.forgotPassword,
+                              style: textTheme.displayLarge!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                decoration: TextDecoration.underline,
+                                decorationColor: Colors.white,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                          const SizedBox(
+                            height: 16,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
-      ),
-    );
+      );
+    });
   }
 
   loginModalBottomSheet() {
@@ -411,7 +438,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         });
   }
 
-  resetModalBottomSheet() {
+  resetModalBottomSheet({String? token}) {
+    deepLink = null;
     showModalBottomSheet(
         isScrollControlled: true,
         context: (context),
@@ -441,9 +469,10 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   const SizedBox(
                     height: 5,
                   ),
-                  const Expanded(
+                  Expanded(
                     child: ResetPasswordScreen(
-                      isEmailScreen: false,
+                      isEmailScreen: deepLink == null,
+                      token: token,
                     ),
                   ),
                 ],

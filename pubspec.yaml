@@ -62,7 +62,9 @@ dependencies:
   flutter_svg: ^2.0.10+1
   sign_in_with_apple: ^6.1.0
   carousel_slider: ^4.2.1
-
+  go_router: ^13.2.0
+  app_links: ^5.0.0
+  
 dev_dependencies:
   flutter_test:
     sdk: flutter

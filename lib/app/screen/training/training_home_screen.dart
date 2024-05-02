@@ -3,16 +3,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/layout.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/program_card.dart';
+import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class TrainingHomeScreen extends StatefulWidget {
@@ -28,31 +28,59 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
     List<Widget> carouseAllItems = [
-      const ProgramCard(imagePath: 'assets/images/golf.png')
+      const ProgramGallery(
+        imagePath: 'assets/images/golf.png',
+        title: 'Objectif 90',
+        isLocked: true,
+      ),
     ];
     List<Widget> carouseTopTenlItems = [
-      const TopTenCard(imagePath: 'assets/images/swing.png', labelText: 'Chipping',)
+      const TopTenCard(
+        imagePath: 'assets/images/swing.png',
+        labelText: 'Chipping',
+      )
     ];
     List<Widget> carouselSpeedTrainingItems = [
       const RectangleCard(imagePath: 'assets/images/ball.png')
     ];
     List<Widget> carouselTrainingFautes = [
-      const CircleCard(imagePath: 'assets/images/shilouette.svg', labelText: 'Posture en C',),
-      const CircleCard(imagePath: 'assets/images/shilouette.svg', labelText: 'Chicken-wings',),
-      const CircleCard(imagePath: 'assets/images/shilouette.svg', labelText: 'Sway',)
+      const CircleCard(
+        imagePath: 'assets/images/shilouette.svg',
+        labelText: 'Posture en C',
+      ),
+      const CircleCard(
+        imagePath: 'assets/images/shilouette.svg',
+        labelText: 'Chicken-wings',
+      ),
+      const CircleCard(
+        imagePath: 'assets/images/shilouette.svg',
+        labelText: 'Sway',
+      )
     ];
     List<Widget> morphotypesTrainingItems = [
-      const TopTenCard(imagePath: 'assets/images/morpho.png', labelText: 'Dame',),
-      const TopTenCard(imagePath: 'assets/images/morpho2.png', labelText: 'Homme',),
+      const TopTenCard(
+        imagePath: 'assets/images/morpho.png',
+        labelText: 'Dame',
+      ),
+      const TopTenCard(
+        imagePath: 'assets/images/morpho2.png',
+        labelText: 'Homme',
+      ),
     ];
     List<Widget> carouselFreeItems = [
-      const FreeCard(imagePath: 'assets/images/free.png', labelText: 'Slice',)
+      const FreeCard(
+        imagePath: 'assets/images/free.png',
+        labelText: 'Slice',
+      )
     ];
     List<Widget> carouselProItems = [
-      const TopTenCard(imagePath: 'assets/images/pro.png', labelText: 'Kelly',)
+      const TopTenCard(
+        imagePath: 'assets/images/pro.png',
+        labelText: 'Kelly',
+      )
     ];
-
 
     return Consumer<UserProvider>(builder: (context, userProvider, _) {
       showQuestionDialog(userProvider);
@@ -70,123 +98,128 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           ),
           body: SingleChildScrollView(
             child: Padding(
-              padding:  EdgeInsets.only(bottom: MediaQuery.of(context).viewInsets.bottom ),
+              padding: EdgeInsets.only(
+                  bottom: MediaQuery.of(context).viewInsets.bottom),
               child: Column(
                 children: [
-                  Layout(
+                  TrainingLayout(
                     heigthCard: MediaQuery.of(context).size.height / 3.5,
-                    title: 'Tous nos programme',
-                    buttonText: 'VOIR',
+                    title: word.allProgram,
                     cardContent: CarouselSlider(
                       items: carouseAllItems,
                       options: CarouselOptions(
-                          height: 600,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: double.maxFinite,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                        onPageChanged: (index, reason) {
+                          print(index.toString());
+                        },
+                      ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     isBackgroundDark: false,
-                    title: 'Top 10',
-                    buttonText: 'VOIR',
+                    title: word.top(10),
                     cardContent: CarouselSlider(
                       items: carouseTopTenlItems,
                       options: CarouselOptions(
                         height: 500,
                         enlargeCenterPage: true,
-                        enableInfiniteScroll: true,
+                        enableInfiniteScroll: false,
                       ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     heigthCard: 120,
                     isBackgroundDark: false,
                     title: 'Speed training',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: carouselSpeedTrainingItems,
                       options: CarouselOptions(
-                          height: 200,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: 200,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     heigthCard: 120,
                     isBackgroundDark: false,
                     title: 'Training fautes',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: carouselSpeedTrainingItems,
                       options: CarouselOptions(
-                          height: 200,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: 200,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     heigthCard: 150,
                     title: 'Training fautes',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: carouselTrainingFautes,
                       options: CarouselOptions(
-                          height: 600,
-                          viewportFraction: 0.4,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: 600,
+                        viewportFraction: 0.4,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     isBackgroundDark: false,
                     title: 'Morphotypes',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: morphotypesTrainingItems,
                       options: CarouselOptions(
                         height: 500,
-                          viewportFraction:0.4 ,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        viewportFraction: 0.4,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
                   ),
-                  Layout(
-
+                  TrainingLayout(
                     title: 'Vidéos gratuites',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: carouselFreeItems,
                       options: CarouselOptions(
-                          height: 500,
-                          viewportFraction:0.6 ,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: 500,
+                        viewportFraction: 0.6,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     isBackgroundDark: false,
                     title: 'Vidéo par pro',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: carouselProItems,
                       options: CarouselOptions(
-                          height: 500,
-                          viewportFraction:0.5,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: 500,
+                        viewportFraction: 0.5,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
                   ),
-                  Layout(
+                  TrainingLayout(
                     isBackgroundDark: false,
                     title: 'Morphotypes',
-                    buttonText: 'VOIR',
                     cardContent: CarouselSlider(
                       items: morphotypesTrainingItems,
                       options: CarouselOptions(
-                          height: 500,
-                          enlargeCenterPage: true,
-                          enableInfiniteScroll: true),
+                        height: 500,
+                        enlargeCenterPage: true,
+                        enableInfiniteScroll: false,
+                      ),
                     ),
+                  ),
+                  const SizedBox(
+                    height: 100,
                   ),
                 ],
               ),

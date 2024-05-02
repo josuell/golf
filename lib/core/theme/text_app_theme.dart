@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-class AppTheme {
+class TextAppTheme {
   static final appTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: ColorsPallete.blue80,
@@ -34,7 +34,7 @@ class AppTheme {
         color: Colors.black,
       ),
       displaySmall: TextStyle(
-        fontSize: 12.8,
+        fontSize: 12,
         color: Colors.black,
       ),
     ),
