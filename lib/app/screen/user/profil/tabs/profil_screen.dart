@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class ProfilTab extends StatefulWidget {
@@ -254,7 +255,7 @@ class _ProfilTabState extends State<ProfilTab> {
                         await authProvider.logOut();
                         profilProvider.onLoading(false);
                         if (mounted) {
-                          Navigator.pushReplacement(
+                          pushReplacementWithoutNavBar(
                               context,
                               MaterialPageRoute(
                                   builder: (_) => const OnBoardingScreen()));
