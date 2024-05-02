@@ -23,7 +23,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
         body: CustomTabView(
       tabIsStack: tabIsStack,
       stackContent: Image.asset(
-        AppImageAssets.photo,
+        AppImageAssets.photo2,
         fit: BoxFit.cover,
       ),
       stackHeight: 300,

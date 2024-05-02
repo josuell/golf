@@ -438,8 +438,69 @@
     "progressionTabTitle": "Ma progression",
     "@progressionTabTitle": {
         "description": "Ma progression"
-    },"subscriptionTabTitle": "Abonnement",
+    },
+    "subscriptionTabTitle": "Abonnement",
     "@subscriptionTabTitle": {
         "description": "Abonnement"
+    },
+    "confirmOfferTitle":"Confirmation d'achat",
+    "@confirmOfferTitle": {
+        "description": "Confirmation d'achat"
+    },
+    "reductionCode":"J'ai un code de réduction !",
+    "@reductionCode": {
+        "description": "J'ai un code de réduction !"
+    },
+    "enterCodePlaceholder":"Entrer mon code",
+    "@enterCodePlaceholder": {
+        "description": "Entrer mon code"
+    },
+    "priceTTC":"Prix TTC",
+    "@priceTTC": {
+        "description": "Prix TTC"
+    },
+    "priceAfterPromo":"Prix après code promo",
+    "@priceAfterPromo": {
+        "description": "Prix après code promo"
+    },
+    "ht":"HT (hors taxe)",
+    "@ht": {
+        "description": "HT (hors taxe)"
+    },
+    "tva":"TVA (20%)",
+    "@tva": {
+        "description": "TVA (20%)"
+    },
+    "paymentMethod":"Mode de paiement",
+    "@paymentMethod": {
+        "description": "Mode de paiement"
+    },
+    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
+    "@paymentMethodDescription": {
+        "description": "Choisissez votre mode paiement poour valider votre achat."
+    },
+    "total":"Total",
+    "@total": {
+        "description": "Total"
+    },
+    "payWith":"Payer avec ",
+    "@payWith": {
+        "description": "Payer avec "
+    },
+    "logoutMessage":"Voulez-vous déconnecter de l'application?",
+    "@logoutMessage": {
+        "description": "Voulez-vous déconnecter de l'application?"
+    },
+    "yes":"Oui",
+    "@yes": {
+        "description": "Oui"
+    },
+    "no":"Non",
+    "@no": {
+        "description": "Non"
+    },
+    "years":"ans",
+    "@years": {
+        "description": "ans"
     }
 }

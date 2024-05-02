@@ -12,8 +12,11 @@ import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
+  SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
+  String _accessTokenKey = "access_token";
+  String _refreshTokenKey = "refresh_token";
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -68,19 +71,27 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> saveToken(newToken, newRefreshToken) async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue('access_token', newToken);
-    await prefs.setStringValue('refresh_token', newRefreshToken);
+    await prefs.setStringValue(_accessTokenKey, newToken);
+    await prefs.setStringValue(_refreshTokenKey, newRefreshToken);
   }
 
   Future<void> logOut() async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue('access_token', "");
-    await prefs.setStringValue('refresh_token', "");
+    await prefs.setStringValue(_accessTokenKey, "");
+    await prefs.setStringValue(_refreshTokenKey, "");
+
+    switch (signinMethod) {
+      case SigninMethod.google:
+        await googleLogOut();
+        break;
+      default:
+        break;
+    }
   }
 
   Future<bool> hasToken() async {
     final prefs = SharedPreferencesUtils.instance;
-    String token = await prefs.getStringValue('access_token');
+    String token = await prefs.getStringValue(_accessTokenKey);
     bool hasTokenValue = token.isNotEmpty;
     notifyListeners();
     return hasTokenValue;
@@ -105,6 +116,7 @@ class AuthProvider with ChangeNotifier {
         };
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
+        signinMethod = SigninMethod.google;
       }
     } catch (e) {
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
@@ -137,6 +149,7 @@ class AuthProvider with ChangeNotifier {
       }
       TokenModel response = await authService.appleSignInService(userParams);
       await saveToken(response.token, response.refreshToken);
+      signinMethod = SigninMethod.apple;
     } catch (e) {
       // ignore: use_build_context_synchronously
 
@@ -151,3 +164,5 @@ class AuthProvider with ChangeNotifier {
     await googleAuth.signOut();
   }
 }
+
+enum SigninMethod { usernamePassword, google, apple, facebook }

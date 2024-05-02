@@ -44,10 +44,12 @@ class _CustomTabViewState extends State<CustomTabView>
           children: [
             widget.tabIsStack == true
                 ? SizedBox(
+                    width: double.maxFinite,
                     height: widget.stackHeight,
                     child: Stack(
                       children: [
                         SizedBox(
+                            width: double.maxFinite,
                             height: widget.stackHeight,
                             child: widget.stackContent!),
                         tabBar(textTheme: textTheme)
