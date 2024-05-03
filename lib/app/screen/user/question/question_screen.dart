@@ -75,8 +75,8 @@ class _QuestionScreenState extends State<QuestionScreen> {
                           .onError((error, stackTrace) {
                         showDialog(
                           context: context,
-                          builder: (_) => const MessageDialog(
-                            text: "Une erreur c'est produit",
+                          builder: (_) => MessageDialog(
+                            text: word.unexpectedError,
                             dialogType: DialogType.error,
                           ),
                         );
@@ -101,31 +101,6 @@ class _QuestionScreenState extends State<QuestionScreen> {
                     }
                   });
                 },
-              ),
-            ),
-            const SizedBox(
-              height: 25,
-            ),
-            Center(
-              child: GestureDetector(
-                onTap: () {
-                  setState(() {
-                    if (questionIndex < ConstantValue.questionNumber) {
-                      questionIndex++;
-                    } else {
-                      Navigator.of(context).pop();
-                    }
-                  });
-                },
-                child: Text(
-                  word.forgotPassword,
-                  style: textTheme.displayLarge!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    decoration: TextDecoration.underline,
-                    decorationColor: ColorsPallete.grey60,
-                    color: ColorsPallete.grey60,
-                  ),
-                ),
               ),
             ),
           ],

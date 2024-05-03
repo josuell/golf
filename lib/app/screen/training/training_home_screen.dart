@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
@@ -83,7 +84,16 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     ];
 
     return Consumer<UserProvider>(builder: (context, userProvider, _) {
-      showQuestionDialog(userProvider);
+      if (userProvider.onFetchQuestionError) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          userProvider.resetErrorState();
+          errorDialog(
+            word.unexpectedError,
+          );
+        });
+      } else {
+        showQuestionDialog(userProvider);
+      }
       return LoaderWrapper(
         isLoading: userProvider.isLoading,
         child: Scaffold(
@@ -239,11 +249,52 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (_) => QuestionScreen(
-            questionModel: userProvider.questionModel!,
+          builder: (_) => PopScope(
+            canPop: false,
+            child: QuestionScreen(
+              questionModel: userProvider.questionModel!,
+            ),
           ),
         );
       }
     });
+  }
+
+  void successDialog(String message, {void Function()? onCallback}) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.success,
+            primaryButtonAction: onCallback,
+          ),
+        );
+      },
+    );
+  }
+
+  void errorDialog(String message, {void Function()? onCallback}) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: false,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.error,
+            primaryButtonAction: () {
+              if (onCallback != null) {
+                onCallback();
+              }
+            },
+          ),
+        );
+      },
+    );
   }
 }

@@ -35,19 +35,17 @@ class AuthProvider with ChangeNotifier {
       });
 
       onLoading(false);
-    } catch (e) {
-      if (e
-          .toString()
-          .contains(ConstantValue.emailExistStatusCode.toString())) {
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.emailExist;
       } else {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
       }
-
+      throw Exception(e);
+    } finally {
       onLoading(false);
-      throw Exception();
     }
   }
 
@@ -120,12 +118,15 @@ class AuthProvider with ChangeNotifier {
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
+      } else {
+        throw Exception(["dismiss"]);
       }
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      onLoading(false);
       throw Exception();
+    } finally {
+      onLoading(false);
     }
   }
 
@@ -169,29 +170,32 @@ class AuthProvider with ChangeNotifier {
     try {
       onLoading(true);
       await authService.sendMailToResetPassword(data);
-      onLoading(false);
     } on DioException catch (error) {
-      if (error.response?.data["code"] == 404) {
+      if (error.response!.statusCode == 404) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.emailNotExist;
       } else {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
-      onLoading(false);
       throw Exception(error);
+    } finally {
+      onLoading(false);
     }
   }
 
-  Future<void> resetPassword(
-      BuildContext context, Map<String, String> data) async {
+  Future<void> resetPassword(BuildContext context,
+      {required Map<String, String> data, required String token}) async {
     try {
       onLoading(true);
-      await authService.resetPassword(data);
+      await authService.resetPassword(data, token);
       onLoading(false);
-    } catch (error) {
-      // ignore: use_build_context_synchronously
-      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } on DioException catch (error) {
+      if (error.response!.statusCode == 401) {
+        errorMessage = AppLocalizations.of(context)!.linkExpired;
+      } else {
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
       onLoading(false);
       throw Exception(error);
     }

@@ -1,5 +1,21 @@
 class ConstantValue {
   static int questionNumber = 5;
-
   static int emailExistStatusCode = 409;
+
+  static ProductionMode productionMode = ProductionMode.preprod;
+
+  static String baseUrl() {
+    switch (ConstantValue.productionMode) {
+      case ProductionMode.dev:
+        return "http://54.37.227.218:5001";
+      case ProductionMode.preprod:
+        return "https://spin360.madiapps.com";
+      case ProductionMode.prod:
+        return "";
+      default:
+        return "http://54.37.227.218:5001";
+    }
+  }
 }
+
+enum ProductionMode { dev, preprod, prod }

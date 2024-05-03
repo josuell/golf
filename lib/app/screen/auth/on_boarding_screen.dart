@@ -31,8 +31,9 @@ class OnBoardingScreen extends StatefulWidget {
 class _OnBoardingScreenState extends State<OnBoardingScreen> {
   int instructionIndex = 0;
   final _appLinks = AppLinks();
-  late StreamSubscription<Uri> _linkSubscription;
+  late StreamSubscription<Uri> linkSubscription;
   Uri? deepLink;
+  bool hasDeepLink = false;
 
   @override
   void initState() {
@@ -41,15 +42,27 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   }
 
   void listenDeepLink() async {
-    deepLink = await _appLinks.getLatestAppLink();
-    _linkSubscription = _appLinks.uriLinkStream.listen((uri) {
-      deepLink = uri;
+    deepLink = await _appLinks.getInitialAppLink();
+    if (deepLink != null) {
+      setState(() {
+        hasDeepLink = true;
+      });
+    }
+    linkSubscription = _appLinks.uriLinkStream.listen((deepLink) {
+      setState(() {
+        hasDeepLink = true;
+      });
     });
+  }
+
+  String getResetPasswordToken(Uri uri) {
+    String token = uri.queryParameters["access_token"]!;
+    return token;
   }
 
   @override
   void dispose() {
-    _linkSubscription.cancel();
+    linkSubscription.cancel();
     super.dispose();
   }
 
@@ -58,16 +71,15 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      SchedulerBinding.instance.addPostFrameCallback(
-        (timeStamp) {
-          if (deepLink != null) {
-            resetModalBottomSheet(token: "Token");
-          }
-        },
-      );
+      if (hasDeepLink) {
+        SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+          String token = getResetPasswordToken(deepLink!);
+          resetModalBottomSheet(token: token, isEmailScreen: false);
+        });
+      }
       return Scaffold(
         body: LoaderWrapper(
-          isLoading: false,
+          isLoading: authProvider.isLoading,
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
@@ -255,7 +267,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   ),
                                 );
                               } catch (e) {
-                                errorDialog(authProvider.errorMessage);
+                                if (e.toString() != "Exception") {
+                                  errorDialog(authProvider.errorMessage);
+                                }
                               }
                             },
                           ),
@@ -365,39 +379,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     );
   }
 
-  void successDialog(String message, {void Function()? onCallback}) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: true,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.success,
-            primaryButtonAction: onCallback,
-          ),
-        );
-      },
-    );
-  }
-
-  void errorDialog(String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: true,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.error,
-          ),
-        );
-      },
-    );
-  }
-
   signupModalBottomSheet() {
     showModalBottomSheet(
         isScrollControlled: true,
@@ -438,8 +419,10 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         });
   }
 
-  resetModalBottomSheet({String? token}) {
-    deepLink = null;
+  resetModalBottomSheet({String? token, bool? isEmailScreen = true}) {
+    setState(() {
+      hasDeepLink = false;
+    });
     showModalBottomSheet(
         isScrollControlled: true,
         context: (context),
@@ -471,7 +454,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   ),
                   Expanded(
                     child: ResetPasswordScreen(
-                      isEmailScreen: deepLink == null,
+                      isEmailScreen: isEmailScreen!,
                       token: token,
                     ),
                   ),
@@ -480,5 +463,38 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
             ),
           );
         });
+  }
+
+  void successDialog(String message, {void Function()? onCallback}) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.success,
+            primaryButtonAction: onCallback,
+          ),
+        );
+      },
+    );
+  }
+
+  void errorDialog(String message) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: true,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.error,
+          ),
+        );
+      },
+    );
   }
 }

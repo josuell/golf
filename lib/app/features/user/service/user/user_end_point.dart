@@ -1,4 +1,4 @@
 class UserEndPoint {
-  static String getQuestion = '/quiz/fetch';
-  static String postQuestion = '/quiz/register';
+  static String getQuestion = '/fetch';
+  static String postQuestion = '/api/quiz/register';
 }

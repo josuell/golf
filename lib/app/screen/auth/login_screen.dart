@@ -87,8 +87,11 @@ class _LoginScreenState extends State<LoginScreen> {
                   controller: emailControllerTxt,
                   labelText: word.id,
                   hintText: word.enterEmail,
+                  inputType: TextInputType.emailAddress,
                   onChange: (value) {
-                    emailControllerTxt.text = value;
+                    setState(() {
+                      emailControllerTxt.text = value;
+                    });
                   },
                   validator: (value) {
                     if (value!.isEmpty) {
@@ -118,7 +121,9 @@ class _LoginScreenState extends State<LoginScreen> {
                   hintText: word.password,
                   obscureText: true,
                   onChange: (value) {
-                    passwordControllerTxt.text = value;
+                    setState(() {
+                      passwordControllerTxt.text = value;
+                    });
                   },
                   validator: (value) {
                     if (value!.isEmpty) {

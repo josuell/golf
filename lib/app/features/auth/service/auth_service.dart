@@ -7,15 +7,11 @@ class AuthService {
   final api = DioClient();
 
   Future<dynamic> signUpService(Map<String, String> user) async {
-    try {
-      Response response = await api
-          .dio()
-          .then((methode) => methode.post(AuthEndPoint.signup, data: user));
+    Response response = await api
+        .dio()
+        .then((methode) => methode.post(AuthEndPoint.signup, data: user));
 
-      return response.statusCode;
-    } catch (error) {
-      throw Exception(error);
-    }
+    return response.statusCode;
   }
 
   Future<TokenModel> login(Map<String, String> user) async {
@@ -46,30 +42,22 @@ class AuthService {
   }
 
   Future<dynamic> sendMailToResetPassword(Map<String, String> data) async {
-    try {
-      Response response = await api.dio().then(
-            (methode) => methode.post(
-              AuthEndPoint.sendMailToReset,
-              data: data,
-            ),
-          );
-      return response.statusCode;
-    } catch (e) {
-      throw Exception(e);
-    }
+    Response response = await api.dio().then(
+          (methode) => methode.post(
+            AuthEndPoint.sendMailToReset,
+            data: data,
+          ),
+        );
+    return response.statusCode;
   }
 
-  Future<dynamic> resetPassword(Map<String, String> data) async {
-    try {
-      Response response = await api.dio().then(
-            (methode) => methode.put(
-              AuthEndPoint.resetPassword,
-              data: data,
-            ),
-          );
-      return response.statusCode;
-    } catch (e) {
-      throw Exception(e);
-    }
+  Future<dynamic> resetPassword(Map<String, String> data, String token) async {
+    Response response = await api.dio(resetPasswordToken: token).then(
+          (methode) => methode.put(
+            AuthEndPoint.resetPassword,
+            data: data,
+          ),
+        );
+    return response.statusCode;
   }
 }

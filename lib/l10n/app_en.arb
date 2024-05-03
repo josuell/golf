@@ -141,13 +141,17 @@
     "@emailNotExist": {
         "description": "L'Email que vous avez saisie n'existe pas!"
     },
+    "emailSendedSuccess": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail",
+    "@emailSendedSuccess": {
+        "description": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail"
+    },
     "userNotCreatedError": "Votre compte n'a pas été créer. Veuillez reessayer!",
     "@userNotCreatedError": {
         "description": "Votre compte n'a pas été créer. Veuillez reessayer!"
     },
-    "unexpectedError": "Une erreur est survenue!",
+    "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérierement!",
     "@unexpectedError": {
-        "description": "Une erreur est survenue!"
+        "description": "Une erreur est survenue! Veuillez réessayer ultérierement!"
     },
     "discover": "Je découvre",
     "@discover": {
@@ -196,6 +200,14 @@
     "confirmNewPassword": "Confirmer votre nouveau mot de passe",
     "@confirmNewPassword": {
         "description": "Confirmer votre nouveau mot de passe"
+    },
+    "resetNewPasswordSuccess": "Votre mot de passe a été changé avec succès!",
+    "@resetNewPasswordSuccess": {
+        "description": "Votre mot de passe a été changé avec succès!"
+    },
+    "linkExpired": "Le temps de validation du lien a expiré.\nVeuillez refaire une requête pour génerer un nouveau lien",
+    "@linkExpired": {
+        "description": "Le temps de validation du lien a expiré.\nVeuillez refaire une requête pour génerer un nouveau lien"
     },
     "askMeLater": "Me demander plus tard",
     "@askMeLater": {

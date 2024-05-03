@@ -6,6 +6,8 @@ class UserProvider with ChangeNotifier {
   QuestionModel? questionModel;
   UserService userService = UserService();
   bool isLoading = false;
+  String errorMessage = "";
+  bool onFetchQuestionError = false;
 
   int objectifResponse = -1;
   double hcpResponse = 1;
@@ -34,14 +36,19 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void resetErrorState() {
+    onFetchQuestionError = false;
+    notifyListeners();
+  }
+
   Future<void> getQuestion() async {
     try {
       onLoading(true);
       QuestionModel question = await userService.getQuestion();
       questionModel = question;
+      onLoading(false);
     } catch (e) {
-      throw Exception();
-    } finally {
+      onFetchQuestionError = true;
       onLoading(false);
     }
   }

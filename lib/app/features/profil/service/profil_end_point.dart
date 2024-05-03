@@ -1,3 +1,3 @@
 class ProfilEndPoint {
-  static String profil = "/user/profile";
+  static String profil = "/api/user/profile";
 }

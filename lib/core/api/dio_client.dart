@@ -1,9 +1,8 @@
 import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class DioClient {
-  String baseUrl = "http://54.37.227.218:5001/api";
-
   Dio api = Dio();
   String? _token = "";
   String? _refreshToken = "";
@@ -44,12 +43,13 @@ class DioClient {
         options.path = options.path;
       }
 
-      options.baseUrl = baseUrl;
+      options.baseUrl = ConstantValue.baseUrl();
       options.headers['Accept'] = "application/json";
 
       if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
-        options.headers['Authorization'] =
-            "Bearer ${resetPasswordToken!.isNotEmpty ? resetPasswordToken : _token}";
+        options.headers['Authorization'] = resetPasswordToken!.isNotEmpty
+            ? resetPasswordToken
+            : "Bearer $_token";
       }
 
       return handler.next(options);
