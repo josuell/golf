@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/rendering.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -89,61 +90,67 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                       decoration:
                           BoxDecoration(borderRadius: BorderRadius.circular(8)),
                       child: Stack(
-                        alignment: Alignment.center,
-                        fit: StackFit.expand,
                         children: [
-                          // CachedNetworkImage(
-                          //   imageUrl: "https://i.pravatar.cc/500",
-                          //   fit: BoxFit.cover,
-                          //   progressIndicatorBuilder:
-                          //       (context, message, progress) {
-                          //     return const CustomShader();
-                          //   },
-                          //   imageBuilder: (context, _) {
-                          //     return Image(
-                          //       image: _,
-                          //       fit: BoxFit.cover,
-                          //     );
-                          //   },
-                          //   errorWidget: (context, url, error) => Image.asset(
-                          //     AppImageAssets.photo,
-                          //     fit: BoxFit.cover,
-                          //     alignment: Alignment.center,
-                          //     height: double.maxFinite,
-                          //     width: double.maxFinite,
-                          //   ),
-                          // ),
-                          // Image.network(
-                          //   "https://i.pravatar.cc/1000",
-                          //   fit: BoxFit.cover,
-                          // ),
-                          Positioned(
-                              bottom: 0,
-                              child: Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: Row(
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceEvenly,
-                                  children: [
-                                    CustomTextButton(
-                                        text: "Button", onPressed: () {}),
-                                    Container(
-                                      height: 35,
-                                      width: 35,
-                                      child: IconButton(
-                                        onPressed: () {},
-                                        icon: SvgPicture.asset(
-                                          AppIconAssets.eyeIcon,
-                                          width: 5,
-                                          height: 5,
-                                          fit: BoxFit.cover,
-                                        ),
-                                        color: Colors.white,
+                          CachedNetworkImage(
+                            imageUrl: "https://i.pravatar.cc/500",
+                            fit: BoxFit.cover,
+                            progressIndicatorBuilder:
+                                (context, message, progress) {
+                              return const CustomShader();
+                            },
+                            imageBuilder: (context, _) {
+                              return Image(
+                                image: _,
+                                fit: BoxFit.cover,
+                              );
+                            },
+                            errorWidget: (context, url, error) => Image.asset(
+                              AppImageAssets.photo,
+                              fit: BoxFit.cover,
+                              alignment: Alignment.center,
+                              height: double.maxFinite,
+                              width: double.maxFinite,
+                            ),
+                          ),
+                          Positioned.fill(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Row(
+                                    children: [
+                                      Expanded(
+                                        child: CustomTextButton(
+                                            text: "Button", onPressed: () {}),
                                       ),
-                                    )
-                                  ],
-                                ),
-                              ))
+                                      const SizedBox(
+                                        width: 8,
+                                      ),
+                                      Container(
+                                        height: 40,
+                                        width: 40,
+                                        decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius:
+                                                BorderRadius.circular(20)),
+                                        child: IconButton(
+                                          onPressed: () {},
+                                          icon: SvgPicture.asset(
+                                            AppIconAssets.eyeIcon,
+                                            width: 15,
+                                            height: 15,
+                                            fit: BoxFit.cover,
+                                          ),
+                                          color: Colors.white,
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                ],
+                              ),
+                            ),
+                          )
                         ],
                       ),
                     );
