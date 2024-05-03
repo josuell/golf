@@ -28,7 +28,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
     List<Widget> carouseAllItems = [
       const ProgramGallery(
