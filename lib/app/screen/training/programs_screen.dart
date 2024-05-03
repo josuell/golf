@@ -7,12 +7,14 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/screen/training/program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/shader/custom_shader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class ProgramsScreen extends StatefulWidget {
   const ProgramsScreen({super.key});
@@ -122,7 +124,14 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                     children: [
                                       Expanded(
                                         child: CustomTextButton(
-                                            text: "Button", onPressed: () {}),
+                                            text: "Button",
+                                            onPressed: () {
+                                              pushScreenWithNavBar(
+                                                  context,
+                                                  const ProgramScreen(
+                                                    title: "Title",
+                                                  ));
+                                            }),
                                       ),
                                       const SizedBox(
                                         width: 8,
