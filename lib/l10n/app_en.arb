@@ -514,5 +514,9 @@
     "programsInfo":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
     "@programsInfo": {
         "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
+    },
+    "programTextZone":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! ",
+    "@programTextZone":{
+        "description":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! "
     }
 }
