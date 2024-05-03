@@ -10,6 +10,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/shader/custom_shader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -75,96 +76,75 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
               height: 10,
             ),
             Expanded(
-              child: GridView.builder(
-                  itemCount: 10,
-                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    mainAxisSpacing: 16,
-                    crossAxisSpacing: 16,
-                  ),
-                  itemBuilder: (context, index) {
-                    // return Image.asset(
-                    //   AppImageAssets.photo2,
-                    //   fit: BoxFit.cover,
-                    // );
-                    return Container(
-                      height: 300,
-                      decoration:
-                          BoxDecoration(borderRadius: BorderRadius.circular(8)),
-                      child: Stack(
-                        children: [
-                          CachedNetworkImage(
+                child: SingleChildScrollView(
+              child: Wrap(
+                spacing: 8,
+                runSpacing: 8,
+                children: List.generate(10, (index) {
+                  return SizedBox(
+                    width: MediaQuery.of(context).size.width / 2 - 32,
+                    height: 300,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: const CustomCachedImage(
                             imageUrl: "https://i.pravatar.cc/500",
-                            fit: BoxFit.cover,
-                            progressIndicatorBuilder:
-                                (context, message, progress) {
-                              return const CustomShader();
-                            },
-                            imageBuilder: (context, _) {
-                              return Image(
-                                image: _,
-                                fit: BoxFit.cover,
-                              );
-                            },
-                            errorWidget: (context, url, error) => Image.asset(
-                              AppImageAssets.photo,
-                              fit: BoxFit.cover,
-                              alignment: Alignment.center,
-                              height: double.maxFinite,
-                              width: double.maxFinite,
+                          ),
+                        ),
+                        Positioned.fill(
+                          child: Padding(
+                            padding: const EdgeInsets.all(8),
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: CustomTextButton(
+                                          text: "Button",
+                                          onPressed: () {
+                                            pushScreenWithNavBar(
+                                                context,
+                                                const ProgramScreen(
+                                                  title: "Title",
+                                                ));
+                                          }),
+                                    ),
+                                    const SizedBox(
+                                      width: 8,
+                                    ),
+                                    Container(
+                                      height: 40,
+                                      width: 40,
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius:
+                                              BorderRadius.circular(20)),
+                                      child: IconButton(
+                                        onPressed: () {},
+                                        icon: SvgPicture.asset(
+                                          AppIconAssets.eyeIcon,
+                                          width: 15,
+                                          height: 15,
+                                          fit: BoxFit.cover,
+                                        ),
+                                        color: Colors.white,
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ],
                             ),
                           ),
-                          Positioned.fill(
-                            child: Padding(
-                              padding: const EdgeInsets.all(8),
-                              child: Column(
-                                mainAxisAlignment: MainAxisAlignment.end,
-                                children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                        child: CustomTextButton(
-                                            text: "Button",
-                                            onPressed: () {
-                                              pushScreenWithNavBar(
-                                                  context,
-                                                  const ProgramScreen(
-                                                    title: "Title",
-                                                  ));
-                                            }),
-                                      ),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      Container(
-                                        height: 40,
-                                        width: 40,
-                                        decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius:
-                                                BorderRadius.circular(20)),
-                                        child: IconButton(
-                                          onPressed: () {},
-                                          icon: SvgPicture.asset(
-                                            AppIconAssets.eyeIcon,
-                                            width: 15,
-                                            height: 15,
-                                            fit: BoxFit.cover,
-                                          ),
-                                          color: Colors.white,
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ],
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    );
-                  }),
-            )
+                        )
+                      ],
+                    ),
+                  );
+                }),
+              ),
+            ))
           ],
         ),
       ),
