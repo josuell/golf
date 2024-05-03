@@ -3,10 +3,12 @@ import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/screen/training/program_info_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class ProgramScreen extends StatefulWidget {
   final String title;
@@ -71,13 +73,19 @@ class _ProgramScreenState extends State<ProgramScreen> {
               child: ListView.builder(
                   itemCount: 3,
                   itemBuilder: ((context, index) {
-                    return Container(
-                      margin: const EdgeInsets.symmetric(vertical: 8),
-                      height: 162,
-                      child: ClipRRect(
-                        borderRadius: BorderRadius.circular(16),
-                        child: const CustomCachedImage(
-                          imageUrl: "https://i.pravatar.cc/500",
+                    return GestureDetector(
+                      onTap: () {
+                        pushScreenWithNavBar(
+                            context, const ProgramInfoScreen());
+                      },
+                      child: Container(
+                        margin: const EdgeInsets.symmetric(vertical: 8),
+                        height: 162,
+                        child: ClipRRect(
+                          borderRadius: BorderRadius.circular(16),
+                          child: const CustomCachedImage(
+                            imageUrl: "https://i.pravatar.cc/500",
+                          ),
                         ),
                       ),
                     );
