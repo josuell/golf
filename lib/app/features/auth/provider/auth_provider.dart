@@ -61,12 +61,13 @@ class AuthProvider with ChangeNotifier {
     return pushToken!;
   }
 
-  Future<void> login(BuildContext context, Map<String, String> user) async {
+  Future<void> login(BuildContext context, Map<String, dynamic> user) async {
     try {
       onLoading(true);
       String? fcmToken = await _pushNotificationToken();
       user.addAll({
         "firebaseToken": fcmToken!,
+        "isAndroid": Platform.isAndroid ? true : false,
       });
       TokenModel response = await authService.login(user);
       await saveToken(response.token, response.refreshToken);

@@ -9,10 +9,15 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/services/notification/notification_service.dart';
+import 'package:inside_golf_mobile/services/notification/notification_template.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
+
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
+}
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -20,9 +25,25 @@ void main() async {
     options: FirebaseConfiguration.currentPlatform,
   );
 
-  NotificationService notificationService = NotificationService();
-  await notificationService.requestNotificationPermission();
-  notificationService.firebaseMessageListener();
+  final FlutterLocalNotificationsPlugin notificationsPlugin =
+      FlutterLocalNotificationsPlugin();
+  final NotificationTemplate notificationTemplate = NotificationTemplate();
+  final NotificationService notificationService = NotificationService();
+
+  notificationService.requestNotificationPermission();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+  await notificationTemplate.initialize(notificationsPlugin);
+
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    if (message.notification != null) {
+      notificationTemplate.showSimpleNotification(
+        id: 0, // int.parse(message.messageId!),
+        title: message.notification!.title,
+        body: message.notification!.body,
+        flutterNotification: notificationsPlugin,
+      );
+    }
+  });
 
   runApp(
     MultiProvider(

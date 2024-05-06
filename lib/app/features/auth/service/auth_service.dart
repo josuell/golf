@@ -14,7 +14,7 @@ class AuthService {
     return response.statusCode;
   }
 
-  Future<TokenModel> login(Map<String, String> user) async {
+  Future<TokenModel> login(Map<String, dynamic> user) async {
     Response response = await api
         .dio()
         .then((methode) => methode.post(AuthEndPoint.signin, data: user));
