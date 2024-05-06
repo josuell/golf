@@ -117,7 +117,7 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> signingWithGoogle(BuildContext context) async {
     GoogleSignInAccount? googleUser;
-    Map<String, String> userParams;
+    Map<String, dynamic> userParams;
 
     try {
       onLoading(true);
@@ -133,9 +133,8 @@ class AuthProvider with ChangeNotifier {
           'imageUrl': googleUser.photoUrl ?? '',
         };
         String? fcmToken = await _pushNotificationToken();
-        userParams.addAll({
-          "firebaseToken": fcmToken!,
-        });
+        userParams.addAll(
+            {"firebaseToken": fcmToken!, "isAndroid": Platform.isAndroid});
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
@@ -161,9 +160,10 @@ class AuthProvider with ChangeNotifier {
         ],
       );
 
-      Map<String, String> userParams = {
+      Map<String, dynamic> userParams = {
         "accessToken": credential.authorizationCode,
         "userIdentifier": credential.userIdentifier!,
+        "isAndroid": Platform.isAndroid
       };
       if ((credential.givenName != null) || (credential.familyName != null)) {
         userParams.addAll({
