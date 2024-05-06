@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
@@ -47,7 +47,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

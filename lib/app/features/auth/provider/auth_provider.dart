@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
@@ -49,9 +51,23 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
+  Future<String?> _pushNotificationToken() async {
+    String? pushToken = "";
+    if (Platform.isAndroid) {
+      pushToken = await FirebaseMessaging.instance.getToken();
+    } else {
+      pushToken = await FirebaseMessaging.instance.getAPNSToken();
+    }
+    return pushToken!;
+  }
+
   Future<void> login(BuildContext context, Map<String, String> user) async {
     try {
       onLoading(true);
+      String? fcmToken = await _pushNotificationToken();
+      user.addAll({
+        "firebaseToken": fcmToken!,
+      });
       TokenModel response = await authService.login(user);
       await saveToken(response.token, response.refreshToken);
       onLoading(false);
@@ -115,6 +131,10 @@ class AuthProvider with ChangeNotifier {
           'googleId': googleUser.id,
           'imageUrl': googleUser.photoUrl ?? '',
         };
+        String? fcmToken = await _pushNotificationToken();
+        userParams.addAll({
+          "firebaseToken": fcmToken!,
+        });
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
@@ -150,6 +170,11 @@ class AuthProvider with ChangeNotifier {
           "lastname": credential.familyName!,
         });
       }
+
+      String? fcmToken = await _pushNotificationToken();
+      userParams.addAll({
+        "firebaseToken": fcmToken!,
+      });
       TokenModel response = await authService.appleSignInService(userParams);
       await saveToken(response.token, response.refreshToken);
       signinMethod = SigninMethod.apple;

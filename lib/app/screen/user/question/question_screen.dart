@@ -3,7 +3,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/fifth_question_form.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/first_question_form.dart';
@@ -33,7 +33,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return LoaderWrapper(
         isLoading: userProvider.isLoading,
         child: AlertDialog(
@@ -109,7 +109,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
     });
   }
 
-  void nextButtonAction(UserProvider userProvider) {
+  void nextButtonAction(QuestionProvider userProvider) {
     if (questionIndex == 0) {
       if (userProvider.objectifResponse > 0) {
         questionIndex++;
@@ -129,7 +129,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
     }
   }
 
-  Color nextButtonColorStatus(UserProvider userProvider) {
+  Color nextButtonColorStatus(QuestionProvider userProvider) {
     if (questionIndex == 0) {
       if (userProvider.objectifResponse > 0) {
         return ColorsPallete.green60;
@@ -156,7 +156,7 @@ class _QuestionScreenState extends State<QuestionScreen> {
   }
 
   Widget currentQuestion(
-      UserProvider userProvider, QuestionModel questionModel) {
+      QuestionProvider userProvider, QuestionModel questionModel) {
     List<Widget> questionListScreen = [
       FirstQuestionForm(
         question: questionModel.questionParameters!.section1!.sectionQuestion!,

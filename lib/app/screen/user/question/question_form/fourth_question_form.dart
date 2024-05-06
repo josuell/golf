@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:provider/provider.dart';
 
@@ -36,7 +36,7 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
           Text(

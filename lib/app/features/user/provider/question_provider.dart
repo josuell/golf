@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/service/user/user_service.dart';
+import 'package:inside_golf_mobile/app/features/user/service/question/question_service.dart';
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
 
-class UserProvider with ChangeNotifier {
+class QuestionProvider with ChangeNotifier {
   QuestionModel? questionModel;
-  UserService userService = UserService();
+  QuestionService userService = QuestionService();
   bool isLoading = false;
   String errorMessage = "";
   bool onFetchQuestionError = false;
@@ -27,7 +27,7 @@ class UserProvider with ChangeNotifier {
   Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
   List<int> mentalResponse = [];
 
-  UserProvider() {
+  QuestionProvider() {
     getQuestion();
   }
 

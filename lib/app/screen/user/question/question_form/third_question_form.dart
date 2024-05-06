@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -33,8 +33,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   }
 
   void initDaySelected() {
-    UserProvider userProvider =
-        Provider.of<UserProvider>(context, listen: false);
+    QuestionProvider userProvider =
+        Provider.of<QuestionProvider>(context, listen: false);
     for (var element in widget.trainingTimeResponse) {
       selectionIndexes.addAll({
         element: 1,
@@ -53,7 +53,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

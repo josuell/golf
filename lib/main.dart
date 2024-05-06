@@ -1,23 +1,29 @@
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/features/profil/provider/profil_provider.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
+import 'package:inside_golf_mobile/services/notification/notification_service.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:provider/provider.dart';
-import 'package:inside_golf_mobile/config/firebase_options.dart';
+import 'package:inside_golf_mobile/services/firebase_service.dart';
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
-  // await init();
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );
+
+  NotificationService notificationService = NotificationService();
+  await notificationService.requestNotificationPermission();
+  notificationService.firebaseMessageListener();
+
   runApp(
     MultiProvider(
       providers: [
@@ -25,9 +31,11 @@ void main() async {
           create: (context) => AuthProvider(),
         ),
         ChangeNotifierProvider(
-          create: (context) => UserProvider(),
+          create: (context) => QuestionProvider(),
         ),
-        ChangeNotifierProvider(create: (context) => ProfilProvider()),
+        ChangeNotifierProvider(
+          create: (context) => ProfilProvider(),
+        ),
       ],
       child: const InsideGolfApp(),
     ),

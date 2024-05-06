@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/profil/service/profil_service.dart';
+import 'package:inside_golf_mobile/app/features/user/service/profil/profil_service.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 
 class ProfilProvider with ChangeNotifier {

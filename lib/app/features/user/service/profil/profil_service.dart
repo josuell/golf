@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:inside_golf_mobile/app/features/profil/service/profil_end_point.dart';
+import 'package:inside_golf_mobile/app/features/user/service/profil/profil_end_point.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 

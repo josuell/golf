@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
@@ -82,7 +82,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       )
     ];
 
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       if (userProvider.onFetchQuestionError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           userProvider.resetErrorState();
@@ -239,7 +239,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  void showQuestionDialog(UserProvider userProvider) {
+  void showQuestionDialog(QuestionProvider userProvider) {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (userProvider.questionModel != null &&
           !isQuestionOnScreen &&
