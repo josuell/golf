@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 // import 'package:inside_golf_mobile/assets/icons/search_icon.svg';
 
@@ -37,7 +38,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
       focusedBorder: outlineInputBorder,
       prefixIcon: Padding(
         padding: const EdgeInsets.only(left: 16, right: 2),
-        child: SvgPicture.asset('assets/icons/search_icon.svg'),
+        child: SvgPicture.asset(AppIconAssets.searchIcon),
       ),
     ));
   }

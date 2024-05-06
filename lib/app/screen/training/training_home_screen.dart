@@ -9,10 +9,12 @@ import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
+import 'package:inside_golf_mobile/app/screen/training/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
@@ -114,6 +116,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   TrainingLayout(
                     heigthCard: MediaQuery.of(context).size.height / 3.5,
                     title: word.allProgram,
+                    onButtonPressed: () {
+                      pushScreenWithNavBar(context, const ProgramsScreen());
+                    },
                     cardContent: CarouselSlider(
                       items: carouseAllItems,
                       options: CarouselOptions(

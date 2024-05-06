@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
@@ -5,6 +6,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
@@ -59,15 +61,8 @@ class _ProfilTabState extends State<ProfilTab> {
                     Stack(
                       fit: StackFit.expand,
                       children: [
-                        profilProvider.profil.imageUrl != null
-                            ? Image.network(
-                                profilProvider.profil.imageUrl!,
-                                fit: BoxFit.cover,
-                              )
-                            : Image.asset(
-                                AppImageAssets.photo,
-                                fit: BoxFit.cover,
-                              ),
+                        CustomCachedImage(
+                            imageUrl: profilProvider.profil.imageUrl),
                         Container(
                           decoration: BoxDecoration(
                               gradient: LinearGradient(

@@ -3,7 +3,8 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CustomBackButton extends StatelessWidget {
-  const CustomBackButton({super.key});
+  final bool? isTransparent;
+  const CustomBackButton({super.key, this.isTransparent = false});
 
   @override
   Widget build(BuildContext context) {
@@ -17,10 +18,15 @@ class CustomBackButton extends StatelessWidget {
         padding: const EdgeInsets.all(8),
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(36),
-            border: Border.all(color: ColorsPallete.blue80, width: 2)),
-        child: const Icon(
+            color: Colors.transparent,
+            border: Border.all(
+                color: isTransparent! == true
+                    ? Colors.white
+                    : ColorsPallete.blue80,
+                width: 2)),
+        child: Icon(
           FontAwesomeIcons.chevronLeft,
-          color: ColorsPallete.blue80,
+          color: isTransparent! == true ? Colors.white : ColorsPallete.blue80,
           size: 20,
         ),
       ),

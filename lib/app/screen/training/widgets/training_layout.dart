@@ -11,6 +11,7 @@ class TrainingLayout extends StatefulWidget {
   final bool isBackgroundDark;
   final double? widthCard;
   final double? heigthCard;
+  final Function()? onButtonPressed;
 
   const TrainingLayout({
     super.key,
@@ -20,6 +21,7 @@ class TrainingLayout extends StatefulWidget {
     this.isBackgroundDark = true,
     this.widthCard,
     this.heigthCard,
+    this.onButtonPressed,
   });
 
   @override
