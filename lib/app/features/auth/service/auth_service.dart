@@ -21,7 +21,7 @@ class AuthService {
     return TokenModel.fromJson(response.data);
   }
 
-  Future<TokenModel> googleSignInService(Map<String, String> user) async {
+  Future<TokenModel> googleSignInService(Map<String, dynamic> user) async {
     try {
       Response response = await api.dio().then(
           (methode) => methode.post(AuthEndPoint.googleSignin, data: user));
@@ -31,7 +31,7 @@ class AuthService {
     }
   }
 
-  Future<TokenModel> appleSignInService(Map<String, String> user) async {
+  Future<TokenModel> appleSignInService(Map<String, dynamic> user) async {
     try {
       Response response = await api.dio().then(
           (methode) => methode.post(AuthEndPoint.googleSignin, data: user));
