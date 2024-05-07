@@ -10,9 +10,39 @@ class NotificationTemplate {
     AndroidInitializationSettings androidInitialize =
         const AndroidInitializationSettings('mipmap/launcher_icon');
 
+    DarwinInitializationSettings initializationSettingsDarwin =
+        DarwinInitializationSettings(
+      // ...
+      notificationCategories: [
+        DarwinNotificationCategory(
+          'demoCategory',
+          actions: <DarwinNotificationAction>[
+            DarwinNotificationAction.plain('id_1', 'Action 1'),
+            DarwinNotificationAction.plain(
+              'id_2',
+              'Action 2',
+              options: <DarwinNotificationActionOption>{
+                DarwinNotificationActionOption.destructive,
+              },
+            ),
+            DarwinNotificationAction.plain(
+              'id_3',
+              'Action 3',
+              options: <DarwinNotificationActionOption>{
+                DarwinNotificationActionOption.foreground,
+              },
+            ),
+          ],
+          options: <DarwinNotificationCategoryOption>{
+            DarwinNotificationCategoryOption.hiddenPreviewShowTitle,
+          },
+        )
+      ],
+    );
+
     InitializationSettings initializationsSettings = InitializationSettings(
       android: androidInitialize,
-      iOS: const DarwinInitializationSettings(),
+      iOS: initializationSettingsDarwin,
     );
     await flutterLocalNotificationsPlugin.initialize(initializationsSettings);
   }

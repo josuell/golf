@@ -17,8 +17,8 @@ class AuthProvider with ChangeNotifier {
   SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
-  String _accessTokenKey = "access_token";
-  String _refreshTokenKey = "refresh_token";
+  final String _accessTokenKey = "access_token";
+  final String _refreshTokenKey = "refresh_token";
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -53,11 +53,11 @@ class AuthProvider with ChangeNotifier {
 
   Future<String?> _pushNotificationToken() async {
     String? pushToken = "";
-    if (Platform.isAndroid) {
-      pushToken = await FirebaseMessaging.instance.getToken();
-    } else {
-      pushToken = await FirebaseMessaging.instance.getAPNSToken();
-    }
+    // if (Platform.isAndroid) {
+    pushToken = await FirebaseMessaging.instance.getToken();
+    // } else {
+    //   pushToken = await FirebaseMessaging.instance.getAPNSToken();
+    // }
     return pushToken!;
   }
 

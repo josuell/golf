@@ -58,9 +58,14 @@
                 <data 
                     android:host="spin360.madiapps.com" 
                     android:pathPrefix="/reset"
+                    android:pathPattern="/reset/*"
+                />
+
+                <data 
+                    android:host="spin360.madiapps.com" 
+                    android:pathPrefix="/invited"
                     
                 />
-                <data android:pathPattern="/reset/*" />
             </intent-filter>
 
             <!-- Notification Metadata and Intent -->
