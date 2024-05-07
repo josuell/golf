@@ -243,9 +243,9 @@
     "@video": {
         "description": "Video"
     },
-    "profil": "Profile",
+    "profil": "Profil",
     "@profil": {
-        "description": "Profile"
+        "description": "Profil"
     },
     "allProgram": "Tous nos programmes",
     "@allProgram": {
@@ -451,9 +451,9 @@
     "@chooseOfferDescription": {
         "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
     },
-    "profilTabTitle": "Profile",
+    "profilTabTitle": "Profil",
     "@profilTabTitle": {
-        "description": "Profile"
+        "description": "Profil"
     },
     "progressionTabTitle": "Ma progression",
     "@progressionTabTitle": {
