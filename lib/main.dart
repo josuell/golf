@@ -32,7 +32,7 @@ void main() async {
 
   await notificationTemplate.initialize(notificationsPlugin);
 
-  notificationService.requestNotificationPermission();
+  notificationService.checkNotificationPermissionService();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
   FirebaseMessaging.onMessage.listen((RemoteMessage message) {

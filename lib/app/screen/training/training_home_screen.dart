@@ -84,19 +84,22 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       )
     ];
 
-    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
-      if (userProvider.onFetchQuestionError) {
+    return Consumer<QuestionProvider>(builder: (context, questionProvider, _) {
+      if (questionProvider.onFetchQuestionError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
-          userProvider.resetErrorState();
+          questionProvider.resetErrorState();
           errorDialog(
             word.unexpectedError,
+            onCallback: () {
+              questionProvider.resetErrorState();
+            },
           );
         });
       } else {
-        showQuestionDialog(userProvider);
+        showQuestionDialog(questionProvider);
       }
       return LoaderWrapper(
-        isLoading: userProvider.isLoading,
+        isLoading: questionProvider.isLoading,
         child: Scaffold(
           appBar: AppBar(
             backgroundColor: ColorsPallete.blue80,

@@ -23,32 +23,6 @@ class ThirdQuestionForm extends StatefulWidget {
 }
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
-  Map<String, int> selectionIndexes = {};
-  Map<String, int> selectionHomeIndex = {};
-
-  @override
-  void initState() {
-    super.initState();
-    initDaySelected();
-  }
-
-  void initDaySelected() {
-    QuestionProvider userProvider =
-        Provider.of<QuestionProvider>(context, listen: false);
-    for (var element in widget.trainingTimeResponse) {
-      selectionIndexes.addAll({
-        element: 1,
-      });
-    }
-    for (var element in widget.trainingTimeResponse) {
-      selectionHomeIndex.addAll({
-        element: 1,
-      });
-    }
-    userProvider.setTrainingTimeResponse(selectionIndexes);
-    userProvider.setTrainingTimeHomeResponse(selectionHomeIndex);
-  }
-
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -79,11 +53,9 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           ),
           ListView.builder(
             shrinkWrap: true,
-            itemCount: selectionIndexes.length,
+            itemCount: userProvider.trainingTimeResponse.length,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, trainingIndex) {
-              int index =
-                  int.parse(selectionIndexes.keys.elementAt(trainingIndex));
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
@@ -91,22 +63,17 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                       widget.trainingTimeValue.length,
                       (valueTimeIndex) => widget.trainingTimeValue.values
                           .elementAt(valueTimeIndex)),
-                  labelText: widget.trainingDay.values.elementAt(index),
-                  selectedValue: userProvider.trainingTimeResponse.isNotEmpty
-                      ? widget.trainingTimeValue[
-                          (userProvider.trainingTimeResponse[index.toString()])
-                              .toString()]
-                      : null,
-                  onChange: (dropIndex, value) {
-                    setState(() {
-                      if (userProvider.trainingTimeResponse.isNotEmpty) {
-                        selectionIndexes.clear();
-                        selectionIndexes
-                            .addAll(userProvider.trainingTimeResponse);
-                      }
-                      selectionIndexes[index.toString()] = (dropIndex + 1);
-                    });
-                    userProvider.setTrainingTimeResponse(selectionIndexes);
+                  labelText: widget.trainingDay[(userProvider
+                      .trainingTimeResponse.keys
+                      .elementAt(trainingIndex))],
+                  labelIndex: trainingIndex,
+                  selectedValue: widget.trainingTimeValue.values.elementAt(
+                      (userProvider.trainingTimeResponse.values
+                              .elementAt(trainingIndex)) -
+                          1),
+                  onChange: (dropIndex, labelIndex) {
+                    userProvider.setTrainingTimeResponse(
+                        labelIndex, (dropIndex + 1));
                   },
                 ),
               );
@@ -128,21 +95,10 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           LabelWithDropdown(
             dropdownList: List.generate(widget.trainingTimeValue.length,
                 (index) => widget.trainingTimeValue.values.elementAt(index)),
-            selectedValue: userProvider.trainingTimeHomeResponse["8"] != null
-                ? widget.trainingTimeValue.values
-                    .elementAt(userProvider.trainingTimeHomeResponse["8"]!)
-                : null,
+            selectedValue: widget.trainingTimeValue.values
+                .elementAt(userProvider.trainingTimeHomeResponse["8"]! - 1),
             onChange: (dropIndex, value) {
-              setState(() {
-                if (selectionHomeIndex.containsKey("8")) {
-                  selectionHomeIndex["8"] == (dropIndex);
-                } else {
-                  selectionHomeIndex.addAll({
-                    "8": (dropIndex),
-                  });
-                }
-              });
-              userProvider.setTrainingTimeHomeResponse(selectionHomeIndex);
+              userProvider.setTrainingTimeHomeResponse(dropIndex);
             },
           ),
           const SizedBox(

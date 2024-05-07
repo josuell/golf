@@ -29,20 +29,6 @@ class FifthQuestionForm extends StatefulWidget {
 }
 
 class _FifthQuestionFormState extends State<FifthQuestionForm> {
-  Map<String, int> selectionPhysicIndexes = {};
-
-  void initGameSelector() {
-    for (var i = 0; i < widget.improvementPhysic.length; i++) {
-      selectionPhysicIndexes.addAll({(i + 1).toString(): 1});
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    initGameSelector();
-  }
-
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -141,8 +127,6 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 itemCount: widget.improvementPhysic.length,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, impPhysicIndex) {
-                  int index = int.parse(
-                      selectionPhysicIndexes.keys.elementAt(impPhysicIndex));
                   return Container(
                     margin: const EdgeInsets.only(bottom: 20),
                     child: TagWithDropdown(
@@ -153,24 +137,11 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                       ),
                       tagText: widget.improvementPhysic.values
                           .elementAt(impPhysicIndex),
-                      selectedValue: userProvider.physicResponse.isNotEmpty
-                          ? widget.improvementPhysicValue[(userProvider
-                                      .physicResponse[(index).toString()]!) -
-                                  1]
-                              .toString()
-                          : null,
+                      tagIndex: impPhysicIndex,
+                      selectedValue: userProvider.physicResponse.values.elementAt(impPhysicIndex).toString(),
                       preffixText: "/${widget.improvementPhysicValue.length}",
-                      onCallback: (dropIndex, value) {
-                        setState(() {
-                          if (userProvider.physicResponse.isNotEmpty) {
-                            selectionPhysicIndexes.clear();
-                            selectionPhysicIndexes
-                                .addAll(userProvider.physicResponse);
-                          }
-                          selectionPhysicIndexes[index.toString()] =
-                              (dropIndex + 1);
-                        });
-                        userProvider.setPhysicResponse(selectionPhysicIndexes);
+                      onCallback: (dropIndex, tagIndex) {
+                        userProvider.setPhysicResponse(tagIndex, (dropIndex + 1));
                       },
                     ),
                   );

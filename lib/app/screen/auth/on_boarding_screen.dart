@@ -32,8 +32,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   int instructionIndex = 0;
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
-  Uri? deepLink;
-  bool hasDeepLink = false;
 
   @override
   void initState() {
@@ -42,15 +40,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   }
 
   void listenDeepLink() async {
-    // deepLink = await _appLinks.getLatestAppLink();
-    // if (deepLink != null) {
-    //   setState(() {
-    //     hasDeepLink = true;
-    //   });
-    // }
     linkSubscription = _appLinks.uriLinkStream.listen((link) {
-      hasDeepLink = true;
-      deepLink = link;
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
+        Uri? deepLink = await _appLinks.getLatestAppLink();
+        if ((deepLink != null) && (deepLink.path == "/reset")) {
+          String token = getResetPasswordToken(deepLink);
+          resetModalBottomSheet(token: token, isEmailScreen: false);
+        }
+      });
     });
   }
 
@@ -70,12 +67,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      if (hasDeepLink) {
-        SchedulerBinding.instance.addPostFrameCallback((_) {
-          String token = getResetPasswordToken(deepLink!);
-          resetModalBottomSheet(token: token, isEmailScreen: false);
-        });
-      }
       return Scaffold(
         body: LoaderWrapper(
           isLoading: authProvider.isLoading,
@@ -419,9 +410,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   }
 
   resetModalBottomSheet({String? token, bool? isEmailScreen = true}) {
-    setState(() {
-      hasDeepLink = false;
-    });
     showModalBottomSheet(
         isScrollControlled: true,
         context: (context),

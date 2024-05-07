@@ -46,7 +46,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
                   isSelected: userProvider.trainingDayResponse
                       .contains(widget.trainingDayTime.keys.elementAt(index)),
                   onTap: () {
-                    userProvider.setTrainingDayResponse((index).toString());
+                    userProvider.setTrainingDayResponse((index + 1).toString());
                   },
                   text: widget.trainingDayTime.values.elementAt(index),
                 ),

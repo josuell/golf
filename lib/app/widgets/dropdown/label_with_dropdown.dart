@@ -5,9 +5,10 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class LabelWithDropdown extends StatefulWidget {
   final String? labelText;
+  final int? labelIndex;
   final String? preffixText;
   final List<String> dropdownList;
-  final void Function(int index, String value) onChange;
+  final void Function(int index, int labelIndex) onChange;
   final String? selectedValue;
   const LabelWithDropdown({
     super.key,
@@ -16,6 +17,7 @@ class LabelWithDropdown extends StatefulWidget {
     required this.onChange,
     this.preffixText = "",
     this.selectedValue,
+    this.labelIndex = 0,
   });
 
   @override
@@ -86,7 +88,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                     });
                   }
                 }
-                widget.onChange(selectedIndex, value!);
+                widget.onChange(selectedIndex, widget.labelIndex!);
               },
               iconStyleData: const IconStyleData(
                 icon: Icon(

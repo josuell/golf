@@ -19,20 +19,6 @@ class FourthQuestionForm extends StatefulWidget {
 }
 
 class _FourthQuestionFormState extends State<FourthQuestionForm> {
-  Map<String, int> selectionIndexes = {};
-
-  void initGameSelector() {
-    for (var i = 0; i < widget.gameSectorImprovement.length; i++) {
-      selectionIndexes.addAll({(i + 1).toString(): 1});
-    }
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    initGameSelector();
-  }
-
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -52,10 +38,9 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: selectionIndexes.length,
+            itemCount: userProvider.gameSectorResponse.length,
             itemBuilder: (context, sectorIndex) {
-              int index =
-                  int.parse(selectionIndexes.keys.elementAt(sectorIndex));
+              print(sectorIndex);
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(
@@ -65,21 +50,14 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
                           .elementAt(valueIndex)),
                   labelText: widget.gameSectorImprovement.values
                       .elementAt(sectorIndex),
-                  selectedValue: userProvider.gameSectorResponse.isNotEmpty
-                      ? widget.gameSectorImprovementValue[
-                          (userProvider.gameSectorResponse[index.toString()])
-                              .toString()]
-                      : null,
-                  onChange: (dropIndex, value) {
-                    setState(() {
-                      if (userProvider.gameSectorResponse.isNotEmpty) {
-                        selectionIndexes.clear();
-                        selectionIndexes
-                            .addAll(userProvider.gameSectorResponse);
-                      }
-                      selectionIndexes[index.toString()] = (dropIndex + 1);
-                    });
-                    userProvider.setGameSectorResponse(selectionIndexes);
+                  labelIndex: sectorIndex,
+                  selectedValue: widget.gameSectorImprovementValue.values
+                      .elementAt((userProvider.gameSectorResponse.values
+                              .elementAt(sectorIndex)) -
+                          1),
+                  onChange: (dropIndex, labelIndex) {
+                    userProvider.setGameSectorResponse(
+                        labelIndex, (dropIndex + 1));
                   },
                 ),
               );
