@@ -67,7 +67,11 @@ class _TrainingLayoutState extends State<TrainingLayout> {
                     height: 35,
                     child: CustomTextButton(
                       text: widget.buttonText ?? word.see,
-                      onPressed: () {},
+                      onPressed: () {
+                        if (widget.onButtonPressed != null) {
+                          widget.onButtonPressed!();
+                        }
+                      },
                       backgroundColor: !widget.isBackgroundDark
                           ? ColorsPallete.blue
                           : ColorsPallete.white,
