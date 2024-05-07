@@ -106,6 +106,10 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                     setState(() {
                       phoneNumberValidate = false;
                     });
+                  } else {
+                    setState(() {
+                      phoneNumberValidate = true;
+                    });
                   }
                   return null;
                 },

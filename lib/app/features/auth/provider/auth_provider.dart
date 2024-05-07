@@ -133,8 +133,10 @@ class AuthProvider with ChangeNotifier {
           'imageUrl': googleUser.photoUrl ?? '',
         };
         String? fcmToken = await _pushNotificationToken();
-        userParams.addAll(
-            {"firebaseToken": fcmToken!, "isAndroid": Platform.isAndroid});
+        userParams.addAll({
+          "firebaseToken": fcmToken!,
+          "isAndroid": Platform.isAndroid ? true : false,
+        });
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
@@ -163,7 +165,6 @@ class AuthProvider with ChangeNotifier {
       Map<String, dynamic> userParams = {
         "accessToken": credential.authorizationCode,
         "userIdentifier": credential.userIdentifier!,
-        "isAndroid": Platform.isAndroid
       };
       if ((credential.givenName != null) || (credential.familyName != null)) {
         userParams.addAll({
@@ -175,6 +176,7 @@ class AuthProvider with ChangeNotifier {
       String? fcmToken = await _pushNotificationToken();
       userParams.addAll({
         "firebaseToken": fcmToken!,
+        "isAndroid": Platform.isAndroid ? true : false,
       });
       TokenModel response = await authService.appleSignInService(userParams);
       await saveToken(response.token, response.refreshToken);

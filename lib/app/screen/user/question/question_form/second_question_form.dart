@@ -36,7 +36,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
             height: 20,
           ),
           ListView.builder(
-            itemCount: widget.trainingDayTime.length,
+            itemCount: widget.trainingDayTime.length - 1,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {
@@ -46,7 +46,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
                   isSelected: userProvider.trainingDayResponse
                       .contains(widget.trainingDayTime.keys.elementAt(index)),
                   onTap: () {
-                    userProvider.setTrainingDayResponse((index + 1).toString());
+                    userProvider.setTrainingDayResponse((index).toString());
                   },
                   text: widget.trainingDayTime.values.elementAt(index),
                 ),

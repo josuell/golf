@@ -181,10 +181,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
             hintStyle:
                 textTheme.displayMedium!.copyWith(color: ColorsPallete.grey70),
             border: OutlineInputBorder(
-              borderSide: const BorderSide(
+              borderSide: BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: ColorsPallete.grey,
+                color: TextFieldUtils.inputFormColor(inputFormType),
               ),
               borderRadius: BorderRadius.circular(16),
             ),
@@ -197,10 +197,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
               borderRadius: BorderRadius.circular(16),
             ),
             enabledBorder: OutlineInputBorder(
-              borderSide: const BorderSide(
+              borderSide: BorderSide(
                 width: 1,
                 style: BorderStyle.solid,
-                color: ColorsPallete.grey,
+                color: TextFieldUtils.inputFormColor(inputFormType),
               ),
               borderRadius: BorderRadius.circular(16),
             ),

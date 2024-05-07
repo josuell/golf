@@ -21,7 +21,7 @@ class DateTextField extends StatefulWidget {
 }
 
 class _DateTextFieldState extends State<DateTextField> {
-  bool dateFieldValidate = false;
+  bool dateFieldValidate = true;
   TextEditingController dateInputController = TextEditingController();
 
   @override
