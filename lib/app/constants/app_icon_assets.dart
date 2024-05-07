@@ -1,7 +1,7 @@
 class AppIconAssets {
   static String iconBasePath = "assets/icons";
   // Icon
-  static String eyeIcon = "$iconBasePath/eye_icon.svg";
+  static String eyeIcon = "$iconBasePath/eye_icon.png";
   static String eyeSlashIcon = "$iconBasePath/eye_slash_icon.png";
   static String cheveronDownIcon = "$iconBasePath/cheveron_down.png";
   static String checkIcon = "$iconBasePath/check_icon.png";
@@ -17,4 +17,6 @@ class AppIconAssets {
   static String stripe = "$iconBasePath/Stripe.svg";
   static String paypal = "$iconBasePath/paypal.svg";
   static String googlePay = "$iconBasePath/gpay.svg";
+  static String blueCalendarIcon = "$iconBasePath/calendar-icon-blue.svg";
+  static String shareIcon = "$iconBasePath/share-icon.svg";
 }
