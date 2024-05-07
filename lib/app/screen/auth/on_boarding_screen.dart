@@ -42,15 +42,16 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   }
 
   void listenDeepLink() async {
-    deepLink = await _appLinks.getInitialAppLink();
-    if (deepLink != null) {
+    // deepLink = await _appLinks.getInitialAppLink();
+    // if (deepLink != null) {
+    //   setState(() {
+    //     hasDeepLink = true;
+    //   });
+    // }
+    linkSubscription = _appLinks.uriLinkStream.listen((link) {
       setState(() {
         hasDeepLink = true;
-      });
-    }
-    linkSubscription = _appLinks.uriLinkStream.listen((deepLink) {
-      setState(() {
-        hasDeepLink = true;
+        deepLink = link;
       });
     });
   }
