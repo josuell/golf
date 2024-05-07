@@ -46,13 +46,6 @@ class _ProfilTabState extends State<ProfilTab> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 12),
-                child: Text(
-                  word.profil,
-                  style: textTheme.titleMedium,
-                ),
-              ),
               SizedBox(
                 width: MediaQuery.of(context).size.width,
                 height: 238,
@@ -76,6 +69,15 @@ class _ProfilTabState extends State<ProfilTab> {
                       ],
                     ),
                     Positioned(
+                        top: 0,
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 12),
+                          child: Text(
+                            word.profil,
+                            style: textTheme.titleMedium,
+                          ),
+                        )),
+                    Positioned(
                       bottom: 0,
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 12),
@@ -89,10 +91,13 @@ class _ProfilTabState extends State<ProfilTab> {
                             const SizedBox(
                               height: 10,
                             ),
-                            Text(
-                              "${word.membership} 12/05/2022",
-                              style: textTheme.labelLarge,
-                            )
+                            Visibility(
+                                visible:
+                                    profilProvider.profil.memberSince != null,
+                                child: Text(
+                                  "${word.membership} ${profilProvider.profil.formattedDate()}",
+                                  style: textTheme.labelLarge,
+                                ))
                           ],
                         ),
                       ),

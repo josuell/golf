@@ -11,4 +11,10 @@ class AppImageAssets {
   static String apple = "$imageBasePath/apple.png";
   static String photo = "$imageBasePath/photo.png";
   static String photo2 = "$imageBasePath/photo2.png";
+
+  //Avatar
+  static String avatar1 = "$imageBasePath/avatar1.png";
+  static String avatar2 = "$imageBasePath/avatar2.png";
+  static String avatar3 = "$imageBasePath/avatar3.png";
+  static String avatar4 = "$imageBasePath/avatar4.png";
 }

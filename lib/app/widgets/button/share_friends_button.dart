@@ -5,6 +5,13 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 
 class ShareWithFriendsButton extends StatelessWidget {
+  static final List<String> _avatarList = [
+    AppImageAssets.avatar1,
+    AppImageAssets.avatar2,
+    AppImageAssets.avatar3,
+    AppImageAssets.avatar4,
+  ];
+
   const ShareWithFriendsButton({super.key});
 
   @override
@@ -73,7 +80,6 @@ class ShareWithFriendsButton extends StatelessWidget {
   }
 
   Widget userAvatarWidget(int index) {
-    // double offsetX = (index - totalItems ~/ 2) * 20.0;
     return Positioned(
       left: index == 0 ? 0 : index * 30,
       child: Container(
@@ -86,7 +92,7 @@ class ShareWithFriendsButton extends StatelessWidget {
             padding: const EdgeInsets.all(3),
             child: CustomCircleAvatar(
               borderColor: ColorsPallete.blue,
-              imageUrl: AppImageAssets.photo,
+              imageUrl: _avatarList[index],
             )),
       ),
     );
