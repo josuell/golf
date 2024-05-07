@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class ProfilModel {
   final String email;
   final String firstname;
@@ -9,6 +11,7 @@ class ProfilModel {
   final String? country;
   final String? city;
   final String? subscription;
+  final String? memberSince;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -21,7 +24,8 @@ class ProfilModel {
         age: json["age"] ?? 0,
         country: json["country"] ?? "",
         city: json["city"] ?? "",
-        subscription: json["subscription"] ?? "");
+        subscription: json["subscription"] ?? "",
+        memberSince: json["memberSince"]);
   }
 
   ProfilModel(
@@ -34,5 +38,17 @@ class ProfilModel {
       required this.age,
       required this.country,
       required this.city,
-      required this.subscription});
+      required this.subscription,
+      this.memberSince});
+
+  formattedDate() {
+    if (memberSince == null) {
+      return "";
+    }
+    DateTime date = DateTime.parse(memberSince!);
+    var outputFormat = DateFormat("dd/MM/yyyy");
+    var outputDate = outputFormat.format(date);
+
+    return outputDate;
+  }
 }
