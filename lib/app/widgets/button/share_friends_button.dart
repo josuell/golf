@@ -5,14 +5,14 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 
 class ShareWithFriendsButton extends StatelessWidget {
-  final List<String> _avatarList = [
+  static final List<String> _avatarList = [
     AppImageAssets.avatar1,
     AppImageAssets.avatar2,
     AppImageAssets.avatar3,
     AppImageAssets.avatar4,
   ];
 
-  ShareWithFriendsButton({super.key});
+  const ShareWithFriendsButton({super.key});
 
   @override
   Widget build(BuildContext context) {
