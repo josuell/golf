@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
@@ -47,7 +48,7 @@ class _SplashScreenState extends State<SplashScreen> {
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
         height: MediaQuery.of(context).size.height,
-        child: const Stack(
+        child: Stack(
           alignment: Alignment.center,
           children: [
             Positioned(
@@ -55,12 +56,12 @@ class _SplashScreenState extends State<SplashScreen> {
                 width: 147,
                 height: 147,
                 child: Image(
-                  image: AssetImage('assets/images/logo2.png'),
+                  image: AssetImage(AppImageAssets.logo2),
                   fit: BoxFit.cover,
                 ),
               ),
             ),
-            Positioned(
+            const Positioned(
               bottom: 100,
               child: Loader(
                 color: ColorsPallete.blue80,
