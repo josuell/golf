@@ -507,9 +507,9 @@
     "@payWith": {
         "description": "Payer avec "
     },
-    "logoutMessage":"Voulez-vous déconnecter de l'application?",
+    "logoutMessage":"Voulez-vous vous déconnecter de l'application?",
     "@logoutMessage": {
-        "description": "Voulez-vous déconnecter de l'application?"
+        "description": "Voulez-vous vous déconnecter de l'application?"
     },
     "yes":"Oui",
     "@yes": {

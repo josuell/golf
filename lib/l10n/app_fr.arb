@@ -121,7 +121,7 @@
     "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
     "total":"Total",
     "payWith":"Payer avec ",
-    "logoutMessage":"Voulez-vous déconnecter de l'application?",
+    "logoutMessage":"Voulez-vous vous déconnecter de l'application?",
     "yes":"Oui",
     "no":"Non",
     "years":"ans",
