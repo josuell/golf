@@ -538,5 +538,49 @@
     "programTextZone":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! ",
     "@programTextZone":{
         "description":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! "
+    },
+    "finished":"J'ai réalisé",
+    "@finished": {
+        "description": "J'ai réalisé"
+    },
+    "share":"Partager",
+    "@share": {
+        "description": "Partager"
+    },
+    "seeMore":"Voir plus",
+    "@seeMore": {
+        "description": "Voir plus"
+    },
+    "seeLess":"Voir moins",
+    "@seeLess": {
+        "description": "Voir moins"
+    },
+    "informations":"Informations",
+    "@informations": {
+        "description": "Informations"
+    },
+    "goal":"Objectif",
+    "@goal": {
+        "description": "Objectif"
+    },
+    "level":"Niveau",
+    "@level": {
+        "description": "Niveau"
+    },
+    "duration":"Duration",
+    "@duration": {
+        "description": "Duration"
+    },
+    "needs":"Besoins & matériels",
+    "@needs": {
+        "description": "Besoins & matériels"
+    },
+    "byeProgram":"Acheter ce programme",
+    "@byeProgram": {
+        "description": "Acheter ce programme"
+    },
+    "subscribe":"S'abonner",
+    "@subscribe": {
+        "description": "S'abonner"
     }
 }

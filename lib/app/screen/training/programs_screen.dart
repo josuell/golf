@@ -124,7 +124,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                               BorderRadius.circular(20)),
                                       child: IconButton(
                                         onPressed: () {},
-                                        icon: SvgPicture.asset(
+                                        icon: Image.asset(
                                           AppIconAssets.eyeIcon,
                                           width: 15,
                                           height: 15,
