@@ -455,9 +455,9 @@
     "@profilTabTitle": {
         "description": "Profil"
     },
-    "progressionTabTitle": "Ma progression",
+    "progressionTabTitle": "Progression",
     "@progressionTabTitle": {
-        "description": "Ma progression"
+        "description": "Progression"
     },
     "subscriptionTabTitle": "Abonnement",
     "@subscriptionTabTitle": {
