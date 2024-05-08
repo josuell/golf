@@ -23,46 +23,51 @@ class _ProgressionTabState extends State<ProgressionTab> {
   Widget build(BuildContext context) {
     word = AppLocalizations.of(context)!;
     theme = Theme.of(context).textTheme;
-    return SingleChildScrollView(
-      child: Padding(
-        padding: const EdgeInsets.symmetric(horizontal: 12),
-        child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            mainAxisAlignment: MainAxisAlignment.start,
-            children: [
-              defaultContainer(child: const ScoreContainer()),
-              defaultContainer(child: const ScoringGoal()),
-              currentLevelSection(),
-              monthlyProgress(),
-              defaultContainer(
-                  child: Column(
+    return SafeArea(
+      child: SingleChildScrollView(
+        child: Container(
+          margin: const EdgeInsets.only(top: 70),
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.start,
                 children: [
-                  Text(
-                    word!.momentSwing,
-                    style: theme!.titleSmall,
-                  ),
-                  const SizedBox(
-                    height: 20,
-                  ),
-                  SingleChildScrollView(
-                    scrollDirection: Axis.horizontal,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceAround,
-                      children: [
-                        const VideoThumbnail(),
-                        const SizedBox(
-                          width: 20,
+                  defaultContainer(child: const ScoreContainer()),
+                  defaultContainer(child: const ScoringGoal()),
+                  currentLevelSection(),
+                  monthlyProgress(),
+                  defaultContainer(
+                      child: Column(
+                    children: [
+                      Text(
+                        word!.momentSwing,
+                        style: theme!.titleSmall,
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      SingleChildScrollView(
+                        scrollDirection: Axis.horizontal,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceAround,
+                          children: [
+                            const VideoThumbnail(),
+                            const SizedBox(
+                              width: 20,
+                            ),
+                            ImportVideoButton(onImportVideo: () {})
+                          ],
                         ),
-                        ImportVideoButton(onImportVideo: () {})
-                      ],
-                    ),
-                  )
-                ],
-              )),
-              Container(
-                  margin: const EdgeInsets.symmetric(vertical: 25),
-                  child: const ShareWithFriendsButton())
-            ]),
+                      )
+                    ],
+                  )),
+                  Container(
+                      margin: const EdgeInsets.symmetric(vertical: 25),
+                      child: const ShareWithFriendsButton())
+                ]),
+          ),
+        ),
       ),
     );
   }

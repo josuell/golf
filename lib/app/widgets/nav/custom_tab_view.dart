@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
@@ -43,25 +44,28 @@ class _CustomTabViewState extends State<CustomTabView>
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: TabBarView(
-              controller: _tabController,
-              children: widget.items.map((item) => item.widget).toList(),
-            ),
-          ),
-          Positioned(
-            top: 10,
-            right: 16,
-            left: 16,
-            child: SafeArea(
-              child: tabBar(
-                textTheme: textTheme,
+      body: SizedBox(
+        height: MediaQuery.of(context).size.height,
+        child: Stack(
+          children: [
+            Positioned.fill(
+              child: TabBarView(
+                controller: _tabController,
+                children: widget.items.map((item) => item.widget).toList(),
               ),
             ),
-          ),
-        ],
+            Positioned(
+              top: 10,
+              right: 16,
+              left: 16,
+              child: SafeArea(
+                child: tabBar(
+                  textTheme: textTheme,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }
@@ -69,6 +73,7 @@ class _CustomTabViewState extends State<CustomTabView>
   Widget tabBar({required TextTheme textTheme}) {
     return Container(
       height: 49,
+      padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
       child: TabBar(
@@ -90,6 +95,7 @@ class _CustomTabViewState extends State<CustomTabView>
         labelColor: ColorsPallete.green60,
         labelStyle:
             textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
+        tabAlignment: TabAlignment.center,
         tabs:
             widget.items.map((item) => Text(item.text.toUpperCase())).toList(),
       ),
