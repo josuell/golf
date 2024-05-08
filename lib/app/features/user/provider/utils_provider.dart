@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/service/utils/utils_service.dart';
+import 'package:inside_golf_mobile/app/features/utils/utils_service.dart';
 
 class UtilsProvider with ChangeNotifier {
   final UtilsService _service = UtilsService();
