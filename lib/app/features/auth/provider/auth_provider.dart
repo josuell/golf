@@ -133,8 +133,10 @@ class AuthProvider with ChangeNotifier {
           'imageUrl': googleUser.photoUrl ?? '',
         };
         String? fcmToken = await _pushNotificationToken();
-        userParams.addAll(
-            {"firebaseToken": fcmToken!, "isAndroid": Platform.isAndroid});
+        userParams.addAll({
+          "firebaseToken": fcmToken!,
+          "isAndroid": Platform.isAndroid ? true : false
+        });
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
