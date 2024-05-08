@@ -24,7 +24,6 @@ class SubscriptionScreen extends StatefulWidget {
 
 class _SubscriptionScreenState extends State<SubscriptionScreen>
     with SingleTickerProviderStateMixin {
-  SubscriptionModel? selectedSubscription;
   SubscriptionOfferModel? selectedOfferModel;
   late TabController _tabController;
   int _index = 0;
@@ -139,81 +138,28 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                               MaterialPageRoute(
                                   builder: (builder) => PurchaseScreen(
                                       title:
-                                          "${word.subscription} ${selectedSubscription!.name}",
-                                      leading: Container(
-                                        width: 136,
-                                        height: 126,
-                                        decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            border: Border.all(
-                                                color: ColorsPallete.green30,
-                                                width: 1),
-                                            borderRadius:
-                                                BorderRadius.circular(16)),
-                                        padding: const EdgeInsets.all(8),
-                                        child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.center,
-                                          children: [
-                                            Text(
-                                              "${selectedOfferModel!.price}€",
-                                              style: textTheme.titleSmall,
-                                            ),
-                                            Text(
-                                              selectedOfferModel!.description,
-                                              overflow: TextOverflow.clip,
-                                              style: textTheme.displaySmall,
-                                            )
-                                          ],
-                                        ),
-                                      ),
+                                          "${word.subscription} ${SubscriptionModel.defaultSubscriptions[_index].name}",
+                                      leadingIsDynamic: true,
                                       children: selectedOfferModel != null
                                           ? [
-                                              PurchaseModel(
-                                                value: selectedOfferModel,
-                                                child: Text(
-                                                  selectedOfferModel!.title,
-                                                  overflow: TextOverflow.clip,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Colors.white),
-                                                ),
-                                              )
+                                              purchaseWidget(
+                                                  textTheme: textTheme,
+                                                  model: selectedOfferModel!)
                                             ]
-                                          : [
-                                              PurchaseModel(
-                                                value: 0,
-                                                child: Text(
-                                                  "Offre 1",
-                                                  overflow: TextOverflow.clip,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Colors.white),
-                                                ),
-                                              ),
-                                              PurchaseModel(
-                                                value: 0,
-                                                child: Text(
-                                                  "Offre 2",
-                                                  overflow: TextOverflow.clip,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                          fontWeight:
-                                                              FontWeight.bold,
-                                                          color: Colors.white),
-                                                ),
-                                              )
-                                            ])));
+                                          : List.generate(
+                                              SubscriptionModel
+                                                  .defaultSubscriptions[_index]
+                                                  .offers!
+                                                  .length, (index) {
+                                              SubscriptionOfferModel offer =
+                                                  SubscriptionModel
+                                                      .defaultSubscriptions[
+                                                          _index]
+                                                      .offers![index];
+                                              return purchaseWidget(
+                                                  textTheme: textTheme,
+                                                  model: offer);
+                                            }))));
                         }),
                     const SizedBox(
                       height: 10,
@@ -237,6 +183,45 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
     );
   }
 
+  PurchaseModel purchaseWidget({
+    required TextTheme textTheme,
+    required SubscriptionOfferModel model,
+  }) {
+    return PurchaseModel(
+        value: model,
+        child: Text(
+          model.title,
+          overflow: TextOverflow.clip,
+          textAlign: TextAlign.center,
+          style: textTheme.displayMedium!
+              .copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        title: Container(
+          width: 136,
+          height: 126,
+          decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: ColorsPallete.green30, width: 1),
+              borderRadius: BorderRadius.circular(16)),
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "${model.price}",
+                style: textTheme.titleSmall,
+              ),
+              Text(
+                model.description,
+                overflow: TextOverflow.clip,
+                textAlign: TextAlign.center,
+                style: textTheme.displaySmall,
+              )
+            ],
+          ),
+        ));
+  }
+
   Widget questionsContainer({required BuildContext context}) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -258,14 +243,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                     //Widget used for the question
                     heading: Text("Put your question here",
                         style: textTheme.titleSmall!.copyWith(
-                            fontSize: 18, color: ColorsPallete.blue80)),
+                            fontSize: 16, color: ColorsPallete.blue80)),
                     //Content of the question
                     content: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Text(
                           "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements.",
                           overflow: TextOverflow.clip,
-                          style: textTheme.displayMedium,
+                          style: textTheme.displayMedium!.copyWith(
+                            fontSize: 14,
+                          ),
                         ))),
                 const SizedBox(
                   height: 10,

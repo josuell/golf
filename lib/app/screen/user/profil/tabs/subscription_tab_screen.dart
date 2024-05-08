@@ -5,11 +5,11 @@ import 'package:inside_golf_mobile/utils/common.dart';
 
 class SubscriptionTabScreen extends StatefulWidget {
   final SubscriptionModel subscription;
-  final Function(SubscriptionOfferModel value) offerSelected;
+  final Function(SubscriptionOfferModel value)? offerSelected;
   const SubscriptionTabScreen({
     super.key,
     required this.subscription,
-    required this.offerSelected,
+    this.offerSelected,
   });
 
   @override
@@ -101,7 +101,9 @@ class _SilverScreenState extends State<SubscriptionTabScreen> {
                                 setState(() {
                                   selectedOffer = value;
                                 });
-                                widget.offerSelected(value!);
+                                if (widget.offerSelected != null) {
+                                  widget.offerSelected!(value!);
+                                }
                               },
                               title: Column(
                                 children: [

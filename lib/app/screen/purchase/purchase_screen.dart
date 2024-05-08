@@ -13,14 +13,16 @@ import 'package:inside_golf_mobile/utils/common.dart';
 
 class PurchaseScreen extends StatefulWidget {
   final String title;
-  final Widget leading;
+  final Widget? leading;
+  final bool? leadingIsDynamic;
   final List<PurchaseModel> children;
-  const PurchaseScreen(
-      {super.key,
-      required this.title,
-      required,
-      required this.leading,
-      required this.children});
+  const PurchaseScreen({
+    super.key,
+    required this.title,
+    this.leading,
+    required this.children,
+    this.leadingIsDynamic = false,
+  });
 
   @override
   State<PurchaseScreen> createState() => _PurchaseScreenState();
@@ -29,10 +31,16 @@ class PurchaseScreen extends StatefulWidget {
 class _PurchaseScreenState extends State<PurchaseScreen> {
   bool isDiscountPrice = false;
   dynamic selectedPrice;
+  Widget? leading;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    if (widget.leading == null) {
+      leading = widget.children.first.title;
+    } else if (widget.leading != null && widget.leadingIsDynamic == false) {
+      leading = widget.leading;
+    }
     selectedPrice = widget.children.first.value;
   }
 
@@ -117,7 +125,7 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          widget.leading,
+                          // leading!,
                           const SizedBox(
                             width: 24,
                           ),
@@ -132,6 +140,9 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                                   setState(() {
                                     selectedPrice = value;
                                   });
+                                  if (widget.leadingIsDynamic == true) {
+                                    leading = model.title;
+                                  }
                                 },
                                 title: model.child,
                                 selectedTileColor: ColorsPallete.green60,
