@@ -6,8 +6,11 @@ import 'package:inside_golf_mobile/utils/common.dart';
 class SubscriptionTabScreen extends StatefulWidget {
   final SubscriptionModel subscription;
   final Function(SubscriptionOfferModel value) offerSelected;
-  const SubscriptionTabScreen(
-      {super.key, required this.subscription, required this.offerSelected});
+  const SubscriptionTabScreen({
+    super.key,
+    required this.subscription,
+    required this.offerSelected,
+  });
 
   @override
   State<SubscriptionTabScreen> createState() => _SilverScreenState();
@@ -20,7 +23,8 @@ class _SilverScreenState extends State<SubscriptionTabScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (widget.subscription.offers!.isNotEmpty) {
+    if (widget.subscription.offers != null &&
+        widget.subscription.offers!.isNotEmpty) {
       selectedOffer = widget.subscription.offers![0];
     }
   }
@@ -92,6 +96,7 @@ class _SilverScreenState extends State<SubscriptionTabScreen> {
                             return RadioListTile<SubscriptionOfferModel>(
                               value: offer,
                               groupValue: selectedOffer,
+                              activeColor: ColorsPallete.green60,
                               onChanged: (value) {
                                 setState(() {
                                   selectedOffer = value;

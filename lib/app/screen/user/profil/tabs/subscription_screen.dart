@@ -27,12 +27,39 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   SubscriptionModel? selectedSubscription;
   SubscriptionOfferModel? selectedOfferModel;
   late TabController _tabController;
+  int _index = 0;
+  List<Widget>? subscriptionScreens;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
+    subscriptionScreens = [
+      SubscriptionTabScreen(
+        subscription: SubscriptionModel.defaultSubscriptions[0],
+        offerSelected: (value) {
+          setState(() {
+            selectedOfferModel = value;
+          });
+        },
+      ),
+      SubscriptionTabScreen(
+        subscription: SubscriptionModel.defaultSubscriptions[1],
+        offerSelected: (value) {
+          setState(() {
+            selectedOfferModel = value;
+          });
+        },
+      )
+    ];
     _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(() {
+      if (_tabController.indexIsChanging) {
+        setState(() {
+          _index = _tabController.index;
+        });
+      }
+    });
   }
 
   @override
@@ -42,177 +69,169 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
 
     return Scaffold(
       body: Container(
-        margin: const EdgeInsets.all(100),
-        color: Colors.black,
-        width: double.maxFinite,
+        margin: const EdgeInsets.only(bottom: 100),
         child: Column(
-          mainAxisAlignment: MainAxisAlignment.end,
           children: [
-            Text(
-              "test",
-              style: TextStyle(color: Colors.white),
-            )
-          ],
-        ),
-      ),
-    );
-
-    return Scaffold(
-      body: Column(
-        children: [
-          Image.asset(
-            AppImageAssets.photo2,
-            fit: BoxFit.cover,
-            width: double.maxFinite,
-            height: 300,
-          ),
-          Container(
-            height: 49,
-            width: double.maxFinite,
-            margin: const EdgeInsets.all(15),
-            padding: const EdgeInsets.all(8),
-            decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(16),
-                color: ColorsPallete.grey),
-            child: TabBar(
-                controller: _tabController,
-                dividerColor: Colors.transparent,
-                indicatorSize: TabBarIndicatorSize.tab,
-                indicator: BoxDecoration(
-                  borderRadius: BorderRadius.circular(12),
-                  color: Colors.white,
-                  boxShadow: [
-                    BoxShadow(
-                        blurRadius: 5,
-                        offset: const Offset(0, 4),
-                        spreadRadius: 0,
-                        color: Colors.black.withOpacity(0.06))
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Image.asset(
+                      AppImageAssets.photo2,
+                      fit: BoxFit.cover,
+                      width: double.maxFinite,
+                      height: 300,
+                    ),
+                    Container(
+                      height: 49,
+                      width: double.maxFinite,
+                      margin: const EdgeInsets.all(15),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: ColorsPallete.grey),
+                      child: TabBar(
+                        controller: _tabController,
+                        dividerColor: Colors.transparent,
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicator: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                                blurRadius: 5,
+                                offset: const Offset(0, 4),
+                                spreadRadius: 0,
+                                color: Colors.black.withOpacity(0.06))
+                          ],
+                        ),
+                        unselectedLabelColor: ColorsPallete.grey70,
+                        labelColor: ColorsPallete.green60,
+                        labelStyle: textTheme.displaySmall!
+                            .copyWith(color: ColorsPallete.green60),
+                        tabAlignment: TabAlignment.fill,
+                        tabs: [
+                          Text(word.subscriptionSliver.toUpperCase()),
+                          Text(word.subscriptionPremium.toUpperCase())
+                        ],
+                      ),
+                    ),
+                    subscriptionScreens![_index],
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: questionsContainer(context: context),
+                    )
                   ],
                 ),
-                unselectedLabelColor: ColorsPallete.grey70,
-                labelColor: ColorsPallete.green60,
-                labelStyle: textTheme.displaySmall!
-                    .copyWith(color: ColorsPallete.green60),
-                tabAlignment: TabAlignment.fill,
-                tabs: [
-                  Text(word.subscriptionSliver.toUpperCase()),
-                  Text(word.subscriptionPremium.toUpperCase()),
-                ]),
-          ),
-          Expanded(
-            child: TabBarView(controller: _tabController, children: [
-              SubscriptionTabScreen(
-                subscription: SubscriptionModel.defaultSubscriptions[0],
-                offerSelected: (value) => setState(() {
-                  selectedOfferModel = value;
-                }),
               ),
-              SubscriptionTabScreen(
-                subscription: SubscriptionModel.defaultSubscriptions[1],
-                offerSelected: (value) => setState(() {
-                  selectedOfferModel = value;
-                }),
-              )
-            ]),
-          )
-        ],
-      ),
-      bottomSheet: SizedBox(
-        height: 133,
-        child: Padding(
-          padding: const EdgeInsets.all(18),
-          child: Column(
-            children: [
-              CustomTextButton(
-                  text: word.chooseOffer,
-                  onPressed: () {
-                    pushWithNavBar(
-                        context,
-                        MaterialPageRoute(
-                            builder: (builder) => PurchaseScreen(
-                                title:
-                                    "${word.subscription} ${selectedSubscription!.name}",
-                                leading: Container(
-                                  width: 136,
-                                  height: 126,
-                                  decoration: BoxDecoration(
-                                      color: Colors.white,
-                                      border: Border.all(
-                                          color: ColorsPallete.green30,
-                                          width: 1),
-                                      borderRadius: BorderRadius.circular(16)),
-                                  padding: const EdgeInsets.all(8),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        "${selectedOfferModel!.price}€",
-                                        style: textTheme.titleSmall,
-                                      ),
-                                      Text(
-                                        selectedOfferModel!.description,
-                                        overflow: TextOverflow.clip,
-                                        style: textTheme.displaySmall,
-                                      )
-                                    ],
-                                  ),
-                                ),
-                                children: selectedOfferModel != null
-                                    ? [
-                                        PurchaseModel(
-                                          value: selectedOfferModel,
-                                          child: Text(
-                                            selectedOfferModel!.title,
-                                            overflow: TextOverflow.clip,
-                                            textAlign: TextAlign.center,
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.white),
-                                          ),
-                                        )
-                                      ]
-                                    : [
-                                        PurchaseModel(
-                                          value: 0,
-                                          child: Text(
-                                            "Offre 1",
-                                            overflow: TextOverflow.clip,
-                                            textAlign: TextAlign.center,
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.white),
-                                          ),
+            ),
+            SizedBox(
+              height: 133,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    CustomTextButton(
+                        text: word.chooseOffer,
+                        onPressed: () {
+                          pushWithNavBar(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (builder) => PurchaseScreen(
+                                      title:
+                                          "${word.subscription} ${selectedSubscription!.name}",
+                                      leading: Container(
+                                        width: 136,
+                                        height: 126,
+                                        decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            border: Border.all(
+                                                color: ColorsPallete.green30,
+                                                width: 1),
+                                            borderRadius:
+                                                BorderRadius.circular(16)),
+                                        padding: const EdgeInsets.all(8),
+                                        child: Column(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.center,
+                                          children: [
+                                            Text(
+                                              "${selectedOfferModel!.price}€",
+                                              style: textTheme.titleSmall,
+                                            ),
+                                            Text(
+                                              selectedOfferModel!.description,
+                                              overflow: TextOverflow.clip,
+                                              style: textTheme.displaySmall,
+                                            )
+                                          ],
                                         ),
-                                        PurchaseModel(
-                                          value: 0,
-                                          child: Text(
-                                            "Offre 2",
-                                            overflow: TextOverflow.clip,
-                                            textAlign: TextAlign.center,
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: Colors.white),
-                                          ),
-                                        )
-                                      ])));
-                  }),
-              const SizedBox(
-                height: 10,
-              ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width * 0.8,
-                child: Text(
-                  word.chooseOfferDescription,
-                  style: textTheme.displaySmall,
-                  textAlign: TextAlign.center,
-                  overflow: TextOverflow.clip,
+                                      ),
+                                      children: selectedOfferModel != null
+                                          ? [
+                                              PurchaseModel(
+                                                value: selectedOfferModel,
+                                                child: Text(
+                                                  selectedOfferModel!.title,
+                                                  overflow: TextOverflow.clip,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Colors.white),
+                                                ),
+                                              )
+                                            ]
+                                          : [
+                                              PurchaseModel(
+                                                value: 0,
+                                                child: Text(
+                                                  "Offre 1",
+                                                  overflow: TextOverflow.clip,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Colors.white),
+                                                ),
+                                              ),
+                                              PurchaseModel(
+                                                value: 0,
+                                                child: Text(
+                                                  "Offre 2",
+                                                  overflow: TextOverflow.clip,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                          color: Colors.white),
+                                                ),
+                                              )
+                                            ])));
+                        }),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        word.chooseOfferDescription,
+                        style: textTheme.displaySmall,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.clip,
+                      ),
+                    )
+                  ],
                 ),
-              )
-            ],
-          ),
+              ),
+            ),
+          ],
         ),
       ),
     );
