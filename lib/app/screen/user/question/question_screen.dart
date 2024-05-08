@@ -69,18 +69,20 @@ class _QuestionScreenState extends State<QuestionScreen> {
                     if (questionIndex < (ConstantValue.questionNumber - 1)) {
                       nextButtonAction(userProvider);
                     } else {
-                      userProvider
-                          .postQuestionResponse()
-                          .then((value) => Navigator.of(context).pop())
-                          .onError((error, stackTrace) {
-                        showDialog(
-                          context: context,
-                          builder: (_) => MessageDialog(
-                            text: word.unexpectedError,
-                            dialogType: DialogType.error,
-                          ),
-                        );
-                      });
+                      if (activeSendResponseButton(userProvider)) {
+                        userProvider
+                            .postQuestionResponse()
+                            .then((value) => Navigator.of(context).pop())
+                            .onError((error, stackTrace) {
+                          showDialog(
+                            context: context,
+                            builder: (_) => MessageDialog(
+                              text: word.unexpectedError,
+                              dialogType: DialogType.error,
+                            ),
+                          );
+                        });
+                      }
                     }
                   });
                 },
@@ -153,6 +155,12 @@ class _QuestionScreenState extends State<QuestionScreen> {
     } else {
       return ColorsPallete.green60;
     }
+  }
+
+  bool activeSendResponseButton(QuestionProvider userProvider) {
+    return (userProvider.technicResponse.isNotEmpty &&
+        userProvider.tacticResponse.isNotEmpty &&
+        userProvider.mentalResponse.isNotEmpty);
   }
 
   Widget currentQuestion(
