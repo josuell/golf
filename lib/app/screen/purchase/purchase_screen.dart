@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
@@ -10,23 +11,31 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class ChooseOfferScreen extends StatefulWidget {
+class PurchaseScreen extends StatefulWidget {
   final String title;
   final Widget leading;
-  final Widget content;
-  const ChooseOfferScreen(
+  final List<PurchaseModel> children;
+  const PurchaseScreen(
       {super.key,
       required this.title,
       required,
       required this.leading,
-      required this.content});
+      required this.children});
 
   @override
-  State<ChooseOfferScreen> createState() => _ChooseOfferScreenState();
+  State<PurchaseScreen> createState() => _PurchaseScreenState();
 }
 
-class _ChooseOfferScreenState extends State<ChooseOfferScreen> {
+class _PurchaseScreenState extends State<PurchaseScreen> {
   bool isDiscountPrice = false;
+  dynamic selectedPrice;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    selectedPrice = widget.children.first.value;
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -112,7 +121,23 @@ class _ChooseOfferScreenState extends State<ChooseOfferScreen> {
                           const SizedBox(
                             width: 24,
                           ),
-                          widget.content
+                          Column(
+                            children:
+                                List.generate(widget.children.length, (index) {
+                              PurchaseModel model = widget.children[index];
+                              return RadioListTile(
+                                value: model.value,
+                                groupValue: selectedPrice,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedPrice = value;
+                                  });
+                                },
+                                title: model.child,
+                                selectedTileColor: ColorsPallete.green60,
+                              );
+                            }),
+                          )
                         ],
                       ),
                       const SizedBox(
