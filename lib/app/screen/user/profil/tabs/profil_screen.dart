@@ -53,25 +53,21 @@ class _ProfilTabState extends State<ProfilTab> {
                     width: MediaQuery.of(context).size.width,
                     height: 238,
                     child: Stack(
-                      children: [--
-                        Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            CustomCachedImage(
-                                imageUrl: profilProvider.profil.imageUrl),
-                            Container(
-                              decoration: BoxDecoration(
-                                  gradient: LinearGradient(
-                                      end: Alignment.bottomCenter,
-                                      begin: Alignment.topCenter,
-                                      colors: [
-                                    Colors.transparent,
-                                    Colors.white.withOpacity(.9)
-                                  ])),
-                            )
-                          ],
-                        
-                        ),
+                      children: [
+                        Stack(fit: StackFit.expand, children: [
+                          CustomCachedImage(
+                              imageUrl: profilProvider.profil.imageUrl),
+                          Container(
+                            decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                    end: Alignment.bottomCenter,
+                                    begin: Alignment.topCenter,
+                                    colors: [
+                                  Colors.transparent,
+                                  Colors.white.withOpacity(.9)
+                                ])),
+                          )
+                        ]),
                         Positioned(
                             top: 0,
                             child: Padding(
