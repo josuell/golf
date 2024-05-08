@@ -1,5 +1,5 @@
 import 'package:dio/dio.dart';
-import 'package:inside_golf_mobile/app/features/utils/utils_end_point.dart';
+import 'package:inside_golf_mobile/app/features/utils/service/utils_end_point.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 class UtilsService {
