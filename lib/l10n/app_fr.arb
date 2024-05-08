@@ -139,5 +139,6 @@
     "duration":"Duration",
     "needs":"Besoins & matériels",
     "byeProgram":"Acheter ce programme",
-    "subscribe":"S'abonner"
+    "subscribe":"S'abonner",
+    "shareLinkError":"Impossible de partager le lien"
 }

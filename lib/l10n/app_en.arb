@@ -582,5 +582,9 @@
     "subscribe":"S'abonner",
     "@subscribe": {
         "description": "S'abonner"
+    },
+    "shareLinkError":"Impossible de partager le lien",
+    "@shareLinkError":{
+        "description":"Impossible de partager le lien"
     }
 }
