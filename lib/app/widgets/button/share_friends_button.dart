@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/utils_provider.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
+import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ShareWithFriendsButton extends StatelessWidget {
   static final List<String> _avatarList = [
@@ -18,7 +22,30 @@ class ShareWithFriendsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+    var provider = Provider.of<UtilsProvider>(context);
     return GestureDetector(
+      onTap: () async {
+        try {
+          var link = await provider.shareLink();
+          await Share.share(link);
+        } catch (error) {
+          if (context.mounted) {
+            showDialog(
+              context: context,
+              barrierDismissible: true,
+              builder: (_) {
+                return PopScope(
+                  canPop: true,
+                  child: MessageDialog(
+                    text: word.shareLinkError,
+                    dialogType: DialogType.error,
+                  ),
+                );
+              },
+            );
+          }
+        }
+      },
       child: Container(
         padding: const EdgeInsets.all(8),
         height: 59,
