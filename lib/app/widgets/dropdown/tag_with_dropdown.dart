@@ -5,9 +5,10 @@ import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 class TagWithDropdown extends StatelessWidget {
   final List<String> dropdownList;
   final String tagText;
+  final int? tagIndex;
   final String? preffixText;
   final String? selectedValue;
-  final void Function(int index, String value) onCallback;
+  final void Function(int index, int tagIndex) onCallback;
   const TagWithDropdown({
     super.key,
     required this.dropdownList,
@@ -15,6 +16,7 @@ class TagWithDropdown extends StatelessWidget {
     this.preffixText = "",
     required this.onCallback,
     this.selectedValue,
+    this.tagIndex = 0,
   });
 
   @override
@@ -29,6 +31,7 @@ class TagWithDropdown extends StatelessWidget {
           child: LabelWithDropdown(
               dropdownList: dropdownList,
               preffixText: preffixText,
+              labelIndex: tagIndex,
               selectedValue: selectedValue,
               onChange: (index, value) {
                 onCallback(index, value);

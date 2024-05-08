@@ -36,7 +36,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
             height: 20,
           ),
           ListView.builder(
-            itemCount: widget.trainingDayTime.length,
+            itemCount: widget.trainingDayTime.length - 1,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, index) {

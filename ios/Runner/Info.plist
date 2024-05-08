@@ -9,20 +9,24 @@
         <dict>
             <key>CFBundleTypeRole</key>
             <string>Editor</string>
+            <key>CFBundleURLName</key>
+            <string>spin360.madiapps.com</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>com.googleusercontent.apps.769927311243-a8co14r7cliua21372aoa4def5d1vj8h</string>
+                <string>https</string>
             </array>
         </dict>
     </array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
+
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>
 	<key>CFBundleDevelopmentRegion</key>
 	<string>$(DEVELOPMENT_LANGUAGE)</string>
 	<key>CFBundleDisplayName</key>
-	<string>Inside Golf Mobile</string>
+	<string>Inside Golf</string>
 	<key>CFBundleExecutable</key>
 	<string>$(EXECUTABLE_NAME)</string>
 	<key>CFBundleIdentifier</key>
@@ -43,6 +47,11 @@
 	<true/>
 	<key>UIApplicationSupportsIndirectInputEvents</key>
 	<true/>
+	<key>UIBackgroundModes</key>
+	<array>
+		<string>fetch</string>
+		<string>remote-notification</string>
+	</array>
 	<key>UILaunchStoryboardName</key>
 	<string>LaunchScreen</string>
 	<key>UIMainStoryboardFile</key>

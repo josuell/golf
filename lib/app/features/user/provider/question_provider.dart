@@ -88,29 +88,35 @@ class QuestionProvider with ChangeNotifier {
   }
 
   void setTrainingDayResponse(String response) {
+    Map<String, int> trainingTimeTemp = trainingTimeResponse;
     if (trainingDayResponse.contains(response)) {
       trainingDayResponse.remove(response);
+      trainingTimeTemp.removeWhere((key, value) => (key == response));
     } else {
       trainingDayResponse.add(response);
+      trainingTimeTemp.addAll({response: 1});
     }
+    List<MapEntry<String, int>> entries = trainingTimeTemp.entries.toList();
+    entries.sort(
+      (a, b) => a.key.compareTo(b.key),
+    );
+
+    trainingTimeResponse = Map.fromEntries(entries);
     notifyListeners();
   }
 
-  void setTrainingTimeResponse(Map<String, int> response) {
-    trainingTimeResponse.clear();
-    trainingTimeResponse.addAll(response);
+  void setTrainingTimeResponse(int index, int response) {
+    trainingTimeResponse[trainingTimeResponse.keys.elementAt(index)] = response;
     notifyListeners();
   }
 
-  void setTrainingTimeHomeResponse(Map<String, int> response) {
-    trainingTimeHomeResponse.clear();
-    trainingTimeHomeResponse.addAll(response);
+  void setTrainingTimeHomeResponse(int dropIndex) {
+    trainingTimeHomeResponse["8"] = dropIndex + 1;
     notifyListeners();
   }
 
-  void setGameSectorResponse(Map<String, int> response) {
-    gameSectorResponse.clear();
-    gameSectorResponse.addAll(response);
+  void setGameSectorResponse(int index, response) {
+    gameSectorResponse[gameSectorResponse.keys.elementAt(index)] = response;
     notifyListeners();
   }
 
@@ -132,9 +138,8 @@ class QuestionProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setPhysicResponse(Map<String, int> response) {
-    physicResponse.clear();
-    physicResponse.addAll(response);
+  void setPhysicResponse(int index, response) {
+    physicResponse[physicResponse.keys.elementAt(index)] = response;
     notifyListeners();
   }
 

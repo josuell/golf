@@ -28,63 +28,44 @@ class _DateTextFieldState extends State<DateTextField> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        GestureDetector(
-          onTap: () async {
-            List<DateTime?>? datePicked = await datePicker(word, textTheme);
+    return GestureDetector(
+      onTap: () async {
+        List<DateTime?>? datePicked = await datePicker(word, textTheme);
+        setState(() {
+          if (datePicked != null) {
+            String formattedDateString =
+                DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked[0]!);
+            dateFieldValidate = true;
+            dateInputController.text = formattedDateString;
+          } else {
+            dateFieldValidate = false;
+          }
+        });
 
-            setState(() {
-              String formattedDateString =
-                  DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked![0]!);
-              dateFieldValidate = formattedDateString.isNotEmpty;
-              dateInputController.text = formattedDateString;
-            });
-
-            widget.onValueChanged(dateInputController.text);
-            widget.fieldValidatorStatus!(dateFieldValidate);
-          },
-          child: CustomTextField(
-            hintText: "DD/MM/YYYY",
-            controller: dateInputController,
-            labelText: "Date",
-            inputType: TextInputType.datetime,
-            onChange: (value) {},
-            enableInput: false,
-            validator: (value) {
-              return null;
-            },
-          ),
-        ),
-        const SizedBox(
-          height: 10,
-        ),
-        Visibility(
-          visible: !dateFieldValidate,
-          child: Padding(
-            padding: const EdgeInsets.only(left: 15),
-            child: Row(
-              children: [
-                Icon(
-                  TextFieldUtils.inputFormIcon(InputFormType.error),
-                  size: 12.8,
-                  color: TextFieldUtils.inputFormColor(InputFormType.error),
-                ),
-                const SizedBox(
-                  width: 8,
-                ),
-                Text(
-                  word.caseEmptyError,
-                  style: textTheme.displaySmall!.copyWith(
-                    color: TextFieldUtils.inputFormColor(InputFormType.error),
-                  ),
-                ),
-              ],
-            ),
-          ),
-        ),
-      ],
+        widget.onValueChanged(dateInputController.text);
+        widget.fieldValidatorStatus!(dateFieldValidate);
+      },
+      child: CustomTextField(
+        hintText: "DD/MM/YYYY",
+        controller: dateInputController,
+        labelText: "Date",
+        inputType: TextInputType.datetime,
+        activateErrorBorder: dateFieldValidate,
+        onChange: (value) {},
+        enableInput: false,
+        validator: (value) {
+          if (!dateFieldValidate) {
+            return {
+              InputFormType.error: word.caseEmptyError,
+            };
+          } else {
+            return {
+              InputFormType.normal: "",
+            };
+          }
+        },
+        fieldValidatorStatus: (hasError) {},
+      ),
     );
   }
 

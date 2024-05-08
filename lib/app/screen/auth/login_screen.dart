@@ -24,20 +24,12 @@ class LoginScreen extends StatefulWidget {
 
 class _LoginScreenState extends State<LoginScreen> {
   final _formKey = GlobalKey<FormState>();
-  int i = 0;
-  TextEditingController emailControllerTxt = TextEditingController();
-  TextEditingController passwordControllerTxt = TextEditingController();
+  String email = "";
+  String password = "";
   bool isLoading = false;
 
   bool emailFieldValidate = false;
   bool passwordFieldValidate = false;
-
-  @override
-  void dispose() {
-    emailControllerTxt.dispose();
-    passwordControllerTxt.dispose();
-    super.dispose();
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -84,13 +76,12 @@ class _LoginScreenState extends State<LoginScreen> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 CustomTextField(
-                  controller: emailControllerTxt,
                   labelText: word.id,
                   hintText: word.enterEmail,
                   inputType: TextInputType.emailAddress,
                   onChange: (value) {
                     setState(() {
-                      emailControllerTxt.text = value;
+                      email = value;
                     });
                   },
                   validator: (value) {
@@ -116,13 +107,12 @@ class _LoginScreenState extends State<LoginScreen> {
                   height: 20,
                 ),
                 CustomTextField(
-                  controller: passwordControllerTxt,
                   labelText: word.password,
                   hintText: word.password,
                   obscureText: true,
                   onChange: (value) {
                     setState(() {
-                      passwordControllerTxt.text = value;
+                      password = value;
                     });
                   },
                   validator: (value) {
@@ -183,10 +173,7 @@ class _LoginScreenState extends State<LoginScreen> {
   void signIn(AuthProvider authProvider) async {
     try {
       setState(() => isLoading = true);
-      await authProvider.login(context, {
-        'email': emailControllerTxt.text,
-        'password': passwordControllerTxt.text
-      });
+      await authProvider.login(context, {'email': email, 'password': password});
       if (!mounted) return;
       Navigator.of(context).pushReplacement(
         MaterialPageRoute(

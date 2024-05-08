@@ -6,21 +6,11 @@ class NotificationService {
   final FlutterLocalNotificationsPlugin notificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
-  Future<void> _requestLocalNotificationPermission() async {
-    FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin =
-        FlutterLocalNotificationsPlugin();
-    flutterLocalNotificationsPlugin
-        .resolvePlatformSpecificImplementation<
-            AndroidFlutterLocalNotificationsPlugin>()!
-        .requestNotificationsPermission();
-  }
-
-  Future<NotificationSettings> requestNotificationPermission() async {
+  Future<void> _requestNotificationPermission() async {
     // final result = await Permission.notification.request();
     await FirebaseMessaging.instance.setAutoInitEnabled(true);
-    _requestLocalNotificationPermission();
     FirebaseMessaging messaging = FirebaseMessaging.instance;
-    NotificationSettings result = await messaging.requestPermission(
+    await messaging.requestPermission(
       alert: true,
       announcement: false,
       badge: true,
@@ -29,11 +19,12 @@ class NotificationService {
       provisional: false,
       sound: true,
     );
-    return result;
   }
 
-  Future<bool> checkNotificationPermissionService() async {
+  Future<void> checkNotificationPermissionService() async {
     final status = await Permission.notification.status;
-    return status == PermissionStatus.granted ? true : false;
+    if (status == PermissionStatus.granted) {
+      await _requestNotificationPermission();
+    }
   }
 }

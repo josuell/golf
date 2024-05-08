@@ -61,7 +61,12 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
               child: Container(
                 height: 48,
                 decoration: BoxDecoration(
-                  border: Border.all(color: ColorsPallete.grey, width: 0.8),
+                  border: Border.all(
+                    color: phoneNumberValidate
+                        ? ColorsPallete.grey
+                        : ColorsPallete.red40,
+                    width: 0.8,
+                  ),
                   borderRadius: BorderRadius.circular(16),
                   color: Colors.white,
                 ),
@@ -106,8 +111,17 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                     setState(() {
                       phoneNumberValidate = false;
                     });
+                    return {
+                      InputFormType.error: "",
+                    };
+                  } else {
+                    setState(() {
+                      phoneNumberValidate = true;
+                    });
+                    return {
+                      InputFormType.normal: "",
+                    };
                   }
-                  return null;
                 },
                 fieldValidatorStatus: (hasError) {
                   widget.fieldValidatorStatus!(hasError);
