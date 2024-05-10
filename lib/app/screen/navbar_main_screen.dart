@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -31,7 +32,23 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
     controller = PersistentTabController(initialIndex: tabIndex);
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      Provider.of<ProfilProvider>(context, listen: false).getProfil(context);
+      try {
+        Provider.of<ProfilProvider>(context, listen: false).getProfil(context);
+      } catch (error) {
+        showDialog(
+          context: context,
+          barrierDismissible: true,
+          builder: (_) {
+            return PopScope(
+              canPop: true,
+              child: MessageDialog(
+                text: "",
+                dialogType: DialogType.error,
+              ),
+            );
+          },
+        );
+      }
     });
   }
 
