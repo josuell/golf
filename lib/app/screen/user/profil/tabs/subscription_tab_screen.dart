@@ -6,27 +6,34 @@ import 'package:inside_golf_mobile/utils/common.dart';
 class SubscriptionTabScreen extends StatefulWidget {
   final SubscriptionModel subscription;
   final Function(SubscriptionOfferModel value)? offerSelected;
-  const SubscriptionTabScreen({
+  static SubscriptionOfferModel? _defaultSelected;
+  SubscriptionTabScreen({
     super.key,
     required this.subscription,
     this.offerSelected,
-  });
+  }) {
+    if (subscription.offers != null &&
+        subscription.offers!.isNotEmpty &&
+        !subscription.fixedPrice) {
+      _defaultSelected = subscription.offers![0];
+      offerSelected!(_defaultSelected!);
+    }
+  }
 
   @override
-  State<SubscriptionTabScreen> createState() => _SilverScreenState();
+  State<SubscriptionTabScreen> createState() => _SubscriptionTabScreenState();
 }
 
-class _SilverScreenState extends State<SubscriptionTabScreen> {
+class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
   SubscriptionOfferModel? selectedOffer;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (widget.subscription.offers != null &&
-        widget.subscription.offers!.isNotEmpty) {
-      selectedOffer = widget.subscription.offers![0];
-    }
+    setState(() {
+      selectedOffer = SubscriptionTabScreen._defaultSelected;
+    });
   }
 
   @override

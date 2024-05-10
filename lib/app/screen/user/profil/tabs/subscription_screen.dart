@@ -24,33 +24,28 @@ class SubscriptionScreen extends StatefulWidget {
 
 class _SubscriptionScreenState extends State<SubscriptionScreen>
     with SingleTickerProviderStateMixin {
-  SubscriptionOfferModel? selectedOfferModel;
+  List<SubscriptionOfferModel> offers = [];
   late TabController _tabController;
   int _index = 0;
   List<Widget>? subscriptionScreens;
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     subscriptionScreens = [
       SubscriptionTabScreen(
         subscription: SubscriptionModel.defaultSubscriptions[0],
-        offerSelected: (value) {
-          setState(() {
-            selectedOfferModel = value;
-          });
-        },
       ),
       SubscriptionTabScreen(
         subscription: SubscriptionModel.defaultSubscriptions[1],
         offerSelected: (value) {
           setState(() {
-            selectedOfferModel = value;
+            offers = [value];
           });
         },
       )
     ];
+    offers = SubscriptionModel.defaultSubscriptions[0].offers!;
     _tabController = TabController(length: 2, vsync: this);
     _tabController.addListener(() {
       if (_tabController.indexIsChanging) {
@@ -137,29 +132,59 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                               context,
                               MaterialPageRoute(
                                   builder: (builder) => PurchaseScreen(
-                                      title:
-                                          "${word.subscription} ${SubscriptionModel.defaultSubscriptions[_index].name}",
-                                      leadingIsDynamic: true,
-                                      children: selectedOfferModel != null
-                                          ? [
-                                              purchaseWidget(
-                                                  textTheme: textTheme,
-                                                  model: selectedOfferModel!)
-                                            ]
-                                          : List.generate(
-                                              SubscriptionModel
-                                                  .defaultSubscriptions[_index]
-                                                  .offers!
-                                                  .length, (index) {
-                                              SubscriptionOfferModel offer =
-                                                  SubscriptionModel
-                                                      .defaultSubscriptions[
-                                                          _index]
-                                                      .offers![index];
-                                              return purchaseWidget(
-                                                  textTheme: textTheme,
-                                                  model: offer);
-                                            }))));
+                                        title:
+                                            "${word.subscription} ${SubscriptionModel.defaultSubscriptions[_index].name}",
+                                        leadingIsDynamic: true,
+                                        children: List.generate(offers.length,
+                                            (index) {
+                                          var offer = offers[index];
+                                          return PurchaseModel(
+                                              value: offer,
+                                              child: Text(
+                                                offer.title,
+                                                overflow: TextOverflow.clip,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              title: Container(
+                                                width: 134,
+                                                height: 126,
+                                                decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            16),
+                                                    border: Border.all(
+                                                        color: ColorsPallete
+                                                            .green60,
+                                                        width: 2),
+                                                    color: Colors.white),
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      offer.price.toString(),
+                                                      style:
+                                                          textTheme.titleSmall,
+                                                    ),
+                                                    Text(
+                                                      offer.description,
+                                                      overflow:
+                                                          TextOverflow.clip,
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                    )
+                                                  ],
+                                                ),
+                                              ));
+                                        }),
+                                      )));
                         }),
                     const SizedBox(
                       height: 10,
