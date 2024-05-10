@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
@@ -101,6 +102,27 @@ class _ProfilTabState extends State<ProfilTab> {
                                       style: textTheme.labelLarge,
                                     ))
                               ],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 5,
+                          right: 5,
+                          child: GestureDetector(
+                            child: Container(
+                              width: 50,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                  color: ColorsPallete.blue80,
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: const Center(
+                                child: Icon(
+                                  FontAwesomeIcons.pen,
+                                  color: Colors.white,
+                                  size: 20,
+                                  weight: 50,
+                                ),
+                              ),
                             ),
                           ),
                         )
