@@ -109,7 +109,7 @@
     "chooseOffer":"Choisir cette offre",
     "chooseOfferDescription":"Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
     "profilTabTitle":"Profil",
-    "progressionTabTitle":"Ma progression",
+    "progressionTabTitle":"Progression",
     "subscriptionTabTitle":"Abonnement",
     "confirmOfferTitle":"Confirmation d'achat",
     "reductionCode":"J'ai un code de réduction !",
@@ -140,5 +140,7 @@
     "duration":"Duration",
     "needs":"Besoins & matériels",
     "byeProgram":"Acheter ce programme",
-    "subscribe":"S'abonner"
+    "subscribe":"S'abonner",
+    "shareLinkError":"Impossible de partager le lien",
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant"
 }

@@ -28,6 +28,16 @@ class SubscriptionModel {
         promotionalOffer:
             "offre valable pour les 1000 personnes inscrits avant le 31 juin 2024",
         promotionalOfferDescription: "ou paiement en une fois de 310,80\$/mois",
+        offers: [
+          SubscriptionOfferModel(
+              title: "Paiement annuel",
+              description: "310,80 en une fois",
+              price: 310.80),
+          SubscriptionOfferModel(
+              title: "Paiement mensuel",
+              description: "29.90 par mois pendant 1 an",
+              price: 29.90),
+        ],
         plans: [
           OfferDescriptionModel(list: [
             OfferPlanModel(

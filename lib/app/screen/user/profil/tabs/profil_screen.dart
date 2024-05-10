@@ -1,12 +1,18 @@
+import 'dart:async';
+import 'dart:io';
+
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
@@ -16,6 +22,7 @@ import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ProfilTab extends StatefulWidget {
   const ProfilTab({super.key});
@@ -26,13 +33,11 @@ class ProfilTab extends StatefulWidget {
 
 class _ProfilTabState extends State<ProfilTab> {
   bool isLoading = true;
+  File? pickedImage;
 
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      Provider.of<ProfilProvider>(context, listen: false).getProfil(context);
-    });
   }
 
   @override
@@ -42,258 +47,304 @@ class _ProfilTabState extends State<ProfilTab> {
     return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
       return LoaderWrapper(
         isLoading: profilProvider.isLoading,
-        child: SingleChildScrollView(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: 238,
-                child: Stack(
-                  children: [
-                    Stack(
-                      fit: StackFit.expand,
+        child: Scaffold(
+          body: Container(
+            margin: const EdgeInsets.symmetric(vertical: 100),
+            child: SingleChildScrollView(
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    height: 238,
+                    child: Stack(
                       children: [
-                        CustomCachedImage(
-                            imageUrl: profilProvider.profil.imageUrl),
-                        Container(
-                          decoration: BoxDecoration(
-                              gradient: LinearGradient(
-                                  end: Alignment.bottomCenter,
-                                  begin: Alignment.topCenter,
-                                  colors: [
-                                Colors.transparent,
-                                Colors.white.withOpacity(.9)
-                              ])),
+                        Stack(fit: StackFit.expand, children: [
+                          pickedImage == null
+                              ? CustomCachedImage(
+                                  imageUrl: profilProvider.profil.imageUrl)
+                              : Image.file(
+                                  pickedImage!,
+                                  fit: BoxFit.cover,
+                                  width: double.maxFinite,
+                                  height: double.maxFinite,
+                                ),
+                          Container(
+                            decoration: BoxDecoration(
+                                gradient: LinearGradient(
+                                    end: Alignment.bottomCenter,
+                                    begin: Alignment.topCenter,
+                                    colors: [
+                                  Colors.transparent,
+                                  Colors.white.withOpacity(.9)
+                                ])),
+                          )
+                        ]),
+                        Positioned(
+                            top: 0,
+                            child: Padding(
+                              padding:
+                                  const EdgeInsets.symmetric(horizontal: 12),
+                              child: Text(
+                                word.profil,
+                                style: textTheme.titleMedium,
+                              ),
+                            )),
+                        Positioned(
+                          bottom: 0,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 12),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  "${profilProvider.profil.firstname} ${profilProvider.profil.lastname}",
+                                  style: textTheme.titleSmall,
+                                ),
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                Visibility(
+                                    visible:
+                                        profilProvider.profil.memberSince !=
+                                            null,
+                                    child: Text(
+                                      "${word.membership} ${profilProvider.profil.formattedDate()}",
+                                      style: textTheme.labelLarge,
+                                    ))
+                              ],
+                            ),
+                          ),
+                        ),
+                        Positioned(
+                          bottom: 5,
+                          right: 5,
+                          child: GestureDetector(
+                            onTap: () async {
+                              final ImagePicker picker = ImagePicker();
+                              final XFile? image = await picker.pickImage(
+                                  source: ImageSource.gallery);
+                              if (image != null) {
+                                setState(() {
+                                  pickedImage = File(image.path);
+                                });
+                              }
+                            },
+                            child: Container(
+                              width: 50,
+                              height: 50,
+                              decoration: BoxDecoration(
+                                  color: ColorsPallete.blue80,
+                                  borderRadius: BorderRadius.circular(30)),
+                              child: const Center(
+                                child: Icon(
+                                  FontAwesomeIcons.pen,
+                                  color: Colors.white,
+                                  size: 20,
+                                  weight: 50,
+                                ),
+                              ),
+                            ),
+                          ),
                         )
                       ],
                     ),
-                    Positioned(
-                        top: 0,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 12),
-                          child: Text(
-                            word.profil,
-                            style: textTheme.titleMedium,
-                          ),
-                        )),
-                    Positioned(
-                      bottom: 0,
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 12),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "${profilProvider.profil.firstname} ${profilProvider.profil.lastname}",
-                              style: textTheme.titleSmall,
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Visibility(
-                                visible:
-                                    profilProvider.profil.memberSince != null,
-                                child: Text(
-                                  "${word.membership} ${profilProvider.profil.formattedDate()}",
-                                  style: textTheme.labelLarge,
-                                ))
-                          ],
-                        ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-              Padding(
-                padding: const EdgeInsets.all(12),
-                child: Column(children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      const Spacer(),
-                      Column(
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(12),
+                    child: Column(children: [
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          Text(
-                            "5",
-                            style: textTheme.titleSmall,
+                          const Spacer(),
+                          Column(
+                            children: [
+                              Text(
+                                "5",
+                                style: textTheme.titleSmall,
+                              ),
+                              Text(
+                                "HCP",
+                                style: textTheme.labelMedium,
+                              )
+                            ],
                           ),
-                          Text(
-                            "HCP",
-                            style: textTheme.labelMedium,
-                          )
+                          const Spacer(),
+                          Container(
+                            height: 40,
+                            width: 1,
+                            color: ColorsPallete.grey20,
+                          ),
+                          const Spacer(),
+                          Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 20),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "24",
+                                  style: textTheme.titleSmall,
+                                ),
+                                Text(
+                                  "Training",
+                                  style: textTheme.labelMedium,
+                                )
+                              ],
+                            ),
+                          ),
+                          const Spacer(),
+                          Container(
+                            height: 40,
+                            width: 1,
+                            color: ColorsPallete.grey20,
+                          ),
+                          const Spacer(),
+                          Container(
+                            margin: const EdgeInsets.only(left: 20),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "4h45",
+                                  style: textTheme.titleSmall,
+                                ),
+                                Text(
+                                  "Temps total",
+                                  style: textTheme.labelMedium,
+                                )
+                              ],
+                            ),
+                          ),
+                          const Spacer()
                         ],
                       ),
-                      const Spacer(),
-                      Container(
-                        height: 40,
-                        width: 1,
-                        color: ColorsPallete.grey20,
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: IconTextButton(
+                          text: word.favorites,
+                          isExpanded: false,
+                          onPressed: () {},
+                          icon: const Icon(
+                            Icons.star,
+                            color: ColorsPallete.orange60,
+                          ),
+                          backgroundColor: ColorsPallete.blue80,
+                        ),
                       ),
-                      const Spacer(),
-                      Container(
-                        margin: const EdgeInsets.symmetric(horizontal: 20),
+                      Padding(
+                        padding: const EdgeInsets.all(8),
                         child: Column(
                           children: [
-                            Text(
-                              "24",
-                              style: textTheme.titleSmall,
+                            ExpandedTextsBloc(
+                              leading: Text(
+                                word.age,
+                                style: textTheme.displayMedium,
+                              ),
+                              ending: Text(
+                                  "${profilProvider.profil.age!} ${word.years}",
+                                  style: textTheme.displayMedium),
+                              height: 56,
                             ),
-                            Text(
-                              "Training",
-                              style: textTheme.labelMedium,
-                            )
+                            ExpandedTextsBloc(
+                              leading: Text(
+                                word.city,
+                                style: textTheme.displayMedium,
+                              ),
+                              ending: Text(profilProvider.profil.city!,
+                                  style: textTheme.displayMedium),
+                              height: 56,
+                            ),
+                            ExpandedTextsBloc(
+                              leading: Text(
+                                word.phone,
+                                style: textTheme.displayMedium,
+                              ),
+                              ending: Text(profilProvider.profil.phone!,
+                                  style: textTheme.displayMedium),
+                              height: 56,
+                            ),
+                            ExpandedTextsBloc(
+                              leading: Text(
+                                word.country,
+                                style: textTheme.displayMedium,
+                              ),
+                              ending: Text(profilProvider.profil.country!,
+                                  style: textTheme.displayMedium),
+                              height: 56,
+                            ),
+                            ExpandedTextsBloc(
+                              leading: Text(
+                                word.email,
+                                style: textTheme.displayMedium,
+                              ),
+                              ending: Text(profilProvider.profil.email,
+                                  style: textTheme.displayMedium),
+                              height: 56,
+                            ),
+                            ExpandedTextsBloc(
+                              leading: Text(
+                                word.subscription,
+                                style: textTheme.displayMedium,
+                              ),
+                              ending: Text(profilProvider.profil.subscription!,
+                                  style: textTheme.displayMedium),
+                              height: 56,
+                            ),
                           ],
                         ),
                       ),
-                      const Spacer(),
-                      Container(
-                        height: 40,
-                        width: 1,
-                        color: ColorsPallete.grey20,
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: CustomTextButton(
+                            text: word.updateInfo, onPressed: () {}),
                       ),
-                      const Spacer(),
-                      Container(
-                        margin: const EdgeInsets.only(left: 20),
-                        child: Column(
-                          children: [
-                            Text(
-                              "4h45",
-                              style: textTheme.titleSmall,
-                            ),
-                            Text(
-                              "Temps total",
-                              style: textTheme.labelMedium,
-                            )
-                          ],
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 8.0),
+                        child: CustomTextButton(
+                          text: word.logout,
+                          onPressed: () async {
+                            showDialog(
+                                context: context,
+                                barrierDismissible: true,
+                                builder: (_) {
+                                  return PopScope(
+                                      child: MessageDialog(
+                                    text: word.logoutMessage,
+                                    dialogType: DialogType.info,
+                                    primaryButtonText: word.no,
+                                    secondaryButtonText: word.yes,
+                                    closeOnPrimaryClicked: true,
+                                    secondaryButtonAction: () async {
+                                      profilProvider.onLoading(true);
+                                      Timer(const Duration(milliseconds: 700),
+                                          () async {
+                                        var authProvider =
+                                            Provider.of<AuthProvider>(context,
+                                                listen: false);
+                                        await authProvider.logOut();
+                                        profilProvider.onLoading(false);
+                                        if (context.mounted) {
+                                          pushReplacementWithoutNavBar(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (_) =>
+                                                      const OnBoardingScreen()));
+                                        }
+                                      });
+                                    },
+                                  ));
+                                });
+                          },
+                          backgroundColor: ColorsPallete.blue80,
                         ),
                       ),
-                      const Spacer()
-                    ],
+                      const Padding(
+                        padding: EdgeInsets.symmetric(vertical: 8),
+                        child: ShareWithFriendsButton(),
+                      )
+                    ]),
                   ),
-                  Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: IconTextButton(
-                      text: word.favorites,
-                      isExpanded: false,
-                      onPressed: () {},
-                      icon: const Icon(
-                        Icons.star,
-                        color: ColorsPallete.orange60,
-                      ),
-                      backgroundColor: ColorsPallete.blue80,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(8),
-                    child: Column(
-                      children: [
-                        ExpandedTextsBloc(
-                          leading: Text(
-                            word.age,
-                            style: textTheme.displayMedium,
-                          ),
-                          ending: Text(
-                              "${profilProvider.profil.age!} ${word.years}",
-                              style: textTheme.displayMedium),
-                          height: 56,
-                        ),
-                        ExpandedTextsBloc(
-                          leading: Text(
-                            word.city,
-                            style: textTheme.displayMedium,
-                          ),
-                          ending: Text(profilProvider.profil.city!,
-                              style: textTheme.displayMedium),
-                          height: 56,
-                        ),
-                        ExpandedTextsBloc(
-                          leading: Text(
-                            word.phone,
-                            style: textTheme.displayMedium,
-                          ),
-                          ending: Text(profilProvider.profil.phone!,
-                              style: textTheme.displayMedium),
-                          height: 56,
-                        ),
-                        ExpandedTextsBloc(
-                          leading: Text(
-                            word.country,
-                            style: textTheme.displayMedium,
-                          ),
-                          ending: Text(profilProvider.profil.country!,
-                              style: textTheme.displayMedium),
-                          height: 56,
-                        ),
-                        ExpandedTextsBloc(
-                          leading: Text(
-                            word.email,
-                            style: textTheme.displayMedium,
-                          ),
-                          ending: Text(profilProvider.profil.email,
-                              style: textTheme.displayMedium),
-                          height: 56,
-                        ),
-                        ExpandedTextsBloc(
-                          leading: Text(
-                            word.subscription,
-                            style: textTheme.displayMedium,
-                          ),
-                          ending: Text(profilProvider.profil.subscription!,
-                              style: textTheme.displayMedium),
-                          height: 56,
-                        ),
-                      ],
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: CustomTextButton(
-                        text: word.updateInfo, onPressed: () {}),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8.0),
-                    child: CustomTextButton(
-                      text: word.logout,
-                      onPressed: () async {
-                        showDialog(
-                            context: context,
-                            barrierDismissible: true,
-                            builder: (_) {
-                              return PopScope(
-                                  child: MessageDialog(
-                                text: word.logoutMessage,
-                                dialogType: DialogType.info,
-                                primaryButtonText: word.no,
-                                secondaryButtonText: word.yes,
-                                closeOnPrimaryClicked: true,
-                                secondaryButtonAction: () async {
-                                  profilProvider.onLoading(true);
-                                  var authProvider = Provider.of<AuthProvider>(
-                                      context,
-                                      listen: false);
-                                  await authProvider.logOut();
-                                  profilProvider.onLoading(false);
-                                  if (mounted) {
-                                    pushReplacementWithoutNavBar(
-                                        context,
-                                        MaterialPageRoute(
-                                            builder: (_) =>
-                                                const OnBoardingScreen()));
-                                  }
-                                },
-                              ));
-                            });
-                      },
-                      backgroundColor: ColorsPallete.blue80,
-                    ),
-                  ),
-                  const Padding(
-                      padding: EdgeInsets.symmetric(vertical: 8),
-                      child: ShareWithFriendsButton())
-                ]),
+                ],
               ),
-            ],
+            ),
           ),
         ),
       );

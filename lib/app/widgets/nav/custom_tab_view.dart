@@ -1,4 +1,7 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 
@@ -7,6 +10,7 @@ class CustomTabView extends StatefulWidget {
   final bool? tabIsStack;
   final Widget? stackContent;
   final double? stackHeight;
+  final bool? scrollableWithTabBar;
   final Function(int index)? onIndexChanged;
   const CustomTabView({
     super.key,
@@ -15,6 +19,7 @@ class CustomTabView extends StatefulWidget {
     this.stackContent,
     this.stackHeight,
     this.onIndexChanged,
+    this.scrollableWithTabBar = false,
   });
 
   @override
@@ -37,32 +42,28 @@ class _CustomTabViewState extends State<CustomTabView>
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      body: SafeArea(
-        top: !widget.tabIsStack!,
-        child: Column(
+      body: SizedBox(
+        height: MediaQuery.of(context).size.height,
+        child: Stack(
           children: [
-            widget.tabIsStack == true
-                ? SizedBox(
-                    width: double.maxFinite,
-                    height: widget.stackHeight,
-                    child: Stack(
-                      children: [
-                        SizedBox(
-                            width: double.maxFinite,
-                            height: widget.stackHeight,
-                            child: widget.stackContent!),
-                        tabBar(textTheme: textTheme)
-                      ],
-                    ),
-                  )
-                : tabBar(textTheme: textTheme),
-            Expanded(
+            Positioned.fill(
               child: TabBarView(
                 controller: _tabController,
                 children: widget.items.map((item) => item.widget).toList(),
               ),
-            )
+            ),
+            Positioned(
+              top: 10,
+              right: 16,
+              left: 16,
+              child: SafeArea(
+                child: tabBar(
+                  textTheme: textTheme,
+                ),
+              ),
+            ),
           ],
         ),
       ),
@@ -70,36 +71,33 @@ class _CustomTabViewState extends State<CustomTabView>
   }
 
   Widget tabBar({required TextTheme textTheme}) {
-    return Padding(
-      padding: EdgeInsets.symmetric(
-          horizontal: 18, vertical: widget.tabIsStack == true ? 40 : 18),
-      child: Container(
-        padding: const EdgeInsets.all(8),
-        height: 49,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
-        child: TabBar(
-          controller: _tabController,
-          dividerColor: Colors.transparent,
-          indicatorSize: TabBarIndicatorSize.tab,
-          indicator: BoxDecoration(
-              borderRadius: BorderRadius.circular(12),
-              color: Colors.white,
-              boxShadow: [
-                BoxShadow(
-                    blurRadius: 5,
-                    offset: const Offset(0, 4),
-                    spreadRadius: 0,
-                    color: Colors.black.withOpacity(0.06))
-              ]),
-          unselectedLabelColor: ColorsPallete.grey70,
-          labelColor: ColorsPallete.green60,
-          labelStyle:
-              textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
-          tabs: widget.items
-              .map((item) => Text(item.text.toUpperCase()))
-              .toList(),
+    return Container(
+      height: 49,
+      padding: const EdgeInsets.all(8),
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
+      child: TabBar(
+        controller: _tabController,
+        dividerColor: Colors.transparent,
+        indicatorSize: TabBarIndicatorSize.tab,
+        indicator: BoxDecoration(
+          borderRadius: BorderRadius.circular(12),
+          color: Colors.white,
+          boxShadow: [
+            BoxShadow(
+                blurRadius: 5,
+                offset: const Offset(0, 4),
+                spreadRadius: 0,
+                color: Colors.black.withOpacity(0.06))
+          ],
         ),
+        unselectedLabelColor: ColorsPallete.grey70,
+        labelColor: ColorsPallete.green60,
+        labelStyle:
+            textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
+        tabAlignment: TabAlignment.center,
+        tabs:
+            widget.items.map((item) => Text(item.text.toUpperCase())).toList(),
       ),
     );
   }

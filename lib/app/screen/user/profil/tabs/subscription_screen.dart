@@ -1,5 +1,9 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/profil/subscription/subscription_model.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
@@ -18,109 +22,229 @@ class SubscriptionScreen extends StatefulWidget {
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
 }
 
-class _SubscriptionScreenState extends State<SubscriptionScreen> {
-  SubscriptionModel? selectedSubscription;
-  SubscriptionOfferModel? selectedOfferModel;
+class _SubscriptionScreenState extends State<SubscriptionScreen>
+    with SingleTickerProviderStateMixin {
+  List<SubscriptionOfferModel> offers = [];
+  late TabController _tabController;
+  int _index = 0;
+  List<Widget>? subscriptionScreens;
+
+  @override
+  void initState() {
+    super.initState();
+    subscriptionScreens = [
+      SubscriptionTabScreen(
+        subscription: SubscriptionModel.defaultSubscriptions[0],
+      ),
+      SubscriptionTabScreen(
+        subscription: SubscriptionModel.defaultSubscriptions[1],
+        offerSelected: (value) {
+          setState(() {
+            offers = [value];
+          });
+        },
+      )
+    ];
+    offers = SubscriptionModel.defaultSubscriptions[0].offers!;
+    _tabController = TabController(length: 2, vsync: this);
+    _tabController.addListener(() {
+      if (_tabController.indexIsChanging) {
+        setState(() {
+          _index = _tabController.index;
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+
     return Scaffold(
-      body: CustomTabView(
-          onIndexChanged: (index) {
-            selectedSubscription =
-                SubscriptionModel.defaultSubscriptions[index];
-          },
-          items: [
-            TabItem(
-                text: word.subscriptionSliver,
-                widget: SubscriptionTabScreen(
-                  subscription: SubscriptionModel.defaultSubscriptions[0],
-                  offerSelected: (value) => setState(() {
-                    selectedOfferModel = value;
-                  }),
-                )),
-            TabItem(
-                text: word.subscriptionPremium,
-                widget: SubscriptionTabScreen(
-                    subscription: SubscriptionModel.defaultSubscriptions[1],
-                    offerSelected: (value) => setState(() {
-                          selectedOfferModel = value;
-                        })))
-          ]),
-      bottomSheet: Visibility(
-        visible: selectedOfferModel != null,
-        child: SizedBox(
-          height: 133,
-          child: Padding(
-            padding: const EdgeInsets.all(18),
-            child: Column(
-              children: [
-                CustomTextButton(
-                    text: word.chooseOffer,
-                    onPressed: () {
-                      pushWithNavBar(
-                          context,
-                          MaterialPageRoute(
-                              builder: (builder) => ChooseOfferScreen(
-                                    title:
-                                        "${word.subscription} ${selectedSubscription!.name}",
-                                    leading: Container(
-                                      width: 136,
-                                      height: 126,
-                                      decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          border: Border.all(
-                                              color: ColorsPallete.green30,
-                                              width: 1),
-                                          borderRadius:
-                                              BorderRadius.circular(16)),
-                                      padding: const EdgeInsets.all(8),
-                                      child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.center,
-                                        children: [
-                                          Text(
-                                            "${selectedOfferModel!.price}€",
-                                            style: textTheme.titleSmall,
-                                          ),
-                                          Text(
-                                            selectedOfferModel!.description,
-                                            overflow: TextOverflow.clip,
-                                            style: textTheme.displaySmall,
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                    content: Text(
-                                      selectedOfferModel!.title,
-                                      overflow: TextOverflow.clip,
-                                      textAlign: TextAlign.center,
-                                      style: textTheme.displayMedium!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white),
-                                    ),
-                                  )));
-                    }),
-                const SizedBox(
-                  height: 10,
+      body: Container(
+        margin: const EdgeInsets.only(bottom: 100),
+        child: Column(
+          children: [
+            Expanded(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Image.asset(
+                      AppImageAssets.photo2,
+                      fit: BoxFit.cover,
+                      width: double.maxFinite,
+                      height: 300,
+                    ),
+                    Container(
+                      height: 49,
+                      width: double.maxFinite,
+                      margin: const EdgeInsets.all(15),
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: ColorsPallete.grey),
+                      child: TabBar(
+                        controller: _tabController,
+                        dividerColor: Colors.transparent,
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicator: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                                blurRadius: 5,
+                                offset: const Offset(0, 4),
+                                spreadRadius: 0,
+                                color: Colors.black.withOpacity(0.06))
+                          ],
+                        ),
+                        unselectedLabelColor: ColorsPallete.grey70,
+                        labelColor: ColorsPallete.green60,
+                        labelStyle: textTheme.displaySmall!
+                            .copyWith(color: ColorsPallete.green60),
+                        tabAlignment: TabAlignment.fill,
+                        tabs: [
+                          Text(word.subscriptionSliver.toUpperCase()),
+                          Text(word.subscriptionPremium.toUpperCase())
+                        ],
+                      ),
+                    ),
+                    subscriptionScreens![_index],
+                    Padding(
+                      padding: const EdgeInsets.all(8),
+                      child: questionsContainer(context: context),
+                    )
+                  ],
                 ),
-                SizedBox(
-                  width: MediaQuery.of(context).size.width * 0.8,
-                  child: Text(
-                    word.chooseOfferDescription,
-                    style: textTheme.displaySmall,
-                    textAlign: TextAlign.center,
-                    overflow: TextOverflow.clip,
-                  ),
-                )
-              ],
+              ),
             ),
-          ),
+            SizedBox(
+              height: 133,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    CustomTextButton(
+                        text: word.chooseOffer,
+                        onPressed: () {
+                          pushWithNavBar(
+                              context,
+                              MaterialPageRoute(
+                                  builder: (builder) => PurchaseScreen(
+                                        title:
+                                            "${word.subscription} ${SubscriptionModel.defaultSubscriptions[_index].name}",
+                                        leadingIsDynamic: true,
+                                        children: List.generate(offers.length,
+                                            (index) {
+                                          var offer = offers[index];
+                                          return PurchaseModel(
+                                              value: offer,
+                                              child: Text(
+                                                offer.title,
+                                                overflow: TextOverflow.clip,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontSize: 12,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              title: Container(
+                                                width: 134,
+                                                height: 126,
+                                                decoration: BoxDecoration(
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            16),
+                                                    border: Border.all(
+                                                        color: ColorsPallete
+                                                            .green60,
+                                                        width: 2),
+                                                    color: Colors.white),
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.center,
+                                                  crossAxisAlignment:
+                                                      CrossAxisAlignment.center,
+                                                  children: [
+                                                    Text(
+                                                      offer.price.toString(),
+                                                      style:
+                                                          textTheme.titleSmall,
+                                                    ),
+                                                    Text(
+                                                      offer.description,
+                                                      overflow:
+                                                          TextOverflow.clip,
+                                                      textAlign:
+                                                          TextAlign.center,
+                                                    )
+                                                  ],
+                                                ),
+                                              ));
+                                        }),
+                                      )));
+                        }),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        word.chooseOfferDescription,
+                        style: textTheme.displaySmall,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.clip,
+                      ),
+                    )
+                  ],
+                ),
+              ),
+            ),
+          ],
         ),
       ),
     );
+  }
+
+  PurchaseModel purchaseWidget({
+    required TextTheme textTheme,
+    required SubscriptionOfferModel model,
+  }) {
+    return PurchaseModel(
+        value: model,
+        child: Text(
+          model.title,
+          overflow: TextOverflow.clip,
+          textAlign: TextAlign.center,
+          style: textTheme.displayMedium!
+              .copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+        ),
+        title: Container(
+          width: 136,
+          height: 126,
+          decoration: BoxDecoration(
+              color: Colors.white,
+              border: Border.all(color: ColorsPallete.green30, width: 1),
+              borderRadius: BorderRadius.circular(16)),
+          padding: const EdgeInsets.all(8),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Text(
+                "${model.price}",
+                style: textTheme.titleSmall,
+              ),
+              Text(
+                model.description,
+                overflow: TextOverflow.clip,
+                textAlign: TextAlign.center,
+                style: textTheme.displaySmall,
+              )
+            ],
+          ),
+        ));
   }
 
   Widget questionsContainer({required BuildContext context}) {
@@ -144,14 +268,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                     //Widget used for the question
                     heading: Text("Put your question here",
                         style: textTheme.titleSmall!.copyWith(
-                            fontSize: 18, color: ColorsPallete.blue80)),
+                            fontSize: 16, color: ColorsPallete.blue80)),
                     //Content of the question
                     content: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),
                         child: Text(
                           "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements.",
                           overflow: TextOverflow.clip,
-                          style: textTheme.displayMedium,
+                          style: textTheme.displayMedium!.copyWith(
+                            fontSize: 14,
+                          ),
                         ))),
                 const SizedBox(
                   height: 10,

@@ -459,9 +459,9 @@
     "@profilTabTitle": {
         "description": "Profil"
     },
-    "progressionTabTitle": "Ma progression",
+    "progressionTabTitle": "Progression",
     "@progressionTabTitle": {
-        "description": "Ma progression"
+        "description": "Progression"
     },
     "subscriptionTabTitle": "Abonnement",
     "@subscriptionTabTitle": {
@@ -586,5 +586,13 @@
     "subscribe":"S'abonner",
     "@subscribe": {
         "description": "S'abonner"
+    },
+    "shareLinkError":"Impossible de partager le lien",
+    "@shareLinkError":{
+        "description":"Impossible de partager le lien"
+    },
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
+    "@errorOnLoadingProfile":{
+        "description":"Impossible de charger les informations vous concernant"
     }
 }
