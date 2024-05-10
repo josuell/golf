@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FifthQuestionForm extends StatefulWidget {
@@ -13,6 +14,7 @@ class FifthQuestionForm extends StatefulWidget {
   final List<int> improvementPhysicValue;
   final Map<String, dynamic> improvementTactic;
   final Map<String, dynamic> improvementMental;
+  final String? videoID;
 
   const FifthQuestionForm({
     super.key,
@@ -22,6 +24,7 @@ class FifthQuestionForm extends StatefulWidget {
     required this.improvementPhysicValue,
     required this.improvementTactic,
     required this.improvementMental,
+    this.videoID = "",
   });
 
   @override
@@ -29,6 +32,26 @@ class FifthQuestionForm extends StatefulWidget {
 }
 
 class _FifthQuestionFormState extends State<FifthQuestionForm> {
+  late final PodPlayerController _controller;
+
+  @override
+  void initState() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -37,6 +60,16 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,
@@ -138,10 +171,13 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                       tagText: widget.improvementPhysic.values
                           .elementAt(impPhysicIndex),
                       tagIndex: impPhysicIndex,
-                      selectedValue: userProvider.physicResponse.values.elementAt(impPhysicIndex).toString(),
+                      selectedValue: userProvider.physicResponse.values
+                          .elementAt(impPhysicIndex)
+                          .toString(),
                       preffixText: "/${widget.improvementPhysicValue.length}",
                       onCallback: (dropIndex, tagIndex) {
-                        userProvider.setPhysicResponse(tagIndex, (dropIndex + 1));
+                        userProvider.setPhysicResponse(
+                            tagIndex, (dropIndex + 1));
                       },
                     ),
                   );

@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';

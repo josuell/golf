@@ -3,17 +3,21 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FirstQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> objectives;
   final List<double> hcp;
+  final String? videoID;
   const FirstQuestionForm({
     super.key,
     required this.question,
     required this.objectives,
     required this.hcp,
+    this.videoID = "",
   });
 
   @override
@@ -25,13 +29,43 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
   bool isValidate = false;
   Map<String, dynamic>? data = {};
   double hcp = 0;
+  late final PodPlayerController _controller;
+
+  @override
+  void initState() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,
@@ -90,7 +124,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           LabelWithDropdown(
             dropdownList: List.generate(
                 widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
-            labelText: "Index",
+            labelText: word.question1Index,
             selectedValue: "${userProvider.hcpResponse.toString()} HPC",
             onChange: (dropIndex, value) {
               userProvider.setHcpResponse(widget.hcp[dropIndex]);

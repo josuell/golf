@@ -195,13 +195,16 @@ class _SignupScreenState extends State<SignupScreen> {
                       };
                     } else if (value.length < 8) {
                       return {
-                        InputFormType.warning: word.lowPasswordSecurity,
+                        InputFormType.error: "",
                       };
-                    } else {
+                    } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
                       return {
-                        InputFormType.normal: '',
+                        InputFormType.error: "",
                       };
                     }
+                    return {
+                      InputFormType.normal: '',
+                    };
                   },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
@@ -234,13 +237,12 @@ class _SignupScreenState extends State<SignupScreen> {
                       return {
                         InputFormType.error: word.passwordNotMatch,
                       };
-                    } else if (value == confirmPassword) {
+                    } else if (value == password) {
                       return {
                         InputFormType.success: word.passwordMatch,
                       };
-                    } else {
-                      return {InputFormType.normal: ''};
                     }
+                    return null;
                   },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
@@ -285,15 +287,10 @@ class _SignupScreenState extends State<SignupScreen> {
         'birthdate': dateInput
       });
       // ignore: use_build_context_synchronously
-      successDialog(
-        word.userCreatedSuccess,
-        onCallback: () {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (_) => const NavbarMainScreen(),
-            ),
-          );
-        },
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => const NavbarMainScreen(),
+        ),
       );
     } catch (error) {
       errorDialog(authProvider.errorMessage);

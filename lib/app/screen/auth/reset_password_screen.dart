@@ -178,13 +178,16 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     };
                   } else if (value.length < 8) {
                     return {
-                      InputFormType.warning: word.lowPasswordSecurity,
+                      InputFormType.error: "",
                     };
-                  } else {
+                  } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
                     return {
-                      InputFormType.normal: '',
+                      InputFormType.error: "",
                     };
                   }
+                  return {
+                    InputFormType.normal: '',
+                  };
                 },
                 fieldValidatorStatus: (hasError) {
                   setState(() {
@@ -213,9 +216,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                     return {
                       InputFormType.success: word.passwordMatch,
                     };
-                  } else {
-                    return {InputFormType.normal: ''};
                   }
+                  return null;
                 },
                 fieldValidatorStatus: (hasError) {
                   setState(() {

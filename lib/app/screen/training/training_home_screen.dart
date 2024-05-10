@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
+import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
@@ -27,6 +28,16 @@ class TrainingHomeScreen extends StatefulWidget {
 
 class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   bool isQuestionOnScreen = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      QuestionProvider questionProvider =
+          Provider.of<QuestionProvider>(context, listen: false);
+      questionProvider.getQuestion();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -96,7 +107,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           );
         });
       } else {
-        showQuestionDialog(questionProvider);
+        showQuestionDialog(questionProvider, word);
       }
       return LoaderWrapper(
         isLoading: questionProvider.isLoading,
@@ -247,7 +258,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  void showQuestionDialog(QuestionProvider userProvider) {
+  void showQuestionDialog(
+      QuestionProvider userProvider, AppLocalizations word) {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (userProvider.questionModel != null &&
           !isQuestionOnScreen &&
@@ -256,10 +268,22 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         showDialog(
           context: context,
           barrierDismissible: false,
-          builder: (_) => PopScope(
+          builder: (context) => PopScope(
             canPop: false,
             child: QuestionScreen(
               questionModel: userProvider.questionModel!,
+              onCallback: () {
+                Navigator.of(context).pop();
+                successDialog(
+                  word.userCreatedSuccess,
+                  canPop: false,
+                  autoClosed: false,
+                  onCallback: (ctx) {
+                    Navigator.of(ctx).pop();
+                    welcomeVideoDialog();
+                  },
+                );
+              },
             ),
           ),
         );
@@ -267,17 +291,33 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  void successDialog(String message, {void Function()? onCallback}) {
+  void welcomeVideoDialog() async {
+    showDialog(
+        context: context,
+        builder: (_) {
+          return const WelcomeVideoScreen(
+            videoID: "347119375",
+          );
+        });
+  }
+
+  void successDialog(
+    String message, {
+    void Function(BuildContext ctx)? onCallback,
+    bool canPop = true,
+    bool autoClosed = true,
+  }) {
     showDialog(
       context: context,
       barrierDismissible: true,
-      builder: (_) {
+      builder: (ctx) {
         return PopScope(
-          canPop: true,
+          canPop: canPop,
           child: MessageDialog(
             text: message,
+            closeOnPrimaryClicked: autoClosed,
             dialogType: DialogType.success,
-            primaryButtonAction: onCallback,
+            primaryButtonAction: () => onCallback!(ctx),
           ),
         );
       },

@@ -180,6 +180,14 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
               borderRadius: BorderRadius.circular(16),
             ),
+            focusedErrorBorder: OutlineInputBorder(
+              borderSide: BorderSide(
+                width: 2,
+                style: BorderStyle.solid,
+                color: TextFieldUtils.inputFormColor(inputFormType),
+              ),
+              borderRadius: BorderRadius.circular(16),
+            ),
             enabledBorder: OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1,

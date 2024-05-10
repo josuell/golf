@@ -90,12 +90,20 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                 SafeArea(
                   child: SingleChildScrollView(
                     child: Padding(
-                      padding: const EdgeInsets.all(16),
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 16,
+                      ),
                       child: Column(
                         children: [
-                          Image.asset(
-                            AppImageAssets.logo,
-                            fit: BoxFit.cover,
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 40,
+                            ),
+                            child: Image.asset(
+                              AppImageAssets.logo,
+                              fit: BoxFit.cover,
+                            ),
                           ),
                           const SizedBox(
                             height: 16,
@@ -109,6 +117,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   textAlign: TextAlign.center,
                                   style: textTheme.titleLarge!.copyWith(
                                     color: Colors.white,
+                                    fontSize: 30,
                                   ),
                                 ),
                                 const SizedBox(

@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FourthQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> gameSectorImprovement;
   final Map<String, dynamic> gameSectorImprovementValue;
+  final String? videoID;
   const FourthQuestionForm({
     super.key,
     required this.question,
     required this.gameSectorImprovement,
     required this.gameSectorImprovementValue,
+    this.videoID = "",
   });
 
   @override
@@ -19,12 +22,42 @@ class FourthQuestionForm extends StatefulWidget {
 }
 
 class _FourthQuestionFormState extends State<FourthQuestionForm> {
+  late final PodPlayerController _controller;
+
+  @override
+  void initState() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,

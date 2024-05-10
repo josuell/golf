@@ -16,99 +16,133 @@ import 'package:provider/provider.dart';
 
 class QuestionScreen extends StatefulWidget {
   final QuestionModel questionModel;
+  final void Function() onCallback;
   const QuestionScreen({
     super.key,
     required this.questionModel,
+    required this.onCallback,
   });
 
   @override
   State<QuestionScreen> createState() => _QuestionScreenState();
 }
 
-class _QuestionScreenState extends State<QuestionScreen> {
+class _QuestionScreenState extends State<QuestionScreen>
+    with SingleTickerProviderStateMixin {
+  late AnimationController _controller;
+  late Animation<double> _scaleAnimation;
+
   int questionIndex = 0;
   bool isValidate = false;
+
+  @override
+  void initState() {
+    super.initState();
+
+    _controller = AnimationController(
+      vsync: this,
+      duration: const Duration(milliseconds: 800),
+    );
+
+    _scaleAnimation = Tween<double>(begin: 0.0, end: 1.0).animate(
+      CurvedAnimation(
+        parent: _controller,
+        curve: Curves.elasticOut,
+      ),
+    );
+    _controller.forward();
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
-      return LoaderWrapper(
-        isLoading: userProvider.isLoading,
-        child: AlertDialog(
-          insetPadding: const EdgeInsets.all(24),
-          backgroundColor: Colors.white,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-          ),
-          title: Center(
-            child: Text(
-              word.questionWithParams(questionIndex + 1),
-              textAlign: TextAlign.center,
-              style: textTheme.titleMedium,
+    return ScaleTransition(
+      scale: _scaleAnimation,
+      child: Consumer<QuestionProvider>(builder: (context, userProvider, _) {
+        return LoaderWrapper(
+          isLoading: userProvider.isLoading,
+          child: AlertDialog(
+            insetPadding: const EdgeInsets.all(24),
+            backgroundColor: Colors.white,
+            shape: RoundedRectangleBorder(
+              borderRadius: BorderRadius.circular(16),
             ),
-          ),
-          content: SizedBox(
-            height: double.maxFinite,
-            width: double.maxFinite,
-            child: SingleChildScrollView(
-              child: currentQuestion(userProvider, widget.questionModel),
+            title: Center(
+              child: Text(
+                word.questionWithParams(questionIndex + 1),
+                textAlign: TextAlign.center,
+                style: textTheme.titleMedium,
+              ),
             ),
-          ),
-          actions: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: CustomTextButton(
-                text: questionIndex < ConstantValue.questionNumber - 1
-                    ? word.next
-                    : word.send,
-                backgroundColor: nextButtonColorStatus(userProvider),
-                onPressed: () async {
-                  setState(() {
-                    if (questionIndex < (ConstantValue.questionNumber - 1)) {
-                      nextButtonAction(userProvider);
-                    } else {
-                      if (activeSendResponseButton(userProvider)) {
-                        userProvider
-                            .postQuestionResponse()
-                            .then((value) => Navigator.of(context).pop())
-                            .onError((error, stackTrace) {
-                          showDialog(
-                            context: context,
-                            builder: (_) => MessageDialog(
-                              text: word.unexpectedError,
-                              dialogType: DialogType.error,
-                            ),
-                          );
-                        });
+            content: SizedBox(
+              height: double.maxFinite,
+              width: double.maxFinite,
+              child: SingleChildScrollView(
+                child: currentQuestion(userProvider, widget.questionModel),
+              ),
+            ),
+            actions: [
+              SizedBox(
+                width: MediaQuery.of(context).size.width,
+                child: CustomTextButton(
+                  text: questionIndex < ConstantValue.questionNumber - 1
+                      ? word.next
+                      : word.send,
+                  backgroundColor: nextButtonColorStatus(userProvider),
+                  onPressed: () async {
+                    setState(() {
+                      if (questionIndex < (ConstantValue.questionNumber - 1)) {
+                        nextButtonAction(userProvider);
+                      } else {
+                        if (activeSendResponseButton(userProvider)) {
+                          userProvider.postQuestionResponse().then((value) {
+                            _controller.reverse();
+                            Navigator.of(context).pop();
+                            widget.onCallback();
+                          }).onError((error, stackTrace) {
+                            showDialog(
+                              context: context,
+                              builder: (_) => MessageDialog(
+                                text: word.unexpectedError,
+                                dialogType: DialogType.error,
+                              ),
+                            );
+                          });
+                        }
                       }
-                    }
-                  });
-                },
+                    });
+                  },
+                ),
               ),
-            ),
-            const SizedBox(
-              height: 25,
-            ),
-            SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: CustomTextButton(
-                text: word.previous,
-                backgroundColor: ColorsPallete.grey40,
-                onPressed: () {
-                  setState(() {
-                    if (questionIndex > 0) {
-                      questionIndex--;
-                    }
-                  });
-                },
+              const SizedBox(
+                height: 25,
               ),
-            ),
-          ],
-        ),
-      );
-    });
+              SizedBox(
+                width: MediaQuery.of(context).size.width,
+                child: CustomTextButton(
+                  text: word.previous,
+                  backgroundColor: ColorsPallete.grey40,
+                  onPressed: () {
+                    setState(() {
+                      if (questionIndex > 0) {
+                        questionIndex--;
+                      }
+                    });
+                  },
+                ),
+              ),
+            ],
+          ),
+        );
+      }),
+    );
   }
 
   void nextButtonAction(QuestionProvider userProvider) {
@@ -170,31 +204,35 @@ class _QuestionScreenState extends State<QuestionScreen> {
         question: questionModel.questionParameters!.section1!.sectionQuestion!,
         objectives: questionModel.objectives!,
         hcp: questionModel.hcp!,
+        videoID: questionModel.questionParameters!.section1!.sectionVideoUrl,
       ),
       SecondQuestionForm(
         question: questionModel.questionParameters!.section2!.sectionQuestion!,
         trainingDayTime: questionModel.trainingDay!,
+        videoID: questionModel.questionParameters!.section2!.sectionVideoUrl!,
       ),
       ThirdQuestionForm(
         question: questionModel.questionParameters!.section3!.sectionQuestion!,
         trainingTimeValue: questionModel.trainingTimeValue!,
         trainingDay: questionModel.trainingDay!,
         trainingTimeResponse: userProvider.trainingDayResponse,
+        videoID: questionModel.questionParameters!.section3!.sectionVideoUrl!,
       ),
       FourthQuestionForm(
-          question:
-              questionModel.questionParameters!.section4!.sectionQuestion!,
-          gameSectorImprovement: questionModel.gameSectorImprovement!,
-          gameSectorImprovementValue:
-              questionModel.gameSectorImprovementValue!),
+        question: questionModel.questionParameters!.section4!.sectionQuestion!,
+        gameSectorImprovement: questionModel.gameSectorImprovement!,
+        gameSectorImprovementValue: questionModel.gameSectorImprovementValue!,
+        videoID: questionModel.questionParameters!.section4!.sectionVideoUrl!,
+      ),
       FifthQuestionForm(
-          question:
-              questionModel.questionParameters!.section5!.sectionQuestion!,
-          improvementTechnic: questionModel.improvementTechnic!,
-          improvementPhysic: questionModel.improvementPhysic!,
-          improvementPhysicValue: questionModel.improvementPhysicValue!,
-          improvementTactic: questionModel.improvementTactic!,
-          improvementMental: questionModel.improvementMental!)
+        question: questionModel.questionParameters!.section5!.sectionQuestion!,
+        improvementTechnic: questionModel.improvementTechnic!,
+        improvementPhysic: questionModel.improvementPhysic!,
+        improvementPhysicValue: questionModel.improvementPhysicValue!,
+        improvementTactic: questionModel.improvementTactic!,
+        improvementMental: questionModel.improvementMental!,
+        videoID: questionModel.questionParameters!.section5!.sectionVideoUrl!,
+      )
     ];
 
     return questionListScreen[questionIndex];

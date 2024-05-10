@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/question_provider.
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class ThirdQuestionForm extends StatefulWidget {
@@ -10,12 +11,14 @@ class ThirdQuestionForm extends StatefulWidget {
   final Map<String, dynamic> trainingTimeValue;
   final Map<String, dynamic> trainingDay;
   final List<String> trainingTimeResponse;
+  final String? videoID;
   const ThirdQuestionForm({
     super.key,
     required this.question,
     required this.trainingTimeValue,
     required this.trainingDay,
     required this.trainingTimeResponse,
+    this.videoID = "",
   });
 
   @override
@@ -23,6 +26,26 @@ class ThirdQuestionForm extends StatefulWidget {
 }
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
+  late final PodPlayerController _controller;
+
+  @override
+  void initState() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -31,6 +54,16 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,

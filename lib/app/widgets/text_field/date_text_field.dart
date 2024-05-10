@@ -34,7 +34,7 @@ class _DateTextFieldState extends State<DateTextField> {
         setState(() {
           if (datePicked != null) {
             String formattedDateString =
-                DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked[0]!);
+                DateFormat("dd/MM/yyyy", "fr_FR").format(datePicked[0]!);
             dateFieldValidate = true;
             dateInputController.text = formattedDateString;
           } else {

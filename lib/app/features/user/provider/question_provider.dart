@@ -27,10 +27,6 @@ class QuestionProvider with ChangeNotifier {
   Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
   List<int> mentalResponse = [];
 
-  QuestionProvider() {
-    getQuestion();
-  }
-
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
     notifyListeners();
@@ -38,6 +34,20 @@ class QuestionProvider with ChangeNotifier {
 
   void resetErrorState() {
     onFetchQuestionError = false;
+    notifyListeners();
+  }
+
+  void resetQuestion() {
+    objectifResponse = -1;
+    hcpResponse = 1;
+    trainingDayResponse = [];
+    trainingTimeResponse = {};
+    trainingTimeHomeResponse = {"8": 1};
+    gameSectorResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1};
+    technicResponse = [];
+    tacticResponse = [];
+    physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
+    mentalResponse = [];
     notifyListeners();
   }
 
@@ -70,6 +80,7 @@ class QuestionProvider with ChangeNotifier {
         mental: mentalResponse,
       );
       await userService.postQuestion(data);
+      resetQuestion();
     } catch (e) {
       throw Exception();
     } finally {

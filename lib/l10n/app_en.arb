@@ -1,8 +1,8 @@
 {   
     "@@locale": "en",
-    "welcome": "Welcome",
+    "welcome": "Bienvenue dans InsideGolf !",
     "@welcome": {
-        "description": "Welcome"
+        "description": "Bienvenue dans InsideGolf !"
     },
     "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
     "@onBoardingMotivation": {
@@ -44,9 +44,9 @@
     "@createMyAccount": {
         "description": "Je crée mon compte"
     },
-    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf",
+    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "@createAccountInfo": {
-        "description": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf."
+        "description": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
     },
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
@@ -85,25 +85,25 @@
     "@caseEmptyError": {
         "description": "Ce champ ne doit pas être vide!"
     },
-    "emailInvalid": "Email Invalid!",
+    "emailInvalid": "L'Email que vous avez saisir n'est pas valide!",
     "@emailInvalid": {
-        "description": "Email Invalid!"
+        "description": "L'Email que vous avez saisir n'est pas valide!"
     },
     "lowPasswordSecurity": "Mot de passe faible",
     "@lowPasswordSecurity": {
         "description": "Mot de passe faible"
     },
-    "cancel": "Cancel",
+    "cancel": "Annuler",
     "@cancel": {
-        "description": "Cancel"
+        "description": "Annuler"
     },
     "wantConnect": "Je me connecte",
     "@wantConnect": {
         "description": "Je me connecte"
     },
-    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
+    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d'InsideGolf",
     "@connectInstruction": {
-        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf"
+        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d'InsideGolf"
     },
     "firstName": "Prénom",
     "@firstName": {
@@ -133,9 +133,9 @@
     "@badCredentialMessage": {
         "description": "Identifiant ou Mot de passe erroné. Veuillez réessayer!"
     },
-    "emailExist": "L'Email que vous avez entrer est déjà utilisé!",
+    "emailExist": "L'Email que vous avez saisi a déjà été utilisé",
     "@emailExist": {
-        "description": "L'Email que vous avez entrer est déjà utilisé!"
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
     },
     "emailNotExist": "L'Email que vous avez saisie n'existe pas!",
     "@emailNotExist": {
@@ -145,13 +145,13 @@
     "@emailSendedSuccess": {
         "description": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail"
     },
-    "userNotCreatedError": "Votre compte n'a pas été créer. Veuillez reessayer!",
+    "userNotCreatedError": "Votre compte n'a pas été créé. Veuillez réessayer!",
     "@userNotCreatedError": {
-        "description": "Votre compte n'a pas été créer. Veuillez reessayer!"
+        "description": "Votre compte n'a pas été créé. Veuillez réessayer!"
     },
-    "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérierement!",
+    "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement!",
     "@unexpectedError": {
-        "description": "Une erreur est survenue! Veuillez réessayer ultérierement!"
+        "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
     },
     "discover": "Je découvre",
     "@discover": {
@@ -161,15 +161,15 @@
     "@passwordEmailSended": {
         "description": "Votre mot de passe a été envoyé par email"
     },
-    "passwordNotMatch": "Les mots de passe ne corréspondent pas",
+    "passwordNotMatch": "Les mots de passe ne correspondent pas",
     "@passwordNotMatch": {
-        "description": "Les mots de passe ne corréspondent pas"
+        "description": "Les mots de passe ne correspondent pas"
     },
-    "passwordMatch": "Les mots de passe se corréspondent",
+    "passwordMatch": "Les mots de passe se correspondent",
     "@passwordMatch": {
-        "description": "Les mots de passe se corréspondent"
+        "description": "Les mots de passe se correspondent"
     },
-    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "passwordRequirement" : "Votre mot de passe doit comprendre au <bold>minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.</bold>",
     "@passwordRequirement": {
         "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
@@ -216,6 +216,10 @@
     "validate": "Valider",
     "@validate": {
         "description": "Valider"
+    },
+    "question1Index" : "Quel est votre index ?",
+    "@question1Index": {
+        "description": "Quel est votre index ?"
     },
     "questionWithParams" : "Question N°{number}",
     "@questionWithParams" : {
@@ -289,9 +293,9 @@
     "@next": {
         "description": "Suivant"
     },
-    "previous": "Précèdent",
+    "previous": "Précédent",
     "@previous": {
-        "description": "Précèdent"
+        "description": "Précédent"
     },
     "send": "Envoyer",
     "@send": {
@@ -335,9 +339,9 @@
             }
         }
     },
-    "improvementPhysicDescriptionExp": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis",
+    "improvementPhysicDescriptionExp": "(vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis)",
     "@improvementPhysicDescriptionExp": {
-        "description": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis"
+        "description": "(vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis)"
     },
     "membership": "Membre depuis",
     "@membership": {
