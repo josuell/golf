@@ -1,8 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/plan/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
@@ -26,30 +24,25 @@ class NavbarMainScreen extends StatefulWidget {
 class _NavbarMainScreenState extends State<NavbarMainScreen> {
   int tabIndex = 2;
   PersistentTabController? controller;
+  bool onProfilError = false;
 
   @override
   void initState() {
     controller = PersistentTabController(initialIndex: tabIndex);
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      try {
-        Provider.of<ProfilProvider>(context, listen: false).getProfil(context);
-      } catch (error) {
-        showDialog(
-          context: context,
-          barrierDismissible: true,
-          builder: (_) {
-            return PopScope(
-              canPop: true,
-              child: MessageDialog(
-                text: "",
-                dialogType: DialogType.error,
-              ),
-            );
-          },
-        );
-      }
+      fetchProfile();
     });
+  }
+
+  Future<void> fetchProfile() async {
+    try {
+      Provider.of<ProfilProvider>(context, listen: false).getProfil(context);
+    } catch (e) {
+      setState(() {
+        onProfilError = true;
+      });
+    }
   }
 
   @override
@@ -64,6 +57,26 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Consumer<ProfilProvider>(builder: (context, profilProvider, child) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (onProfilError) {
+          showDialog(
+            context: context,
+            barrierDismissible: true,
+            builder: (_) {
+              return MessageDialog(
+                text: word.errorOnLoadingProfile,
+                dialogType: DialogType.error,
+                primaryButtonAction: () {
+                  setState(() {
+                    onProfilError = false;
+                  });
+                  fetchProfile();
+                },
+              );
+            },
+          );
+        }
+      });
       return PopScope(
         canPop: false,
         child: PersistentTabView(
@@ -148,7 +161,6 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
               item: ItemConfig(
                 icon: CustomCircleAvatar(
                   imageUrl: profilProvider.profil.imageUrl,
-                  fromUrl: true,
                   isActivate: tabIndex == 4,
                 ),
                 title: word.profil,

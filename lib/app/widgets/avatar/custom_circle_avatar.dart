@@ -5,18 +5,17 @@ class CustomCircleAvatar extends StatelessWidget {
   final bool? isActivate;
   final String? imageUrl;
   final Color? borderColor;
-  final bool? fromUrl;
-  const CustomCircleAvatar(
-      {super.key,
-      this.isActivate = false,
-      this.imageUrl,
-      this.borderColor,
-      this.fromUrl = false});
+  const CustomCircleAvatar({
+    super.key,
+    this.isActivate = false,
+    this.imageUrl,
+    this.borderColor,
+  });
 
   @override
   Widget build(BuildContext context) {
     return CircleAvatar(
-        child: fromUrl == false
+        child: imageUrl!.isEmpty
             ? CircleAvatar(
                 backgroundImage: AssetImage(imageUrl!),
                 child: Container(

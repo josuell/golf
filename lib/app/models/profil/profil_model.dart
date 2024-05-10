@@ -28,18 +28,19 @@ class ProfilModel {
         memberSince: json["memberSince"]);
   }
 
-  ProfilModel(
-      {required this.email,
-      required this.firstname,
-      required this.lastname,
-      required this.uuid,
-      required this.phone,
-      required this.imageUrl,
-      required this.age,
-      required this.country,
-      required this.city,
-      required this.subscription,
-      this.memberSince});
+  ProfilModel({
+    required this.email,
+    required this.firstname,
+    required this.lastname,
+    required this.uuid,
+    required this.phone,
+    required this.imageUrl,
+    required this.age,
+    required this.country,
+    required this.city,
+    required this.subscription,
+    this.memberSince,
+  });
 
   formattedDate() {
     if (memberSince == null) {
