@@ -29,7 +29,10 @@ class _SplashScreenState extends State<SplashScreen> {
     UtilsProvider utilsProvider =
         Provider.of<UtilsProvider>(context, listen: false);
 
-    await utilsProvider.onBoarding();
+    try {
+      await utilsProvider.onBoarding();
+      // ignore: empty_catches
+    } catch (error) {}
     if (mounted) {
       AuthProvider authProvider =
           Provider.of<AuthProvider>(context, listen: false);
