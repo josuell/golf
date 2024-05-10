@@ -2,6 +2,7 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
 import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
@@ -21,9 +22,18 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    AuthProvider authProvider =
-        Provider.of<AuthProvider>(context, listen: false);
-    authProvider.hasToken().then((value) {
+    loadAsync();
+  }
+
+  Future<void> loadAsync() async {
+    UtilsProvider utilsProvider =
+        Provider.of<UtilsProvider>(context, listen: false);
+
+    await utilsProvider.onBoarding();
+    if (mounted) {
+      AuthProvider authProvider =
+          Provider.of<AuthProvider>(context, listen: false);
+      var value = await authProvider.hasToken();
       if (!value) {
         Timer(const Duration(seconds: 3), () {
           Navigator.pushAndRemoveUntil(
@@ -39,7 +49,7 @@ class _SplashScreenState extends State<SplashScreen> {
           );
         });
       }
-    });
+    }
   }
 
   @override
