@@ -13,4 +13,14 @@ class UtilsService {
       throw Exception(error);
     }
   }
+
+  Future<dynamic> getParameters() async {
+    try {
+      Dio dio = await _client.dio();
+      final method = await dio.get(UtilsEndPoint.onBoarding);
+      return method.data;
+    } on DioException catch (error) {
+      throw Exception(error);
+    }
+  }
 }

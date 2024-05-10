@@ -9,6 +9,7 @@ class UtilsProvider with ChangeNotifier {
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
+  dynamic onBoardingParameter;
 
   UtilsProvider() {
     StreamSubscription<ConnectivityResult> subscription =
@@ -29,6 +30,17 @@ class UtilsProvider with ChangeNotifier {
         link = await _service.shareLink();
       }
       return link;
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> onBoarding() async {
+    try {
+      onLoading(true);
+      onBoardingParameter = await _service.getParameters();
     } catch (error) {
       throw Exception(error);
     } finally {
