@@ -314,7 +314,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                     closeOnPrimaryClicked: true,
                                     secondaryButtonAction: () async {
                                       profilProvider.onLoading(true);
-                                      Timer(const Duration(seconds: 3),
+                                      Timer(const Duration(milliseconds: 700),
                                           () async {
                                         var authProvider =
                                             Provider.of<AuthProvider>(context,
