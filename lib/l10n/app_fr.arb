@@ -140,5 +140,6 @@
     "needs":"Besoins & matériels",
     "byeProgram":"Acheter ce programme",
     "subscribe":"S'abonner",
-    "shareLinkError":"Impossible de partager le lien"
+    "shareLinkError":"Impossible de partager le lien",
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant"
 }
