@@ -31,7 +31,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     subscriptionScreens = [
       SubscriptionTabScreen(
@@ -52,9 +51,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
       if (_tabController.indexIsChanging) {
         setState(() {
           _index = _tabController.index;
-          if (_tabController.index == 0) {
-            offers = SubscriptionModel.defaultSubscriptions[0].offers!;
-          }
         });
       }
     });
