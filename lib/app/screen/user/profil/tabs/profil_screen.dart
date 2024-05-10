@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'dart:io';
 
 import 'package:cached_network_image/cached_network_image.dart';
@@ -313,18 +314,21 @@ class _ProfilTabState extends State<ProfilTab> {
                                     closeOnPrimaryClicked: true,
                                     secondaryButtonAction: () async {
                                       profilProvider.onLoading(true);
-                                      var authProvider =
-                                          Provider.of<AuthProvider>(context,
-                                              listen: false);
-                                      await authProvider.logOut();
-                                      profilProvider.onLoading(false);
-                                      if (mounted) {
-                                        pushReplacementWithoutNavBar(
-                                            context,
-                                            MaterialPageRoute(
-                                                builder: (_) =>
-                                                    const OnBoardingScreen()));
-                                      }
+                                      Timer(const Duration(seconds: 3),
+                                          () async {
+                                        var authProvider =
+                                            Provider.of<AuthProvider>(context,
+                                                listen: false);
+                                        await authProvider.logOut();
+                                        profilProvider.onLoading(false);
+                                        if (context.mounted) {
+                                          pushReplacementWithoutNavBar(
+                                              context,
+                                              MaterialPageRoute(
+                                                  builder: (_) =>
+                                                      const OnBoardingScreen()));
+                                        }
+                                      });
                                     },
                                   ));
                                 });
