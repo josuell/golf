@@ -13,20 +13,23 @@ class SubscriptionTabScreen extends StatefulWidget {
   });
 
   @override
-  State<SubscriptionTabScreen> createState() => _SilverScreenState();
+  State<SubscriptionTabScreen> createState() => _SubscriptionTabScreenState();
 }
 
-class _SilverScreenState extends State<SubscriptionTabScreen> {
+class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
   SubscriptionOfferModel? selectedOffer;
 
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    if (widget.subscription.offers != null &&
-        widget.subscription.offers!.isNotEmpty) {
-      selectedOffer = widget.subscription.offers![0];
-    }
+    setState(() {
+      if (widget.subscription.offers != null &&
+          widget.subscription.offers!.isNotEmpty &&
+          !widget.subscription.fixedPrice) {
+        selectedOffer = widget.subscription.offers![0];
+      }
+    });
   }
 
   @override
