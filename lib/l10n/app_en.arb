@@ -435,9 +435,9 @@
     "@importVideo": {
         "description": "Importer une vidéo"
     },
-    "subscriptionSliver": "Sliver",
-    "@subscriptionSliver": {
-        "description": "Sliver"
+    "subscriptionSilver": "Silver",
+    "@subscriptionSilver": {
+        "description": "Silver"
     },
     "subscriptionPremium": "Premium",
     "@subscriptionPremium": {

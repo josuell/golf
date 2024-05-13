@@ -110,7 +110,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                             .copyWith(color: ColorsPallete.green60),
                         tabAlignment: TabAlignment.fill,
                         tabs: [
-                          Text(word.subscriptionSliver.toUpperCase()),
+                          Text(word.subscriptionSilver.toUpperCase()),
                           Text(word.subscriptionPremium.toUpperCase())
                         ],
                       ),
