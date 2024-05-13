@@ -11,7 +11,7 @@ class ProfilModel {
   final String? country;
   final String? city;
   final String? subscription;
-  final String? memberSince;
+  final String? createdAt;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -25,7 +25,7 @@ class ProfilModel {
         country: json["country"] ?? "",
         city: json["city"] ?? "",
         subscription: json["subscription"] ?? "",
-        memberSince: json["memberSince"]);
+        createdAt: json["createdAt"]);
   }
 
   ProfilModel({
@@ -39,14 +39,14 @@ class ProfilModel {
     required this.country,
     required this.city,
     required this.subscription,
-    this.memberSince,
+    this.createdAt,
   });
 
   formattedDate() {
-    if (memberSince == null) {
+    if (createdAt == null) {
       return "";
     }
-    DateTime date = DateTime.parse(memberSince!);
+    DateTime date = DateTime.parse(createdAt!);
     var outputFormat = DateFormat("dd/MM/yyyy");
     var outputDate = outputFormat.format(date);
 
