@@ -55,12 +55,10 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         toolbarHeight: 55,
-        title: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            word.confirmOfferTitle,
-            style: textTheme.titleMedium,
-          ),
+        titleSpacing: 16,
+        title: Text(
+          word.confirmOfferTitle,
+          style: textTheme.titleMedium,
         ),
         leading: const Padding(
           padding: EdgeInsets.all(8.0),
