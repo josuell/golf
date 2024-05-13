@@ -165,11 +165,11 @@
     "@passwordNotMatch": {
         "description": "Les mots de passe ne correspondent pas"
     },
-    "passwordMatch": "Les mots de passe se correspondent",
+    "passwordMatch": "Les mots de passe correspondent",
     "@passwordMatch": {
-        "description": "Les mots de passe se correspondent"
+        "description": "Les mots de passe correspondent"
     },
-    "passwordRequirement" : "Votre mot de passe doit comprendre au <bold>minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.</bold>",
+    "passwordRequirement" : "Votre mot de passe doit comprendre au  minimum 8 caractères, un majuscule, un caractère spécial et un chiffre. ",
     "@passwordRequirement": {
         "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
@@ -189,9 +189,13 @@
     "@createYourNewPassword": {
         "description": "Créer votre nouveau mot de passe"
     },
-    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au",
     "@createYourNewPasswordInstruction": {
-        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au"
+    },
+    "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@newPasswordInstruction": {
+        "description": "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
     "renterYourPassword": "Rentrez votre nouveau mot de passe",
     "@renterYourPassword": {
