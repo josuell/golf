@@ -28,6 +28,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formPasswordKey = GlobalKey<FormState>();
   String password = "";
   String email = "";
+
+  String confirmPassword = "";
+  TextEditingController confirmPasswordController = TextEditingController();
+
   bool isEmailFieldValidate = false;
   bool isPasswordFieldValidate = false;
   bool isConfirmPasswordFieldValidate = false;
@@ -37,33 +41,64 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      return LoaderWrapper(
-        isLoading: authProvider.isLoading,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
+      return IgnorePointer(
+        ignoring: authProvider.isLoading,
+        child: AnimatedPadding(
+          padding: MediaQuery.of(context).viewInsets,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.decelerate,
+          child: Container(
+            color: Colors.white,
+            height: MediaQuery.of(context).size.height - 100,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  widget.isEmailScreen
-                      ? word.resetMyPassword
-                      : word.createYourNewPassword,
-                  style: textTheme.titleSmall!,
+                Container(
+                  width: 140,
+                  height: 2,
+                  margin: const EdgeInsets.only(top: 30),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: ColorsPallete.blue80,
+                  ),
                 ),
                 const SizedBox(
                   height: 5,
                 ),
-                Text(
-                    widget.isEmailScreen
-                        ? word.resetPasswordInstruction
-                        : word.createYourNewPasswordInstruction,
-                    style: textTheme.displayLarge!),
-                widget.isEmailScreen
-                    ? sendMailForm(word, textTheme, authProvider)
-                    : resetPasswordForm(word, textTheme, authProvider),
-                const SizedBox(
-                  height: 20,
+                Expanded(
+                  child: LoaderWrapper(
+                    isLoading: authProvider.isLoading,
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              widget.isEmailScreen
+                                  ? word.resetMyPassword
+                                  : word.createYourNewPassword,
+                              style: textTheme.titleSmall!,
+                            ),
+                            const SizedBox(
+                              height: 5,
+                            ),
+                            Text(
+                                widget.isEmailScreen
+                                    ? word.resetPasswordInstruction
+                                    : word.createYourNewPasswordInstruction,
+                                style: textTheme.displayLarge!),
+                            widget.isEmailScreen
+                                ? sendMailForm(word, textTheme, authProvider)
+                                : resetPasswordForm(
+                                    word, textTheme, authProvider),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -169,6 +204,10 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 onChange: (value) {
                   setState(() {
                     password = value;
+                    if (confirmPasswordController.text.isNotEmpty) {
+                      confirmPasswordController.clear();
+                      isConfirmPasswordFieldValidate = false;
+                    }
                   });
                 },
                 validator: (value) {
@@ -201,8 +240,13 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
               CustomTextField(
                 labelText: word.confirmNewPassword,
                 hintText: word.confirmNewPassword,
+                controller: confirmPasswordController,
                 obscureText: true,
-                onChange: (value) {},
+                onChange: (value) {
+                  setState(() {
+                    confirmPasswordController.text = value;
+                  });
+                },
                 validator: (value) {
                   if (value!.isEmpty) {
                     return {
@@ -217,6 +261,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       InputFormType.success: word.passwordMatch,
                     };
                   }
+
                   return null;
                 },
                 fieldValidatorStatus: (hasError) {

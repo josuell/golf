@@ -1,5 +1,6 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -36,23 +37,53 @@ class _LoginScreenState extends State<LoginScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      return LoaderWrapper(
-        isLoading: authProvider.isLoading,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
+      return IgnorePointer(
+        ignoring: authProvider.isLoading,
+        child: AnimatedPadding(
+          padding: MediaQuery.of(context).viewInsets,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.decelerate,
+          child: Container(
+            color: Colors.white,
+            height: MediaQuery.of(context).size.height - 100,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(word.wantConnect, style: textTheme.titleSmall!),
-                const SizedBox(
-                  height: 8,
+                Container(
+                  width: 140,
+                  height: 2,
+                  margin: const EdgeInsets.only(top: 30),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: ColorsPallete.blue80,
+                  ),
                 ),
-                Text(word.connectInstruction, style: textTheme.displayLarge!),
-                loginForm(word, textTheme),
                 const SizedBox(
-                  height: 20,
+                  height: 5,
                 ),
+                Expanded(
+                    child: LoaderWrapper(
+                  isLoading: authProvider.isLoading,
+                  child: SingleChildScrollView(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          Text(word.wantConnect, style: textTheme.titleSmall!),
+                          const SizedBox(
+                            height: 8,
+                          ),
+                          Text(word.connectInstruction,
+                              style: textTheme.displayLarge!),
+                          loginForm(word, textTheme),
+                          const SizedBox(
+                            height: 20,
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                )),
               ],
             ),
           ),
@@ -65,109 +96,106 @@ class _LoginScreenState extends State<LoginScreen> {
     AppLocalizations word,
     TextTheme textTheme,
   ) {
-    return SingleChildScrollView(
-      child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
-        return Form(
-          key: _formKey,
-          child: Padding(
-            padding: const EdgeInsets.only(top: 20),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                CustomTextField(
-                  labelText: word.id,
-                  hintText: word.enterEmail,
-                  inputType: TextInputType.emailAddress,
-                  onChange: (value) {
-                    setState(() {
-                      email = value;
-                    });
-                  },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return {
-                        InputFormType.error: word.caseEmptyError,
-                      };
-                    } else if (!EmailValidator.validate(value.trim())) {
-                      return {
-                        InputFormType.error: word.emailInvalid,
-                      };
-                    } else {
-                      return {InputFormType.normal: ''};
-                    }
-                  },
-                  fieldValidatorStatus: (hasError) {
-                    setState(() {
-                      emailFieldValidate = hasError;
-                    });
-                  },
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                CustomTextField(
-                  labelText: word.password,
-                  hintText: word.password,
-                  obscureText: true,
-                  onChange: (value) {
-                    setState(() {
-                      password = value;
-                    });
-                  },
-                  validator: (value) {
-                    if (value!.isEmpty) {
-                      return {
-                        InputFormType.error: word.caseEmptyError,
-                      };
-                    } else if (value.isNotEmpty) {
-                      return {
-                        InputFormType.normal: '',
-                      };
-                    }
-                    return null;
-                  },
-                  fieldValidatorStatus: (hasError) {
-                    setState(() {
-                      passwordFieldValidate = hasError;
-                    });
-                  },
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                GestureDetector(
-                  onTap: () {
-                    Navigator.of(context).pop();
-                    widget.onResetPassword();
-                  },
-                  child: Text(
-                    word.forgotPassword,
-                    style: textTheme.displaySmall!.copyWith(
-                      color: ColorsPallete.blue80,
-                    ),
+    return Consumer<AuthProvider>(builder: (context, authProvider, _) {
+      return Form(
+        key: _formKey,
+        child: Padding(
+          padding: const EdgeInsets.only(top: 20),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              CustomTextField(
+                labelText: word.id,
+                hintText: word.enterEmail,
+                inputType: TextInputType.emailAddress,
+                onChange: (value) {
+                  setState(() {
+                    email = value;
+                  });
+                },
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (!EmailValidator.validate(value.trim())) {
+                    return {
+                      InputFormType.error: word.emailInvalid,
+                    };
+                  } else {
+                    return {InputFormType.normal: ''};
+                  }
+                },
+                fieldValidatorStatus: (hasError) {
+                  setState(() {
+                    emailFieldValidate = hasError;
+                  });
+                },
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomTextField(
+                labelText: word.password,
+                hintText: word.password,
+                obscureText: true,
+                onChange: (value) {
+                  setState(() {
+                    password = value;
+                  });
+                },
+                validator: (value) {
+                  if (value!.isEmpty) {
+                    return {
+                      InputFormType.error: word.caseEmptyError,
+                    };
+                  } else if (value.isNotEmpty) {
+                    return {
+                      InputFormType.normal: '',
+                    };
+                  }
+                  return null;
+                },
+                fieldValidatorStatus: (hasError) {
+                  setState(() {
+                    passwordFieldValidate = hasError;
+                  });
+                },
+              ),
+              const SizedBox(
+                height: 5,
+              ),
+              GestureDetector(
+                onTap: () {
+                  Navigator.of(context).pop();
+                  widget.onResetPassword();
+                },
+                child: Text(
+                  word.forgotPassword,
+                  style: textTheme.displaySmall!.copyWith(
+                    color: ColorsPallete.blue80,
                   ),
                 ),
-                const SizedBox(
-                  height: 20,
-                ),
-                CustomTextButton(
-                  text: word.validate,
-                  backgroundColor: ColorsPallete.green60,
-                  onPressed: () async {
-                    bool isValidate =
-                        emailFieldValidate && passwordFieldValidate;
-                    if (_formKey.currentState!.validate() && isValidate) {
-                      signIn(authProvider);
-                    }
-                  },
-                ),
-              ],
-            ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              CustomTextButton(
+                text: word.validate,
+                backgroundColor: ColorsPallete.green60,
+                onPressed: () async {
+                  bool isValidate = emailFieldValidate && passwordFieldValidate;
+                  if (_formKey.currentState!.validate() && isValidate) {
+                    signIn(authProvider);
+                  }
+                },
+              ),
+            ],
           ),
-        );
-      }),
-    );
+        ),
+      );
+    });
   }
 
   void signIn(AuthProvider authProvider) async {

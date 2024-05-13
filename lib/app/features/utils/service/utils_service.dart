@@ -9,7 +9,7 @@ class UtilsService {
       Dio dio = await _client.dio();
       final method = await dio.get(UtilsEndPoint.shareLink);
       return method.data["url"] ?? "";
-    } on DioException catch (error, stackTrace) {
+    } on DioException catch (error) {
       throw Exception(error);
     }
   }

@@ -35,7 +35,10 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
   void initState() {
     if (widget.videoID!.isNotEmpty) {
       _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+        playVideoFrom: PlayVideoFrom.vimeo(
+          widget.videoID!,
+          formatHint: VideoFormat.ss,
+        ),
       )..initialise();
       super.initState();
     }

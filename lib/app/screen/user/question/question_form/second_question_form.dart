@@ -12,7 +12,7 @@ class SecondQuestionForm extends StatefulWidget {
     super.key,
     required this.question,
     required this.trainingDayTime,
-    this.videoID,
+    this.videoID = "",
   });
 
   @override
@@ -36,7 +36,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
 
   @override
   void dispose() {
-    if (widget.videoID != null) {
+    if (widget.videoID!.isNotEmpty) {
       _controller.dispose();
     }
     super.dispose();

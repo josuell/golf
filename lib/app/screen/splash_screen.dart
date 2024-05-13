@@ -1,6 +1,7 @@
 import 'dart:async';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
@@ -22,7 +23,9 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    loadAsync();
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      loadAsync();
+    });
   }
 
   Future<void> loadAsync() async {
@@ -38,19 +41,15 @@ class _SplashScreenState extends State<SplashScreen> {
           Provider.of<AuthProvider>(context, listen: false);
       var value = await authProvider.hasToken();
       if (!value) {
-        Timer(const Duration(seconds: 3), () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-            (Route<dynamic> route) => false,
-          );
-        });
+        Navigator.pushAndRemoveUntil(
+          context,
+          MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+          (Route<dynamic> route) => false,
+        );
       } else {
-        Timer(const Duration(seconds: 3), () {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-          );
-        });
+        Navigator.of(context).pushReplacement(
+          MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+        );
       }
     }
   }
