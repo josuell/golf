@@ -19,7 +19,7 @@ class CollapsibleBloc extends StatefulWidget {
 }
 
 class _CollapsiblePanelState extends State<CollapsibleBloc> {
-  bool contentIsShown = false;
+  bool _isVisible = false;
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -30,11 +30,11 @@ class _CollapsiblePanelState extends State<CollapsibleBloc> {
                 child: IconButton(
                     onPressed: () {
                       setState(() {
-                        contentIsShown = !contentIsShown;
+                        _isVisible = !_isVisible;
                       });
                     },
                     icon: Icon(
-                      contentIsShown
+                      _isVisible
                           ? FontAwesomeIcons.chevronUp
                           : FontAwesomeIcons.chevronDown,
                       size: widget.iconSize ?? 14,
@@ -49,11 +49,11 @@ class _CollapsiblePanelState extends State<CollapsibleBloc> {
                   IconButton(
                       onPressed: () {
                         setState(() {
-                          contentIsShown = !contentIsShown;
+                          _isVisible = !_isVisible;
                         });
                       },
                       icon: Icon(
-                        contentIsShown
+                        _isVisible
                             ? FontAwesomeIcons.chevronUp
                             : FontAwesomeIcons.chevronDown,
                         size: widget.iconSize ?? 14,
@@ -62,7 +62,7 @@ class _CollapsiblePanelState extends State<CollapsibleBloc> {
                 ],
               ),
         Visibility(
-          visible: contentIsShown,
+          visible: _isVisible,
           child: widget.content,
         )
       ],
