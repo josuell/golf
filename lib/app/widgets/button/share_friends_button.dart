@@ -120,6 +120,7 @@ class ShareWithFriendsButton extends StatelessWidget {
             child: CustomCircleAvatar(
               borderColor: ColorsPallete.blue,
               imageUrl: _avatarList[index],
+              fromUrl: false,
             )),
       ),
     );

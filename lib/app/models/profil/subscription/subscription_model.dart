@@ -21,7 +21,7 @@ class SubscriptionModel {
 
   static List<SubscriptionModel> defaultSubscriptions = [
     SubscriptionModel(
-        name: "Sliver",
+        name: "Silver",
         fixedPrice: true,
         crossedOutPrice: 39.90,
         price: 29.90,

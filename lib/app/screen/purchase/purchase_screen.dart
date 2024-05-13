@@ -55,12 +55,10 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         backgroundColor: Colors.transparent,
         elevation: 0,
         toolbarHeight: 55,
-        title: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            word.confirmOfferTitle,
-            style: textTheme.titleMedium,
-          ),
+        titleSpacing: 16,
+        title: Text(
+          word.confirmOfferTitle,
+          style: textTheme.titleMedium,
         ),
         leading: const Padding(
           padding: EdgeInsets.all(8.0),
@@ -68,263 +66,256 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
         ),
       ),
       body: SafeArea(
-        child: Expanded(
-          child: SingleChildScrollView(
-            child: Padding(
-              padding: const EdgeInsets.all(12),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        child: SingleChildScrollView(
+          child: Padding(
+            padding: const EdgeInsets.all(12),
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Text(
+                      word.reductionCode,
+                      style: textTheme.displayMedium!
+                          .copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    IconButton(
+                        onPressed: () {},
+                        icon: Container(
+                          height: 20,
+                          width: 20,
+                          decoration: BoxDecoration(
+                              border: Border.all(
+                                  color: ColorsPallete.blue80, width: 2),
+                              borderRadius: BorderRadius.circular(20)),
+                          child: const Center(
+                              child: Icon(
+                            Icons.question_mark,
+                            size: 10,
+                            color: ColorsPallete.blue80,
+                          )),
+                        ))
+                  ],
+                ),
+                CustomTextField(
+                    hintText: word.enterCodePlaceholder,
+                    onChange: (value) {},
+                    validator: (validator) => null),
+                const SizedBox(
+                  height: 15,
+                ),
+                Container(
+                  width: double.maxFinite,
+                  decoration: BoxDecoration(
+                      color: ColorsPallete.blue80,
+                      borderRadius: BorderRadius.circular(16)),
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        word.reductionCode,
-                        style: textTheme.displayMedium!
-                            .copyWith(fontWeight: FontWeight.bold),
+                        widget.title,
+                        style: textTheme.titleSmall!
+                            .copyWith(fontSize: 18, color: Colors.white),
                       ),
-                      IconButton(
-                          onPressed: () {},
-                          icon: Container(
-                            height: 20,
-                            width: 20,
-                            decoration: BoxDecoration(
-                                border: Border.all(
-                                    color: ColorsPallete.blue80, width: 2),
-                                borderRadius: BorderRadius.circular(20)),
-                            child: const Center(
-                                child: Icon(
-                              Icons.question_mark,
-                              size: 10,
-                              color: ColorsPallete.blue80,
-                            )),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+                        children: [
+                          leading!,
+                          Expanded(
+                            child: Container(
+                              margin: const EdgeInsets.only(left: 24),
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: List.generate(widget.children.length,
+                                    (index) {
+                                  PurchaseModel model = widget.children[index];
+                                  return SizedBox(
+                                    width: double.maxFinite,
+                                    child: RadioListTile(
+                                      value: model.value,
+                                      groupValue: selectedPrice,
+                                      onChanged: (value) {
+                                        setState(() {
+                                          selectedPrice = value;
+                                        });
+                                        if (widget.leadingIsDynamic == true) {
+                                          leading = model.title;
+                                        }
+                                      },
+                                      title: model.child,
+                                      activeColor: ColorsPallete.green60,
+                                      contentPadding: EdgeInsets.zero,
+                                    ),
+                                  );
+                                }),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 10,
+                      ),
+                      CollapsibleBloc(
+                          iconSize: 27,
+                          iconColor: Colors.white,
+                          content: Column(
+                            children: [
+                              ExpandedTextsBloc(
+                                  height: 50,
+                                  leading: Text(word.priceTTC,
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white)),
+                                  ending: Text("444",
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18,
+                                          color: Colors.white,
+                                          decoration: isDiscountPrice
+                                              ? TextDecoration.lineThrough
+                                              : TextDecoration.none))),
+                              Visibility(
+                                visible: isDiscountPrice,
+                                child: ExpandedTextsBloc(
+                                    leading: Text(word.priceAfterPromo,
+                                        style: textTheme.titleSmall!.copyWith(
+                                            fontSize: 18, color: Colors.white)),
+                                    ending: Expanded(
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          Text("161",
+                                              style: textTheme.titleSmall!
+                                                  .copyWith(
+                                                      fontSize: 18,
+                                                      color: ColorsPallete
+                                                          .green40)),
+                                          Text("10% soit -17,90 d'économie",
+                                              textAlign: TextAlign.end,
+                                              overflow: TextOverflow.clip,
+                                              style: textTheme.titleSmall!
+                                                  .copyWith(
+                                                      fontSize: 18,
+                                                      color: ColorsPallete
+                                                          .green40))
+                                        ],
+                                      ),
+                                    )),
+                              ),
+                              ExpandedTextsBloc(
+                                  height: 50,
+                                  leading: Text(word.ht,
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white)),
+                                  ending: Text("444",
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white))),
+                              ExpandedTextsBloc(
+                                  height: 50,
+                                  leading: Text(word.tva,
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white)),
+                                  ending: Text("444",
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white))),
+                              ExpandedTextsBloc(
+                                  height: 50,
+                                  leading: Text(word.total,
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white)),
+                                  ending: Text("444",
+                                      style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18, color: Colors.white))),
+                            ],
                           ))
                     ],
                   ),
-                  CustomTextField(
-                      hintText: word.enterCodePlaceholder,
-                      onChange: (value) {},
-                      validator: (validator) => null),
-                  const SizedBox(
-                    height: 15,
-                  ),
-                  Container(
-                    width: double.maxFinite,
-                    decoration: BoxDecoration(
-                        color: ColorsPallete.blue80,
-                        borderRadius: BorderRadius.circular(16)),
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                Text(
+                  word.paymentMethod,
+                  style: textTheme.titleMedium,
+                ),
+                const SizedBox(
+                  height: 4,
+                ),
+                Text(
+                  word.paymentMethodDescription,
+                  style: textTheme.displayMedium!
+                      .copyWith(fontWeight: FontWeight.bold),
+                ),
+                const SizedBox(
+                  height: 24,
+                ),
+                CustomButton(
+                    text: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         Text(
-                          widget.title,
-                          style: textTheme.titleSmall!
-                              .copyWith(fontSize: 18, color: Colors.white),
+                          word.payWith,
+                          style: textTheme.displayMedium,
                         ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                          children: [
-                            leading!,
-                            Expanded(
-                              child: Container(
-                                margin: const EdgeInsets.only(left: 24),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: List.generate(
-                                      widget.children.length, (index) {
-                                    PurchaseModel model =
-                                        widget.children[index];
-                                    return SizedBox(
-                                      width: double.maxFinite,
-                                      child: RadioListTile(
-                                        value: model.value,
-                                        groupValue: selectedPrice,
-                                        onChanged: (value) {
-                                          setState(() {
-                                            selectedPrice = value;
-                                          });
-                                          if (widget.leadingIsDynamic == true) {
-                                            leading = model.title;
-                                          }
-                                        },
-                                        title: model.child,
-                                        activeColor: ColorsPallete.green60,
-                                        contentPadding: EdgeInsets.zero,
-                                      ),
-                                    );
-                                  }),
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        CollapsibleBloc(
-                            iconSize: 27,
-                            iconColor: Colors.white,
-                            content: Column(
-                              children: [
-                                ExpandedTextsBloc(
-                                    height: 50,
-                                    leading: Text(word.priceTTC,
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18, color: Colors.white)),
-                                    ending: Text("444",
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18,
-                                            color: Colors.white,
-                                            decoration: isDiscountPrice
-                                                ? TextDecoration.lineThrough
-                                                : TextDecoration.none))),
-                                Visibility(
-                                  visible: isDiscountPrice,
-                                  child: ExpandedTextsBloc(
-                                      leading: Text(word.priceAfterPromo,
-                                          style: textTheme.titleSmall!.copyWith(
-                                              fontSize: 18,
-                                              color: Colors.white)),
-                                      ending: Expanded(
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
-                                          children: [
-                                            Text("161",
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
-                                                        fontSize: 18,
-                                                        color: ColorsPallete
-                                                            .green40)),
-                                            Text("10% soit -17,90 d'économie",
-                                                textAlign: TextAlign.end,
-                                                overflow: TextOverflow.clip,
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
-                                                        fontSize: 18,
-                                                        color: ColorsPallete
-                                                            .green40))
-                                          ],
-                                        ),
-                                      )),
-                                ),
-                                ExpandedTextsBloc(
-                                    height: 50,
-                                    leading: Text(word.ht,
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18, color: Colors.white)),
-                                    ending: Text("444",
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18,
-                                            color: Colors.white))),
-                                ExpandedTextsBloc(
-                                    height: 50,
-                                    leading: Text(word.tva,
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18, color: Colors.white)),
-                                    ending: Text("444",
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18,
-                                            color: Colors.white))),
-                                ExpandedTextsBloc(
-                                    height: 50,
-                                    leading: Text(word.total,
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18, color: Colors.white)),
-                                    ending: Text("444",
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18,
-                                            color: Colors.white))),
-                              ],
-                            ))
+                        SvgPicture.asset(AppIconAssets.stripe)
                       ],
                     ),
-                  ),
-                  const SizedBox(
-                    height: 24,
-                  ),
-                  Text(
-                    word.paymentMethod,
-                    style: textTheme.titleMedium,
-                  ),
-                  const SizedBox(
-                    height: 4,
-                  ),
-                  Text(
-                    word.paymentMethodDescription,
-                    style: textTheme.displayMedium!
-                        .copyWith(fontWeight: FontWeight.bold),
-                  ),
-                  const SizedBox(
-                    height: 24,
-                  ),
-                  CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
-                          ),
-                          SvgPicture.asset(AppIconAssets.stripe)
-                        ],
-                      ),
-                      onPressed: () {}),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
-                          ),
-                          SvgPicture.asset(AppIconAssets.paypal)
-                        ],
-                      ),
-                      onPressed: () {}),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
-                          ),
-                          SvgPicture.asset(AppIconAssets.googlePay)
-                        ],
-                      ),
-                      onPressed: () {}),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
-                          ),
-                          SvgPicture.asset(AppIconAssets.applePay)
-                        ],
-                      ),
-                      onPressed: () {}),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                ],
-              ),
+                    onPressed: () {}),
+                const SizedBox(
+                  height: 16,
+                ),
+                CustomButton(
+                    text: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          word.payWith,
+                          style: textTheme.displayMedium,
+                        ),
+                        SvgPicture.asset(AppIconAssets.paypal)
+                      ],
+                    ),
+                    onPressed: () {}),
+                const SizedBox(
+                  height: 16,
+                ),
+                CustomButton(
+                    text: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          word.payWith,
+                          style: textTheme.displayMedium,
+                        ),
+                        SvgPicture.asset(AppIconAssets.googlePay)
+                      ],
+                    ),
+                    onPressed: () {}),
+                const SizedBox(
+                  height: 16,
+                ),
+                CustomButton(
+                    text: Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Text(
+                          word.payWith,
+                          style: textTheme.displayMedium,
+                        ),
+                        SvgPicture.asset(AppIconAssets.applePay)
+                      ],
+                    ),
+                    onPressed: () {}),
+                const SizedBox(
+                  height: 16,
+                ),
+              ],
             ),
           ),
         ),

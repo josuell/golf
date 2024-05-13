@@ -28,29 +28,41 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   late TabController _tabController;
   int _index = 0;
   List<Widget>? subscriptionScreens;
+  List<List<SubscriptionOfferModel>>? lastOffersSelected;
 
   @override
   void initState() {
     super.initState();
-    subscriptionScreens = [
-      SubscriptionTabScreen(
-        subscription: SubscriptionModel.defaultSubscriptions[0],
-      ),
-      SubscriptionTabScreen(
-        subscription: SubscriptionModel.defaultSubscriptions[1],
+    lastOffersSelected =
+        List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
+      var subscription = SubscriptionModel.defaultSubscriptions[index];
+      if (subscription.fixedPrice) {
+        return subscription.offers!;
+      }
+      return [subscription.offers!.first];
+    });
+    subscriptionScreens =
+        List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
+      return SubscriptionTabScreen(
+        subscription: SubscriptionModel.defaultSubscriptions[index],
         offerSelected: (value) {
-          setState(() {
-            offers = [value];
-          });
+          var subscription = SubscriptionModel.defaultSubscriptions[index];
+          if (!subscription.fixedPrice) {
+            setState(() {
+              lastOffersSelected![index] = [value];
+              offers = [value];
+            });
+          }
         },
-      )
-    ];
+      );
+    });
     offers = SubscriptionModel.defaultSubscriptions[0].offers!;
     _tabController = TabController(length: 2, vsync: this);
     _tabController.addListener(() {
       if (_tabController.indexIsChanging) {
         setState(() {
           _index = _tabController.index;
+          offers = lastOffersSelected![_tabController.index];
         });
       }
     });
@@ -85,30 +97,32 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                           borderRadius: BorderRadius.circular(16),
                           color: ColorsPallete.grey),
                       child: TabBar(
-                        controller: _tabController,
-                        dividerColor: Colors.transparent,
-                        indicatorSize: TabBarIndicatorSize.tab,
-                        indicator: BoxDecoration(
-                          borderRadius: BorderRadius.circular(12),
-                          color: Colors.white,
-                          boxShadow: [
-                            BoxShadow(
-                                blurRadius: 5,
-                                offset: const Offset(0, 4),
-                                spreadRadius: 0,
-                                color: Colors.black.withOpacity(0.06))
-                          ],
-                        ),
-                        unselectedLabelColor: ColorsPallete.grey70,
-                        labelColor: ColorsPallete.green60,
-                        labelStyle: textTheme.displaySmall!
-                            .copyWith(color: ColorsPallete.green60),
-                        tabAlignment: TabAlignment.fill,
-                        tabs: [
-                          Text(word.subscriptionSliver.toUpperCase()),
-                          Text(word.subscriptionPremium.toUpperCase())
-                        ],
-                      ),
+                          controller: _tabController,
+                          dividerColor: Colors.transparent,
+                          indicatorSize: TabBarIndicatorSize.tab,
+                          indicator: BoxDecoration(
+                            borderRadius: BorderRadius.circular(12),
+                            color: Colors.white,
+                            boxShadow: [
+                              BoxShadow(
+                                  blurRadius: 5,
+                                  offset: const Offset(0, 4),
+                                  spreadRadius: 0,
+                                  color: Colors.black.withOpacity(0.06))
+                            ],
+                          ),
+                          unselectedLabelColor: ColorsPallete.grey70,
+                          labelColor: ColorsPallete.green60,
+                          labelStyle: textTheme.displaySmall!
+                              .copyWith(color: ColorsPallete.green60),
+                          tabAlignment: TabAlignment.fill,
+                          tabs: List.generate(
+                              SubscriptionModel.defaultSubscriptions.length,
+                              (index) {
+                            return Text(SubscriptionModel
+                                .defaultSubscriptions[index].name
+                                .toUpperCase());
+                          })),
                     ),
                     subscriptionScreens![_index],
                     Padding(
