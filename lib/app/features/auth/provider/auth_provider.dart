@@ -82,6 +82,9 @@ class AuthProvider with ChangeNotifier {
       }
       onLoading(false);
       throw Exception();
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
     } finally {
       onLoading(false);
     }
@@ -138,7 +141,7 @@ class AuthProvider with ChangeNotifier {
           "isAndroid": Platform.isAndroid ? true : false,
         });
         userParams.addAll({
-          "firebaseToken": fcmToken!,
+          "firebaseToken": fcmToken,
           "isAndroid": Platform.isAndroid ? true : false
         });
         TokenModel response = await authService.googleSignInService(userParams);

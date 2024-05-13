@@ -85,7 +85,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             Text(
                                 widget.isEmailScreen
                                     ? word.resetPasswordInstruction
-                                    : word.createYourNewPasswordInstruction,
+                                    : "${word.createYourNewPasswordInstruction} ${word.newPasswordInstruction}",
                                 style: textTheme.displayLarge!),
                             widget.isEmailScreen
                                 ? sendMailForm(word, textTheme, authProvider)
