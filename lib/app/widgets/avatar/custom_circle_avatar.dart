@@ -6,11 +6,13 @@ class CustomCircleAvatar extends StatefulWidget {
   final bool? isActivate;
   final String? imageUrl;
   final Color? borderColor;
+  final bool? fromUrl;
   const CustomCircleAvatar({
     super.key,
     this.isActivate = false,
     this.imageUrl,
     this.borderColor,
+    this.fromUrl = true,
   });
 
   @override
@@ -31,7 +33,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
   @override
   Widget build(BuildContext context) {
     return CircleAvatar(
-        child: widget.imageUrl!.isEmpty
+        child: !widget.fromUrl!
             ? CircleAvatar(
                 backgroundImage: AssetImage(widget.imageUrl!),
                 child: Container(
