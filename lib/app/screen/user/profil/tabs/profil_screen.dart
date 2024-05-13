@@ -106,8 +106,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                 ),
                                 Visibility(
                                     visible:
-                                        profilProvider.profil.memberSince !=
-                                            null,
+                                        profilProvider.profil.createdAt != null,
                                     child: Text(
                                       "${word.membership} ${profilProvider.profil.formattedDate()}",
                                       style: textTheme.labelLarge,
