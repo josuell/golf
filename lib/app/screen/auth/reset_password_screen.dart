@@ -82,11 +82,33 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             const SizedBox(
                               height: 5,
                             ),
-                            Text(
-                                widget.isEmailScreen
-                                    ? word.resetPasswordInstruction
-                                    : "${word.createYourNewPasswordInstruction} ${word.newPasswordInstruction}",
-                                style: textTheme.displayLarge!),
+                            Visibility(
+                              visible: widget.isEmailScreen,
+                              child: Text(
+                                word.resetPasswordInstruction,
+                                style: textTheme.displayLarge!,
+                              ),
+                            ),
+                            Visibility(
+                              visible: !widget.isEmailScreen,
+                              child: Text.rich(
+                                TextSpan(
+                                  children: [
+                                    TextSpan(
+                                      text:
+                                          word.createYourNewPasswordInstruction,
+                                      style: textTheme.displayLarge,
+                                    ),
+                                    TextSpan(
+                                      text: word.newPasswordInstruction,
+                                      style: textTheme.displayLarge!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                            ),
                             widget.isEmailScreen
                                 ? sendMailForm(word, textTheme, authProvider)
                                 : resetPasswordForm(

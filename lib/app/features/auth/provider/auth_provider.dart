@@ -214,6 +214,9 @@ class AuthProvider with ChangeNotifier {
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
     } finally {
       onLoading(false);
     }
@@ -227,12 +230,19 @@ class AuthProvider with ChangeNotifier {
       onLoading(false);
     } on DioException catch (error) {
       if (error.response!.statusCode == 401) {
+        // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.linkExpired;
       } else {
+        // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       onLoading(false);
       throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
     }
   }
 }
