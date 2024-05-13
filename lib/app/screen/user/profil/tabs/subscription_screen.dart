@@ -28,6 +28,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   late TabController _tabController;
   int _index = 0;
   List<Widget>? subscriptionScreens;
+  List<List<SubscriptionOfferModel>> lastOffersSelected = [
+    SubscriptionModel.defaultSubscriptions[0].offers!,
+    [SubscriptionModel.defaultSubscriptions[1].offers!.first]
+  ];
 
   @override
   void initState() {
@@ -40,7 +44,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
         subscription: SubscriptionModel.defaultSubscriptions[1],
         offerSelected: (value) {
           setState(() {
-            offers = [value];
+            lastOffersSelected[1] = [value];
           });
         },
       )
@@ -51,6 +55,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
       if (_tabController.indexIsChanging) {
         setState(() {
           _index = _tabController.index;
+          offers = lastOffersSelected[_tabController.index];
         });
       }
     });
