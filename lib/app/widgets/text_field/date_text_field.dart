@@ -30,9 +30,12 @@ class _DateTextFieldState extends State<DateTextField> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return GestureDetector(
       onTap: () async {
+        String apiDateFormat = "";
         List<DateTime?>? datePicked = await datePicker(word, textTheme);
         setState(() {
           if (datePicked != null) {
+            apiDateFormat =
+                DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked[0]!);
             String formattedDateString =
                 DateFormat("dd/MM/yyyy", "fr_FR").format(datePicked[0]!);
             dateFieldValidate = true;
@@ -42,7 +45,7 @@ class _DateTextFieldState extends State<DateTextField> {
           }
         });
 
-        widget.onValueChanged(dateInputController.text);
+        widget.onValueChanged(apiDateFormat);
         widget.fieldValidatorStatus!(dateFieldValidate);
       },
       child: CustomTextField(

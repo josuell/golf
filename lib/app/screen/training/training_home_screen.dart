@@ -273,7 +273,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             child: QuestionScreen(
               questionModel: userProvider.questionModel!,
               onCallback: () {
-                Navigator.of(context).pop();
                 successDialog(
                   word.userCreatedSuccess,
                   canPop: false,
