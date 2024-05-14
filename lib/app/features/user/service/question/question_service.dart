@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/features/user/service/question/question_e
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class QuestionService {
   DioClient api = DioClient();
@@ -19,13 +20,16 @@ class QuestionService {
     }
   }
 
-  Future<void> postQuestion(Map<String, dynamic> data) async {
+  Future<String> postQuestion(Map<String, dynamic> data) async {
     try {
-      await api
+      Response response = await api
           .dio()
           .then((methode) =>
               methode.post(QuestionEndPoint.postQuestion, data: data))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return FormatStringUtils.parseVimeoUrlToID(
+        response.data!["returnVideoUrl"],
+      );
     } on DioException catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

@@ -23,7 +23,7 @@ class NavbarMainScreen extends StatefulWidget {
 
 class _NavbarMainScreenState extends State<NavbarMainScreen> {
   int tabIndex = 2;
-  PersistentTabController? controller;
+  late final PersistentTabController controller;
   bool onProfilError = false;
 
   @override
@@ -47,7 +47,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
 
   @override
   void dispose() {
-    controller?.dispose();
+    controller.dispose();
     super.dispose();
   }
 

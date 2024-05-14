@@ -1,6 +1,6 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -10,13 +10,11 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 class PhoneNumberTextField extends StatefulWidget {
   final void Function(String value) onValueChanged;
   final void Function(bool hasError)? fieldValidatorStatus;
-  final void Function(CountryCode)? onCountryCodeChange;
 
   const PhoneNumberTextField({
     super.key,
     required this.onValueChanged,
     this.fieldValidatorStatus,
-    required this.onCountryCodeChange,
   });
 
   @override
@@ -26,23 +24,54 @@ class PhoneNumberTextField extends StatefulWidget {
 class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
   bool phoneNumberValidate = true;
   String isoCode = "FR";
-  // List<CountryWithPhoneCode> countries = [];
+  String dialCode = "+33";
+  List<LibPhonenumberTextFormatter> allPhonenumberTextFormatter = [];
+  late LibPhonenumberTextFormatter nationalFormat;
 
   @override
   void initState() {
     super.initState();
-    // countries = CountryManager().countries;
+    allPhonenumberTextFormatter = phoneNumberTextFormat();
+    phonenumberTextFormatter();
   }
 
-  // List<LibPhonenumberTextFormatter> phoneNumberTextFormat() {
-  //   List<LibPhonenumberTextFormatter> list = [];
-  //   for (var element in countries) {
-  //     list.add(
-  //       LibPhonenumberTextFormatter(country: element),
-  //     );
-  //   }
-  //   return list;
-  // }
+  void phonenumberTextFormatter({String? nationalCode}) {
+    String code = nationalCode ?? isoCode;
+    for (var element in allPhonenumberTextFormatter) {
+      if (element.country.countryCode == code) {
+        setState(() {
+          nationalFormat = element;
+        });
+      }
+    }
+  }
+
+  List<LibPhonenumberTextFormatter> phoneNumberTextFormat() {
+    List<LibPhonenumberTextFormatter> list = [];
+    List<CountryWithPhoneCode> countries = [];
+    for (var i = 0; i < CountryManager().countries.length; i++) {
+      countries.add(CountryManager().countries.elementAt(i));
+    }
+    for (var index = 0; index < 80; index++) {
+      list.add(LibPhonenumberTextFormatter(
+        country: countries[index],
+        phoneNumberFormat: PhoneNumberFormat.international,
+      ));
+    }
+    for (var i = 81; i < 91; i++) {
+      list.add(LibPhonenumberTextFormatter(
+        country: countries[i],
+        phoneNumberFormat: PhoneNumberFormat.international,
+      ));
+    }
+    for (var i = 93; i < 245; i++) {
+      list.add(LibPhonenumberTextFormatter(
+        country: countries[i],
+        phoneNumberFormat: PhoneNumberFormat.international,
+      ));
+    }
+    return list;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -81,7 +110,14 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                         color: ColorsPallete.blue80,
                       ),
                       CountryCodePicker(
-                        onChanged: widget.onCountryCodeChange,
+                        onChanged: (countryCode) {
+                          setState(() {
+                            dialCode = countryCode.dialCode!;
+                          });
+                          phonenumberTextFormatter(
+                            nationalCode: countryCode.code,
+                          );
+                        },
                         initialSelection: 'FR',
                         flagWidth: 35,
                         showCountryOnly: false,
@@ -102,10 +138,10 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 maxLength: 15,
                 inputType: TextInputType.phone,
                 inputFormateurs: [
-                  LengthLimitingTextInputFormatter(10),
-                  // LibPhonenumberTextFormatter(country: countries.first)
+                  // LengthLimitingTextInputFormatter(10),
+                  nationalFormat
                 ],
-                onChange: (value) => widget.onValueChanged(value),
+                onChange: (value) => widget.onValueChanged(dialCode + value),
                 validator: (value) {
                   if (value!.isEmpty) {
                     setState(() {

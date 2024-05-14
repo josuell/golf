@@ -32,7 +32,6 @@ class _SignupScreenState extends State<SignupScreen> {
   String dateInput = "";
   String email = "";
   String phoneNumber = "";
-  String countryCode = "";
   String password = "";
   String confirmPassword = "";
   TextEditingController confirmPasswordController = TextEditingController();
@@ -196,13 +195,8 @@ class _SignupScreenState extends State<SignupScreen> {
                 PhoneNumberTextField(
                   onValueChanged: (value) {
                     setState(() {
-                      phoneNumber = countryCode + value;
+                      phoneNumber = value;
                     });
-                  },
-                  onCountryCodeChange: (value) {
-                    setState(
-                      () => countryCode = value.name!,
-                    );
                   },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
@@ -323,12 +317,12 @@ class _SignupScreenState extends State<SignupScreen> {
       AppLocalizations word, AuthProvider authProvider) async {
     try {
       await authProvider.register(context, {
-        'email': email,
+        'email': email.trim(),
         'password': password,
         'firstname': firstName,
         'lastname': name,
-        'phone': phoneNumber,
-        'birthdate': dateInput
+        'phone': phoneNumber.trim(),
+        'birthdate': dateInput,
       });
       // ignore: use_build_context_synchronously
       Navigator.of(context).pushReplacement(

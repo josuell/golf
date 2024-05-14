@@ -23,8 +23,8 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      loadAsync();
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await loadAsync();
     });
   }
 

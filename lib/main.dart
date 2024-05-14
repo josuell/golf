@@ -3,8 +3,9 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
@@ -19,6 +20,7 @@ import 'package:inside_golf_mobile/services/notification/notification_template.d
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
 
@@ -29,6 +31,9 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await init();
+  PodVideoPlayer.enableLogs = true;
+  dotenv.load(fileName: ".env");
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );
@@ -103,9 +108,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   void initState() {
     super.initState();
     changeStatusBarColor();
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      getConnectivity();
-    });
+    getConnectivity();
   }
 
   getConnectivity() {
@@ -126,15 +129,22 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
       barrierDismissible: false,
       context: context,
       builder: (ctx) => MessageDialog(
-        text: AppLocalizations.of(context)!.connect,
+        text: AppLocalizations.of(context)!.noInternet,
         dialogType: DialogType.error,
+        closeOnPrimaryClicked: false,
         primaryButtonAction: () async {
           setState(() => isAlertSet = false);
           isDeviceConnected = await InternetConnectionChecker().hasConnection;
           if (!isDeviceConnected) {
-            Future.delayed(const Duration(milliseconds: 600), () {
+            Future.delayed(const Duration(milliseconds: 700), () {
+              Navigator.of(context).pop();
               isNotConnectedDialog();
               setState(() => isAlertSet = true);
+            });
+          } else {
+            Future.delayed(const Duration(milliseconds: 700), () {
+              Navigator.of(context).pop();
+              setState(() => isAlertSet = false);
             });
           }
         },
@@ -145,6 +155,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      navigatorKey: navigatorKey,
       debugShowCheckedModeBanner: false,
       theme: TextAppTheme.appTheme,
       localizationsDelegates: const [

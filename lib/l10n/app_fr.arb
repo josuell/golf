@@ -3,6 +3,7 @@
     "welcome": "Bienvenue dans InsideGolf !",
     "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
     "onBoardingInformation": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil",
+    "noInternet": "Vous êtes hors ligne!\nVerifier votre connexion internet!",
     "connect": "Se connecter",
     "createAccount": "Créer un compte",
     "signInWithFacebook": "Continue with Facebook",

@@ -16,6 +16,10 @@
     "@connect": {
         "description": "Se connecter"
     },
+    "noInternet": "Vous êtes hors ligne!\nVerifier votre connexion internet!",
+    "@noInternet": {
+        "description": "Hors ligne!\nVerifier votre connexion internet!"
+    },
     "createAccount": "Créer un compte",
     "@createAccount": {
         "description": "Créer un compte"

@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:pod_player/pod_player.dart';
@@ -23,12 +24,29 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
   bool isValidate = false;
 
   late final PodPlayerController _controller;
+  String vimeoAccessToken = "";
+  final Map<String, String> headers = {};
+
+  Map<String, String> initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+    return headers;
+  }
 
   @override
   void initState() {
+    initVimeoHeadersAutorization();
     if (widget.videoID!.isNotEmpty) {
       _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+          widget.videoID!,
+          formatHint: VideoFormat.ss,
+          httpHeaders: headers,
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
       )..initialise();
       super.initState();
     }
