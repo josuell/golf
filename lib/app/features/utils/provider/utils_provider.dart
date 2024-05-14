@@ -3,13 +3,15 @@ import 'dart:async';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/utils/service/utils_service.dart';
+import 'package:inside_golf_mobile/app/models/utils/home_page_parameter.dart';
 
 class UtilsProvider with ChangeNotifier {
   final UtilsService _service = UtilsService();
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
-  dynamic onBoardingParameter;
+  HomePageParameter onBoardingParameter =
+      HomePageParameter(description: [], imageUrl: "", videoUrl: "");
 
   UtilsProvider() {
     StreamSubscription<ConnectivityResult> subscription =
