@@ -4,8 +4,10 @@ import 'dart:io';
 import 'package:app_links/app_links.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/auth/login_screen.dart';
@@ -66,6 +68,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+    var utilsProvider = Provider.of<UtilsProvider>(context, listen: false);
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
       return Scaffold(
         body: LoaderWrapper(
@@ -77,11 +80,18 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               alignment: Alignment.center,
               children: [
                 Positioned.fill(
-                  child: Image.asset(
-                    AppImageAssets.backgroundGif,
-                    fit: BoxFit.cover,
-                  ),
-                ),
+                    child: utilsProvider.onBoardingParameter.videoUrl.isEmpty
+                        ? Image.asset(
+                            AppImageAssets.backgroundGif,
+                            fit: BoxFit.cover,
+                          )
+                        : CustomCachedImage(
+                            imageUrl:
+                                utilsProvider.onBoardingParameter.videoUrl,
+                            onErrorWidget: Image.asset(
+                              AppImageAssets.backgroundGif,
+                              fit: BoxFit.cover,
+                            ))),
                 Positioned.fill(
                   child: Container(
                     color: Colors.black.withOpacity(0.5),
@@ -97,14 +107,23 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       child: Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 40,
-                            ),
-                            child: Image.asset(
-                              AppImageAssets.logo,
-                              fit: BoxFit.cover,
-                            ),
-                          ),
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 40,
+                              ),
+                              child: utilsProvider
+                                      .onBoardingParameter.imageUrl.isEmpty
+                                  ? Image.asset(
+                                      AppImageAssets.logo,
+                                      fit: BoxFit.cover,
+                                    )
+                                  : CustomCachedImage(
+                                      imageUrl: utilsProvider
+                                          .onBoardingParameter.imageUrl,
+                                      onErrorWidget: Image.asset(
+                                        AppImageAssets.logo,
+                                        fit: BoxFit.cover,
+                                      ),
+                                    )),
                           const SizedBox(
                             height: 16,
                           ),
@@ -113,7 +132,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             child: Column(
                               children: [
                                 Text(
-                                  word.onBoardingMotivation,
+                                  utilsProvider.onBoardingParameter.title ??
+                                      word.onBoardingMotivation,
                                   textAlign: TextAlign.center,
                                   style: textTheme.titleLarge!.copyWith(
                                     color: Colors.white,
@@ -131,41 +151,66 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                           instructionIndex = value;
                                         });
                                       },
-                                      children: [
-                                        Center(
-                                          child: Text(
-                                            word.onBoardingInformation,
-                                            textAlign: TextAlign.center,
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                        Center(
-                                          child: Text(
-                                            word.onBoardingInformation,
-                                            textAlign: TextAlign.center,
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                        Center(
-                                          child: Text(
-                                            word.onBoardingInformation,
-                                            textAlign: TextAlign.center,
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                              color: Colors.white,
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ),
-                                      ]),
+                                      children: utilsProvider
+                                              .onBoardingParameter
+                                              .description
+                                              .isNotEmpty
+                                          ? List.generate(
+                                              utilsProvider.onBoardingParameter
+                                                  .description.length, (index) {
+                                              return Center(
+                                                child: Text(
+                                                  utilsProvider
+                                                      .onBoardingParameter
+                                                      .description[index],
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              );
+                                            })
+                                          : [
+                                              Center(
+                                                child: Text(
+                                                  word.onBoardingInformation,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ),
+                                              Center(
+                                                child: Text(
+                                                  word.onBoardingInformation,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ),
+                                              Center(
+                                                child: Text(
+                                                  word.onBoardingInformation,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ),
+                                            ]),
                                 ),
                               ],
                             ),
