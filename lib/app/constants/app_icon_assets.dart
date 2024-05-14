@@ -19,4 +19,5 @@ class AppIconAssets {
   static String googlePay = "$iconBasePath/gpay.svg";
   static String blueCalendarIcon = "$iconBasePath/calendar-icon-blue.svg";
   static String shareIcon = "$iconBasePath/share-icon.svg";
+  static String browserIcon = "$iconBasePath/browser.svg";
 }

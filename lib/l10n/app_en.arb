@@ -594,5 +594,17 @@
     "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
     "@errorOnLoadingProfile":{
         "description":"Impossible de charger les informations vous concernant"
+    },
+    "realize":"J'ai réalisé",
+    "@realize":{
+        "description":"J'ai réalisé"
+    },
+    "realize2":"de la formation",
+    "@realize2":{
+        "description":"de la formation"
+    },
+    "addToFavorites":"Ajouter aux favoris",
+    "@addToFavorites":{
+        "description":"Ajouter aux favoris"
     }
 }

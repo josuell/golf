@@ -142,5 +142,8 @@
     "byeProgram":"Acheter ce programme",
     "subscribe":"S'abonner",
     "shareLinkError":"Impossible de partager le lien",
-    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant"
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
+    "realize":"J'ai réalisé",
+    "realize2":"de la formation",
+    "addToFavorites":"Ajouter aux favoris"
 }
