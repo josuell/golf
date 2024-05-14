@@ -1,6 +1,6 @@
 class HomePageParameter {
   final String? title;
-  final List<String> description;
+  final List<dynamic> description;
   final String imageUrl;
   final String videoUrl;
 
