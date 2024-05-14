@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -124,18 +125,21 @@ class _QuestionScreenState extends State<QuestionScreen>
               const SizedBox(
                 height: 25,
               ),
-              SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: CustomTextButton(
-                  text: word.previous,
-                  backgroundColor: ColorsPallete.grey40,
-                  onPressed: () {
-                    setState(() {
-                      if (questionIndex > 0) {
-                        questionIndex--;
-                      }
-                    });
-                  },
+              Visibility(
+                visible: questionIndex > 0,
+                child: SizedBox(
+                  width: MediaQuery.of(context).size.width,
+                  child: CustomTextButton(
+                    text: word.previous,
+                    backgroundColor: ColorsPallete.grey40,
+                    onPressed: () {
+                      setState(() {
+                        if (questionIndex > 0) {
+                          questionIndex--;
+                        }
+                      });
+                    },
+                  ),
                 ),
               ),
             ],
