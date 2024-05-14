@@ -189,9 +189,9 @@
     "@createYourNewPassword": {
         "description": "Créer votre nouveau mot de passe"
     },
-    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au",
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au ",
     "@createYourNewPasswordInstruction": {
-        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au"
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au "
     },
     "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
     "@newPasswordInstruction": {
