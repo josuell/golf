@@ -220,7 +220,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           ),
                           AnimatedSmoothIndicator(
                             activeIndex: instructionIndex,
-                            count: 3,
+                            count: utilsProvider
+                                    .onBoardingParameter.description.isNotEmpty
+                                ? utilsProvider
+                                    .onBoardingParameter.description.length
+                                : 3,
                             effect: const ExpandingDotsEffect(
                               expansionFactor: 3,
                               dotHeight: 10,
