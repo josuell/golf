@@ -33,20 +33,17 @@ class _CustomShaderState extends State<CustomShader>
     _animation2 =
         ColorTween(begin: ColorsPallete.grey60, end: ColorsPallete.grey30)
             .animate(_animationController);
+    _animationController.forward();
   }
 
   @override
   Widget build(BuildContext context) {
-    return AnimatedBuilder(
-        animation: _animationController,
-        builder: (context, _) {
-          return Container(
-            height: widget.height ?? double.maxFinite,
-            width: widget.width ?? double.maxFinite,
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    colors: [_animation1.value!, _animation2.value!])),
-          );
-        });
+    return Container(
+      height: widget.height ?? double.maxFinite,
+      width: widget.width ?? double.maxFinite,
+      decoration: BoxDecoration(
+          gradient:
+              LinearGradient(colors: [_animation1.value!, _animation2.value!])),
+    );
   }
 }
