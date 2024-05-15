@@ -197,7 +197,12 @@ class _SignupScreenState extends State<SignupScreen> {
                 PhoneNumberTextField(
                   onValueChanged: (value) {
                     setState(() {
-                      phoneNumber = value["value"]!;
+                      phoneNumber = value;
+                    });
+                  },
+                  onCountryCodeChanged: (value) {
+                    setState(() {
+                      countryCode = value;
                     });
                   },
                   fieldValidatorStatus: (hasError) {
