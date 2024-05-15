@@ -260,7 +260,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                 word.country,
                                 style: textTheme.displayMedium,
                               ),
-                              ending: Text(profilProvider.profil.country!,
+                              ending: Text(
+                                  profilProvider.profil.getCountryName(),
                                   style: textTheme.displayMedium),
                               height: 56,
                             ),

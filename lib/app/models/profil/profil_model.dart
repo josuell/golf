@@ -1,3 +1,4 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:intl/intl.dart';
 
 class ProfilModel {
@@ -23,7 +24,7 @@ class ProfilModel {
         phone: json["phone"] ?? "",
         imageUrl: json["imageUrl"] ?? "",
         age: json["age"] ?? 0,
-        country: json["country"] ?? "",
+        country: json["countryCode"] ?? "",
         city: json["city"] ?? "",
         subscription: json["subscription"] ?? "",
         createdAt: json["createdAt"],
@@ -54,5 +55,14 @@ class ProfilModel {
     var outputDate = outputFormat.format(date);
 
     return outputDate;
+  }
+
+  getCountryName() {
+    try {
+      var country = CountryCode.fromCountryCode(this.country ?? "");
+      return country.name ?? "Inconnue";
+    } catch (error) {
+      return "Inconnue";
+    }
   }
 }
