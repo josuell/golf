@@ -173,8 +173,11 @@ class AuthProvider with ChangeNotifier {
         "accessToken": credential.authorizationCode,
         "userIdentifier": credential.userIdentifier!,
       };
-      if ((credential.givenName != null) || (credential.familyName != null)) {
+      if ((credential.givenName != null) ||
+          (credential.familyName != null) ||
+          (credential.email != null)) {
         userParams.addAll({
+          "email": credential.email!,
           "firstname": credential.givenName!,
           "lastname": credential.familyName!,
         });

@@ -41,8 +41,7 @@ class AuthService {
     try {
       Response response = await api
           .dio()
-          .then(
-              (methode) => methode.post(AuthEndPoint.googleSignin, data: user))
+          .then((methode) => methode.post(AuthEndPoint.appleSignin, data: user))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return TokenModel.fromJson(response.data);
     } catch (e) {
