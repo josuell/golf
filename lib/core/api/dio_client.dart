@@ -83,8 +83,12 @@ class DioClient {
   }
 
   Future<void> refreshToken() async {
-    final response = await dio().then((method) =>
-        method.post('/token/refresh', data: {'refresh_token': _refreshToken}));
+    final response = await dio().then(
+      (method) => method.post(
+        '/api/token/refresh',
+        data: {'refresh_token': _refreshToken},
+      ),
+    );
 
     if (response.statusCode == 200) {
       isRefreshing = false;
