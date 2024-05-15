@@ -5,12 +5,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/screen/training/program_step_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:percent_indicator/percent_indicator.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class CompleteProgram extends StatefulWidget {
   const CompleteProgram({super.key});
@@ -90,9 +93,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     children: [
                       Row(
                         children: [
-                          Expanded(
-                              child: coachsContainer(
-                                  context: context, textTheme: textTheme)),
+                          const Expanded(
+                              child: CoachContainer(
+                            coaches: ["url1", "url2"],
+                          )),
                           verticalDivider(),
                           Text(
                             "Etapes: 6",
@@ -155,143 +159,124 @@ class _CompleteProgramState extends State<CompleteProgram> {
     );
   }
 
-  Widget coachsContainer(
-      {required BuildContext context, required TextTheme textTheme}) {
-    return SizedBox(
-      width: double.maxFinite,
-      child: GridView.count(
-        crossAxisCount: 2,
-        children: [
-          avatarWithBottomText(
-              imageUrl: "", name: "Andrien", textTheme: textTheme),
-          avatarWithBottomText(
-              imageUrl: "", name: "Test", textTheme: textTheme),
-          avatarWithBottomText(
-              imageUrl: "", name: "Test 3", textTheme: textTheme),
-        ],
-      ),
-    );
-  }
-
-  Widget avatarWithBottomText({
-    required String imageUrl,
-    required String name,
-    required TextTheme textTheme,
-  }) {
-    return Column(
-      children: [
-        CustomCircleAvatar(
-            fromUrl: true,
-            imageUrl: imageUrl,
-            borderColor: ColorsPallete.blue80),
-        Text(
-          name,
-          style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
-        )
-      ],
-    );
-  }
-
   Widget stepContainer(
       {required TextTheme textTheme, required AppLocalizations word}) {
-    return Row(
-      children: [
-        SizedBox(
-          height: 104,
-          width: 104,
-          child: ClipRRect(
-            borderRadius: BorderRadius.circular(8),
-            child: CustomCachedImage(
-              imageUrl: "",
-              onErrorWidget: Image.asset(AppImageAssets.step),
-            ),
-          ),
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Plan étape",
-                  style: textTheme.displayLarge!.copyWith(
-                    fontWeight: FontWeight.bold,
+    return GestureDetector(
+      onTap: () {
+        pushScreenWithNavBar(context, const ProgramStepScreen());
+      },
+      child: Row(
+        children: [
+          SizedBox(
+            height: 104,
+            width: 104,
+            child: Stack(children: [
+              ClipRRect(
+                borderRadius: BorderRadius.circular(8),
+                child: CustomCachedImage(
+                  imageUrl: "",
+                  onErrorWidget: Image.asset(AppImageAssets.step),
+                ),
+              ),
+              Positioned.fill(
+                  child: Visibility(
+                child: Container(
+                  decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(8),
+                      color: ColorsPallete.blue80.withOpacity(.6)),
+                  child: Center(
+                    child: SvgPicture.asset(AppIconAssets.lockIcon2),
                   ),
                 ),
-                const SizedBox(
-                  height: 5,
-                ),
-                GridView.count(
-                  crossAxisCount: 2,
-                  children: List.generate(5, (index) {
-                    return Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Icon(
-                          FontAwesomeIcons.circleCheck,
-                          size: 8,
-                          color: ColorsPallete.green60,
-                        ),
-                        const SizedBox(
-                          width: 5,
-                        ),
-                        Expanded(
-                          child: Text(
-                            "Putting",
-                            style: textTheme.displayMedium,
-                            overflow: TextOverflow.clip,
-                          ),
-                        )
-                      ],
-                    );
-                  }),
-                ),
-                Row(
-                  children: [
-                    Row(
-                      children: [
-                        SvgPicture.asset(
-                          AppIconAssets.browserIcon,
-                          height: 15,
-                          fit: BoxFit.cover,
-                        ),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          "27:30 min",
-                          style: textTheme.displayMedium!.copyWith(
-                            fontWeight: FontWeight.bold,
-                          ),
-                        )
-                      ],
-                    ),
-                    Row(
-                      children: [
-                        const Icon(
-                          FontAwesomeIcons.star,
-                          color: ColorsPallete.yellow80,
-                          size: 12,
-                        ),
-                        const SizedBox(
-                          width: 8,
-                        ),
-                        Text(
-                          word.addToFavorites,
-                          style: textTheme.displayMedium!
-                              .copyWith(color: ColorsPallete.grey60),
-                        )
-                      ],
-                    )
-                  ],
-                )
-              ],
-            ),
+              ))
+            ]),
           ),
-        )
-      ],
+          Expanded(
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Plan étape",
+                    style: textTheme.displayLarge!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  GridView.count(
+                    crossAxisCount: 2,
+                    children: List.generate(5, (index) {
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const Icon(
+                            FontAwesomeIcons.circleCheck,
+                            size: 8,
+                            color: ColorsPallete.green60,
+                          ),
+                          const SizedBox(
+                            width: 5,
+                          ),
+                          Expanded(
+                            child: Text(
+                              "Putting",
+                              style: textTheme.displayMedium,
+                              overflow: TextOverflow.clip,
+                            ),
+                          )
+                        ],
+                      );
+                    }),
+                  ),
+                  Row(
+                    children: [
+                      Row(
+                        children: [
+                          SvgPicture.asset(
+                            AppIconAssets.browserIcon,
+                            height: 15,
+                            fit: BoxFit.cover,
+                          ),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Text(
+                            "27:30 min",
+                            style: textTheme.displayMedium!.copyWith(
+                              fontWeight: FontWeight.bold,
+                            ),
+                          )
+                        ],
+                      ),
+                      Row(
+                        children: [
+                          const Icon(
+                            FontAwesomeIcons.star,
+                            color: ColorsPallete.yellow80,
+                            size: 12,
+                          ),
+                          const SizedBox(
+                            width: 8,
+                          ),
+                          Text(
+                            word.addToFavorites,
+                            style: textTheme.displayMedium!
+                                .copyWith(color: ColorsPallete.grey60),
+                          )
+                        ],
+                      )
+                    ],
+                  )
+                ],
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }
