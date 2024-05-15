@@ -147,5 +147,10 @@
     "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
     "realize":"J'ai réalisé",
     "realize2":"de la formation",
-    "addToFavorites":"Ajouter aux favoris"
+    "addToFavorites":"Ajouter aux favoris",
+    "view":"Vu",
+    "acquired":"Acquis",
+    "form":"Fiche",
+    "viewFullProgram":"Voir le plan complet",
+    "buyProgram":"Acheter ce programme"
 }

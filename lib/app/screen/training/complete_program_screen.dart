@@ -7,7 +7,6 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/program_step_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
-import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -27,14 +26,16 @@ class _CompleteProgramState extends State<CompleteProgram> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Expanded(
-        child: SingleChildScrollView(
-      child: Column(
+    return Scaffold(
+      body: Expanded(
+          child: Column(
+        mainAxisAlignment: MainAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           SizedBox(
             height: 177,
+            width: double.maxFinite,
             child: Stack(
-              alignment: Alignment.center,
               children: [
                 const CustomCachedImage(imageUrl: ""),
                 Positioned.fill(
@@ -147,8 +148,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
             ),
           )
         ],
-      ),
-    ));
+      )),
+    );
   }
 
   Widget verticalDivider() {

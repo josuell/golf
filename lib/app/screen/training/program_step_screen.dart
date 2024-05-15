@@ -1,5 +1,8 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
@@ -130,7 +133,6 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                     ],
                   ),
                 ),
-
               ],
             ),
           )
@@ -147,21 +149,105 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
     );
   }
 
-  Widget lessonContainer({required TextTheme textTheme,required AppLocalizations word}){
+  Widget lessonContainer(
+      {required TextTheme textTheme, required AppLocalizations word}) {
     return Row(
       children: [
         SizedBox(
-          width: ,
-          height: ,
+          width: 104,
+          height: 104,
           child: Stack(
             children: [
               ClipRRect(
-                child: ,
+                borderRadius: BorderRadius.circular(8),
+                child: const CustomCachedImage(
+                  imageUrl: "",
+                ),
+              ),
+              Positioned.fill(
+                child: Visibility(
+                  visible: true,
+                  child: Container(
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        color: ColorsPallete.blue80.withOpacity(.6)),
+                    child: Center(
+                      child: SvgPicture.asset(AppIconAssets.lockIcon2),
+                    ),
+                  ),
+                ),
               )
             ],
           ),
+        ),
+        Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              "Compétences de l'étape 1",
+              style: textTheme.displayMedium!
+                  .copyWith(fontWeight: FontWeight.bold),
+              overflow: TextOverflow.clip,
+            ),
+            Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              children: [
+                CheckboxListTile(
+                    title: Text(word.view),
+                    activeColor: ColorsPallete.green60,
+                    value: false,
+                    onChanged: null),
+                CheckboxListTile(
+                    title: Text(word.view),
+                    activeColor: ColorsPallete.green60,
+                    value: false,
+                    onChanged: null),
+              ],
+            ),
+            Expanded(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: [
+                  GestureDetector(
+                    onTap: () {},
+                    child: Row(
+                      children: [
+                        const Icon(
+                          FontAwesomeIcons.plus,
+                          color: ColorsPallete.grey50,
+                          size: 12,
+                        ),
+                        Text(
+                          word.addToFavorites,
+                          style: textTheme.displayMedium!
+                              .copyWith(color: ColorsPallete.grey60),
+                        )
+                      ],
+                    ),
+                  ),
+                  GestureDetector(
+                    onTap: () {},
+                    child: Row(
+                      children: [
+                        const Icon(
+                          FontAwesomeIcons.star,
+                          color: ColorsPallete.yellow80,
+                          size: 12,
+                        ),
+                        Text(
+                          word.addToFavorites,
+                          style: textTheme.displayMedium!
+                              .copyWith(color: ColorsPallete.grey60),
+                        )
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            )
+          ],
         )
       ],
-    )
+    );
   }
 }

@@ -614,5 +614,25 @@
     "addToFavorites":"Ajouter aux favoris",
     "@addToFavorites":{
         "description":"Ajouter aux favoris"
+    },
+    "view":"Vu",
+    "@view":{
+        "description":"Vu"
+    },
+    "acquired":"Acquis",
+    "@acquired":{
+        "description":"Acquis"
+    },
+    "form":"Fiche",
+    "@form":{
+        "description":"Fiche"
+    },
+    "viewFullProgram":"Voir le plan complet",
+    "@viewFullProgram":{
+        "description":"Voir le plan complet"
+    },
+    "buyProgram":"Acheter ce programme",
+    "@buyProgram":{
+        "description":"Acheter ce programme"
     }
 }

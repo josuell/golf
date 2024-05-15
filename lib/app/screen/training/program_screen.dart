@@ -73,8 +73,10 @@ class _ProgramScreenState extends State<ProgramScreen> {
                   itemBuilder: ((context, index) {
                     return GestureDetector(
                       onTap: () {
-                        pushScreenWithNavBar(
-                            context, const ProgramInfoScreen());
+                        pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                                builder: (_) => const ProgramInfoScreen()));
                       },
                       child: Container(
                         margin: const EdgeInsets.symmetric(vertical: 8),
