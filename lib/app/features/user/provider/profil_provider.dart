@@ -31,9 +31,24 @@ class ProfilProvider with ChangeNotifier {
       profil = await _service.getProfil();
     } catch (error) {
       // errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      throw Exception();
+      throw Exception(error);
     } finally {
       onLoading(false);
     }
+  }
+
+  resetProfil() {
+    profil = ProfilModel(
+        email: "",
+        firstname: "",
+        lastname: "",
+        uuid: "",
+        phone: "",
+        imageUrl: "",
+        age: 0,
+        city: "",
+        country: "",
+        subscription: "",
+        userParameters: {"hcp": 0});
   }
 }

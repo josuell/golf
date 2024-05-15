@@ -28,7 +28,7 @@ class ProfilModel {
         city: json["city"] ?? "",
         subscription: json["subscription"] ?? "",
         createdAt: json["createdAt"],
-        userParameters: json["userParameters"]);
+        userParameters: json["userParameters"] ?? {"hcp": 1});
   }
 
   ProfilModel({

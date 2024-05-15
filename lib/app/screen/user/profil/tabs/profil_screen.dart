@@ -161,7 +161,8 @@ class _ProfilTabState extends State<ProfilTab> {
                           Column(
                             children: [
                               Text(
-                                profilProvider.profil.userParameters["hcp"],
+                                profilProvider.profil.userParameters["hcp"]
+                                    .toString(),
                                 style: textTheme.titleSmall,
                               ),
                               Text(
@@ -320,6 +321,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                           Provider.of<AuthProvider>(context,
                                               listen: false);
                                       await authProvider.logOut();
+
+                                      profilProvider.resetProfil();
                                       profilProvider.onLoading(false);
                                       Future.delayed(
                                           const Duration(milliseconds: 700),
