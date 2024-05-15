@@ -253,8 +253,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         mainAxisSpacing: 1,
                         crossAxisSpacing: 1,
                         shrinkWrap: true,
+                        physics: const NeverScrollableScrollPhysics(),
                         children: List.generate(5, (index) {
-                          return IntrinsicHeight(
+                          return SizedBox(
+                            height: 10,
                             child: Row(
                               crossAxisAlignment: CrossAxisAlignment.center,
                               children: [
