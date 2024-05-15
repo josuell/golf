@@ -9,6 +9,11 @@
     <key>NSMicrophoneUsageDescription</key>
     <string>Nous avons besoin d'acceder à votre gallery</string>
 
+    <key>NSPhotoLibraryAddUsageDescription</key>
+	<string>We need to access to write in your photo library</string>
+	<key>NSPhotoLibraryUsageDescription</key>
+	<string>We need to access to read in your photo library</string>
+
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>

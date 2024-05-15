@@ -7,7 +7,6 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/auth/login_screen.dart';
@@ -30,7 +29,8 @@ class OnBoardingScreen extends StatefulWidget {
   State<OnBoardingScreen> createState() => _OnBoardingScreenState();
 }
 
-class _OnBoardingScreenState extends State<OnBoardingScreen> {
+class _OnBoardingScreenState extends State<OnBoardingScreen>
+    with TickerProviderStateMixin {
   int instructionIndex = 0;
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
@@ -81,18 +81,23 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               alignment: Alignment.center,
               children: [
                 Positioned.fill(
-                    child: utilsProvider.onBoardingParameter.videoUrl.isEmpty
-                        ? Image.asset(
+                  child: utilsProvider
+                          .onBoardingParameter.localBackgroundImagePath!.isEmpty
+                      ? Image.asset(
+                          AppImageAssets.backgroundGif,
+                          fit: BoxFit.cover,
+                        )
+                      : Image.file(
+                          File(utilsProvider
+                              .onBoardingParameter.localBackgroundImagePath!),
+                          errorBuilder: (context, error, stackTrace) =>
+                              Image.asset(
                             AppImageAssets.backgroundGif,
                             fit: BoxFit.cover,
-                          )
-                        : CustomCachedImage(
-                            imageUrl:
-                                utilsProvider.onBoardingParameter.videoUrl,
-                            onErrorWidget: Image.asset(
-                              AppImageAssets.backgroundGif,
-                              fit: BoxFit.cover,
-                            ))),
+                          ),
+                          fit: BoxFit.cover,
+                        ),
+                ),
                 Positioned.fill(
                   child: Container(
                     color: Colors.black.withOpacity(0.5),
@@ -108,23 +113,27 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                       child: Column(
                         children: [
                           Padding(
-                              padding: const EdgeInsets.symmetric(
-                                horizontal: 40,
-                              ),
-                              child: utilsProvider
-                                      .onBoardingParameter.imageUrl.isEmpty
-                                  ? Image.asset(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 40,
+                            ),
+                            child: utilsProvider.onBoardingParameter
+                                    .localLogoImagePath!.isEmpty
+                                ? Image.asset(
+                                    AppImageAssets.logo,
+                                    fit: BoxFit.cover,
+                                  )
+                                : Image.file(
+                                    File(utilsProvider.onBoardingParameter
+                                        .localLogoImagePath!),
+                                    errorBuilder:
+                                        (context, error, stackTrace) =>
+                                            Image.asset(
                                       AppImageAssets.logo,
                                       fit: BoxFit.cover,
-                                    )
-                                  : CustomCachedImage(
-                                      imageUrl: utilsProvider
-                                          .onBoardingParameter.imageUrl,
-                                      onErrorWidget: Image.asset(
-                                        AppImageAssets.logo,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    )),
+                                    ),
+                                    fit: BoxFit.cover,
+                                  ),
+                          ),
                           const SizedBox(
                             height: 16,
                           ),

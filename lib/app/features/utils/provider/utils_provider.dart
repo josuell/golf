@@ -1,24 +1,25 @@
 import 'dart:async';
+import 'dart:io';
 
-import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/utils/service/utils_service.dart';
 import 'package:inside_golf_mobile/app/models/utils/home_page_parameter.dart';
+import 'package:path_provider/path_provider.dart';
+import 'package:permission_handler/permission_handler.dart';
 
 class UtilsProvider with ChangeNotifier {
   final UtilsService _service = UtilsService();
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
-  HomePageParameter onBoardingParameter =
-      HomePageParameter(description: [], imageUrl: "", videoUrl: "");
+  HomePageParameter onBoardingParameter = HomePageParameter(
+    description: [],
+    imageUrl: "",
+    videoUrl: "",
+  );
 
-  UtilsProvider() {
-    StreamSubscription<ConnectivityResult> subscription =
-        Connectivity().onConnectivityChanged.listen((event) {
-      // isConnectedToInternet = event.
-    });
-  }
+  bool isAllPermissionAccepted = true;
 
   onLoading(bool loading) {
     isLoading = loading;
@@ -39,14 +40,86 @@ class UtilsProvider with ChangeNotifier {
     }
   }
 
-  Future<void> onBoarding() async {
+  Future<bool> onBoarding() async {
     try {
       onLoading(true);
       onBoardingParameter = await _service.getParameters();
+      await downloadMedia(
+        onBoardingParameter.videoUrl,
+        onBoardingParameter.imageUrl,
+      );
+      return true;
     } catch (error) {
       throw Exception(error);
     } finally {
       onLoading(false);
+    }
+  }
+
+  Future<bool> permissionAccess() async {
+    late final Map<Permission, PermissionStatus> status;
+    bool isAllAccepted = true;
+    if (Platform.isAndroid) {
+      final androidInfo = await DeviceInfoPlugin().androidInfo;
+      if (androidInfo.version.sdkInt <= 32) {
+        status = await [
+          Permission.storage,
+        ].request();
+      } else {
+        status = await [
+          Permission.photos,
+        ].request();
+      }
+    } else if (Platform.isIOS) {
+      status = await [
+        Permission.storage,
+      ].request();
+    }
+
+    status.forEach((permission, status) {
+      if (status != PermissionStatus.granted) {
+        isAllAccepted = true;
+      }
+    });
+
+    return isAllAccepted;
+  }
+
+  void setAllPermissionAcceptedValue(bool isAccepted) {
+    isAllPermissionAccepted = isAccepted;
+    notifyListeners();
+  }
+
+  Future<void> downloadMedia(String backgroundUrl, String logoUrl) async {
+    var tempPath = await getTemporaryDirectory();
+
+    String backgroundfileName = backgroundUrl.split("/").last;
+    String backgroundSavePath = "${tempPath.path}/$backgroundfileName";
+    bool backgroundfileExist = File(backgroundSavePath).existsSync();
+
+    String logoFileName = logoUrl.split("/").last;
+    String logoSavePath = "${tempPath.path}/$logoFileName";
+    bool logoFileExist = File(logoSavePath).existsSync();
+
+    if (backgroundfileExist && logoFileExist) {
+      onBoardingParameter.setLocalPath(
+        backgroundImagePath: backgroundSavePath,
+        logoImagePath: logoSavePath,
+      );
+    } else {
+      try {
+        await Future.wait([
+          _service.downloadMedia(
+              backgroundUrl, backgroundfileName, backgroundSavePath),
+          _service.downloadMedia(logoUrl, logoFileName, logoSavePath),
+        ]);
+        onBoardingParameter.setLocalPath(
+          backgroundImagePath: backgroundSavePath,
+          logoImagePath: logoSavePath,
+        );
+      } catch (e) {
+        throw Exception(e);
+      }
     }
   }
 }
