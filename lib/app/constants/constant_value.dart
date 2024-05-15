@@ -1,8 +1,15 @@
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+
 class ConstantValue {
   static int questionNumber = 5;
-  static int emailExistStatusCode = 409; 
+  static int emailExistStatusCode = 409;
 
   static ProductionMode productionMode = ProductionMode.preprod;
+
+  static const int timeoutDuration = 30;
+
+  static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
+  static String vimeoAccessToken = "";
 
   static String baseUrl() {
     switch (ConstantValue.productionMode) {

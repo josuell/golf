@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
@@ -27,12 +28,28 @@ class ThirdQuestionForm extends StatefulWidget {
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   late final PodPlayerController _controller;
+  String vimeoAccessToken = "";
+  final Map<String, String> headers = {};
+
+  Map<String, String> initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+    return headers;
+  }
 
   @override
   void initState() {
+    initVimeoHeadersAutorization();
     if (widget.videoID!.isNotEmpty) {
       _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeo(widget.videoID!),
+        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+          widget.videoID!,
+          httpHeaders: headers,
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
       )..initialise();
       super.initState();
     }

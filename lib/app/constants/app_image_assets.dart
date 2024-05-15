@@ -18,4 +18,5 @@ class AppImageAssets {
   static String avatar2 = "$imageBasePath/avatar2.png";
   static String avatar3 = "$imageBasePath/avatar3.png";
   static String avatar4 = "$imageBasePath/avatar4.png";
+  static String userDefaultAvatar = "$imageBasePath/user_default_avatar.png";
 }
