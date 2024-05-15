@@ -8,6 +8,7 @@ class DioClient {
   String? _token = "";
   String? _refreshToken = "";
   bool isRefreshing = false;
+  String refreshTokenEndPoint = "/api/token/refresh";
 
   int tokenUtilsIndex = 0;
   int refreshTokenUtilsIndex = 1;
@@ -85,7 +86,7 @@ class DioClient {
   Future<void> refreshToken() async {
     final response = await dio().then(
       (method) => method.post(
-        '/api/token/refresh',
+        refreshTokenEndPoint,
         data: {'refresh_token': _refreshToken},
       ),
     );
