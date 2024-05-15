@@ -7,17 +7,17 @@ class ProfilProvider with ChangeNotifier {
   String errorMessage = "";
 
   ProfilModel profil = ProfilModel(
-    email: "",
-    firstname: "",
-    lastname: "",
-    uuid: "",
-    phone: "",
-    imageUrl: "",
-    age: 0,
-    city: "",
-    country: "",
-    subscription: "",
-  );
+      email: "",
+      firstname: "",
+      lastname: "",
+      uuid: "",
+      phone: "",
+      imageUrl: "",
+      age: 0,
+      city: "",
+      country: "",
+      subscription: "",
+      userParameters: {"hcp": 0});
   final ProfilService _service = ProfilService();
 
   void onLoading(bool isLoading) {
