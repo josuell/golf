@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
@@ -119,9 +120,15 @@ class _ProfilTabState extends State<ProfilTab> {
                               final XFile? image = await picker.pickImage(
                                   source: ImageSource.gallery);
                               if (image != null) {
-                                setState(() {
-                                  pickedImage = File(image.path);
-                                });
+                                var imageCropper = ImageCropper();
+                                var croppedImage = await imageCropper.cropImage(
+                                    sourcePath: image.path,
+                                    cropStyle: CropStyle.rectangle);
+                                if (croppedImage != null) {
+                                  setState(() {
+                                    pickedImage = File(croppedImage.path);
+                                  });
+                                }
                               }
                             },
                             child: Container(
