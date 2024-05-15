@@ -9,17 +9,14 @@ class CoachContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return SizedBox(
-      width: double.maxFinite,
-      child: GridView.count(
-          crossAxisCount: 2,
-          children: List.generate(
-              coaches.length,
-              (index) => avatarWithBottomText(
-                  imageUrl: coaches[index],
-                  name: "name",
-                  textTheme: textTheme))),
-    );
+    return GridView.count(
+        crossAxisCount: 2,
+        shrinkWrap: true,
+        padding: EdgeInsets.zero,
+        children: List.generate(
+            coaches.length,
+            (index) => avatarWithBottomText(
+                imageUrl: coaches[index], name: "name", textTheme: textTheme)));
   }
 
   Widget avatarWithBottomText({
@@ -28,6 +25,7 @@ class CoachContainer extends StatelessWidget {
     required TextTheme textTheme,
   }) {
     return Column(
+      mainAxisAlignment: MainAxisAlignment.center,
       children: [
         CustomCircleAvatar(
             fromUrl: true,

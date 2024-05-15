@@ -27,128 +27,163 @@ class _CompleteProgramState extends State<CompleteProgram> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      body: Expanded(
-          child: Column(
-        mainAxisAlignment: MainAxisAlignment.start,
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          SizedBox(
-            height: 177,
-            width: double.maxFinite,
-            child: Stack(
-              children: [
-                const CustomCachedImage(imageUrl: ""),
-                Positioned.fill(
-                    child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.only(top: 30),
-                    width: MediaQuery.of(context).size.width,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: CustomBackButton(
-                            isTransparent: true,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              "Objectif 90",
-                              style: textTheme.titleSmall!
-                                  .copyWith(color: Colors.white),
+      body: SingleChildScrollView(
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.start,
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            SizedBox(
+              height: 177,
+              width: double.maxFinite,
+              child: Stack(
+                children: [
+                  const CustomCachedImage(imageUrl: ""),
+                  Positioned.fill(
+                      child: Center(
+                    child: Container(
+                      padding: const EdgeInsets.only(top: 30),
+                      width: MediaQuery.of(context).size.width,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          const Padding(
+                            padding: EdgeInsets.all(8.0),
+                            child: CustomBackButton(
+                              isTransparent: true,
                             ),
                           ),
+                          const SizedBox(
+                            width: 10,
+                          ),
+                          Expanded(
+                            child: Center(
+                              child: Text(
+                                "Objectif 90",
+                                style: textTheme.titleSmall!
+                                    .copyWith(color: Colors.white),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ))
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    "Comment jouer 90 coups en 6 semaines d’entrainements ! ",
+                    overflow: TextOverflow.clip,
+                    style: textTheme.displayMedium!
+                        .copyWith(fontWeight: FontWeight.bold),
+                  ),
+                  const SizedBox(
+                    height: 20,
+                  ),
+                  Container(
+                    padding: const EdgeInsets.all(8),
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        color: ColorsPallete.blue),
+                    child: Column(
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.center,
+                          children: [
+                            const Expanded(
+                              child: CoachContainer(
+                                coaches: ["url1", "url2"],
+                              ),
+                            ),
+                            verticalDivider(),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            Text(
+                              "Etapes: 6",
+                              style: textTheme.displayLarge!.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            verticalDivider(),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            SvgPicture.asset(
+                              AppIconAssets.browserIcon,
+                              height: 15,
+                              width: 17,
+                              fit: BoxFit.cover,
+                            ),
+                            Text(
+                              "3h00",
+                              style: textTheme.displayLarge!.copyWith(
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                          ],
+                        ),
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.end,
+                          children: [
+                            Text(word.realize, style: textTheme.displayLarge),
+                            const SizedBox(
+                              width: 6,
+                            ),
+                            Expanded(
+                                child: Column(
+                              mainAxisAlignment: MainAxisAlignment.end,
+                              children: [
+                                Text(
+                                  "50%",
+                                  style: textTheme.displayMedium!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: ColorsPallete.orange60,
+                                  ),
+                                ),
+                                LinearPercentIndicator(
+                                  lineHeight: 15,
+                                  backgroundColor: Colors.white,
+                                  percent: 0.5,
+                                  barRadius: const Radius.circular(8),
+                                  progressColor: ColorsPallete.orange60,
+                                )
+                              ],
+                            )),
+                            const SizedBox(
+                              width: 6,
+                            ),
+                            Text(word.realize2, style: textTheme.displayLarge),
+                          ],
                         )
                       ],
                     ),
                   ),
-                ))
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              children: [
-                Text(
-                  "Comment jouer 90 coups en 6 semaines d’entrainements ! ",
-                  overflow: TextOverflow.clip,
-                  style: textTheme.displayMedium!
-                      .copyWith(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: ColorsPallete.blue),
-                  child: Column(
-                    children: [
-                      Row(
-                        children: [
-                          const Expanded(
-                              child: CoachContainer(
-                            coaches: ["url1", "url2"],
-                          )),
-                          verticalDivider(),
-                          Text(
-                            "Etapes: 6",
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          verticalDivider(),
-                          SvgPicture.asset(
-                            AppIconAssets.browserIcon,
-                            height: 15,
-                            width: 17,
-                            fit: BoxFit.cover,
-                          ),
-                          Text(
-                            "3h00",
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          Text(word.realize, style: textTheme.displayLarge),
-                          Expanded(
-                              child: LinearPercentIndicator(
-                            lineHeight: 15,
-                            barRadius: const Radius.circular(8),
-                            progressColor: ColorsPallete.orange60,
-                            fillColor: Colors.white,
-                          )),
-                          Text(word.realize2, style: textTheme.displayLarge),
-                        ],
-                      )
-                    ],
+                  const SizedBox(
+                    height: 8,
                   ),
-                ),
-                const SizedBox(
-                  height: 8,
-                ),
-                Column(
-                  children: List.generate(10, (index) {
-                    return stepContainer(textTheme: textTheme, word: word);
-                  }),
-                )
-              ],
-            ),
-          )
-        ],
-      )),
+                  Column(
+                    children: List.generate(10, (index) {
+                      return stepContainer(textTheme: textTheme, word: word);
+                    }),
+                  ),
+                  Column(
+                    children: [Text("test")],
+                  )
+                ],
+              ),
+            )
+          ],
+        ),
+      ),
     );
   }
 
@@ -166,117 +201,137 @@ class _CompleteProgramState extends State<CompleteProgram> {
       onTap: () {
         pushScreenWithNavBar(context, const ProgramStepScreen());
       },
-      child: Row(
-        children: [
-          SizedBox(
-            height: 104,
-            width: 104,
-            child: Stack(children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: CustomCachedImage(
-                  imageUrl: "",
-                  onErrorWidget: Image.asset(AppImageAssets.step),
-                ),
-              ),
-              Positioned.fill(
-                  child: Visibility(
-                child: Container(
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(8),
-                      color: ColorsPallete.blue80.withOpacity(.6)),
-                  child: Center(
-                    child: SvgPicture.asset(AppIconAssets.lockIcon2),
+      child: SizedBox(
+        height: 104,
+        width: double.maxFinite,
+        child: Row(
+          children: [
+            SizedBox(
+              width: 104,
+              height: 104,
+              child: Stack(children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: CustomCachedImage(
+                    imageUrl: "",
+                    onErrorWidget: Image.asset(AppImageAssets.step),
                   ),
                 ),
-              ))
-            ]),
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "Plan étape",
-                    style: textTheme.displayLarge!.copyWith(
-                      fontWeight: FontWeight.bold,
+                Positioned.fill(
+                    child: Visibility(
+                  child: Container(
+                    decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(8),
+                        color: ColorsPallete.blue80.withOpacity(.6)),
+                    child: Center(
+                      child: SvgPicture.asset(AppIconAssets.lockIcon2),
                     ),
                   ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  GridView.count(
-                    crossAxisCount: 2,
-                    children: List.generate(5, (index) {
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          const Icon(
-                            FontAwesomeIcons.circleCheck,
-                            size: 8,
-                            color: ColorsPallete.green60,
-                          ),
-                          const SizedBox(
-                            width: 5,
-                          ),
-                          Expanded(
-                            child: Text(
-                              "Putting",
-                              style: textTheme.displayMedium,
-                              overflow: TextOverflow.clip,
-                            ),
-                          )
-                        ],
-                      );
-                    }),
-                  ),
-                  Row(
-                    children: [
-                      Row(
-                        children: [
-                          SvgPicture.asset(
-                            AppIconAssets.browserIcon,
-                            height: 15,
-                            fit: BoxFit.cover,
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Text(
-                            "27:30 min",
-                            style: textTheme.displayMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          )
-                        ],
-                      ),
-                      Row(
-                        children: [
-                          const Icon(
-                            FontAwesomeIcons.star,
-                            color: ColorsPallete.yellow80,
-                            size: 12,
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Text(
-                            word.addToFavorites,
-                            style: textTheme.displayMedium!
-                                .copyWith(color: ColorsPallete.grey60),
-                          )
-                        ],
-                      )
-                    ],
-                  )
-                ],
-              ),
+                ))
+              ]),
             ),
-          )
-        ],
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Plan étape",
+                      style: textTheme.displayLarge!.copyWith(
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Expanded(
+                      child: GridView.count(
+                        padding: EdgeInsets.zero,
+                        crossAxisCount: 2,
+                        mainAxisSpacing: 1,
+                        crossAxisSpacing: 1,
+                        shrinkWrap: true,
+                        children: List.generate(5, (index) {
+                          return IntrinsicHeight(
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                const Icon(
+                                  FontAwesomeIcons.circleCheck,
+                                  size: 8,
+                                  color: ColorsPallete.green60,
+                                ),
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                                Text(
+                                  "Putting",
+                                  style: textTheme.displayMedium,
+                                  overflow: TextOverflow.ellipsis,
+                                )
+                              ],
+                            ),
+                          );
+                        }),
+                      ),
+                    ),
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                AppIconAssets.browserIcon,
+                                height: 15,
+                                fit: BoxFit.cover,
+                              ),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                "27:30 min",
+                                style: textTheme.displayMedium!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: GestureDetector(
+                            child: Row(
+                              children: [
+                                const Icon(
+                                  FontAwesomeIcons.star,
+                                  color: ColorsPallete.yellow80,
+                                  size: 12,
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    word.addToFavorites,
+                                    overflow: TextOverflow.clip,
+                                    style: textTheme.displayMedium!
+                                        .copyWith(color: ColorsPallete.grey60),
+                                  ),
+                                )
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    )
+                  ],
+                ),
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
