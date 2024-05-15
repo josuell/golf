@@ -23,7 +23,6 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
   ImageProvider? image;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     setState(() {
       image = NetworkImage(widget.imageUrl!);

@@ -6,8 +6,13 @@ import 'package:inside_golf_mobile/app/widgets/shader/custom_shader.dart';
 class CustomCachedImage extends StatelessWidget {
   final String imageUrl;
   final Widget? onErrorWidget;
-  const CustomCachedImage(
-      {super.key, required this.imageUrl, this.onErrorWidget});
+  final String? defaultImageErrorPath;
+  const CustomCachedImage({
+    super.key,
+    required this.imageUrl,
+    this.onErrorWidget,
+    this.defaultImageErrorPath,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -17,20 +22,12 @@ class CustomCachedImage extends StatelessWidget {
       progressIndicatorBuilder: (context, message, progress) {
         return const CustomShader();
       },
-      // imageBuilder: (context, _) {
-      //   return Image(
-      //     image: _,
-      //     fit: BoxFit.cover,
-      //   );
-      // },
       errorWidget: (context, url, error) =>
           onErrorWidget ??
           Image.asset(
-            AppImageAssets.photo,
+            defaultImageErrorPath ?? AppImageAssets.userDefaultAvatar,
             fit: BoxFit.cover,
             alignment: Alignment.center,
-            height: double.maxFinite,
-            width: double.maxFinite,
           ),
     );
   }

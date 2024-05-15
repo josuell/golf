@@ -1,9 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
@@ -12,17 +10,14 @@ import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
-import 'package:share_plus/share_plus.dart';
 
 class ProfilTab extends StatefulWidget {
   const ProfilTab({super.key});
@@ -313,20 +308,21 @@ class _ProfilTabState extends State<ProfilTab> {
                                     closeOnPrimaryClicked: true,
                                     secondaryButtonAction: () async {
                                       profilProvider.onLoading(true);
-                                      Timer(const Duration(milliseconds: 700),
+                                      var authProvider =
+                                          Provider.of<AuthProvider>(context,
+                                              listen: false);
+                                      await authProvider.logOut();
+                                      profilProvider.onLoading(false);
+                                      Future.delayed(
+                                          const Duration(milliseconds: 700),
                                           () async {
-                                        var authProvider =
-                                            Provider.of<AuthProvider>(context,
-                                                listen: false);
-                                        await authProvider.logOut();
-                                        profilProvider.onLoading(false);
-                                        if (context.mounted) {
-                                          pushReplacementWithoutNavBar(
-                                              context,
-                                              MaterialPageRoute(
-                                                  builder: (_) =>
-                                                      const OnBoardingScreen()));
-                                        }
+                                        pushReplacementWithoutNavBar(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) =>
+                                                const OnBoardingScreen(),
+                                          ),
+                                        );
                                       });
                                     },
                                   ));

@@ -34,6 +34,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   int instructionIndex = 0;
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
+  bool isLoading = false;
 
   @override
   void initState() {
@@ -72,7 +73,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
       return Scaffold(
         body: LoaderWrapper(
-          isLoading: authProvider.isLoading,
+          isLoading: isLoading,
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             height: MediaQuery.of(context).size.height,
@@ -239,7 +240,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           CustomTextButton(
                             text: word.wantConnect,
                             onPressed: () {
-                              loginModalBottomSheet();
+                              loginModalBottomSheet(authProvider);
                             },
                           ),
                           const SizedBox(
@@ -307,6 +308,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             ),
                             onPressed: () async {
                               try {
+                                setState(() {
+                                  isLoading = true;
+                                });
                                 await authProvider.signingWithGoogle(context);
                                 // ignore: use_build_context_synchronously
                                 Navigator.of(context).pushReplacement(
@@ -334,6 +338,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                               ),
                               onPressed: () async {
                                 try {
+                                  setState(() {
+                                    isLoading = true;
+                                  });
                                   await authProvider.sigingWithApple(context);
                                   // ignore: use_build_context_synchronously
                                   Navigator.of(context).pushReplacement(
@@ -382,46 +389,21 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     });
   }
 
-  loginModalBottomSheet() {
+  loginModalBottomSheet(AuthProvider authProvider) {
     showModalBottomSheet(
       isScrollControlled: true,
       context: (context),
+      isDismissible: false,
+      enableDrag: authProvider.isLoading ? false : true,
       clipBehavior: Clip.antiAlias,
       shape: const RoundedRectangleBorder(
         borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
       ),
       builder: (_) {
-        return AnimatedPadding(
-          padding: MediaQuery.of(context).viewInsets,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.decelerate,
-          child: Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height - 100,
-            child: Column(
-              children: [
-                Container(
-                  width: 140,
-                  height: 2,
-                  margin: const EdgeInsets.only(top: 30),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    color: ColorsPallete.blue80,
-                  ),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Expanded(
-                  child: LoginScreen(
-                    onResetPassword: () {
-                      resetModalBottomSheet();
-                    },
-                  ),
-                ),
-              ],
-            ),
-          ),
+        return LoginScreen(
+          onResetPassword: () {
+            resetModalBottomSheet();
+          },
         );
       },
     );
@@ -431,39 +413,13 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     showModalBottomSheet(
         isScrollControlled: true,
         context: (context),
+        isDismissible: false,
         clipBehavior: Clip.antiAlias,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
         ),
         builder: (_) {
-          return AnimatedPadding(
-            padding: MediaQuery.of(context).viewInsets,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.decelerate,
-            child: Container(
-              color: Colors.white,
-              height: MediaQuery.of(context).size.height - 40,
-              child: Column(
-                children: [
-                  Container(
-                    width: 140,
-                    height: 2,
-                    margin: const EdgeInsets.only(top: 30),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-                      color: ColorsPallete.blue80,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  const Expanded(
-                    child: SignupScreen(),
-                  ),
-                ],
-              ),
-            ),
-          );
+          return const SignupScreen();
         });
   }
 
@@ -472,40 +428,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         isScrollControlled: true,
         context: (context),
         clipBehavior: Clip.antiAlias,
+        isDismissible: false,
         shape: const RoundedRectangleBorder(
           borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
         ),
         builder: (_) {
-          return AnimatedPadding(
-            padding: MediaQuery.of(context).viewInsets,
-            duration: const Duration(milliseconds: 300),
-            curve: Curves.decelerate,
-            child: Container(
-              color: Colors.white,
-              height: MediaQuery.of(context).size.height - 100,
-              child: Column(
-                children: [
-                  Container(
-                    width: 140,
-                    height: 2,
-                    margin: const EdgeInsets.only(top: 30),
-                    decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(30),
-                      color: ColorsPallete.blue80,
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Expanded(
-                    child: ResetPasswordScreen(
-                      isEmailScreen: isEmailScreen!,
-                      token: token,
-                    ),
-                  ),
-                ],
-              ),
-            ),
+          return ResetPasswordScreen(
+            isEmailScreen: isEmailScreen!,
+            token: token,
           );
         });
   }
@@ -520,7 +450,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           child: MessageDialog(
             text: message,
             dialogType: DialogType.success,
-            primaryButtonAction: onCallback,
+            primaryButtonAction: () {
+              if (onCallback != null) {
+                onCallback();
+              }
+              setState(() {
+                isLoading = false;
+              });
+            },
           ),
         );
       },
@@ -537,6 +474,11 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
           child: MessageDialog(
             text: message,
             dialogType: DialogType.error,
+            primaryButtonAction: () {
+              setState(() {
+                isLoading = false;
+              });
+            },
           ),
         );
       },

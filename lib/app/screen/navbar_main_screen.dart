@@ -7,9 +7,9 @@ import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -23,7 +23,7 @@ class NavbarMainScreen extends StatefulWidget {
 
 class _NavbarMainScreenState extends State<NavbarMainScreen> {
   int tabIndex = 2;
-  PersistentTabController? controller;
+  late final PersistentTabController controller;
   bool onProfilError = false;
 
   @override
@@ -47,7 +47,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
 
   @override
   void dispose() {
-    controller?.dispose();
+    controller.dispose();
     super.dispose();
   }
 
@@ -159,7 +159,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             PersistentTabConfig(
               screen: const ProfilScreen(),
               item: ItemConfig(
-                icon: CustomCircleAvatar(
+                icon: NetworkCircleAvatar(
                   imageUrl: profilProvider.profil.imageUrl,
                   isActivate: tabIndex == 4,
                 ),

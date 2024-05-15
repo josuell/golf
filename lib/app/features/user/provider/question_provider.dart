@@ -27,6 +27,8 @@ class QuestionProvider with ChangeNotifier {
   Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
   List<int> mentalResponse = [];
 
+  String welcomeVideoUrl = "";
+
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
     notifyListeners();
@@ -48,6 +50,7 @@ class QuestionProvider with ChangeNotifier {
     tacticResponse = [];
     physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
     mentalResponse = [];
+    questionModel = null;
     notifyListeners();
   }
 
@@ -79,7 +82,7 @@ class QuestionProvider with ChangeNotifier {
         tactic: tacticResponse,
         mental: mentalResponse,
       );
-      await userService.postQuestion(data);
+      welcomeVideoUrl = await userService.postQuestion(data);
       resetQuestion();
     } catch (e) {
       throw Exception();

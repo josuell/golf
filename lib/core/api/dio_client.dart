@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class DioClient {
@@ -7,6 +8,7 @@ class DioClient {
   String? _token = "";
   String? _refreshToken = "";
   bool isRefreshing = false;
+  String refreshTokenEndPoint = "/api/token/refresh";
 
   int tokenUtilsIndex = 0;
   int refreshTokenUtilsIndex = 1;
@@ -15,17 +17,19 @@ class DioClient {
 
   Future<void> accessToken() async {
     if (isRefreshing) {
-      await prefs.setStringValue('access_token', "");
+      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
     }
     _token = await prefs.getStringValue('access_token');
     _refreshToken = await prefs.getStringValue("refresh_token");
   }
 
   Future<void> updateToken(newToken, newRefreshToken) async {
-    await prefs.setStringValue('access_token', newToken);
-    await prefs.setStringValue('refresh_token', newRefreshToken);
-    _token = await prefs.getStringValue('access_token');
-    _refreshToken = await prefs.getStringValue("refresh_token");
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
+    await prefs.setStringValue(
+        SharedPreferenceKey.refreshToken, newRefreshToken);
+    _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
+    _refreshToken =
+        await prefs.getStringValue(SharedPreferenceKey.refreshToken);
   }
 
   Future<void> deleteToken() async {
@@ -63,11 +67,8 @@ class DioClient {
         }
       } else if (error.response?.statusCode == 401 &&
           (error.response?.data['errorCode'] == 2)) {
-        print(_token);
       } else if (error.response?.statusCode == 401 &&
-          (error.response?.data['errorCode'] == 3)) {
-        print(_token);
-      }
+          (error.response?.data['errorCode'] == 3)) {}
       return handler.next(error);
     }));
     return api;
@@ -83,8 +84,12 @@ class DioClient {
   }
 
   Future<void> refreshToken() async {
-    final response = await dio().then((method) =>
-        method.post('/token/refresh', data: {'refresh_token': _refreshToken}));
+    final response = await dio().then(
+      (method) => method.post(
+        refreshTokenEndPoint,
+        data: {'refresh_token': _refreshToken},
+      ),
+    );
 
     if (response.statusCode == 200) {
       isRefreshing = false;

@@ -54,7 +54,7 @@ class QuestionModel {
     improvementMental = json['improvementMental'];
     questionParameters =
         SectionParametersModel.fromJson(json['questionParameters']);
-    isAnsweredQuestion = json['isAnsweredQuestion'] ?? false;
+    isAnsweredQuestion = json['isAnsweredQuestion'] ?? true;
   }
 
   static Map<String, dynamic> toJson({

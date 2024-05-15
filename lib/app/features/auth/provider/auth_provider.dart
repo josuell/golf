@@ -4,10 +4,11 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/models/user/token.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
@@ -17,8 +18,6 @@ class AuthProvider with ChangeNotifier {
   SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
-  final String _accessTokenKey = "access_token";
-  final String _refreshTokenKey = "refresh_token";
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -82,6 +81,9 @@ class AuthProvider with ChangeNotifier {
       }
       onLoading(false);
       throw Exception();
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
     } finally {
       onLoading(false);
     }
@@ -89,14 +91,15 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> saveToken(newToken, newRefreshToken) async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue(_accessTokenKey, newToken);
-    await prefs.setStringValue(_refreshTokenKey, newRefreshToken);
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
+    await prefs.setStringValue(
+        SharedPreferenceKey.refreshToken, newRefreshToken);
   }
 
   Future<void> logOut() async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue(_accessTokenKey, "");
-    await prefs.setStringValue(_refreshTokenKey, "");
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
 
     switch (signinMethod) {
       case SigninMethod.google:
@@ -109,7 +112,7 @@ class AuthProvider with ChangeNotifier {
 
   Future<bool> hasToken() async {
     final prefs = SharedPreferencesUtils.instance;
-    String token = await prefs.getStringValue(_accessTokenKey);
+    String token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
     bool hasTokenValue = token.isNotEmpty;
     notifyListeners();
     return hasTokenValue;
@@ -124,7 +127,7 @@ class AuthProvider with ChangeNotifier {
       googleUser = await googleAuth.signIn();
       if (googleUser != null) {
         Map<String, String> displayName =
-            formatFullName(googleUser.displayName);
+            FormatStringUtils.formatFullName(googleUser.displayName);
         userParams = {
           'email': googleUser.email,
           'firstname': displayName['firstName'] ?? "",
@@ -138,7 +141,7 @@ class AuthProvider with ChangeNotifier {
           "isAndroid": Platform.isAndroid ? true : false,
         });
         userParams.addAll({
-          "firebaseToken": fcmToken!,
+          "firebaseToken": fcmToken,
           "isAndroid": Platform.isAndroid ? true : false
         });
         TokenModel response = await authService.googleSignInService(userParams);
@@ -211,6 +214,9 @@ class AuthProvider with ChangeNotifier {
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
     } finally {
       onLoading(false);
     }
@@ -224,12 +230,19 @@ class AuthProvider with ChangeNotifier {
       onLoading(false);
     } on DioException catch (error) {
       if (error.response!.statusCode == 401) {
+        // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.linkExpired;
       } else {
+        // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       onLoading(false);
       throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
     }
   }
 }

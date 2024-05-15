@@ -273,14 +273,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             child: QuestionScreen(
               questionModel: userProvider.questionModel!,
               onCallback: () {
-                Navigator.of(context).pop();
                 successDialog(
                   word.userCreatedSuccess,
                   canPop: false,
                   autoClosed: false,
                   onCallback: (ctx) {
                     Navigator.of(ctx).pop();
-                    welcomeVideoDialog();
+                    welcomeVideoDialog(userProvider);
                   },
                 );
               },
@@ -291,12 +290,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  void welcomeVideoDialog() async {
+  void welcomeVideoDialog(QuestionProvider questionProvider) async {
     showDialog(
         context: context,
         builder: (_) {
-          return const WelcomeVideoScreen(
-            videoID: "347119375",
+          return WelcomeVideoScreen(
+            videoID: questionProvider.welcomeVideoUrl,
           );
         });
   }
