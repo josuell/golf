@@ -28,29 +28,31 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      decoration: BoxDecoration(
-        borderRadius: BorderRadius.circular(200),
-        border: Border.all(
-          color: widget.borderColor != null
-              ? widget.borderColor!
-              : (widget.isActivate!
-                  ? ColorsPallete.green60
-                  : ColorsPallete.grey60),
-          width: 2,
-        ),
-      ),
-      child: ClipRRect(
+    return CircleAvatar(
+      child: Container(
+        decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(200),
-          child: widget.imageUrl!.isNotEmpty
-              ? CustomCachedImage(
-                  imageUrl: widget.imageUrl!,
-                  defaultImageErrorPath: AppImageAssets.userDefaultAvatar,
-                )
-              : Image.asset(
-                  AppImageAssets.userDefaultAvatar,
-                  fit: BoxFit.cover,
-                )),
+          border: Border.all(
+            color: widget.borderColor != null
+                ? widget.borderColor!
+                : (widget.isActivate!
+                    ? ColorsPallete.green60
+                    : ColorsPallete.grey60),
+            width: 2,
+          ),
+        ),
+        child: ClipRRect(
+            borderRadius: BorderRadius.circular(200),
+            child: widget.imageUrl!.isNotEmpty
+                ? CustomCachedImage(
+                    imageUrl: widget.imageUrl!,
+                    defaultImageErrorPath: AppImageAssets.userDefaultAvatar,
+                  )
+                : Image.asset(
+                    AppImageAssets.userDefaultAvatar,
+                    fit: BoxFit.cover,
+                  )),
+      ),
     );
   }
 }
