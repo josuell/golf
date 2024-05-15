@@ -606,5 +606,21 @@
     "editProfileImageError":"Impossible de modifier votre photo de profil",
     "@editProfileImageError": {
         "description": "Impossible de modifier votre photo de profil"
+    },
+    "choosePhoto":"Choisisser une photo",
+    "@choosePhoto": {
+        "description": "Choisisser une photo"
+    },
+    "fromGallery":"Depuis la gallerie",
+    "@fromGallery": {
+        "description": "Depuis la gallerie"
+    },
+    "fromCamera":"Prendre une photo",
+    "@fromCamera": {
+        "description": "Prendre une photo"
+    },
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
+    "@fileTooLarge": {
+        "description": "L'image ne doit pas dépasser 10 Mb"
     }
 }

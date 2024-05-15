@@ -3,6 +3,7 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -32,6 +33,7 @@ class _ProfilTabState extends State<ProfilTab> {
   bool isLoading = true;
   File? pickedImage;
   bool onEditError = false;
+  ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
@@ -80,15 +82,8 @@ class _ProfilTabState extends State<ProfilTab> {
                     child: Stack(
                       children: [
                         Stack(fit: StackFit.expand, children: [
-                          pickedImage == null
-                              ? CustomCachedImage(
-                                  imageUrl: profilProvider.profil.imageUrl)
-                              : Image.file(
-                                  pickedImage!,
-                                  fit: BoxFit.cover,
-                                  width: double.maxFinite,
-                                  height: double.maxFinite,
-                                ),
+                          CustomCachedImage(
+                              imageUrl: profilProvider.profil.imageUrl),
                           Container(
                             decoration: BoxDecoration(
                                 gradient: LinearGradient(
@@ -139,29 +134,35 @@ class _ProfilTabState extends State<ProfilTab> {
                           bottom: 5,
                           right: 5,
                           child: GestureDetector(
-                            onTap: () async {
-                              final ImagePicker picker = ImagePicker();
-                              final XFile? image = await picker.pickImage(
-                                  source: ImageSource.gallery);
-                              if (image != null) {
-                                var imageCropper = ImageCropper();
-                                var croppedImage = await imageCropper.cropImage(
-                                    sourcePath: image.path,
-                                    cropStyle: CropStyle.rectangle);
-                                if (croppedImage != null) {
-                                  try {
-                                    await profilProvider
-                                        .editProfilImage(croppedImage.path);
-                                    setState(() {
-                                      pickedImage = File(croppedImage.path);
-                                    });
-                                  } catch (error) {
-                                    setState(() {
-                                      onEditError = true;
-                                    });
-                                  }
-                                }
-                              }
+                            onTap: () {
+                              showDialog(
+                                  context: context,
+                                  builder: (_) {
+                                    return MessageDialog(
+                                      text: word.choosePhoto,
+                                      dialogType: DialogType.custom,
+                                      customIcon: const Icon(
+                                        FontAwesomeIcons.camera,
+                                        size: 100,
+                                        color: ColorsPallete.green60,
+                                      ),
+                                      primaryButtonText: word.fromGallery,
+                                      primaryButtonColor: ColorsPallete.blue80,
+                                      secondaryButtonText: word.fromCamera,
+                                      secondaryButtonColor:
+                                          ColorsPallete.blue80,
+                                      primaryButtonAction: () => editImage(
+                                          source: ImageSource.gallery,
+                                          profilProvider: profilProvider,
+                                          word: word,
+                                          context: context),
+                                      secondaryButtonAction: () => editImage(
+                                          source: ImageSource.camera,
+                                          profilProvider: profilProvider,
+                                          word: word,
+                                          context: context),
+                                    );
+                                  });
                             },
                             child: Container(
                               width: 50,
@@ -387,5 +388,41 @@ class _ProfilTabState extends State<ProfilTab> {
         ),
       );
     });
+  }
+
+  editImage(
+      {required ImageSource source,
+      required ProfilProvider profilProvider,
+      required AppLocalizations word,
+      required BuildContext context}) async {
+    final XFile? image = await _picker.pickImage(source: source);
+    if (image != null) {
+      final file = File(image.path);
+      int sizeInBytes = file.lengthSync();
+      double sizeInMb = sizeInBytes / (1024 * 1024);
+      if (sizeInMb > 10) {
+        if (context.mounted) {
+          showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                    text: word.fileTooLarge,
+                    dialogType: DialogType.error,
+                  ));
+        }
+        return;
+      }
+      var imageCropper = ImageCropper();
+      var croppedImage = await imageCropper.cropImage(
+          sourcePath: image.path, cropStyle: CropStyle.rectangle);
+      if (croppedImage != null) {
+        try {
+          await profilProvider.editProfilImage(croppedImage.path);
+        } catch (error) {
+          setState(() {
+            onEditError = true;
+          });
+        }
+      }
+    }
   }
 }
