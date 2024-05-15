@@ -159,7 +159,7 @@ class _ProfilTabState extends State<ProfilTab> {
                           Column(
                             children: [
                               Text(
-                                "5",
+                                profilProvider.profil.userParameters["hcp"],
                                 style: textTheme.titleSmall,
                               ),
                               Text(

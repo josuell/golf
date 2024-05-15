@@ -12,6 +12,7 @@ class ProfilModel {
   final String? city;
   final String? subscription;
   final String? createdAt;
+  final Map<String, dynamic> userParameters;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -25,7 +26,8 @@ class ProfilModel {
         country: json["country"] ?? "",
         city: json["city"] ?? "",
         subscription: json["subscription"] ?? "",
-        createdAt: json["createdAt"]);
+        createdAt: json["createdAt"],
+        userParameters: json["userParameters"]);
   }
 
   ProfilModel({
@@ -40,6 +42,7 @@ class ProfilModel {
     required this.city,
     required this.subscription,
     this.createdAt,
+    required this.userParameters,
   });
 
   formattedDate() {
