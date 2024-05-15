@@ -7,7 +7,7 @@ class ProfilModel {
   final String lastname;
   final String uuid;
   final String? phone;
-  final String imageUrl;
+  String imageUrl;
   final int? age;
   final String? country;
   final String? city;

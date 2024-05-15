@@ -51,4 +51,17 @@ class ProfilProvider with ChangeNotifier {
         subscription: "",
         userParameters: {"hcp": 0});
   }
+
+  Future<void> editProfilImage(String imagePath) async {
+    try {
+      onLoading(true);
+      var imageUrl = await _service.editProfilImage(imagePath);
+      profil.imageUrl = imageUrl;
+      notifyListeners();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
 }

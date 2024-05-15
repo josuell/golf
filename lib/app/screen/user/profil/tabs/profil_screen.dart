@@ -2,6 +2,7 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -30,6 +31,7 @@ class ProfilTab extends StatefulWidget {
 class _ProfilTabState extends State<ProfilTab> {
   bool isLoading = true;
   File? pickedImage;
+  bool onEditError = false;
 
   @override
   void initState() {
@@ -41,6 +43,28 @@ class _ProfilTabState extends State<ProfilTab> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (onEditError) {
+          showDialog(
+            context: context,
+            barrierDismissible: true,
+            builder: (_) {
+              return MessageDialog(
+                text: word.editProfileImageError,
+                dialogType: DialogType.error,
+                primaryButtonAction: () {
+                  setState(() {
+                    onEditError = false;
+                  });
+                  if (pickedImage != null) {
+                    profilProvider.editProfilImage(pickedImage!.path);
+                  }
+                },
+              );
+            },
+          );
+        }
+      });
       return LoaderWrapper(
         isLoading: profilProvider.isLoading,
         child: Scaffold(
@@ -125,9 +149,17 @@ class _ProfilTabState extends State<ProfilTab> {
                                     sourcePath: image.path,
                                     cropStyle: CropStyle.rectangle);
                                 if (croppedImage != null) {
-                                  setState(() {
-                                    pickedImage = File(croppedImage.path);
-                                  });
+                                  try {
+                                    await profilProvider
+                                        .editProfilImage(croppedImage.path);
+                                    setState(() {
+                                      pickedImage = File(croppedImage.path);
+                                    });
+                                  } catch (error) {
+                                    setState(() {
+                                      onEditError = true;
+                                    });
+                                  }
                                 }
                               }
                             },

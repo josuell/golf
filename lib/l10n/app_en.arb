@@ -602,5 +602,9 @@
     "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
     "@errorOnLoadingProfile":{
         "description":"Impossible de charger les informations vous concernant"
+    },
+    "editProfileImageError":"Impossible de modifier votre photo de profil",
+    "@editProfileImageError": {
+        "description": "Impossible de modifier votre photo de profil"
     }
 }
