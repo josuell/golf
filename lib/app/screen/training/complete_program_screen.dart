@@ -38,8 +38,15 @@ class _CompleteProgramState extends State<CompleteProgram> {
                 height: 177,
                 width: double.maxFinite,
                 child: Stack(
+                  fit: StackFit.expand,
                   children: [
-                    const CustomCachedImage(imageUrl: ""),
+                    CustomCachedImage(
+                      imageUrl: "",
+                      onErrorWidget: Image.asset(
+                        AppImageAssets.photo2,
+                        fit: BoxFit.cover,
+                      ),
+                    ),
                     Positioned.fill(
                         child: Center(
                       child: Container(
@@ -206,9 +213,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
         pushScreenWithNavBar(context, const ProgramStepScreen());
       },
       child: SizedBox(
-        height: 104,
+        height: 120,
         width: double.maxFinite,
         child: Row(
+          crossAxisAlignment: CrossAxisAlignment.center,
           children: [
             SizedBox(
               width: 104,
@@ -223,6 +231,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                 ),
                 Positioned.fill(
                     child: Visibility(
+                  visible: true,
                   child: Container(
                     decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(8),
@@ -257,7 +266,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         mainAxisSpacing: 1,
                         crossAxisSpacing: 1,
                         shrinkWrap: true,
-                        physics: const NeverScrollableScrollPhysics(),
+                        childAspectRatio: (1 / .2),
                         children: List.generate(5, (index) {
                           return SizedBox(
                             height: 10,
