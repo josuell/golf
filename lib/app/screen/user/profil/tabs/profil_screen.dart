@@ -219,7 +219,7 @@ class _ProfilTabState extends State<ProfilTab> {
                             Column(
                               children: [
                                 Text(
-                                  (int.tryParse(profilProvider
+                                  (double.tryParse(profilProvider
                                               .profil.userParameters["hcp"]
                                               .toString()) ??
                                           0)
