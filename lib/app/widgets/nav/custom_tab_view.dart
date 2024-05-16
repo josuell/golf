@@ -93,8 +93,12 @@ class _CustomTabViewState extends State<CustomTabView>
         labelStyle:
             textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
         tabAlignment: TabAlignment.center,
-        tabs:
-            widget.items.map((item) => Text(item.text.toUpperCase())).toList(),
+        tabs: widget.items
+            .map((item) => Text(
+                  item.text.toUpperCase(),
+                  textAlign: TextAlign.center,
+                ))
+            .toList(),
       ),
     );
   }
