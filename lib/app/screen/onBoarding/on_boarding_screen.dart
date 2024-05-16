@@ -331,7 +331,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen>
                                 setState(() {
                                   isLoading = false;
                                 });
-                                if (e.toString() != "Exception") {
+                                if (!e.toString().contains("Dissmiss")) {
                                   errorDialog(authProvider.errorMessage);
                                 }
                               }

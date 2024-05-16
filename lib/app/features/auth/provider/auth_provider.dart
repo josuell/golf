@@ -148,7 +148,7 @@ class AuthProvider with ChangeNotifier {
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
       } else {
-        throw Exception(["dismiss"]);
+        throw Exception("Dissmiss");
       }
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
@@ -165,7 +165,7 @@ class AuthProvider with ChangeNotifier {
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      throw Exception(e);
+      throw Exception("Dissmiss");
     } finally {
       onLoading(false);
     }
