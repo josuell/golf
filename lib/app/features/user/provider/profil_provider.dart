@@ -7,17 +7,17 @@ class ProfilProvider with ChangeNotifier {
   String errorMessage = "";
 
   ProfilModel profil = ProfilModel(
-    email: "",
-    firstname: "",
-    lastname: "",
-    uuid: "",
-    phone: "",
-    imageUrl: "",
-    age: 0,
-    city: "",
-    country: "",
-    subscription: "",
-  );
+      email: "",
+      firstname: "",
+      lastname: "",
+      uuid: "",
+      phone: "",
+      imageUrl: "",
+      age: 0,
+      city: "",
+      country: "",
+      subscription: "",
+      userParameters: {"hcp": 0});
   final ProfilService _service = ProfilService();
 
   void onLoading(bool isLoading) {
@@ -31,7 +31,35 @@ class ProfilProvider with ChangeNotifier {
       profil = await _service.getProfil();
     } catch (error) {
       // errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      throw Exception();
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  resetProfil() {
+    profil = ProfilModel(
+        email: "",
+        firstname: "",
+        lastname: "",
+        uuid: "",
+        phone: "",
+        imageUrl: "",
+        age: 0,
+        city: "",
+        country: "",
+        subscription: "",
+        userParameters: {"hcp": 0});
+  }
+
+  Future<void> editProfilImage(String imagePath) async {
+    try {
+      onLoading(true);
+      var imageUrl = await _service.editProfilImage(imagePath);
+      profil.imageUrl = imageUrl;
+      notifyListeners();
+    } catch (error) {
+      throw Exception(error);
     } finally {
       onLoading(false);
     }

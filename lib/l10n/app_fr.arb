@@ -144,5 +144,10 @@
     "byeProgram":"Acheter ce programme",
     "subscribe":"S'abonner",
     "shareLinkError":"Impossible de partager le lien",
-    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant"
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
+    "editProfileImageError":"Impossible de modifier votre photo de profil",
+    "choosePhoto":"Choisisser une photo",
+    "fromGallery":"Depuis la gallerie",
+    "fromCamera":"Prendre une photo",
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb"
 }

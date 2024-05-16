@@ -34,6 +34,8 @@ class _SignupScreenState extends State<SignupScreen> {
   String phoneNumber = "";
   String password = "";
   String confirmPassword = "";
+  String country = "France";
+  String countryCode = "FR";
   TextEditingController confirmPasswordController = TextEditingController();
 
   bool emailFieldValidate = false;
@@ -198,6 +200,11 @@ class _SignupScreenState extends State<SignupScreen> {
                       phoneNumber = value;
                     });
                   },
+                  onCountryCodeChanged: (value) {
+                    setState(() {
+                      countryCode = value;
+                    });
+                  },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
                       phoneNumberFieldValidate = hasError;
@@ -323,6 +330,7 @@ class _SignupScreenState extends State<SignupScreen> {
         'lastname': name,
         'phone': phoneNumber.trim(),
         'birthdate': dateInput,
+        'countryCode': countryCode
       });
       // ignore: use_build_context_synchronously
       Navigator.of(context).pushReplacement(

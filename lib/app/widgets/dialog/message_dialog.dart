@@ -15,6 +15,7 @@ class MessageDialog extends StatefulWidget {
   final Color? primaryButtonColor;
   final Color? secondaryButtonColor;
   final DialogType? dialogType;
+  final Widget? customIcon;
   const MessageDialog({
     super.key,
     required this.text,
@@ -27,6 +28,7 @@ class MessageDialog extends StatefulWidget {
     this.primaryButtonColor,
     this.secondaryButtonColor = ColorsPallete.red70,
     this.dialogType = DialogType.success,
+    this.customIcon,
   });
 
   @override
@@ -72,7 +74,10 @@ class _MessageDialogState extends State<MessageDialog>
           icon: SizedBox(
             height: 120,
             width: 120,
-            child: Image.asset(dialogIconPath()),
+            child: (widget.dialogType! == DialogType.custom &&
+                    widget.customIcon != null)
+                ? widget.customIcon
+                : Image.asset(dialogIconPath()),
           ),
           insetPadding: const EdgeInsets.symmetric(horizontal: 16),
           content: SizedBox(
@@ -164,4 +169,4 @@ class _MessageDialogState extends State<MessageDialog>
   }
 }
 
-enum DialogType { error, info, success }
+enum DialogType { error, info, success, custom }

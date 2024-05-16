@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
+  final void Function(String countryCode) onCountryCodeChanged;
   final void Function(String value) onValueChanged;
   final void Function(bool hasError)? fieldValidatorStatus;
 
@@ -15,6 +16,7 @@ class PhoneNumberTextField extends StatefulWidget {
     super.key,
     required this.onValueChanged,
     this.fieldValidatorStatus,
+    required this.onCountryCodeChanged,
   });
 
   @override
@@ -113,10 +115,12 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                         onChanged: (countryCode) {
                           setState(() {
                             dialCode = countryCode.dialCode!;
+                            isoCode = countryCode.code ?? "FR";
                           });
                           phonenumberTextFormatter(
                             nationalCode: countryCode.code,
                           );
+                          widget.onCountryCodeChanged(isoCode);
                         },
                         initialSelection: 'FR',
                         flagWidth: 35,

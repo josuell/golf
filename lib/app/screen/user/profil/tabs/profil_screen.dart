@@ -2,7 +2,10 @@ import 'dart:async';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
@@ -29,6 +32,8 @@ class ProfilTab extends StatefulWidget {
 class _ProfilTabState extends State<ProfilTab> {
   bool isLoading = true;
   File? pickedImage;
+  bool onEditError = false;
+  ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
@@ -40,6 +45,28 @@ class _ProfilTabState extends State<ProfilTab> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (onEditError) {
+          showDialog(
+            context: context,
+            barrierDismissible: true,
+            builder: (_) {
+              return MessageDialog(
+                text: word.editProfileImageError,
+                dialogType: DialogType.error,
+                primaryButtonAction: () {
+                  setState(() {
+                    onEditError = false;
+                  });
+                  if (pickedImage != null) {
+                    profilProvider.editProfilImage(pickedImage!.path);
+                  }
+                },
+              );
+            },
+          );
+        }
+      });
       return LoaderWrapper(
         isLoading: profilProvider.isLoading,
         child: Scaffold(
@@ -55,15 +82,8 @@ class _ProfilTabState extends State<ProfilTab> {
                     child: Stack(
                       children: [
                         Stack(fit: StackFit.expand, children: [
-                          pickedImage == null
-                              ? CustomCachedImage(
-                                  imageUrl: profilProvider.profil.imageUrl)
-                              : Image.file(
-                                  pickedImage!,
-                                  fit: BoxFit.cover,
-                                  width: double.maxFinite,
-                                  height: double.maxFinite,
-                                ),
+                          CustomCachedImage(
+                              imageUrl: profilProvider.profil.imageUrl),
                           Container(
                             decoration: BoxDecoration(
                                 gradient: LinearGradient(
@@ -114,15 +134,35 @@ class _ProfilTabState extends State<ProfilTab> {
                           bottom: 5,
                           right: 5,
                           child: GestureDetector(
-                            onTap: () async {
-                              final ImagePicker picker = ImagePicker();
-                              final XFile? image = await picker.pickImage(
-                                  source: ImageSource.gallery);
-                              if (image != null) {
-                                setState(() {
-                                  pickedImage = File(image.path);
-                                });
-                              }
+                            onTap: () {
+                              showDialog(
+                                  context: context,
+                                  builder: (_) {
+                                    return MessageDialog(
+                                      text: word.choosePhoto,
+                                      dialogType: DialogType.custom,
+                                      customIcon: const Icon(
+                                        FontAwesomeIcons.camera,
+                                        size: 100,
+                                        color: ColorsPallete.green60,
+                                      ),
+                                      primaryButtonText: word.fromGallery,
+                                      primaryButtonColor: ColorsPallete.blue80,
+                                      secondaryButtonText: word.fromCamera,
+                                      secondaryButtonColor:
+                                          ColorsPallete.blue80,
+                                      primaryButtonAction: () => editImage(
+                                          source: ImageSource.gallery,
+                                          profilProvider: profilProvider,
+                                          word: word,
+                                          context: context),
+                                      secondaryButtonAction: () => editImage(
+                                          source: ImageSource.camera,
+                                          profilProvider: profilProvider,
+                                          word: word,
+                                          context: context),
+                                    );
+                                  });
                             },
                             child: Container(
                               width: 50,
@@ -154,7 +194,8 @@ class _ProfilTabState extends State<ProfilTab> {
                           Column(
                             children: [
                               Text(
-                                "5",
+                                profilProvider.profil.userParameters["hcp"]
+                                    .toString(),
                                 style: textTheme.titleSmall,
                               ),
                               Text(
@@ -260,7 +301,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                 word.country,
                                 style: textTheme.displayMedium,
                               ),
-                              ending: Text(profilProvider.profil.country!,
+                              ending: Text(
+                                  profilProvider.profil.getCountryName(),
                                   style: textTheme.displayMedium),
                               height: 56,
                             ),
@@ -312,6 +354,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                           Provider.of<AuthProvider>(context,
                                               listen: false);
                                       await authProvider.logOut();
+
+                                      profilProvider.resetProfil();
                                       profilProvider.onLoading(false);
                                       Future.delayed(
                                           const Duration(milliseconds: 700),
@@ -344,5 +388,41 @@ class _ProfilTabState extends State<ProfilTab> {
         ),
       );
     });
+  }
+
+  editImage(
+      {required ImageSource source,
+      required ProfilProvider profilProvider,
+      required AppLocalizations word,
+      required BuildContext context}) async {
+    final XFile? image = await _picker.pickImage(source: source);
+    if (image != null) {
+      final file = File(image.path);
+      int sizeInBytes = file.lengthSync();
+      double sizeInMb = sizeInBytes / (1024 * 1024);
+      if (sizeInMb > 10) {
+        if (context.mounted) {
+          showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                    text: word.fileTooLarge,
+                    dialogType: DialogType.error,
+                  ));
+        }
+        return;
+      }
+      var imageCropper = ImageCropper();
+      var croppedImage = await imageCropper.cropImage(
+          sourcePath: image.path, cropStyle: CropStyle.rectangle);
+      if (croppedImage != null) {
+        try {
+          await profilProvider.editProfilImage(croppedImage.path);
+        } catch (error) {
+          setState(() {
+            onEditError = true;
+          });
+        }
+      }
+    }
   }
 }
