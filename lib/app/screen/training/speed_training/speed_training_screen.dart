@@ -1,0 +1,67 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+
+class SpeedTrainingScreen extends StatelessWidget {
+  const SpeedTrainingScreen({super.key});
+
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Scaffold(
+        appBar: AppBar(
+          backgroundColor: Colors.transparent,
+          elevation: 0,
+          toolbarHeight: 55,
+          title: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 20),
+            child: Text(
+              word.programs,
+              style: textTheme.titleMedium,
+            ),
+          ),
+          leading: const Padding(
+            padding: EdgeInsets.all(8.0),
+            child: CustomBackButton(),
+          ),
+        ),
+        body: Padding(
+          padding: const EdgeInsets.only(bottom: 100),
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: GridView.builder(
+                itemCount: 10,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: 2,
+                    crossAxisSpacing: 10,
+                    mainAxisSpacing: 10,
+                    childAspectRatio: 5),
+                itemBuilder: (context, index) {
+                  return Stack(
+                    children: [
+                      ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: CustomCachedImage(
+                          imageUrl: "",
+                        ),
+                      ),
+                      Positioned.fill(
+                        child: Center(
+                          child: Text(
+                            "Putting",
+                            style: textTheme.displayMedium!.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      )
+                    ],
+                  );
+                }),
+          ),
+        ));
+  }
+}
