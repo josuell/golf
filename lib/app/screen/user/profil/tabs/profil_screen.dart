@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:ffi';
 import 'dart:io';
 
 import 'package:flutter/material.dart';
@@ -214,7 +215,10 @@ class _ProfilTabState extends State<ProfilTab> {
                             Column(
                               children: [
                                 Text(
-                                  profilProvider.profil.userParameters["hcp"]
+                                  (int.tryParse(profilProvider
+                                              .profil.userParameters["hcp"]
+                                              .toString()) ??
+                                          0)
                                       .toString(),
                                   style: textTheme.titleSmall,
                                 ),
