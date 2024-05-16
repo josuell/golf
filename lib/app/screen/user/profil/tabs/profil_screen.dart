@@ -75,8 +75,8 @@ class _ProfilTabState extends State<ProfilTab> {
           body: RefreshIndicator(
             color: Colors.white,
             backgroundColor: ColorsPallete.green60,
-            displacement: 60,
-            edgeOffset: 20,
+            displacement: 100,
+            edgeOffset: 50,
             onRefresh: () async {
               try {
                 await profilProvider.getProfil(context);
