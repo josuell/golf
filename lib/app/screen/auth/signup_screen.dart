@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/date_text_field.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/full_name_text_field.dart';

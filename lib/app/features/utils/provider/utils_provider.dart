@@ -110,8 +110,15 @@ class UtilsProvider with ChangeNotifier {
       try {
         await Future.wait([
           _service.downloadMedia(
-              backgroundUrl, backgroundfileName, backgroundSavePath),
-          _service.downloadMedia(logoUrl, logoFileName, logoSavePath),
+            backgroundUrl,
+            backgroundfileName,
+            backgroundSavePath,
+          ),
+          _service.downloadMedia(
+            logoUrl,
+            logoFileName,
+            logoSavePath,
+          ),
         ]);
         onBoardingParameter.setLocalPath(
           backgroundImagePath: backgroundSavePath,

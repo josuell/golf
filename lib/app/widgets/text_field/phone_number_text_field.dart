@@ -54,23 +54,15 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     for (var i = 0; i < CountryManager().countries.length; i++) {
       countries.add(CountryManager().countries.elementAt(i));
     }
-    for (var index = 0; index < 80; index++) {
-      list.add(LibPhonenumberTextFormatter(
-        country: countries[index],
-        phoneNumberFormat: PhoneNumberFormat.international,
-      ));
-    }
-    for (var i = 81; i < 91; i++) {
-      list.add(LibPhonenumberTextFormatter(
-        country: countries[i],
-        phoneNumberFormat: PhoneNumberFormat.international,
-      ));
-    }
-    for (var i = 93; i < 245; i++) {
-      list.add(LibPhonenumberTextFormatter(
-        country: countries[i],
-        phoneNumberFormat: PhoneNumberFormat.international,
-      ));
+    for (var index = 0; index < countries.length; index++) {
+      try {
+        list.add(LibPhonenumberTextFormatter(
+          country: countries[index],
+          phoneNumberFormat: PhoneNumberFormat.international,
+        ));
+      } catch (e) {
+        print("error");
+      }
     }
     return list;
   }
