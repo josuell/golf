@@ -7,6 +7,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
@@ -115,7 +116,10 @@ class _ProfilTabState extends State<ProfilTab> {
                         children: [
                           Stack(fit: StackFit.expand, children: [
                             CustomCachedImage(
-                                imageUrl: profilProvider.profil.imageUrl),
+                              imageUrl: profilProvider.profil.imageUrl,
+                              onErrorWidget: Image.asset(AppImageAssets.photo),
+                              defaultImageErrorPath: AppImageAssets.photo,
+                            ),
                             Container(
                               decoration: BoxDecoration(
                                   gradient: LinearGradient(

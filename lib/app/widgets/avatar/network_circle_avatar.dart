@@ -46,7 +46,7 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
           child: widget.imageUrl!.isNotEmpty
               ? CustomCachedImage(
                   imageUrl: widget.imageUrl!,
-                  defaultImageErrorPath: AppImageAssets.userDefaultAvatar,
+                  defaultImageErrorPath: AppImageAssets.photo,
                 )
               : Image.asset(
                   AppImageAssets.userDefaultAvatar,
