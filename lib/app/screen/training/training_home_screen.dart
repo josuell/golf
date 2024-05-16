@@ -1,6 +1,7 @@
 import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:inside_golf_mobile/app/features/onBoarding/provider/on_boarding_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
@@ -272,7 +273,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             canPop: false,
             child: QuestionScreen(
               questionModel: userProvider.questionModel!,
-              onCallback: () {
+              onCallback: () async {
+                await Provider.of<ProfilProvider>(context, listen: false)
+                    .getProfil(context);
                 successDialog(
                   word.userCreatedSuccess,
                   canPop: false,
