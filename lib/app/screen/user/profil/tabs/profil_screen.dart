@@ -73,6 +73,9 @@ class _ProfilTabState extends State<ProfilTab> {
         isLoading: profilProvider.isLoading || utilsProvider.isLoading,
         child: Scaffold(
           body: RefreshIndicator(
+            color: Colors.white,
+            backgroundColor: ColorsPallete.green60,
+            displacement: 60,
             onRefresh: () async {
               try {
                 await profilProvider.getProfil(context);
