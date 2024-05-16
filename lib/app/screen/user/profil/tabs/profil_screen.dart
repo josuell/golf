@@ -76,6 +76,7 @@ class _ProfilTabState extends State<ProfilTab> {
             color: Colors.white,
             backgroundColor: ColorsPallete.green60,
             displacement: 60,
+            edgeOffset: 20,
             onRefresh: () async {
               try {
                 await profilProvider.getProfil(context);
