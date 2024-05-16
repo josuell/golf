@@ -30,7 +30,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
           SizedBox(
             height: 177,
             child: Stack(
-              alignment: Alignment.center,
+              fit: StackFit.expand,
               children: [
                 const CustomCachedImage(imageUrl: ""),
                 Positioned.fill(
@@ -96,18 +96,30 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             coaches: ["url1", "url2"],
                           )),
                           verticalDivider(),
+                          const SizedBox(
+                            width: 8,
+                          ),
                           Text(
                             "Leçons : 5",
                             style: textTheme.displayLarge!.copyWith(
                               fontWeight: FontWeight.bold,
                             ),
                           ),
+                          const SizedBox(
+                            width: 8,
+                          ),
                           verticalDivider(),
+                          const SizedBox(
+                            width: 8,
+                          ),
                           SvgPicture.asset(
                             AppIconAssets.browserIcon,
                             height: 15,
                             width: 17,
                             fit: BoxFit.cover,
+                          ),
+                          const SizedBox(
+                            width: 8,
                           ),
                           Text(
                             "45 mins",
@@ -118,14 +130,28 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         ],
                       ),
                       Row(
+                        crossAxisAlignment: CrossAxisAlignment.end,
                         children: [
                           Text(word.realize, style: textTheme.displayLarge),
                           Expanded(
-                              child: LinearPercentIndicator(
-                            lineHeight: 15,
-                            barRadius: const Radius.circular(8),
-                            progressColor: ColorsPallete.orange60,
-                            fillColor: Colors.white,
+                              child: Column(
+                            mainAxisAlignment: MainAxisAlignment.end,
+                            children: [
+                              Text(
+                                "50%",
+                                style: textTheme.displayMedium!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: ColorsPallete.orange60,
+                                ),
+                              ),
+                              LinearPercentIndicator(
+                                lineHeight: 15,
+                                backgroundColor: Colors.white,
+                                percent: 0.5,
+                                barRadius: const Radius.circular(8),
+                                progressColor: ColorsPallete.orange60,
+                              )
+                            ],
                           )),
                           Text(word.realize2, style: textTheme.displayLarge),
                         ],
@@ -133,6 +159,14 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                     ],
                   ),
                 ),
+                Column(
+                  children: List.generate(
+                      10,
+                      (index) => Container(
+                          margin: const EdgeInsets.symmetric(vertical: 8),
+                          child: lessonContainer(
+                              textTheme: textTheme, word: word))),
+                )
               ],
             ),
           )
@@ -151,103 +185,130 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
 
   Widget lessonContainer(
       {required TextTheme textTheme, required AppLocalizations word}) {
-    return Row(
-      children: [
-        SizedBox(
-          width: 104,
-          height: 104,
-          child: Stack(
-            children: [
-              ClipRRect(
-                borderRadius: BorderRadius.circular(8),
-                child: const CustomCachedImage(
-                  imageUrl: "",
-                ),
-              ),
-              Positioned.fill(
-                child: Visibility(
-                  visible: true,
-                  child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: ColorsPallete.blue80.withOpacity(.6)),
-                    child: Center(
-                      child: SvgPicture.asset(AppIconAssets.lockIcon2),
-                    ),
+    return SizedBox(
+      height: 104,
+      child: Row(
+        children: [
+          SizedBox(
+            width: 104,
+            height: 104,
+            child: Stack(
+              children: [
+                ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: const CustomCachedImage(
+                    imageUrl: "",
                   ),
                 ),
-              )
-            ],
-          ),
-        ),
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Text(
-              "Compétences de l'étape 1",
-              style: textTheme.displayMedium!
-                  .copyWith(fontWeight: FontWeight.bold),
-              overflow: TextOverflow.clip,
-            ),
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                CheckboxListTile(
-                    title: Text(word.view),
-                    activeColor: ColorsPallete.green60,
-                    value: false,
-                    onChanged: null),
-                CheckboxListTile(
-                    title: Text(word.view),
-                    activeColor: ColorsPallete.green60,
-                    value: false,
-                    onChanged: null),
+                Positioned.fill(
+                  child: Visibility(
+                    visible: true,
+                    child: Container(
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(8),
+                          color: ColorsPallete.blue80.withOpacity(.6)),
+                      child: Center(
+                        child: SvgPicture.asset(AppIconAssets.lockIcon2),
+                      ),
+                    ),
+                  ),
+                )
               ],
             ),
-            Expanded(
-              child: Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: [
-                  GestureDetector(
-                    onTap: () {},
-                    child: Row(
-                      children: [
-                        const Icon(
-                          FontAwesomeIcons.plus,
-                          color: ColorsPallete.grey50,
-                          size: 12,
-                        ),
-                        Text(
-                          word.addToFavorites,
-                          style: textTheme.displayMedium!
-                              .copyWith(color: ColorsPallete.grey60),
-                        )
-                      ],
+          ),
+          Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  "Compétences de l'étape 1",
+                  style: textTheme.displayMedium!
+                      .copyWith(fontWeight: FontWeight.bold),
+                  overflow: TextOverflow.clip,
+                ),
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: [
+                    Expanded(
+                      child: CheckboxListTile(
+                          title: Text(
+                            word.view,
+                            style: textTheme.displaySmall,
+                          ),
+                          activeColor: ColorsPallete.green60,
+                          value: false,
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          onChanged: null),
                     ),
+                    Expanded(
+                      child: CheckboxListTile(
+                          title: Text(
+                            word.view,
+                            style: textTheme.displaySmall,
+                          ),
+                          activeColor: ColorsPallete.green60,
+                          value: false,
+                          contentPadding: EdgeInsets.zero,
+                          controlAffinity: ListTileControlAffinity.leading,
+                          onChanged: null),
+                    ),
+                  ],
+                ),
+                Expanded(
+                  child: Row(
+                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    children: [
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {},
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                FontAwesomeIcons.plus,
+                                color: ColorsPallete.grey50,
+                                size: 12,
+                              ),
+                              Text(
+                                word.addToFavorites,
+                                overflow: TextOverflow.clip,
+                                style: textTheme.displayMedium!
+                                    .copyWith(color: ColorsPallete.grey60),
+                              )
+                            ],
+                          ),
+                        ),
+                      ),
+                      Expanded(
+                        child: GestureDetector(
+                          onTap: () {},
+                          child: Row(
+                            crossAxisAlignment: CrossAxisAlignment.center,
+                            children: [
+                              const Icon(
+                                FontAwesomeIcons.star,
+                                color: ColorsPallete.yellow80,
+                                size: 12,
+                              ),
+                              Text(
+                                word.addToFavorites,
+                                overflow: TextOverflow.clip,
+                                style: textTheme.displayMedium!
+                                    .copyWith(color: ColorsPallete.grey60),
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
                   ),
-                  GestureDetector(
-                    onTap: () {},
-                    child: Row(
-                      children: [
-                        const Icon(
-                          FontAwesomeIcons.star,
-                          color: ColorsPallete.yellow80,
-                          size: 12,
-                        ),
-                        Text(
-                          word.addToFavorites,
-                          style: textTheme.displayMedium!
-                              .copyWith(color: ColorsPallete.grey60),
-                        )
-                      ],
-                    ),
-                  )
-                ],
-              ),
-            )
-          ],
-        )
-      ],
+                )
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 }
