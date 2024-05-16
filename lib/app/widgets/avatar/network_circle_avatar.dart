@@ -49,7 +49,7 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
                   defaultImageErrorPath: AppImageAssets.photo,
                 )
               : Image.asset(
-                  AppImageAssets.userDefaultAvatar,
+                  AppImageAssets.photo,
                   fit: BoxFit.cover,
                 )),
     );
