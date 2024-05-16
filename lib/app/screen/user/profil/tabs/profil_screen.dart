@@ -3,7 +3,6 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
@@ -93,6 +92,17 @@ class _ProfilTabState extends State<ProfilTab> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 16,
+                        top: 20,
+                        bottom: 16,
+                      ),
+                      child: Text(
+                        word.profil,
+                        style: textTheme.titleMedium,
+                      ),
+                    ),
                     SizedBox(
                       width: MediaQuery.of(context).size.width,
                       height: MediaQuery.of(context).size.height / 3,
@@ -112,16 +122,6 @@ class _ProfilTabState extends State<ProfilTab> {
                                   ])),
                             )
                           ]),
-                          Positioned(
-                              top: 0,
-                              child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 12),
-                                child: Text(
-                                  word.profil,
-                                  style: textTheme.titleMedium,
-                                ),
-                              )),
                           Positioned(
                             bottom: 0,
                             child: Padding(

@@ -69,7 +69,7 @@ class _CustomTabViewState extends State<CustomTabView>
 
   Widget tabBar({required TextTheme textTheme}) {
     return Container(
-      height: 49,
+      height: 52,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
@@ -92,7 +92,7 @@ class _CustomTabViewState extends State<CustomTabView>
         labelColor: ColorsPallete.green60,
         labelStyle:
             textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
-        tabAlignment: TabAlignment.center,
+        tabAlignment: TabAlignment.fill,
         tabs: widget.items
             .map((item) => Text(
                   item.text.toUpperCase(),

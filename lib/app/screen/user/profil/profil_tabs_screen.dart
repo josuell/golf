@@ -33,10 +33,18 @@ class _ProfilScreenState extends State<ProfilScreen> {
         });
       },
       items: [
-        TabItem(text: word.profilTabTitle, widget: const ProfilTab()),
-        TabItem(text: word.progressionTabTitle, widget: const ProgressionTab()),
         TabItem(
-            text: word.subscriptionTabTitle, widget: const SubscriptionScreen())
+          text: word.profilTabTitle,
+          widget: const ProfilTab(),
+        ),
+        TabItem(
+          text: word.progressionTabTitle,
+          widget: const ProgressionTab(),
+        ),
+        TabItem(
+          text: word.subscriptionTabTitle,
+          widget: const SubscriptionScreen(),
+        )
       ],
     ));
   }
