@@ -1,6 +1,5 @@
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -69,12 +68,21 @@ class _LoginScreenState extends State<LoginScreen> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(word.wantConnect, style: textTheme.titleSmall!),
+                          Text(
+                            word.wantConnect,
+                            style: textTheme.titleSmall!.copyWith(
+                              color: ColorsPallete.blue80,
+                            ),
+                          ),
                           const SizedBox(
                             height: 8,
                           ),
-                          Text(word.connectInstruction,
-                              style: textTheme.displayLarge!),
+                          Text(
+                            word.connectInstruction,
+                            style: textTheme.displayLarge!.copyWith(
+                              color: ColorsPallete.blue80,
+                            ),
+                          ),
                           loginForm(word, textTheme),
                           const SizedBox(
                             height: 20,

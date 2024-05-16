@@ -3,6 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
@@ -120,6 +121,7 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
                           word.welcome,
                           style: textTheme.titleSmall!.copyWith(
                             fontSize: 20,
+                            color: ColorsPallete.blue80,
                           ),
                         ),
                       ),

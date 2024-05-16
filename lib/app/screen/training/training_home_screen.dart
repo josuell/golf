@@ -277,6 +277,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   word.userCreatedSuccess,
                   canPop: false,
                   autoClosed: false,
+                  buttonText: word.discover,
                   onCallback: (ctx) {
                     Navigator.of(ctx).pop();
                     welcomeVideoDialog(userProvider);
@@ -305,6 +306,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     void Function(BuildContext ctx)? onCallback,
     bool canPop = true,
     bool autoClosed = true,
+    String? buttonText,
   }) {
     showDialog(
       context: context,
@@ -315,6 +317,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           child: MessageDialog(
             text: message,
             closeOnPrimaryClicked: autoClosed,
+            primaryButtonText: buttonText ?? "OK",
             dialogType: DialogType.success,
             primaryButtonAction: () => onCallback!(ctx),
           ),

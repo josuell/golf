@@ -136,7 +136,9 @@ class _CustomTextFieldState extends State<CustomTextField> {
           obscureText:
               widget.obscureText! ? passwordVisible : widget.obscureText!,
           enabled: widget.enableInput,
-          style: textTheme.displayMedium!,
+          style: textTheme.displayMedium!.copyWith(
+            color: ColorsPallete.blue80,
+          ),
           inputFormatters: widget.inputFormateurs ?? [],
           cursorColor: ColorsPallete.blue80,
           decoration: InputDecoration(

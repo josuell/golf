@@ -328,6 +328,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen>
                                   ),
                                 );
                               } catch (e) {
+                                setState(() {
+                                  isLoading = false;
+                                });
                                 if (e.toString() != "Exception") {
                                   errorDialog(authProvider.errorMessage);
                                 }
@@ -358,6 +361,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen>
                                     ),
                                   );
                                 } catch (e) {
+                                  setState(() {
+                                    isLoading = false;
+                                  });
                                   if (!e.toString().contains("canceled")) {
                                     errorDialog(authProvider.errorMessage);
                                   }

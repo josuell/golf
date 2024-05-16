@@ -82,13 +82,21 @@ class _SignupScreenState extends State<SignupScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(word.createMyAccount,
-                                style: textTheme.titleSmall!),
+                            Text(
+                              word.createMyAccount,
+                              style: textTheme.titleSmall!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
                             const SizedBox(
                               height: 8,
                             ),
-                            Text(word.createAccountInfo,
-                                style: textTheme.displayLarge!),
+                            Text(
+                              word.createAccountInfo,
+                              style: textTheme.displayLarge!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
                             signupForm(word, textTheme),
                             const SizedBox(
                               height: 20,
@@ -256,8 +264,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 Text(
                   word.passwordRequirement,
-                  style: textTheme.displaySmall!
-                      .copyWith(color: ColorsPallete.blue80),
+                  style: textTheme.displaySmall!.copyWith(
+                    color: ColorsPallete.blue80,
+                  ),
                 ),
                 const SizedBox(
                   height: 20,
