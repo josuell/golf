@@ -44,9 +44,9 @@
     "@or": {
         "description": "or"
     },
-    "createMyAccount": "Je créé mon compte",
+    "createMyAccount": "Je créer mon compte",
     "@createMyAccount": {
-        "description": "Je créé mon compte"
+        "description": "Je créer mon compte"
     },
     "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "@createAccountInfo": {
