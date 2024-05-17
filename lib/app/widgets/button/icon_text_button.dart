@@ -8,6 +8,10 @@ class IconTextButton extends StatelessWidget {
   final bool? isExpanded;
   final Widget icon;
   final void Function() onPressed;
+  final double? height;
+  final double? iconHeight;
+  final bool? isUpperCase;
+  final TextAlign? textAlign;
   const IconTextButton({
     super.key,
     required this.text,
@@ -16,12 +20,16 @@ class IconTextButton extends StatelessWidget {
     required this.onPressed,
     required this.icon,
     this.isExpanded = true,
+    this.height = 48,
+    this.iconHeight = 24,
+    this.isUpperCase = true,
+    this.textAlign = TextAlign.center,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
-      height: 48,
+      height: height ?? 48,
       width: double.maxFinite,
       child: ElevatedButton(
           onPressed: () => onPressed(),
@@ -45,14 +53,14 @@ class IconTextButton extends StatelessWidget {
         Padding(
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: SizedBox(
-            height: 24,
-            width: 24,
+            height: iconHeight ?? 24,
+            width: iconHeight ?? 24,
             child: icon,
           ),
         ),
         Text(
-          text.toUpperCase(),
-          textAlign: TextAlign.center,
+          isUpperCase! ? text.toUpperCase() : text,
+          textAlign: textAlign,
           style: Theme.of(context).textTheme.displayLarge!.copyWith(
                 fontWeight: FontWeight.bold,
                 color: foregroundColor,

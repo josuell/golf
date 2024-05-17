@@ -654,5 +654,9 @@
     "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
     "@fileTooLarge": {
         "description": "L'image ne doit pas dépasser 10 Mb"
+    },
+    "addToMyPlan":"Ajouter à mon plan",
+    "@addToMyPlan": {
+        "description": "Ajouter à mon plan"
     }
 }

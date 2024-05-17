@@ -1,6 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class TrainingSolution extends StatelessWidget {
@@ -34,11 +41,161 @@ class TrainingSolution extends StatelessWidget {
               height: 266,
               child: Stack(
                 fit: StackFit.expand,
-                children: [],
+                children: [
+                  const CustomCachedImage(imageUrl: ""),
+                  Positioned.fill(
+                      child: Center(
+                          child: IconButton(
+                    icon: const Icon(
+                      FontAwesomeIcons.play,
+                      size: 66,
+                      color: Colors.white,
+                    ),
+                    onPressed: () {},
+                  )))
+                ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                children: [
+                  Text(
+                    "titre customisable",
+                    style: textTheme.displayLarge!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ColorsPallete.blue80),
+                  ),
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Text(
+                    "Regarder les vidéos courtes pour régler un problèmes bien ciblé dans votre jeu.",
+                    style: textTheme.displayMedium,
+                  ),
+                  const SizedBox(
+                    height: 8,
+                  ),
+                  Column(
+                    children: List.generate(
+                        10,
+                        (index) => Container(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              child: correctionContainer(
+                                  word: word, textTheme: textTheme),
+                            )),
+                  )
+                ],
               ),
             )
           ],
         ),
+      ),
+    );
+  }
+
+  Widget correctionContainer(
+      {required AppLocalizations word,
+      required TextTheme textTheme,
+      bool canPlay = true}) {
+    return Container(
+      decoration: BoxDecoration(
+          color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
+      padding: const EdgeInsets.all(16),
+      child: Column(
+        children: [
+          Expanded(
+              child: Row(
+            children: [
+              SizedBox(
+                width: 104,
+                height: 104,
+                child: Stack(children: [
+                  ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: CustomCachedImage(
+                      imageUrl: "",
+                      onErrorWidget: Image.asset(AppImageAssets.correction),
+                    ),
+                  ),
+                  Positioned.fill(
+                      child: canPlay
+                          ? Container(
+                              decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(8),
+                                  color: ColorsPallete.blue80.withOpacity(.6)),
+                              child: Center(
+                                child:
+                                    SvgPicture.asset(AppIconAssets.lockIcon2),
+                              ),
+                            )
+                          : Center(
+                              child: IconButton(
+                                icon: const Icon(
+                                  FontAwesomeIcons.play,
+                                  size: 55,
+                                  color: Colors.white,
+                                ),
+                                onPressed: () {},
+                              ),
+                            )),
+                ]),
+              ),
+              Expanded(
+                child: Column(
+                  children: [
+                    Text(
+                      "correction titre",
+                      style: textTheme.displayLarge!.copyWith(
+                          fontWeight: FontWeight.bold, color: Colors.white),
+                    ),
+                    Column(
+                      children: List.generate(
+                          2,
+                          (index) => Text(
+                                "correction texte",
+                                style: textTheme.displaySmall!
+                                    .copyWith(color: Colors.white),
+                              )),
+                    )
+                  ],
+                ),
+              )
+            ],
+          )),
+          const SizedBox(
+            height: 10,
+          ),
+          Row(
+            children: [
+              IconTextButton(
+                icon: Image.asset(
+                  AppIconAssets.calendarIcon,
+                  fit: BoxFit.cover,
+                ),
+                isUpperCase: false,
+                height: 26,
+                isExpanded: true,
+                textAlign: TextAlign.start,
+                text: word.addToMyPlan,
+                onPressed: () {},
+              ),
+              const Spacer(),
+              IconTextButton(
+                icon: Image.asset(
+                  AppIconAssets.calendarIcon,
+                  fit: BoxFit.cover,
+                ),
+                isUpperCase: false,
+                height: 26,
+                isExpanded: true,
+                textAlign: TextAlign.start,
+                text: word.addToFavorites,
+                onPressed: () {},
+              )
+            ],
+          )
+        ],
       ),
     );
   }

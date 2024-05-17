@@ -157,5 +157,7 @@
     "choosePhoto":"Choisisser une photo",
     "fromGallery":"Depuis la gallerie",
     "fromCamera":"Prendre une photo",
-    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb"
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
+    "addToMyPlan":"Ajouter à mon plan"
+
 }

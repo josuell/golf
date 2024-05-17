@@ -449,11 +449,13 @@ class _ProfilTabState extends State<ProfilTab> {
       if (context.mounted) {
         var imageCropper = ImageCropper();
         var croppedImage = await imageCropper.cropImage(
-            sourcePath: image.path,
-            cropStyle: CropStyle.rectangle,
-            aspectRatio: CropAspectRatio(
-                ratioX: MediaQuery.of(context).size.width,
-                ratioY: MediaQuery.of(context).size.height / 3));
+          sourcePath: image.path,
+          cropStyle: CropStyle.rectangle,
+          aspectRatio: CropAspectRatio(
+              ratioX: MediaQuery.of(context).size.width,
+              ratioY: MediaQuery.of(context).size.height / 3),
+        );
+
         if (croppedImage != null) {
           try {
             await profilProvider.editProfilImage(croppedImage.path);
