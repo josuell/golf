@@ -37,8 +37,8 @@ class SpeedTrainingsScreen extends StatelessWidget {
                 itemCount: 10,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 5,
+                  mainAxisSpacing: 5,
                 ),
                 itemBuilder: (context, index) {
                   return GestureDetector(
@@ -49,12 +49,16 @@ class SpeedTrainingsScreen extends StatelessWidget {
                     child: SizedBox(
                       height: 214,
                       child: Stack(
+                        fit: StackFit.expand,
                         children: [
                           ClipRRect(
                             borderRadius: BorderRadius.circular(8),
                             child: CustomCachedImage(
                               imageUrl: "",
-                              onErrorWidget: Image.asset(AppImageAssets.photo2),
+                              onErrorWidget: Image.asset(
+                                AppImageAssets.photo2,
+                                fit: BoxFit.cover,
+                              ),
                             ),
                           ),
                           Positioned.fill(
