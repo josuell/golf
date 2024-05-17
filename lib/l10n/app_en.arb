@@ -44,13 +44,13 @@
     "@or": {
         "description": "or"
     },
-    "createMyAccount": "Je créer mon compte",
+    "createMyAccount": "Je crée mon compte",
     "@createMyAccount": {
-        "description": "Je créer mon compte"
+        "description": "Je crée mon compte"
     },
-    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
+    "createAccountInfo": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "@createAccountInfo": {
-        "description": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
+        "description": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
     },
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
