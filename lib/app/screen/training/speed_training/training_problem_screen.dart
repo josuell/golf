@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/training_solution_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -19,7 +20,7 @@ class TrainingProblemScreen extends StatelessWidget {
           title: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              word.programs,
+              "Quels sont vos problèmes",
               style: textTheme.titleMedium,
             ),
           ),
@@ -36,34 +37,42 @@ class TrainingProblemScreen extends StatelessWidget {
                 itemCount: 10,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: 10,
-                  mainAxisSpacing: 10,
+                  crossAxisSpacing: 5,
+                  mainAxisSpacing: 5,
                 ),
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
                       pushScreenWithNavBar(context, const TrainingSolution());
                     },
-                    child: Stack(
-                      children: [
-                        ClipRRect(
-                          borderRadius: BorderRadius.circular(8),
-                          child: const CustomCachedImage(
-                            imageUrl: "",
-                          ),
-                        ),
-                        Positioned.fill(
-                          child: Center(
-                            child: Text(
-                              "Putting",
-                              style: textTheme.displayMedium!.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: Colors.white,
+                    child: SizedBox(
+                      height: 214,
+                      child: Stack(
+                        fit: StackFit.expand,
+                        children: [
+                          ClipRRect(
+                            borderRadius: BorderRadius.circular(8),
+                            child: CustomCachedImage(
+                              imageUrl: "",
+                              onErrorWidget: Image.asset(
+                                AppImageAssets.photo2,
+                                fit: BoxFit.cover,
                               ),
                             ),
                           ),
-                        )
-                      ],
+                          Positioned.fill(
+                            child: Center(
+                              child: Text(
+                                "Putting",
+                                style: textTheme.displayMedium!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   );
                 }),

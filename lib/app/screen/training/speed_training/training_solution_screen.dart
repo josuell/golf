@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
@@ -21,7 +22,6 @@ class TrainingSolution extends StatelessWidget {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         elevation: 0,
-        toolbarHeight: 55,
         title: Padding(
           padding: const EdgeInsets.symmetric(horizontal: 20),
           child: Text(
@@ -59,6 +59,7 @@ class TrainingSolution extends StatelessWidget {
             Padding(
               padding: const EdgeInsets.all(16),
               child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
                     "titre customisable",
@@ -82,7 +83,10 @@ class TrainingSolution extends StatelessWidget {
                         (index) => Container(
                               margin: const EdgeInsets.symmetric(vertical: 8),
                               child: correctionContainer(
-                                  word: word, textTheme: textTheme),
+                                context: context,
+                                word: word,
+                                textTheme: textTheme,
+                              ),
                             )),
                   )
                 ],
@@ -97,25 +101,29 @@ class TrainingSolution extends StatelessWidget {
   Widget correctionContainer(
       {required AppLocalizations word,
       required TextTheme textTheme,
-      bool canPlay = true}) {
+      bool canPlay = true,
+      required BuildContext context}) {
     return Container(
+      width: double.maxFinite,
       decoration: BoxDecoration(
           color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
-          Expanded(
-              child: Row(
+          Row(
             children: [
               SizedBox(
                 width: 104,
                 height: 104,
-                child: Stack(children: [
+                child: Stack(fit: StackFit.expand, children: [
                   ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: CustomCachedImage(
                       imageUrl: "",
-                      onErrorWidget: Image.asset(AppImageAssets.correction),
+                      onErrorWidget: Image.asset(
+                        AppImageAssets.correction,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   ),
                   Positioned.fill(
@@ -141,57 +149,83 @@ class TrainingSolution extends StatelessWidget {
                             )),
                 ]),
               ),
+              const SizedBox(
+                width: 10,
+              ),
               Expanded(
-                child: Column(
-                  children: [
-                    Text(
-                      "correction titre",
-                      style: textTheme.displayLarge!.copyWith(
-                          fontWeight: FontWeight.bold, color: Colors.white),
-                    ),
-                    Column(
-                      children: List.generate(
-                          2,
-                          (index) => Text(
-                                "correction texte",
-                                style: textTheme.displaySmall!
-                                    .copyWith(color: Colors.white),
-                              )),
-                    )
-                  ],
+                child: Container(
+                  color: Colors.black,
+                  height: double.maxFinite,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "correction titre",
+                        style: textTheme.displayLarge!.copyWith(
+                            fontWeight: FontWeight.bold, color: Colors.white),
+                      ),
+                      Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        children: List.generate(
+                            2,
+                            (index) => Text(
+                                  "correction texte",
+                                  style: textTheme.displaySmall!
+                                      .copyWith(color: Colors.white),
+                                )),
+                      )
+                    ],
+                  ),
                 ),
               )
             ],
-          )),
+          ),
           const SizedBox(
             height: 10,
           ),
           Row(
             children: [
-              IconTextButton(
-                icon: Image.asset(
-                  AppIconAssets.calendarIcon,
-                  fit: BoxFit.cover,
+              Expanded(
+                child: IconTextButton(
+                  height: 26,
+                  backgroundColor: Colors.transparent,
+                  icon: Image.asset(
+                    AppIconAssets.calendarIcon,
+                    fit: BoxFit.cover,
+                    width: 12,
+                    height: 12,
+                  ),
+                  isUpperCase: false,
+                  isExpanded: false,
+                  textAlign: TextAlign.start,
+                  alignment: MainAxisAlignment.start,
+                  text: word.addToMyPlan,
+                  style: textTheme.displaySmall!.copyWith(
+                      fontSize: MediaQuery.sizeOf(context).width / 35),
+                  onPressed: () {},
+                  padding: EdgeInsets.zero,
                 ),
-                isUpperCase: false,
-                height: 26,
-                isExpanded: true,
-                textAlign: TextAlign.start,
-                text: word.addToMyPlan,
-                onPressed: () {},
               ),
-              const Spacer(),
-              IconTextButton(
-                icon: Image.asset(
-                  AppIconAssets.calendarIcon,
-                  fit: BoxFit.cover,
+              Expanded(
+                child: IconTextButton(
+                  height: 26,
+                  icon: const Icon(
+                    FontAwesomeIcons.star,
+                    color: ColorsPallete.yellow80,
+                    size: 12,
+                  ),
+                  padding: EdgeInsets.zero,
+                  isUpperCase: false,
+                  isExpanded: false,
+                  textAlign: TextAlign.start,
+                  alignment: MainAxisAlignment.end,
+                  text: word.addToFavorites,
+                  style: textTheme.displaySmall!.copyWith(
+                      fontSize: MediaQuery.sizeOf(context).width / 35),
+                  backgroundColor: Colors.transparent,
+                  onPressed: () {},
                 ),
-                isUpperCase: false,
-                height: 26,
-                isExpanded: true,
-                textAlign: TextAlign.start,
-                text: word.addToFavorites,
-                onPressed: () {},
               )
             ],
           )
