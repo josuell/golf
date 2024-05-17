@@ -14,6 +14,14 @@
       },
       "oauth_client": [
         {
+          "client_id": "769927311243-5s7auts2ulpma4csadldsr66s59mkut3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.idevshop.oppgolf",
+            "certificate_hash": "766f38db66d39fb47b2e516aea11ea5f95a5be1d"
+          }
+        },
+        {
           "client_id": "769927311243-6epj132sm9k06h68e0987s5bkntb8h2l.apps.googleusercontent.com",
           "client_type": 1,
           "android_info": {

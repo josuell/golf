@@ -152,7 +152,7 @@ class AuthProvider with ChangeNotifier {
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.emailExist;
+        errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
       } else if (e.response!.statusCode != 403) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
@@ -164,7 +164,9 @@ class AuthProvider with ChangeNotifier {
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      throw Exception("Dissmiss");
+      String error =
+          e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
+      throw Exception(error);
     } finally {
       onLoading(false);
     }
@@ -204,7 +206,7 @@ class AuthProvider with ChangeNotifier {
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.emailExist;
+        errorMessage = AppLocalizations.of(context)!.emailExistApple;
       } else if (e.response!.statusCode == 403) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;

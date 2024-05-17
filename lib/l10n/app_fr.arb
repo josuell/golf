@@ -35,6 +35,9 @@
     "userCreatedSuccess": "Votre compte a été créé avec succès",
     "badCredentialMessage": "Identifiant ou mot de passe erroné.\nVeuillez réessayer!",
     "emailExist": "L'Email que vous avez saisi a déjà été utilisé",
+    "emailExistFacebook": "L'Email est déjà utilisé.\nEssayé de connecter avec Google/Apple ou un Identifiant!",
+    "emailExistGoogle": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Apple ou un Identifiant!",
+    "emailExistApple": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Google ou un Identifiant!",
     "emailNotExist": "L'Email que vous avez saisie n'existe pas!",
     "emailSendedSuccess": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail",
     "userNotCreatedError": "Votre compte n'a pas été créé. Veuillez réessayer!",
@@ -149,5 +152,8 @@
     "choosePhoto":"Choisisser une photo",
     "fromGallery":"Depuis la gallerie",
     "fromCamera":"Prendre une photo",
-    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb"
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
+    "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
+    "reload" : "Relancer",
+    "exit" : "Quitter"
 }
