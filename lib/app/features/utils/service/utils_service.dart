@@ -23,7 +23,7 @@ class UtilsService {
       Dio dio = await _client.dio();
       final response = await dio
           .get(UtilsEndPoint.onBoarding)
-          .timeout(const Duration(seconds: 5));
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return HomePageParameter.fromJson(response.data);
     } on DioException catch (error) {
       throw Exception(error);
