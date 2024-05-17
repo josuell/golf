@@ -6,8 +6,10 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/provider/auth_provider.dart';
@@ -32,25 +34,40 @@ class _SplashScreenState extends State<SplashScreen> {
     UtilsProvider utilsProvider =
         Provider.of<UtilsProvider>(context, listen: false);
 
-    try {
-      await utilsProvider.onBoarding();
-      // ignore: empty_catches
-    } catch (error) {}
-    if (mounted) {
-      AuthProvider authProvider =
-          Provider.of<AuthProvider>(context, listen: false);
-      var value = await authProvider.hasToken();
-      if (!value) {
-        Navigator.pushAndRemoveUntil(
-          context,
-          MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-          (Route<dynamic> route) => false,
-        );
-      } else {
-        Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-        );
+    bool permissionAccepted = await utilsProvider.permissionAccess();
+    if (permissionAccepted) {
+      bool operationSucceed = await utilsProvider.onBoarding();
+      if (operationSucceed) {
+        if (mounted) {
+          AuthProvider authProvider =
+              Provider.of<AuthProvider>(context, listen: false);
+          var value = await authProvider.hasToken();
+          if (!value) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
+          }
+        }
       }
+    } else {
+      showDialog(
+          context: context,
+          builder: (_) {
+            return MessageDialog(
+              text:
+                  "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
+              primaryButtonAction: () {
+                openAppSettings();
+                loadAsync();
+              },
+            );
+          });
     }
   }
 

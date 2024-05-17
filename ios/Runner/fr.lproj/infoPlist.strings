@@ -1,0 +1,5 @@
+"NSPhotoLibraryUsageDescription"="Nous avons besoin d'acceder à votre gallery";
+"NSCameraUsageDescription"="Nous avons besoin d'acceder à votre gallery";
+"NSMicrophoneUsageDescription"="Nous avons besoin d'acceder à votre gallery";
+"NSPhotoLibraryAddUsageDescription"="We need to access to write in your photo library";
+"NSPhotoLibraryUsageDescription"="We need to access to read in your photo library";

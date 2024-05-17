@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -79,7 +78,9 @@ class _QuestionScreenState extends State<QuestionScreen>
               child: Text(
                 word.questionWithParams(questionIndex + 1),
                 textAlign: TextAlign.center,
-                style: textTheme.titleMedium,
+                style: textTheme.titleMedium!.copyWith(
+                  color: ColorsPallete.blue80,
+                ),
               ),
             ),
             content: SizedBox(

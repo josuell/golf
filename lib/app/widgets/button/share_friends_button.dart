@@ -23,76 +23,71 @@ class ShareWithFriendsButton extends StatelessWidget {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<UtilsProvider>(builder: (context, provider, child) {
-      return LoaderWrapper(
-        isLoading: provider.isLoading,
-        child: GestureDetector(
-          onTap: () async {
-            try {
-              var link = await provider.shareLink();
-              await Share.share(link);
-            } catch (error) {
-              if (context.mounted) {
-                showDialog(
-                  context: context,
-                  barrierDismissible: true,
-                  builder: (_) {
-                    return PopScope(
-                      canPop: true,
-                      child: MessageDialog(
-                        text: word.shareLinkError,
-                        dialogType: DialogType.error,
-                      ),
-                    );
-                  },
+    return GestureDetector(
+      onTap: () async {
+        try {
+          var link = await Provider.of<UtilsProvider>(context, listen: false)
+              .shareLink();
+          await Share.share(link);
+        } catch (error) {
+          if (context.mounted) {
+            showDialog(
+              context: context,
+              barrierDismissible: true,
+              builder: (_) {
+                return PopScope(
+                  canPop: true,
+                  child: MessageDialog(
+                    text: word.shareLinkError,
+                    dialogType: DialogType.error,
+                  ),
                 );
-              }
-            }
-          },
-          child: Container(
-            padding: const EdgeInsets.all(8),
-            height: 59,
-            decoration: BoxDecoration(
-                color: ColorsPallete.blue,
-                borderRadius: BorderRadius.circular(16)),
-            child: Row(
-              children: [
-                avatarsContainer(4),
-                Expanded(
-                  child: Row(
+              },
+            );
+          }
+        }
+      },
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        height: 59,
+        decoration: BoxDecoration(
+            color: ColorsPallete.blue, borderRadius: BorderRadius.circular(16)),
+        child: Row(
+          children: [
+            avatarsContainer(4),
+            Expanded(
+              child: Row(
+                children: [
+                  Container(
+                    height: double.maxFinite,
+                    width: 2,
+                    color: ColorsPallete.blue80,
+                  ),
+                  const Spacer(),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
-                      Container(
-                        height: double.maxFinite,
-                        width: 2,
-                        color: ColorsPallete.blue80,
+                      Text(
+                        word.inviteFriends,
+                        style: textTheme.titleSmall!.copyWith(fontSize: 18),
                       ),
-                      const Spacer(),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            word.inviteFriends,
-                            style: textTheme.titleSmall!.copyWith(fontSize: 18),
-                          ),
-                          Text(
-                            word.inviteFriends2,
-                            overflow: TextOverflow.clip,
-                            textAlign: TextAlign.center,
-                            style: textTheme.displaySmall,
-                          )
-                        ],
-                      ),
-                      const Spacer(),
+                      Text(
+                        word.inviteFriends2,
+                        overflow: TextOverflow.clip,
+                        textAlign: TextAlign.center,
+                        style: textTheme.displaySmall,
+                      )
                     ],
                   ),
-                ),
-              ],
+                  const Spacer(),
+                ],
+              ),
             ),
-          ),
+          ],
         ),
-      );
-    });
+      ),
+    );
   }
 
   Widget avatarsContainer(int totalItems) {

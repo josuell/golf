@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
+  final void Function(String countryCode) onCountryCodeChanged;
   final void Function(String value) onValueChanged;
   final void Function(bool hasError)? fieldValidatorStatus;
 
@@ -15,6 +16,7 @@ class PhoneNumberTextField extends StatefulWidget {
     super.key,
     required this.onValueChanged,
     this.fieldValidatorStatus,
+    required this.onCountryCodeChanged,
   });
 
   @override
@@ -52,23 +54,15 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
     for (var i = 0; i < CountryManager().countries.length; i++) {
       countries.add(CountryManager().countries.elementAt(i));
     }
-    for (var index = 0; index < 80; index++) {
-      list.add(LibPhonenumberTextFormatter(
-        country: countries[index],
-        phoneNumberFormat: PhoneNumberFormat.international,
-      ));
-    }
-    for (var i = 81; i < 91; i++) {
-      list.add(LibPhonenumberTextFormatter(
-        country: countries[i],
-        phoneNumberFormat: PhoneNumberFormat.international,
-      ));
-    }
-    for (var i = 93; i < 245; i++) {
-      list.add(LibPhonenumberTextFormatter(
-        country: countries[i],
-        phoneNumberFormat: PhoneNumberFormat.international,
-      ));
+    for (var index = 0; index < countries.length; index++) {
+      try {
+        list.add(LibPhonenumberTextFormatter(
+          country: countries[index],
+          phoneNumberFormat: PhoneNumberFormat.international,
+        ));
+      } catch (e) {
+        print("error");
+      }
     }
     return list;
   }
@@ -113,10 +107,12 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                         onChanged: (countryCode) {
                           setState(() {
                             dialCode = countryCode.dialCode!;
+                            isoCode = countryCode.code ?? "FR";
                           });
                           phonenumberTextFormatter(
                             nationalCode: countryCode.code,
                           );
+                          widget.onCountryCodeChanged(isoCode);
                         },
                         initialSelection: 'FR',
                         flagWidth: 35,

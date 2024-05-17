@@ -28,9 +28,10 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
 
   @override
   Widget build(BuildContext context) {
-    return CircleAvatar(
-      child: Container(
-        decoration: BoxDecoration(
+    return Container(
+      height: 40,
+      width: 40,
+      decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(200),
           border: Border.all(
             color: widget.borderColor != null
@@ -39,20 +40,18 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
                     ? ColorsPallete.green60
                     : ColorsPallete.grey60),
             width: 2,
-          ),
-        ),
-        child: ClipRRect(
-            borderRadius: BorderRadius.circular(200),
-            child: widget.imageUrl!.isNotEmpty
-                ? CustomCachedImage(
-                    imageUrl: widget.imageUrl!,
-                    defaultImageErrorPath: AppImageAssets.userDefaultAvatar,
-                  )
-                : Image.asset(
-                    AppImageAssets.userDefaultAvatar,
-                    fit: BoxFit.cover,
-                  )),
-      ),
+          )),
+      child: ClipRRect(
+          borderRadius: BorderRadius.circular(200),
+          child: widget.imageUrl!.isNotEmpty
+              ? CustomCachedImage(
+                  imageUrl: widget.imageUrl!,
+                  defaultImageErrorPath: AppImageAssets.photo,
+                )
+              : Image.asset(
+                  AppImageAssets.photo,
+                  fit: BoxFit.cover,
+                )),
     );
   }
 }

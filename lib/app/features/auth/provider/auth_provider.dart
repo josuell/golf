@@ -133,7 +133,6 @@ class AuthProvider with ChangeNotifier {
           'firstname': displayName['firstName'] ?? "",
           'lastname': displayName['lastName'] ?? '',
           'googleId': googleUser.id,
-          'imageUrl': googleUser.photoUrl ?? '',
         };
         String? fcmToken = await _pushNotificationToken();
         userParams.addAll({
@@ -148,12 +147,24 @@ class AuthProvider with ChangeNotifier {
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
       } else {
-        throw Exception(["dismiss"]);
+        throw Exception("Dissmiss");
       }
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExist;
+      } else if (e.response!.statusCode != 403) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(e);
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      throw Exception();
+      throw Exception("Dissmiss");
     } finally {
       onLoading(false);
     }
@@ -173,7 +184,9 @@ class AuthProvider with ChangeNotifier {
         "accessToken": credential.authorizationCode,
         "userIdentifier": credential.userIdentifier!,
       };
-      if ((credential.givenName != null) || (credential.familyName != null)) {
+      if ((credential.givenName != null) ||
+          (credential.familyName != null) ||
+          (credential.email != null)) {
         userParams.addAll({
           "firstname": credential.givenName!,
           "lastname": credential.familyName!,
@@ -188,11 +201,24 @@ class AuthProvider with ChangeNotifier {
       TokenModel response = await authService.appleSignInService(userParams);
       await saveToken(response.token, response.refreshToken);
       signinMethod = SigninMethod.apple;
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExist;
+      } else if (e.response!.statusCode == 403) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(e);
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      onLoading(false);
       throw Exception(e);
+    } finally {
+      onLoading(false);
     }
   }
 

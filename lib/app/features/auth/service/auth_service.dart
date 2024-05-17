@@ -25,29 +25,19 @@ class AuthService {
   }
 
   Future<TokenModel> googleSignInService(Map<String, dynamic> user) async {
-    try {
-      Response response = await api
-          .dio()
-          .then(
-              (methode) => methode.post(AuthEndPoint.googleSignin, data: user))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return TokenModel.fromJson(response.data);
-    } catch (e) {
-      throw Exception(e);
-    }
+    Response response = await api
+        .dio()
+        .then((methode) => methode.post(AuthEndPoint.googleSignin, data: user))
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    return TokenModel.fromJson(response.data);
   }
 
   Future<TokenModel> appleSignInService(Map<String, dynamic> user) async {
-    try {
-      Response response = await api
-          .dio()
-          .then(
-              (methode) => methode.post(AuthEndPoint.googleSignin, data: user))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return TokenModel.fromJson(response.data);
-    } catch (e) {
-      throw Exception(e);
-    }
+    Response response = await api
+        .dio()
+        .then((methode) => methode.post(AuthEndPoint.appleSignin, data: user))
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    return TokenModel.fromJson(response.data);
   }
 
   Future<dynamic> sendMailToResetPassword(Map<String, String> data) async {

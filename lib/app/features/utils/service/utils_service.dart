@@ -29,4 +29,17 @@ class UtilsService {
       throw Exception(error);
     }
   }
+
+  Future<String> downloadMedia(
+    String url,
+    String fileName,
+    String savePath,
+  ) async {
+    try {
+      await Dio().download(url, savePath);
+      return savePath;
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
 }

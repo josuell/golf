@@ -1,7 +1,6 @@
 import 'dart:async';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/date_text_field.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/full_name_text_field.dart';
@@ -34,6 +33,8 @@ class _SignupScreenState extends State<SignupScreen> {
   String phoneNumber = "";
   String password = "";
   String confirmPassword = "";
+  String country = "France";
+  String countryCode = "FR";
   TextEditingController confirmPasswordController = TextEditingController();
 
   bool emailFieldValidate = false;
@@ -81,13 +82,21 @@ class _SignupScreenState extends State<SignupScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Text(word.createMyAccount,
-                                style: textTheme.titleSmall!),
+                            Text(
+                              word.createMyAccount,
+                              style: textTheme.titleSmall!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
                             const SizedBox(
                               height: 8,
                             ),
-                            Text(word.createAccountInfo,
-                                style: textTheme.displayLarge!),
+                            Text(
+                              word.createAccountInfo,
+                              style: textTheme.displayLarge!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
                             signupForm(word, textTheme),
                             const SizedBox(
                               height: 20,
@@ -198,6 +207,11 @@ class _SignupScreenState extends State<SignupScreen> {
                       phoneNumber = value;
                     });
                   },
+                  onCountryCodeChanged: (value) {
+                    setState(() {
+                      countryCode = value;
+                    });
+                  },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
                       phoneNumberFieldValidate = hasError;
@@ -250,8 +264,9 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 Text(
                   word.passwordRequirement,
-                  style: textTheme.displaySmall!
-                      .copyWith(color: ColorsPallete.blue80),
+                  style: textTheme.displaySmall!.copyWith(
+                    color: ColorsPallete.blue80,
+                  ),
                 ),
                 const SizedBox(
                   height: 20,
@@ -323,6 +338,7 @@ class _SignupScreenState extends State<SignupScreen> {
         'lastname': name,
         'phone': phoneNumber.trim(),
         'birthdate': dateInput,
+        'countryCode': countryCode
       });
       // ignore: use_build_context_synchronously
       Navigator.of(context).pushReplacement(

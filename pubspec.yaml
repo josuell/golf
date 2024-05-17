@@ -71,6 +71,7 @@ dependencies:
   flutter_libphonenumber: any
   phone_numbers_parser: ^8.2.1
   image_cropper: ^5.0.1
+  device_info_plus: ^10.1.0
   
 dev_dependencies:
   flutter_test:

@@ -7,7 +7,7 @@ class ProfilModel {
   final String lastname;
   final String uuid;
   final String? phone;
-  final String imageUrl;
+  String imageUrl;
   final int? age;
   final String? country;
   final String? city;
@@ -28,7 +28,7 @@ class ProfilModel {
         city: json["city"] ?? "",
         subscription: json["subscription"] ?? "",
         createdAt: json["createdAt"],
-        userParameters: json["userParameters"]);
+        userParameters: json["userParameters"] ?? {"hcp": 1});
   }
 
   ProfilModel({

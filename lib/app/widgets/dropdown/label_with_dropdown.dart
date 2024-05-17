@@ -51,6 +51,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
               widget.labelText!,
               style: textTheme.displayMedium!.copyWith(
                 fontWeight: FontWeight.bold,
+                color: ColorsPallete.blue80,
               ),
             ),
           ),
@@ -73,6 +74,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                             textAlign: TextAlign.center,
                             style: textTheme.displayMedium!.copyWith(
                               fontWeight: FontWeight.bold,
+                              color: ColorsPallete.blue80,
                             ),
                           ),
                         ),

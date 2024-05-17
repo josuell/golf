@@ -44,9 +44,9 @@
     "@or": {
         "description": "or"
     },
-    "createMyAccount": "Je crée mon compte",
+    "createMyAccount": "Je créer mon compte",
     "@createMyAccount": {
-        "description": "Je crée mon compte"
+        "description": "Je créer mon compte"
     },
     "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "@createAccountInfo": {
@@ -89,9 +89,9 @@
     "@caseEmptyError": {
         "description": "Ce champ ne doit pas être vide!"
     },
-    "emailInvalid": "L'Email que vous avez saisir n'est pas valide!",
+    "emailInvalid": "L'Email que vous avez saisi n'est pas valide!",
     "@emailInvalid": {
-        "description": "L'Email que vous avez saisir n'est pas valide!"
+        "description": "L'Email que vous avez saisi n'est pas valide!"
     },
     "lowPasswordSecurity": "Mot de passe faible",
     "@lowPasswordSecurity": {
@@ -173,7 +173,7 @@
     "@passwordMatch": {
         "description": "Les mots de passe correspondent"
     },
-    "passwordRequirement" : "Votre mot de passe doit comprendre au  minimum 8 caractères, un majuscule, un caractère spécial et un chiffre. ",
+    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre. ",
     "@passwordRequirement": {
         "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
@@ -634,5 +634,25 @@
     "buyProgram":"Acheter ce programme",
     "@buyProgram":{
         "description":"Acheter ce programme"
+    },
+    "editProfileImageError":"Impossible de modifier votre photo de profil",
+    "@editProfileImageError": {
+        "description": "Impossible de modifier votre photo de profil"
+    },
+    "choosePhoto":"Choisisser une photo",
+    "@choosePhoto": {
+        "description": "Choisisser une photo"
+    },
+    "fromGallery":"Depuis la gallerie",
+    "@fromGallery": {
+        "description": "Depuis la gallerie"
+    },
+    "fromCamera":"Prendre une photo",
+    "@fromCamera": {
+        "description": "Prendre une photo"
+    },
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
+    "@fileTooLarge": {
+        "description": "L'image ne doit pas dépasser 10 Mb"
     }
 }
