@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/training_problem_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class SpeedTrainingScreen extends StatelessWidget {
   const SpeedTrainingScreen({super.key});
@@ -39,26 +41,32 @@ class SpeedTrainingScreen extends StatelessWidget {
                     mainAxisSpacing: 10,
                     childAspectRatio: 5),
                 itemBuilder: (context, index) {
-                  return Stack(
-                    children: [
-                      ClipRRect(
-                        borderRadius: BorderRadius.circular(8),
-                        child: CustomCachedImage(
-                          imageUrl: "",
-                        ),
-                      ),
-                      Positioned.fill(
-                        child: Center(
-                          child: Text(
-                            "Putting",
-                            style: textTheme.displayMedium!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
+                  return GestureDetector(
+                    onTap: () {
+                      pushScreenWithNavBar(
+                          context, const TrainingProblemScreen());
+                    },
+                    child: Stack(
+                      children: [
+                        ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: const CustomCachedImage(
+                            imageUrl: "",
                           ),
                         ),
-                      )
-                    ],
+                        Positioned.fill(
+                          child: Center(
+                            child: Text(
+                              "Putting",
+                              style: textTheme.displayMedium!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                color: Colors.white,
+                              ),
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
                   );
                 }),
           ),
