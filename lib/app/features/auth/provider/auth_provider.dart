@@ -133,7 +133,6 @@ class AuthProvider with ChangeNotifier {
           'firstname': displayName['firstName'] ?? "",
           'lastname': displayName['lastName'] ?? '',
           'googleId': googleUser.id,
-          'imageUrl': googleUser.photoUrl ?? '',
         };
         String? fcmToken = await _pushNotificationToken();
         userParams.addAll({
