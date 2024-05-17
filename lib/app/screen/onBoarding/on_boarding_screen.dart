@@ -29,8 +29,7 @@ class OnBoardingScreen extends StatefulWidget {
   State<OnBoardingScreen> createState() => _OnBoardingScreenState();
 }
 
-class _OnBoardingScreenState extends State<OnBoardingScreen>
-    with TickerProviderStateMixin {
+class _OnBoardingScreenState extends State<OnBoardingScreen> {
   int instructionIndex = 0;
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;

@@ -105,9 +105,9 @@
     "@wantConnect": {
         "description": "Je me connecte"
     },
-    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d'InsideGolf",
+    "connectInstruction": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf",
     "@connectInstruction": {
-        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d'InsideGolf"
+        "description": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf"
     },
     "firstName": "Prénom",
     "@firstName": {
