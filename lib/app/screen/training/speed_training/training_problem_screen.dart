@@ -16,7 +16,6 @@ class TrainingProblemScreen extends StatelessWidget {
         appBar: AppBar(
           backgroundColor: Colors.transparent,
           elevation: 0,
-          toolbarHeight: 55,
           title: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
@@ -36,10 +35,10 @@ class TrainingProblemScreen extends StatelessWidget {
             child: GridView.builder(
                 itemCount: 10,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                    crossAxisCount: 2,
-                    crossAxisSpacing: 10,
-                    mainAxisSpacing: 10,
-                    childAspectRatio: 5),
+                  crossAxisCount: 2,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
+                ),
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
