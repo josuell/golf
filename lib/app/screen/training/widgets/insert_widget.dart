@@ -18,12 +18,16 @@ class InsertWidget<T> extends StatelessWidget {
     return GestureDetector(
       onTap: onInsertPressed,
       child: Container(
-        width: double.maxFinite,
-        height: double.maxFinite,
         decoration: BoxDecoration(borderRadius: BorderRadius.circular(8)),
         child: Stack(
           fit: StackFit.expand,
-          children: [background, text],
+          children: [
+            ClipRRect(
+              borderRadius: BorderRadius.circular(8),
+              child: background,
+            ),
+            text
+          ],
         ),
       ),
     );
