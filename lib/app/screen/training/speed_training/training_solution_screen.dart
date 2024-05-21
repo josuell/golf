@@ -111,73 +111,71 @@ class TrainingSolution extends StatelessWidget {
       child: Column(
         children: [
           Row(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              SizedBox(
-                width: 104,
-                height: 104,
-                child: Stack(fit: StackFit.expand, children: [
-                  ClipRRect(
-                    borderRadius: BorderRadius.circular(8),
-                    child: CustomCachedImage(
-                      imageUrl: "",
-                      onErrorWidget: Image.asset(
-                        AppImageAssets.correction,
-                        fit: BoxFit.cover,
+              Center(
+                child: SizedBox(
+                  width: 104,
+                  height: 104,
+                  child: Stack(fit: StackFit.expand, children: [
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: CustomCachedImage(
+                        imageUrl: "",
+                        onErrorWidget: Image.asset(
+                          AppImageAssets.correction,
+                          fit: BoxFit.cover,
+                        ),
                       ),
                     ),
-                  ),
-                  Positioned.fill(
-                      child: canPlay
-                          ? Container(
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(8),
-                                  color: ColorsPallete.blue80.withOpacity(.6)),
-                              child: Center(
-                                child:
-                                    SvgPicture.asset(AppIconAssets.lockIcon2),
-                              ),
-                            )
-                          : Center(
-                              child: IconButton(
-                                icon: const Icon(
-                                  FontAwesomeIcons.play,
-                                  size: 55,
-                                  color: Colors.white,
+                    Positioned.fill(
+                        child: canPlay
+                            ? Container(
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(8),
+                                    color:
+                                        ColorsPallete.blue80.withOpacity(.6)),
+                                child: Center(
+                                  child:
+                                      SvgPicture.asset(AppIconAssets.lockIcon2),
                                 ),
-                                onPressed: () {},
-                              ),
-                            )),
-                ]),
+                              )
+                            : Center(
+                                child: IconButton(
+                                  icon: const Icon(
+                                    FontAwesomeIcons.play,
+                                    size: 55,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () {},
+                                ),
+                              )),
+                  ]),
+                ),
               ),
               const SizedBox(
                 width: 10,
               ),
-              Expanded(
-                child: Container(
-                  color: Colors.black,
-                  height: double.maxFinite,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "correction titre",
-                        style: textTheme.displayLarge!.copyWith(
-                            fontWeight: FontWeight.bold, color: Colors.white),
-                      ),
-                      Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        children: List.generate(
-                            2,
-                            (index) => Text(
-                                  "correction texte",
-                                  style: textTheme.displaySmall!
-                                      .copyWith(color: Colors.white),
-                                )),
-                      )
-                    ],
+              Column(
+                mainAxisAlignment: MainAxisAlignment.start,
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "correction titre",
+                    style: textTheme.displayLarge!.copyWith(
+                        fontWeight: FontWeight.bold, color: Colors.white),
                   ),
-                ),
+                  Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    children: List.generate(
+                        2,
+                        (index) => Text(
+                              "correction texte",
+                              style: textTheme.displaySmall!
+                                  .copyWith(color: Colors.white),
+                            )),
+                  )
+                ],
               )
             ],
           ),
