@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -15,37 +17,66 @@ class MorphotypesScreen extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            Row(
-              crossAxisAlignment: CrossAxisAlignment.center,
-              children: [
-                const CustomBackButton(),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 20),
-                  child: Text(
-                    word.programs,
-                    style: textTheme.titleMedium,
+            Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 16),
+              child: Row(
+                crossAxisAlignment: CrossAxisAlignment.center,
+                children: [
+                  const CustomBackButton(),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 20),
+                      child: Center(
+                        child: Text(
+                          overflow: TextOverflow.clip,
+                          word.morphotypes,
+                          style: textTheme.titleMedium,
+                        ),
+                      ),
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
             const SizedBox(
               height: 20,
             ),
-            SingleChildScrollView(
-              child: GridView.count(
-                crossAxisCount: 2,
-                mainAxisSpacing: 5,
-                crossAxisSpacing: 5,
-                children: List.generate(
-                    10,
-                    (index) => const InsertWidget(
-                        background: CustomCachedImage(
-                          imageUrl: "",
-                        ),
-                        text: Center(
-                          child: Text("morphotypes"),
-                        ),
-                        value: null)),
+            Expanded(
+              child: Padding(
+                padding: const EdgeInsets.all(16),
+                child: GridView.builder(
+                    itemCount: 10,
+                    gridDelegate:
+                        const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            mainAxisSpacing: 5,
+                            crossAxisSpacing: 5,
+                            childAspectRatio: 0.75),
+                    itemBuilder: (context, index) {
+                      return InsertWidget(
+                          background: CustomCachedImage(
+                            imageUrl: "",
+                            onErrorWidget: Image.asset(
+                              AppImageAssets.photo2,
+                              fit: BoxFit.cover,
+                            ),
+                          ),
+                          text: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: Center(
+                              child: Text(
+                                "morphotypes",
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.clip,
+                                style: textTheme.titleSmall!.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ),
+                          ),
+                          value: null);
+                    }),
               ),
             )
           ],
