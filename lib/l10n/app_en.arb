@@ -658,5 +658,33 @@
     "addToMyPlan":"Ajouter à mon plan",
     "@addToMyPlan": {
         "description": "Ajouter à mon plan"
+    },
+    "pro":"Professionnel",
+    "@pro": {
+        "description": "Professionnel"
+    },
+    "size":"Taille",
+    "@size": {
+        "description": "Taille"
+    },
+    "flexibility":"Souplesse",
+    "@flexibility": {
+        "description": "Souplesse"
+    },
+    "power":"Puissance",
+    "@power": {
+        "description": "Puissance"
+    },
+    "clubSpeed":"Vitesse club speed",
+    "@clubSpeed": {
+        "description": "Vitesse club speed"
+    },
+    "trajectoryTrend":"Tendance De Trajectoire",
+    "@trajectoryTrend": {
+        "description": "Tendance De Trajectoire"
+    },
+    "description":"Descriptif",
+    "@description": {
+        "description": "TaiDescriptiflle"
     }
 }

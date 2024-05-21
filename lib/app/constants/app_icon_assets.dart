@@ -21,4 +21,5 @@ class AppIconAssets {
   static String blueCalendarIcon = "$iconBasePath/calendar-icon-blue.svg";
   static String shareIcon = "$iconBasePath/share-icon.svg";
   static String browserIcon = "$iconBasePath/browser.svg";
+  static String starIcon = "$iconBasePath/star.svg";
 }

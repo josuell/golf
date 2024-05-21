@@ -158,6 +158,12 @@
     "fromGallery":"Depuis la gallerie",
     "fromCamera":"Prendre une photo",
     "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
-    "addToMyPlan":"Ajouter à mon plan"
-
+    "addToMyPlan":"Ajouter à mon plan",
+    "pro":"Professionnel",
+    "size":"Taille",
+    "flexibility":"Souplesse",
+    "power":"Puissance",
+    "clubSpeed":"Vitesse club speed",
+    "trajectoryTrend":"Tendance De Trajectoire",
+    "description":"Descriptif"
 }
