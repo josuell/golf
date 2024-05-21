@@ -1,10 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class MorphotypesScreen extends StatelessWidget {
   const MorphotypesScreen({super.key});
@@ -30,7 +31,7 @@ class MorphotypesScreen extends StatelessWidget {
                         child: Text(
                           overflow: TextOverflow.clip,
                           word.morphotypes,
-                          style: textTheme.titleMedium,
+                          style: textTheme.titleSmall,
                         ),
                       ),
                     ),
@@ -75,6 +76,10 @@ class MorphotypesScreen extends StatelessWidget {
                               ),
                             ),
                           ),
+                          onInsertPressed: () {
+                            pushScreenWithNavBar(
+                                context, const MorphotypesCategories());
+                          },
                           value: null);
                     }),
               ),
