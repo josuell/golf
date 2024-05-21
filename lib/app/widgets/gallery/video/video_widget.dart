@@ -61,6 +61,7 @@ class _VideoWidgetState extends State<VideoWidget> {
           controller: _controller,
           matchVideoAspectRatioToFrame: true,
           matchFrameAspectRatioToVideo: true,
+          alwaysShowProgressBar: false,
         ),
         Positioned.fill(
             child: Visibility(

@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -41,19 +42,7 @@ class _ProgramInfoScreenState extends State<ProgramInfoScreen> {
                           alignment: Alignment.center,
                           // fit: StackFit.expand,
                           children: [
-                            Image.asset(
-                              AppImageAssets.photo2,
-                              fit: BoxFit.cover,
-                              height: double.maxFinite,
-                              width: double.maxFinite,
-                            ),
-                            IconButton(
-                                onPressed: () {},
-                                icon: const Icon(
-                                  FontAwesomeIcons.play,
-                                  color: Colors.white,
-                                  size: 77,
-                                )),
+                            const VideoWidget(videoId: ""),
                             Positioned(
                                 top: 0,
                                 child: Container(
