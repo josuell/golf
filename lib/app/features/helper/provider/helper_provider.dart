@@ -7,12 +7,15 @@ import 'package:inside_golf_mobile/app/features/utils/service/utils_service.dart
 import 'package:inside_golf_mobile/app/models/utils/home_page_parameter.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class UtilsProvider with ChangeNotifier {
   final UtilsService _service = UtilsService();
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
+  PersistentTabController? controller;
+  TabController? tabController;
   HomePageParameter onBoardingParameter = HomePageParameter(
     description: [],
     imageUrl: "",
@@ -130,6 +133,13 @@ class UtilsProvider with ChangeNotifier {
         );
         throw Exception(e);
       }
+    }
+  }
+
+  jumpToTab(int index) {
+    if (tabController != null) {
+      tabController!.index = index;
+      notifyListeners();
     }
   }
 }

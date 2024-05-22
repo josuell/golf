@@ -27,16 +27,28 @@
             <key>CFBundleTypeRole</key>
             <string>Editor</string>
             <key>CFBundleURLName</key>
-            <string>spin360.madiapps.com</string>
+            <string>preprod.in-sidegolf.com</string>
             <key>CFBundleURLSchemes</key>
             <array>
                 <string>com.googleusercontent.apps.769927311243-a8co14r7cliua21372aoa4def5d1vj8h</string>
                 <string>https</string>
+				<string>fb786147340288996</string>
             </array>
         </dict>
     </array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
+	<key>FacebookAppID</key>
+	<string>786147340288996</string>
+	<key>FacebookClientToken</key>
+	<string>8f79499428f501cc580dc500f7759435</string>
+	<key>FacebookDisplayName</key>
+	<string>Inside Golf</string>
+	<key>LSApplicationQueriesSchemes</key>
+	<array>
+		<string>fbapi</string>
+		<string>fb-messenger-share-api</string>
+	</array>
 
 	<key>CADisableMinimumFrameDurationOnPhone</key>
 	<true/>

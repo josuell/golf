@@ -615,6 +615,38 @@
     "@errorOnLoadingProfile":{
         "description":"Impossible de charger les informations vous concernant"
     },
+    "realize":"J'ai réalisé",
+    "@realize":{
+        "description":"J'ai réalisé"
+    },
+    "realize2":"de la formation",
+    "@realize2":{
+        "description":"de la formation"
+    },
+    "addToFavorites":"Ajouter aux favoris",
+    "@addToFavorites":{
+        "description":"Ajouter aux favoris"
+    },
+    "view":"Vu",
+    "@view":{
+        "description":"Vu"
+    },
+    "acquired":"Acquis",
+    "@acquired":{
+        "description":"Acquis"
+    },
+    "form":"Fiche",
+    "@form":{
+        "description":"Fiche"
+    },
+    "viewFullProgram":"Voir le plan complet",
+    "@viewFullProgram":{
+        "description":"Voir le plan complet"
+    },
+    "buyProgram":"Acheter ce programme",
+    "@buyProgram":{
+        "description":"Acheter ce programme"
+    },
     "editProfileImageError":"Impossible de modifier votre photo de profil",
     "@editProfileImageError": {
         "description": "Impossible de modifier votre photo de profil"
@@ -646,5 +678,45 @@
     "exit" : "Quitter",
     "@exit": {
         "description": "Quitter"
+    },
+    "addToMyPlan":"Ajouter à mon plan",
+    "@addToMyPlan": {
+        "description": "Ajouter à mon plan"
+    },
+    "pro":"Professionnel",
+    "@pro": {
+        "description": "Professionnel"
+    },
+    "size":"Taille",
+    "@size": {
+        "description": "Taille"
+    },
+    "flexibility":"Souplesse",
+    "@flexibility": {
+        "description": "Souplesse"
+    },
+    "power":"Puissance",
+    "@power": {
+        "description": "Puissance"
+    },
+    "clubSpeed":"Vitesse club speed",
+    "@clubSpeed": {
+        "description": "Vitesse club speed"
+    },
+    "trajectoryTrend":"Tendance De Trajectoire",
+    "@trajectoryTrend": {
+        "description": "Tendance De Trajectoire"
+    },
+    "description":"Descriptif",
+    "@description": {
+        "description": "Descriptif"
+    },
+    "buyFormation":"Acheter la formation",
+    "@buyFormation": {
+        "description": "Acheter la formation"
+    },
+    "toSubscribe":"S'abonner",
+    "@toSubscribe": {
+        "description": "S'abonner"
     }
 }

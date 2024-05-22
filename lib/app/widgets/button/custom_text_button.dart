@@ -34,11 +34,11 @@ class CustomTextButton extends StatelessWidget {
         ),
         child: Text(
           text.toUpperCase(),
-          style: textStyle ??
-              Theme.of(context).textTheme.displayLarge!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: foregroundColor,
-                  ),
+          style:
+              (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+            fontWeight: FontWeight.bold,
+            color: foregroundColor,
+          ),
         ),
       ),
     );
