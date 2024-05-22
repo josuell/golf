@@ -5,7 +5,6 @@ import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_training_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';

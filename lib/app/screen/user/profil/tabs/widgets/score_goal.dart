@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/custom_tooltip.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/circle_text_tag.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class ScoringGoal extends StatefulWidget {

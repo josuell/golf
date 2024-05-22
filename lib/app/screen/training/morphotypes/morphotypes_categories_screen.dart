@@ -4,7 +4,6 @@ import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_c
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
-import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class MorphotypesCategories extends StatelessWidget {
@@ -12,7 +11,6 @@ class MorphotypesCategories extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       body: SafeArea(
