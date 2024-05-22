@@ -124,7 +124,12 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          leading!,
+                          Container(
+                            constraints: BoxConstraints(
+                                maxWidth: MediaQuery.sizeOf(context).width / 2,
+                                maxHeight: 140),
+                            child: leading!,
+                          ),
                           Expanded(
                             child: Container(
                               margin: const EdgeInsets.only(left: 24),

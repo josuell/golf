@@ -15,6 +15,7 @@ class UtilsProvider with ChangeNotifier {
   bool isLoading = false;
   bool isConnectedToInternet = true;
   PersistentTabController? controller;
+  TabController? tabController;
   HomePageParameter onBoardingParameter = HomePageParameter(
     description: [],
     imageUrl: "",
@@ -129,6 +130,13 @@ class UtilsProvider with ChangeNotifier {
       } catch (e) {
         throw Exception(e);
       }
+    }
+  }
+
+  jumpToTab(int index) {
+    if (tabController != null) {
+      tabController!.index = index;
+      notifyListeners();
     }
   }
 }
