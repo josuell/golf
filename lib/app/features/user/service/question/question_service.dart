@@ -27,10 +27,12 @@ class QuestionService {
           .then((methode) =>
               methode.post(QuestionEndPoint.postQuestion, data: data))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return FormatStringUtils.parseVimeoUrlToID(
-        response.data!["returnVideoUrl"],
-      );
-    } on DioException catch (error, stacktrace) {
+      return response.data!["returnVideoUrl"] != null
+          ? FormatStringUtils.parseVimeoUrlToID(
+              response.data!["returnVideoUrl"],
+            )
+          : "";
+    } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
   }
