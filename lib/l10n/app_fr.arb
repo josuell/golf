@@ -165,5 +165,7 @@
     "power":"Puissance",
     "clubSpeed":"Vitesse club speed",
     "trajectoryTrend":"Tendance De Trajectoire",
-    "description":"Descriptif"
+    "description":"Descriptif",
+    "buyFormation":"Acheter la formation",
+    "toSubscribe":"S'abonner"
 }

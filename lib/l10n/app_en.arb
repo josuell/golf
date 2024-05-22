@@ -685,6 +685,14 @@
     },
     "description":"Descriptif",
     "@description": {
-        "description": "TaiDescriptiflle"
+        "description": "Descriptif"
+    },
+    "buyFormation":"Acheter la formation",
+    "@buyFormation": {
+        "description": "Acheter la formation"
+    },
+    "toSubscribe":"S'abonner",
+    "@toSubscribe": {
+        "description": "S'abonner"
     }
 }
