@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
@@ -248,12 +249,14 @@ class _CompleteProgramState extends State<CompleteProgram> {
                             Provider.of<UtilsProvider>(context, listen: false)
                                 .controller;
                         if (tabController != null) {
-                          tabController.jumpToTab(4);
+                          tabController
+                              .jumpToTab(MainBottomTabbarConstants.profil);
                           pushReplacementWithNavBar(
                               context,
                               MaterialPageRoute(
                                   builder: (_) => const ProfilScreen(
-                                        tabIndex: 2,
+                                        tabIndex:
+                                            ProfilTabbarConstants.subscribe,
                                       )));
                         }
                       })
