@@ -1,17 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FourthQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> gameSectorImprovement;
   final Map<String, dynamic> gameSectorImprovementValue;
+  final String? videoID;
   const FourthQuestionForm({
     super.key,
     required this.question,
     required this.gameSectorImprovement,
     required this.gameSectorImprovementValue,
+    this.videoID = "",
   });
 
   @override
@@ -19,26 +23,58 @@ class FourthQuestionForm extends StatefulWidget {
 }
 
 class _FourthQuestionFormState extends State<FourthQuestionForm> {
-  Map<String, int> selectionIndexes = {};
+  late final PodPlayerController _controller;
+  String vimeoAccessToken = "";
+  final Map<String, String> headers = {};
 
-  void initGameSelector() {
-    for (var i = 0; i < widget.gameSectorImprovement.length; i++) {
-      selectionIndexes.addAll({(i + 1).toString(): 1});
-    }
+  Map<String, String> initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+    return headers;
   }
 
   @override
   void initState() {
-    super.initState();
-    initGameSelector();
+    initVimeoHeadersAutorization();
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+          widget.videoID!,
+          httpHeaders: headers,
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,
@@ -52,10 +88,9 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: selectionIndexes.length,
+            itemCount: userProvider.gameSectorResponse.length,
             itemBuilder: (context, sectorIndex) {
-              int index =
-                  int.parse(selectionIndexes.keys.elementAt(sectorIndex));
+              print(sectorIndex);
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(
@@ -65,21 +100,14 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
                           .elementAt(valueIndex)),
                   labelText: widget.gameSectorImprovement.values
                       .elementAt(sectorIndex),
-                  selectedValue: userProvider.gameSectorResponse.isNotEmpty
-                      ? widget.gameSectorImprovementValue[
-                          (userProvider.gameSectorResponse[index.toString()])
-                              .toString()]
-                      : null,
-                  onChange: (dropIndex, value) {
-                    setState(() {
-                      if (userProvider.gameSectorResponse.isNotEmpty) {
-                        selectionIndexes.clear();
-                        selectionIndexes
-                            .addAll(userProvider.gameSectorResponse);
-                      }
-                      selectionIndexes[index.toString()] = (dropIndex + 1);
-                    });
-                    userProvider.setGameSectorResponse(selectionIndexes);
+                  labelIndex: sectorIndex,
+                  selectedValue: widget.gameSectorImprovementValue.values
+                      .elementAt((userProvider.gameSectorResponse.values
+                              .elementAt(sectorIndex)) -
+                          1),
+                  onChange: (dropIndex, labelIndex) {
+                    userProvider.setGameSectorResponse(
+                        labelIndex, (dropIndex + 1));
                   },
                 ),
               );

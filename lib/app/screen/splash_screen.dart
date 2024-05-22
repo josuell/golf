@@ -1,8 +1,17 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/screen/auth/on_boarding_screen.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/utils/provider/utils_provider.dart';
+import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
 import '../features/auth/provider/auth_provider.dart';
@@ -15,43 +24,140 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  bool hasError = false;
+  bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
-    AuthProvider authProvider =
-        Provider.of<AuthProvider>(context, listen: false);
-    authProvider.hasToken().then((value) {
-      if (!value) {
-        Timer(const Duration(seconds: 3), () {
-          Navigator.pushAndRemoveUntil(
-            context,
-            MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-            (Route<dynamic> route) => false,
-          );
-        });
-      }
-      Timer(const Duration(seconds: 3), () {
-        Navigator.of(context).pushReplacement(
-            MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
-      });
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await loadAsync();
     });
   }
 
-  void navigateToHome() {
-    Timer(const Duration(seconds: 3), () {
-      Navigator.of(context).pushReplacement(
-          MaterialPageRoute(builder: (_) => const NavbarMainScreen()));
-    });
+  Future<void> loadAsync() async {
+    UtilsProvider utilsProvider =
+        Provider.of<UtilsProvider>(context, listen: false);
+
+    AuthProvider authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
+    bool hasToken = await authProvider.hasToken();
+
+    bool permissionAccepted = await utilsProvider.permissionAccess();
+    if (permissionAccepted) {
+      try {
+        await utilsProvider.onBoarding();
+        if (mounted) {
+          if (!hasToken) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
+          }
+        }
+      } catch (e) {
+        // setState(() {
+        //   hasError = true;
+        // });
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.unexpectedError),
+              backgroundColor: ColorsPallete.red70,
+            ),
+          );
+          if (!hasToken) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
+          }
+        }
+        throw Exception(e);
+      }
+    } else {
+      showDialog(
+          context: context,
+          builder: (_) {
+            return MessageDialog(
+              text: AppLocalizations.of(context)!.permissionsSettingsMessage,
+              primaryButtonAction: () {
+                openAppSettings();
+                loadAsync();
+              },
+            );
+          });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return const SafeArea(
-      child: Scaffold(
-        extendBodyBehindAppBar: true,
-        body: Center(
-            // child: Image(image: AssetImage('assets/images/logo2.png'), fit: BoxFit.cover,),
+    if (hasError) {
+      Future.delayed(const Duration(seconds: 2), () {
+        setState(() {
+          hasError = false;
+          isLoading = false;
+        });
+        showDialog(
+            context: context,
+            builder: (_) {
+              return MessageDialog(
+                text: AppLocalizations.of(context)!.unexpectedError,
+                dialogType: DialogType.error,
+                primaryButtonText: AppLocalizations.of(context)!.reload,
+                primaryButtonColor: ColorsPallete.blue80,
+                primaryButtonAction: () {
+                  setState(() {
+                    isLoading = true;
+                  });
+                  loadAsync();
+                },
+                secondaryButtonText: AppLocalizations.of(context)!.exit,
+                secondaryButtonAction: () {
+                  exit(0);
+                },
+              );
+            });
+      });
+    }
+    return Scaffold(
+      body: SizedBox(
+        width: MediaQuery.of(context).size.width,
+        height: MediaQuery.of(context).size.height,
+        child: Stack(
+          alignment: Alignment.center,
+          children: [
+            Positioned(
+              child: SizedBox(
+                width: 147,
+                height: 147,
+                child: Image(
+                  image: AssetImage(AppImageAssets.logo2),
+                  fit: BoxFit.cover,
+                ),
+              ),
             ),
+            Visibility(
+              visible: isLoading,
+              child: const Positioned(
+                bottom: 100,
+                child: Loader(
+                  color: ColorsPallete.blue80,
+                ),
+              ),
+            ),
+          ],
+        ),
       ),
     );
   }

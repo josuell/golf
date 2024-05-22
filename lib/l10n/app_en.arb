@@ -1,8 +1,8 @@
 {   
     "@@locale": "en",
-    "welcome": "Welcome",
+    "welcome": "Bienvenue dans InsideGolf !",
     "@welcome": {
-        "description": "Welcome"
+        "description": "Bienvenue dans InsideGolf !"
     },
     "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
     "@onBoardingMotivation": {
@@ -15,6 +15,10 @@
     "connect": "Se connecter",
     "@connect": {
         "description": "Se connecter"
+    },
+    "noInternet": "Vous êtes hors ligne!\nVerifier votre connexion internet!",
+    "@noInternet": {
+        "description": "Hors ligne!\nVerifier votre connexion internet!"
     },
     "createAccount": "Créer un compte",
     "@createAccount": {
@@ -44,9 +48,9 @@
     "@createMyAccount": {
         "description": "Je crée mon compte"
     },
-    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf",
+    "createAccountInfo": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "@createAccountInfo": {
-        "description": "Créé votre compte pour accéder à toutes les fonctionalités d’InsideGolf."
+        "description": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
     },
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
@@ -85,25 +89,25 @@
     "@caseEmptyError": {
         "description": "Ce champ ne doit pas être vide!"
     },
-    "emailInvalid": "Email Invalid!",
+    "emailInvalid": "L'Email que vous avez saisi n'est pas valide!",
     "@emailInvalid": {
-        "description": "Email Invalid!"
+        "description": "L'Email que vous avez saisi n'est pas valide!"
     },
     "lowPasswordSecurity": "Mot de passe faible",
     "@lowPasswordSecurity": {
         "description": "Mot de passe faible"
     },
-    "cancel": "Cancel",
+    "cancel": "Annuler",
     "@cancel": {
-        "description": "Cancel"
+        "description": "Annuler"
     },
     "wantConnect": "Je me connecte",
     "@wantConnect": {
         "description": "Je me connecte"
     },
-    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf",
+    "connectInstruction": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf",
     "@connectInstruction": {
-        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d’InsideGolf"
+        "description": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf"
     },
     "firstName": "Prénom",
     "@firstName": {
@@ -129,17 +133,41 @@
     "@userCreatedSuccess": {
         "description": "Votre compte a été créé avec succès"
     },
-    "emailExist": "L'Email que vous avez entrer est déjà utilisé!",
+    "badCredentialMessage": "Identifiant ou mot de passe erroné.\nVeuillez réessayer!",
+    "@badCredentialMessage": {
+        "description": "Identifiant ou Mot de passe erroné. Veuillez réessayer!"
+    },
+    "emailExist": "L'Email que vous avez saisi a déjà été utilisé",
     "@emailExist": {
-        "description": "L'Email que vous avez entrer est déjà utilisé!"
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
     },
-    "userNotCreatedError": "Votre compte n'a pas été créer. Veuillez reessayer!",
+    "emailExistFacebook": "L'Email est déjà utilisé.\nEssayé de connecter avec Google/Apple ou un Identifiant!",
+    "@emailExistFacebook": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistGoogle": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Apple ou un Identifiant!",
+    "@emailExistGoogle": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistApple": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Google ou un Identifiant!",
+    "@emailExistApple": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailNotExist": "L'Email que vous avez saisie n'existe pas!",
+    "@emailNotExist": {
+        "description": "L'Email que vous avez saisie n'existe pas!"
+    },
+    "emailSendedSuccess": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail",
+    "@emailSendedSuccess": {
+        "description": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail"
+    },
+    "userNotCreatedError": "Votre compte n'a pas été créé. Veuillez réessayer!",
     "@userNotCreatedError": {
-        "description": "Votre compte n'a pas été créer. Veuillez reessayer!"
+        "description": "Votre compte n'a pas été créé. Veuillez réessayer!"
     },
-    "unexpectedError": "Une erreur est survenue!",
+    "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement!",
     "@unexpectedError": {
-        "description": "Une erreur est survenue!"
+        "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
     },
     "discover": "Je découvre",
     "@discover": {
@@ -149,15 +177,15 @@
     "@passwordEmailSended": {
         "description": "Votre mot de passe a été envoyé par email"
     },
-    "passwordNotMatch": "Les mots de passe ne corréspondent pas",
+    "passwordNotMatch": "Les mots de passe ne correspondent pas",
     "@passwordNotMatch": {
-        "description": "Les mots de passe ne corréspondent pas"
+        "description": "Les mots de passe ne correspondent pas"
     },
-    "passwordMatch": "Les mots de passe se corréspondent",
+    "passwordMatch": "Les mots de passe correspondent",
     "@passwordMatch": {
-        "description": "Les mots de passe se corréspondent"
+        "description": "Les mots de passe correspondent"
     },
-    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre. ",
     "@passwordRequirement": {
         "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
@@ -177,9 +205,13 @@
     "@createYourNewPassword": {
         "description": "Créer votre nouveau mot de passe"
     },
-    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au ",
     "@createYourNewPasswordInstruction": {
-        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au "
+    },
+    "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@newPasswordInstruction": {
+        "description": "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
     },
     "renterYourPassword": "Rentrez votre nouveau mot de passe",
     "@renterYourPassword": {
@@ -189,6 +221,14 @@
     "@confirmNewPassword": {
         "description": "Confirmer votre nouveau mot de passe"
     },
+    "resetNewPasswordSuccess": "Votre mot de passe a été changé avec succès!",
+    "@resetNewPasswordSuccess": {
+        "description": "Votre mot de passe a été changé avec succès!"
+    },
+    "linkExpired": "Le temps de validation du lien a expiré.\nVeuillez refaire une requête pour génerer un nouveau lien",
+    "@linkExpired": {
+        "description": "Le temps de validation du lien a expiré.\nVeuillez refaire une requête pour génerer un nouveau lien"
+    },
     "askMeLater": "Me demander plus tard",
     "@askMeLater": {
         "description": "Me demander plus tard"
@@ -196,6 +236,10 @@
     "validate": "Valider",
     "@validate": {
         "description": "Valider"
+    },
+    "question1Index" : "Quel est votre index ?",
+    "@question1Index": {
+        "description": "Quel est votre index ?"
     },
     "questionWithParams" : "Question N°{number}",
     "@questionWithParams" : {
@@ -223,9 +267,9 @@
     "@video": {
         "description": "Video"
     },
-    "profil": "Profile",
+    "profil": "Profil",
     "@profil": {
-        "description": "Profile"
+        "description": "Profil"
     },
     "allProgram": "Tous nos programmes",
     "@allProgram": {
@@ -269,9 +313,9 @@
     "@next": {
         "description": "Suivant"
     },
-    "previous": "Précèdent",
+    "previous": "Précédent",
     "@previous": {
-        "description": "Précèdent"
+        "description": "Précédent"
     },
     "send": "Envoyer",
     "@send": {
@@ -315,9 +359,9 @@
             }
         }
     },
-    "improvementPhysicDescriptionExp": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis",
+    "improvementPhysicDescriptionExp": "(vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis)",
     "@improvementPhysicDescriptionExp": {
-        "description": "vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis"
+        "description": "(vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis)"
     },
     "membership": "Membre depuis",
     "@membership": {
@@ -411,9 +455,9 @@
     "@importVideo": {
         "description": "Importer une vidéo"
     },
-    "subscriptionSliver": "Sliver",
-    "@subscriptionSliver": {
-        "description": "Sliver"
+    "subscriptionSilver": "Silver",
+    "@subscriptionSilver": {
+        "description": "Silver"
     },
     "subscriptionPremium": "Premium",
     "@subscriptionPremium": {
@@ -431,15 +475,176 @@
     "@chooseOfferDescription": {
         "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
     },
-    "profilTabTitle": "Profile",
+    "profilTabTitle": "Profil",
     "@profilTabTitle": {
-        "description": "Profile"
+        "description": "Profil"
     },
-    "progressionTabTitle": "Ma progression",
+    "progressionTabTitle": "Progression",
     "@progressionTabTitle": {
-        "description": "Ma progression"
-    },"subscriptionTabTitle": "Abonnement",
+        "description": "Progression"
+    },
+    "subscriptionTabTitle": "Abonnement",
     "@subscriptionTabTitle": {
         "description": "Abonnement"
+    },
+    "confirmOfferTitle":"Confirmation d'achat",
+    "@confirmOfferTitle": {
+        "description": "Confirmation d'achat"
+    },
+    "reductionCode":"J'ai un code de réduction !",
+    "@reductionCode": {
+        "description": "J'ai un code de réduction !"
+    },
+    "enterCodePlaceholder":"Entrer mon code",
+    "@enterCodePlaceholder": {
+        "description": "Entrer mon code"
+    },
+    "priceTTC":"Prix TTC",
+    "@priceTTC": {
+        "description": "Prix TTC"
+    },
+    "priceAfterPromo":"Prix après code promo",
+    "@priceAfterPromo": {
+        "description": "Prix après code promo"
+    },
+    "ht":"HT (hors taxe)",
+    "@ht": {
+        "description": "HT (hors taxe)"
+    },
+    "tva":"TVA (20%)",
+    "@tva": {
+        "description": "TVA (20%)"
+    },
+    "paymentMethod":"Mode de paiement",
+    "@paymentMethod": {
+        "description": "Mode de paiement"
+    },
+    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
+    "@paymentMethodDescription": {
+        "description": "Choisissez votre mode paiement poour valider votre achat."
+    },
+    "total":"Total",
+    "@total": {
+        "description": "Total"
+    },
+    "payWith":"Payer avec ",
+    "@payWith": {
+        "description": "Payer avec "
+    },
+    "logoutMessage":"Voulez-vous vous déconnecter de l'application?",
+    "@logoutMessage": {
+        "description": "Voulez-vous vous déconnecter de l'application?"
+    },
+    "yes":"Oui",
+    "@yes": {
+        "description": "Oui"
+    },
+    "no":"Non",
+    "@no": {
+        "description": "Non"
+    },
+    "years":"ans",
+    "@years": {
+        "description": "ans"
+    },
+    "programs":"Tous nos programmes",
+    "@programs": {
+        "description": "Tous nos programmes"
+    },
+    "programsHint":"Trouve ton programme / ta séance",
+    "@programsHint": {
+        "description": "Trouve ton programme / ta séance"
+    },
+    "programsInfo":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
+    "@programsInfo": {
+        "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
+    },
+    "programTextZone":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! ",
+    "@programTextZone":{
+        "description":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! "
+    },
+    "finished":"J'ai réalisé",
+    "@finished": {
+        "description": "J'ai réalisé"
+    },
+    "share":"Partager",
+    "@share": {
+        "description": "Partager"
+    },
+    "seeMore":"Voir plus",
+    "@seeMore": {
+        "description": "Voir plus"
+    },
+    "seeLess":"Voir moins",
+    "@seeLess": {
+        "description": "Voir moins"
+    },
+    "informations":"Informations",
+    "@informations": {
+        "description": "Informations"
+    },
+    "goal":"Objectif",
+    "@goal": {
+        "description": "Objectif"
+    },
+    "level":"Niveau",
+    "@level": {
+        "description": "Niveau"
+    },
+    "duration":"Duration",
+    "@duration": {
+        "description": "Duration"
+    },
+    "needs":"Besoins & matériels",
+    "@needs": {
+        "description": "Besoins & matériels"
+    },
+    "byeProgram":"Acheter ce programme",
+    "@byeProgram": {
+        "description": "Acheter ce programme"
+    },
+    "subscribe":"S'abonner",
+    "@subscribe": {
+        "description": "S'abonner"
+    },
+    "shareLinkError":"Impossible de partager le lien",
+    "@shareLinkError":{
+        "description":"Impossible de partager le lien"
+    },
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
+    "@errorOnLoadingProfile":{
+        "description":"Impossible de charger les informations vous concernant"
+    },
+    "editProfileImageError":"Impossible de modifier votre photo de profil",
+    "@editProfileImageError": {
+        "description": "Impossible de modifier votre photo de profil"
+    },
+    "choosePhoto":"Choisisser une photo",
+    "@choosePhoto": {
+        "description": "Choisisser une photo"
+    },
+    "fromGallery":"Depuis la gallerie",
+    "@fromGallery": {
+        "description": "Depuis la gallerie"
+    },
+    "fromCamera":"Prendre une photo",
+    "@fromCamera": {
+        "description": "Prendre une photo"
+    },
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
+    "@fileTooLarge": {
+        "description": "L'image ne doit pas dépasser 10 Mb"
+    },
+    "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
+    "@permissionsSettingsMessage": {
+        "description": "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application"
+    },
+    "reload" : "Relancer",
+    "@reload": {
+        "description": "Relancer"
+    },
+    "exit" : "Quitter",
+    "@exit": {
+        "description": "Quitter"
     }
 }

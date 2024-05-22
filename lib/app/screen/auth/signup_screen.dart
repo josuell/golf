@@ -1,9 +1,9 @@
 import 'dart:async';
-
-import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/date_text_field.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/full_name_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -13,7 +13,6 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/phone_number_text_field.dart';
-import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class SignupScreen extends StatefulWidget {
@@ -27,18 +26,19 @@ class _SignupScreenState extends State<SignupScreen> {
   late DateTime date;
   final _formKey = GlobalKey<FormState>();
 
-  TextEditingController dateInputController = TextEditingController();
-  TextEditingController emailController = TextEditingController();
-  TextEditingController firstNameController = TextEditingController();
-  TextEditingController lastnameController = TextEditingController();
-  TextEditingController phoneController = TextEditingController();
-  String countryCode = '';
-  TextEditingController passwordController = TextEditingController();
+  String name = "";
+  String firstName = "";
+  String dateInput = "";
+  String email = "";
+  String phoneNumber = "";
+  String password = "";
+  String confirmPassword = "";
+  String country = "France";
+  String countryCode = "FR";
   TextEditingController confirmPasswordController = TextEditingController();
 
   bool emailFieldValidate = false;
-  bool firstNameFieldValidate = false;
-  bool nameFieldValidate = false;
+  bool fullNameFieldValidate = false;
   bool phoneNumberFieldValidate = false;
   bool passwordFieldValidate = false;
   bool confirmPassowrdFieldValidate = false;
@@ -50,30 +50,70 @@ class _SignupScreenState extends State<SignupScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      return LoaderWrapper(
-        isLoading: authProvider.isLoading,
-        child: SingleChildScrollView(
-          child: Padding(
-            padding: const EdgeInsets.all(16),
+      return IgnorePointer(
+        ignoring: authProvider.isLoading,
+        child: AnimatedPadding(
+          padding: MediaQuery.of(context).viewInsets,
+          duration: const Duration(milliseconds: 300),
+          curve: Curves.decelerate,
+          child: Container(
+            color: Colors.white,
+            height: MediaQuery.of(context).size.height - 40,
             child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(word.createMyAccount, style: textTheme.titleSmall!),
-                const SizedBox(
-                  height: 8,
-                ),
-                Text(word.createAccountInfo, style: textTheme.displayLarge!),
-                signupForm(word, textTheme),
-                const SizedBox(
-                  height: 20,
-                ),
-                Text(
-                  word.createAccountInstruction,
-                  textAlign: TextAlign.center,
-                  style: textTheme.displaySmall!,
+                Container(
+                  width: 140,
+                  height: 2,
+                  margin: const EdgeInsets.only(top: 30),
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(30),
+                    color: ColorsPallete.blue80,
+                  ),
                 ),
                 const SizedBox(
-                  height: 20,
+                  height: 5,
+                ),
+                Expanded(
+                  child: LoaderWrapper(
+                    isLoading: authProvider.isLoading,
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              word.createMyAccount,
+                              style: textTheme.titleSmall!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 8,
+                            ),
+                            Text(
+                              word.createAccountInfo,
+                              style: textTheme.displayLarge!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
+                            signupForm(word, textTheme),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                            Text(
+                              word.createAccountInstruction,
+                              textAlign: TextAlign.center,
+                              style: textTheme.displaySmall!,
+                            ),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -81,53 +121,6 @@ class _SignupScreenState extends State<SignupScreen> {
         ),
       );
     });
-  }
-
-  Future<List<DateTime?>?> datePicker(
-      AppLocalizations word, TextTheme textTheme) async {
-    List<DateTime?>? dateSelected = await showCalendarDatePicker2Dialog(
-      context: context,
-      dialogBackgroundColor: Colors.white,
-      config: CalendarDatePicker2WithActionButtonsConfig(
-        calendarType: CalendarDatePicker2Type.single,
-        centerAlignModePicker: true,
-        selectedDayHighlightColor: ColorsPallete.blue80,
-        selectedRangeHighlightColor: ColorsPallete.blue80,
-        todayTextStyle: textTheme.displayMedium!.copyWith(
-          color: ColorsPallete.blue80,
-          fontWeight: FontWeight.bold,
-        ),
-        controlsTextStyle: textTheme.titleSmall!.copyWith(
-          color: ColorsPallete.blue80,
-          fontWeight: FontWeight.bold,
-        ),
-        weekdayLabelTextStyle: textTheme.displayMedium!.copyWith(
-          color: ColorsPallete.blue80,
-          fontWeight: FontWeight.bold,
-        ),
-        cancelButton: Text(
-          word.cancel,
-          style: textTheme.displayMedium!.copyWith(
-            color: ColorsPallete.blue80,
-            fontWeight: FontWeight.bold,
-          ),
-        ),
-        okButton: Padding(
-          padding: const EdgeInsets.only(left: 30, right: 30),
-          child: Text(
-            "OK",
-            style: textTheme.displayMedium!.copyWith(
-              color: ColorsPallete.blue80,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
-        ),
-        buttonPadding: const EdgeInsets.symmetric(horizontal: 5),
-      ),
-      dialogSize: const Size(325, 400),
-      borderRadius: BorderRadius.circular(30),
-    );
-    return dateSelected;
   }
 
   Widget signupForm(AppLocalizations word, TextTheme textTheme) {
@@ -140,110 +133,37 @@ class _SignupScreenState extends State<SignupScreen> {
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    Expanded(
-                      child: CustomTextField(
-                        controller: firstNameController,
-                        labelText: word.firstName,
-                        hintText: word.yourFirstName,
-                        onChange: (value) {
-                          setState(() {
-                            firstNameController.text = value;
-                          });
-                        },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return {
-                              InputFormType.error: word.caseEmptyError,
-                            };
-                          } else {
-                            return {
-                              InputFormType.normal: "",
-                            };
-                          }
-                        },
-                        fieldValidatorStatus: (hasError) {
-                          setState(() {
-                            firstNameFieldValidate = hasError;
-                          });
-                        },
-                      ),
-                    ),
-                    const SizedBox(
-                      width: 16,
-                    ),
-                    Expanded(
-                      child: CustomTextField(
-                        labelText: word.name,
-                        hintText: word.yourName,
-                        onChange: (value) {
-                          setState(() {
-                            lastnameController.text = value;
-                          });
-                        },
-                        validator: (value) {
-                          if (value!.isEmpty) {
-                            return {
-                              InputFormType.error: word.caseEmptyError,
-                            };
-                          } else {
-                            return {InputFormType.normal: ""};
-                          }
-                        },
-                        fieldValidatorStatus: (hasError) {
-                          setState(() {
-                            nameFieldValidate = hasError;
-                          });
-                        },
-                      ),
-                    ),
-                  ],
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                GestureDetector(
-                  onTap: () async {
-                    List<DateTime?>? datePicked =
-                        await datePicker(word, textTheme);
-
+                FullNameTextField(
+                  onFirstNameChanged: (value) {
                     setState(() {
-                      String formattedDateString =
-                          DateFormat("yyyy/MM/dd", "fr_FR")
-                              .format(datePicked![0]!);
-                      dateInputController.text = formattedDateString;
-                      print('here ${dateInputController.text}');
+                      firstName = value;
                     });
                   },
-                  child: CustomTextField(
-                    labelText: "Date",
-                    controller: dateInputController,
-                    hintText: "DD/MM/YYYY",
-                    enableInput: false,
-                    onChange: (value) {
-                      setState(() {
-                        dateInputController.text = value;
-                      });
-                    },
-                    validator: (value) {
-                      if (value!.isEmpty) {
-                        return {
-                          InputFormType.error: word.caseEmptyError,
-                        };
-                      } else {
-                        return {
-                          InputFormType.normal: "",
-                        };
-                      }
-                    },
-                    fieldValidatorStatus: (hasError) {
-                      setState(() {
-                        dateFieldValidate = hasError;
-                      });
-                    },
-                  ),
+                  onNameChanged: (value) {
+                    setState(() {
+                      name = value;
+                    });
+                  },
+                  fieldValidatorStatus: (hasError) {
+                    setState(() {
+                      fullNameFieldValidate = hasError;
+                    });
+                  },
+                ),
+                const SizedBox(
+                  height: 10,
+                ),
+                DateTextField(
+                  onValueChanged: (value) {
+                    setState(() {
+                      dateInput = value;
+                    });
+                  },
+                  fieldValidatorStatus: (hasError) {
+                    setState(() {
+                      dateFieldValidate = hasError;
+                    });
+                  },
                 ),
                 const SizedBox(
                   height: 20,
@@ -254,7 +174,7 @@ class _SignupScreenState extends State<SignupScreen> {
                   hintText: word.enterEmail,
                   onChange: (value) {
                     setState(() {
-                      emailController.text = value;
+                      email = value;
                     });
                   },
                   validator: (value) {
@@ -284,13 +204,13 @@ class _SignupScreenState extends State<SignupScreen> {
                 PhoneNumberTextField(
                   onValueChanged: (value) {
                     setState(() {
-                      phoneController.text = countryCode + value;
+                      phoneNumber = value;
                     });
                   },
-                  onCountryCodeChange: (value) {
-                    setState(
-                      () => countryCode = value.name!,
-                    );
+                  onCountryCodeChanged: (value) {
+                    setState(() {
+                      countryCode = value;
+                    });
                   },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
@@ -307,7 +227,11 @@ class _SignupScreenState extends State<SignupScreen> {
                   obscureText: true,
                   onChange: (value) {
                     setState(() {
-                      passwordController.text = value;
+                      password = value;
+                      if (confirmPasswordController.text.isNotEmpty) {
+                        confirmPasswordController.clear();
+                        confirmPassowrdFieldValidate = false;
+                      }
                     });
                   },
                   validator: (value) {
@@ -317,13 +241,17 @@ class _SignupScreenState extends State<SignupScreen> {
                       };
                     } else if (value.length < 8) {
                       return {
-                        InputFormType.warning: word.lowPasswordSecurity,
+                        InputFormType.error: "",
                       };
-                    } else {
+                    } else if (!TextFieldUtils.passwordRegExp.hasMatch(value)) {
                       return {
-                        InputFormType.normal: '',
+                        InputFormType.error: "",
                       };
                     }
+
+                    return {
+                      InputFormType.normal: '',
+                    };
                   },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
@@ -336,34 +264,38 @@ class _SignupScreenState extends State<SignupScreen> {
                 ),
                 Text(
                   word.passwordRequirement,
-                  style: textTheme.displaySmall!
-                      .copyWith(color: ColorsPallete.blue80),
+                  style: textTheme.displaySmall!.copyWith(
+                    color: ColorsPallete.blue80,
+                  ),
                 ),
                 const SizedBox(
                   height: 20,
                 ),
                 CustomTextField(
-                  controller: confirmPasswordController,
                   labelText: word.confirmPassword,
                   hintText: word.confirmPassword,
+                  controller: confirmPasswordController,
                   obscureText: true,
-                  onChange: (value) {},
+                  onChange: (value) {
+                    setState(() {
+                      confirmPasswordController.text = value;
+                    });
+                  },
                   validator: (value) {
                     if (value!.isEmpty) {
                       return {
                         InputFormType.error: word.caseEmptyError,
                       };
-                    } else if (passwordController.text != value) {
+                    } else if (password != confirmPasswordController.text) {
                       return {
                         InputFormType.error: word.passwordNotMatch,
                       };
-                    } else if (value == confirmPasswordController.text) {
+                    } else if (confirmPasswordController.text == password) {
                       return {
                         InputFormType.success: word.passwordMatch,
                       };
-                    } else {
-                      return {InputFormType.normal: ''};
                     }
+                    return null;
                   },
                   fieldValidatorStatus: (hasError) {
                     setState(() {
@@ -379,8 +311,7 @@ class _SignupScreenState extends State<SignupScreen> {
                     backgroundColor: ColorsPallete.green60,
                     onPressed: () async {
                       bool isValidate = emailFieldValidate &&
-                          nameFieldValidate &&
-                          firstNameFieldValidate &&
+                          fullNameFieldValidate &&
                           dateFieldValidate &&
                           passwordFieldValidate &&
                           confirmPassowrdFieldValidate &&
@@ -401,24 +332,19 @@ class _SignupScreenState extends State<SignupScreen> {
       AppLocalizations word, AuthProvider authProvider) async {
     try {
       await authProvider.register(context, {
-        'email': emailController.text,
-        'password': passwordController.text,
-        'firstname': firstNameController.text,
-        'lastname': lastnameController.text,
-        'phone': phoneController.text,
-        'birthdate': dateInputController.text
+        'email': email.trim(),
+        'password': password,
+        'firstname': firstName,
+        'lastname': name,
+        'phone': phoneNumber.trim(),
+        'birthdate': dateInput,
+        'countryCode': countryCode
       });
       // ignore: use_build_context_synchronously
-      Navigator.of(context).pop();
-      successDialog(
-        word.userCreatedSuccess,
-        onCallback: () {
-          Navigator.of(context).pushReplacement(
-            MaterialPageRoute(
-              builder: (_) => const NavbarMainScreen(),
-            ),
-          );
-        },
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => const NavbarMainScreen(),
+        ),
       );
     } catch (error) {
       errorDialog(authProvider.errorMessage);

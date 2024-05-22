@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class ThirdQuestionForm extends StatefulWidget {
@@ -10,12 +12,14 @@ class ThirdQuestionForm extends StatefulWidget {
   final Map<String, dynamic> trainingTimeValue;
   final Map<String, dynamic> trainingDay;
   final List<String> trainingTimeResponse;
+  final String? videoID;
   const ThirdQuestionForm({
     super.key,
     required this.question,
     required this.trainingTimeValue,
     required this.trainingDay,
     required this.trainingTimeResponse,
+    this.videoID = "",
   });
 
   @override
@@ -23,36 +27,60 @@ class ThirdQuestionForm extends StatefulWidget {
 }
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
-  Map<String, int> selectionIndexes = {};
-  Map<String, int> selectionHomeIndex = {};
+  late final PodPlayerController _controller;
+  String vimeoAccessToken = "";
+  final Map<String, String> headers = {};
+
+  Map<String, String> initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+    return headers;
+  }
 
   @override
   void initState() {
-    super.initState();
-    initDaySelected();
+    initVimeoHeadersAutorization();
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+          widget.videoID!,
+          httpHeaders: headers,
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
+      )..initialise();
+      super.initState();
+    }
   }
 
-  void initDaySelected() {
-    for (var element in widget.trainingTimeResponse) {
-      selectionIndexes.addAll({
-        element: 1,
-      });
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
     }
-    for (var element in widget.trainingTimeResponse) {
-      selectionHomeIndex.addAll({
-        element: 1,
-      });
-    }
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,
@@ -75,11 +103,9 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           ),
           ListView.builder(
             shrinkWrap: true,
-            itemCount: selectionIndexes.length,
+            itemCount: userProvider.trainingTimeResponse.length,
             physics: const NeverScrollableScrollPhysics(),
             itemBuilder: (context, trainingIndex) {
-              int index =
-                  int.parse(selectionIndexes.keys.elementAt(trainingIndex));
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
@@ -87,22 +113,17 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                       widget.trainingTimeValue.length,
                       (valueTimeIndex) => widget.trainingTimeValue.values
                           .elementAt(valueTimeIndex)),
-                  labelText: widget.trainingDay.values.elementAt(index),
-                  selectedValue: userProvider.trainingTimeResponse.isNotEmpty
-                      ? widget.trainingTimeValue[
-                          (userProvider.trainingTimeResponse[index.toString()])
-                              .toString()]
-                      : null,
-                  onChange: (dropIndex, value) {
-                    setState(() {
-                      if (userProvider.trainingTimeResponse.isNotEmpty) {
-                        selectionIndexes.clear();
-                        selectionIndexes
-                            .addAll(userProvider.trainingTimeResponse);
-                      }
-                      selectionIndexes[index.toString()] = (dropIndex + 1);
-                    });
-                    userProvider.setTrainingTimeResponse(selectionIndexes);
+                  labelText: widget.trainingDay[(userProvider
+                      .trainingTimeResponse.keys
+                      .elementAt(trainingIndex))],
+                  labelIndex: trainingIndex,
+                  selectedValue: widget.trainingTimeValue.values.elementAt(
+                      (userProvider.trainingTimeResponse.values
+                              .elementAt(trainingIndex)) -
+                          1),
+                  onChange: (dropIndex, labelIndex) {
+                    userProvider.setTrainingTimeResponse(
+                        labelIndex, (dropIndex + 1));
                   },
                 ),
               );
@@ -124,21 +145,10 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           LabelWithDropdown(
             dropdownList: List.generate(widget.trainingTimeValue.length,
                 (index) => widget.trainingTimeValue.values.elementAt(index)),
-            selectedValue: userProvider.trainingTimeHomeResponse["8"] != null
-                ? widget.trainingTimeValue.values
-                    .elementAt(userProvider.trainingTimeHomeResponse["8"]!)
-                : null,
+            selectedValue: widget.trainingTimeValue.values
+                .elementAt(userProvider.trainingTimeHomeResponse["8"]! - 1),
             onChange: (dropIndex, value) {
-              setState(() {
-                if (selectionHomeIndex.containsKey("8")) {
-                  selectionHomeIndex["8"] == (dropIndex);
-                } else {
-                  selectionHomeIndex.addAll({
-                    "8": (dropIndex),
-                  });
-                }
-              });
-              userProvider.setTrainingTimeHomeResponse(selectionHomeIndex);
+              userProvider.setTrainingTimeHomeResponse(dropIndex);
             },
           ),
           const SizedBox(

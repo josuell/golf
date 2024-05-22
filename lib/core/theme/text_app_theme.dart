@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-class AppTheme {
+class TextAppTheme {
   static final appTheme = ThemeData(
     colorScheme: ColorScheme.fromSeed(
       seedColor: ColorsPallete.blue80,
@@ -11,20 +11,23 @@ class AppTheme {
     fontFamily: "RedHatDisplay",
     textTheme: const TextTheme(
       titleLarge: TextStyle(
-          fontSize: 36,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-          height: 1),
+        fontSize: 36,
+        fontWeight: FontWeight.bold,
+        color: ColorsPallete.blue80,
+        height: 1,
+      ),
       titleMedium: TextStyle(
-          fontSize: 28,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-          height: 1),
+        fontSize: 28,
+        fontWeight: FontWeight.bold,
+        color: ColorsPallete.blue80,
+        height: 1,
+      ),
       titleSmall: TextStyle(
-          fontSize: 24,
-          fontWeight: FontWeight.bold,
-          color: Colors.black,
-          height: 1),
+        fontSize: 24,
+        fontWeight: FontWeight.bold,
+        color: ColorsPallete.blue80,
+        height: 1,
+      ),
       displayLarge: TextStyle(
         fontSize: 16,
         color: Colors.black,
@@ -34,7 +37,7 @@ class AppTheme {
         color: Colors.black,
       ),
       displaySmall: TextStyle(
-        fontSize: 12.8,
+        fontSize: 12,
         color: Colors.black,
       ),
     ),

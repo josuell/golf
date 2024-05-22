@@ -15,7 +15,7 @@ class TextFieldUtils {
       case InputFormType.success:
         return ColorsPallete.green60;
       case InputFormType.normal:
-        return ColorsPallete.green60;
+        return ColorsPallete.grey;
     }
   }
 

@@ -1,16 +1,21 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/models/user/token.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
+import 'package:sign_in_with_apple/sign_in_with_apple.dart';
 
 class AuthProvider with ChangeNotifier {
   AuthService authService = AuthService();
   String errorMessage = "";
+  SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
 
@@ -30,88 +35,242 @@ class AuthProvider with ChangeNotifier {
         "password": user['password'].toString(),
       });
 
-      notifyListeners();
-    } catch (e) {
-      if (e
-          .toString()
-          .contains(ConstantValue.emailExistStatusCode.toString())) {
+      onLoading(false);
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.emailExist;
       } else {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
       }
-      throw Exception();
+      throw Exception(e);
     } finally {
       onLoading(false);
     }
   }
 
-  Future<void> login(BuildContext context, Map<String, String> user) async {
+  Future<String?> _pushNotificationToken() async {
+    String? pushToken = "";
+    // if (Platform.isAndroid) {
+    pushToken = await FirebaseMessaging.instance.getToken();
+    // } else {
+    //   pushToken = await FirebaseMessaging.instance.getAPNSToken();
+    // }
+    return pushToken!;
+  }
+
+  Future<void> login(BuildContext context, Map<String, dynamic> user) async {
     try {
       onLoading(true);
+      String? fcmToken = await _pushNotificationToken();
+      user.addAll({
+        "firebaseToken": fcmToken!,
+        "isAndroid": Platform.isAndroid,
+      });
       TokenModel response = await authService.login(user);
       await saveToken(response.token, response.refreshToken);
       onLoading(false);
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
-        errorMessage = "Email or Password incorrect";
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.badCredentialMessage;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
       onLoading(false);
       throw Exception();
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
     }
   }
 
   Future<void> saveToken(newToken, newRefreshToken) async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue('access_token', newToken);
-    await prefs.setStringValue('refresh_token', newRefreshToken);
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
+    await prefs.setStringValue(
+        SharedPreferenceKey.refreshToken, newRefreshToken);
   }
 
   Future<void> logOut() async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue('access_token', "");
-    await prefs.setStringValue('refresh_token', "");
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+
+    switch (signinMethod) {
+      case SigninMethod.google:
+        await googleLogOut();
+        break;
+      default:
+        break;
+    }
   }
 
   Future<bool> hasToken() async {
     final prefs = SharedPreferencesUtils.instance;
-    String token = await prefs.getStringValue('access_token');
+    String token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
     bool hasTokenValue = token.isNotEmpty;
     notifyListeners();
     return hasTokenValue;
   }
 
-  Future<void> googleLogin() async {
+  Future<void> signingWithGoogle(BuildContext context) async {
     GoogleSignInAccount? googleUser;
-    Map<String, String> userParams;
+    Map<String, dynamic> userParams;
 
     try {
+      onLoading(true);
       googleUser = await googleAuth.signIn();
       if (googleUser != null) {
         Map<String, String> displayName =
-            formatFullName(googleUser.displayName);
+            FormatStringUtils.formatFullName(googleUser.displayName);
         userParams = {
           'email': googleUser.email,
           'firstname': displayName['firstName'] ?? "",
           'lastname': displayName['lastName'] ?? '',
           'googleId': googleUser.id,
-          'imageUrl': googleUser.photoUrl ?? '',
         };
-        try {
-          TokenModel response = await authService.googleSignService(userParams);
-
-          await saveToken(response.token, response.refreshToken);
-        } catch (e) {
-          errorMessage = e.toString();
-        }
+        String? fcmToken = await _pushNotificationToken();
+        userParams.addAll({
+          "firebaseToken": fcmToken!,
+          "isAndroid": Platform.isAndroid,
+        });
+        userParams.addAll(
+            {"firebaseToken": fcmToken, "isAndroid": Platform.isAndroid});
+        TokenModel response = await authService.googleSignInService(userParams);
+        await saveToken(response.token, response.refreshToken);
+        signinMethod = SigninMethod.google;
+      } else {
+        throw Exception("Dissmiss");
       }
-    } catch (error) {
-      errorMessage = 'Unexpected error';
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
+      } else if (e.response!.statusCode != 403) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(e);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      String error =
+          e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> sigingWithApple(BuildContext context) async {
+    try {
+      onLoading(true);
+      final credential = await SignInWithApple.getAppleIDCredential(
+        scopes: [
+          AppleIDAuthorizationScopes.email,
+          AppleIDAuthorizationScopes.fullName,
+        ],
+      );
+
+      Map<String, dynamic> userParams = {
+        "accessToken": credential.authorizationCode,
+        "userIdentifier": credential.userIdentifier!,
+      };
+      if ((credential.givenName != null) ||
+          (credential.familyName != null) ||
+          (credential.email != null)) {
+        userParams.addAll({
+          "firstname": credential.givenName!,
+          "lastname": credential.familyName!,
+        });
+      }
+
+      String? fcmToken = await _pushNotificationToken();
+      userParams.addAll({
+        "firebaseToken": fcmToken!,
+        "isAndroid": Platform.isAndroid ? true : false,
+      });
+      TokenModel response = await authService.appleSignInService(userParams);
+      await saveToken(response.token, response.refreshToken);
+      signinMethod = SigninMethod.apple;
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExistApple;
+      } else if (e.response!.statusCode == 403) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(e);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      throw Exception(e);
+    } finally {
+      onLoading(false);
     }
   }
 
   Future<void> googleLogOut() async {
-    googleAuth.signOut();
+    await googleAuth.signOut();
+  }
+
+  Future<void> sendMailToResetPassword(
+      BuildContext context, Map<String, String> data) async {
+    try {
+      onLoading(true);
+      await authService.sendMailToResetPassword(data);
+    } on DioException catch (error) {
+      if (error.response!.statusCode == 404) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailNotExist;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> resetPassword(BuildContext context,
+      {required Map<String, String> data, required String token}) async {
+    try {
+      onLoading(true);
+      await authService.resetPassword(data, token);
+      onLoading(false);
+    } on DioException catch (error) {
+      if (error.response!.statusCode == 401) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.linkExpired;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      onLoading(false);
+      throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
+    }
   }
 }
+
+enum SigninMethod { usernamePassword, google, apple, facebook }

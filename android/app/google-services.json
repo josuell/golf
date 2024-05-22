@@ -12,7 +12,36 @@
           "package_name": "com.idevshop.oppgolf"
         }
       },
-      "oauth_client": [],
+      "oauth_client": [
+        {
+          "client_id": "769927311243-5s7auts2ulpma4csadldsr66s59mkut3.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.idevshop.oppgolf",
+            "certificate_hash": "766f38db66d39fb47b2e516aea11ea5f95a5be1d"
+          }
+        },
+        {
+          "client_id": "769927311243-6epj132sm9k06h68e0987s5bkntb8h2l.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.idevshop.oppgolf",
+            "certificate_hash": "c762006068fc8c2d205ee5b794488c2047c06a86"
+          }
+        },
+        {
+          "client_id": "769927311243-jbciiu4t9a3t9aulvml4dskiado68r9c.apps.googleusercontent.com",
+          "client_type": 1,
+          "android_info": {
+            "package_name": "com.idevshop.oppgolf",
+            "certificate_hash": "3191c3f1da60b868576c34f289bde9e5417c1ded"
+          }
+        },
+        {
+          "client_id": "769927311243-m9338q6c6ou0q4j1t61thh7hp4k57gtf.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
       "api_key": [
         {
           "current_key": "AIzaSyAMC4e3YOfgNCqQ3C9diWFS9bmo5pzvnjg"
@@ -20,7 +49,19 @@
       ],
       "services": {
         "appinvite_service": {
-          "other_platform_oauth_client": []
+          "other_platform_oauth_client": [
+            {
+              "client_id": "769927311243-m9338q6c6ou0q4j1t61thh7hp4k57gtf.apps.googleusercontent.com",
+              "client_type": 3
+            },
+            {
+              "client_id": "769927311243-a8co14r7cliua21372aoa4def5d1vj8h.apps.googleusercontent.com",
+              "client_type": 2,
+              "ios_info": {
+                "bundle_id": "com.idevshop.oppgolf"
+              }
+            }
+          ]
         }
       }
     }

@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FifthQuestionForm extends StatefulWidget {
@@ -13,6 +15,7 @@ class FifthQuestionForm extends StatefulWidget {
   final List<int> improvementPhysicValue;
   final Map<String, dynamic> improvementTactic;
   final Map<String, dynamic> improvementMental;
+  final String? videoID;
 
   const FifthQuestionForm({
     super.key,
@@ -22,6 +25,7 @@ class FifthQuestionForm extends StatefulWidget {
     required this.improvementPhysicValue,
     required this.improvementTactic,
     required this.improvementMental,
+    this.videoID = "",
   });
 
   @override
@@ -29,28 +33,60 @@ class FifthQuestionForm extends StatefulWidget {
 }
 
 class _FifthQuestionFormState extends State<FifthQuestionForm> {
-  Map<String, int> selectionPhysicIndexes = {};
+  late final PodPlayerController _controller;
+  String vimeoAccessToken = "";
+  final Map<String, String> headers = {};
 
-  void initGameSelector() {
-    for (var i = 0; i < widget.improvementPhysic.length; i++) {
-      selectionPhysicIndexes.addAll({(i + 1).toString(): 1});
-    }
+  Map<String, String> initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+    return headers;
   }
 
   @override
   void initState() {
-    super.initState();
-    initGameSelector();
+    initVimeoHeadersAutorization();
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeo(
+          widget.videoID!,
+          httpHeaders: headers,
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,
@@ -141,8 +177,6 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 itemCount: widget.improvementPhysic.length,
                 physics: const NeverScrollableScrollPhysics(),
                 itemBuilder: (context, impPhysicIndex) {
-                  int index = int.parse(
-                      selectionPhysicIndexes.keys.elementAt(impPhysicIndex));
                   return Container(
                     margin: const EdgeInsets.only(bottom: 20),
                     child: TagWithDropdown(
@@ -153,24 +187,14 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                       ),
                       tagText: widget.improvementPhysic.values
                           .elementAt(impPhysicIndex),
-                      selectedValue: userProvider.physicResponse.isNotEmpty
-                          ? widget.improvementPhysicValue[(userProvider
-                                      .physicResponse[(index).toString()]!) -
-                                  1]
-                              .toString()
-                          : null,
+                      tagIndex: impPhysicIndex,
+                      selectedValue: userProvider.physicResponse.values
+                          .elementAt(impPhysicIndex)
+                          .toString(),
                       preffixText: "/${widget.improvementPhysicValue.length}",
-                      onCallback: (dropIndex, value) {
-                        setState(() {
-                          if (userProvider.physicResponse.isNotEmpty) {
-                            selectionPhysicIndexes.clear();
-                            selectionPhysicIndexes
-                                .addAll(userProvider.physicResponse);
-                          }
-                          selectionPhysicIndexes[index.toString()] =
-                              (dropIndex + 1);
-                        });
-                        userProvider.setPhysicResponse(selectionPhysicIndexes);
+                      onCallback: (dropIndex, tagIndex) {
+                        userProvider.setPhysicResponse(
+                            tagIndex, (dropIndex + 1));
                       },
                     ),
                   );

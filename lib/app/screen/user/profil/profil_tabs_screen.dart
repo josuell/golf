@@ -23,7 +23,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
         body: CustomTabView(
       tabIsStack: tabIsStack,
       stackContent: Image.asset(
-        AppImageAssets.photo,
+        AppImageAssets.photo2,
         fit: BoxFit.cover,
       ),
       stackHeight: 300,
@@ -33,10 +33,18 @@ class _ProfilScreenState extends State<ProfilScreen> {
         });
       },
       items: [
-        TabItem(text: word.profilTabTitle, widget: const ProfilTab()),
-        TabItem(text: word.progressionTabTitle, widget: const ProgressionTab()),
         TabItem(
-            text: word.subscriptionTabTitle, widget: const SubscriptionScreen())
+          text: word.profilTabTitle,
+          widget: const ProfilTab(),
+        ),
+        TabItem(
+          text: word.progressionTabTitle,
+          widget: const ProgressionTab(),
+        ),
+        TabItem(
+          text: word.subscriptionTabTitle,
+          widget: const SubscriptionScreen(),
+        )
       ],
     ));
   }

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CustomTextButton extends StatelessWidget {
@@ -8,8 +7,7 @@ class CustomTextButton extends StatelessWidget {
   final Color? foregroundColor;
   final void Function() onPressed;
   final double? height;
-  final bool hasIcon;
-  final Widget? icon;
+  final TextStyle? textStyle;
 
   const CustomTextButton({
     super.key,
@@ -18,8 +16,7 @@ class CustomTextButton extends StatelessWidget {
     this.foregroundColor = Colors.white,
     required this.onPressed,
     this.height = 48,
-    this.hasIcon = false,
-    this.icon,
+    this.textStyle,
   });
 
   @override
@@ -35,21 +32,13 @@ class CustomTextButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(25),
           ),
         ),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            if (hasIcon && icon != null) ...[
-              icon!,
-              const SizedBox(width: 8),
-            ],
-            Text(
-              text.toUpperCase(),
-              style: Theme.of(context).textTheme.displayLarge!.copyWith(
+        child: Text(
+          text.toUpperCase(),
+          style: textStyle ??
+              Theme.of(context).textTheme.displayLarge!.copyWith(
                     fontWeight: FontWeight.bold,
                     color: foregroundColor,
                   ),
-            ),
-          ],
         ),
       ),
     );

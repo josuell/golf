@@ -1,29 +1,56 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/service/user/user_service.dart';
+import 'package:inside_golf_mobile/app/features/user/service/question/question_service.dart';
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
 
-class UserProvider with ChangeNotifier {
+class QuestionProvider with ChangeNotifier {
   QuestionModel? questionModel;
-  UserService userService = UserService();
+  QuestionService userService = QuestionService();
   bool isLoading = false;
+  String errorMessage = "";
+  bool onFetchQuestionError = false;
 
   int objectifResponse = -1;
   double hcpResponse = 1;
   List<String> trainingDayResponse = [];
   Map<String, int> trainingTimeResponse = {};
-  Map<String, int> trainingTimeHomeResponse = {};
-  Map<String, int> gameSectorResponse = {};
+  Map<String, int> trainingTimeHomeResponse = {"8": 1};
+  Map<String, int> gameSectorResponse = {
+    "1": 1,
+    "2": 1,
+    "3": 1,
+    "4": 1,
+    "5": 1,
+    "6": 1
+  };
   List<int> technicResponse = [];
   List<int> tacticResponse = [];
-  Map<String, int> physicResponse = {};
+  Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
   List<int> mentalResponse = [];
 
-  UserProvider() {
-    getQuestion();
-  }
+  String welcomeVideoUrl = "";
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void resetErrorState() {
+    onFetchQuestionError = false;
+    notifyListeners();
+  }
+
+  void resetQuestion() {
+    objectifResponse = -1;
+    hcpResponse = 1;
+    trainingDayResponse = [];
+    trainingTimeResponse = {};
+    trainingTimeHomeResponse = {"8": 1};
+    gameSectorResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1};
+    technicResponse = [];
+    tacticResponse = [];
+    physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
+    mentalResponse = [];
+    questionModel = null;
     notifyListeners();
   }
 
@@ -32,9 +59,9 @@ class UserProvider with ChangeNotifier {
       onLoading(true);
       QuestionModel question = await userService.getQuestion();
       questionModel = question;
+      onLoading(false);
     } catch (e) {
-      throw Exception();
-    } finally {
+      onFetchQuestionError = true;
       onLoading(false);
     }
   }
@@ -55,7 +82,8 @@ class UserProvider with ChangeNotifier {
         tactic: tacticResponse,
         mental: mentalResponse,
       );
-      await userService.postQuestion(data);
+      welcomeVideoUrl = await userService.postQuestion(data);
+      resetQuestion();
     } catch (e) {
       throw Exception();
     } finally {
@@ -74,29 +102,35 @@ class UserProvider with ChangeNotifier {
   }
 
   void setTrainingDayResponse(String response) {
+    Map<String, int> trainingTimeTemp = trainingTimeResponse;
     if (trainingDayResponse.contains(response)) {
       trainingDayResponse.remove(response);
+      trainingTimeTemp.removeWhere((key, value) => (key == response));
     } else {
       trainingDayResponse.add(response);
+      trainingTimeTemp.addAll({response: 1});
     }
+    List<MapEntry<String, int>> entries = trainingTimeTemp.entries.toList();
+    entries.sort(
+      (a, b) => a.key.compareTo(b.key),
+    );
+
+    trainingTimeResponse = Map.fromEntries(entries);
     notifyListeners();
   }
 
-  void setTrainingTimeResponse(Map<String, int> response) {
-    trainingTimeResponse.clear();
-    trainingTimeResponse.addAll(response);
+  void setTrainingTimeResponse(int index, int response) {
+    trainingTimeResponse[trainingTimeResponse.keys.elementAt(index)] = response;
     notifyListeners();
   }
 
-  void setTrainingTimeHomeResponse(Map<String, int> response) {
-    trainingTimeHomeResponse.clear();
-    trainingTimeHomeResponse.addAll(response);
+  void setTrainingTimeHomeResponse(int dropIndex) {
+    trainingTimeHomeResponse["8"] = dropIndex + 1;
     notifyListeners();
   }
 
-  void setGameSectorResponse(Map<String, int> response) {
-    gameSectorResponse.clear();
-    gameSectorResponse.addAll(response);
+  void setGameSectorResponse(int index, response) {
+    gameSectorResponse[gameSectorResponse.keys.elementAt(index)] = response;
     notifyListeners();
   }
 
@@ -118,9 +152,8 @@ class UserProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setPhysicResponse(Map<String, int> response) {
-    physicResponse.clear();
-    physicResponse.addAll(response);
+  void setPhysicResponse(int index, response) {
+    physicResponse[physicResponse.keys.elementAt(index)] = response;
     notifyListeners();
   }
 

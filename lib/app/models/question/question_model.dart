@@ -12,7 +12,7 @@ class QuestionModel {
   List<int>? improvementPhysicValue;
   Map<String, dynamic>? improvementTactic;
   Map<String, dynamic>? improvementMental;
-  QuestionParametersModel? questionParameters;
+  SectionParametersModel? questionParameters;
   bool? isAnsweredQuestion;
 
   QuestionModel(
@@ -53,8 +53,8 @@ class QuestionModel {
     improvementTactic = json['improvementTactic'];
     improvementMental = json['improvementMental'];
     questionParameters =
-        QuestionParametersModel.fromJson(json['questionParameters']);
-    isAnsweredQuestion = json['isAnsweredQuestion'] ?? false;
+        SectionParametersModel.fromJson(json['questionParameters']);
+    isAnsweredQuestion = json['isAnsweredQuestion'] ?? true;
   }
 
   static Map<String, dynamic> toJson({
@@ -74,6 +74,7 @@ class QuestionModel {
     data["gameSector"] = gameSector;
     data["technic"] = technic;
     data["tactic"] = tactic;
+    data["physic"] = physic;
     data["mental"] = mental;
     return data;
   }

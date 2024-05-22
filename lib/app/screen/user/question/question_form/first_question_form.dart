@@ -1,19 +1,24 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/user_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FirstQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> objectives;
   final List<double> hcp;
+  final String? videoID;
   const FirstQuestionForm({
     super.key,
     required this.question,
     required this.objectives,
     required this.hcp,
+    this.videoID = "",
   });
 
   @override
@@ -25,13 +30,57 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
   bool isValidate = false;
   Map<String, dynamic>? data = {};
   double hcp = 0;
+  late final PodPlayerController _controller;
+  final Map<String, String> headers = {};
+
+  void initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+  }
+
+  @override
+  void initState() {
+    initVimeoHeadersAutorization();
+    if (widget.videoID!.isNotEmpty) {
+      _controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+          widget.videoID!,
+          httpHeaders: headers,
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
+      )..initialise();
+      super.initState();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (widget.videoID!.isNotEmpty) {
+      _controller.dispose();
+    }
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<UserProvider>(builder: (context, userProvider, _) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
+          if (widget.videoID!.isNotEmpty) ...[
+            PodVideoPlayer(
+              controller: _controller,
+              matchVideoAspectRatioToFrame: true,
+              matchFrameAspectRatioToVideo: true,
+            ),
+          ],
+          const SizedBox(
+            height: 22,
+          ),
           Text(
             widget.question,
             textAlign: TextAlign.center,
@@ -90,7 +139,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           LabelWithDropdown(
             dropdownList: List.generate(
                 widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
-            labelText: "Index",
+            labelText: word.question1Index,
             selectedValue: "${userProvider.hcpResponse.toString()} HPC",
             onChange: (dropIndex, value) {
               userProvider.setHcpResponse(widget.hcp[dropIndex]);

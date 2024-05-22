@@ -1,4 +1,4 @@
-package com.example.inside_golf_mobile
+package com.idevshop.oppgolf
 
 import io.flutter.embedding.android.FlutterActivity
 
