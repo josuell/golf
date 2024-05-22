@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
-class PurchaseModel {
-  final dynamic value;
+class PurchaseModel<T> {
+  final T value;
   final Widget? title;
   final Widget child;
 

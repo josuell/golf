@@ -3,11 +3,13 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 
 class CustomTabView extends StatefulWidget {
+  final TabController controller;
   final List<TabItem> items;
   final bool? tabIsStack;
   final Widget? stackContent;
   final double? stackHeight;
   final bool? scrollableWithTabBar;
+  final int? index;
   final Function(int index)? onIndexChanged;
   const CustomTabView({
     super.key,
@@ -17,22 +19,25 @@ class CustomTabView extends StatefulWidget {
     this.stackHeight,
     this.onIndexChanged,
     this.scrollableWithTabBar = false,
+    this.index,
+    required this.controller,
   });
 
   @override
   State<CustomTabView> createState() => _CustomTabViewState();
 }
 
-class _CustomTabViewState extends State<CustomTabView>
-    with SingleTickerProviderStateMixin {
-  late TabController _tabController;
-
+class _CustomTabViewState extends State<CustomTabView> {
   @override
   void initState() {
     super.initState();
-    _tabController = TabController(length: widget.items.length, vsync: this);
-    _tabController.addListener(() {
-      widget.onIndexChanged!(_tabController.index);
+    if (widget.index != null) {
+      setState(() {
+        widget.controller.index = widget.index!;
+      });
+    }
+    widget.controller.addListener(() {
+      widget.onIndexChanged!(widget.controller.index);
     });
   }
 
@@ -47,7 +52,7 @@ class _CustomTabViewState extends State<CustomTabView>
           children: [
             Positioned.fill(
               child: TabBarView(
-                controller: _tabController,
+                controller: widget.controller,
                 children: widget.items.map((item) => item.widget).toList(),
               ),
             ),
@@ -74,7 +79,7 @@ class _CustomTabViewState extends State<CustomTabView>
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
       child: TabBar(
-        controller: _tabController,
+        controller: widget.controller,
         dividerColor: Colors.transparent,
         indicatorSize: TabBarIndicatorSize.tab,
         indicator: BoxDecoration(

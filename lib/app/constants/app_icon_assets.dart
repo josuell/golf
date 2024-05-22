@@ -13,10 +13,13 @@ class AppIconAssets {
   static String videoIcon = "$iconBasePath/video_icon.png";
   static String searchIcon = "$iconBasePath/search_icon.svg";
   static String lockIcon = "$iconBasePath/lock_icon.png";
+  static String lockIcon2 = "$iconBasePath/lock.svg";
   static String applePay = "$iconBasePath/applepay.svg";
   static String stripe = "$iconBasePath/Stripe.svg";
   static String paypal = "$iconBasePath/paypal.svg";
   static String googlePay = "$iconBasePath/gpay.svg";
   static String blueCalendarIcon = "$iconBasePath/calendar-icon-blue.svg";
   static String shareIcon = "$iconBasePath/share-icon.svg";
+  static String browserIcon = "$iconBasePath/browser.svg";
+  static String starIcon = "$iconBasePath/star.svg";
 }

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/training/program_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/prgram/program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -96,6 +96,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                     Expanded(
                                       child: CustomTextButton(
                                           text: "Button",
+                                          textStyle: textTheme.displaySmall!,
                                           onPressed: () {
                                             pushScreenWithNavBar(
                                                 context,

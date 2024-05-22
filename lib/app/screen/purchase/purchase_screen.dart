@@ -10,11 +10,11 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class PurchaseScreen extends StatefulWidget {
+class PurchaseScreen<T> extends StatefulWidget {
   final String title;
   final Widget? leading;
   final bool? leadingIsDynamic;
-  final List<PurchaseModel> children;
+  final List<PurchaseModel<T>> children;
   const PurchaseScreen({
     super.key,
     required this.title,
@@ -24,12 +24,12 @@ class PurchaseScreen extends StatefulWidget {
   });
 
   @override
-  State<PurchaseScreen> createState() => _PurchaseScreenState();
+  State<PurchaseScreen> createState() => _PurchaseScreenState<T>();
 }
 
-class _PurchaseScreenState extends State<PurchaseScreen> {
+class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   bool isDiscountPrice = false;
-  dynamic selectedPrice;
+  T? selectedPrice;
   Widget? leading;
   @override
   void initState() {
@@ -124,7 +124,12 @@ class _PurchaseScreenState extends State<PurchaseScreen> {
                       Row(
                         mainAxisAlignment: MainAxisAlignment.spaceEvenly,
                         children: [
-                          leading!,
+                          Container(
+                            constraints: BoxConstraints(
+                                maxWidth: MediaQuery.sizeOf(context).width / 2,
+                                maxHeight: 140),
+                            child: leading!,
+                          ),
                           Expanded(
                             child: Container(
                               margin: const EdgeInsets.only(left: 24),
