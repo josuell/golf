@@ -9,6 +9,7 @@ import 'package:pod_player/pod_player.dart';
 
 class VideoWidget extends StatefulWidget {
   final String videoId;
+  final bool? canDisplayToFullScreen;
   final bool? isLocked;
   final double? playIconSize;
   final Widget? firstVisual;
@@ -22,6 +23,7 @@ class VideoWidget extends StatefulWidget {
     this.firstVisual,
     this.lockIconSize = 65,
     required this.defaultImageUrl,
+    this.canDisplayToFullScreen = false,
   });
 
   @override
@@ -39,8 +41,10 @@ class _VideoWidgetState extends State<VideoWidget> {
       "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
     };
     _controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(widget.videoId,
-          httpHeaders: headers),
+      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+        widget.videoId,
+        httpHeaders: headers,
+      ),
       podPlayerConfig: const PodPlayerConfig(
         autoPlay: false,
         isLooping: true,
@@ -64,7 +68,13 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   @override
   Widget build(BuildContext context) {
-    return widget.isLocked == true ? isLocked() : unlocked();
+    if (widget.isLocked == true) {
+      return isLocked();
+    } else if (widget.isLocked == false &&
+        widget.canDisplayToFullScreen == false) {
+      return unlocked();
+    }
+    return unlockedAndToFullScreen();
   }
 
   isLocked() {
@@ -90,6 +100,15 @@ class _VideoWidgetState extends State<VideoWidget> {
     );
   }
 
+  _defaultPodPlayer() {
+    PodVideoPlayer(
+      controller: _controller,
+      matchVideoAspectRatioToFrame: true,
+      matchFrameAspectRatioToVideo: true,
+      alwaysShowProgressBar: false,
+    );
+  }
+
   unlocked() {
     return Stack(
       fit: StackFit.expand,
@@ -97,15 +116,7 @@ class _VideoWidgetState extends State<VideoWidget> {
         CustomCachedImage(
           imageUrl: widget.defaultImageUrl,
         ),
-        Visibility(
-          visible: _isPlaying,
-          child: PodVideoPlayer(
-            controller: _controller,
-            matchVideoAspectRatioToFrame: true,
-            matchFrameAspectRatioToVideo: true,
-            alwaysShowProgressBar: false,
-          ),
-        ),
+        Visibility(visible: _isPlaying, child: _defaultPodPlayer()),
         Positioned.fill(
             child: Visibility(
           visible: !_isPlaying,
@@ -127,5 +138,62 @@ class _VideoWidgetState extends State<VideoWidget> {
         ))
       ],
     );
+  }
+
+  unlockedAndToFullScreen() {
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        CustomCachedImage(
+          imageUrl: widget.defaultImageUrl,
+        ),
+        Positioned.fill(
+            child: Visibility(
+          visible: !_isPlaying,
+          child: Center(
+            child: IconButton(
+              icon: Icon(
+                FontAwesomeIcons.play,
+                color: Colors.white,
+                size: widget.playIconSize ?? 65,
+              ),
+              onPressed: () {
+                _showPopupVideo(context);
+              },
+            ),
+          ),
+        ))
+      ],
+    );
+  }
+
+  void _showPopupVideo(BuildContext context) {
+    showDialog(
+        context: context,
+        builder: (BuildContext context) {
+          return OrientationBuilder(builder: (builder, orientation) {
+            if (orientation == Orientation.landscape) {
+              return SizedBox(
+                width: MediaQuery.of(context).size.width,
+                height: MediaQuery.of(context).size.height,
+                child: _defaultPodPlayer(),
+              );
+            }
+            return AlertDialog(
+              insetPadding: const EdgeInsets.all(20),
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                  borderRadius: BorderRadius.circular(16)),
+              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
+              content: SizedBox(
+                height: 300,
+                width: double.maxFinite,
+                child: Center(
+                  child: _defaultPodPlayer(),
+                ),
+              ),
+            );
+          });
+        });
   }
 }
