@@ -8,7 +8,8 @@ import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class ProfilScreen extends StatefulWidget {
-  const ProfilScreen({super.key});
+  final int? tabIndex;
+  const ProfilScreen({super.key, this.tabIndex});
 
   @override
   State<ProfilScreen> createState() => _ProfilScreenState();

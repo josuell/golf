@@ -8,6 +8,7 @@ class CustomTabView extends StatefulWidget {
   final Widget? stackContent;
   final double? stackHeight;
   final bool? scrollableWithTabBar;
+  final int? index;
   final Function(int index)? onIndexChanged;
   const CustomTabView({
     super.key,
@@ -17,6 +18,7 @@ class CustomTabView extends StatefulWidget {
     this.stackHeight,
     this.onIndexChanged,
     this.scrollableWithTabBar = false,
+    this.index,
   });
 
   @override
@@ -31,6 +33,12 @@ class _CustomTabViewState extends State<CustomTabView>
   void initState() {
     super.initState();
     _tabController = TabController(length: widget.items.length, vsync: this);
+
+    if (widget.index != null) {
+      setState(() {
+        _tabController.index = widget.index!;
+      });
+    }
     _tabController.addListener(() {
       widget.onIndexChanged!(_tabController.index);
     });
