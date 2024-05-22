@@ -50,6 +50,7 @@ class MorphotypesSolutionScreen extends StatelessWidget {
                       height: MediaQuery.of(context).size.height / 3,
                       child: const VideoWidget(
                         videoId: "",
+                        defaultImageUrl: "",
                       ),
                     ),
                     Container(

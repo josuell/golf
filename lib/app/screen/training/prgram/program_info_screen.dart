@@ -42,7 +42,10 @@ class _ProgramInfoScreenState extends State<ProgramInfoScreen> {
                           alignment: Alignment.center,
                           // fit: StackFit.expand,
                           children: [
-                            const VideoWidget(videoId: ""),
+                            const VideoWidget(
+                              videoId: "",
+                              defaultImageUrl: "",
+                            ),
                             Positioned(
                                 top: 0,
                                 child: Container(
