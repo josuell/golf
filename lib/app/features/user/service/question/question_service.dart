@@ -32,7 +32,7 @@ class QuestionService {
               response.data!["returnVideoUrl"],
             )
           : "";
-    } catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
   }

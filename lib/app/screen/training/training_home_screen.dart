@@ -287,11 +287,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                 successDialog(
                   word.userCreatedSuccess,
                   canPop: false,
-                  autoClosed: false,
+                  autoClosed: userProvider.welcomeVideoUrl.isEmpty,
                   buttonText: word.discover,
                   onCallback: (ctx) {
-                    Navigator.of(ctx).pop();
-                    welcomeVideoDialog(userProvider);
+                    if (userProvider.welcomeVideoUrl.isNotEmpty) {
+                      Navigator.of(ctx).pop();
+                      welcomeVideoDialog(userProvider);
+                    }
                   },
                 );
               },
