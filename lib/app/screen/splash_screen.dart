@@ -39,15 +39,16 @@ class _SplashScreenState extends State<SplashScreen> {
     UtilsProvider utilsProvider =
         Provider.of<UtilsProvider>(context, listen: false);
 
+    AuthProvider authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
+    bool hasToken = await authProvider.hasToken();
+
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
       try {
         await utilsProvider.onBoarding();
         if (mounted) {
-          AuthProvider authProvider =
-              Provider.of<AuthProvider>(context, listen: false);
-          var value = await authProvider.hasToken();
-          if (!value) {
+          if (!hasToken) {
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
@@ -60,9 +61,28 @@ class _SplashScreenState extends State<SplashScreen> {
           }
         }
       } catch (e) {
-        setState(() {
-          hasError = true;
-        });
+        // setState(() {
+        //   hasError = true;
+        // });
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.unexpectedError),
+              backgroundColor: ColorsPallete.red70,
+            ),
+          );
+          if (!hasToken) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
+          }
+        }
         throw Exception(e);
       }
     } else {

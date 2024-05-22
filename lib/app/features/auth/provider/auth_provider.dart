@@ -66,7 +66,7 @@ class AuthProvider with ChangeNotifier {
       String? fcmToken = await _pushNotificationToken();
       user.addAll({
         "firebaseToken": fcmToken!,
-        "isAndroid": Platform.isAndroid ? true : false,
+        "isAndroid": Platform.isAndroid,
       });
       TokenModel response = await authService.login(user);
       await saveToken(response.token, response.refreshToken);
@@ -137,12 +137,10 @@ class AuthProvider with ChangeNotifier {
         String? fcmToken = await _pushNotificationToken();
         userParams.addAll({
           "firebaseToken": fcmToken!,
-          "isAndroid": Platform.isAndroid ? true : false,
+          "isAndroid": Platform.isAndroid,
         });
-        userParams.addAll({
-          "firebaseToken": fcmToken,
-          "isAndroid": Platform.isAndroid ? true : false
-        });
+        userParams.addAll(
+            {"firebaseToken": fcmToken, "isAndroid": Platform.isAndroid});
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;

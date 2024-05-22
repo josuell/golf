@@ -195,30 +195,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                                   ),
                                                 ),
                                               ),
-                                              Center(
-                                                child: Text(
-                                                  word.onBoardingInformation,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
-                                              Center(
-                                                child: Text(
-                                                  word.onBoardingInformation,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
                                             ]),
                                 ),
                               ],
@@ -233,7 +209,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                     .onBoardingParameter.description.isNotEmpty
                                 ? utilsProvider
                                     .onBoardingParameter.description.length
-                                : 3,
+                                : 1,
                             effect: const ExpandingDotsEffect(
                               expansionFactor: 3,
                               dotHeight: 10,

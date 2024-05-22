@@ -124,6 +124,10 @@ class UtilsProvider with ChangeNotifier {
           logoImagePath: logoSavePath,
         );
       } catch (e) {
+        onBoardingParameter.setLocalPath(
+          backgroundImagePath: "",
+          logoImagePath: "",
+        );
         throw Exception(e);
       }
     }
