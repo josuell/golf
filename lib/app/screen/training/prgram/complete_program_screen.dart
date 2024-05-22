@@ -240,7 +240,13 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               ),
                               children: [
                                 PurchaseModel(
-                                    value: 0, child: const Text("programme"))
+                                    value: 0,
+                                    child: Text(
+                                      "programme",
+                                      style: textTheme.displayMedium!.copyWith(
+                                        color: Colors.white,
+                                      ),
+                                    ))
                               ],
                             );
                           }))),

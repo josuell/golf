@@ -96,7 +96,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                     Expanded(
                                       child: CustomTextButton(
                                           text: "Button",
-                                          textStyle: textTheme.displaySmall,
+                                          textStyle: textTheme.displaySmall!,
                                           onPressed: () {
                                             pushScreenWithNavBar(
                                                 context,
