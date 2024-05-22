@@ -44,13 +44,13 @@
     "@or": {
         "description": "or"
     },
-    "createMyAccount": "Je créer mon compte",
+    "createMyAccount": "Je crée mon compte",
     "@createMyAccount": {
-        "description": "Je créer mon compte"
+        "description": "Je crée mon compte"
     },
-    "createAccountInfo": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
+    "createAccountInfo": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "@createAccountInfo": {
-        "description": "Créé votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
+        "description": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
     },
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
@@ -105,9 +105,9 @@
     "@wantConnect": {
         "description": "Je me connecte"
     },
-    "connectInstruction": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d'InsideGolf",
+    "connectInstruction": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf",
     "@connectInstruction": {
-        "description": "Connectez-vous à votre compte accéder à toutes les fonctionnalités d'InsideGolf"
+        "description": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf"
     },
     "firstName": "Prénom",
     "@firstName": {
@@ -139,6 +139,18 @@
     },
     "emailExist": "L'Email que vous avez saisi a déjà été utilisé",
     "@emailExist": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistFacebook": "L'Email est déjà utilisé.\nEssayé de connecter avec Google/Apple ou un Identifiant!",
+    "@emailExistFacebook": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistGoogle": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Apple ou un Identifiant!",
+    "@emailExistGoogle": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistApple": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Google ou un Identifiant!",
+    "@emailExistApple": {
         "description": "L'Email que vous avez saisi a déjà été utilisé"
     },
     "emailNotExist": "L'Email que vous avez saisie n'existe pas!",
@@ -654,6 +666,18 @@
     "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
     "@fileTooLarge": {
         "description": "L'image ne doit pas dépasser 10 Mb"
+    },
+    "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
+    "@permissionsSettingsMessage": {
+        "description": "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application"
+    },
+    "reload" : "Relancer",
+    "@reload": {
+        "description": "Relancer"
+    },
+    "exit" : "Quitter",
+    "@exit": {
+        "description": "Quitter"
     },
     "addToMyPlan":"Ajouter à mon plan",
     "@addToMyPlan": {

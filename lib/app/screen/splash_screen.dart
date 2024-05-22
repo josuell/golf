@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -9,6 +10,7 @@ import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
@@ -22,6 +24,9 @@ class SplashScreen extends StatefulWidget {
 }
 
 class _SplashScreenState extends State<SplashScreen> {
+  bool hasError = false;
+  bool isLoading = true;
+
   @override
   void initState() {
     super.initState();
@@ -34,15 +39,16 @@ class _SplashScreenState extends State<SplashScreen> {
     UtilsProvider utilsProvider =
         Provider.of<UtilsProvider>(context, listen: false);
 
+    AuthProvider authProvider =
+        Provider.of<AuthProvider>(context, listen: false);
+    bool hasToken = await authProvider.hasToken();
+
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
-      bool operationSucceed = await utilsProvider.onBoarding();
-      if (operationSucceed) {
+      try {
+        await utilsProvider.onBoarding();
         if (mounted) {
-          AuthProvider authProvider =
-              Provider.of<AuthProvider>(context, listen: false);
-          var value = await authProvider.hasToken();
-          if (!value) {
+          if (!hasToken) {
             Navigator.pushAndRemoveUntil(
               context,
               MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
@@ -54,14 +60,37 @@ class _SplashScreenState extends State<SplashScreen> {
             );
           }
         }
+      } catch (e) {
+        // setState(() {
+        //   hasError = true;
+        // });
+        if (mounted) {
+          ScaffoldMessenger.of(context).showSnackBar(
+            SnackBar(
+              content: Text(AppLocalizations.of(context)!.unexpectedError),
+              backgroundColor: ColorsPallete.red70,
+            ),
+          );
+          if (!hasToken) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
+          }
+        }
+        throw Exception(e);
       }
     } else {
       showDialog(
           context: context,
           builder: (_) {
             return MessageDialog(
-              text:
-                  "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
+              text: AppLocalizations.of(context)!.permissionsSettingsMessage,
               primaryButtonAction: () {
                 openAppSettings();
                 loadAsync();
@@ -73,6 +102,34 @@ class _SplashScreenState extends State<SplashScreen> {
 
   @override
   Widget build(BuildContext context) {
+    if (hasError) {
+      Future.delayed(const Duration(seconds: 2), () {
+        setState(() {
+          hasError = false;
+          isLoading = false;
+        });
+        showDialog(
+            context: context,
+            builder: (_) {
+              return MessageDialog(
+                text: AppLocalizations.of(context)!.unexpectedError,
+                dialogType: DialogType.error,
+                primaryButtonText: AppLocalizations.of(context)!.reload,
+                primaryButtonColor: ColorsPallete.blue80,
+                primaryButtonAction: () {
+                  setState(() {
+                    isLoading = true;
+                  });
+                  loadAsync();
+                },
+                secondaryButtonText: AppLocalizations.of(context)!.exit,
+                secondaryButtonAction: () {
+                  exit(0);
+                },
+              );
+            });
+      });
+    }
     return Scaffold(
       body: SizedBox(
         width: MediaQuery.of(context).size.width,
@@ -90,10 +147,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 ),
               ),
             ),
-            const Positioned(
-              bottom: 100,
-              child: Loader(
-                color: ColorsPallete.blue80,
+            Visibility(
+              visible: isLoading,
+              child: const Positioned(
+                bottom: 100,
+                child: Loader(
+                  color: ColorsPallete.blue80,
+                ),
               ),
             ),
           ],

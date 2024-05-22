@@ -16,7 +16,7 @@ class ConstantValue {
       case ProductionMode.dev:
         return "http://54.37.227.218:5001";
       case ProductionMode.preprod:
-        return "https://spin360.madiapps.com";
+        return "https://preprod.in-sidegolf.com";
       case ProductionMode.prod:
         return "";
       default:

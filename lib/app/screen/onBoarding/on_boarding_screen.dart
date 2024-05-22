@@ -29,8 +29,7 @@ class OnBoardingScreen extends StatefulWidget {
   State<OnBoardingScreen> createState() => _OnBoardingScreenState();
 }
 
-class _OnBoardingScreenState extends State<OnBoardingScreen>
-    with TickerProviderStateMixin {
+class _OnBoardingScreenState extends State<OnBoardingScreen> {
   int instructionIndex = 0;
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
@@ -196,30 +195,6 @@ class _OnBoardingScreenState extends State<OnBoardingScreen>
                                                   ),
                                                 ),
                                               ),
-                                              Center(
-                                                child: Text(
-                                                  word.onBoardingInformation,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
-                                              Center(
-                                                child: Text(
-                                                  word.onBoardingInformation,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
                                             ]),
                                 ),
                               ],
@@ -234,7 +209,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen>
                                     .onBoardingParameter.description.isNotEmpty
                                 ? utilsProvider
                                     .onBoardingParameter.description.length
-                                : 3,
+                                : 1,
                             effect: const ExpandingDotsEffect(
                               expansionFactor: 3,
                               dotHeight: 10,

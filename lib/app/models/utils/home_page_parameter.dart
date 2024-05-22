@@ -11,8 +11,8 @@ class HomePageParameter {
     required this.description,
     required this.imageUrl,
     required this.videoUrl,
-    this.localBackgroundImagePath,
-    this.localLogoImagePath,
+    this.localBackgroundImagePath = "",
+    this.localLogoImagePath = "",
   });
 
   void setLocalPath({

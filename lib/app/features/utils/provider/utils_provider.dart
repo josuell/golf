@@ -43,7 +43,7 @@ class UtilsProvider with ChangeNotifier {
     }
   }
 
-  Future<bool> onBoarding() async {
+  Future<void> onBoarding() async {
     try {
       onLoading(true);
       onBoardingParameter = await _service.getParameters();
@@ -51,7 +51,6 @@ class UtilsProvider with ChangeNotifier {
         onBoardingParameter.videoUrl,
         onBoardingParameter.imageUrl,
       );
-      return true;
     } catch (error) {
       throw Exception(error);
     } finally {
@@ -128,6 +127,10 @@ class UtilsProvider with ChangeNotifier {
           logoImagePath: logoSavePath,
         );
       } catch (e) {
+        onBoardingParameter.setLocalPath(
+          backgroundImagePath: "",
+          logoImagePath: "",
+        );
         throw Exception(e);
       }
     }

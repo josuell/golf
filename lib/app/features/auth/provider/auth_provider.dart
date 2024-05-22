@@ -66,7 +66,7 @@ class AuthProvider with ChangeNotifier {
       String? fcmToken = await _pushNotificationToken();
       user.addAll({
         "firebaseToken": fcmToken!,
-        "isAndroid": Platform.isAndroid ? true : false,
+        "isAndroid": Platform.isAndroid,
       });
       TokenModel response = await authService.login(user);
       await saveToken(response.token, response.refreshToken);
@@ -137,12 +137,10 @@ class AuthProvider with ChangeNotifier {
         String? fcmToken = await _pushNotificationToken();
         userParams.addAll({
           "firebaseToken": fcmToken!,
-          "isAndroid": Platform.isAndroid ? true : false,
+          "isAndroid": Platform.isAndroid,
         });
-        userParams.addAll({
-          "firebaseToken": fcmToken,
-          "isAndroid": Platform.isAndroid ? true : false
-        });
+        userParams.addAll(
+            {"firebaseToken": fcmToken, "isAndroid": Platform.isAndroid});
         TokenModel response = await authService.googleSignInService(userParams);
         await saveToken(response.token, response.refreshToken);
         signinMethod = SigninMethod.google;
@@ -152,7 +150,7 @@ class AuthProvider with ChangeNotifier {
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.emailExist;
+        errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
       } else if (e.response!.statusCode != 403) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
@@ -164,7 +162,9 @@ class AuthProvider with ChangeNotifier {
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      throw Exception("Dissmiss");
+      String error =
+          e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
+      throw Exception(error);
     } finally {
       onLoading(false);
     }
@@ -204,7 +204,7 @@ class AuthProvider with ChangeNotifier {
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.emailExist;
+        errorMessage = AppLocalizations.of(context)!.emailExistApple;
       } else if (e.response!.statusCode == 403) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
