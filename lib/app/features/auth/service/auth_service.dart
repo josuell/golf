@@ -56,4 +56,15 @@ class AuthService {
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     return response.statusCode;
   }
+
+  Future<void> deleteFirebaseToken(String token) async {
+    try {
+      await api.dio().then(
+          (methode) => methode.put(AuthEndPoint.deleteFirebaseToken, data: {
+                "firebaseToken": [token],
+              }));
+    } catch (e) {
+      throw Exception();
+    }
+  }
 }

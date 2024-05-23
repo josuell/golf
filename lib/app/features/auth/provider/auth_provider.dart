@@ -65,11 +65,15 @@ class AuthProvider with ChangeNotifier {
       onLoading(true);
       String? fcmToken = await _pushNotificationToken();
       user.addAll({
-        "firebaseToken": fcmToken!,
+        "firebaseToken": [fcmToken!],
         "isAndroid": Platform.isAndroid,
       });
       TokenModel response = await authService.login(user);
-      await saveToken(response.token, response.refreshToken);
+      await saveToken(
+        accessToken: response.token,
+        refreshToken: response.refreshToken,
+        firebaseToken: fcmToken,
+      );
       onLoading(false);
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
@@ -89,24 +93,39 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
-  Future<void> saveToken(newToken, newRefreshToken) async {
+  Future<void> saveToken({
+    required String accessToken,
+    required String refreshToken,
+    required String firebaseToken,
+  }) async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, accessToken);
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, refreshToken);
     await prefs.setStringValue(
-        SharedPreferenceKey.refreshToken, newRefreshToken);
+        SharedPreferenceKey.firebaseToken, firebaseToken);
   }
 
   Future<void> logOut() async {
-    final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
-    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+    try {
+      final prefs = SharedPreferencesUtils.instance;
+      String token =
+          await prefs.getStringValue(SharedPreferenceKey.firebaseToken);
+      if (token.isNotEmpty) {
+        await authService.deleteFirebaseToken(token);
+      }
+      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+      await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+      await prefs.setStringValue(SharedPreferenceKey.firebaseToken, "");
 
-    switch (signinMethod) {
-      case SigninMethod.google:
-        await googleLogOut();
-        break;
-      default:
-        break;
+      switch (signinMethod) {
+        case SigninMethod.google:
+          await googleLogOut();
+          break;
+        default:
+          break;
+      }
+    } catch (e) {
+      throw Exception();
     }
   }
 
@@ -136,13 +155,15 @@ class AuthProvider with ChangeNotifier {
         };
         String? fcmToken = await _pushNotificationToken();
         userParams.addAll({
-          "firebaseToken": fcmToken!,
+          "firebaseToken": [fcmToken!],
           "isAndroid": Platform.isAndroid,
         });
-        userParams.addAll(
-            {"firebaseToken": fcmToken, "isAndroid": Platform.isAndroid});
         TokenModel response = await authService.googleSignInService(userParams);
-        await saveToken(response.token, response.refreshToken);
+        await saveToken(
+          accessToken: response.token,
+          refreshToken: response.refreshToken,
+          firebaseToken: fcmToken,
+        );
         signinMethod = SigninMethod.google;
       } else {
         throw Exception("Dissmiss");
@@ -151,7 +172,7 @@ class AuthProvider with ChangeNotifier {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
-      } else if (e.response!.statusCode != 403) {
+      } else if (e.response!.statusCode == 403) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
       } else {
@@ -195,11 +216,15 @@ class AuthProvider with ChangeNotifier {
 
       String? fcmToken = await _pushNotificationToken();
       userParams.addAll({
-        "firebaseToken": fcmToken!,
+        "firebaseToken": [fcmToken!],
         "isAndroid": Platform.isAndroid ? true : false,
       });
       TokenModel response = await authService.appleSignInService(userParams);
-      await saveToken(response.token, response.refreshToken);
+      await saveToken(
+        accessToken: response.token,
+        refreshToken: response.refreshToken,
+        firebaseToken: fcmToken,
+      );
       signinMethod = SigninMethod.apple;
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {

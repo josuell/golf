@@ -11,7 +11,8 @@ class MessageDialog extends StatefulWidget {
   final void Function()? primaryButtonAction;
   final void Function()? secondaryButtonAction;
   final bool? addCancelButton;
-  final bool? closeOnPrimaryClicked;
+  final bool? autoCloseOnPrimaryButtonClicked;
+  final bool? autoCloseOnSencondButtonClicked;
   final Color? primaryButtonColor;
   final Color? secondaryButtonColor;
   final DialogType? dialogType;
@@ -24,7 +25,8 @@ class MessageDialog extends StatefulWidget {
     this.primaryButtonAction,
     this.secondaryButtonAction,
     this.addCancelButton = false,
-    this.closeOnPrimaryClicked = true,
+    this.autoCloseOnPrimaryButtonClicked = true,
+    this.autoCloseOnSencondButtonClicked = true,
     this.primaryButtonColor,
     this.secondaryButtonColor = ColorsPallete.red70,
     this.dialogType = DialogType.success,
@@ -105,7 +107,7 @@ class _MessageDialogState extends State<MessageDialog>
                   if (widget.primaryButtonAction != null) {
                     widget.primaryButtonAction!();
                   }
-                  if (widget.closeOnPrimaryClicked!) {
+                  if (widget.autoCloseOnPrimaryButtonClicked!) {
                     Future.delayed(const Duration(milliseconds: 700), () {
                       Navigator.of(context).pop();
                     });
@@ -128,9 +130,11 @@ class _MessageDialogState extends State<MessageDialog>
                   if (widget.secondaryButtonAction != null) {
                     widget.secondaryButtonAction!();
                   }
-                  Future.delayed(const Duration(milliseconds: 700), () {
-                    Navigator.of(context).pop();
-                  });
+                  if (widget.autoCloseOnSencondButtonClicked!) {
+                    Future.delayed(const Duration(milliseconds: 700), () {
+                      Navigator.of(context).pop();
+                    });
+                  }
                 },
               ),
             ),
