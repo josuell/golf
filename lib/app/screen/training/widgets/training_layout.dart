@@ -33,6 +33,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
+
     return Container(
       decoration: BoxDecoration(
         color: widget.isBackgroundDark
@@ -66,7 +67,12 @@ class _TrainingLayoutState extends State<TrainingLayout> {
                     width: 114,
                     height: 35,
                     child: CustomTextButton(
+                      foregroundColor: ColorsPallete.green60,
                       text: widget.buttonText ?? word.see,
+                      textStyle: textTheme.bodyMedium!.copyWith(
+                        color: ColorsPallete.green60,
+                        fontWeight: FontWeight.w900,
+                      ),
                       onPressed: () {
                         if (widget.onButtonPressed != null) {
                           widget.onButtonPressed!();
@@ -75,10 +81,6 @@ class _TrainingLayoutState extends State<TrainingLayout> {
                       backgroundColor: !widget.isBackgroundDark
                           ? ColorsPallete.blue
                           : ColorsPallete.white,
-                      textStyle: textTheme.displaySmall!.copyWith(
-                        color: ColorsPallete.green60,
-                        fontWeight: FontWeight.bold,
-                      ),
                     ),
                   ),
                 ],

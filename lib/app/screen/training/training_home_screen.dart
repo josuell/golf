@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/screen/training/fault/fault_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
@@ -178,21 +179,11 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     ),
                   ),
                   TrainingLayout(
-                    heigthCard: 120,
-                    isBackgroundDark: false,
-                    title: 'Training fautes',
-                    cardContent: CarouselSlider(
-                      items: carouselSpeedTrainingItems,
-                      options: CarouselOptions(
-                        height: 200,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
                     heigthCard: 150,
                     title: 'Training fautes',
+                    onButtonPressed: () {
+                      pushScreenWithNavBar(context, const FaultScreen());
+                    },
                     cardContent: CarouselSlider(
                       items: carouselTrainingFautes,
                       options: CarouselOptions(

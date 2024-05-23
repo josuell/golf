@@ -10,6 +10,8 @@ class FaultScreen extends StatefulWidget {
 class _FaultScreenState extends State<FaultScreen> {
   @override
   Widget build(BuildContext context) {
-    return const Text("fault");
+    return Scaffold(
+
+    );
   }
 }
