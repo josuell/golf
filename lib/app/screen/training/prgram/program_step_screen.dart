@@ -230,30 +230,81 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    // Expanded(
+                    //   child: CheckboxListTile(
+                    //       title: Text(
+                    //         word.view,
+                    //         style: textTheme.displaySmall,
+                    //       ),
+                    //       activeColor: ColorsPallete.green60,
+                    //       value: false,
+                    //       contentPadding:
+                    //           const EdgeInsets.symmetric(horizontal: 0),
+                    //       controlAffinity: ListTileControlAffinity.leading,
+                    //       onChanged: null),
+                    // ),
                     Expanded(
-                      child: CheckboxListTile(
-                          title: Text(
-                            word.view,
-                            style: textTheme.displaySmall,
-                          ),
+                        child: Row(
+                      children: [
+                        Checkbox(
+                          value: true,
+                          onChanged: (value) {},
                           activeColor: ColorsPallete.green60,
-                          value: false,
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          onChanged: null),
-                    ),
+                        ),
+                        Text(
+                          word.acquired,
+                          style: textTheme.displaySmall,
+                        ),
+                      ],
+                    )),
                     Expanded(
-                      child: CheckboxListTile(
-                          title: Text(
-                            word.view,
-                            style: textTheme.displaySmall,
-                          ),
+                        child: Row(
+                      children: [
+                        Checkbox(
+                          value: true,
+                          onChanged: (value) {},
                           activeColor: ColorsPallete.green60,
-                          value: false,
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          onChanged: null),
-                    ),
+                        ),
+                        Text(
+                          word.acquired,
+                          style: textTheme.displaySmall,
+                        ),
+                      ],
+                    )),
+                    // Expanded(
+                    //   child: CheckboxListTile(
+                    //       title: Text(
+                    //         word.acquired,
+                    //         style: textTheme.displaySmall,
+                    //       ),
+                    //       activeColor: ColorsPallete.green60,
+                    //       value: false,
+                    //       contentPadding: EdgeInsets.zero,
+                    //       controlAffinity: ListTileControlAffinity.leading,
+                    //       onChanged: null),
+                    // ),
+                    Expanded(
+                      child: IconTextButton(
+                        backgroundColor: Colors.transparent,
+                        foregroundColor: ColorsPallete.grey60,
+                        icon: Image.asset(
+                          AppIconAssets.eyeIcon,
+                          fit: BoxFit.cover,
+                          width: 12,
+                          height: 12,
+                        ),
+                        isUpperCase: false,
+                        isExpanded: false,
+                        textAlign: TextAlign.start,
+                        alignment: MainAxisAlignment.start,
+                        text: word.form,
+                        overflow: TextOverflow.clip,
+                        style: textTheme.displaySmall!.copyWith(
+                            fontSize: MediaQuery.sizeOf(context).width / 35),
+                        onPressed: () {},
+                        padding: EdgeInsets.zero,
+                      ),
+                    )
                   ],
                 ),
                 Expanded(
