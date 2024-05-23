@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -42,7 +43,11 @@ class TrainingSolution extends StatelessWidget {
               child: Stack(
                 fit: StackFit.expand,
                 children: [
-                  const CustomCachedImage(imageUrl: ""),
+                  const VideoWidget(
+                    videoId: "",
+                    defaultImageUrl: "",
+                    canDisplayToFullScreen: false,
+                  ),
                   Positioned.fill(
                       child: Center(
                           child: IconButton(
