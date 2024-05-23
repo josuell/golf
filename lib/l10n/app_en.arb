@@ -718,5 +718,13 @@
     "toSubscribe":"S'abonner",
     "@toSubscribe": {
         "description": "S'abonner"
+    },
+    "top10":"Vidéos top 10",
+    "@top10": {
+        "description": "Vidéos top 10"
+    },
+    "faultDescription":"Trouver votre faute motrice et appliquer les drills adaptés pour corriger.",
+    "@faultDescription": {
+        "description": "Trouver votre faute motrice et appliquer les drills adaptés pour corriger."
     }
 }
