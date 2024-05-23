@@ -9,6 +9,7 @@ class IconTextButton extends StatelessWidget {
   final Widget icon;
   final void Function() onPressed;
   final double? height;
+  final double? width;
   final double? iconHeight;
   final bool? isUpperCase;
   final TextAlign? textAlign;
@@ -32,13 +33,14 @@ class IconTextButton extends StatelessWidget {
     this.overflow,
     this.padding,
     this.alignment,
+    this.width = double.maxFinite,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: height ?? 48,
-      width: double.maxFinite,
+      width: width ?? double.maxFinite,
       child: ElevatedButton(
           onPressed: () => onPressed(),
           style: ElevatedButton.styleFrom(
