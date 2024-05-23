@@ -164,7 +164,6 @@
     "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
     "reload" : "Relancer",
     "exit" : "Quitter",
-    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
     "addToMyPlan":"Ajouter à mon plan",
     "pro":"Professionnel",
     "size":"Taille",

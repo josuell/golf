@@ -1,9 +1,12 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -227,30 +230,81 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                 Row(
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
+                    // Expanded(
+                    //   child: CheckboxListTile(
+                    //       title: Text(
+                    //         word.view,
+                    //         style: textTheme.displaySmall,
+                    //       ),
+                    //       activeColor: ColorsPallete.green60,
+                    //       value: false,
+                    //       contentPadding:
+                    //           const EdgeInsets.symmetric(horizontal: 0),
+                    //       controlAffinity: ListTileControlAffinity.leading,
+                    //       onChanged: null),
+                    // ),
                     Expanded(
-                      child: CheckboxListTile(
-                          title: Text(
-                            word.view,
-                            style: textTheme.displaySmall,
-                          ),
+                        child: Row(
+                      children: [
+                        Checkbox(
+                          value: true,
+                          onChanged: (value) {},
                           activeColor: ColorsPallete.green60,
-                          value: false,
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          onChanged: null),
-                    ),
+                        ),
+                        Text(
+                          word.acquired,
+                          style: textTheme.displaySmall,
+                        ),
+                      ],
+                    )),
                     Expanded(
-                      child: CheckboxListTile(
-                          title: Text(
-                            word.view,
-                            style: textTheme.displaySmall,
-                          ),
+                        child: Row(
+                      children: [
+                        Checkbox(
+                          value: true,
+                          onChanged: (value) {},
                           activeColor: ColorsPallete.green60,
-                          value: false,
-                          contentPadding: EdgeInsets.zero,
-                          controlAffinity: ListTileControlAffinity.leading,
-                          onChanged: null),
-                    ),
+                        ),
+                        Text(
+                          word.acquired,
+                          style: textTheme.displaySmall,
+                        ),
+                      ],
+                    )),
+                    // Expanded(
+                    //   child: CheckboxListTile(
+                    //       title: Text(
+                    //         word.acquired,
+                    //         style: textTheme.displaySmall,
+                    //       ),
+                    //       activeColor: ColorsPallete.green60,
+                    //       value: false,
+                    //       contentPadding: EdgeInsets.zero,
+                    //       controlAffinity: ListTileControlAffinity.leading,
+                    //       onChanged: null),
+                    // ),
+                    Expanded(
+                      child: IconTextButton(
+                        backgroundColor: Colors.transparent,
+                        foregroundColor: ColorsPallete.grey60,
+                        icon: Image.asset(
+                          AppIconAssets.eyeIcon,
+                          fit: BoxFit.cover,
+                          width: 12,
+                          height: 12,
+                        ),
+                        isUpperCase: false,
+                        isExpanded: false,
+                        textAlign: TextAlign.start,
+                        alignment: MainAxisAlignment.start,
+                        text: word.form,
+                        overflow: TextOverflow.clip,
+                        style: textTheme.displaySmall!.copyWith(
+                            fontSize: MediaQuery.sizeOf(context).width / 35),
+                        onPressed: () {},
+                        padding: EdgeInsets.zero,
+                      ),
+                    )
                   ],
                 ),
                 Expanded(
@@ -258,47 +312,47 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Expanded(
-                        child: GestureDetector(
-                          onTap: () {},
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                FontAwesomeIcons.plus,
-                                color: ColorsPallete.grey50,
-                                size: 12,
-                              ),
-                              Text(
-                                word.addToFavorites,
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displayMedium!
-                                    .copyWith(color: ColorsPallete.grey60),
-                              )
-                            ],
+                        child: IconTextButton(
+                          backgroundColor: Colors.transparent,
+                          foregroundColor: ColorsPallete.grey60,
+                          icon: Image.asset(
+                            AppIconAssets.calendarIcon,
+                            fit: BoxFit.cover,
+                            width: 12,
+                            height: 12,
                           ),
+                          isUpperCase: false,
+                          isExpanded: false,
+                          textAlign: TextAlign.start,
+                          alignment: MainAxisAlignment.start,
+                          text: word.addToMyPlan,
+                          overflow: TextOverflow.clip,
+                          style: textTheme.displaySmall!.copyWith(
+                              fontSize: MediaQuery.sizeOf(context).width / 35),
+                          onPressed: () {},
+                          padding: EdgeInsets.zero,
                         ),
                       ),
-                      Expanded(
-                        child: GestureDetector(
-                          onTap: () {},
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                FontAwesomeIcons.star,
-                                color: ColorsPallete.yellow80,
-                                size: 12,
-                              ),
-                              Text(
-                                word.addToFavorites,
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displayMedium!
-                                    .copyWith(color: ColorsPallete.grey60),
-                              )
-                            ],
-                          ),
+                      IconTextButton(
+                        width: 75,
+                        backgroundColor: Colors.transparent,
+                        foregroundColor: ColorsPallete.grey60,
+                        icon: SvgPicture.asset(
+                          AppIconAssets.starIcon,
+                          fit: BoxFit.cover,
+                          width: 12,
+                          height: 12,
                         ),
-                      )
+                        isUpperCase: false,
+                        isExpanded: false,
+                        textAlign: TextAlign.start,
+                        alignment: MainAxisAlignment.start,
+                        text: "Favoris",
+                        style: textTheme.displaySmall!.copyWith(
+                            fontSize: MediaQuery.sizeOf(context).width / 35),
+                        onPressed: () {},
+                        padding: EdgeInsets.zero,
+                      ),
                     ],
                   ),
                 )
