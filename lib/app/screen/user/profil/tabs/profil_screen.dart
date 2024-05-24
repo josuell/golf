@@ -380,26 +380,31 @@ class _ProfilTabState extends State<ProfilTab> {
                                       dialogType: DialogType.info,
                                       primaryButtonText: word.no,
                                       secondaryButtonText: word.yes,
-                                      closeOnPrimaryClicked: true,
+                                      autoCloseOnSencondButtonClicked: true,
                                       secondaryButtonAction: () async {
                                         profilProvider.onLoading(true);
                                         var authProvider =
                                             Provider.of<AuthProvider>(context,
                                                 listen: false);
-                                        await authProvider.logOut();
-
-                                        profilProvider.resetProfil();
-                                        profilProvider.onLoading(false);
-                                        Future.delayed(
-                                            const Duration(milliseconds: 700),
-                                            () async {
-                                          pushReplacementWithoutNavBar(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (_) =>
-                                                  const OnBoardingScreen(),
-                                            ),
-                                          );
+                                        await authProvider
+                                            .logOut()
+                                            .then((value) {
+                                          Future.delayed(
+                                              const Duration(milliseconds: 600),
+                                              () async {
+                                            profilProvider.resetProfil();
+                                            profilProvider.onLoading(false);
+                                            pushReplacementWithoutNavBar(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (_) =>
+                                                    const OnBoardingScreen(),
+                                              ),
+                                            );
+                                          });
+                                        }).onError((error, stackTrace) {
+                                          profilProvider.onLoading(false);
+                                          errorDialog(word.unexpectedError);
                                         });
                                       },
                                     ));
@@ -422,6 +427,27 @@ class _ProfilTabState extends State<ProfilTab> {
         ),
       );
     });
+  }
+
+  void errorDialog(String message, {void Function()? onCallback}) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: false,
+          child: MessageDialog(
+            text: message,
+            dialogType: DialogType.error,
+            primaryButtonAction: () {
+              if (onCallback != null) {
+                onCallback();
+              }
+            },
+          ),
+        );
+      },
+    );
   }
 
   editImage(

@@ -320,7 +320,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           canPop: canPop,
           child: MessageDialog(
             text: message,
-            closeOnPrimaryClicked: autoClosed,
+            autoCloseOnPrimaryButtonClicked: autoClosed,
             primaryButtonText: buttonText ?? "OK",
             dialogType: DialogType.success,
             primaryButtonAction: () => onCallback!(ctx),

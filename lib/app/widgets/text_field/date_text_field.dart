@@ -41,7 +41,11 @@ class _DateTextFieldState extends State<DateTextField> {
             dateFieldValidate = true;
             dateInputController.text = formattedDateString;
           } else {
-            dateFieldValidate = false;
+            if (dateInputController.text.isEmpty) {
+              dateFieldValidate = false;
+            } else {
+              dateFieldValidate = true;
+            }
           }
         });
 
