@@ -60,6 +60,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     text: word.errorOnLoadingPrograms,
                     dialogType: DialogType.error,
                     primaryButtonText: word.yes,
+                    primaryButtonColor: ColorsPallete.green60,
                     secondaryButtonText: word.no,
                     autoCloseOnPrimaryButtonClicked: true,
                     autoCloseOnSencondButtonClicked: true,
