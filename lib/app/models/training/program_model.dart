@@ -16,6 +16,6 @@ class ProgramModel {
         id: json["id"],
         name: json["name"],
         imageUrl: json["imageUrl"],
-        specifications: json["specifications"]);
+        specifications: List<String>.from(json["specifications"] as List));
   }
 }
