@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/training_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -35,9 +35,9 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
   fetchPrograms({bool refetchOnNull = false}) async {
     onError = false;
     try {
-      var provider = Provider.of<TrainingProvider>(context, listen: false);
+      var provider = Provider.of<ProgramProvider>(context, listen: false);
       if (provider.programs.isEmpty || refetchOnNull == true) {
-        await Provider.of<TrainingProvider>(context, listen: false)
+        await Provider.of<ProgramProvider>(context, listen: false)
             .getAllPrograms();
       }
     } catch (error) {
@@ -51,7 +51,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<TrainingProvider>(builder: (context, provider, child) {
+    return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (onError) {
           showDialog(
@@ -156,8 +156,8 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                                               pushScreenWithNavBar(
                                                                   context,
                                                                   ProgramScreen(
-                                                                    title: program
-                                                                        .name,
+                                                                    program:
+                                                                        program,
                                                                   ));
                                                             }),
                                                       ),
