@@ -175,5 +175,6 @@
     "buyFormation":"Acheter la formation",
     "toSubscribe":"S'abonner",
     "top10":"Vidéos top 10",
-    "faultDescription":"Trouver votre faute motrice et appliquer les drills adaptés pour corriger."
+    "faultDescription":"Trouver votre faute motrice et appliquer les drills adaptés pour corriger.",
+    "errorOnLoadingPrograms":"Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?"
 }
