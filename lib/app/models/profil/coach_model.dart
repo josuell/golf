@@ -1,6 +1,9 @@
-class Coach {
-  final String? imageUrl;
-  final String? name;
+class CoachModel {
+  final String imageUrl;
+  final String name;
 
-  Coach({this.imageUrl, this.name});
+  CoachModel({
+    required this.imageUrl,
+    required this.name,
+  });
 }

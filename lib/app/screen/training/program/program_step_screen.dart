@@ -91,7 +91,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         children: [
                           const Expanded(
                               child: CoachContainer(
-                            coaches: ["url1", "url2"],
+                            coaches: [],
                           )),
                           verticalDivider(),
                           const SizedBox(

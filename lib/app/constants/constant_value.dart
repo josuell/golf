@@ -4,7 +4,7 @@ class ConstantValue {
   static int questionNumber = 5;
   static int emailExistStatusCode = 409;
 
-  static ProductionMode productionMode = ProductionMode.preprod;
+  static ProductionMode productionMode = ProductionMode.dev;
 
   static const int timeoutDuration = 30;
 

@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart
 import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
@@ -13,7 +14,6 @@ import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
 import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
-import 'package:inside_golf_mobile/app/screen/training/prgram/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
