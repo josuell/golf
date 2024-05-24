@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 
 class CustomAppBar extends StatelessWidget implements PreferredSize {
@@ -14,12 +15,14 @@ class CustomAppBar extends StatelessWidget implements PreferredSize {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           const CustomBackButton(),
-          Center(
-            child: Text(
-              title,
-              style: textTheme.displayMedium,
-              overflow: TextOverflow.clip,
-              textAlign: TextAlign.center,
+          Expanded(
+            child: Center(
+              child: Text(
+                title,
+                style: textTheme.titleSmall,
+                overflow: TextOverflow.clip,
+                textAlign: TextAlign.center,
+              ),
             ),
           )
         ],
