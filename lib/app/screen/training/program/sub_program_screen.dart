@@ -29,6 +29,9 @@ class _ProgramScreenState extends State<ProgramScreen> {
   @override
   void initState() {
     super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      fetchSubPrograms();
+    });
   }
 
   Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
@@ -37,7 +40,9 @@ class _ProgramScreenState extends State<ProgramScreen> {
         var provider = Provider.of<ProgramProvider>(context, listen: false);
         await provider.getSubPrograms(widget.program);
       } catch (error) {
-        onError = true;
+        setState(() {
+          onError = true;
+        });
       }
     }
   }
@@ -48,7 +53,6 @@ class _ProgramScreenState extends State<ProgramScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        fetchSubPrograms();
         if (onError) {
           showDialog(
               context: context,

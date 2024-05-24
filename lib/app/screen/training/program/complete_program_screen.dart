@@ -38,6 +38,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
   @override
   void initState() {
     super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      fetchPlan();
+    });
   }
 
   bool onError = false;
@@ -49,7 +52,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
         await provider.getCompletePlan(widget.programModel);
       }
     } catch (error) {
-      onError = true;
+      setState(() {
+        onError = true;
+      });
     }
   }
 
@@ -59,7 +64,6 @@ class _CompleteProgramState extends State<CompleteProgram> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        fetchPlan();
         if (onError) {
           showDialog(
               context: context,

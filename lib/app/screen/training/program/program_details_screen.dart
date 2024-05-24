@@ -37,6 +37,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   void initState() {
     // TODO: implement initState
     super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      fetchDetails();
+    });
   }
 
   fetchDetails({bool refetch = false}) async {
@@ -45,7 +48,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         var provider = Provider.of<ProgramProvider>(context, listen: false);
         await provider.getSubProgramDetails(widget.subProgram);
       } catch (error) {
-        onError = true;
+        setState(() {
+          onError = true;
+        });
       }
     }
   }
@@ -57,7 +62,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        fetchDetails();
         if (onError) {
           showDialog(
               context: context,
