@@ -15,6 +15,7 @@ class TrainingProvider with ChangeNotifier {
 
   Future<void> getAllPrograms() async {
     try {
+      changeLoading(true);
       programs = await _service.getAllPrograms();
       notifyListeners();
     } catch (error) {
