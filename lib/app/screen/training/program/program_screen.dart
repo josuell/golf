@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_info_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -22,11 +24,51 @@ class ProgramScreen extends StatefulWidget {
 }
 
 class _ProgramScreenState extends State<ProgramScreen> {
+  bool onError = false;
+  ProgramModel? program;
+
+  @override
+  void initState() {
+    super.initState();
+    fetchSubPrograms();
+  }
+
+  Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
+    if (widget.program.subPrograms.isEmpty || fetchOnEmpty) {
+      try {
+        var provider = Provider.of<ProgramProvider>(context, listen: false);
+        await provider.getSubPrograms(program!);
+      } catch (error) {
+        setState(() {
+          onError = true;
+        });
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
+      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        if (onError) {
+          showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                    text: word.errorOnLoadingPrograms,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.yes,
+                    primaryButtonColor: ColorsPallete.green60,
+                    secondaryButtonText: word.no,
+                    autoCloseOnPrimaryButtonClicked: true,
+                    autoCloseOnSencondButtonClicked: true,
+                    primaryButtonAction: () {
+                      fetchSubPrograms(fetchOnEmpty: true);
+                    },
+                  ));
+        }
+      });
       return LoaderWrapper(
         isLoading: provider.isOnLoading,
         child: Scaffold(
