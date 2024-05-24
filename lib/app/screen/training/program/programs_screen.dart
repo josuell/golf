@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -22,6 +23,12 @@ class ProgramsScreen extends StatefulWidget {
 }
 
 class _ProgramsScreenState extends State<ProgramsScreen> {
+  @override
+  void initState() {
+    super.initState();
+    fetchPrograms();
+  }
+
   bool onError = false;
   fetchPrograms() async {
     onError = false;
@@ -107,81 +114,79 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                 ),
                 Expanded(
                     child: RefreshIndicator(
-                  onRefresh: () async {},
-                  child: SingleChildScrollView(
-                    child: Wrap(
-                      spacing: 8,
-                      runSpacing: 8,
-                      children:
-                          List.generate(provider.programs.length, (index) {
-                        var program = provider.programs[index];
-                        return SizedBox(
-                          width: MediaQuery.of(context).size.width / 2 - 32,
-                          height: 300,
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              ClipRRect(
-                                borderRadius: BorderRadius.circular(16),
-                                child: CustomCachedImage(
-                                  imageUrl: program.imageUrl,
-                                ),
-                              ),
-                              Positioned.fill(
-                                child: Padding(
-                                  padding: const EdgeInsets.all(8),
-                                  child: Column(
-                                    mainAxisAlignment: MainAxisAlignment.end,
-                                    children: [
-                                      Row(
+                        onRefresh: () async {},
+                        child: GridView.builder(
+                            itemCount: provider.programs.length,
+                            gridDelegate:
+                                const SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    mainAxisSpacing: 5,
+                                    crossAxisSpacing: 5,
+                                    childAspectRatio: 0.75),
+                            itemBuilder: (context, index) {
+                              var program = provider.programs[index];
+                              return Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: CustomCachedImage(
+                                      imageUrl: program.imageUrl,
+                                    ),
+                                  ),
+                                  Positioned.fill(
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: Column(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.end,
                                         children: [
-                                          Expanded(
-                                            child: CustomTextButton(
-                                                text: program.name,
-                                                textStyle:
-                                                    textTheme.displaySmall!,
-                                                onPressed: () {
-                                                  pushScreenWithNavBar(
-                                                      context,
-                                                      ProgramScreen(
-                                                        title: program.name,
-                                                      ));
-                                                }),
-                                          ),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          Container(
-                                            height: 40,
-                                            width: 40,
-                                            decoration: BoxDecoration(
-                                                color: Colors.white,
-                                                borderRadius:
-                                                    BorderRadius.circular(20)),
-                                            child: IconButton(
-                                              onPressed: () {},
-                                              icon: Image.asset(
-                                                AppIconAssets.eyeIcon,
-                                                width: 15,
-                                                height: 15,
-                                                fit: BoxFit.cover,
+                                          Row(
+                                            children: [
+                                              Expanded(
+                                                child: CustomTextButton(
+                                                    text: program.name,
+                                                    textStyle:
+                                                        textTheme.displaySmall!,
+                                                    onPressed: () {
+                                                      pushScreenWithNavBar(
+                                                          context,
+                                                          ProgramScreen(
+                                                            title: program.name,
+                                                          ));
+                                                    }),
                                               ),
-                                              color: Colors.white,
-                                            ),
-                                          )
+                                              const SizedBox(
+                                                width: 8,
+                                              ),
+                                              Container(
+                                                height: 40,
+                                                width: 40,
+                                                decoration: BoxDecoration(
+                                                    color: Colors.white,
+                                                    borderRadius:
+                                                        BorderRadius.circular(
+                                                            20)),
+                                                child: IconButton(
+                                                  onPressed: () {},
+                                                  icon: Image.asset(
+                                                    AppIconAssets.eyeIcon,
+                                                    width: 15,
+                                                    height: 15,
+                                                    fit: BoxFit.cover,
+                                                  ),
+                                                  color: Colors.white,
+                                                ),
+                                              )
+                                            ],
+                                          ),
                                         ],
                                       ),
-                                    ],
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        );
-                      }),
-                    ),
-                  ),
-                ))
+                                    ),
+                                  )
+                                ],
+                              );
+                            })))
               ],
             ),
           ),
