@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -131,71 +133,8 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                             childAspectRatio: 0.75),
                                     itemBuilder: (context, index) {
                                       var program = provider.programs[index];
-                                      return Stack(
-                                        fit: StackFit.expand,
-                                        children: [
-                                          ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(16),
-                                            child: CustomCachedImage(
-                                              imageUrl: program.imageUrl,
-                                            ),
-                                          ),
-                                          Positioned.fill(
-                                            child: Padding(
-                                              padding: const EdgeInsets.all(8),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                children: [
-                                                  Row(
-                                                    children: [
-                                                      Expanded(
-                                                        child: CustomTextButton(
-                                                            text: program.name,
-                                                            textStyle: textTheme
-                                                                .displaySmall!,
-                                                            onPressed: () {
-                                                              pushScreenWithNavBar(
-                                                                  context,
-                                                                  ProgramScreen(
-                                                                    program:
-                                                                        program,
-                                                                  ));
-                                                            }),
-                                                      ),
-                                                      const SizedBox(
-                                                        width: 8,
-                                                      ),
-                                                      Container(
-                                                        height: 40,
-                                                        width: 40,
-                                                        decoration: BoxDecoration(
-                                                            color: Colors.white,
-                                                            borderRadius:
-                                                                BorderRadius
-                                                                    .circular(
-                                                                        20)),
-                                                        child: IconButton(
-                                                          onPressed: () {},
-                                                          icon: Image.asset(
-                                                            AppIconAssets
-                                                                .eyeIcon,
-                                                            width: 15,
-                                                            height: 15,
-                                                            fit: BoxFit.cover,
-                                                          ),
-                                                          color: Colors.white,
-                                                        ),
-                                                      )
-                                                    ],
-                                                  ),
-                                                ],
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      );
+                                      return ProgramWidget(
+                                          programModel: program);
                                     })))
                       ],
                     ),
@@ -205,5 +144,111 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
             ),
           )));
     });
+  }
+}
+
+class ProgramWidget extends StatefulWidget {
+  final ProgramModel programModel;
+  const ProgramWidget({
+    super.key,
+    required this.programModel,
+  });
+
+  @override
+  State<ProgramWidget> createState() => _ProgramWidgetState();
+}
+
+class _ProgramWidgetState extends State<ProgramWidget> {
+  bool showInfo = false;
+  @override
+  Widget build(BuildContext context) {
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Stack(
+      fit: StackFit.expand,
+      children: [
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: CustomCachedImage(
+            imageUrl: widget.programModel.imageUrl,
+          ),
+        ),
+        Positioned.fill(
+            child: Visibility(
+          visible: showInfo,
+          child: Container(
+            decoration: BoxDecoration(
+                color: ColorsPallete.blue80.withOpacity(.6),
+                borderRadius: BorderRadius.circular(16)),
+          ),
+        )),
+        Positioned.fill(
+          child: Padding(
+            padding: const EdgeInsets.all(8),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.end,
+              children: [
+                Visibility(
+                  visible: showInfo,
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.end,
+                    children: List.generate(
+                        widget.programModel.specifications.length,
+                        (index) => Text(
+                              widget.programModel.specifications[index],
+                              style: textTheme.displayMedium!.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            )),
+                  ),
+                ),
+                Row(
+                  children: [
+                    Expanded(
+                      child: CustomTextButton(
+                          text: widget.programModel.name,
+                          textStyle: textTheme.displaySmall!,
+                          onPressed: () {
+                            pushScreenWithNavBar(
+                                context,
+                                ProgramScreen(
+                                  program: widget.programModel,
+                                ));
+                          }),
+                    ),
+                    const SizedBox(
+                      width: 8,
+                    ),
+                    Container(
+                      height: 40,
+                      width: 40,
+                      decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(20)),
+                      child: IconButton(
+                        onPressed: () {
+                          setState(() {
+                            showInfo = !showInfo;
+                          });
+                        },
+                        icon: Image.asset(
+                          showInfo
+                              ? AppIconAssets.eyeSlashIcon
+                              : AppIconAssets.eyeIcon,
+                          width: 15,
+                          height: 15,
+                          fit: BoxFit.cover,
+                        ),
+                        color: Colors.white,
+                      ),
+                    )
+                  ],
+                ),
+              ],
+            ),
+          ),
+        )
+      ],
+    );
   }
 }
