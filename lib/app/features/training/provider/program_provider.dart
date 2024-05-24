@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/training_service.dart';
 import 'package:inside_golf_mobile/app/models/training/program_model.dart';
 
-class TrainingProvider with ChangeNotifier {
+class ProgramProvider with ChangeNotifier {
   TrainingService _service = TrainingService();
 
   bool isOnLoading = false;
@@ -17,7 +17,18 @@ class TrainingProvider with ChangeNotifier {
     try {
       changeLoading(true);
       programs = await _service.getAllPrograms();
-      notifyListeners();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getSubPrograms(ProgramModel programModel) async {
+    try {
+      changeLoading(true);
+      programModel.subPrograms =
+          await _service.getSubProgram(programId: programModel.id);
     } catch (error) {
       throw Exception(error);
     } finally {
