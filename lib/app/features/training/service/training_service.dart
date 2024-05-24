@@ -7,15 +7,10 @@ class TrainingService {
   final DioClient _api = DioClient();
 
   Future<List<ProgramModel>> getAllPrograms() async {
-    try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(TrainingEndpoint.programs));
-      return (response.data["hydra:member"] as List<dynamic>)
-          .map((e) => ProgramModel.fromJson(e))
-          .toList();
-    } on DioException catch (error) {
-      throw Exception(error);
-    }
+    Response response =
+        await _api.dio().then((value) => value.get(TrainingEndpoint.programs));
+    return (response.data["hydra:member"] as List<dynamic>)
+        .map((e) => ProgramModel.fromJson(e))
+        .toList();
   }
 }
