@@ -28,7 +28,6 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
   @override
   void initState() {
     super.initState();
-    fetchPrograms();
   }
 
   bool onError = false;
@@ -41,9 +40,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
             .getAllPrograms();
       }
     } catch (error) {
-      setState(() {
-        onError = true;
-      });
+      onError = true;
     }
   }
 
@@ -53,6 +50,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        fetchPrograms();
         if (onError) {
           showDialog(
               context: context,

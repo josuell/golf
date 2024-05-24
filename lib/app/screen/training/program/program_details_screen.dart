@@ -45,9 +45,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         var provider = Provider.of<ProgramProvider>(context, listen: false);
         await provider.getSubProgramDetails(widget.subProgram);
       } catch (error) {
-        setState(() {
-          onError = true;
-        });
+        onError = true;
       }
     }
   }
@@ -59,6 +57,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        fetchDetails();
         if (onError) {
           showDialog(
               context: context,
@@ -85,298 +84,320 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               children: [
                 Expanded(
                   child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        SizedBox(
-                          height: 294,
-                          width: double.maxFinite,
-                          child: Stack(
-                              alignment: Alignment.center,
-                              // fit: StackFit.expand,
-                              children: [
-                                VideoWidget(
-                                  videoId: widget
-                                          .subProgram.details?.video.videoUrl ??
-                                      "",
-                                  defaultImageUrl: widget.subProgram.details
-                                          ?.video.thumbnail ??
-                                      "",
-                                ),
-                                Positioned(
-                                    top: 0,
-                                    child: Container(
-                                      padding: const EdgeInsets.only(top: 30),
-                                      width: MediaQuery.of(context).size.width,
-                                      child: Row(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.spaceBetween,
-                                        children: [
-                                          const Padding(
-                                            padding: EdgeInsets.all(8.0),
-                                            child: CustomBackButton(
-                                              isTransparent: true,
-                                            ),
-                                          ),
-                                          const SizedBox(
-                                            width: 10,
-                                          ),
-                                          Expanded(
-                                            child: Center(
-                                              child: Text(
-                                                widget.subProgram.name,
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
-                                                        color: Colors.white),
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ))
-                              ]),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Row(
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        fetchDetails(refetch: true);
+                      },
+                      color: Colors.white,
+                      backgroundColor: ColorsPallete.green60,
+                      displacement: 50,
+                      edgeOffset: 10,
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 294,
+                            width: double.maxFinite,
+                            child: Stack(
+                                alignment: Alignment.center,
+                                // fit: StackFit.expand,
                                 children: [
-                                  Expanded(
-                                    child: Text(
-                                      "${word.welcome} ${widget.subProgram.name}",
-                                      overflow: TextOverflow.clip,
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 24,
-                                          overflow: TextOverflow.clip),
-                                    ),
+                                  VideoWidget(
+                                    videoId: widget.subProgram.details?.video
+                                            .videoUrl ??
+                                        "",
+                                    defaultImageUrl: widget.subProgram.details
+                                            ?.video.thumbnail ??
+                                        "",
                                   ),
-                                  const SizedBox(
-                                    width: 20,
-                                  ),
-                                  Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    children: [
-                                      CustomColumnButton(
-                                          leading: SvgPicture.asset(
-                                            AppIconAssets.blueCalendarIcon,
-                                            height: 35,
-                                            width: 35,
-                                            fit: BoxFit.cover,
-                                          ),
-                                          text: Text(word.finished,
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
-                                                      color:
-                                                          ColorsPallete.blue80,
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold))),
-                                      const SizedBox(
-                                        width: 20,
-                                      ),
-                                      CustomColumnButton(
-                                          leading: SvgPicture.asset(
-                                            AppIconAssets.shareIcon,
-                                            height: 35,
-                                            width: 35,
-                                            fit: BoxFit.cover,
-                                          ),
-                                          text: Text(word.share,
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
-                                                      color:
-                                                          ColorsPallete.blue80,
-                                                      fontSize: 10,
-                                                      fontWeight:
-                                                          FontWeight.bold))),
-                                    ],
-                                  )
-                                ],
-                              ),
-                              const SizedBox(
-                                height: 10,
-                              ),
-                              Text(
-                                widget.subProgram.description,
-                                style: textTheme.displaySmall!.copyWith(
-                                    color: ColorsPallete.blue80,
-                                    fontWeight: FontWeight.bold),
-                                maxLines: maxLines,
-                                overflow: TextOverflow.clip,
-                              ),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                              GestureDetector(
-                                onTap: () {
-                                  if (maxLines == null) {
-                                    setState(() {
-                                      maxLines = 6;
-                                    });
-                                  } else {
-                                    setState(() {
-                                      maxLines = null;
-                                    });
-                                  }
-                                },
-                                child: Text(
-                                  maxLines == null
-                                      ? word.seeLess
-                                      : word.seeMore,
-                                  style: textTheme.displayMedium!.copyWith(
-                                      decoration: TextDecoration.underline,
-                                      fontWeight: FontWeight.bold),
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 15,
-                              ),
-                              Container(
-                                width: MediaQuery.of(context).size.width,
-                                decoration: BoxDecoration(
-                                    color: ColorsPallete.blue80,
-                                    borderRadius: BorderRadius.circular(16)),
-                                padding: const EdgeInsets.all(20),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      word.informations.toUpperCase(),
-                                      style: textTheme.titleSmall!.copyWith(
-                                        color: Colors.white,
-                                        fontSize: 20,
-                                      ),
-                                    ),
-                                    ExpandedTextsBloc(
-                                        addDivider: false,
-                                        leading: Text(
-                                          word.goal,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        ending: Text(
-                                          widget.subProgram.details?.objectif ??
-                                              "",
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: ColorsPallete.grey10,
-                                            fontSize: 14,
-                                          ),
-                                        )),
-                                    ExpandedTextsBloc(
-                                        addDivider: false,
-                                        leading: Text(
-                                          word.level,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        ending: Text(
-                                          widget.subProgram.details
-                                                  ?.playerLevel ??
-                                              "",
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: ColorsPallete.grey10,
-                                            fontSize: 14,
-                                          ),
-                                        )),
-                                    ExpandedTextsBloc(
-                                        addDivider: false,
-                                        leading: Text(
-                                          word.duration,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        ending: Text(
-                                          widget.subProgram.details?.duration ??
-                                              "",
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: ColorsPallete.grey10,
-                                            fontSize: 14,
-                                          ),
-                                        )),
-                                    Text(
-                                      word.needs,
-                                      style: textTheme.displayMedium!.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    Column(
-                                      children: List.generate(
-                                          widget.subProgram.details
-                                                  ?.needsAndMaterials.length ??
-                                              0,
-                                          (index) => Text(
-                                                widget.subProgram.details
-                                                            ?.needsAndMaterials[
-                                                        index] ??
-                                                    "",
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: ColorsPallete.grey10,
-                                                  fontSize: 12,
-                                                ),
-                                              )),
-                                    ),
-                                    const SizedBox(
-                                      height: 32,
-                                    ),
-                                    Text(
-                                      word.coachs.toUpperCase(),
-                                      style: textTheme.titleSmall!
-                                          .copyWith(color: Colors.white),
-                                    ),
-                                    const SizedBox(
-                                      height: 16,
-                                    ),
-                                    SizedBox(
-                                      height: 60,
-                                      child: ListView.builder(
-                                        itemCount: widget.subProgram.details
-                                                ?.coachs.length ??
-                                            0,
-                                        itemBuilder: (context, index) {
-                                          var coach = widget.subProgram.details!
-                                              .coachs[index];
-                                          return Column(
-                                            children: [
-                                              NetworkCircleAvatar(
-                                                borderColor: Colors.transparent,
-                                                imageUrl: coach.imageUrl,
+                                  Positioned(
+                                      top: 0,
+                                      child: Container(
+                                        padding: const EdgeInsets.only(top: 30),
+                                        width:
+                                            MediaQuery.of(context).size.width,
+                                        child: Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            const Padding(
+                                              padding: EdgeInsets.all(8.0),
+                                              child: CustomBackButton(
+                                                isTransparent: true,
                                               ),
-                                              Text(
-                                                coach.name,
+                                            ),
+                                            const SizedBox(
+                                              width: 10,
+                                            ),
+                                            Expanded(
+                                              child: Center(
+                                                child: Text(
+                                                  widget.subProgram.name,
+                                                  style: textTheme.titleSmall!
+                                                      .copyWith(
+                                                          color: Colors.white),
+                                                ),
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                      ))
+                                ]),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Row(
+                                  children: [
+                                    Expanded(
+                                      child: Text(
+                                        "${word.welcome} ${widget.subProgram.name}",
+                                        overflow: TextOverflow.clip,
+                                        style: textTheme.titleSmall!.copyWith(
+                                            fontSize: 24,
+                                            overflow: TextOverflow.clip),
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      width: 20,
+                                    ),
+                                    Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      children: [
+                                        CustomColumnButton(
+                                            leading: SvgPicture.asset(
+                                              AppIconAssets.blueCalendarIcon,
+                                              height: 35,
+                                              width: 35,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            text: Text(word.finished,
                                                 style: textTheme.displayMedium!
                                                     .copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              )
-                                            ],
-                                          );
-                                        },
-                                      ),
+                                                        color: ColorsPallete
+                                                            .blue80,
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.bold))),
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        CustomColumnButton(
+                                            leading: SvgPicture.asset(
+                                              AppIconAssets.shareIcon,
+                                              height: 35,
+                                              width: 35,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            text: Text(word.share,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                        color: ColorsPallete
+                                                            .blue80,
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.bold))),
+                                      ],
                                     )
                                   ],
                                 ),
-                              )
-                            ],
-                          ),
-                        )
-                      ],
+                                const SizedBox(
+                                  height: 10,
+                                ),
+                                Text(
+                                  widget.subProgram.description,
+                                  style: textTheme.displaySmall!.copyWith(
+                                      color: ColorsPallete.blue80,
+                                      fontWeight: FontWeight.bold),
+                                  maxLines: maxLines,
+                                  overflow: TextOverflow.clip,
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                GestureDetector(
+                                  onTap: () {
+                                    if (maxLines == null) {
+                                      setState(() {
+                                        maxLines = 6;
+                                      });
+                                    } else {
+                                      setState(() {
+                                        maxLines = null;
+                                      });
+                                    }
+                                  },
+                                  child: Text(
+                                    maxLines == null
+                                        ? word.seeLess
+                                        : word.seeMore,
+                                    style: textTheme.displayMedium!.copyWith(
+                                        decoration: TextDecoration.underline,
+                                        fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 15,
+                                ),
+                                Container(
+                                  width: MediaQuery.of(context).size.width,
+                                  decoration: BoxDecoration(
+                                      color: ColorsPallete.blue80,
+                                      borderRadius: BorderRadius.circular(16)),
+                                  padding: const EdgeInsets.all(20),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        word.informations.toUpperCase(),
+                                        style: textTheme.titleSmall!.copyWith(
+                                          color: Colors.white,
+                                          fontSize: 20,
+                                        ),
+                                      ),
+                                      ExpandedTextsBloc(
+                                          addDivider: false,
+                                          leading: Text(
+                                            word.goal,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          ending: Text(
+                                            widget.subProgram.details
+                                                    ?.objectif ??
+                                                "",
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: ColorsPallete.grey10,
+                                              fontSize: 14,
+                                            ),
+                                          )),
+                                      ExpandedTextsBloc(
+                                          addDivider: false,
+                                          leading: Text(
+                                            word.level,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          ending: Text(
+                                            widget.subProgram.details
+                                                    ?.playerLevel ??
+                                                "",
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: ColorsPallete.grey10,
+                                              fontSize: 14,
+                                            ),
+                                          )),
+                                      ExpandedTextsBloc(
+                                          addDivider: false,
+                                          leading: Text(
+                                            word.duration,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          ending: Text(
+                                            widget.subProgram.details
+                                                    ?.duration ??
+                                                "",
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: ColorsPallete.grey10,
+                                              fontSize: 14,
+                                            ),
+                                          )),
+                                      Text(
+                                        word.needs,
+                                        style:
+                                            textTheme.displayMedium!.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: List.generate(
+                                            widget
+                                                    .subProgram
+                                                    .details
+                                                    ?.needsAndMaterials
+                                                    .length ??
+                                                0,
+                                            (index) => Text(
+                                                  widget.subProgram.details
+                                                              ?.needsAndMaterials[
+                                                          index] ??
+                                                      "",
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: ColorsPallete.grey10,
+                                                    fontSize: 12,
+                                                  ),
+                                                )),
+                                      ),
+                                      const SizedBox(
+                                        height: 32,
+                                      ),
+                                      Text(
+                                        word.coachs.toUpperCase(),
+                                        style: textTheme.titleSmall!
+                                            .copyWith(color: Colors.white),
+                                      ),
+                                      const SizedBox(
+                                        height: 16,
+                                      ),
+                                      SizedBox(
+                                        height: 60,
+                                        child: ListView.builder(
+                                          itemCount: widget.subProgram.details
+                                                  ?.coachs.length ??
+                                              0,
+                                          itemBuilder: (context, index) {
+                                            var coach = widget.subProgram
+                                                .details!.coachs[index];
+                                            return Column(
+                                              children: [
+                                                NetworkCircleAvatar(
+                                                  borderColor:
+                                                      Colors.transparent,
+                                                  imageUrl: coach.imageUrl,
+                                                ),
+                                                Text(
+                                                  coach.name,
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                )
+                                              ],
+                                            );
+                                          },
+                                        ),
+                                      )
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),

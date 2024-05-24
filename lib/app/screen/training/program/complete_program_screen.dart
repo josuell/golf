@@ -38,7 +38,6 @@ class _CompleteProgramState extends State<CompleteProgram> {
   @override
   void initState() {
     super.initState();
-    fetchPlan();
   }
 
   bool onError = false;
@@ -46,14 +45,11 @@ class _CompleteProgramState extends State<CompleteProgram> {
     onError = false;
     try {
       var provider = Provider.of<ProgramProvider>(context, listen: false);
-      if (provider.programs.isEmpty || refetchOnNull == true) {
-        await Provider.of<ProgramProvider>(context, listen: false)
-            .getCompletePlan(widget.programModel);
+      if (widget.programModel.plans == null || refetchOnNull == true) {
+        await provider.getCompletePlan(widget.programModel);
       }
     } catch (error) {
-      setState(() {
-        onError = true;
-      });
+      onError = true;
     }
   }
 
@@ -63,6 +59,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        fetchPlan();
         if (onError) {
           showDialog(
               context: context,
@@ -253,7 +250,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 height: 8,
                               ),
                               Column(
-                                children: List.generate(10, (index) {
+                                children: List.generate(
+                                    widget.programModel.plans?.length ?? 0,
+                                    (index) {
                                   return Container(
                                       margin: const EdgeInsets.symmetric(
                                           vertical: 8),
@@ -406,32 +405,37 @@ class _CompleteProgramState extends State<CompleteProgram> {
                       height: 5,
                     ),
                     Expanded(
-                        child: Wrap(
-                      alignment: WrapAlignment.start,
-                      children: List.generate(5, (index) {
-                        return SizedBox(
-                          height: 10,
-                          child: Row(
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Icon(
-                                FontAwesomeIcons.circleCheck,
-                                size: 8,
-                                color: ColorsPallete.green60,
-                              ),
-                              const SizedBox(
-                                width: 5,
-                              ),
-                              Text(
-                                plan.improvements[index],
-                                style: textTheme.displayMedium,
-                                overflow: TextOverflow.ellipsis,
-                              )
-                            ],
-                          ),
-                        );
-                      }),
-                    )),
+                        child: LayoutBuilder(builder: (context, constraints) {
+                      return Wrap(
+                        alignment: WrapAlignment.start,
+                        children:
+                            List.generate(plan.improvements.length, (index) {
+                          return SizedBox(
+                            width: constraints.maxWidth / 2,
+                            child: Row(
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              children: [
+                                const Icon(
+                                  FontAwesomeIcons.circleCheck,
+                                  size: 8,
+                                  color: ColorsPallete.green60,
+                                ),
+                                const SizedBox(
+                                  width: 5,
+                                ),
+                                Expanded(
+                                  child: Text(
+                                    plan.improvements[index],
+                                    style: textTheme.displayMedium,
+                                    overflow: TextOverflow.ellipsis,
+                                  ),
+                                )
+                              ],
+                            ),
+                          );
+                        }),
+                      );
+                    })),
                     Row(
                       crossAxisAlignment: CrossAxisAlignment.center,
                       children: [

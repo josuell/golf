@@ -3,7 +3,7 @@ import 'package:inside_golf_mobile/app/features/training/service/training_servic
 import 'package:inside_golf_mobile/app/models/training/program_model.dart';
 
 class ProgramProvider with ChangeNotifier {
-  TrainingService _service = TrainingService();
+  final TrainingService _service = TrainingService();
 
   bool isOnLoading = false;
   List<ProgramModel> programs = [];

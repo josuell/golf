@@ -25,23 +25,19 @@ class ProgramScreen extends StatefulWidget {
 
 class _ProgramScreenState extends State<ProgramScreen> {
   bool onError = false;
-  ProgramModel? program;
 
   @override
   void initState() {
     super.initState();
-    fetchSubPrograms();
   }
 
   Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
     if (widget.program.subPrograms.isEmpty || fetchOnEmpty) {
       try {
         var provider = Provider.of<ProgramProvider>(context, listen: false);
-        await provider.getSubPrograms(program!);
+        await provider.getSubPrograms(widget.program);
       } catch (error) {
-        setState(() {
-          onError = true;
-        });
+        onError = true;
       }
     }
   }
@@ -52,6 +48,7 @@ class _ProgramScreenState extends State<ProgramScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        fetchSubPrograms();
         if (onError) {
           showDialog(
               context: context,
@@ -61,7 +58,6 @@ class _ProgramScreenState extends State<ProgramScreen> {
                     primaryButtonText: word.yes,
                     primaryButtonColor: ColorsPallete.green60,
                     secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
                     autoCloseOnSencondButtonClicked: true,
                     primaryButtonAction: () {
                       fetchSubPrograms(fetchOnEmpty: true);
@@ -72,72 +68,88 @@ class _ProgramScreenState extends State<ProgramScreen> {
       return LoaderWrapper(
         isLoading: provider.isOnLoading,
         child: Scaffold(
-          body: Column(
-            children: [
-              CustomAppBar(title: widget.program.name),
-              const SizedBox(
-                height: 16,
-              ),
-              Padding(
-                padding: const EdgeInsets.all(16),
-                child: Column(
-                  children: [
-                    CustomTextField(
-                        hintText: word.programsHint,
-                        onChange: (value) {},
-                        validator: (validator) => null,
-                        prefixIcon: Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 16, vertical: 5),
-                          padding: const EdgeInsets.all(5),
-                          height: 38,
-                          width: 38,
-                          child: SvgPicture.asset(
-                            AppIconAssets.searchIcon,
-                            fit: BoxFit.contain,
-                          ),
-                        )),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Text(
-                      word.programTextZone,
-                      style: textTheme.titleSmall!.copyWith(fontSize: 16),
-                    ),
-                    const SizedBox(
-                      height: 10,
-                    ),
-                    Expanded(
-                      child: ListView.builder(
-                          itemCount: widget.program.subPrograms.length,
-                          itemBuilder: ((context, index) {
-                            var subProgram = widget.program.subPrograms[index];
-                            return GestureDetector(
-                              onTap: () {
-                                pushWithNavBar(
-                                    context,
-                                    MaterialPageRoute(
-                                        builder: (_) => ProgramDetailsScreen(
-                                              subProgram: subProgram,
-                                            )));
-                              },
-                              child: Container(
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                height: 162,
-                                child: ClipRRect(
-                                  borderRadius: BorderRadius.circular(16),
-                                  child: CustomCachedImage(
-                                    imageUrl: subProgram.imageUrl,
-                                  ),
-                                ),
-                              ),
-                            );
-                          })),
-                    )
-                  ],
+          body: SafeArea(
+            child: Column(
+              children: [
+                CustomAppBar(title: widget.program.name),
+                const SizedBox(
+                  height: 16,
                 ),
-              ),
-            ],
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        CustomTextField(
+                            hintText: word.programsHint,
+                            onChange: (value) {},
+                            validator: (validator) => null,
+                            prefixIcon: Container(
+                              margin: const EdgeInsets.symmetric(
+                                  horizontal: 16, vertical: 5),
+                              padding: const EdgeInsets.all(5),
+                              height: 38,
+                              width: 38,
+                              child: SvgPicture.asset(
+                                AppIconAssets.searchIcon,
+                                fit: BoxFit.contain,
+                              ),
+                            )),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Text(
+                          word.programTextZone,
+                          style: textTheme.titleSmall!.copyWith(fontSize: 16),
+                        ),
+                        const SizedBox(
+                          height: 10,
+                        ),
+                        Expanded(
+                          child: RefreshIndicator(
+                            onRefresh: () async {
+                              fetchSubPrograms(fetchOnEmpty: true);
+                            },
+                            color: Colors.white,
+                            backgroundColor: ColorsPallete.green60,
+                            displacement: 0,
+                            edgeOffset: 10,
+                            child: ListView.builder(
+                                itemCount: widget.program.subPrograms.length,
+                                itemBuilder: ((context, index) {
+                                  var subProgram =
+                                      widget.program.subPrograms[index];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      pushWithNavBar(
+                                          context,
+                                          MaterialPageRoute(
+                                              builder: (_) =>
+                                                  ProgramDetailsScreen(
+                                                    subProgram: subProgram,
+                                                  )));
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 8),
+                                      height: 162,
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(16),
+                                        child: CustomCachedImage(
+                                          imageUrl: subProgram.imageUrl,
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                })),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                ),
+              ],
+            ),
           ),
         ),
       );

@@ -32,9 +32,8 @@ class TrainingService {
   Future<List<ProgramPlanModel>> getCompletePlan(
       {required int programId}) async {
     Response response = await _api.dio().then((value) =>
-        value.get(TrainingEndpoint.subPrograms(programId: programId)));
-    return (response.data["hydra:member"] as List<dynamic>)
-        .map((e) => ProgramPlanModel.fromJson(e))
-        .toList();
+        value.get(TrainingEndpoint.completePlan(subProgramId: programId)));
+    var list = response.data["hydra:member"] as List<dynamic>;
+    return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
   }
 }
