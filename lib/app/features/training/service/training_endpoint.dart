@@ -1,1 +1,3 @@
-class TrainingEndpoint {}
+class TrainingEndpoint {
+  static const programs = "/api/programmes";
+}
