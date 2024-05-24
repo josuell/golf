@@ -730,5 +730,9 @@
     "errorOnLoadingPrograms":"Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?",
     "@errorOnLoadingPrograms": {
         "description": "Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?"
+    },
+    "coachs":"Coachs",
+    "@coachs": {
+        "description": "Coachs"
     }
 }

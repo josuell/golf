@@ -1,9 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CoachContainer extends StatelessWidget {
-  final List<String> coaches;
+  final List<CoachModel> coaches;
   const CoachContainer({super.key, required this.coaches});
 
   @override
@@ -16,7 +17,10 @@ class CoachContainer extends StatelessWidget {
         children: List.generate(
             coaches.length,
             (index) => avatarWithBottomText(
-                imageUrl: coaches[index], name: "name", textTheme: textTheme)));
+                  imageUrl: coaches[index].imageUrl,
+                  name: coaches[index].name,
+                  textTheme: textTheme,
+                )));
   }
 
   Widget avatarWithBottomText({

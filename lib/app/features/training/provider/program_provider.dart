@@ -35,4 +35,28 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(false);
     }
   }
+
+  Future<void> getSubProgramDetails(SubProgramModel subProgramModel) async {
+    try {
+      changeLoading(true);
+      subProgramModel.details =
+          await _service.getSubProgramDetails(subProgramId: subProgramModel.id);
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getCompletePlan(SubProgramModel subProgramModel) async {
+    try {
+      changeLoading(true);
+      subProgramModel.plans =
+          await _service.getCompletePlan(programId: subProgramModel.id);
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      changeLoading(false);
+    }
+  }
 }

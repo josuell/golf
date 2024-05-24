@@ -14,11 +14,27 @@ class TrainingService {
         .toList();
   }
 
-  Future<List<SubProgramModel>> getSubProgram({required programId}) async {
+  Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
     Response response = await _api.dio().then((value) =>
         value.get(TrainingEndpoint.subPrograms(programId: programId)));
     return (response.data["hydra:member"] as List<dynamic>)
         .map((e) => SubProgramModel.fromJson(e))
+        .toList();
+  }
+
+  Future<SubProgramDetails> getSubProgramDetails(
+      {required int subProgramId}) async {
+    Response response = await _api.dio().then((value) => value
+        .get(TrainingEndpoint.subProgramDetails(subProgramId: subProgramId)));
+    return SubProgramDetails.fromJson(response.data);
+  }
+
+  Future<List<ProgramPlanModel>> getCompletePlan(
+      {required int programId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.get(TrainingEndpoint.subPrograms(programId: programId)));
+    return (response.data["hydra:member"] as List<dynamic>)
+        .map((e) => ProgramPlanModel.fromJson(e))
         .toList();
   }
 }
