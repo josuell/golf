@@ -164,7 +164,6 @@
     "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
     "reload" : "Relancer",
     "exit" : "Quitter",
-    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
     "addToMyPlan":"Ajouter à mon plan",
     "pro":"Professionnel",
     "size":"Taille",
@@ -174,5 +173,7 @@
     "trajectoryTrend":"Tendance De Trajectoire",
     "description":"Descriptif",
     "buyFormation":"Acheter la formation",
-    "toSubscribe":"S'abonner"
+    "toSubscribe":"S'abonner",
+    "top10":"Vidéos top 10",
+    "faultDescription":"Trouver votre faute motrice et appliquer les drills adaptés pour corriger."
 }

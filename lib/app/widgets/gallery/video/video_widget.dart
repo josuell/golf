@@ -18,7 +18,7 @@ class VideoWidget extends StatefulWidget {
   const VideoWidget({
     super.key,
     required this.videoId,
-    this.isLocked,
+    this.isLocked = false,
     this.playIconSize = 65,
     this.firstVisual,
     this.lockIconSize = 65,
@@ -68,10 +68,10 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isLocked == true) {
+    if (widget.isLocked! == true) {
       return isLocked();
-    } else if (widget.isLocked == false &&
-        widget.canDisplayToFullScreen == false) {
+    } else if (widget.isLocked! == false &&
+        widget.canDisplayToFullScreen! == false) {
       return unlocked();
     }
     return unlockedAndToFullScreen();
@@ -101,10 +101,10 @@ class _VideoWidgetState extends State<VideoWidget> {
   }
 
   _defaultPodPlayer() {
-    PodVideoPlayer(
+    return PodVideoPlayer(
       controller: _controller,
-      matchVideoAspectRatioToFrame: true,
-      matchFrameAspectRatioToVideo: true,
+      matchVideoAspectRatioToFrame: false,
+      matchFrameAspectRatioToVideo: false,
       alwaysShowProgressBar: false,
     );
   }
