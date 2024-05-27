@@ -89,188 +89,198 @@ class _CompleteProgramState extends State<CompleteProgram> {
             child: Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.start,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: [
-                        SizedBox(
-                          height: 177,
-                          width: double.maxFinite,
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              CustomCachedImage(
-                                imageUrl: widget.programModel.imageUrl,
-                                onErrorWidget: Image.asset(
-                                  AppImageAssets.photo2,
-                                  fit: BoxFit.cover,
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      fetchPlan(refetchOnNull: true);
+                    },
+                    color: Colors.white,
+                    backgroundColor: ColorsPallete.green60,
+                    displacement: 50,
+                    edgeOffset: 10,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 177,
+                            width: double.maxFinite,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                CustomCachedImage(
+                                  imageUrl: widget.programModel.imageUrl,
+                                  onErrorWidget: Image.asset(
+                                    AppImageAssets.photo2,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
-                              ),
-                              Positioned.fill(
-                                  child: Center(
-                                child: Container(
-                                  padding: const EdgeInsets.only(top: 30),
-                                  width: MediaQuery.of(context).size.width,
-                                  child: Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.center,
-                                    children: [
-                                      const Padding(
-                                        padding: EdgeInsets.all(8.0),
-                                        child: CustomBackButton(
-                                          isTransparent: true,
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 10,
-                                      ),
-                                      Expanded(
-                                        child: Center(
-                                          child: Text(
-                                            widget.programModel.name,
-                                            style: textTheme.titleSmall!
-                                                .copyWith(color: Colors.white),
+                                Positioned.fill(
+                                    child: Center(
+                                  child: Container(
+                                    padding: const EdgeInsets.only(top: 30),
+                                    width: MediaQuery.of(context).size.width,
+                                    child: Row(
+                                      mainAxisAlignment:
+                                          MainAxisAlignment.spaceBetween,
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        const Padding(
+                                          padding: EdgeInsets.all(8.0),
+                                          child: CustomBackButton(
+                                            isTransparent: true,
                                           ),
                                         ),
+                                        const SizedBox(
+                                          width: 10,
+                                        ),
+                                        Expanded(
+                                          child: Center(
+                                            child: Text(
+                                              widget.programModel.name,
+                                              style: textTheme.titleSmall!
+                                                  .copyWith(
+                                                      color: Colors.white),
+                                            ),
+                                          ),
+                                        )
+                                      ],
+                                    ),
+                                  ),
+                                ))
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                Text(
+                                  "Comment jouer 90 coups en 6 semaines d’entrainements ! ",
+                                  overflow: TextOverflow.clip,
+                                  style: textTheme.displayMedium!
+                                      .copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(16),
+                                      color: ColorsPallete.blue),
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Expanded(
+                                            child: CoachContainer(
+                                              coaches: widget.programModel
+                                                      .details?.coachs ??
+                                                  [],
+                                            ),
+                                          ),
+                                          verticalDivider(),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Text(
+                                            "Etapes: 6",
+                                            style: textTheme.displayLarge!
+                                                .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          verticalDivider(),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          SvgPicture.asset(
+                                            AppIconAssets.browserIcon,
+                                            height: 15,
+                                            width: 17,
+                                            fit: BoxFit.cover,
+                                          ),
+                                          Text(
+                                            "3h00",
+                                            style: textTheme.displayLarge!
+                                                .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
+                                      ),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          Text(word.realize,
+                                              style: textTheme.displayLarge),
+                                          const SizedBox(
+                                            width: 6,
+                                          ),
+                                          Expanded(
+                                              child: Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                "50%",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: ColorsPallete.orange60,
+                                                ),
+                                              ),
+                                              LinearPercentIndicator(
+                                                lineHeight: 15,
+                                                backgroundColor: Colors.white,
+                                                percent: 0.5,
+                                                barRadius:
+                                                    const Radius.circular(8),
+                                                progressColor:
+                                                    ColorsPallete.orange60,
+                                              )
+                                            ],
+                                          )),
+                                          const SizedBox(
+                                            width: 6,
+                                          ),
+                                          Text(word.realize2,
+                                              style: textTheme.displayLarge),
+                                        ],
                                       )
                                     ],
                                   ),
                                 ),
-                              ))
-                            ],
-                          ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            children: [
-                              Text(
-                                "Comment jouer 90 coups en 6 semaines d’entrainements ! ",
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displayMedium!
-                                    .copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(16),
-                                    color: ColorsPallete.blue),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: CoachContainer(
-                                            coaches: widget.programModel.details
-                                                    ?.coachs ??
-                                                [],
-                                          ),
-                                        ),
-                                        verticalDivider(),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        Text(
-                                          "Etapes: 6",
-                                          style:
-                                              textTheme.displayLarge!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        verticalDivider(),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        SvgPicture.asset(
-                                          AppIconAssets.browserIcon,
-                                          height: 15,
-                                          width: 17,
-                                          fit: BoxFit.cover,
-                                        ),
-                                        Text(
-                                          "3h00",
-                                          style:
-                                              textTheme.displayLarge!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: [
-                                        Text(word.realize,
-                                            style: textTheme.displayLarge),
-                                        const SizedBox(
-                                          width: 6,
-                                        ),
-                                        Expanded(
-                                            child: Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                              "50%",
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
-                                                fontWeight: FontWeight.bold,
-                                                color: ColorsPallete.orange60,
-                                              ),
-                                            ),
-                                            LinearPercentIndicator(
-                                              lineHeight: 15,
-                                              backgroundColor: Colors.white,
-                                              percent: 0.5,
-                                              barRadius:
-                                                  const Radius.circular(8),
-                                              progressColor:
-                                                  ColorsPallete.orange60,
-                                            )
-                                          ],
-                                        )),
-                                        const SizedBox(
-                                          width: 6,
-                                        ),
-                                        Text(word.realize2,
-                                            style: textTheme.displayLarge),
-                                      ],
-                                    )
-                                  ],
+                                const SizedBox(
+                                  height: 8,
                                 ),
-                              ),
-                              const SizedBox(
-                                height: 8,
-                              ),
-                              Column(
-                                children: List.generate(
-                                    widget.programModel.plans?.length ?? 0,
-                                    (index) {
-                                  return Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 8),
-                                      child: stepContainer(
-                                          textTheme: textTheme,
-                                          word: word,
-                                          plan: widget
-                                              .programModel.plans![index]));
-                                }),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
+                                Column(
+                                  children: List.generate(
+                                      widget.programModel.plans?.length ?? 0,
+                                      (index) {
+                                    return Container(
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 8),
+                                        child: stepContainer(
+                                            textTheme: textTheme,
+                                            word: word,
+                                            plan: widget
+                                                .programModel.plans![index]));
+                                  }),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),

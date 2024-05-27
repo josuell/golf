@@ -87,15 +87,15 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
             child: Column(
               children: [
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        fetchDetails(refetch: true);
-                      },
-                      color: Colors.white,
-                      backgroundColor: ColorsPallete.green60,
-                      displacement: 50,
-                      edgeOffset: 10,
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      fetchDetails(refetch: true);
+                    },
+                    color: Colors.white,
+                    backgroundColor: ColorsPallete.green60,
+                    displacement: 50,
+                    edgeOffset: 10,
+                    child: SingleChildScrollView(
                       child: Column(
                         children: [
                           SizedBox(
