@@ -24,7 +24,6 @@ class _ProfilScreenState extends State<ProfilScreen>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _controller = TabController(length: 3, vsync: this);
     Provider.of<UtilsProvider>(context, listen: false).tabController =

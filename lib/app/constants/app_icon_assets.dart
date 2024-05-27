@@ -22,4 +22,5 @@ class AppIconAssets {
   static String shareIcon = "$iconBasePath/share-icon.svg";
   static String browserIcon = "$iconBasePath/browser.svg";
   static String starIcon = "$iconBasePath/star.svg";
+  static String lockBadgeIcon = "$iconBasePath/lock_badge.svg";
 }

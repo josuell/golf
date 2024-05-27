@@ -169,9 +169,17 @@
     "@unexpectedError": {
         "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
     },
-    "discover": "Je découvre",
-    "@discover": {
+    "iExplore": "Je découvre",
+    "@iExplore": {
         "description": "Je découvre"
+    },
+    "explore": "Découvrir",
+    "@explore": {
+        "description": "Découvrir"
+    },
+    "infos": "Info",
+    "@infos": {
+        "description": "Info"
     },
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "@passwordEmailSended": {
@@ -734,5 +742,9 @@
     "coachs":"Coachs",
     "@coachs": {
         "description": "Coachs"
+    },
+    "free":"Free",
+    "@free": {
+        "description": "Free"
     }
 }

@@ -40,7 +40,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
             : ColorsPallete.white,
       ),
       child: Padding(
-        padding: const EdgeInsets.symmetric(vertical: 32),
+        padding: const EdgeInsets.only(top: 16, bottom: 32),
         child: Column(
           children: [
             Padding(
@@ -75,10 +75,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
                       backgroundColor: !widget.isBackgroundDark
                           ? ColorsPallete.blue
                           : ColorsPallete.white,
-                      textStyle: textTheme.displaySmall!.copyWith(
-                        color: ColorsPallete.green60,
-                        fontWeight: FontWeight.bold,
-                      ),
+                      foregroundColor: ColorsPallete.green60,
                     ),
                   ),
                 ],
@@ -88,10 +85,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
               height: 21,
             ),
             SizedBox(
-              width:
-                  widget.widthCard ?? MediaQuery.of(context).size.width / 0.5,
-              height:
-                  widget.heigthCard ?? MediaQuery.of(context).size.height / 3.5,
+              width: MediaQuery.of(context).size.width,
               child: widget.cardContent,
             ),
           ],

@@ -22,7 +22,6 @@ class _CustomShaderState extends State<CustomShader>
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     _animationController = AnimationController(
         vsync: this, duration: const Duration(milliseconds: 500));
@@ -46,15 +45,21 @@ class _CustomShaderState extends State<CustomShader>
   @override
   Widget build(BuildContext context) {
     return AnimatedBuilder(
-        animation: _animationController,
-        builder: (context, _) {
-          return Container(
-            height: widget.height ?? double.maxFinite,
-            width: widget.width ?? double.maxFinite,
-            decoration: BoxDecoration(
-                gradient: LinearGradient(
-                    colors: [_animation1.value!, _animation2.value!])),
-          );
-        });
+      animation: _animationController,
+      builder: (context, _) {
+        return Container(
+          height: widget.height ?? double.maxFinite,
+          width: widget.width ?? double.maxFinite,
+          decoration: BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                _animation1.value!,
+                _animation2.value!,
+              ],
+            ),
+          ),
+        );
+      },
+    );
   }
 }

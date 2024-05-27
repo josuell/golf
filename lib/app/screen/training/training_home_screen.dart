@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.d
 import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -31,6 +32,7 @@ class TrainingHomeScreen extends StatefulWidget {
 
 class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   bool isQuestionOnScreen = false;
+  int allProgramIndexSelected = -1;
 
   @override
   void initState() {
@@ -45,19 +47,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    List<Widget> carouseAllItems = [
-      const ProgramGallery(
-        imagePath: 'assets/images/golf.png',
-        title: 'Objectif 90',
-        isLocked: true,
-      ),
-    ];
-    List<Widget> carouseTopTenlItems = [
-      const TopTenCard(
-        imagePath: 'assets/images/swing.png',
-        labelText: 'Chipping',
-      )
-    ];
     List<Widget> carouselSpeedTrainingItems = [
       const RectangleCard(imagePath: 'assets/images/ball.png')
     ];
@@ -115,8 +104,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       return LoaderWrapper(
         isLoading: questionProvider.isLoading,
         child: Scaffold(
+          backgroundColor: ColorsPallete.blue80,
           appBar: AppBar(
             backgroundColor: ColorsPallete.blue80,
+            scrolledUnderElevation: 0,
             title: const PreferredSize(
               preferredSize: Size.fromHeight(56.0),
               child: SearchTextField(
@@ -136,27 +127,54 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     onButtonPressed: () {
                       pushScreenWithNavBar(context, const ProgramsScreen());
                     },
-                    cardContent: CarouselSlider(
-                      items: carouseAllItems,
-                      options: CarouselOptions(
-                        height: double.maxFinite,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                        onPageChanged: (index, reason) {
-                          print(index.toString());
+                    cardContent: SizedBox(
+                      width: 310,
+                      height: 252,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return ProgramGallery(
+                            imageUrl:
+                                "https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360",
+                            title: 'Objectif 90',
+                            isLocked: true,
+                            showInfo: allProgramIndexSelected == index,
+                            infoList: const ["Info 1", "Info 2", "Info 3"],
+                            showInfoOnClicked: () {
+                              setState(() {
+                                if (allProgramIndexSelected != index) {
+                                  allProgramIndexSelected = index;
+                                } else {
+                                  allProgramIndexSelected = -1;
+                                }
+                              });
+                            },
+                          );
                         },
                       ),
                     ),
                   ),
                   TrainingLayout(
-                    isBackgroundDark: false,
+                    heigthCard: MediaQuery.of(context).size.height / 3.5,
                     title: word.top(10),
-                    cardContent: CarouselSlider(
-                      items: carouseTopTenlItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
+                    isBackgroundDark: false,
+                    onButtonPressed: () {},
+                    cardContent: SizedBox(
+                      width: 310,
+                      height: 252,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return SmallGallery(
+                            imageUrl:
+                                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+                            title: 'Chipping',
+                            showBadge: true,
+                            index: index + 1,
+                          );
+                        },
                       ),
                     ),
                   ),
@@ -288,7 +306,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   word.userCreatedSuccess,
                   canPop: false,
                   autoClosed: userProvider.welcomeVideoUrl.isEmpty,
-                  buttonText: word.discover,
+                  buttonText: word.iExplore,
                   onCallback: (ctx) {
                     if (userProvider.welcomeVideoUrl.isNotEmpty) {
                       Navigator.of(ctx).pop();
