@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/screen/training/speed_training/training_solution_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/issue_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
-class TrainingProblemScreen extends StatelessWidget {
-  const TrainingProblemScreen({super.key});
+class SubThemeScreen extends StatelessWidget {
+  const SubThemeScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
@@ -18,7 +18,7 @@ class TrainingProblemScreen extends StatelessWidget {
           title: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 20),
             child: Text(
-              "Quels sont vos problèmes",
+              "Program",
               style: textTheme.titleMedium,
             ),
           ),
@@ -35,13 +35,13 @@ class TrainingProblemScreen extends StatelessWidget {
                 itemCount: 10,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: 2,
-                  crossAxisSpacing: 5,
-                  mainAxisSpacing: 5,
+                  crossAxisSpacing: 10,
+                  mainAxisSpacing: 10,
                 ),
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      pushScreenWithNavBar(context, const TrainingSolution());
+                      pushScreenWithNavBar(context, const IssueScreen());
                     },
                     child: SizedBox(
                       height: 214,

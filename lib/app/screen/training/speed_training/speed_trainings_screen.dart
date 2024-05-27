@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_training_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -43,8 +43,7 @@ class SpeedTrainingsScreen extends StatelessWidget {
                 itemBuilder: (context, index) {
                   return GestureDetector(
                     onTap: () {
-                      pushScreenWithNavBar(
-                          context, const SpeedTrainingScreen());
+                      pushScreenWithNavBar(context, const SubThemeScreen());
                     },
                     child: SizedBox(
                       height: 214,

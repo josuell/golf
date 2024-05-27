@@ -12,8 +12,8 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class TrainingSolution extends StatelessWidget {
-  const TrainingSolution({super.key});
+class IssueDetailsScreen extends StatelessWidget {
+  const IssueDetailsScreen({super.key});
 
   @override
   Widget build(BuildContext context) {
