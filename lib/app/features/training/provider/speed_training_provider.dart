@@ -6,7 +6,7 @@ class SpeedTrainingProvider with ChangeNotifier {
   final TrainingService _service = TrainingService();
 
   bool onLoading = false;
-  List<SpeedTraining> speedTrainings = [];
+  List<SpeedTraining>? speedTrainings;
   changeLoader(bool loading) {
     onLoading = loading;
     notifyListeners();
