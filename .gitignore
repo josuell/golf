@@ -11,6 +11,10 @@
 migrate_working_dir/
 .env
 
+/linux/flutter
+/macos/flutter
+/windows/flutter
+
 # IntelliJ related
 *.iml
 *.ipr
