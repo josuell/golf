@@ -1,35 +1,29 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
-class SpeedTrainingsScreen extends StatelessWidget {
+class SpeedTrainingsScreen extends StatefulWidget {
   const SpeedTrainingsScreen({super.key});
 
+  @override
+  State<SpeedTrainingsScreen> createState() => _SpeedTrainingsScreenState();
+}
+
+class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              word.programs,
-              style: textTheme.titleMedium,
-            ),
-          ),
-          leading: const Padding(
-            padding: EdgeInsets.all(8.0),
-            child: CustomBackButton(),
-          ),
-        ),
-        body: Padding(
+        body: Column(
+      children: [
+        CustomAppBar(title: word.programs),
+        Padding(
           padding: const EdgeInsets.only(bottom: 100),
           child: Padding(
             padding: const EdgeInsets.all(8),
@@ -77,6 +71,8 @@ class SpeedTrainingsScreen extends StatelessWidget {
                   );
                 }),
           ),
-        ));
+        ),
+      ],
+    ));
   }
 }
