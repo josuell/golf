@@ -186,20 +186,26 @@ class _ProgramWidgetState extends State<ProgramWidget> {
             padding: const EdgeInsets.all(8),
             child: Column(
               mainAxisAlignment: MainAxisAlignment.end,
+              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Visibility(
                   visible: showInfo,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.end,
-                    children: List.generate(
-                        widget.programModel.specifications.length,
-                        (index) => Text(
-                              widget.programModel.specifications[index],
-                              style: textTheme.displayMedium!.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            )),
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(vertical: 8),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: List.generate(
+                          widget.programModel.specifications.length,
+                          (index) => Text(
+                                widget.programModel.specifications[index],
+                                textAlign: TextAlign.start,
+                                style: textTheme.displayMedium!.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              )),
+                    ),
                   ),
                 ),
                 Row(
