@@ -1,0 +1,102 @@
+class SpeedTraining {
+  final int id;
+  final String imageUrl;
+  final String title;
+  final bool isActive;
+  List<SpeedTrainingSubThemeModel>? subThemes;
+
+  SpeedTraining({
+    required this.id,
+    required this.imageUrl,
+    required this.title,
+    required this.isActive,
+  });
+
+  factory SpeedTraining.fromJson(Map<String, dynamic> json) {
+    return SpeedTraining(
+      id: json["id"] ?? 0,
+      imageUrl: json["imageUrl"] ?? "",
+      title: json["title"] ?? "",
+      isActive: json["isActive"] ?? "",
+    );
+  }
+}
+
+class SpeedTrainingSubThemeModel {
+  final int id;
+  final String title;
+  final String imageUrl;
+  List<IssueModel>? issues;
+
+  SpeedTrainingSubThemeModel({
+    required this.id,
+    required this.title,
+    required this.imageUrl,
+  });
+
+  factory SpeedTrainingSubThemeModel.fromJson(Map<String, dynamic> json) {
+    return SpeedTrainingSubThemeModel(
+      id: json["id"] ?? 0,
+      title: json["title"] ?? "",
+      imageUrl: json["imageUrl"] ?? "",
+    );
+  }
+}
+
+class IssueModel {
+  final int id;
+  final String title;
+  final String imageUrl;
+  IssueDetailsModel? details;
+
+  IssueModel({
+    required this.id,
+    required this.title,
+    required this.imageUrl,
+  });
+
+  factory IssueModel.fromJson(Map<String, dynamic> json) {
+    return IssueModel(
+      id: json["id"] ?? 0,
+      title: json["title"] ?? "",
+      imageUrl: json["imageUrl"] ?? "",
+    );
+  }
+}
+
+class IssueDetailsModel {
+  final String subTitle;
+  final List<IssueSolution> solutions;
+
+  IssueDetailsModel({
+    required this.subTitle,
+    required this.solutions,
+  });
+
+  factory IssueDetailsModel.fromJson(Map<String, dynamic> json) {
+    return IssueDetailsModel(
+        subTitle: json["subTitle"] ?? "",
+        solutions: (json["solutions"] as List)
+            .map((e) => IssueSolution.fromJson(e))
+            .toList());
+  }
+}
+
+class IssueSolution {
+  final int id;
+  final String title;
+  final List<String> description;
+
+  IssueSolution({
+    required this.id,
+    required this.title,
+    required this.description,
+  });
+
+  factory IssueSolution.fromJson(Map<String, dynamic> json) {
+    return IssueSolution(
+        id: json["id"] ?? 0,
+        title: json["title"],
+        description: List<String>.from(json["description"] as List));
+  }
+}
