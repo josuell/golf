@@ -5,6 +5,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -13,7 +14,11 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class IssueDetailsScreen extends StatelessWidget {
-  const IssueDetailsScreen({super.key});
+  final IssueModel issue;
+  const IssueDetailsScreen({
+    super.key,
+    required this.issue,
+  });
 
   @override
   Widget build(BuildContext context) {

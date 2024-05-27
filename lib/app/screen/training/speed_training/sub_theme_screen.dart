@@ -90,7 +90,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                 child: Padding(
                   padding: const EdgeInsets.all(8),
                   child: GridView.builder(
-                      itemCount: 10,
+                      itemCount: widget.speedTraining.subThemes?.length ?? 0,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -100,7 +100,12 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                       itemBuilder: (context, index) {
                         return GestureDetector(
                           onTap: () {
-                            pushScreenWithNavBar(context, const IssueScreen());
+                            pushScreenWithNavBar(
+                                context,
+                                IssueScreen(
+                                  subThemeModel:
+                                      widget.speedTraining.subThemes![index],
+                                ));
                           },
                           child: SizedBox(
                             height: 214,
