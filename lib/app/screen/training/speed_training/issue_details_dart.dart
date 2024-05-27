@@ -1,19 +1,26 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:provider/provider.dart';
 
-class IssueDetailsScreen extends StatelessWidget {
+class IssueDetailsScreen extends StatefulWidget {
   final IssueModel issue;
   const IssueDetailsScreen({
     super.key,
@@ -21,98 +28,158 @@ class IssueDetailsScreen extends StatelessWidget {
   });
 
   @override
+  State<IssueDetailsScreen> createState() => _IssueDetailsScreenState();
+}
+
+class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
+  bool onError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      fetchIssueDetails();
+    });
+  }
+
+  fetchIssueDetails({bool refetch = false}) async {
+    try {
+      var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
+      if (widget.issue.details != null || refetch) {
+        await provider.getIssueDetails(issue: widget.issue);
+      }
+    } catch (e) {
+      setState(() {
+        onError = false;
+      });
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      appBar: AppBar(
-        backgroundColor: Colors.transparent,
-        elevation: 0,
-        title: Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 20),
-          child: Text(
-            word.programs,
-            style: textTheme.titleMedium,
+    return Consumer<SpeedTrainingProvider>(builder: (context, provider, child) {
+      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        if (onError) {
+          showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                    text: word.errorOnLoadingPrograms,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.yes,
+                    primaryButtonColor: ColorsPallete.green60,
+                    secondaryButtonText: word.no,
+                    autoCloseOnPrimaryButtonClicked: true,
+                    autoCloseOnSencondButtonClicked: true,
+                    primaryButtonAction: () {
+                      fetchIssueDetails(refetch: true);
+                    },
+                  ));
+        }
+      });
+      return LoaderWrapper(
+        isLoading: provider.onLoading,
+        child: Scaffold(
+          body: Column(
+            children: [
+              CustomAppBar(title: widget.issue.title),
+              Expanded(
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    fetchIssueDetails(refetch: true);
+                  },
+                  color: Colors.white,
+                  backgroundColor: ColorsPallete.green60,
+                  displacement: 0,
+                  edgeOffset: 10,
+                  child: Expanded(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          SizedBox(
+                            height: 266,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                VideoWidget(
+                                  videoId: widget.issue.details?.videoUrl ?? "",
+                                  defaultImageUrl:
+                                      widget.issue.details?.thumbnail ?? "",
+                                  canDisplayToFullScreen: false,
+                                ),
+                                Positioned.fill(
+                                    child: Center(
+                                        child: IconButton(
+                                  icon: const Icon(
+                                    FontAwesomeIcons.play,
+                                    size: 66,
+                                    color: Colors.white,
+                                  ),
+                                  onPressed: () {},
+                                )))
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.issue.details?.subTitle ?? "",
+                                  style: textTheme.displayLarge!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: ColorsPallete.blue80),
+                                ),
+                                const SizedBox(
+                                  height: 5,
+                                ),
+                                Text(
+                                  "",
+                                  style: textTheme.displayMedium,
+                                ),
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                Column(
+                                  children: List.generate(
+                                      widget.issue.details?.solutions.length ??
+                                          0,
+                                      (index) => Container(
+                                            margin: const EdgeInsets.symmetric(
+                                                vertical: 8),
+                                            child: correctionContainer(
+                                              context: context,
+                                              word: word,
+                                              textTheme: textTheme,
+                                              solution: widget.issue.details!
+                                                  .solutions[index],
+                                            ),
+                                          )),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
           ),
         ),
-        leading: const Padding(
-          padding: EdgeInsets.all(8.0),
-          child: CustomBackButton(),
-        ),
-      ),
-      body: SingleChildScrollView(
-        child: Column(
-          children: [
-            SizedBox(
-              height: 266,
-              child: Stack(
-                fit: StackFit.expand,
-                children: [
-                  const VideoWidget(
-                    videoId: "",
-                    defaultImageUrl: "",
-                    canDisplayToFullScreen: false,
-                  ),
-                  Positioned.fill(
-                      child: Center(
-                          child: IconButton(
-                    icon: const Icon(
-                      FontAwesomeIcons.play,
-                      size: 66,
-                      color: Colors.white,
-                    ),
-                    onPressed: () {},
-                  )))
-                ],
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.all(16),
-              child: Column(
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    "titre customisable",
-                    style: textTheme.displayLarge!.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ColorsPallete.blue80),
-                  ),
-                  const SizedBox(
-                    height: 5,
-                  ),
-                  Text(
-                    "Regarder les vidéos courtes pour régler un problèmes bien ciblé dans votre jeu.",
-                    style: textTheme.displayMedium,
-                  ),
-                  const SizedBox(
-                    height: 8,
-                  ),
-                  Column(
-                    children: List.generate(
-                        10,
-                        (index) => Container(
-                              margin: const EdgeInsets.symmetric(vertical: 8),
-                              child: correctionContainer(
-                                context: context,
-                                word: word,
-                                textTheme: textTheme,
-                              ),
-                            )),
-                  )
-                ],
-              ),
-            )
-          ],
-        ),
-      ),
-    );
+      );
+    });
   }
 
   Widget correctionContainer(
       {required AppLocalizations word,
       required TextTheme textTheme,
       bool canPlay = true,
-      required BuildContext context}) {
+      required BuildContext context,
+      required IssueSolution solution}) {
     return Container(
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -125,43 +192,16 @@ class IssueDetailsScreen extends StatelessWidget {
             children: [
               Center(
                 child: SizedBox(
-                  width: 104,
-                  height: 104,
-                  child: Stack(fit: StackFit.expand, children: [
-                    ClipRRect(
+                    width: 104,
+                    height: 104,
+                    child: ClipRRect(
                       borderRadius: BorderRadius.circular(8),
-                      child: CustomCachedImage(
-                        imageUrl: "",
-                        onErrorWidget: Image.asset(
-                          AppImageAssets.correction,
-                          fit: BoxFit.cover,
-                        ),
+                      child: VideoWidget(
+                        videoId: FormatStringUtils.parseVimeoUrlToID(
+                            solution.videoUrl),
+                        defaultImageUrl: solution.thumbnail,
                       ),
-                    ),
-                    Positioned.fill(
-                        child: canPlay
-                            ? Container(
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(8),
-                                    color:
-                                        ColorsPallete.blue80.withOpacity(.6)),
-                                child: Center(
-                                  child:
-                                      SvgPicture.asset(AppIconAssets.lockIcon2),
-                                ),
-                              )
-                            : Center(
-                                child: IconButton(
-                                  icon: const Icon(
-                                    FontAwesomeIcons.play,
-                                    size: 55,
-                                    color: Colors.white,
-                                  ),
-                                  onPressed: () {},
-                                ),
-                              )),
-                  ]),
-                ),
+                    )),
               ),
               const SizedBox(
                 width: 10,
@@ -171,16 +211,16 @@ class IssueDetailsScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    "correction titre",
+                    solution.title,
                     style: textTheme.displayLarge!.copyWith(
                         fontWeight: FontWeight.bold, color: Colors.white),
                   ),
                   Column(
                     mainAxisAlignment: MainAxisAlignment.start,
                     children: List.generate(
-                        2,
+                        solution.description.length,
                         (index) => Text(
-                              "correction texte",
+                              solution.description[index],
                               style: textTheme.displaySmall!
                                   .copyWith(color: Colors.white),
                             )),
