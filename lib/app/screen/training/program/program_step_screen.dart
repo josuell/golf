@@ -1,4 +1,6 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -215,105 +217,122 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
             ),
           ),
           Expanded(
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Compétences de l'étape 1",
-                  style: textTheme.displayMedium!
-                      .copyWith(fontWeight: FontWeight.bold),
-                  overflow: TextOverflow.clip,
-                ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                  children: [
-                    // Expanded(
-                    //   child: CheckboxListTile(
-                    //       title: Text(
-                    //         word.view,
-                    //         style: textTheme.displaySmall,
-                    //       ),
-                    //       activeColor: ColorsPallete.green60,
-                    //       value: false,
-                    //       contentPadding:
-                    //           const EdgeInsets.symmetric(horizontal: 0),
-                    //       controlAffinity: ListTileControlAffinity.leading,
-                    //       onChanged: null),
-                    // ),
-                    Expanded(
-                        child: Row(
-                      children: [
-                        Checkbox(
-                          value: true,
-                          onChanged: (value) {},
-                          activeColor: ColorsPallete.green60,
-                        ),
-                        Text(
-                          word.acquired,
-                          style: textTheme.displaySmall,
-                        ),
-                      ],
-                    )),
-                    Expanded(
-                        child: Row(
-                      children: [
-                        Checkbox(
-                          value: true,
-                          onChanged: (value) {},
-                          activeColor: ColorsPallete.green60,
-                        ),
-                        Text(
-                          word.acquired,
-                          style: textTheme.displaySmall,
-                        ),
-                      ],
-                    )),
-                    // Expanded(
-                    //   child: CheckboxListTile(
-                    //       title: Text(
-                    //         word.acquired,
-                    //         style: textTheme.displaySmall,
-                    //       ),
-                    //       activeColor: ColorsPallete.green60,
-                    //       value: false,
-                    //       contentPadding: EdgeInsets.zero,
-                    //       controlAffinity: ListTileControlAffinity.leading,
-                    //       onChanged: null),
-                    // ),
-                    Expanded(
-                      child: IconTextButton(
-                        backgroundColor: Colors.transparent,
-                        foregroundColor: ColorsPallete.grey60,
-                        icon: Image.asset(
-                          AppIconAssets.eyeIcon,
-                          fit: BoxFit.cover,
-                          width: 12,
-                          height: 12,
-                        ),
-                        isUpperCase: false,
-                        isExpanded: false,
-                        textAlign: TextAlign.start,
-                        alignment: MainAxisAlignment.start,
-                        text: word.form,
-                        overflow: TextOverflow.clip,
-                        style: textTheme.displaySmall!.copyWith(
-                            fontSize: MediaQuery.sizeOf(context).width / 35),
-                        onPressed: () {},
-                        padding: EdgeInsets.zero,
-                      ),
-                    )
-                  ],
-                ),
-                Expanded(
-                  child: Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            child: Padding(
+              padding: const EdgeInsets.symmetric(horizontal: 8),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Text(
+                    "Compétences de l'étape 1",
+                    style: textTheme.displayMedium!
+                        .copyWith(fontWeight: FontWeight.bold),
+                    overflow: TextOverflow.clip,
+                  ),
+                  Row(
                     children: [
                       Expanded(
-                        child: IconTextButton(
+                          child: Row(
+                        children: [
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: 30,
+                                child: Checkbox(
+                                  value: true,
+                                  onChanged: (value) {},
+                                  activeColor: ColorsPallete.green60,
+                                ),
+                              ),
+                              Text(
+                                word.view,
+                                style: textTheme.displaySmall,
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            width: 20,
+                          ),
+                          Row(
+                            children: [
+                              SizedBox(
+                                width: 30,
+                                child: Checkbox(
+                                  value: true,
+                                  onChanged: (value) {},
+                                  activeColor: ColorsPallete.green60,
+                                ),
+                              ),
+                              Text(
+                                word.acquired,
+                                style: textTheme.displaySmall,
+                              ),
+                            ],
+                          ),
+                        ],
+                      )),
+                      Row(
+                        mainAxisAlignment: MainAxisAlignment.end,
+                        children: [
+                          SizedBox(
+                            width: 70,
+                            child: IconTextButton(
+                              backgroundColor: Colors.transparent,
+                              foregroundColor: ColorsPallete.grey60,
+                              iconHeight: 15,
+                              icon: Image.asset(
+                                AppIconAssets.eyeIcon,
+                                fit: BoxFit.cover,
+                              ),
+                              isUpperCase: false,
+                              isExpanded: false,
+                              textAlign: TextAlign.start,
+                              alignment: MainAxisAlignment.start,
+                              text: word.form,
+                              overflow: TextOverflow.clip,
+                              style: textTheme.displaySmall!.copyWith(
+                                  fontSize:
+                                      MediaQuery.sizeOf(context).width / 35),
+                              onPressed: () {},
+                              padding: EdgeInsets.zero,
+                            ),
+                          ),
+                        ],
+                      )
+                    ],
+                  ),
+                  Expanded(
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: IconTextButton(
+                            backgroundColor: Colors.transparent,
+                            foregroundColor: ColorsPallete.grey60,
+                            icon: Image.asset(
+                              AppIconAssets.calendarIcon,
+                              fit: BoxFit.cover,
+                              width: 12,
+                              height: 12,
+                            ),
+                            isUpperCase: false,
+                            isExpanded: false,
+                            textAlign: TextAlign.start,
+                            alignment: MainAxisAlignment.start,
+                            text: word.addToMyPlan,
+                            overflow: TextOverflow.clip,
+                            style: textTheme.displaySmall!.copyWith(
+                                fontSize:
+                                    MediaQuery.sizeOf(context).width / 35),
+                            onPressed: () {},
+                            padding: EdgeInsets.zero,
+                          ),
+                        ),
+                        IconTextButton(
+                          width: 75,
                           backgroundColor: Colors.transparent,
                           foregroundColor: ColorsPallete.grey60,
-                          icon: Image.asset(
-                            AppIconAssets.calendarIcon,
+                          icon: SvgPicture.asset(
+                            AppIconAssets.starIcon,
                             fit: BoxFit.cover,
                             width: 12,
                             height: 12,
@@ -322,38 +341,17 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                           isExpanded: false,
                           textAlign: TextAlign.start,
                           alignment: MainAxisAlignment.start,
-                          text: word.addToMyPlan,
-                          overflow: TextOverflow.clip,
+                          text: "Favoris",
                           style: textTheme.displaySmall!.copyWith(
                               fontSize: MediaQuery.sizeOf(context).width / 35),
                           onPressed: () {},
                           padding: EdgeInsets.zero,
                         ),
-                      ),
-                      IconTextButton(
-                        width: 75,
-                        backgroundColor: Colors.transparent,
-                        foregroundColor: ColorsPallete.grey60,
-                        icon: SvgPicture.asset(
-                          AppIconAssets.starIcon,
-                          fit: BoxFit.cover,
-                          width: 12,
-                          height: 12,
-                        ),
-                        isUpperCase: false,
-                        isExpanded: false,
-                        textAlign: TextAlign.start,
-                        alignment: MainAxisAlignment.start,
-                        text: "Favoris",
-                        style: textTheme.displaySmall!.copyWith(
-                            fontSize: MediaQuery.sizeOf(context).width / 35),
-                        onPressed: () {},
-                        padding: EdgeInsets.zero,
-                      ),
-                    ],
-                  ),
-                )
-              ],
+                      ],
+                    ),
+                  )
+                ],
+              ),
             ),
           )
         ],
