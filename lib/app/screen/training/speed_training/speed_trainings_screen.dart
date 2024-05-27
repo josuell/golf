@@ -86,7 +86,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                   displacement: 0,
                   edgeOffset: 10,
                   child: GridView.builder(
-                      itemCount: 10,
+                      itemCount: provider.speedTrainings?.length ?? 0,
                       gridDelegate:
                           const SliverGridDelegateWithFixedCrossAxisCount(
                         crossAxisCount: 2,
@@ -97,7 +97,11 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                         return GestureDetector(
                           onTap: () {
                             pushScreenWithNavBar(
-                                context, const SubThemeScreen());
+                                context,
+                                SubThemeScreen(
+                                  speedTraining:
+                                      provider.speedTrainings![index],
+                                ));
                           },
                           child: SizedBox(
                             height: 214,
