@@ -27,10 +27,10 @@ class _CustomShaderState extends State<CustomShader>
         vsync: this, duration: const Duration(milliseconds: 500));
 
     _animation1 =
-        ColorTween(begin: ColorsPallete.grey30, end: ColorsPallete.grey60)
+        ColorTween(begin: ColorsPallete.blue50, end: ColorsPallete.blue)
             .animate(_animationController);
     _animation2 =
-        ColorTween(begin: ColorsPallete.grey60, end: ColorsPallete.grey30)
+        ColorTween(begin: ColorsPallete.blue50, end: ColorsPallete.blue)
             .animate(_animationController);
 
     _animationController.repeat();
@@ -51,6 +51,7 @@ class _CustomShaderState extends State<CustomShader>
           height: widget.height ?? double.maxFinite,
           width: widget.width ?? double.maxFinite,
           decoration: BoxDecoration(
+            color: ColorsPallete.blue80,
             gradient: LinearGradient(
               colors: [
                 _animation1.value!,

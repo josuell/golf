@@ -16,6 +16,8 @@ class AppImageAssets {
   static const String chipping = "$imageBasePath/chipping.png";
   static const String swing = "$imageBasePath/swing.png";
   static const String golf = "$imageBasePath/golf.png";
+  static const String golfBall = "$imageBasePath/ball.png";
+  static const String trainingFauteSilohette = "$imageBasePath/silouette.svg";
 
   //Avatar
   static const String avatar1 = "$imageBasePath/avatar1.png";

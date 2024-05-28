@@ -1,27 +1,25 @@
-import 'package:carousel_slider/carousel_slider.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
-import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/big_gallery.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/small_gallery.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class TrainingHomeScreen extends StatefulWidget {
   const TrainingHomeScreen({super.key});
@@ -40,54 +38,20 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       QuestionProvider questionProvider =
           Provider.of<QuestionProvider>(context, listen: false);
+      ProgramProvider programProvider =
+          Provider.of<ProgramProvider>(context, listen: false);
       questionProvider.getQuestion();
+      Future.wait([
+        programProvider.getAllPrograms(),
+      ]);
     });
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    List<Widget> carouselSpeedTrainingItems = [
-      const RectangleCard(imagePath: 'assets/images/ball.png')
-    ];
-    List<Widget> carouselTrainingFautes = [
-      const CircleCard(
-        imagePath: 'assets/images/shilouette.svg',
-        labelText: 'Posture en C',
-      ),
-      const CircleCard(
-        imagePath: 'assets/images/shilouette.svg',
-        labelText: 'Chicken-wings',
-      ),
-      const CircleCard(
-        imagePath: 'assets/images/shilouette.svg',
-        labelText: 'Sway',
-      )
-    ];
-    List<Widget> morphotypesTrainingItems = [
-      const TopTenCard(
-        imagePath: 'assets/images/morpho.png',
-        labelText: 'Dame',
-      ),
-      const TopTenCard(
-        imagePath: 'assets/images/morpho2.png',
-        labelText: 'Homme',
-      ),
-    ];
-    List<Widget> carouselFreeItems = [
-      const FreeCard(
-        imagePath: 'assets/images/free.png',
-        labelText: 'Slice',
-      )
-    ];
-    List<Widget> carouselProItems = [
-      const TopTenCard(
-        imagePath: 'assets/images/pro.png',
-        labelText: 'Kelly',
-      )
-    ];
-
-    return Consumer<QuestionProvider>(builder: (context, questionProvider, _) {
+    return Consumer2<QuestionProvider, ProgramProvider>(
+        builder: (context, questionProvider, programProvider, _) {
       if (questionProvider.onFetchQuestionError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           questionProvider.resetErrorState();
@@ -131,26 +95,46 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                       width: 310,
                       height: 252,
                       child: ListView.builder(
-                        itemCount: 3,
+                        itemCount: programProvider.isOnLoading
+                            ? 2
+                            : programProvider.programs.length,
                         scrollDirection: Axis.horizontal,
                         itemBuilder: (context, index) {
-                          return ProgramGallery(
-                            imageUrl:
-                                "https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360",
-                            title: 'Objectif 90',
-                            isLocked: true,
-                            showInfo: allProgramIndexSelected == index,
-                            infoList: const ["Info 1", "Info 2", "Info 3"],
-                            showInfoOnClicked: () {
-                              setState(() {
-                                if (allProgramIndexSelected != index) {
-                                  allProgramIndexSelected = index;
-                                } else {
-                                  allProgramIndexSelected = -1;
-                                }
-                              });
-                            },
-                          );
+                          return programProvider.isOnLoading
+                              ? BigGallery(
+                                  imageUrl:
+                                      programProvider.defaultProgram.imageUrl,
+                                  title: programProvider.defaultProgram.name,
+                                  isLoading: true,
+                                )
+                              : BigGallery(
+                                  imageUrl:
+                                      programProvider.programs[index].imageUrl,
+                                  title: programProvider.programs[index].name,
+                                  isLocked: true,
+                                  isLoading: false,
+                                  showInfo: allProgramIndexSelected == index,
+                                  infoList: programProvider
+                                      .programs[index].specifications,
+                                  onExplore: () {
+                                    pushScreenWithNavBar(
+                                      context,
+                                      SubProgramScreen(
+                                        program:
+                                            programProvider.programs[index],
+                                      ),
+                                    );
+                                  },
+                                  showInfoOnClicked: () {
+                                    setState(() {
+                                      if (allProgramIndexSelected != index) {
+                                        allProgramIndexSelected = index;
+                                      } else {
+                                        allProgramIndexSelected = -1;
+                                      }
+                                    });
+                                  },
+                                );
                         },
                       ),
                     ),
@@ -161,8 +145,100 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     isBackgroundDark: false,
                     onButtonPressed: () {},
                     cardContent: SizedBox(
-                      width: 310,
-                      height: 252,
+                      width: 155,
+                      height: 207,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return SmallGallery(
+                            imageUrl:
+                                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+                            title: 'Chipping',
+                            isLoading: programProvider.isOnLoading,
+                            showBadge: false,
+                            index: index + 1,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  TrainingLayout(
+                    heigthCard: MediaQuery.of(context).size.height / 3.5,
+                    title: word.speedTraining,
+                    isBackgroundDark: false,
+                    onButtonPressed: () {},
+                    cardContent: SizedBox(
+                      width: 314,
+                      height: 119,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return MidGallery(
+                            imageUrl:
+                                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+                            title: 'Putting',
+                            isLoading: programProvider.isOnLoading,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  TrainingLayout(
+                    heigthCard: MediaQuery.of(context).size.height / 3.5,
+                    title: word.trainingFault,
+                    isBackgroundDark: true,
+                    onButtonPressed: () {},
+                    cardContent: SizedBox(
+                      width: 114,
+                      height: 141,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return const TrainingFautesGallery(
+                            imageUrl:
+                                'https://www.svgrepo.com/show/19461/url-link.svg',
+                            labelText: "Pas d'angles",
+                            isDarker: true,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  TrainingLayout(
+                    heigthCard: MediaQuery.of(context).size.height / 3.5,
+                    title: word.morphotypes,
+                    isBackgroundDark: false,
+                    onButtonPressed: () {},
+                    cardContent: SizedBox(
+                      width: 155,
+                      height: 207,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return SmallGallery(
+                            imageUrl:
+                                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+                            title: 'Homme',
+                            showBadge: false,
+                            isLoading: programProvider.isOnLoading,
+                            index: index + 1,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                  TrainingLayout(
+                    heigthCard: MediaQuery.of(context).size.height / 3.5,
+                    title: word.freeVideo,
+                    isBackgroundDark: true,
+                    onButtonPressed: () {},
+                    cardContent: SizedBox(
+                      width: 155,
+                      height: 207,
                       child: ListView.builder(
                         itemCount: 3,
                         scrollDirection: Axis.horizontal,
@@ -172,6 +248,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                                 'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
                             title: 'Chipping',
                             showBadge: true,
+                            isLoading: programProvider.isOnLoading,
                             index: index + 1,
                           );
                         },
@@ -179,97 +256,26 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     ),
                   ),
                   TrainingLayout(
-                    heigthCard: 120,
+                    heigthCard: MediaQuery.of(context).size.height / 3.5,
+                    title: word.videoPerPro,
                     isBackgroundDark: false,
-                    title: 'Speed training',
-                    onButtonPressed: () {
-                      pushScreenWithNavBar(
-                          context, const SpeedTrainingsScreen());
-                    },
-                    cardContent: CarouselSlider(
-                      items: carouselSpeedTrainingItems,
-                      options: CarouselOptions(
-                        height: 200,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    heigthCard: 120,
-                    isBackgroundDark: false,
-                    title: 'Training fautes',
-                    cardContent: CarouselSlider(
-                      items: carouselSpeedTrainingItems,
-                      options: CarouselOptions(
-                        height: 200,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    heigthCard: 150,
-                    title: 'Training fautes',
-                    cardContent: CarouselSlider(
-                      items: carouselTrainingFautes,
-                      options: CarouselOptions(
-                        height: 600,
-                        viewportFraction: 0.4,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    onButtonPressed: () => pushScreenWithNavBar(
-                        context, const MorphotypesScreen()),
-                    title: 'Morphotypes',
-                    cardContent: CarouselSlider(
-                      items: morphotypesTrainingItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        viewportFraction: 0.4,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    title: 'Vidéos gratuites',
-                    cardContent: CarouselSlider(
-                      items: carouselFreeItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        viewportFraction: 0.6,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    title: 'Vidéo par pro',
-                    cardContent: CarouselSlider(
-                      items: carouselProItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        viewportFraction: 0.5,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    title: 'Morphotypes',
-                    cardContent: CarouselSlider(
-                      items: morphotypesTrainingItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
+                    onButtonPressed: () {},
+                    cardContent: SizedBox(
+                      width: 155,
+                      height: 207,
+                      child: ListView.builder(
+                        itemCount: 3,
+                        scrollDirection: Axis.horizontal,
+                        itemBuilder: (context, index) {
+                          return SmallGallery(
+                            imageUrl:
+                                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+                            title: 'Kelly',
+                            showBadge: false,
+                            isLoading: programProvider.isOnLoading,
+                            index: index + 1,
+                          );
+                        },
                       ),
                     ),
                   ),

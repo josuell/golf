@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/shimmer/background_shimmer.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/text_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
 class SmallGallery extends StatelessWidget {
   final String title;
@@ -14,6 +16,7 @@ class SmallGallery extends StatelessWidget {
   final Color? badgeColor;
   final double? width;
   final double? height;
+  final bool? isLoading;
   const SmallGallery({
     super.key,
     this.width = 155,
@@ -24,6 +27,7 @@ class SmallGallery extends StatelessWidget {
     this.showBadge = false,
     this.badgeText,
     this.badgeColor = ColorsPallete.orange90,
+    this.isLoading = false,
   });
 
   @override
@@ -42,19 +46,27 @@ class SmallGallery extends StatelessWidget {
         alignment: Alignment.center,
         children: [
           Positioned.fill(
-            child: CustomCachedImage(
-              imageUrl: imageUrl,
-              defaultImageErrorPath: AppImageAssets.swing,
+            child: BackgroundShimmer(
+              isLoading: isLoading,
+              child: CustomCachedImage(
+                imageUrl: imageUrl,
+                defaultImageErrorPath: AppImageAssets.swing,
+              ),
             ),
           ),
           Positioned(
             bottom: -20,
             left: -10,
-            child: Text(
-              index.toString(),
-              style: textTheme.titleLarge!.copyWith(
-                fontSize: 136,
-                color: ColorsPallete.white,
+            child: Skeletonizer(
+              enabled: isLoading!,
+              child: Skeleton.ignore(
+                child: Text(
+                  index.toString(),
+                  style: textTheme.titleLarge!.copyWith(
+                    fontSize: 136,
+                    color: ColorsPallete.white,
+                  ),
+                ),
               ),
             ),
           ),
@@ -81,8 +93,12 @@ class SmallGallery extends StatelessWidget {
             child: Positioned(
               right: 14,
               top: 9,
-              child: TextTag(
-                text: badgeText ?? word.free,
+              child: Skeletonizer(
+                child: Skeleton.ignore(
+                  child: TextTag(
+                    text: badgeText ?? word.free,
+                  ),
+                ),
               ),
             ),
           ),
@@ -90,19 +106,22 @@ class SmallGallery extends StatelessWidget {
             bottom: 16,
             right: 16,
             left: 16,
-            child: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: textTheme.titleSmall!.copyWith(
-                fontSize: 20,
-                color: ColorsPallete.white,
-                shadows: [
-                  Shadow(
-                    offset: const Offset(0, 2),
-                    blurRadius: 15,
-                    color: ColorsPallete.blue80.withOpacity(0.5),
-                  ),
-                ],
+            child: Skeletonizer(
+              enabled: isLoading!,
+              child: Text(
+                title,
+                textAlign: TextAlign.center,
+                style: textTheme.titleSmall!.copyWith(
+                  fontSize: 20,
+                  color: ColorsPallete.white,
+                  shadows: [
+                    Shadow(
+                      offset: const Offset(0, 2),
+                      blurRadius: 15,
+                      color: ColorsPallete.blue80.withOpacity(0.5),
+                    ),
+                  ],
+                ),
               ),
             ),
           ),

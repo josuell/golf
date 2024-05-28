@@ -15,15 +15,15 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class ProgramScreen extends StatefulWidget {
+class SubProgramScreen extends StatefulWidget {
   final ProgramModel program;
-  const ProgramScreen({super.key, required this.program});
+  const SubProgramScreen({super.key, required this.program});
 
   @override
-  State<ProgramScreen> createState() => _ProgramScreenState();
+  State<SubProgramScreen> createState() => _SubProgramScreenState();
 }
 
-class _ProgramScreenState extends State<ProgramScreen> {
+class _SubProgramScreenState extends State<SubProgramScreen> {
   bool onError = false;
 
   @override

@@ -293,6 +293,10 @@
             }
         }
     },
+    "speedTraining": "Speed training",
+    "@speedTraining": {
+        "description": "Speed training"
+    },
     "trainingFault": "Training fautes",
     "@trainingFault": {
         "description": "Training fautes"

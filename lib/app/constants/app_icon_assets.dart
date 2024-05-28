@@ -3,6 +3,7 @@ class AppIconAssets {
   // Icon
   static String eyeIcon = "$iconBasePath/eye_icon.png";
   static String eyeSlashIcon = "$iconBasePath/eye_slash_icon.png";
+  static String eyeIconSVG = "$iconBasePath/eye_icon.svg";
   static String cheveronDownIcon = "$iconBasePath/cheveron_down.png";
   static String checkIcon = "$iconBasePath/check_icon.png";
   static String errorIcon = "$iconBasePath/error_icon.png";

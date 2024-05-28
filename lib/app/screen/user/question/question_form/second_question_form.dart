@@ -24,7 +24,6 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
   bool isValidate = false;
 
   late final PodPlayerController _controller;
-  String vimeoAccessToken = "";
   final Map<String, String> headers = {};
 
   Map<String, String> initVimeoHeadersAutorization() {

@@ -9,12 +9,11 @@ class ConstantValue {
   static const int timeoutDuration = 30;
 
   static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
-  static String vimeoAccessToken = "";
 
   static String baseUrl() {
     switch (ConstantValue.productionMode) {
       case ProductionMode.dev:
-        return "http://54.37.227.218:5001";
+        return "https://spin360.madiapps.com";
       case ProductionMode.preprod:
         return "https://preprod.in-sidegolf.com";
       case ProductionMode.prod:

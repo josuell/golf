@@ -5,10 +5,12 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/shimmer/background_shimmer.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:skeletonizer/skeletonizer.dart';
 
-class ProgramGallery extends StatefulWidget {
+class BigGallery extends StatefulWidget {
   final String imageUrl;
   final bool? isLocked;
   final String title;
@@ -16,9 +18,11 @@ class ProgramGallery extends StatefulWidget {
   final bool? showInfo;
   final double? width;
   final double? height;
+  final bool? isLoading;
   final void Function()? showInfoOnClicked;
+  final void Function()? onExplore;
 
-  const ProgramGallery({
+  const BigGallery({
     super.key,
     required this.imageUrl,
     this.isLocked,
@@ -28,13 +32,15 @@ class ProgramGallery extends StatefulWidget {
     this.showInfoOnClicked,
     this.width = 310,
     this.height = 252,
+    this.onExplore,
+    this.isLoading = false,
   });
 
   @override
-  State<ProgramGallery> createState() => _ProgramGalleryState();
+  State<BigGallery> createState() => _BigGalleryState();
 }
 
-class _ProgramGalleryState extends State<ProgramGallery> {
+class _BigGalleryState extends State<BigGallery> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -46,13 +52,22 @@ class _ProgramGalleryState extends State<ProgramGallery> {
       margin: const EdgeInsets.only(left: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
+        color: ColorsPallete.blue80,
       ),
       child: Stack(
         children: [
           Positioned.fill(
-            child: CustomCachedImage(
-              imageUrl: widget.imageUrl,
-              defaultImageErrorPath: AppImageAssets.golf,
+            child: BackgroundShimmer(
+              isLoading: widget.isLoading!,
+              child: widget.imageUrl.isNotEmpty
+                  ? CustomCachedImage(
+                      imageUrl: widget.imageUrl,
+                      defaultImageErrorPath: AppImageAssets.golf,
+                    )
+                  : Image.asset(
+                      AppImageAssets.golf,
+                      fit: BoxFit.cover,
+                    ),
             ),
           ),
           Positioned.fill(
@@ -70,8 +85,13 @@ class _ProgramGalleryState extends State<ProgramGallery> {
           Positioned(
             top: 16,
             right: 16,
-            child: SvgPicture.asset(
-              AppIconAssets.lockBadgeIcon,
+            child: Skeletonizer(
+              enabled: widget.isLoading!,
+              child: Skeleton.ignore(
+                child: SvgPicture.asset(
+                  AppIconAssets.lockBadgeIcon,
+                ),
+              ),
             ),
           ),
           Positioned.fill(
@@ -98,11 +118,14 @@ class _ProgramGalleryState extends State<ProgramGallery> {
                           children: widget.infoList != null &&
                                   widget.infoList!.isNotEmpty
                               ? List.generate(widget.infoList!.length, (index) {
-                                  return Text(
-                                    "·\t\t ${widget.infoList![index]}",
-                                    style: textTheme.displayMedium!.copyWith(
-                                      color: ColorsPallete.white,
-                                      fontWeight: FontWeight.bold,
+                                  return Container(
+                                    margin: const EdgeInsets.only(bottom: 16),
+                                    child: Text(
+                                      "·\t\t ${widget.infoList![index]}",
+                                      style: textTheme.displayMedium!.copyWith(
+                                        color: ColorsPallete.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
                                   );
                                 })
@@ -119,55 +142,67 @@ class _ProgramGalleryState extends State<ProgramGallery> {
                       ),
                     ),
                   ),
-                  Text(
-                    widget.title,
-                    textAlign: TextAlign.center,
-                    style: textTheme.titleLarge?.copyWith(
-                      color: ColorsPallete.white,
-                      shadows: const [
-                        Shadow(
-                          offset: Offset(10.0, 10.0),
-                          blurRadius: 3.0,
-                          color: ColorsPallete.blue80,
-                        ),
-                      ],
+                  Skeletonizer(
+                    enabled: widget.isLoading!,
+                    child: Text(
+                      widget.title,
+                      textAlign: TextAlign.center,
+                      style: textTheme.titleLarge?.copyWith(
+                        color: ColorsPallete.white,
+                        shadows: [
+                          Shadow(
+                            offset: const Offset(0, 2),
+                            blurRadius: 15,
+                            color: ColorsPallete.blue80.withOpacity(0.5),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                   const SizedBox(
                     height: 8.0,
                   ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                    children: [
-                      Expanded(
-                        child: CustomTextButton(
-                          text: word.explore,
-                          onPressed: () {},
-                          backgroundColor: ColorsPallete.green60,
-                          foregroundColor: ColorsPallete.white,
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 8,
-                      ),
-                      Expanded(
-                        child: IconTextButton(
-                          icon: SvgPicture.asset(
-                            "assets/icons/eye_icon.svg",
+                  Skeletonizer(
+                    enabled: widget.isLoading!,
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Expanded(
+                          child: CustomTextButton(
+                            text: word.explore,
+                            onPressed: () {
+                              if (widget.onExplore != null) {
+                                widget.onExplore!();
+                              }
+                            },
+                            backgroundColor: ColorsPallete.green60,
+                            foregroundColor: ColorsPallete.white,
                           ),
-                          isExpanded: false,
-                          softWrap: false,
-                          text: word.infos,
-                          onPressed: () {
-                            if (widget.showInfoOnClicked != null) {
-                              widget.showInfoOnClicked!();
-                            }
-                          },
-                          backgroundColor: ColorsPallete.white,
-                          foregroundColor: ColorsPallete.grey100,
                         ),
-                      ),
-                    ],
+                        const SizedBox(
+                          width: 8,
+                        ),
+                        Expanded(
+                          child: IconTextButton(
+                            icon: Image.asset(
+                              widget.showInfo!
+                                  ? AppIconAssets.eyeSlashIcon
+                                  : AppIconAssets.eyeIcon,
+                            ),
+                            isExpanded: false,
+                            softWrap: false,
+                            text: word.infos,
+                            onPressed: () {
+                              if (widget.showInfoOnClicked != null) {
+                                widget.showInfoOnClicked!();
+                              }
+                            },
+                            backgroundColor: ColorsPallete.white,
+                            foregroundColor: ColorsPallete.grey100,
+                          ),
+                        ),
+                      ],
+                    ),
                   ),
                 ],
               ),

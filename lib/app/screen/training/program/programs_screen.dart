@@ -27,52 +27,34 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      fetchPrograms();
-    });
-  }
-
-  bool onError = false;
-  fetchPrograms({bool refetchOnNull = false}) async {
-    onError = false;
-    try {
-      var provider = Provider.of<ProgramProvider>(context, listen: false);
-      if (provider.programs.isEmpty || refetchOnNull == true) {
-        await Provider.of<ProgramProvider>(context, listen: false)
-            .getAllPrograms();
-      }
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
-    }
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+    return Consumer<ProgramProvider>(
+        builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (programProvider.hasError) {
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchPrograms();
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              primaryButtonAction: () {
+                programProvider.setErrorValue(hasError: false);
+                programProvider.getAllPrograms();
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
-          isLoading: provider.isOnLoading,
+          isLoading: programProvider.isOnLoading,
           child: Scaffold(
               body: SafeArea(
             child: Column(
@@ -87,20 +69,21 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     child: Column(
                       children: [
                         CustomTextField(
-                            hintText: word.programsHint,
-                            onChange: (value) {},
-                            validator: (validator) => null,
-                            prefixIcon: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 5),
-                              padding: const EdgeInsets.all(5),
-                              height: 38,
-                              width: 38,
-                              child: SvgPicture.asset(
-                                AppIconAssets.searchIcon,
-                                fit: BoxFit.contain,
-                              ),
-                            )),
+                          hintText: word.programsHint,
+                          onChange: (value) {},
+                          validator: (validator) => null,
+                          prefixIcon: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 5),
+                            padding: const EdgeInsets.all(5),
+                            height: 38,
+                            width: 38,
+                            child: SvgPicture.asset(
+                              AppIconAssets.searchIcon,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
                         const SizedBox(
                           height: 10,
                         ),
@@ -112,27 +95,28 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                           height: 10,
                         ),
                         Expanded(
-                            child: RefreshIndicator(
-                                onRefresh: () async {
-                                  fetchPrograms(refetchOnNull: true);
-                                },
-                                color: Colors.white,
-                                backgroundColor: ColorsPallete.green60,
-                                displacement: 0,
-                                edgeOffset: 10,
-                                child: GridView.builder(
-                                    itemCount: provider.programs.length,
-                                    gridDelegate:
-                                        const SliverGridDelegateWithFixedCrossAxisCount(
-                                            crossAxisCount: 2,
-                                            mainAxisSpacing: 5,
-                                            crossAxisSpacing: 5,
-                                            childAspectRatio: 0.75),
-                                    itemBuilder: (context, index) {
-                                      var program = provider.programs[index];
-                                      return ProgramWidget(
-                                          programModel: program);
-                                    })))
+                          child: RefreshIndicator(
+                            onRefresh: programProvider.getAllPrograms,
+                            color: Colors.white,
+                            backgroundColor: ColorsPallete.green60,
+                            displacement: 0,
+                            edgeOffset: 10,
+                            child: GridView.builder(
+                              itemCount: programProvider.programs.length,
+                              gridDelegate:
+                                  const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: 5,
+                                crossAxisSpacing: 5,
+                                childAspectRatio: 0.75,
+                              ),
+                              itemBuilder: (context, index) {
+                                var program = programProvider.programs[index];
+                                return ProgramWidget(programModel: program);
+                              },
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),
@@ -193,15 +177,16 @@ class _ProgramWidgetState extends State<ProgramWidget> {
                       mainAxisAlignment: MainAxisAlignment.end,
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: List.generate(
-                          widget.programModel.specifications.length,
-                          (index) => Text(
-                                widget.programModel.specifications[index],
-                                textAlign: TextAlign.start,
-                                style: textTheme.displayMedium!.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
-                                ),
-                              )),
+                        widget.programModel.specifications.length,
+                        (index) => Text(
+                          widget.programModel.specifications[index],
+                          textAlign: TextAlign.start,
+                          style: textTheme.displayMedium!.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ),
                     ),
                   ),
                 ),
@@ -214,7 +199,7 @@ class _ProgramWidgetState extends State<ProgramWidget> {
                           onPressed: () {
                             pushScreenWithNavBar(
                                 context,
-                                ProgramScreen(
+                                SubProgramScreen(
                                   program: widget.programModel,
                                 ));
                           }),
