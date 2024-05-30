@@ -1,83 +1,144 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_training_screen.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:provider/provider.dart';
 
-class SpeedTrainingsScreen extends StatelessWidget {
+class SpeedTrainingsScreen extends StatefulWidget {
   const SpeedTrainingsScreen({super.key});
+
+  @override
+  State<SpeedTrainingsScreen> createState() => _SpeedTrainingsScreenState();
+}
+
+class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
+  bool onError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      fetchSpeedTrainings();
+    });
+  }
+
+  fetchSpeedTrainings({bool refetch = false}) async {
+    try {
+      var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
+      if (provider.speedTrainings == null || refetch) {
+        await provider.getSpeedTrainings();
+      }
+    } catch (error) {
+      setState(() {
+        onError = true;
+      });
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-        appBar: AppBar(
-          backgroundColor: Colors.transparent,
-          elevation: 0,
-          title: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 20),
-            child: Text(
-              word.programs,
-              style: textTheme.titleMedium,
-            ),
-          ),
-          leading: const Padding(
-            padding: EdgeInsets.all(8.0),
-            child: CustomBackButton(),
-          ),
-        ),
-        body: Padding(
-          padding: const EdgeInsets.only(bottom: 100),
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: GridView.builder(
-                itemCount: 10,
-                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                  crossAxisCount: 2,
-                  crossAxisSpacing: 5,
-                  mainAxisSpacing: 5,
-                ),
-                itemBuilder: (context, index) {
-                  return GestureDetector(
-                    onTap: () {
-                      pushScreenWithNavBar(
-                          context, const SpeedTrainingScreen());
+    return Consumer<SpeedTrainingProvider>(builder: (context, provider, child) {
+      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        if (onError) {
+          showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                    text: word.errorOnLoadingPrograms,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.yes,
+                    primaryButtonColor: ColorsPallete.green60,
+                    secondaryButtonText: word.no,
+                    autoCloseOnPrimaryButtonClicked: true,
+                    autoCloseOnSencondButtonClicked: true,
+                    primaryButtonAction: () {
+                      fetchSpeedTrainings(refetch: true);
                     },
-                    child: SizedBox(
-                      height: 214,
-                      child: Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          ClipRRect(
-                            borderRadius: BorderRadius.circular(8),
-                            child: CustomCachedImage(
-                              imageUrl: "",
-                              onErrorWidget: Image.asset(
-                                AppImageAssets.photo2,
-                                fit: BoxFit.cover,
-                              ),
+                  ));
+        }
+      });
+      return LoaderWrapper(
+        isLoading: provider.onLoading,
+        child: Scaffold(
+            body: Column(
+          children: [
+            CustomAppBar(title: word.programs),
+            Padding(
+              padding: const EdgeInsets.only(bottom: 100),
+              child: Padding(
+                padding: const EdgeInsets.all(8),
+                child: RefreshIndicator(
+                  onRefresh: () async {
+                    fetchSpeedTrainings(refetch: true);
+                  },
+                  color: Colors.white,
+                  backgroundColor: ColorsPallete.green60,
+                  displacement: 0,
+                  edgeOffset: 10,
+                  child: GridView.builder(
+                      itemCount: provider.speedTrainings?.length ?? 0,
+                      gridDelegate:
+                          const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 5,
+                        mainAxisSpacing: 5,
+                      ),
+                      itemBuilder: (context, index) {
+                        return GestureDetector(
+                          onTap: () {
+                            pushScreenWithNavBar(
+                                context,
+                                SubThemeScreen(
+                                  speedTraining:
+                                      provider.speedTrainings![index],
+                                ));
+                          },
+                          child: SizedBox(
+                            height: 214,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                ClipRRect(
+                                  borderRadius: BorderRadius.circular(8),
+                                  child: CustomCachedImage(
+                                    imageUrl: "",
+                                    onErrorWidget: Image.asset(
+                                      AppImageAssets.photo2,
+                                      fit: BoxFit.cover,
+                                    ),
+                                  ),
+                                ),
+                                Positioned.fill(
+                                  child: Center(
+                                    child: Text(
+                                      "Putting",
+                                      style: textTheme.displayMedium!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: Colors.white,
+                                      ),
+                                    ),
+                                  ),
+                                )
+                              ],
                             ),
                           ),
-                          Positioned.fill(
-                            child: Center(
-                              child: Text(
-                                "Putting",
-                                style: textTheme.displayMedium!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ),
-                          )
-                        ],
-                      ),
-                    ),
-                  );
-                }),
-          ),
-        ));
+                        );
+                      }),
+                ),
+              ),
+            ),
+          ],
+        )),
+      );
+    });
   }
 }
