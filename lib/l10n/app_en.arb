@@ -4,6 +4,10 @@
     "@welcome": {
         "description": "Bienvenue dans InsideGolf !"
     },
+    "welcome2": "Bienvenue dans ",
+    "@welcome2": {
+        "description": "Bienvenue dans "
+    },
     "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
     "@onBoardingMotivation": {
         "description": "Révèle le potentiel qui est en toi !"

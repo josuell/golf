@@ -25,12 +25,24 @@ class SubProgramScreen extends StatefulWidget {
 
 class _SubProgramScreenState extends State<SubProgramScreen> {
   bool onError = false;
+  List<SubProgramModel>? subProgramsFromSearch;
 
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchSubPrograms();
+    });
+  }
+
+  _searchSubPrograms(String value) {
+    setState(() {
+      subProgramsFromSearch = widget.program.subPrograms
+          .where(
+            (element) =>
+                element.name.toLowerCase().contains(value.toLowerCase()),
+          )
+          .toList();
     });
   }
 
@@ -75,7 +87,10 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: widget.program.name),
+                CustomAppBar(
+                  title: widget.program.name[0].toUpperCase() +
+                      widget.program.name.substring(1).toLowerCase(),
+                ),
                 const SizedBox(
                   height: 16,
                 ),
@@ -86,7 +101,15 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                       children: [
                         CustomTextField(
                             hintText: word.programsHint,
-                            onChange: (value) {},
+                            onChange: (value) {
+                              if (value.isEmpty) {
+                                setState(() {
+                                  subProgramsFromSearch = null;
+                                });
+                              } else {
+                                _searchSubPrograms(value);
+                              }
+                            },
                             validator: (validator) => null,
                             prefixIcon: Container(
                               margin: const EdgeInsets.symmetric(
@@ -119,10 +142,12 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             displacement: 0,
                             edgeOffset: 10,
                             child: ListView.builder(
-                                itemCount: widget.program.subPrograms.length,
+                                itemCount: subProgramsFromSearch?.length ??
+                                    widget.program.subPrograms.length,
                                 itemBuilder: ((context, index) {
                                   var subProgram =
-                                      widget.program.subPrograms[index];
+                                      subProgramsFromSearch?[index] ??
+                                          widget.program.subPrograms[index];
                                   return GestureDetector(
                                     onTap: () {
                                       pushWithNavBar(

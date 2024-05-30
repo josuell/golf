@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -24,9 +25,22 @@ class ProgramsScreen extends StatefulWidget {
 }
 
 class _ProgramsScreenState extends State<ProgramsScreen> {
+  List<ProgramModel>? programsFromSearch;
   @override
   void initState() {
     super.initState();
+  }
+
+  _searchPrograms(String value) {
+    var provider = Provider.of<ProgramProvider>(context, listen: false);
+    setState(() {
+      programsFromSearch = provider.programs
+          .where(
+            (element) =>
+                element.name.toLowerCase().contains(value.toLowerCase()),
+          )
+          .toList();
+    });
   }
 
   @override
@@ -70,7 +84,15 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                       children: [
                         CustomTextField(
                           hintText: word.programsHint,
-                          onChange: (value) {},
+                          onChange: (value) {
+                            if (value.isEmpty) {
+                              setState(() {
+                                programsFromSearch = null;
+                              });
+                            } else {
+                              _searchPrograms(value);
+                            }
+                          },
                           validator: (validator) => null,
                           prefixIcon: Container(
                             margin: const EdgeInsets.symmetric(
@@ -102,7 +124,8 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                             displacement: 0,
                             edgeOffset: 10,
                             child: GridView.builder(
-                              itemCount: programProvider.programs.length,
+                              itemCount: programsFromSearch?.length ??
+                                  programProvider.programs.length,
                               gridDelegate:
                                   const SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: 2,
@@ -111,7 +134,8 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                 childAspectRatio: 0.75,
                               ),
                               itemBuilder: (context, index) {
-                                var program = programProvider.programs[index];
+                                var program = programsFromSearch?[index] ??
+                                    programProvider.programs[index];
                                 return ProgramWidget(programModel: program);
                               },
                             ),
@@ -154,8 +178,9 @@ class _ProgramWidgetState extends State<ProgramWidget> {
           ),
         ),
         Positioned.fill(
-            child: Visibility(
-          visible: showInfo,
+            child: AnimatedOpacity(
+          opacity: showInfo ? 1 : 0,
+          duration: const Duration(milliseconds: 200),
           child: Container(
             decoration: BoxDecoration(
                 color: ColorsPallete.blue80.withOpacity(.6),
@@ -166,24 +191,26 @@ class _ProgramWidgetState extends State<ProgramWidget> {
           child: Padding(
             padding: const EdgeInsets.all(8),
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.end,
+              mainAxisAlignment: MainAxisAlignment.start,
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Visibility(
-                  visible: showInfo,
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 8),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.end,
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      children: List.generate(
-                        widget.programModel.specifications.length,
-                        (index) => Text(
-                          widget.programModel.specifications[index],
-                          textAlign: TextAlign.start,
-                          style: textTheme.displayMedium!.copyWith(
-                            color: Colors.white,
-                            fontWeight: FontWeight.bold,
+                Expanded(
+                  child: Visibility(
+                    visible: showInfo,
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(vertical: 8),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: List.generate(
+                          widget.programModel.specifications.length,
+                          (index) => Text(
+                            widget.programModel.specifications[index],
+                            textAlign: TextAlign.start,
+                            style: textTheme.displayMedium!.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ),
                       ),

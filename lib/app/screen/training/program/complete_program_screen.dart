@@ -122,7 +122,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                     width: MediaQuery.of(context).size.width,
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.start,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
@@ -132,17 +132,16 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             isTransparent: true,
                                           ),
                                         ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
                                         Expanded(
-                                          child: Center(
-                                            child: Text(
-                                              widget.programModel.name,
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                      color: Colors.white),
-                                            ),
+                                          child: Text(
+                                            widget.programModel.name[0]
+                                                    .toUpperCase() +
+                                                widget.programModel.name
+                                                    .substring(1)
+                                                    .toLowerCase(),
+                                            style: textTheme.titleSmall!
+                                                .copyWith(color: Colors.white),
+                                            textAlign: TextAlign.center,
                                           ),
                                         )
                                       ],
@@ -301,7 +300,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CustomTextButton(
-                          text: word.buyProgram,
+                          text: word.buyFormation,
                           onPressed: () => pushWithNavBar(context,
                                   MaterialPageRoute(builder: (_) {
                                 return PurchaseScreen(
@@ -477,10 +476,11 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           child: GestureDetector(
                             child: Row(
                               children: [
-                                const Icon(
-                                  FontAwesomeIcons.star,
-                                  color: ColorsPallete.yellow80,
-                                  size: 12,
+                                SvgPicture.asset(
+                                  AppIconAssets.starIcon2,
+                                  width: 12,
+                                  height: 12,
+                                  fit: BoxFit.cover,
                                 ),
                                 const SizedBox(
                                   width: 8,

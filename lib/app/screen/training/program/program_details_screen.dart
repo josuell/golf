@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -106,9 +107,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 // fit: StackFit.expand,
                                 children: [
                                   VideoWidget(
-                                    videoId: widget.subProgram.details?.video
-                                            .videoUrl ??
-                                        "",
+                                    videoId:
+                                        FormatStringUtils.parseVimeoUrlToID(
+                                            widget.subProgram.details?.video
+                                                    .videoUrl ??
+                                                ""),
                                     defaultImageUrl: widget.subProgram.details
                                             ?.video.thumbnail ??
                                         "",
@@ -121,7 +124,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             MediaQuery.of(context).size.width,
                                         child: Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                              MainAxisAlignment.start,
                                           children: [
                                             const Padding(
                                               padding: EdgeInsets.all(8.0),
@@ -129,17 +132,17 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 isTransparent: true,
                                               ),
                                             ),
-                                            const SizedBox(
-                                              width: 10,
-                                            ),
                                             Expanded(
-                                              child: Center(
-                                                child: Text(
-                                                  widget.subProgram.name,
-                                                  style: textTheme.titleSmall!
-                                                      .copyWith(
-                                                          color: Colors.white),
-                                                ),
+                                              child: Text(
+                                                widget.subProgram.name[0]
+                                                        .toUpperCase() +
+                                                    widget.subProgram.name
+                                                        .substring(1)
+                                                        .toLowerCase(),
+                                                style: textTheme.titleSmall!
+                                                    .copyWith(
+                                                        color: Colors.white),
+                                                textAlign: TextAlign.center,
                                               ),
                                             )
                                           ],
@@ -156,7 +159,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        "${word.welcome} ${widget.subProgram.name}",
+                                        "${word.welcome2} ${widget.subProgram.name}",
                                         overflow: TextOverflow.clip,
                                         style: textTheme.titleSmall!.copyWith(
                                             fontSize: 24,
@@ -210,38 +213,72 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 const SizedBox(
                                   height: 10,
                                 ),
-                                Text(
-                                  widget.subProgram.description,
-                                  style: textTheme.displaySmall!.copyWith(
-                                      color: ColorsPallete.blue80,
-                                      fontWeight: FontWeight.bold),
-                                  maxLines: maxLines,
-                                  overflow: TextOverflow.clip,
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    if (maxLines == null) {
-                                      setState(() {
-                                        maxLines = 6;
-                                      });
-                                    } else {
-                                      setState(() {
-                                        maxLines = null;
-                                      });
-                                    }
-                                  },
-                                  child: Text(
-                                    maxLines == null
-                                        ? word.seeLess
-                                        : word.seeMore,
-                                    style: textTheme.displayMedium!.copyWith(
-                                        decoration: TextDecoration.underline,
+                                LayoutBuilder(builder: (context, constaints) {
+                                  // var text =
+                                  //     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\nContrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of de Finibus Bonorum et Malorum (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, Lorem ipsum dolor sit amet comes from a line in section 1.10.32.";
+                                  var text = widget.subProgram.description;
+                                  var textSpan = TextSpan(
+                                    text: text,
+                                    style: textTheme.displaySmall!.copyWith(
+                                        color: ColorsPallete.blue80,
                                         fontWeight: FontWeight.bold),
-                                  ),
-                                ),
+                                  );
+                                  var textPainter = TextPainter(
+                                    text: textSpan,
+                                    textDirection: TextDirection.ltr,
+                                  );
+
+                                  textPainter.layout(
+                                      maxWidth: constaints.maxWidth);
+
+                                  var lineMetrics =
+                                      textPainter.computeLineMetrics();
+                                  int lineCount = lineMetrics.length;
+                                  return Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        text,
+                                        style: textTheme.displaySmall!.copyWith(
+                                            color: ColorsPallete.blue80,
+                                            fontWeight: FontWeight.bold),
+                                        maxLines: maxLines,
+                                        overflow: TextOverflow.clip,
+                                      ),
+                                      const SizedBox(
+                                        height: 20,
+                                      ),
+                                      Visibility(
+                                        visible: lineCount > 6,
+                                        child: GestureDetector(
+                                          onTap: () {
+                                            if (maxLines == null) {
+                                              setState(() {
+                                                maxLines = 6;
+                                              });
+                                            } else {
+                                              setState(() {
+                                                maxLines = null;
+                                              });
+                                            }
+                                          },
+                                          child: Text(
+                                            maxLines == null
+                                                ? word.seeLess
+                                                : word.seeMore,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                                    decoration: TextDecoration
+                                                        .underline,
+                                                    fontWeight:
+                                                        FontWeight.bold),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  );
+                                }),
                                 const SizedBox(
                                   height: 15,
                                 ),
