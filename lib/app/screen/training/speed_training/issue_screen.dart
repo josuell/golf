@@ -38,7 +38,7 @@ class _IssueScreenState extends State<IssueScreen> {
   fetchIssues({bool refetch = false}) async {
     try {
       var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
-      if (widget.subThemeModel.issues != null || refetch) {
+      if (widget.subThemeModel.issues == null || refetch) {
         await provider.getIssues(subTheme: widget.subThemeModel);
       }
     } catch (e) {
@@ -74,71 +74,77 @@ class _IssueScreenState extends State<IssueScreen> {
       return LoaderWrapper(
         isLoading: provider.onLoading,
         child: Scaffold(
-            body: Column(
-          children: [
-            CustomAppBar(title: "Quel est votre problème?"),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 100),
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: RefreshIndicator(
-                  onRefresh: () async {
-                    fetchIssues(refetch: true);
-                  },
-                  color: Colors.white,
-                  backgroundColor: ColorsPallete.green60,
-                  displacement: 0,
-                  edgeOffset: 10,
-                  child: GridView.builder(
-                      itemCount: widget.subThemeModel.issues?.length ?? 0,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 5,
-                        mainAxisSpacing: 5,
-                      ),
-                      itemBuilder: (context, index) {
-                        var issue = widget.subThemeModel.issues![index];
-                        return GestureDetector(
-                          onTap: () {
-                            pushScreenWithNavBar(
-                                context, IssueDetailsScreen(issue: issue));
-                          },
-                          child: SizedBox(
-                            height: 214,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: CustomCachedImage(
-                                    imageUrl: issue.imageUrl,
-                                    onErrorWidget: Image.asset(
-                                      AppImageAssets.photo2,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                ),
-                                Positioned.fill(
-                                  child: Center(
-                                    child: Text(
-                                      issue.title,
-                                      style: textTheme.displayMedium!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
+            body: SafeArea(
+          child: Column(
+            children: [
+              CustomAppBar(title: word.whatIsYourProblem),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 100),
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: SingleChildScrollView(
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        fetchIssues(refetch: true);
+                      },
+                      color: Colors.white,
+                      backgroundColor: ColorsPallete.green60,
+                      displacement: 0,
+                      edgeOffset: 10,
+                      child: GridView.builder(
+                          itemCount: widget.subThemeModel.issues?.length ?? 0,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 5,
+                            mainAxisSpacing: 5,
+                          ),
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            var issue = widget.subThemeModel.issues![index];
+                            return GestureDetector(
+                              onTap: () {
+                                pushScreenWithNavBar(
+                                    context, IssueDetailsScreen(issue: issue));
+                              },
+                              child: SizedBox(
+                                height: 214,
+                                child: Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: CustomCachedImage(
+                                        imageUrl: issue.imageUrl,
+                                        onErrorWidget: Image.asset(
+                                          AppImageAssets.photo2,
+                                          fit: BoxFit.cover,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        );
-                      }),
+                                    Positioned.fill(
+                                      child: Center(
+                                        child: Text(
+                                          issue.title,
+                                          style:
+                                              textTheme.displayMedium!.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            );
+                          }),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         )),
       );
     });

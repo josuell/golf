@@ -39,7 +39,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   fetchIssueDetails({bool refetch = false}) async {
     try {
       var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
-      if (widget.issue.details != null || refetch) {
+      if (widget.issue.details == null || refetch) {
         await provider.getIssueDetails(issue: widget.issue);
       }
     } catch (e) {
@@ -75,94 +75,100 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       return LoaderWrapper(
         isLoading: provider.onLoading,
         child: Scaffold(
-          body: Column(
-            children: [
-              CustomAppBar(title: widget.issue.title),
-              Expanded(
-                child: RefreshIndicator(
-                  onRefresh: () async {
-                    fetchIssueDetails(refetch: true);
-                  },
-                  color: Colors.white,
-                  backgroundColor: ColorsPallete.green60,
-                  displacement: 0,
-                  edgeOffset: 10,
-                  child: Expanded(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          SizedBox(
-                            height: 266,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                VideoWidget(
-                                  videoId: FormatStringUtils.parseVimeoUrlToID(
-                                      widget.issue.details?.videoUrl ?? ""),
-                                  defaultImageUrl:
-                                      widget.issue.details?.thumbnail ?? "",
-                                  canDisplayToFullScreen: false,
-                                ),
-                                Positioned.fill(
-                                    child: Center(
-                                        child: IconButton(
-                                  icon: const Icon(
-                                    FontAwesomeIcons.play,
-                                    size: 66,
-                                    color: Colors.white,
+          body: SafeArea(
+            child: Column(
+              children: [
+                CustomAppBar(title: widget.issue.title),
+                Expanded(
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      fetchIssueDetails(refetch: true);
+                    },
+                    color: Colors.white,
+                    backgroundColor: ColorsPallete.green60,
+                    displacement: 0,
+                    edgeOffset: 10,
+                    child: Expanded(
+                      child: SingleChildScrollView(
+                        child: Column(
+                          children: [
+                            SizedBox(
+                              height: 266,
+                              child: Stack(
+                                fit: StackFit.expand,
+                                children: [
+                                  VideoWidget(
+                                    videoId:
+                                        FormatStringUtils.parseVimeoUrlToID(
+                                            widget.issue.details?.videoUrl ??
+                                                ""),
+                                    defaultImageUrl:
+                                        widget.issue.details?.thumbnail ?? "",
+                                    canDisplayToFullScreen: false,
                                   ),
-                                  onPressed: () {},
-                                )))
-                              ],
+                                  Positioned.fill(
+                                      child: Center(
+                                          child: IconButton(
+                                    icon: const Icon(
+                                      FontAwesomeIcons.play,
+                                      size: 66,
+                                      color: Colors.white,
+                                    ),
+                                    onPressed: () {},
+                                  )))
+                                ],
+                              ),
                             ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.issue.details?.subTitle ?? "",
-                                  style: textTheme.displayLarge!.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: ColorsPallete.blue80),
-                                ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                Text(
-                                  "",
-                                  style: textTheme.displayMedium,
-                                ),
-                                const SizedBox(
-                                  height: 8,
-                                ),
-                                Column(
-                                  children: List.generate(
-                                      widget.issue.details?.solutions.length ??
-                                          0,
-                                      (index) => Container(
-                                            margin: const EdgeInsets.symmetric(
-                                                vertical: 8),
-                                            child: correctionContainer(
-                                              context: context,
-                                              word: word,
-                                              textTheme: textTheme,
-                                              solution: widget.issue.details!
-                                                  .solutions[index],
-                                            ),
-                                          )),
-                                )
-                              ],
-                            ),
-                          )
-                        ],
+                            Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Text(
+                                    widget.issue.details?.subTitle ?? "",
+                                    style: textTheme.displayLarge!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: ColorsPallete.blue80),
+                                  ),
+                                  const SizedBox(
+                                    height: 5,
+                                  ),
+                                  Text(
+                                    "",
+                                    style: textTheme.displayMedium,
+                                  ),
+                                  const SizedBox(
+                                    height: 8,
+                                  ),
+                                  Column(
+                                    children: List.generate(
+                                        widget.issue.details?.solutions
+                                                .length ??
+                                            0,
+                                        (index) => Container(
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 8),
+                                              child: correctionContainer(
+                                                context: context,
+                                                word: word,
+                                                textTheme: textTheme,
+                                                solution: widget.issue.details!
+                                                    .solutions[index],
+                                              ),
+                                            )),
+                                  )
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
                       ),
                     ),
                   ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         ),
       );
@@ -201,26 +207,29 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               const SizedBox(
                 width: 10,
               ),
-              Column(
-                mainAxisAlignment: MainAxisAlignment.start,
-                crossAxisAlignment: CrossAxisAlignment.start,
-                children: [
-                  Text(
-                    solution.title,
-                    style: textTheme.displayLarge!.copyWith(
-                        fontWeight: FontWeight.bold, color: Colors.white),
-                  ),
-                  Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    children: List.generate(
-                        solution.description.length,
-                        (index) => Text(
-                              solution.description[index],
-                              style: textTheme.displaySmall!
-                                  .copyWith(color: Colors.white),
-                            )),
-                  )
-                ],
+              Expanded(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      solution.title,
+                      style: textTheme.displayLarge!.copyWith(
+                          fontWeight: FontWeight.bold, color: Colors.white),
+                    ),
+                    Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      children: List.generate(
+                          solution.description.length,
+                          (index) => Text(
+                                "·\t\t${solution.description[index]}",
+                                overflow: TextOverflow.clip,
+                                style: textTheme.displaySmall!
+                                    .copyWith(color: Colors.white),
+                              )),
+                    )
+                  ],
+                ),
               )
             ],
           ),

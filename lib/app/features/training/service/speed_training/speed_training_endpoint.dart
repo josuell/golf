@@ -1,7 +1,7 @@
 class SpeedTrainingEndPoint {
   static const speedTrainings = "/api/speed-trainings";
   static subTheme({required int speedTraining}) {
-    return "/api/speed-training/$speedTraining/sub-theme";
+    return "/api/speed-trainings/$speedTraining/sub-theme";
   }
 
   static issues({required int subTheme}) {

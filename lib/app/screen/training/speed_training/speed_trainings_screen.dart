@@ -69,74 +69,81 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
       return LoaderWrapper(
         isLoading: provider.onLoading,
         child: Scaffold(
-            body: Column(
-          children: [
-            CustomAppBar(title: word.programs),
-            Padding(
-              padding: const EdgeInsets.only(bottom: 100),
-              child: Padding(
-                padding: const EdgeInsets.all(8),
-                child: RefreshIndicator(
-                  onRefresh: () async {
-                    fetchSpeedTrainings(refetch: true);
-                  },
-                  color: Colors.white,
-                  backgroundColor: ColorsPallete.green60,
-                  displacement: 0,
-                  edgeOffset: 10,
-                  child: GridView.builder(
-                      itemCount: provider.speedTrainings?.length ?? 0,
-                      gridDelegate:
-                          const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 5,
-                        mainAxisSpacing: 5,
-                      ),
-                      itemBuilder: (context, index) {
-                        return GestureDetector(
-                          onTap: () {
-                            pushScreenWithNavBar(
-                                context,
-                                SubThemeScreen(
-                                  speedTraining:
-                                      provider.speedTrainings![index],
-                                ));
-                          },
-                          child: SizedBox(
-                            height: 214,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                ClipRRect(
-                                  borderRadius: BorderRadius.circular(8),
-                                  child: CustomCachedImage(
-                                    imageUrl: "",
-                                    onErrorWidget: Image.asset(
-                                      AppImageAssets.photo2,
-                                      fit: BoxFit.cover,
-                                    ),
-                                  ),
-                                ),
-                                Positioned.fill(
-                                  child: Center(
-                                    child: Text(
-                                      "Putting",
-                                      style: textTheme.displayMedium!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: Colors.white,
+            body: SafeArea(
+          child: Column(
+            children: [
+              CustomAppBar(title: word.speedTraining),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 100),
+                child: Padding(
+                  padding: const EdgeInsets.all(8),
+                  child: SingleChildScrollView(
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        fetchSpeedTrainings(refetch: true);
+                      },
+                      color: Colors.white,
+                      backgroundColor: ColorsPallete.green60,
+                      displacement: 0,
+                      edgeOffset: 10,
+                      child: GridView.builder(
+                          itemCount: provider.speedTrainings?.length ?? 0,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 5,
+                            mainAxisSpacing: 5,
+                          ),
+                          shrinkWrap: true,
+                          itemBuilder: (context, index) {
+                            var speedTraining = provider.speedTrainings![index];
+                            return GestureDetector(
+                              onTap: () {
+                                pushScreenWithNavBar(
+                                    context,
+                                    SubThemeScreen(
+                                      speedTraining:
+                                          provider.speedTrainings![index],
+                                    ));
+                              },
+                              child: SizedBox(
+                                height: 214,
+                                child: Stack(
+                                  fit: StackFit.expand,
+                                  children: [
+                                    ClipRRect(
+                                      borderRadius: BorderRadius.circular(8),
+                                      child: CustomCachedImage(
+                                        imageUrl: speedTraining.imageUrl,
+                                        onErrorWidget: Image.asset(
+                                          AppImageAssets.photo2,
+                                          fit: BoxFit.cover,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        );
-                      }),
+                                    Positioned.fill(
+                                      child: Center(
+                                        child: Text(
+                                          speedTraining.title,
+                                          style:
+                                              textTheme.displayMedium!.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              ),
+                            );
+                          }),
+                    ),
+                  ),
                 ),
               ),
-            ),
-          ],
+            ],
+          ),
         )),
       );
     });

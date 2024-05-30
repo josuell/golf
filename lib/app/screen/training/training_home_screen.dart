@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -167,7 +168,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     heigthCard: MediaQuery.of(context).size.height / 3.5,
                     title: word.speedTraining,
                     isBackgroundDark: false,
-                    onButtonPressed: () {},
+                    onButtonPressed: () {
+                      pushScreenWithNavBar(
+                          context, const SpeedTrainingsScreen());
+                    },
                     cardContent: SizedBox(
                       width: 314,
                       height: 119,
