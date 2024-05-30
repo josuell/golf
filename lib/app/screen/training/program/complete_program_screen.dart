@@ -300,7 +300,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CustomTextButton(
-                          text: word.buyProgram,
+                          text: word.buyFormation,
                           onPressed: () => pushWithNavBar(context,
                                   MaterialPageRoute(builder: (_) {
                                 return PurchaseScreen(
