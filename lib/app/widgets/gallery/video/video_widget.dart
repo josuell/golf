@@ -14,6 +14,7 @@ class VideoWidget extends StatefulWidget {
   final double? playIconSize;
   final Widget? firstVisual;
   final double? lockIconSize;
+  final double? height;
   final String defaultImageUrl;
   const VideoWidget({
     super.key,
@@ -24,6 +25,7 @@ class VideoWidget extends StatefulWidget {
     this.lockIconSize = 65,
     required this.defaultImageUrl,
     this.canDisplayToFullScreen = false,
+    this.height,
   });
 
   @override
@@ -31,39 +33,17 @@ class VideoWidget extends StatefulWidget {
 }
 
 class _VideoWidgetState extends State<VideoWidget> {
-  late PodPlayerController _controller;
   bool _isPlaying = false;
   @override
   void initState() {
     // TODO: implement initState
     super.initState();
-    Map<String, String> headers = {
-      "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
-    };
-    _controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        widget.videoId,
-        httpHeaders: headers,
-      ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: false,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
-      ),
-    );
-
-    _controller.addListener(() {
-      setState(() {
-        _isPlaying = _controller.isVideoPlaying;
-      });
-    });
   }
 
   @override
   void dispose() {
     // TODO: implement dispose
     super.dispose();
-    _controller.dispose();
   }
 
   @override
@@ -72,40 +52,60 @@ class _VideoWidgetState extends State<VideoWidget> {
       return isLocked();
     } else if (widget.isLocked! == false &&
         widget.canDisplayToFullScreen! == false) {
-      return unlocked();
+      return _defaultPodPlayer();
     }
     return unlockedAndToFullScreen();
   }
 
   isLocked() {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        CustomCachedImage(
-          imageUrl: widget.defaultImageUrl,
-        ),
-        Container(
-          color: ColorsPallete.blue80.withOpacity(.6),
-        ),
-        Positioned.fill(
-          child: Center(
-            child: SvgPicture.asset(
-              AppIconAssets.lockIcon2,
-              width: widget.lockIconSize,
-              height: widget.lockIconSize,
-            ),
+    return SizedBox(
+      width: double.maxFinite,
+      height: widget.height ?? 60,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          CustomCachedImage(
+            imageUrl: widget.defaultImageUrl,
           ),
-        )
-      ],
+          Container(
+            color: ColorsPallete.blue80.withOpacity(.6),
+          ),
+          Positioned.fill(
+            child: Center(
+              child: SvgPicture.asset(
+                AppIconAssets.lockIcon2,
+                width: widget.lockIconSize,
+                height: widget.lockIconSize,
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 
-  _defaultPodPlayer() {
+  _defaultPodPlayer({bool autoPlay = false}) {
+    Map<String, String> headers = {
+      "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
+    };
+    final controller = PodPlayerController(
+      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+        widget.videoId,
+        httpHeaders: headers,
+      ),
+      podPlayerConfig: PodPlayerConfig(
+        autoPlay: autoPlay,
+        isLooping: true,
+        videoQualityPriority: [1080, 720, 480, 360],
+      ),
+    );
     return PodVideoPlayer(
-      controller: _controller,
+      controller: controller,
       matchVideoAspectRatioToFrame: false,
       matchFrameAspectRatioToVideo: false,
       alwaysShowProgressBar: false,
+      videoThumbnail:
+          DecorationImage(image: NetworkImage(widget.defaultImageUrl)),
     );
   }
 
@@ -127,12 +127,7 @@ class _VideoWidgetState extends State<VideoWidget> {
                 color: Colors.white,
                 size: widget.playIconSize ?? 65,
               ),
-              onPressed: () {
-                _controller.play();
-                setState(() {
-                  _isPlaying = !_isPlaying;
-                });
-              },
+              onPressed: () {},
             ),
           ),
         ))

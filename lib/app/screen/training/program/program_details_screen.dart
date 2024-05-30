@@ -83,8 +83,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       return LoaderWrapper(
         isLoading: provider.isOnLoading,
         child: Scaffold(
-          body: Padding(
-            padding: const EdgeInsets.only(bottom: 100),
+          body: SafeArea(
             child: Column(
               children: [
                 Expanded(
@@ -99,56 +98,58 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          SizedBox(
-                            height: 294,
-                            width: double.maxFinite,
-                            child: Stack(
-                                alignment: Alignment.center,
-                                // fit: StackFit.expand,
-                                children: [
-                                  VideoWidget(
-                                    videoId:
-                                        FormatStringUtils.parseVimeoUrlToID(
-                                            widget.subProgram.details?.video
-                                                    .videoUrl ??
-                                                ""),
-                                    defaultImageUrl: widget.subProgram.details
-                                            ?.video.thumbnail ??
-                                        "",
-                                  ),
-                                  Positioned(
-                                      top: 0,
-                                      child: Container(
-                                        padding: const EdgeInsets.only(top: 30),
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        child: Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          children: [
-                                            const Padding(
-                                              padding: EdgeInsets.all(8.0),
-                                              child: CustomBackButton(
-                                                isTransparent: true,
+                          Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Stack(
+                                  alignment: Alignment.center,
+                                  // fit: StackFit.expand,
+                                  children: [
+                                    VideoWidget(
+                                      videoId:
+                                          FormatStringUtils.parseVimeoUrlToID(
+                                              widget.subProgram.details?.video
+                                                      .videoUrl ??
+                                                  ""),
+                                      defaultImageUrl: widget.subProgram.details
+                                              ?.video.thumbnail ??
+                                          "",
+                                    ),
+                                    Positioned(
+                                        top: 0,
+                                        child: Container(
+                                          padding:
+                                              const EdgeInsets.only(top: 30),
+                                          width:
+                                              MediaQuery.of(context).size.width,
+                                          child: Row(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.start,
+                                            children: [
+                                              const Padding(
+                                                padding: EdgeInsets.all(8.0),
+                                                child: CustomBackButton(
+                                                  isTransparent: true,
+                                                ),
                                               ),
-                                            ),
-                                            Expanded(
-                                              child: Text(
-                                                widget.subProgram.name[0]
-                                                        .toUpperCase() +
-                                                    widget.subProgram.name
-                                                        .substring(1)
-                                                        .toLowerCase(),
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
-                                                        color: Colors.white),
-                                                textAlign: TextAlign.center,
-                                              ),
-                                            )
-                                          ],
-                                        ),
-                                      ))
-                                ]),
+                                              Expanded(
+                                                child: Text(
+                                                  widget.subProgram.name[0]
+                                                          .toUpperCase() +
+                                                      widget.subProgram.name
+                                                          .substring(1)
+                                                          .toLowerCase(),
+                                                  style: textTheme.titleSmall!
+                                                      .copyWith(
+                                                          color: Colors.white),
+                                                  textAlign: TextAlign.center,
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        ))
+                                  ]),
+                            ],
                           ),
                           Padding(
                             padding: const EdgeInsets.all(16),

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
@@ -92,32 +94,12 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                       child: SingleChildScrollView(
                         child: Column(
                           children: [
-                            SizedBox(
-                              height: 266,
-                              child: Stack(
-                                fit: StackFit.expand,
-                                children: [
-                                  VideoWidget(
-                                    videoId:
-                                        FormatStringUtils.parseVimeoUrlToID(
-                                            widget.issue.details?.videoUrl ??
-                                                ""),
-                                    defaultImageUrl:
-                                        widget.issue.details?.thumbnail ?? "",
-                                    canDisplayToFullScreen: false,
-                                  ),
-                                  Positioned.fill(
-                                      child: Center(
-                                          child: IconButton(
-                                    icon: const Icon(
-                                      FontAwesomeIcons.play,
-                                      size: 66,
-                                      color: Colors.white,
-                                    ),
-                                    onPressed: () {},
-                                  )))
-                                ],
-                              ),
+                            VideoWidget(
+                              videoId: FormatStringUtils.parseVimeoUrlToID(
+                                  widget.issue.details?.videoUrl ?? ""),
+                              defaultImageUrl:
+                                  widget.issue.details?.thumbnail ?? "",
+                              canDisplayToFullScreen: false,
                             ),
                             Padding(
                               padding: const EdgeInsets.all(16),
@@ -262,12 +244,14 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               Expanded(
                 child: IconTextButton(
                   height: 26,
-                  icon: const Icon(
-                    FontAwesomeIcons.star,
-                    color: ColorsPallete.yellow80,
-                    size: 12,
+                  iconHeight: 12,
+                  icon: SvgPicture.asset(
+                    AppIconAssets.starIcon2,
+                    width: 12,
+                    height: 12,
+                    fit: BoxFit.cover,
                   ),
-                  padding: EdgeInsets.zero,
+                  padding: EdgeInsets.only(left: 5),
                   isUpperCase: false,
                   isExpanded: false,
                   textAlign: TextAlign.start,
