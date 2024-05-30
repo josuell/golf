@@ -134,7 +134,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             ),
                                             Expanded(
                                               child: Text(
-                                                widget.subProgram.name,
+                                                widget.subProgram.name[0]
+                                                        .toUpperCase() +
+                                                    widget.subProgram.name
+                                                        .substring(1)
+                                                        .toLowerCase(),
                                                 style: textTheme.titleSmall!
                                                     .copyWith(
                                                         color: Colors.white),
