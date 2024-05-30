@@ -124,7 +124,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             MediaQuery.of(context).size.width,
                                         child: Row(
                                           mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                              MainAxisAlignment.start,
                                           children: [
                                             const Padding(
                                               padding: EdgeInsets.all(8.0),
@@ -132,17 +132,13 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 isTransparent: true,
                                               ),
                                             ),
-                                            const SizedBox(
-                                              width: 10,
-                                            ),
                                             Expanded(
-                                              child: Center(
-                                                child: Text(
-                                                  widget.subProgram.name,
-                                                  style: textTheme.titleSmall!
-                                                      .copyWith(
-                                                          color: Colors.white),
-                                                ),
+                                              child: Text(
+                                                widget.subProgram.name,
+                                                style: textTheme.titleSmall!
+                                                    .copyWith(
+                                                        color: Colors.white),
+                                                textAlign: TextAlign.center,
                                               ),
                                             )
                                           ],
