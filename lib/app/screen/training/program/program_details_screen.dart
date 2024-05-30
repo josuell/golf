@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -106,9 +107,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 // fit: StackFit.expand,
                                 children: [
                                   VideoWidget(
-                                    videoId: widget.subProgram.details?.video
-                                            .videoUrl ??
-                                        "",
+                                    videoId:
+                                        FormatStringUtils.parseVimeoUrlToID(
+                                            widget.subProgram.details?.video
+                                                    .videoUrl ??
+                                                ""),
                                     defaultImageUrl: widget.subProgram.details
                                             ?.video.thumbnail ??
                                         "",
