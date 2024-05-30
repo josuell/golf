@@ -1,19 +1,19 @@
-class SpeedTraining {
+class SpeedTrainingModel {
   final int id;
   final String imageUrl;
   final String title;
   final bool isActive;
   List<SpeedTrainingSubThemeModel>? subThemes;
 
-  SpeedTraining({
+  SpeedTrainingModel({
     required this.id,
     required this.imageUrl,
     required this.title,
     required this.isActive,
   });
 
-  factory SpeedTraining.fromJson(Map<String, dynamic> json) {
-    return SpeedTraining(
+  factory SpeedTrainingModel.fromJson(Map<String, dynamic> json) {
+    return SpeedTrainingModel(
       id: json["id"] ?? 0,
       imageUrl: json["imageUrl"] ?? "",
       title: json["title"] ?? "",

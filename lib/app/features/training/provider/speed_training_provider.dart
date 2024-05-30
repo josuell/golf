@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/training/service/training_service.dart';
+import 'package:inside_golf_mobile/app/features/training/service/speed_training/speed_training_service.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training_model.dart';
 
 class SpeedTrainingProvider with ChangeNotifier {
-  final TrainingService _service = TrainingService();
+  final SpeedTrainingService _service = SpeedTrainingService();
 
   bool onLoading = false;
-  List<SpeedTraining>? speedTrainings;
+  List<SpeedTrainingModel>? speedTrainings;
   changeLoader(bool loading) {
     onLoading = loading;
     notifyListeners();
@@ -23,7 +23,7 @@ class SpeedTrainingProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getSubThemes({required SpeedTraining speedTraining}) async {
+  Future<void> getSubThemes({required SpeedTrainingModel speedTraining}) async {
     try {
       changeLoader(true);
       speedTraining.subThemes =

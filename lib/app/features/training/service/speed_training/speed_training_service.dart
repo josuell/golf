@@ -1,40 +1,46 @@
 import 'package:dio/dio.dart';
-import 'package:inside_golf_mobile/app/features/training/service/program/program_endpoint.dart';
-import 'package:inside_golf_mobile/app/models/training/program_model.dart';
+import 'package:inside_golf_mobile/app/features/training/service/speed_training/speed_training_endpoint.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 class SpeedTrainingService {
   final DioClient _api = DioClient();
 
-  Future<List<ProgramModel>> getAllSpeedTraining() async {
+  Future<List<SpeedTrainingModel>> getAllSpeedTraining() async {
     Response response = await _api.dio().then(
-          (value) => value.get(ProgramEndpoint.programs),
+          (value) => value.get(SpeedTrainingEndPoint.speedTrainings),
         );
-    return (response.data["hydra:member"] as List<dynamic>)
-        .map((e) => ProgramModel.fromJson(e))
+    return (response.data["hydra:member"] as List)
+        .map((e) => SpeedTrainingModel.fromJson(e))
         .toList();
   }
 
-  Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
-    Response response = await _api.dio().then((value) =>
-        value.get(ProgramEndpoint.subPrograms(programId: programId)));
-    return (response.data["hydra:member"] as List<dynamic>)
-        .map((e) => SubProgramModel.fromJson(e))
-        .toList();
-  }
-
-  Future<SubProgramDetails> getSubProgramDetails(
-      {required int subProgramId}) async {
-    Response response = await _api.dio().then((value) => value
-        .get(ProgramEndpoint.subProgramDetails(subProgramId: subProgramId)));
-    return SubProgramDetails.fromJson(response.data);
-  }
-
-  Future<List<ProgramPlanModel>> getCompletePlan(
-      {required int programId}) async {
-    Response response = await _api.dio().then((value) =>
-        value.get(ProgramEndpoint.completePlan(subProgramId: programId)));
+  Future<List<SpeedTrainingModel>> getSpeedTrainings() async {
+    Response response = await _api
+        .dio()
+        .then((value) => value.get(SpeedTrainingEndPoint.speedTrainings));
     var list = response.data["hydra:member"] as List<dynamic>;
-    return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
+    return list.map((e) => SpeedTrainingModel.fromJson(e)).toList();
+  }
+
+  Future<List<SpeedTrainingSubThemeModel>> getSubThemes(
+      {required int speedTrainingId}) async {
+    Response response = await _api.dio().then((value) => value
+        .get(SpeedTrainingEndPoint.subTheme(speedTraining: speedTrainingId)));
+    var list = response.data["hydra:member"] as List<dynamic>;
+    return list.map((e) => SpeedTrainingSubThemeModel.fromJson(e)).toList();
+  }
+
+  Future<List<IssueModel>> getIssues({required int subThemeId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.get(SpeedTrainingEndPoint.issues(subTheme: subThemeId)));
+    var list = response.data["hydra:member"] as List<dynamic>;
+    return list.map((e) => IssueModel.fromJson(e)).toList();
+  }
+
+  Future<IssueDetailsModel> getIssueDetails({required int issue}) async {
+    Response response = await _api.dio().then(
+        (value) => value.get(SpeedTrainingEndPoint.issueDetails(issue: issue)));
+    return IssueDetailsModel.fromJson(response.data);
   }
 }
