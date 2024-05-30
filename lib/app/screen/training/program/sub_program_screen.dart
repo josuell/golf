@@ -87,7 +87,10 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: widget.program.name),
+                CustomAppBar(
+                  title: widget.program.name[0].toUpperCase() +
+                      widget.program.name.substring(1).toLowerCase(),
+                ),
                 const SizedBox(
                   height: 16,
                 ),
