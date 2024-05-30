@@ -1,6 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/training/service/speed_training/speed_training_endpoint.dart';
-import 'package:inside_golf_mobile/app/models/training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 class SpeedTrainingService {

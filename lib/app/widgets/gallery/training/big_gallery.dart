@@ -64,10 +64,7 @@ class _BigGalleryState extends State<BigGallery> {
                       imageUrl: widget.imageUrl,
                       defaultImageErrorPath: AppImageAssets.golf,
                     )
-                  : Image.asset(
-                      AppImageAssets.golf,
-                      fit: BoxFit.cover,
-                    ),
+                  : const SizedBox.expand(),
             ),
           ),
           Positioned.fill(

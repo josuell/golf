@@ -48,10 +48,12 @@ class SmallGallery extends StatelessWidget {
           Positioned.fill(
             child: BackgroundShimmer(
               isLoading: isLoading,
-              child: CustomCachedImage(
-                imageUrl: imageUrl,
-                defaultImageErrorPath: AppImageAssets.swing,
-              ),
+              child: imageUrl.isNotEmpty
+                  ? CustomCachedImage(
+                      imageUrl: imageUrl,
+                      defaultImageErrorPath: AppImageAssets.swing,
+                    )
+                  : const SizedBox.expand(),
             ),
           ),
           Positioned(
