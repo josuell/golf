@@ -97,7 +97,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                               fit: StackFit.expand,
                               children: [
                                 VideoWidget(
-                                  videoId: widget.issue.details?.videoUrl ?? "",
+                                  videoId: FormatStringUtils.parseVimeoUrlToID(
+                                      widget.issue.details?.videoUrl ?? ""),
                                   defaultImageUrl:
                                       widget.issue.details?.thumbnail ?? "",
                                   canDisplayToFullScreen: false,
