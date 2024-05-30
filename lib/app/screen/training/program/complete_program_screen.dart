@@ -476,10 +476,11 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           child: GestureDetector(
                             child: Row(
                               children: [
-                                const Icon(
-                                  FontAwesomeIcons.star,
-                                  color: ColorsPallete.yellow80,
-                                  size: 12,
+                                SvgPicture.asset(
+                                  AppIconAssets.starIcon2,
+                                  width: 12,
+                                  height: 12,
+                                  fit: BoxFit.cover,
                                 ),
                                 const SizedBox(
                                   width: 8,
