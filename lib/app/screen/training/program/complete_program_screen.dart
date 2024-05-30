@@ -122,7 +122,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                     width: MediaQuery.of(context).size.width,
                                     child: Row(
                                       mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                          MainAxisAlignment.start,
                                       crossAxisAlignment:
                                           CrossAxisAlignment.center,
                                       children: [
@@ -132,17 +132,16 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             isTransparent: true,
                                           ),
                                         ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
                                         Expanded(
-                                          child: Center(
-                                            child: Text(
-                                              widget.programModel.name,
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                      color: Colors.white),
-                                            ),
+                                          child: Text(
+                                            widget.programModel.name[0]
+                                                    .toUpperCase() +
+                                                widget.programModel.name
+                                                    .substring(1)
+                                                    .toLowerCase(),
+                                            style: textTheme.titleSmall!
+                                                .copyWith(color: Colors.white),
+                                            textAlign: TextAlign.center,
                                           ),
                                         )
                                       ],
