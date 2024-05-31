@@ -74,17 +74,14 @@ class IconTextButton extends StatelessWidget {
         const SizedBox(
           width: 5,
         ),
-        Expanded(
-          child: Text(
-            overflow: overflow,
-            softWrap: softWrap,
-            isUpperCase! ? text.toUpperCase() : text,
-            textAlign: textAlign,
-            style:
-                (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
-              fontWeight: FontWeight.bold,
-              color: foregroundColor,
-            ),
+        Text(
+          overflow: overflow,
+          softWrap: softWrap,
+          isUpperCase! ? text.toUpperCase() : text,
+          textAlign: textAlign,
+          style: (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+            fontWeight: FontWeight.bold,
+            color: foregroundColor,
           ),
         ),
       ],

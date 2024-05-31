@@ -88,7 +88,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       padding: EdgeInsets.zero,
                                       isUpperCase: false,
                                       isExpanded: false,
-                                      textAlign: TextAlign.start,
+                                      textAlign: TextAlign.end,
                                       alignment: MainAxisAlignment.end,
                                       text: word.addToFavorites,
                                       style: textTheme.displaySmall!.copyWith(
