@@ -24,7 +24,7 @@ class MorphotypesService {
           (value) => value
               .get(MorphotypesEndpoint.morphotypes(categoryId: categoryId)),
         );
-    return (response.data["hydra:member"] as List<dynamic>)
+    return (response.data["morphotypes"] as List<dynamic>)
         .map((e) => MorphotypeModel.fromJson(e))
         .toList();
   }

@@ -758,5 +758,9 @@
     "whatIsYourProblem":"Quel est votre problème?",
     "@whatIsYourProblem":{
         "description":"Quel est votre problème?"
+    },
+    "trajectory":"Trajectoire",
+    "@trajectory": {
+        "description": "Trajectoire"
     }
 }

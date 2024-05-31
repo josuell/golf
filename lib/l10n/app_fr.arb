@@ -183,5 +183,6 @@
     "errorOnLoadingPrograms":"Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?",
     "coachs":"Coachs",
     "free": "Gratuits",
-    "whatIsYourProblem":"Quel est votre problème?"
+    "whatIsYourProblem":"Quel est votre problème?",
+    "trajectory":"Trajectoire"
 }

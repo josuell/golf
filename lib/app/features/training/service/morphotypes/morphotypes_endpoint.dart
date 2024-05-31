@@ -1,5 +1,5 @@
 class MorphotypesEndpoint {
-  static const categories = "/api/trainig/categories";
+  static const categories = "/api/training/categories";
   static morphotypes({required int categoryId}) {
     return "/api/training/category/$categoryId/morphotypes";
   }

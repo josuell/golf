@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
@@ -215,7 +216,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     heigthCard: MediaQuery.of(context).size.height / 3.5,
                     title: word.morphotypes,
                     isBackgroundDark: false,
-                    onButtonPressed: () {},
+                    onButtonPressed: () {
+                      pushScreenWithNavBar(
+                          context, const MorphotypesCategoriesScreen());
+                    },
                     cardContent: SizedBox(
                       width: 155,
                       height: 207,

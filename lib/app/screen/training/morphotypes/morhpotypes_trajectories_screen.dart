@@ -1,0 +1,135 @@
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_solution_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:provider/provider.dart';
+
+class MorphotypesTrajectoriesScreen extends StatefulWidget {
+  final MorphotypeModel morphotype;
+  const MorphotypesTrajectoriesScreen({
+    super.key,
+    required this.morphotype,
+  });
+
+  @override
+  State<MorphotypesTrajectoriesScreen> createState() =>
+      _MorphotypesTrajectoriesScreenState();
+}
+
+class _MorphotypesTrajectoriesScreenState
+    extends State<MorphotypesTrajectoriesScreen> {
+  bool onError = false;
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      fetchTrajectories();
+    });
+  }
+
+  fetchTrajectories() async {
+    try {
+      setState(() {
+        onError = false;
+      });
+      var provider = Provider.of<MorphotypesProvider>(context, listen: false);
+      await provider.getTrajectories(morphotype: widget.morphotype);
+    } catch (e) {
+      setState(() {
+        onError = true;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return Consumer<MorphotypesProvider>(builder: (context, provider, child) {
+      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        if (onError) {
+          showDialog(
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              primaryButtonAction: () {
+                fetchTrajectories();
+              },
+            ),
+          );
+        }
+      });
+      return LoaderWrapper(
+        isLoading: provider.onLoading,
+        child: Scaffold(
+          body: SafeArea(
+            child: Column(
+              children: [
+                CustomAppBar(title: word.trajectory),
+                Expanded(
+                  child: Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: GridView.builder(
+                        itemCount: widget.morphotype.trajectories?.length ?? 0,
+                        gridDelegate:
+                            const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 1,
+                                mainAxisSpacing: 5,
+                                childAspectRatio: 1.75),
+                        itemBuilder: (context, index) {
+                          var trajectory =
+                              widget.morphotype.trajectories![index];
+                          return InsertWidget(
+                              background: CustomCachedImage(
+                                imageUrl: trajectory.imageUrl,
+                                onErrorWidget: Image.asset(
+                                  AppImageAssets.photo2,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              text: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: Center(
+                                  child: Text(
+                                    trajectory.title,
+                                    textAlign: TextAlign.center,
+                                    overflow: TextOverflow.clip,
+                                    style: textTheme.titleSmall!.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ),
+                              ),
+                              onInsertPressed: () => pushScreenWithNavBar(
+                                  context,
+                                  MorphotypesDetailsScreen(
+                                      trajectory: trajectory)),
+                              value: null);
+                        }),
+                  ),
+                )
+              ],
+            ),
+          ),
+        ),
+      );
+    });
+  }
+}
