@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CustomBackButton extends StatelessWidget {
@@ -12,23 +14,11 @@ class CustomBackButton extends StatelessWidget {
       onTap: () {
         Navigator.pop(context);
       },
-      child: Container(
-        width: 38,
+      child: SvgPicture.asset(
+        AppIconAssets.backButton,
         height: 38,
-        padding: const EdgeInsets.all(8),
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(36),
-            color: Colors.transparent,
-            border: Border.all(
-                color: isTransparent! == true
-                    ? Colors.white
-                    : ColorsPallete.blue80,
-                width: 2)),
-        child: Icon(
-          FontAwesomeIcons.chevronLeft,
-          color: isTransparent! == true ? Colors.white : ColorsPallete.blue80,
-          size: 20,
-        ),
+        width: 38,
+        fit: BoxFit.cover,
       ),
     );
   }
