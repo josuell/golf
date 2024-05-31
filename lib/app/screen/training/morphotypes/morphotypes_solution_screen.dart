@@ -37,6 +37,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
             child: Column(
               children: [
                 CustomAppBar(title: widget.trajectory.title),
+                const SizedBox(
+                  height: 13,
+                ),
                 Expanded(
                   child: SingleChildScrollView(
                     child: Column(

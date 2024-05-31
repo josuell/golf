@@ -78,48 +78,58 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
               children: [
                 CustomAppBar(title: widget.category.title),
                 Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: GridView.builder(
-                        itemCount: widget.category.morphotypes?.length ?? 0,
-                        gridDelegate:
-                            const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 1,
-                                mainAxisSpacing: 5,
-                                childAspectRatio: 1.75),
-                        itemBuilder: (context, index) {
-                          var morphotype = widget.category.morphotypes![index];
-                          return InsertWidget(
-                              background: CustomCachedImage(
-                                imageUrl: morphotype.imageUrl,
-                                onErrorWidget: Image.asset(
-                                  AppImageAssets.photo2,
-                                  fit: BoxFit.cover,
+                  child: RefreshIndicator(
+                    onRefresh: () async {
+                      fetchMorphotypes();
+                    },
+                    color: Colors.white,
+                    backgroundColor: ColorsPallete.green60,
+                    displacement: 0,
+                    edgeOffset: 10,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: GridView.builder(
+                          itemCount: widget.category.morphotypes?.length ?? 0,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 1,
+                                  mainAxisSpacing: 5,
+                                  childAspectRatio: 1.75),
+                          itemBuilder: (context, index) {
+                            var morphotype =
+                                widget.category.morphotypes![index];
+                            return InsertWidget(
+                                background: CustomCachedImage(
+                                  imageUrl: morphotype.imageUrl,
+                                  onErrorWidget: Image.asset(
+                                    AppImageAssets.photo2,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
-                              ),
-                              text: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      morphotype.title,
-                                      textAlign: TextAlign.center,
-                                      overflow: TextOverflow.clip,
-                                      style: textTheme.titleSmall!.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
+                                text: Padding(
+                                  padding: const EdgeInsets.all(8.0),
+                                  child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        morphotype.title,
+                                        textAlign: TextAlign.center,
+                                        overflow: TextOverflow.clip,
+                                        style: textTheme.titleSmall!.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
-                              ),
-                              onInsertPressed: () => pushScreenWithNavBar(
-                                  context,
-                                  MorphotypesTrajectoriesScreen(
-                                      morphotype: morphotype)),
-                              value: null);
-                        }),
+                                onInsertPressed: () => pushScreenWithNavBar(
+                                    context,
+                                    MorphotypesTrajectoriesScreen(
+                                        morphotype: morphotype)),
+                                value: null);
+                          }),
+                    ),
                   ),
                 )
               ],
