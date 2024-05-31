@@ -40,7 +40,7 @@ class MorphotypesService {
         .toList();
   }
 
-  Future<MorphotypeDetails> getDetailes({required int trajectoryId}) async {
+  Future<MorphotypeDetails> getDetails({required int trajectoryId}) async {
     Response response = await _api.dio().then(
           (value) => value
               .get(MorphotypesEndpoint.details(trajectoryId: trajectoryId)),
