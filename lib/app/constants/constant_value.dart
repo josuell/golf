@@ -22,6 +22,14 @@ class ConstantValue {
         return "http://54.37.227.218:5001";
     }
   }
+
+  static const int programTrainingLayoutIndex = 0;
+  static const int topTrainingLayoutIndex = 1;
+  static const int speedTrainingLayoutIndex = 2;
+  static const int faultsTrainingLayoutIndex = 3;
+  static const int morphotypeTrainingLayoutIndex = 4;
+  static const int freeVideoTrainingLayoutIndex = 5;
+  static const int proVideoTrainingLayoutIndex = 6;
 }
 
 enum ProductionMode { dev, preprod, prod }

@@ -37,10 +37,12 @@ class MidGallery extends StatelessWidget {
           Positioned.fill(
             child: BackgroundShimmer(
               isLoading: isLoading,
-              child: CustomCachedImage(
-                imageUrl: imageUrl,
-                defaultImageErrorPath: AppImageAssets.golfBall,
-              ),
+              child: imageUrl.isNotEmpty
+                  ? CustomCachedImage(
+                      imageUrl: imageUrl,
+                      defaultImageErrorPath: AppImageAssets.golfBall,
+                    )
+                  : const SizedBox.expand(),
             ),
           ),
           Skeletonizer(

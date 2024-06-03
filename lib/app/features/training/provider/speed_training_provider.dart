@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/speed_training/speed_training_service.dart';
-import 'package:inside_golf_mobile/app/models/training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
 
 class SpeedTrainingProvider with ChangeNotifier {
   final SpeedTrainingService _service = SpeedTrainingService();
 
   bool onLoading = false;
-  List<SpeedTrainingModel>? speedTrainings;
+  List<SpeedTrainingModel> speedTrainings = [];
+  SpeedTrainingModel defaultSpeedTrainings = SpeedTrainingModel(
+    id: 0,
+    imageUrl: "",
+    title: "Title",
+    isActive: false,
+  );
   changeLoader(bool loading) {
     onLoading = loading;
     notifyListeners();
