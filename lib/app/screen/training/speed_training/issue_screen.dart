@@ -91,54 +91,60 @@ class _IssueScreenState extends State<IssueScreen> {
                       backgroundColor: ColorsPallete.green60,
                       displacement: 0,
                       edgeOffset: 10,
-                      child: GridView.builder(
-                          itemCount: widget.subThemeModel.issues?.length ?? 0,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 5,
-                            mainAxisSpacing: 5,
-                          ),
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            var issue = widget.subThemeModel.issues![index];
-                            return GestureDetector(
-                              onTap: () {
-                                pushScreenWithNavBar(
-                                    context, IssueDetailsScreen(issue: issue));
-                              },
-                              child: SizedBox(
-                                height: 214,
-                                child: Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(8),
-                                      child: CustomCachedImage(
-                                        imageUrl: issue.imageUrl,
-                                        onErrorWidget: Image.asset(
-                                          AppImageAssets.photo2,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ),
-                                    Positioned.fill(
-                                      child: Center(
-                                        child: Text(
-                                          issue.title,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                      child: Builder(builder: (context) {
+                        final width = MediaQuery.of(context).size.width;
+                        const height = 214;
+                        const double spacing = 16;
+                        final aspecRatio = ((width - spacing) / 2) / height;
+                        return GridView.builder(
+                            itemCount: widget.subThemeModel.issues?.length ?? 0,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: spacing,
+                                    mainAxisSpacing: spacing,
+                                    childAspectRatio: aspecRatio),
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              var issue = widget.subThemeModel.issues![index];
+                              return GestureDetector(
+                                onTap: () {
+                                  pushScreenWithNavBar(context,
+                                      IssueDetailsScreen(issue: issue));
+                                },
+                                child: SizedBox(
+                                  height: 214,
+                                  child: Stack(
+                                    fit: StackFit.expand,
+                                    children: [
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: CustomCachedImage(
+                                          imageUrl: issue.imageUrl,
+                                          onErrorWidget: Image.asset(
+                                            AppImageAssets.photo2,
+                                            fit: BoxFit.cover,
                                           ),
                                         ),
                                       ),
-                                    )
-                                  ],
+                                      Positioned.fill(
+                                        child: Center(
+                                          child: Text(
+                                            issue.title,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            );
-                          }),
+                              );
+                            });
+                      }),
                     ),
                   ),
                 ),

@@ -91,60 +91,66 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                     edgeOffset: 10,
                     child: Padding(
                       padding: const EdgeInsets.all(8),
-                      child: GridView.builder(
-                          itemCount:
-                              widget.speedTraining.subThemes?.length ?? 0,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                            crossAxisCount: 2,
-                            crossAxisSpacing: 10,
-                            mainAxisSpacing: 10,
-                          ),
-                          shrinkWrap: true,
-                          itemBuilder: (context, index) {
-                            var subTheme =
-                                widget.speedTraining.subThemes![index];
-                            return GestureDetector(
-                              onTap: () {
-                                pushScreenWithNavBar(
-                                    context,
-                                    IssueScreen(
-                                      subThemeModel: widget
-                                          .speedTraining.subThemes![index],
-                                    ));
-                              },
-                              child: SizedBox(
-                                height: 214,
-                                child: Stack(
-                                  fit: StackFit.expand,
-                                  children: [
-                                    ClipRRect(
-                                      borderRadius: BorderRadius.circular(8),
-                                      child: CustomCachedImage(
-                                        imageUrl: subTheme.imageUrl,
-                                        onErrorWidget: Image.asset(
-                                          AppImageAssets.photo2,
-                                          fit: BoxFit.cover,
-                                        ),
-                                      ),
-                                    ),
-                                    Positioned.fill(
-                                      child: Center(
-                                        child: Text(
-                                          subTheme.title,
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                      child: Builder(builder: (context) {
+                        final width = MediaQuery.of(context).size.width;
+                        const height = 214;
+                        const double spacing = 16;
+                        final aspecRatio = ((width - spacing) / 2) / height;
+                        return GridView.builder(
+                            itemCount:
+                                widget.speedTraining.subThemes?.length ?? 0,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    crossAxisSpacing: spacing,
+                                    mainAxisSpacing: spacing,
+                                    childAspectRatio: aspecRatio),
+                            shrinkWrap: true,
+                            itemBuilder: (context, index) {
+                              var subTheme =
+                                  widget.speedTraining.subThemes![index];
+                              return GestureDetector(
+                                onTap: () {
+                                  pushScreenWithNavBar(
+                                      context,
+                                      IssueScreen(
+                                        subThemeModel: widget
+                                            .speedTraining.subThemes![index],
+                                      ));
+                                },
+                                child: SizedBox(
+                                  height: 214,
+                                  child: Stack(
+                                    fit: StackFit.expand,
+                                    children: [
+                                      ClipRRect(
+                                        borderRadius: BorderRadius.circular(8),
+                                        child: CustomCachedImage(
+                                          imageUrl: subTheme.imageUrl,
+                                          onErrorWidget: Image.asset(
+                                            AppImageAssets.photo2,
+                                            fit: BoxFit.cover,
                                           ),
                                         ),
                                       ),
-                                    )
-                                  ],
+                                      Positioned.fill(
+                                        child: Center(
+                                          child: Text(
+                                            subTheme.title,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
+                                            ),
+                                          ),
+                                        ),
+                                      )
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            );
-                          }),
+                              );
+                            });
+                      }),
                     ),
                   ),
                 ),

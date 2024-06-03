@@ -46,7 +46,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         const Padding(
                           padding: EdgeInsets.all(8.0),
                           child: CustomBackButton(
-                            isTransparent: true,
+                            isWhite: true,
                           ),
                         ),
                         const SizedBox(
@@ -129,6 +129,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             ),
                           ),
                         ],
+                      ),
+                      const SizedBox(
+                        height: 8,
                       ),
                       Row(
                         crossAxisAlignment: CrossAxisAlignment.end,

@@ -24,6 +24,9 @@ class AppIconAssets {
   static String browserIcon = "$iconBasePath/browser.svg";
   static String starIcon = "$iconBasePath/star.svg";
   static String starIcon2 = "$iconBasePath/star-outline.svg";
+  static String starIcon3 = "$iconBasePath/star-orange.svg";
   static String lockBadgeIcon = "$iconBasePath/lock_badge.svg";
   static String backButton = "$iconBasePath/back-button.svg";
+  static String backButtonWhite = "$iconBasePath/back-button-white.svg";
+  static String whiteCalendar = "$iconBasePath/cal.svg";
 }

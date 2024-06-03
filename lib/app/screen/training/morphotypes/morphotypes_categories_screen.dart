@@ -83,47 +83,53 @@ class _MorphotypesCategoriesScreenState
                     edgeOffset: 10,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
-                      child: GridView.builder(
-                          itemCount: provider.categories?.length ?? 0,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 2,
-                                  mainAxisSpacing: 5,
-                                  crossAxisSpacing: 5,
-                                  childAspectRatio: 0.75),
-                          itemBuilder: (context, index) {
-                            var category = provider.categories![index];
-                            return InsertWidget(
-                                background: CustomCachedImage(
-                                  imageUrl: category.imageUrl,
-                                  onErrorWidget: Image.asset(
-                                    AppImageAssets.photo2,
-                                    fit: BoxFit.cover,
+                      child: Builder(builder: (context) {
+                        final width = MediaQuery.of(context).size.width;
+                        const height = 214;
+                        const double spacing = 16;
+                        final aspectRatio = ((width - spacing) / 2) / height;
+                        return GridView.builder(
+                            itemCount: provider.categories?.length ?? 0,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    mainAxisSpacing: spacing,
+                                    crossAxisSpacing: spacing,
+                                    childAspectRatio: aspectRatio),
+                            itemBuilder: (context, index) {
+                              var category = provider.categories![index];
+                              return InsertWidget(
+                                  background: CustomCachedImage(
+                                    imageUrl: category.imageUrl,
+                                    onErrorWidget: Image.asset(
+                                      AppImageAssets.photo2,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
-                                ),
-                                text: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Center(
-                                    child: Text(
-                                      category.title,
-                                      textAlign: TextAlign.center,
-                                      overflow: TextOverflow.clip,
-                                      style: textTheme.titleSmall!.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
+                                  text: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Center(
+                                      child: Text(
+                                        category.title,
+                                        textAlign: TextAlign.center,
+                                        overflow: TextOverflow.clip,
+                                        style: textTheme.titleSmall!.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                onInsertPressed: () {
-                                  pushScreenWithNavBar(
-                                      context,
-                                      MorphotypesScreen(
-                                        category: category,
-                                      ));
-                                },
-                                value: null);
-                          }),
+                                  onInsertPressed: () {
+                                    pushScreenWithNavBar(
+                                        context,
+                                        MorphotypesScreen(
+                                          category: category,
+                                        ));
+                                  },
+                                  value: null);
+                            });
+                      }),
                     ),
                   ),
                 )

@@ -18,6 +18,7 @@ class IconTextButton extends StatelessWidget {
   final EdgeInsets? padding;
   final MainAxisAlignment? alignment;
   final bool? softWrap;
+  final FontWeight? fontWeight;
   const IconTextButton({
     super.key,
     required this.text,
@@ -36,6 +37,7 @@ class IconTextButton extends StatelessWidget {
     this.alignment,
     this.width = double.maxFinite,
     this.softWrap = true,
+    this.fontWeight = FontWeight.bold,
   });
 
   @override
@@ -80,7 +82,7 @@ class IconTextButton extends StatelessWidget {
           isUpperCase! ? text.toUpperCase() : text,
           textAlign: textAlign,
           style: (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
-            fontWeight: FontWeight.bold,
+            fontWeight: fontWeight ?? FontWeight.bold,
             color: foregroundColor,
           ),
         ),
@@ -109,7 +111,7 @@ class IconTextButton extends StatelessWidget {
             textAlign: TextAlign.center,
             style:
                 (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
-              fontWeight: FontWeight.bold,
+              fontWeight: fontWeight ?? FontWeight.bold,
               color: foregroundColor,
             ),
           ),

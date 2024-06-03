@@ -46,6 +46,27 @@ class SubProgramModel {
         imageUrl: json["imageUrl"],
         description: json["description"]);
   }
+
+  int programDuration() {
+    int sum = 0;
+    if (plans != null) {
+      for (var plan in plans!) {
+        sum += plan.planDuration();
+      }
+    }
+    return sum;
+  }
+
+  double percentCompleted() {
+    double percent = 0;
+    if (plans != null) {
+      for (var plan in plans!) {
+        percent = plan.stepCompletedInPercent();
+      }
+    }
+
+    return percent / (plans?.length ?? 1);
+  }
 }
 
 class SubProgramDetails {
@@ -85,12 +106,14 @@ class ProgramPlanModel {
   final String name;
   final List<String> improvements;
   final String imageUrl;
+  final List<StepPlanModel> steps;
 
   ProgramPlanModel({
     required this.id,
     required this.name,
     required this.improvements,
     required this.imageUrl,
+    required this.steps,
   });
 
   factory ProgramPlanModel.fromJson(Map<String, dynamic> json) {
@@ -99,6 +122,84 @@ class ProgramPlanModel {
       name: json["name"],
       improvements: List<String>.from(json["improvements"] as List),
       imageUrl: json["imageUrl"],
+      steps: (json["stepPlans"] as List)
+          .map((e) => StepPlanModel.fromJson(e))
+          .toList(),
+    );
+  }
+
+  int planDuration() {
+    int sum = 0;
+    for (var step in steps) {
+      sum += step.durationSum();
+    }
+    return sum;
+  }
+
+  double stepCompletedInPercent() {
+    double percentSum = 0;
+    for (var step in steps) {
+      percentSum += step.completedInPercent();
+    }
+
+    return percentSum / steps.length;
+  }
+}
+
+class StepPlanModel {
+  final int id;
+  final List<StepVideoModel> videos;
+
+  StepPlanModel({
+    required this.id,
+    required this.videos,
+  });
+
+  factory StepPlanModel.fromJson(Map<String, dynamic> json) {
+    return StepPlanModel(
+        id: json["id"],
+        videos: (json["videos"] as List)
+            .map((e) => StepVideoModel.fromJson(e))
+            .toList());
+  }
+
+  int durationSum() {
+    int sum = 0;
+    for (var element in videos) {
+      sum += element.duration;
+    }
+    return sum;
+  }
+
+  double completedInPercent() {
+    final completedCount =
+        videos.where((element) => element.isCompleted).length;
+    return (completedCount / videos.length) * 100;
+  }
+}
+
+class StepVideoModel {
+  final int id;
+  final String title;
+  final int duration;
+  final bool isViewed;
+  final bool isCompleted;
+
+  StepVideoModel({
+    required this.id,
+    required this.title,
+    required this.duration,
+    required this.isViewed,
+    required this.isCompleted,
+  });
+
+  factory StepVideoModel.fromJson(Map<String, dynamic> json) {
+    return StepVideoModel(
+      id: json["id"],
+      title: json["title"],
+      duration: json["duration"],
+      isViewed: json["isViewed"],
+      isCompleted: json["isCompleted"],
     );
   }
 }

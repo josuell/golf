@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/models/training/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
@@ -118,36 +119,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                     Positioned(
                                         top: 0,
                                         child: Container(
-                                          padding:
-                                              const EdgeInsets.only(top: 30),
-                                          width:
-                                              MediaQuery.of(context).size.width,
-                                          child: Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.start,
-                                            children: [
-                                              const Padding(
-                                                padding: EdgeInsets.all(8.0),
-                                                child: CustomBackButton(
-                                                  isTransparent: true,
-                                                ),
-                                              ),
-                                              Expanded(
-                                                child: Text(
-                                                  widget.subProgram.name[0]
-                                                          .toUpperCase() +
-                                                      widget.subProgram.name
-                                                          .substring(1)
-                                                          .toLowerCase(),
-                                                  style: textTheme.titleSmall!
-                                                      .copyWith(
-                                                          color: Colors.white),
-                                                  textAlign: TextAlign.center,
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ))
+                                            padding:
+                                                const EdgeInsets.only(top: 30),
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            child: CustomAppBar(
+                                              isWhite: true,
+                                              title: widget.subProgram.name[0]
+                                                      .toUpperCase() +
+                                                  widget.subProgram.name
+                                                      .substring(1)
+                                                      .toLowerCase(),
+                                            )))
                                   ]),
                             ],
                           ),
@@ -174,24 +158,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       mainAxisAlignment:
                                           MainAxisAlignment.spaceBetween,
                                       children: [
-                                        CustomColumnButton(
-                                            leading: SvgPicture.asset(
-                                              AppIconAssets.blueCalendarIcon,
-                                              height: 35,
-                                              width: 35,
-                                              fit: BoxFit.cover,
-                                            ),
-                                            text: Text(word.finished,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                        color: ColorsPallete
-                                                            .blue80,
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.bold))),
-                                        const SizedBox(
-                                          width: 20,
-                                        ),
                                         CustomColumnButton(
                                             leading: SvgPicture.asset(
                                               AppIconAssets.shareIcon,

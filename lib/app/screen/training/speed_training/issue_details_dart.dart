@@ -81,6 +81,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             child: Column(
               children: [
                 CustomAppBar(title: widget.issue.title),
+                const SizedBox(
+                  height: 24,
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () async {
@@ -90,61 +93,57 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     backgroundColor: ColorsPallete.green60,
                     displacement: 0,
                     edgeOffset: 10,
-                    child: Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            VideoWidget(
-                              videoId: FormatStringUtils.parseVimeoUrlToID(
-                                  widget.issue.details?.videoUrl ?? ""),
-                              defaultImageUrl:
-                                  widget.issue.details?.thumbnail ?? "",
-                              canDisplayToFullScreen: false,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          VideoWidget(
+                            videoId: FormatStringUtils.parseVimeoUrlToID(
+                                widget.issue.details?.videoUrl ?? ""),
+                            defaultImageUrl:
+                                widget.issue.details?.thumbnail ?? "",
+                            canDisplayToFullScreen: false,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.issue.details?.subTitle ?? "",
+                                  style: textTheme.displayLarge!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: ColorsPallete.blue80),
+                                ),
+                                const SizedBox(
+                                  height: 5,
+                                ),
+                                Text(
+                                  "",
+                                  style: textTheme.displayMedium,
+                                ),
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                Column(
+                                  children: List.generate(
+                                      widget.issue.details?.solutions.length ??
+                                          0,
+                                      (index) => Container(
+                                            margin: const EdgeInsets.symmetric(
+                                                vertical: 8),
+                                            child: correctionContainer(
+                                              context: context,
+                                              word: word,
+                                              textTheme: textTheme,
+                                              solution: widget.issue.details!
+                                                  .solutions[index],
+                                            ),
+                                          )),
+                                )
+                              ],
                             ),
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.issue.details?.subTitle ?? "",
-                                    style: textTheme.displayLarge!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: ColorsPallete.blue80),
-                                  ),
-                                  const SizedBox(
-                                    height: 5,
-                                  ),
-                                  Text(
-                                    "",
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  const SizedBox(
-                                    height: 8,
-                                  ),
-                                  Column(
-                                    children: List.generate(
-                                        widget.issue.details?.solutions
-                                                .length ??
-                                            0,
-                                        (index) => Container(
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                      vertical: 8),
-                                              child: correctionContainer(
-                                                context: context,
-                                                word: word,
-                                                textTheme: textTheme,
-                                                solution: widget.issue.details!
-                                                    .solutions[index],
-                                              ),
-                                            )),
-                                  )
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
+                          )
+                        ],
                       ),
                     ),
                   ),
@@ -183,6 +182,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         videoId: FormatStringUtils.parseVimeoUrlToID(
                             solution.videoUrl),
                         defaultImageUrl: solution.thumbnail,
+                        canDisplayToFullScreen: true,
                       ),
                     )),
               ),
@@ -223,9 +223,10 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               Expanded(
                 child: IconTextButton(
                   height: 26,
+                  iconHeight: 14,
                   backgroundColor: Colors.transparent,
-                  icon: Image.asset(
-                    AppIconAssets.calendarIcon,
+                  icon: SvgPicture.asset(
+                    AppIconAssets.whiteCalendar,
                     fit: BoxFit.cover,
                     width: 12,
                     height: 12,
@@ -235,6 +236,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   textAlign: TextAlign.start,
                   alignment: MainAxisAlignment.start,
                   text: word.addToMyPlan,
+                  fontWeight: FontWeight.normal,
                   style: textTheme.displaySmall!.copyWith(
                       fontSize: MediaQuery.sizeOf(context).width / 35),
                   onPressed: () {},
@@ -251,7 +253,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     height: 12,
                     fit: BoxFit.cover,
                   ),
-                  padding: EdgeInsets.only(left: 5),
+                  padding: EdgeInsets.zero,
+                  fontWeight: FontWeight.normal,
                   isUpperCase: false,
                   isExpanded: false,
                   textAlign: TextAlign.start,

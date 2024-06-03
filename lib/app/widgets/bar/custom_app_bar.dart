@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CustomAppBar extends StatelessWidget {
   final String title;
-  const CustomAppBar({super.key, required this.title});
+  final bool? isWhite;
+  const CustomAppBar({super.key, required this.title, this.isWhite = false});
 
   @override
   Widget build(BuildContext context) {
@@ -13,16 +15,24 @@ class CustomAppBar extends StatelessWidget {
       child: Row(
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const CustomBackButton(),
+          CustomBackButton(
+            isWhite: isWhite,
+          ),
           Expanded(
-            child: Center(
+            child: Align(
+              alignment: Alignment.center,
               child: Text(
                 title,
-                style: textTheme.titleSmall,
+                style: textTheme.titleSmall!.copyWith(
+                  color: isWhite == false ? ColorsPallete.blue80 : Colors.white,
+                ),
                 overflow: TextOverflow.clip,
                 textAlign: TextAlign.center,
               ),
             ),
+          ),
+          const SizedBox(
+            width: 38,
           )
         ],
       ),

@@ -123,22 +123,29 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
-                            child: GridView.builder(
-                              itemCount: programsFromSearch?.length ??
-                                  programProvider.programs.length,
-                              gridDelegate:
-                                  const SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                mainAxisSpacing: 5,
-                                crossAxisSpacing: 5,
-                                childAspectRatio: 0.75,
-                              ),
-                              itemBuilder: (context, index) {
-                                var program = programsFromSearch?[index] ??
-                                    programProvider.programs[index];
-                                return ProgramWidget(programModel: program);
-                              },
-                            ),
+                            child: Builder(builder: (context) {
+                              final width = MediaQuery.of(context).size.width;
+                              const height = 214;
+                              const double spacing = 16;
+                              final aspectRatio =
+                                  ((width - spacing) / 2) / height;
+                              return GridView.builder(
+                                itemCount: programsFromSearch?.length ??
+                                    programProvider.programs.length,
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  mainAxisSpacing: spacing,
+                                  crossAxisSpacing: spacing,
+                                  childAspectRatio: aspectRatio,
+                                ),
+                                itemBuilder: (context, index) {
+                                  var program = programsFromSearch?[index] ??
+                                      programProvider.programs[index];
+                                  return ProgramWidget(programModel: program);
+                                },
+                              );
+                            }),
                           ),
                         ),
                       ],
@@ -222,7 +229,8 @@ class _ProgramWidgetState extends State<ProgramWidget> {
                     Expanded(
                       child: CustomTextButton(
                           text: widget.programModel.name,
-                          textStyle: textTheme.displaySmall!,
+                          textStyle:
+                              textTheme.displaySmall!.copyWith(fontSize: 11),
                           onPressed: () {
                             pushScreenWithNavBar(
                                 context,

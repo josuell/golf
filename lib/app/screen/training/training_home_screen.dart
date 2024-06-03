@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_c
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/top_10_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -145,7 +146,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     heigthCard: MediaQuery.of(context).size.height / 3.5,
                     title: word.top(10),
                     isBackgroundDark: false,
-                    onButtonPressed: () {},
+                    onButtonPressed: () {
+                      pushScreenWithNavBar(context, const Top10Screen());
+                    },
                     cardContent: SizedBox(
                       width: 155,
                       height: 207,

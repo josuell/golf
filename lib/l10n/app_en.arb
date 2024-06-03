@@ -762,5 +762,9 @@
     "trajectory":"Trajectoire",
     "@trajectory": {
         "description": "Trajectoire"
+    },
+    "steps":"étapes",
+    "@steps": {
+        "description": "étapes"
     }
 }

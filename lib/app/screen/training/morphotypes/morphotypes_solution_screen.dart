@@ -60,9 +60,10 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                   Expanded(
                                     child: IconTextButton(
                                       height: 26,
+                                      iconHeight: 20,
                                       backgroundColor: Colors.transparent,
-                                      icon: Image.asset(
-                                        AppIconAssets.calendarIcon,
+                                      icon: SvgPicture.asset(
+                                        AppIconAssets.whiteCalendar,
                                         fit: BoxFit.cover,
                                         width: 12,
                                         height: 12,
@@ -78,15 +79,18 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                                   35),
                                       onPressed: () {},
                                       padding: EdgeInsets.zero,
+                                      fontWeight: FontWeight.normal,
                                     ),
                                   ),
                                   Expanded(
                                     child: IconTextButton(
                                       height: 26,
-                                      icon: const Icon(
-                                        FontAwesomeIcons.star,
-                                        color: ColorsPallete.yellow80,
-                                        size: 12,
+                                      iconHeight: 12,
+                                      icon: SvgPicture.asset(
+                                        AppIconAssets.starIcon2,
+                                        fit: BoxFit.cover,
+                                        width: 10,
+                                        height: 10,
                                       ),
                                       padding: EdgeInsets.zero,
                                       isUpperCase: false,
@@ -94,6 +98,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       textAlign: TextAlign.end,
                                       alignment: MainAxisAlignment.end,
                                       text: word.addToFavorites,
+                                      fontWeight: FontWeight.normal,
                                       style: textTheme.displaySmall!.copyWith(
                                           fontSize:
                                               MediaQuery.sizeOf(context).width /

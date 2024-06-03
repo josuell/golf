@@ -91,45 +91,51 @@ class _MorphotypesTrajectoriesScreenState
                     edgeOffset: 10,
                     child: Padding(
                       padding: const EdgeInsets.all(16),
-                      child: GridView.builder(
-                          itemCount:
-                              widget.morphotype.trajectories?.length ?? 0,
-                          gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
-                                  crossAxisCount: 1,
-                                  mainAxisSpacing: 5,
-                                  childAspectRatio: 1.75),
-                          itemBuilder: (context, index) {
-                            var trajectory =
-                                widget.morphotype.trajectories![index];
-                            return InsertWidget(
-                                background: CustomCachedImage(
-                                  imageUrl: trajectory.imageUrl,
-                                  onErrorWidget: Image.asset(
-                                    AppImageAssets.photo2,
-                                    fit: BoxFit.cover,
+                      child: Builder(builder: (context) {
+                        final width = MediaQuery.of(context).size.width;
+                        const height = 162;
+                        const double spacing = 16;
+                        final aspectRatio = ((width - spacing)) / height;
+                        return GridView.builder(
+                            itemCount:
+                                widget.morphotype.trajectories?.length ?? 0,
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 1,
+                                    mainAxisSpacing: spacing,
+                                    childAspectRatio: aspectRatio),
+                            itemBuilder: (context, index) {
+                              var trajectory =
+                                  widget.morphotype.trajectories![index];
+                              return InsertWidget(
+                                  background: CustomCachedImage(
+                                    imageUrl: trajectory.imageUrl,
+                                    onErrorWidget: Image.asset(
+                                      AppImageAssets.photo2,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
-                                ),
-                                text: Padding(
-                                  padding: const EdgeInsets.all(8.0),
-                                  child: Center(
-                                    child: Text(
-                                      trajectory.title,
-                                      textAlign: TextAlign.center,
-                                      overflow: TextOverflow.clip,
-                                      style: textTheme.titleSmall!.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
+                                  text: Padding(
+                                    padding: const EdgeInsets.all(8.0),
+                                    child: Center(
+                                      child: Text(
+                                        trajectory.title,
+                                        textAlign: TextAlign.center,
+                                        overflow: TextOverflow.clip,
+                                        style: textTheme.titleSmall!.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       ),
                                     ),
                                   ),
-                                ),
-                                onInsertPressed: () => pushScreenWithNavBar(
-                                    context,
-                                    MorphotypesDetailsScreen(
-                                        trajectory: trajectory)),
-                                value: null);
-                          }),
+                                  onInsertPressed: () => pushScreenWithNavBar(
+                                      context,
+                                      MorphotypesDetailsScreen(
+                                          trajectory: trajectory)),
+                                  value: null);
+                            });
+                      }),
                     ),
                   ),
                 )
