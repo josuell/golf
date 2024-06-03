@@ -24,7 +24,6 @@ class FourthQuestionForm extends StatefulWidget {
 
 class _FourthQuestionFormState extends State<FourthQuestionForm> {
   late final PodPlayerController _controller;
-  String vimeoAccessToken = "";
   final Map<String, String> headers = {};
 
   Map<String, String> initVimeoHeadersAutorization() {

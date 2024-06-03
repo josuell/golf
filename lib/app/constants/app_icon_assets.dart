@@ -3,6 +3,7 @@ class AppIconAssets {
   // Icon
   static String eyeIcon = "$iconBasePath/eye_icon.png";
   static String eyeSlashIcon = "$iconBasePath/eye_slash_icon.png";
+  static String eyeIconSVG = "$iconBasePath/eye_icon.svg";
   static String cheveronDownIcon = "$iconBasePath/cheveron_down.png";
   static String checkIcon = "$iconBasePath/check_icon.png";
   static String errorIcon = "$iconBasePath/error_icon.png";
@@ -22,4 +23,10 @@ class AppIconAssets {
   static String shareIcon = "$iconBasePath/share-icon.svg";
   static String browserIcon = "$iconBasePath/browser.svg";
   static String starIcon = "$iconBasePath/star.svg";
+  static String starIcon2 = "$iconBasePath/star-outline.svg";
+  static String starIcon3 = "$iconBasePath/star-orange.svg";
+  static String lockBadgeIcon = "$iconBasePath/lock_badge.svg";
+  static String backButton = "$iconBasePath/back-button.svg";
+  static String backButtonWhite = "$iconBasePath/back-button-white.svg";
+  static String whiteCalendar = "$iconBasePath/cal.svg";
 }

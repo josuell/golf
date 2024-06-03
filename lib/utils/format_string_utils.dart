@@ -14,4 +14,14 @@ class FormatStringUtils {
     }
     return "";
   }
+
+  static formatDuration(int totalSeconds) {
+    final minutes = totalSeconds ~/ 60;
+    final seconds = totalSeconds % 60;
+
+    final minutesFormat = minutes.toString().padLeft(2, '0');
+    final secondsFormat = seconds.toString().padLeft(2, '0');
+
+    return "$minutesFormat:$secondsFormat";
+  }
 }

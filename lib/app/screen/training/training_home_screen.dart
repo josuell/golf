@@ -1,21 +1,26 @@
-import 'package:carousel_slider/carousel_slider.dart';
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/circle_card.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/free_card.dart';
+import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/morphotype_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
-import 'package:inside_golf_mobile/app/screen/training/fault/fault_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/top_10_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/program_gallery.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/rectangle_card.dart';
-import 'package:inside_golf_mobile/app/features/training/widget/top_ten_card.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/big_gallery.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -32,6 +37,9 @@ class TrainingHomeScreen extends StatefulWidget {
 
 class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   bool isQuestionOnScreen = false;
+  int allProgramIndexSelected = -1;
+  bool fetchDataHasError = false;
+  List<TrainingLayout> trainingLayout = [];
 
   @override
   void initState() {
@@ -40,73 +48,145 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       QuestionProvider questionProvider =
           Provider.of<QuestionProvider>(context, listen: false);
       questionProvider.getQuestion();
+      try {
+        fetchData();
+      } catch (e) {
+        setState(() {
+          fetchDataHasError = true;
+        });
+      }
     });
+  }
+
+  Future<void> fetchData() async {
+    try {
+      ProgramProvider programProvider =
+          Provider.of<ProgramProvider>(context, listen: false);
+      SpeedTrainingProvider speedTrainingProvider =
+          Provider.of<SpeedTrainingProvider>(context, listen: false);
+      MorphotypeProvider morphotypeProvider =
+          Provider.of<MorphotypeProvider>(context, listen: false);
+      buildTrainingLayout(
+          programProvider, speedTrainingProvider, morphotypeProvider);
+      Future.wait([
+        programProvider.getAllPrograms(),
+        speedTrainingProvider.getSpeedTrainings(),
+        morphotypeProvider.getAllMorphotypeCategories()
+      ]).then((value) {
+        if (programProvider.programs.isEmpty) {
+          trainingLayout.removeAt(ConstantValue.programTrainingLayoutIndex);
+        }
+        if (speedTrainingProvider.speedTrainings.isEmpty) {
+          trainingLayout.removeAt(ConstantValue.speedTrainingLayoutIndex);
+        }
+        if (morphotypeProvider.morphotypeCategories.isEmpty) {
+          trainingLayout.removeAt(ConstantValue.morphotypeTrainingLayoutIndex);
+        }
+      });
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
+  void buildTrainingLayout(
+    ProgramProvider programProvider,
+    SpeedTrainingProvider speedTrainingProvider,
+    MorphotypeProvider morphotypeProvider,
+  ) {
+    trainingLayout = [
+      TrainingLayout(
+        layoutIndex: ConstantValue.programTrainingLayoutIndex,
+        heigthCard: MediaQuery.of(context).size.height / 3.5,
+        title: AppLocalizations.of(context)!.allProgram,
+        gallery: TrainingLayoutGallery.big,
+        onButtonPressed: () {
+          pushScreenWithNavBar(context, const ProgramsScreen());
+        },
+        cardContent: Container(),
+      ),
+      TrainingLayout(
+          layoutIndex: ConstantValue.topTrainingLayoutIndex,
+          heigthCard: MediaQuery.of(context).size.height / 3.5,
+          title: AppLocalizations.of(context)!.top(10),
+          gallery: TrainingLayoutGallery.small,
+          isBackgroundDark: false,
+          onButtonPressed: () {},
+          cardContent: Container()),
+      TrainingLayout(
+        layoutIndex: ConstantValue.speedTrainingLayoutIndex,
+        heigthCard: MediaQuery.of(context).size.height / 3.5,
+        title: AppLocalizations.of(context)!.speedTraining,
+        gallery: TrainingLayoutGallery.mid,
+        isBackgroundDark: false,
+        onButtonPressed: () {
+          pushScreenWithNavBar(
+            context,
+            const SpeedTrainingsScreen(),
+          );
+        },
+        cardContent: Container(),
+      ),
+      TrainingLayout(
+        layoutIndex: ConstantValue.faultsTrainingLayoutIndex,
+        heigthCard: MediaQuery.of(context).size.height / 3.5,
+        title: AppLocalizations.of(context)!.trainingFault,
+        isBackgroundDark: true,
+        gallery: TrainingLayoutGallery.trainingFault,
+        onButtonPressed: () {},
+        cardContent: Container(),
+      ),
+      TrainingLayout(
+        layoutIndex: ConstantValue.morphotypeTrainingLayoutIndex,
+        heigthCard: MediaQuery.of(context).size.height / 3.5,
+        title: AppLocalizations.of(context)!.morphotypes,
+        isBackgroundDark: false,
+        gallery: TrainingLayoutGallery.small,
+        onButtonPressed: () {},
+        cardContent: Container(),
+      ),
+      TrainingLayout(
+        layoutIndex: ConstantValue.freeVideoTrainingLayoutIndex,
+        heigthCard: MediaQuery.of(context).size.height / 3.5,
+        title: AppLocalizations.of(context)!.freeVideo,
+        isBackgroundDark: true,
+        gallery: TrainingLayoutGallery.small,
+        onButtonPressed: () {},
+        cardContent: Container(),
+      ),
+      TrainingLayout(
+        layoutIndex: ConstantValue.proVideoTrainingLayoutIndex,
+        heigthCard: MediaQuery.of(context).size.height / 3.5,
+        title: AppLocalizations.of(context)!.videoPerPro,
+        isBackgroundDark: false,
+        gallery: TrainingLayoutGallery.small,
+        onButtonPressed: () {},
+        cardContent: Container(),
+      ),
+    ];
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    List<Widget> carouseAllItems = [
-      const ProgramGallery(
-        imagePath: 'assets/images/golf.png',
-        title: 'Objectif 90',
-        isLocked: true,
-      ),
-    ];
-    List<Widget> carouseTopTenlItems = [
-      const TopTenCard(
-        imagePath: 'assets/images/swing.png',
-        labelText: 'Chipping',
-      )
-    ];
-    List<Widget> carouselSpeedTrainingItems = [
-      const RectangleCard(imagePath: 'assets/images/ball.png')
-    ];
-    List<Widget> carouselTrainingFautes = [
-      const CircleCard(
-        imagePath: 'assets/images/shilouette.svg',
-        labelText: 'Posture en C',
-      ),
-      const CircleCard(
-        imagePath: 'assets/images/shilouette.svg',
-        labelText: 'Chicken-wings',
-      ),
-      const CircleCard(
-        imagePath: 'assets/images/shilouette.svg',
-        labelText: 'Sway',
-      )
-    ];
-    List<Widget> morphotypesTrainingItems = [
-      const TopTenCard(
-        imagePath: 'assets/images/morpho.png',
-        labelText: 'Dame',
-      ),
-      const TopTenCard(
-        imagePath: 'assets/images/morpho2.png',
-        labelText: 'Homme',
-      ),
-    ];
-    List<Widget> carouselFreeItems = [
-      const FreeCard(
-        imagePath: 'assets/images/free.png',
-        labelText: 'Slice',
-      )
-    ];
-    List<Widget> carouselProItems = [
-      const TopTenCard(
-        imagePath: 'assets/images/pro.png',
-        labelText: 'Kelly',
-      )
-    ];
-
-    return Consumer<QuestionProvider>(builder: (context, questionProvider, _) {
-      if (questionProvider.onFetchQuestionError) {
+    return Consumer4<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
+            MorphotypeProvider>(
+        builder: (context, questionProvider, programProvider,
+            speedTrainingProvider, morphotypeProvider, _) {
+      if (questionProvider.onFetchQuestionError || fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           questionProvider.resetErrorState();
+          setState(() {
+            fetchDataHasError = false;
+          });
           errorDialog(
             word.unexpectedError,
+            textButton: word.reload,
             onCallback: () {
-              questionProvider.resetErrorState();
+              if (fetchDataHasError) {
+                fetchData();
+              } else {
+                questionProvider.getQuestion();
+              }
             },
           );
         });
@@ -116,8 +196,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       return LoaderWrapper(
         isLoading: questionProvider.isLoading,
         child: Scaffold(
+          backgroundColor: ColorsPallete.blue80,
           appBar: AppBar(
             backgroundColor: ColorsPallete.blue80,
+            scrolledUnderElevation: 0,
             title: const PreferredSize(
               preferredSize: Size.fromHeight(56.0),
               child: SearchTextField(
@@ -131,123 +213,21 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   bottom: MediaQuery.of(context).viewInsets.bottom),
               child: Column(
                 children: [
-                  TrainingLayout(
-                    heigthCard: MediaQuery.of(context).size.height / 3.5,
-                    title: word.allProgram,
-                    onButtonPressed: () {
-                      pushScreenWithNavBar(context, const ProgramsScreen());
+                  ListView.builder(
+                    itemCount: trainingLayout.length,
+                    shrinkWrap: true,
+                    physics: const NeverScrollableScrollPhysics(),
+                    itemBuilder: (context, index) {
+                      return TrainingLayout(
+                        title: trainingLayout[index].title,
+                        isBackgroundDark: index.isEven,
+                        gallery: trainingLayout[index].gallery,
+                        cardContent: buildWidgetLayout(
+                          trainingLayout[index].layoutIndex!,
+                          index.isEven,
+                        ),
+                      );
                     },
-                    cardContent: CarouselSlider(
-                      items: carouseAllItems,
-                      options: CarouselOptions(
-                        height: double.maxFinite,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                        onPageChanged: (index, reason) {
-                          print(index.toString());
-                        },
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    title: word.top(10),
-                    cardContent: CarouselSlider(
-                      items: carouseTopTenlItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    heigthCard: 120,
-                    isBackgroundDark: false,
-                    title: 'Speed training',
-                    onButtonPressed: () {
-                      pushScreenWithNavBar(
-                          context, const SpeedTrainingsScreen());
-                    },
-                    cardContent: CarouselSlider(
-                      items: carouselSpeedTrainingItems,
-                      options: CarouselOptions(
-                        height: 200,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    heigthCard: 150,
-                    title: 'Training fautes',
-                    onButtonPressed: () {
-                      pushScreenWithNavBar(context, const FaultScreen());
-                    },
-                    cardContent: CarouselSlider(
-                      items: carouselTrainingFautes,
-                      options: CarouselOptions(
-                        height: 600,
-                        viewportFraction: 0.4,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    onButtonPressed: () => pushScreenWithNavBar(
-                        context, const MorphotypesScreen()),
-                    title: 'Morphotypes',
-                    cardContent: CarouselSlider(
-                      items: morphotypesTrainingItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        viewportFraction: 0.4,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    title: 'Vidéos gratuites',
-                    cardContent: CarouselSlider(
-                      items: carouselFreeItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        viewportFraction: 0.6,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    title: 'Vidéo par pro',
-                    cardContent: CarouselSlider(
-                      items: carouselProItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        viewportFraction: 0.5,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  TrainingLayout(
-                    isBackgroundDark: false,
-                    title: 'Morphotypes',
-                    cardContent: CarouselSlider(
-                      items: morphotypesTrainingItems,
-                      options: CarouselOptions(
-                        height: 500,
-                        enlargeCenterPage: true,
-                        enableInfiniteScroll: false,
-                      ),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 100,
                   ),
                 ],
               ),
@@ -256,6 +236,231 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         ),
       );
     });
+  }
+
+  Widget buildWidgetLayout(int index, bool isDarker) {
+    switch (index) {
+      case ConstantValue.programTrainingLayoutIndex:
+        return buildTrainingLayoutProgram(
+          Provider.of<ProgramProvider>(context, listen: false),
+        );
+      case ConstantValue.topTrainingLayoutIndex:
+        return buildTrainingLayoutTop(
+          Provider.of<ProgramProvider>(context, listen: false),
+        );
+      case ConstantValue.speedTrainingLayoutIndex:
+        return buildTrainingLayoutSpeedTraining(
+          Provider.of<SpeedTrainingProvider>(context, listen: false),
+        );
+      case ConstantValue.faultsTrainingLayoutIndex:
+        return buildTrainingLayoutTrainingFault(
+          Provider.of<SpeedTrainingProvider>(context, listen: false),
+          isDarker,
+        );
+      case ConstantValue.morphotypeTrainingLayoutIndex:
+        return buildTrainingLayoutMorphotype(
+          Provider.of<MorphotypeProvider>(context, listen: false),
+        );
+      case ConstantValue.freeVideoTrainingLayoutIndex:
+        return buildTrainingLayoutFreeVideo(
+          Provider.of<MorphotypeProvider>(context, listen: false),
+        );
+      case ConstantValue.proVideoTrainingLayoutIndex:
+        return buildTrainingLayoutProVideo(
+          Provider.of<MorphotypeProvider>(context, listen: false),
+        );
+      default:
+        return buildTrainingLayoutProgram(
+          Provider.of<ProgramProvider>(context, listen: false),
+        );
+    }
+  }
+
+  Widget buildTrainingLayoutProgram(ProgramProvider programProvider) {
+    return SizedBox(
+      width: 310,
+      height: 252,
+      child: ListView.builder(
+        itemCount:
+            programProvider.isOnLoading ? 2 : programProvider.programs.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return programProvider.isOnLoading
+              ? BigGallery(
+                  imageUrl: programProvider.defaultProgram.imageUrl,
+                  title: programProvider.defaultProgram.name,
+                  isLoading: true,
+                )
+              : BigGallery(
+                  imageUrl: programProvider.programs[index].imageUrl,
+                  title: programProvider.programs[index].name,
+                  isLocked: true,
+                  isLoading: programProvider.isOnLoading,
+                  showInfo: allProgramIndexSelected == index,
+                  infoList: programProvider.programs[index].specifications,
+                  onExplore: () {
+                    pushScreenWithNavBar(
+                      context,
+                      SubProgramScreen(
+                        program: programProvider.programs[index],
+                      ),
+                    );
+                  },
+                  showInfoOnClicked: () {
+                    setState(() {
+                      if (allProgramIndexSelected != index) {
+                        allProgramIndexSelected = index;
+                      } else {
+                        allProgramIndexSelected = -1;
+                      }
+                    });
+                  },
+                );
+        },
+      ),
+    );
+  }
+
+  Widget buildTrainingLayoutTop(ProgramProvider programProvider) {
+    return SizedBox(
+      width: 155,
+      height: 207,
+      child: ListView.builder(
+        itemCount: 3,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return SmallGallery(
+            imageUrl:
+                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+            title: 'Chipping',
+            isLoading: programProvider.isOnLoading,
+            showBadge: false,
+            index: index + 1,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget buildTrainingLayoutSpeedTraining(
+      SpeedTrainingProvider speedTrainingProvider) {
+    return SizedBox(
+      width: 314,
+      height: 119,
+      child: ListView.builder(
+        itemCount: speedTrainingProvider.onLoading
+            ? 3
+            : speedTrainingProvider.speedTrainings.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return speedTrainingProvider.onLoading
+              ? MidGallery(
+                  imageUrl:
+                      speedTrainingProvider.defaultSpeedTrainings.imageUrl,
+                  title: speedTrainingProvider.defaultSpeedTrainings.imageUrl,
+                  isLoading: true,
+                )
+              : MidGallery(
+                  imageUrl:
+                      speedTrainingProvider.speedTrainings[index].imageUrl,
+                  title: speedTrainingProvider.speedTrainings[index].title,
+                );
+        },
+      ),
+    );
+  }
+
+  Widget buildTrainingLayoutTrainingFault(
+    SpeedTrainingProvider speedTrainingProvider,
+    bool isDarker,
+  ) {
+    return SizedBox(
+      width: 114,
+      height: 141,
+      child: ListView.builder(
+        itemCount: 3,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return TrainingFautesGallery(
+            imageUrl: 'https://www.svgrepo.com/show/19461/url-link.svg',
+            labelText: "Pas d'angles",
+            isDarker: isDarker,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget buildTrainingLayoutMorphotype(MorphotypeProvider morphotypeProvider) {
+    return SizedBox(
+      width: 155,
+      height: 207,
+      child: ListView.builder(
+        itemCount: morphotypeProvider.isLoading
+            ? 3
+            : morphotypeProvider.morphotypeCategories.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return morphotypeProvider.isLoading
+              ? SmallGallery(
+                  imageUrl:
+                      morphotypeProvider.defaultMorphotypeCategory.imageUrl,
+                  title: morphotypeProvider.defaultMorphotypeCategory.title,
+                  showBadge: false,
+                  isLoading: true,
+                  index: 1,
+                )
+              : SmallGallery(
+                  imageUrl:
+                      morphotypeProvider.morphotypeCategories[index].imageUrl,
+                  title: morphotypeProvider.morphotypeCategories[index].title,
+                  showBadge: false,
+                  isLoading: morphotypeProvider.isLoading,
+                  index: index + 1,
+                );
+        },
+      ),
+    );
+  }
+
+  Widget buildTrainingLayoutFreeVideo(MorphotypeProvider morphotypeProvider) {
+    return SizedBox(
+      width: 155,
+      height: 207,
+      child: ListView.builder(
+        itemCount: 3,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return SmallGallery(
+            imageUrl:
+                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+            title: 'Chipping',
+            showBadge: true,
+            index: index + 1,
+          );
+        },
+      ),
+    );
+  }
+
+  Widget buildTrainingLayoutProVideo(MorphotypeProvider morphotypeProvider) {
+    return SizedBox(
+      width: 155,
+      height: 207,
+      child: ListView.builder(
+        itemCount: 3,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return SmallGallery(
+            imageUrl:
+                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+            title: 'Kelly',
+            showBadge: false,
+            index: index + 1,
+          );
+        },
+      ),
+    );
   }
 
   void showQuestionDialog(
@@ -279,7 +484,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   word.userCreatedSuccess,
                   canPop: false,
                   autoClosed: userProvider.welcomeVideoUrl.isEmpty,
-                  buttonText: word.discover,
+                  buttonText: word.iExplore,
                   onCallback: (ctx) {
                     if (userProvider.welcomeVideoUrl.isNotEmpty) {
                       Navigator.of(ctx).pop();
@@ -330,7 +535,11 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  void errorDialog(String message, {void Function()? onCallback}) {
+  void errorDialog(
+    String message, {
+    void Function()? onCallback,
+    String? textButton,
+  }) {
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -339,6 +548,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           canPop: false,
           child: MessageDialog(
             text: message,
+            primaryButtonText: textButton,
             dialogType: DialogType.error,
             primaryButtonAction: () {
               if (onCallback != null) {

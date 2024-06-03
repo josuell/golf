@@ -2,6 +2,7 @@ import 'dart:io';
 
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
@@ -135,6 +136,39 @@ class AuthProvider with ChangeNotifier {
     bool hasTokenValue = token.isNotEmpty;
     notifyListeners();
     return hasTokenValue;
+  }
+
+  Future<void> signingWithFacebook(BuildContext context) async {
+    try {
+      onLoading(true);
+      final LoginResult result = await FacebookAuth.instance.login(
+        permissions: [
+          'public_profile',
+          'email',
+        ],
+      );
+      print(result);
+    } on DioException catch (e) {
+      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
+      } else if (e.response!.statusCode == 403) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(e);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      String error =
+          e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
   }
 
   Future<void> signingWithGoogle(BuildContext context) async {

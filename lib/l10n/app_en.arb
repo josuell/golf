@@ -4,6 +4,10 @@
     "@welcome": {
         "description": "Bienvenue dans InsideGolf !"
     },
+    "welcome2": "Bienvenue dans ",
+    "@welcome2": {
+        "description": "Bienvenue dans "
+    },
     "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
     "@onBoardingMotivation": {
         "description": "Révèle le potentiel qui est en toi !"
@@ -169,9 +173,17 @@
     "@unexpectedError": {
         "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
     },
-    "discover": "Je découvre",
-    "@discover": {
+    "iExplore": "Je découvre",
+    "@iExplore": {
         "description": "Je découvre"
+    },
+    "explore": "Découvrir",
+    "@explore": {
+        "description": "Découvrir"
+    },
+    "infos": "Info",
+    "@infos": {
+        "description": "Info"
     },
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "@passwordEmailSended": {
@@ -284,6 +296,10 @@
                 "example" : "1"
             }
         }
+    },
+    "speedTraining": "Speed training",
+    "@speedTraining": {
+        "description": "Speed training"
     },
     "trainingFault": "Training fautes",
     "@trainingFault": {
@@ -726,5 +742,29 @@
     "faultDescription":"Trouver votre faute motrice et appliquer les drills adaptés pour corriger.",
     "@faultDescription": {
         "description": "Trouver votre faute motrice et appliquer les drills adaptés pour corriger."
+    },
+    "errorOnLoadingPrograms":"Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?",
+    "@errorOnLoadingPrograms": {
+        "description": "Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?"
+    },
+    "coachs":"Coachs",
+    "@coachs": {
+        "description": "Coachs"
+    },
+    "free":"Free",
+    "@free": {
+        "description": "Free"
+    },
+    "whatIsYourProblem":"Quel est votre problème?",
+    "@whatIsYourProblem":{
+        "description":"Quel est votre problème?"
+    },
+    "trajectory":"Trajectoire",
+    "@trajectory": {
+        "description": "Trajectoire"
+    },
+    "steps":"étapes",
+    "@steps": {
+        "description": "étapes"
     }
 }

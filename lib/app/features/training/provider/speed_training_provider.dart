@@ -1,0 +1,65 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/training/service/speed_training/speed_training_service.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+
+class SpeedTrainingProvider with ChangeNotifier {
+  final SpeedTrainingService _service = SpeedTrainingService();
+
+  bool onLoading = false;
+  List<SpeedTrainingModel> speedTrainings = [];
+  SpeedTrainingModel defaultSpeedTrainings = SpeedTrainingModel(
+    id: 0,
+    imageUrl: "",
+    title: "Title",
+    isActive: false,
+  );
+  changeLoader(bool loading) {
+    onLoading = loading;
+    notifyListeners();
+  }
+
+  Future<void> getSpeedTrainings() async {
+    try {
+      changeLoader(true);
+      speedTrainings = await _service.getSpeedTrainings();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      changeLoader(false);
+    }
+  }
+
+  Future<void> getSubThemes({required SpeedTrainingModel speedTraining}) async {
+    try {
+      changeLoader(true);
+      speedTraining.subThemes =
+          await _service.getSubThemes(speedTrainingId: speedTraining.id);
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      changeLoader(false);
+    }
+  }
+
+  Future<void> getIssues({required SpeedTrainingSubThemeModel subTheme}) async {
+    try {
+      changeLoader(true);
+      subTheme.issues = await _service.getIssues(subThemeId: subTheme.id);
+    } catch (e) {
+      throw Exception(e);
+    } finally {
+      changeLoader(false);
+    }
+  }
+
+  Future<void> getIssueDetails({required IssueModel issue}) async {
+    try {
+      changeLoader(true);
+      issue.details = await _service.getIssueDetails(issue: issue.id);
+    } catch (e) {
+      throw Exception(e);
+    } finally {
+      changeLoader(false);
+    }
+  }
+}

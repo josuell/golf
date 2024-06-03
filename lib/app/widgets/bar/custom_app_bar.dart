@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-class CustomAppBar extends StatelessWidget implements PreferredSize {
+class CustomAppBar extends StatelessWidget {
   final String title;
-  const CustomAppBar({super.key, required this.title});
+  final bool? isWhite;
+  const CustomAppBar({super.key, required this.title, this.isWhite = false});
 
   @override
   Widget build(BuildContext context) {
@@ -12,28 +14,27 @@ class CustomAppBar extends StatelessWidget implements PreferredSize {
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Stack(
         children: [
-          const Align(
-            alignment: Alignment.centerLeft,
-            child: CustomBackButton(),
+          CustomBackButton(
+            isWhite: isWhite,
           ),
-          Center(
-            child: Text(
-              title,
-              style: textTheme.displayMedium,
-              overflow: TextOverflow.clip,
-              textAlign: TextAlign.center,
+          Expanded(
+            child: Align(
+              alignment: Alignment.center,
+              child: Text(
+                title,
+                style: textTheme.titleSmall!.copyWith(
+                  color: isWhite == false ? ColorsPallete.blue80 : Colors.white,
+                ),
+                overflow: TextOverflow.clip,
+                textAlign: TextAlign.center,
+              ),
             ),
+          ),
+          const SizedBox(
+            width: 38,
           )
         ],
       ),
     );
   }
-
-  @override
-  // TODO: implement child
-  Widget get child => throw UnimplementedError();
-
-  @override
-  // TODO: implement preferredSize
-  Size get preferredSize => const Size.fromHeight(kToolbarHeight);
 }
