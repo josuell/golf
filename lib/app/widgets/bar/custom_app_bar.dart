@@ -10,10 +10,12 @@ class CustomAppBar extends StatelessWidget implements PreferredSize {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
+      child: Stack(
         children: [
-          const CustomBackButton(),
+          const Align(
+            alignment: Alignment.centerLeft,
+            child: CustomBackButton(),
+          ),
           Center(
             child: Text(
               title,
