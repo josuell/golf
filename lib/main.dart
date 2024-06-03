@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -86,6 +87,9 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (context) => MorphotypesProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => VideosProvider(),
         )
       ],
       child: const InsideGolfApp(),

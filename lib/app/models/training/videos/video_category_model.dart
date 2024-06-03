@@ -1,0 +1,28 @@
+import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
+
+class VideoCategoryModel {
+  final int id;
+  final String title;
+  final String imageUrl;
+  List<VideoModel>? videos;
+  final CategoryType categoryType;
+
+  VideoCategoryModel({
+    required this.id,
+    required this.title,
+    required this.imageUrl,
+    required this.categoryType,
+  });
+
+  factory VideoCategoryModel.fromJson(
+      Map<String, dynamic> json, CategoryType categoryType) {
+    return VideoCategoryModel(
+      id: json["id"],
+      title: json["title"],
+      imageUrl: json["imageUrl"],
+      categoryType: categoryType,
+    );
+  }
+}
+
+enum CategoryType { free, pro }

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -10,8 +10,42 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class Top10Screen extends StatelessWidget {
-  const Top10Screen({super.key});
+class ListVideosScreen<T> extends StatefulWidget {
+  final List<T> Function() onRefresh;
+  const ListVideosScreen({
+    super.key,
+    required this.onRefresh,
+  });
+
+  @override
+  State<ListVideosScreen<T>> createState() => _ListVideosScreenState<T>();
+}
+
+class _ListVideosScreenState<T> extends State<ListVideosScreen<T>> {
+  bool onError = false;
+  List<T>? data;
+  List<T> defaultData = [];
+
+  _getData() {
+    setState(() {
+      onError = false;
+    });
+    try {
+      defaultData = widget.onRefresh();
+    } catch (error) {
+      setState(() {
+        onError = true;
+      });
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      _getData();
+    });
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -47,7 +81,7 @@ class Top10Screen extends StatelessWidget {
                     ),
                     Expanded(
                       child: ListView.builder(
-                        itemCount: 10,
+                        itemCount: data?.length ?? defaultData.length,
                         itemBuilder: (_, index) {
                           return Container(
                             margin: const EdgeInsets.symmetric(vertical: 8),
