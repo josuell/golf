@@ -11,7 +11,7 @@ import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/morphotype_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
@@ -85,7 +85,7 @@ void main() async {
           create: (context) => SpeedTrainingProvider(),
         ),
         ChangeNotifierProvider(
-          create: (context) => MorphotypesProvider(),
+          create: (context) => MorphotypeProvider(),
         )
       ],
       child: const InsideGolfApp(),

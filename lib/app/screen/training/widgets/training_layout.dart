@@ -4,9 +4,18 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../widgets/button/custom_text_button.dart';
 
+enum TrainingLayoutGallery {
+  big,
+  mid,
+  small,
+  trainingFault,
+}
+
 class TrainingLayout extends StatefulWidget {
   final String title;
+  final int? layoutIndex;
   final String? buttonText;
+  final TrainingLayoutGallery gallery;
   final Widget cardContent;
   final bool isBackgroundDark;
   final double? widthCard;
@@ -22,6 +31,8 @@ class TrainingLayout extends StatefulWidget {
     this.widthCard,
     this.heigthCard,
     this.onButtonPressed,
+    required this.gallery,
+    this.layoutIndex,
   });
 
   @override

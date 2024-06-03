@@ -52,7 +52,6 @@ class _BigGalleryState extends State<BigGallery> {
       margin: const EdgeInsets.only(left: 16),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(24),
-        color: ColorsPallete.blue80,
       ),
       child: Stack(
         children: [
@@ -64,10 +63,7 @@ class _BigGalleryState extends State<BigGallery> {
                       imageUrl: widget.imageUrl,
                       defaultImageErrorPath: AppImageAssets.golf,
                     )
-                  : Image.asset(
-                      AppImageAssets.golf,
-                      fit: BoxFit.cover,
-                    ),
+                  : const SizedBox.expand(),
             ),
           ),
           Positioned.fill(
