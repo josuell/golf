@@ -2,11 +2,11 @@ import 'package:inside_golf_mobile/app/models/training/videos/video_category_mod
 
 class VideosEndpoint {
   static categories(CategoryType category) {
-    return "/api/training-video/${category == CategoryType.free ? "free" : "pros"}";
+    return "/api/training-video/${category == CategoryType.free ? "frees" : "pros"}";
   }
 
   static categoryVideos(
       {required CategoryType category, required int categoryId}) {
-    return "/api/training-video/pros/${category == CategoryType.free ? "free" : "pros"}/$categoryId";
+    return "/api/training-video/${category == CategoryType.free ? "frees" : "pros"}/$categoryId";
   }
 }

@@ -6,12 +6,15 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotype_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/videos/list_videos_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/videos_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -150,7 +153,38 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         title: AppLocalizations.of(context)!.freeVideo,
         isBackgroundDark: true,
         gallery: TrainingLayoutGallery.small,
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          pushScreenWithNavBar(
+              context,
+              VideosCategoriesScreen(
+                  onRefresh: (isRefetch) async {
+                    var provider =
+                        Provider.of<VideosProvider>(context, listen: false);
+                    if (isRefetch || provider.isNull(CategoryType.free)) {
+                      await provider.getCategories(CategoryType.free);
+                    }
+                    return Future.value(
+                        provider.categoriesByType[CategoryType.free]);
+                  },
+                  onElementPressed: (value) {
+                    pushScreenWithNavBar(context,
+                        ListVideosScreen(onRefresh: (isRefetch) async {
+                      var provider =
+                          Provider.of<VideosProvider>(context, listen: false);
+                      if (isRefetch || value.videos == null) {
+                        await provider.getVideos(category: value);
+                      }
+                      return Future.value(value.videos ?? []);
+                    }));
+                  },
+                  appBarTitle: AppLocalizations.of(context)!.freeVideo,
+                  onCreatingElement: (value) {
+                    return ElementData(
+                      imageUrl: value.imageUrl,
+                      title: Container(),
+                    );
+                  }));
+        },
         cardContent: Container(),
       ),
       TrainingLayout(
@@ -159,7 +193,61 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         title: AppLocalizations.of(context)!.videoPerPro,
         isBackgroundDark: false,
         gallery: TrainingLayoutGallery.small,
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          pushScreenWithNavBar(
+              context,
+              VideosCategoriesScreen(
+                  onRefresh: (isRefetch) async {
+                    var provider =
+                        Provider.of<VideosProvider>(context, listen: false);
+                    if (isRefetch || provider.isNull(CategoryType.pro)) {
+                      await provider.getCategories(CategoryType.pro);
+                    }
+                    return Future.value(
+                        provider.categoriesByType[CategoryType.pro]);
+                  },
+                  onElementPressed: (value) {
+                    pushScreenWithNavBar(context,
+                        ListVideosScreen(onRefresh: (isRefetch) async {
+                      var provider =
+                          Provider.of<VideosProvider>(context, listen: false);
+                      if (isRefetch || value.videos == null) {
+                        await provider.getVideos(category: value);
+                      }
+                      return Future.value(value.videos ?? []);
+                    }));
+                  },
+                  appBarTitle: AppLocalizations.of(context)!.freeVideo,
+                  onCreatingElement: (value) {
+                    return ElementData(
+                      imageUrl: value.imageUrl,
+                      title: Padding(
+                        padding: const EdgeInsets.only(bottom: 16),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.end,
+                          children: [
+                            Text(
+                              value.title.toUpperCase(),
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .titleMedium!
+                                  .copyWith(
+                                    color: Colors.white,
+                                  ),
+                            ),
+                            Text(
+                              "Pro golf",
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayMedium!
+                                  .copyWith(color: Colors.white),
+                            )
+                          ],
+                        ),
+                      ),
+                    );
+                  }));
+        },
         cardContent: Container(),
       ),
     ];
@@ -222,6 +310,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         title: trainingLayout[index].title,
                         isBackgroundDark: index.isEven,
                         gallery: trainingLayout[index].gallery,
+                        onButtonPressed: trainingLayout[index].onButtonPressed,
                         cardContent: buildWidgetLayout(
                           trainingLayout[index].layoutIndex!,
                           index.isEven,

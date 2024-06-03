@@ -35,4 +35,9 @@ class VideosProvider with ChangeNotifier {
       changeLoading(false);
     }
   }
+
+  bool isNull(CategoryType category) {
+    var checkIf = categoriesByType.containsKey(category);
+    return !checkIf;
+  }
 }

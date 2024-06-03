@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -12,10 +13,10 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
-class VideosCategoriesScreen<T> extends StatefulWidget {
-  final Function(T value) onElementPressed;
-  final ElementData Function(T value) onCreatingElement;
-  final List<T> Function() onRefresh;
+class VideosCategoriesScreen extends StatefulWidget {
+  final Function(VideoCategoryModel value) onElementPressed;
+  final ElementData Function(VideoCategoryModel value) onCreatingElement;
+  final Future<List<VideoCategoryModel>> Function(bool refetch) onRefresh;
   final String appBarTitle;
   final Function(String value)? onSearching;
   const VideosCategoriesScreen({
@@ -28,22 +29,22 @@ class VideosCategoriesScreen<T> extends StatefulWidget {
   });
 
   @override
-  State<VideosCategoriesScreen<T>> createState() =>
-      _VideosCategoriesScreenState<T>();
+  State<VideosCategoriesScreen> createState() => _VideosCategoriesScreenState();
 }
 
-class _VideosCategoriesScreenState<T> extends State<VideosCategoriesScreen<T>> {
+class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
   bool onError = false;
-  List<T>? data;
-  List<T> defaultData = [];
+  List<VideoCategoryModel>? data;
+  List<VideoCategoryModel> defaultData = [];
 
-  _getData() {
+  _getData({bool refetch = false}) async {
     setState(() {
       onError = false;
     });
     try {
-      defaultData = widget.onRefresh();
+      defaultData = await widget.onRefresh(refetch);
     } catch (error) {
+      print(error);
       setState(() {
         onError = true;
       });
@@ -136,7 +137,7 @@ class _VideosCategoriesScreenState<T> extends State<VideosCategoriesScreen<T>> {
                         Expanded(
                           child: RefreshIndicator(
                             onRefresh: () async {
-                              _getData();
+                              _getData(refetch: true);
                             },
                             color: Colors.white,
                             backgroundColor: ColorsPallete.green60,
