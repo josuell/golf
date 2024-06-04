@@ -5,6 +5,7 @@ class IconTextButton extends StatelessWidget {
   final String text;
   final Color? backgroundColor;
   final Color? foregroundColor;
+  final Color? borderColor;
   final bool? isExpanded;
   final Widget icon;
   final void Function() onPressed;
@@ -42,6 +43,7 @@ class IconTextButton extends StatelessWidget {
     this.fontWeight = FontWeight.bold,
     this.isRounded = true,
     this.isWidthExpanded = true,
+    this.borderColor = Colors.transparent,
   });
 
   @override
@@ -59,6 +61,7 @@ class IconTextButton extends StatelessWidget {
               borderRadius: BorderRadius.circular(
                 isRounded == true ? 25 : 0,
               ),
+              side: BorderSide(color: borderColor!, width: 1),
             ),
           ),
           child: isExpanded!

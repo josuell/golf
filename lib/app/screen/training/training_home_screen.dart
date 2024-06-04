@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -24,7 +26,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart
 import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:inside_golf_mobile/app/widgets/text_field/search_text_field.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -306,11 +308,24 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           appBar: AppBar(
             backgroundColor: ColorsPallete.blue80,
             scrolledUnderElevation: 0,
-            title: const PreferredSize(
-              preferredSize: Size.fromHeight(56.0),
-              child: SearchTextField(
-                hintText: 'Trouve ton programme / ta séance',
-              ),
+            title: PreferredSize(
+              preferredSize: const Size.fromHeight(56.0),
+              child: CustomTextField(
+                  hintColor: ColorsPallete.blue80,
+                  hintText: AppLocalizations.of(context)!.programsHint,
+                  onChange: (value) {},
+                  validator: (validator) => null,
+                  prefixIcon: Container(
+                    margin:
+                        const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+                    padding: const EdgeInsets.all(5),
+                    height: 38,
+                    width: 38,
+                    child: SvgPicture.asset(
+                      AppIconAssets.searchIcon,
+                      fit: BoxFit.contain,
+                    ),
+                  )),
             ),
           ),
           body: SingleChildScrollView(

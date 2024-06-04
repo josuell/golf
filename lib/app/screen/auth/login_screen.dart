@@ -1,7 +1,11 @@
+import 'dart:io';
+
 import 'package:email_validator/email_validator.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
@@ -198,6 +202,115 @@ class _LoginScreenState extends State<LoginScreen> {
                     signIn(authProvider);
                   }
                 },
+              ),
+              const SizedBox(
+                height: 28,
+              ),
+              Row(
+                children: [
+                  Expanded(
+                    child: Container(
+                      height: 1,
+                      color: ColorsPallete.blue80,
+                    ),
+                  ),
+                  const SizedBox(
+                    width: 16,
+                  ),
+                  Text(
+                    word.or,
+                    style: textTheme.displayLarge!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ColorsPallete.blue80),
+                  ),
+                  const SizedBox(
+                    width: 16,
+                  ),
+                  Expanded(
+                    child: Container(
+                      height: 1,
+                      color: ColorsPallete.blue80,
+                    ),
+                  ),
+                ],
+              ),
+              const SizedBox(
+                height: 28,
+              ),
+              IconTextButton(
+                text: word.signInWithFacebook,
+                backgroundColor: ColorsPallete.blueFacebook,
+                icon: Image.asset(
+                  AppImageAssets.facebook,
+                ),
+                onPressed: () {},
+              ),
+              const SizedBox(
+                height: 12,
+              ),
+              IconTextButton(
+                borderColor: ColorsPallete.blue80,
+                text: word.signInWithGoogle,
+                backgroundColor: Colors.white,
+                foregroundColor: ColorsPallete.grey80,
+                icon: Image.asset(
+                  AppImageAssets.google,
+                ),
+                onPressed: () async {
+                  try {
+                    setState(() {
+                      isLoading = true;
+                    });
+                    await authProvider.signingWithGoogle(context);
+                    // ignore: use_build_context_synchronously
+                    Navigator.of(context).pushReplacement(
+                      MaterialPageRoute(
+                        builder: (_) => const NavbarMainScreen(),
+                      ),
+                    );
+                  } catch (e) {
+                    setState(() {
+                      isLoading = false;
+                    });
+                    if (!e.toString().contains("Dissmiss")) {
+                      errorDialog(authProvider.errorMessage);
+                    }
+                  }
+                },
+              ),
+              const SizedBox(
+                height: 12,
+              ),
+              Visibility(
+                visible: Platform.isIOS,
+                child: IconTextButton(
+                  text: word.signInWithApple,
+                  backgroundColor: Colors.black,
+                  icon: Image.asset(
+                    AppImageAssets.apple,
+                  ),
+                  onPressed: () async {
+                    try {
+                      setState(() {
+                        isLoading = true;
+                      });
+                      await authProvider.sigingWithApple(context);
+                      // ignore: use_build_context_synchronously
+                      Navigator.of(context).pushReplacement(
+                        MaterialPageRoute(
+                          builder: (_) => const NavbarMainScreen(),
+                        ),
+                      );
+                    } catch (e) {
+                      setState(() {
+                        isLoading = false;
+                      });
+                      if (!e.toString().contains("canceled")) {
+                        errorDialog(authProvider.errorMessage);
+                      }
+                    }
+                  },
+                ),
               ),
             ],
           ),

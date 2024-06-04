@@ -117,13 +117,20 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
-                                        Text(
-                                          morphotype.title,
-                                          textAlign: TextAlign.center,
-                                          overflow: TextOverflow.clip,
-                                          style: textTheme.titleSmall!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
+                                        SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width /
+                                              2,
+                                          child: Text(
+                                            morphotype.title,
+                                            textAlign: TextAlign.center,
+                                            overflow: TextOverflow.clip,
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -132,7 +139,8 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                                   onInsertPressed: () => pushScreenWithNavBar(
                                       context,
                                       MorphotypesTrajectoriesScreen(
-                                          morphotype: morphotype)),
+                                        morphotype: morphotype,
+                                      )),
                                   value: null);
                             });
                       }),

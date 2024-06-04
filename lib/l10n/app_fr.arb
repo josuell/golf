@@ -67,7 +67,7 @@
     "myPlan": "Mon Plan",
     "testing": "Testing",
     "training": "Training",
-    "video": "Video",
+    "video": "Vidéo",
     "profil": "Profil",
     "allProgram": "Tous nos programmes",
     "top": "Top {number}",
@@ -186,5 +186,6 @@
     "whatIsYourProblem":"Quel est votre problème?",
     "trajectory":"Trajectoire",
     "steps":"étapes",
-    "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
+    "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
+    "questionRequired":"Les questions sont obligatoires afin de définir votre profil"
 }

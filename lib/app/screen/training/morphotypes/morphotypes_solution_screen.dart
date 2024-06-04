@@ -19,7 +19,12 @@ import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
   final TrajectoryModel trajectory;
-  const MorphotypesDetailsScreen({super.key, required this.trajectory});
+  final String title;
+  const MorphotypesDetailsScreen({
+    super.key,
+    required this.trajectory,
+    required this.title,
+  });
 
   @override
   State<MorphotypesDetailsScreen> createState() =>
@@ -80,7 +85,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: widget.trajectory.title),
+                CustomAppBar(
+                  title: widget.title,
+                ),
                 const SizedBox(
                   height: 8,
                 ),

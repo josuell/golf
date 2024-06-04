@@ -36,7 +36,7 @@ class CustomTextField extends StatefulWidget {
     Key? key,
     required this.hintText,
     this.hintColor,
-    this.textColor = Colors.black,
+    this.textColor = ColorsPallete.blue80,
     this.backgroundColor = Colors.white,
     this.size,
     this.inputType,
@@ -164,8 +164,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
                   )
                 : (widget.suffixIcon),
             hintText: widget.hintText,
-            hintStyle:
-                textTheme.displayMedium!.copyWith(color: ColorsPallete.grey70),
+            hintStyle: textTheme.displayMedium!.copyWith(
+              color: widget.hintColor ?? ColorsPallete.grey70,
+              fontSize: 12,
+            ),
             border: OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1,

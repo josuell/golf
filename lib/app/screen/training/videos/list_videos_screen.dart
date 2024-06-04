@@ -84,7 +84,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: widget.title,
+                  title: "${word.video} ${widget.title}",
                 ),
                 Expanded(
                   child: Padding(
@@ -92,6 +92,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                     child: Column(
                       children: [
                         CustomTextField(
+                            hintColor: ColorsPallete.blue80,
                             hintText: word.programsHint,
                             onChange: (value) {
                               setState(() {
@@ -110,7 +111,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                             validator: (validator) => null,
                             prefixIcon: Container(
                               margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 5),
+                                  horizontal: 0, vertical: 5),
                               padding: const EdgeInsets.all(5),
                               height: 38,
                               width: 38,

@@ -275,9 +275,9 @@
     "@training": {
         "description": "Training"
     },
-    "video": "Video",
+    "video": "Vidéo",
     "@video": {
-        "description": "Video"
+        "description": "Vidéo"
     },
     "profil": "Profil",
     "@profil": {
@@ -770,5 +770,9 @@
     "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
     "@freeVideos": {
         "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
+    },
+    "questionRequired":"Les questions sont obligatoires afin de définir votre profil",
+    "@questionRequired":{
+        "description":"Les questions sont obligatoires afin de définir votre profil"
     }
 }

@@ -98,7 +98,7 @@ class _VideoWidgetState extends State<VideoWidget> {
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
-    );
+    )..initialise();
     return PodVideoPlayer(
       controller: controller,
       matchVideoAspectRatioToFrame: false,
