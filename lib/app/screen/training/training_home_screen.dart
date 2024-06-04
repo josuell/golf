@@ -67,12 +67,15 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           Provider.of<SpeedTrainingProvider>(context, listen: false);
       var morphotypesProvider =
           Provider.of<MorphotypesProvider>(context, listen: false);
+      var videosProvider = Provider.of<VideosProvider>(context, listen: false);
       buildTrainingLayout(
           programProvider, speedTrainingProvider, morphotypesProvider);
       Future.wait([
         programProvider.getAllPrograms(),
         speedTrainingProvider.getSpeedTrainings(),
-        morphotypesProvider.getCategories()
+        morphotypesProvider.getCategories(),
+        videosProvider.getCategories(CategoryType.pro),
+        videosProvider.getCategories(CategoryType.free),
       ]).then((value) {
         if (programProvider.programs.isEmpty) {
           trainingLayout.removeAt(ConstantValue.programTrainingLayoutIndex);
@@ -92,7 +95,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   void buildTrainingLayout(
     ProgramProvider programProvider,
     SpeedTrainingProvider speedTrainingProvider,
-    MorphotypesProvider MorphotypesProvider,
+    MorphotypesProvider morphotypesProvider,
   ) {
     trainingLayout = [
       TrainingLayout(
@@ -259,10 +262,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer4<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
-            MorphotypesProvider>(
+    return Consumer5<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
+            MorphotypesProvider, VideosProvider>(
         builder: (context, questionProvider, programProvider,
-            speedTrainingProvider, MorphotypesProvider, _) {
+            speedTrainingProvider, morphotypesProvider, videosProvider, _) {
       if (questionProvider.onFetchQuestionError || fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           questionProvider.resetErrorState();
@@ -355,11 +358,11 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         );
       case ConstantValue.freeVideoTrainingLayoutIndex:
         return buildTrainingLayoutFreeVideo(
-          Provider.of<MorphotypesProvider>(context, listen: false),
+          Provider.of<VideosProvider>(context, listen: false),
         );
       case ConstantValue.proVideoTrainingLayoutIndex:
         return buildTrainingLayoutProVideo(
-          Provider.of<MorphotypesProvider>(context, listen: false),
+          Provider.of<VideosProvider>(context, listen: false),
         );
       default:
         return buildTrainingLayoutProgram(
@@ -515,43 +518,51 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutFreeVideo(MorphotypesProvider morphotypesProvider) {
+  Widget buildTrainingLayoutFreeVideo(VideosProvider videosProvider) {
     return SizedBox(
       width: 155,
       height: 207,
-      child: ListView.builder(
-        itemCount: 3,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) {
-          return SmallGallery(
-            imageUrl:
-                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
-            title: 'Chipping',
-            showBadge: true,
-            index: index + 1,
-          );
-        },
-      ),
+      child: Builder(builder: (context) {
+        var categoriesList =
+            videosProvider.getCategoriesByKey(CategoryType.free);
+        return ListView.builder(
+          itemCount: videosProvider.onLoading ? 2 : categoriesList.length,
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (context, index) {
+            var categoryVideo = categoriesList[index];
+            return SmallGallery(
+              imageUrl: categoryVideo.imageUrl,
+              title: categoryVideo.title,
+              showBadge: true,
+              index: index + 1,
+            );
+          },
+        );
+      }),
     );
   }
 
-  Widget buildTrainingLayoutProVideo(MorphotypesProvider morphotypesProvider) {
+  Widget buildTrainingLayoutProVideo(VideosProvider videosProvider) {
     return SizedBox(
       width: 155,
       height: 207,
-      child: ListView.builder(
-        itemCount: 3,
-        scrollDirection: Axis.horizontal,
-        itemBuilder: (context, index) {
-          return SmallGallery(
-            imageUrl:
-                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
-            title: 'Kelly',
-            showBadge: false,
-            index: index + 1,
-          );
-        },
-      ),
+      child: Builder(builder: (context) {
+        var categoriesList =
+            videosProvider.getCategoriesByKey(CategoryType.pro);
+        return ListView.builder(
+          itemCount: videosProvider.onLoading ? 2 : categoriesList.length,
+          scrollDirection: Axis.horizontal,
+          itemBuilder: (context, index) {
+            var categoryVideo = categoriesList[index];
+            return SmallGallery(
+              imageUrl: categoryVideo.imageUrl,
+              title: categoryVideo.title,
+              showBadge: false,
+              index: index + 1,
+            );
+          },
+        );
+      }),
     );
   }
 

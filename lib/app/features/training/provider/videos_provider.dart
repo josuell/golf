@@ -40,4 +40,12 @@ class VideosProvider with ChangeNotifier {
     var checkIf = categoriesByType.containsKey(category);
     return !checkIf;
   }
+
+  List<VideoCategoryModel> getCategoriesByKey(CategoryType type) {
+    var checkif = isNull(type);
+    if (checkif) {
+      return [];
+    }
+    return categoriesByType[type]!;
+  }
 }
