@@ -1,12 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/morphotype_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
@@ -64,14 +65,14 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           Provider.of<ProgramProvider>(context, listen: false);
       SpeedTrainingProvider speedTrainingProvider =
           Provider.of<SpeedTrainingProvider>(context, listen: false);
-      MorphotypeProvider morphotypeProvider =
-          Provider.of<MorphotypeProvider>(context, listen: false);
+      var morphotypesProvider =
+          Provider.of<MorphotypesProvider>(context, listen: false);
       buildTrainingLayout(
-          programProvider, speedTrainingProvider, morphotypeProvider);
+          programProvider, speedTrainingProvider, morphotypesProvider);
       Future.wait([
         programProvider.getAllPrograms(),
         speedTrainingProvider.getSpeedTrainings(),
-        morphotypeProvider.getAllMorphotypeCategories()
+        morphotypesProvider.getCategories()
       ]).then((value) {
         if (programProvider.programs.isEmpty) {
           trainingLayout.removeAt(ConstantValue.programTrainingLayoutIndex);
@@ -79,7 +80,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         if (speedTrainingProvider.speedTrainings.isEmpty) {
           trainingLayout.removeAt(ConstantValue.speedTrainingLayoutIndex);
         }
-        if (morphotypeProvider.morphotypeCategories.isEmpty) {
+        if (morphotypesProvider.categories?.isEmpty ?? true) {
           trainingLayout.removeAt(ConstantValue.morphotypeTrainingLayoutIndex);
         }
       });
@@ -91,7 +92,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   void buildTrainingLayout(
     ProgramProvider programProvider,
     SpeedTrainingProvider speedTrainingProvider,
-    MorphotypeProvider morphotypeProvider,
+    MorphotypesProvider MorphotypesProvider,
   ) {
     trainingLayout = [
       TrainingLayout(
@@ -141,7 +142,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         title: AppLocalizations.of(context)!.morphotypes,
         isBackgroundDark: false,
         gallery: TrainingLayoutGallery.small,
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          pushScreenWithNavBar(
+            context,
+            const MorphotypesCategoriesScreen(),
+          );
+        },
         cardContent: Container(),
       ),
       TrainingLayout(
@@ -254,9 +260,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer4<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
-            MorphotypeProvider>(
+            MorphotypesProvider>(
         builder: (context, questionProvider, programProvider,
-            speedTrainingProvider, morphotypeProvider, _) {
+            speedTrainingProvider, MorphotypesProvider, _) {
       if (questionProvider.onFetchQuestionError || fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           questionProvider.resetErrorState();
@@ -345,15 +351,15 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         );
       case ConstantValue.morphotypeTrainingLayoutIndex:
         return buildTrainingLayoutMorphotype(
-          Provider.of<MorphotypeProvider>(context, listen: false),
+          Provider.of<MorphotypesProvider>(context, listen: false),
         );
       case ConstantValue.freeVideoTrainingLayoutIndex:
         return buildTrainingLayoutFreeVideo(
-          Provider.of<MorphotypeProvider>(context, listen: false),
+          Provider.of<MorphotypesProvider>(context, listen: false),
         );
       case ConstantValue.proVideoTrainingLayoutIndex:
         return buildTrainingLayoutProVideo(
-          Provider.of<MorphotypeProvider>(context, listen: false),
+          Provider.of<MorphotypesProvider>(context, listen: false),
         );
       default:
         return buildTrainingLayoutProgram(
@@ -477,31 +483,31 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutMorphotype(MorphotypeProvider morphotypeProvider) {
+  Widget buildTrainingLayoutMorphotype(
+      MorphotypesProvider morphotypesProvider) {
     return SizedBox(
       width: 155,
       height: 207,
       child: ListView.builder(
-        itemCount: morphotypeProvider.isLoading
+        itemCount: morphotypesProvider.onLoading
             ? 3
-            : morphotypeProvider.morphotypeCategories.length,
+            : morphotypesProvider.categories?.length ?? 0,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return morphotypeProvider.isLoading
+          return morphotypesProvider.onLoading
               ? SmallGallery(
                   imageUrl:
-                      morphotypeProvider.defaultMorphotypeCategory.imageUrl,
-                  title: morphotypeProvider.defaultMorphotypeCategory.title,
+                      morphotypesProvider.defaultMorphotypeCategory.imageUrl,
+                  title: morphotypesProvider.defaultMorphotypeCategory.title,
                   showBadge: false,
                   isLoading: true,
                   index: 1,
                 )
               : SmallGallery(
-                  imageUrl:
-                      morphotypeProvider.morphotypeCategories[index].imageUrl,
-                  title: morphotypeProvider.morphotypeCategories[index].title,
+                  imageUrl: morphotypesProvider.categories![index].imageUrl,
+                  title: morphotypesProvider.categories![index].title,
                   showBadge: false,
-                  isLoading: morphotypeProvider.isLoading,
+                  isLoading: morphotypesProvider.onLoading,
                   index: index + 1,
                 );
         },
@@ -509,7 +515,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutFreeVideo(MorphotypeProvider morphotypeProvider) {
+  Widget buildTrainingLayoutFreeVideo(MorphotypesProvider morphotypesProvider) {
     return SizedBox(
       width: 155,
       height: 207,
@@ -529,7 +535,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutProVideo(MorphotypeProvider morphotypeProvider) {
+  Widget buildTrainingLayoutProVideo(MorphotypesProvider morphotypesProvider) {
     return SizedBox(
       width: 155,
       height: 207,
