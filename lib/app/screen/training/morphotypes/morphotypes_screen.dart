@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/app/models/training/morphotypes/category_mode
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morhpotypes_trajectories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';

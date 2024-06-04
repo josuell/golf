@@ -29,10 +29,6 @@ class MorphotypesDetailsScreen extends StatefulWidget {
 class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
   bool onError = false;
 
-  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
-      GlobalKey<RefreshIndicatorState>();
-  final ValueNotifier<bool> _isRefreshing = ValueNotifier<bool>(false);
-
   @override
   void initState() {
     // TODO: implement initState
@@ -90,7 +86,6 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                 ),
                 Expanded(
                   child: RefreshIndicator(
-                    key: _refreshIndicatorKey,
                     onRefresh: () async {
                       fetchDetails();
                     },
