@@ -128,7 +128,7 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                           height: 10,
                         ),
                         Text(
-                          word.programTextZone,
+                          word.freeVideos,
                           style: textTheme.titleSmall!.copyWith(fontSize: 16),
                         ),
                         const SizedBox(

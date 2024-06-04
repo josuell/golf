@@ -18,9 +18,11 @@ import 'package:provider/provider.dart';
 
 class ListVideosScreen extends StatefulWidget {
   final Future<List<VideoModel>> Function(bool isRefetch) onRefresh;
+  final String title;
   const ListVideosScreen({
     super.key,
     required this.onRefresh,
+    required this.title,
   });
 
   @override
@@ -81,7 +83,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: word.top10),
+                CustomAppBar(
+                  title: widget.title,
+                ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
@@ -89,7 +93,20 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                       children: [
                         CustomTextField(
                             hintText: word.programsHint,
-                            onChange: (value) {},
+                            onChange: (value) {
+                              setState(() {
+                                if (value.isEmpty) {
+                                  data = null;
+                                } else {
+                                  var searchResult = defaultData
+                                      .where((element) => element.title
+                                          .toLowerCase()
+                                          .contains(value.toLowerCase()))
+                                      .toList();
+                                  data = searchResult;
+                                }
+                              });
+                            },
                             validator: (validator) => null,
                             prefixIcon: Container(
                               margin: const EdgeInsets.symmetric(
@@ -157,85 +174,91 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               ),
                                             ),
                                           ),
-                                          SvgPicture.asset(
-                                            AppIconAssets.browserIcon,
-                                            height: 15,
-                                            width: 17,
-                                            fit: BoxFit.cover,
-                                          ),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          Text(
-                                            "${FormatStringUtils.formatDuration(video.duration)} min",
-                                            style: textTheme.displayLarge!
-                                                .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      Row(
-                                        children: [
-                                          Expanded(
-                                            child: IconTextButton(
-                                              height: 26,
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              iconHeight: 16,
-                                              icon: const Icon(
-                                                FontAwesomeIcons.plus,
-                                                color: ColorsPallete.green60,
-                                                size: 16,
-                                              ),
-                                              isUpperCase: false,
-                                              isExpanded: false,
-                                              textAlign: TextAlign.start,
-                                              foregroundColor:
-                                                  ColorsPallete.grey70,
-                                              alignment:
-                                                  MainAxisAlignment.start,
-                                              text: word.addToMyPlan,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                      fontSize:
-                                                          MediaQuery.sizeOf(
-                                                                      context)
-                                                                  .width /
-                                                              25),
-                                              onPressed: () {},
-                                              padding: EdgeInsets.zero,
-                                              fontWeight: FontWeight.normal,
-                                            ),
-                                          ),
-                                          Expanded(
-                                            child: IconTextButton(
-                                              height: 26,
-                                              iconHeight: 16,
-                                              icon: SvgPicture.asset(
-                                                AppIconAssets.starIcon3,
+                                          Row(
+                                            children: [
+                                              SvgPicture.asset(
+                                                AppIconAssets.browserIcon,
+                                                height: 15,
+                                                width: 17,
                                                 fit: BoxFit.cover,
                                               ),
-                                              padding: EdgeInsets.zero,
-                                              isUpperCase: false,
-                                              isExpanded: false,
-                                              textAlign: TextAlign.start,
-                                              alignment: MainAxisAlignment.end,
-                                              text: word.addToFavorites,
-                                              foregroundColor:
-                                                  ColorsPallete.grey70,
-                                              fontWeight: FontWeight.normal,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                      fontSize:
-                                                          MediaQuery.sizeOf(
-                                                                      context)
-                                                                  .width /
-                                                              25),
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              onPressed: () {},
+                                              const SizedBox(
+                                                width: 8,
+                                              ),
+                                              Text(
+                                                "${FormatStringUtils.formatDuration(video.duration)} min",
+                                                style: textTheme.displayLarge!
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ],
+                                          )
+                                        ],
+                                      ),
+                                      const SizedBox(
+                                        height: 8,
+                                      ),
+                                      Row(
+                                        mainAxisAlignment:
+                                            MainAxisAlignment.spaceBetween,
+                                        children: [
+                                          IconTextButton(
+                                            height: 26,
+                                            isRounded: false,
+                                            isWidthExpanded: false,
+                                            backgroundColor: Colors.transparent,
+                                            iconHeight: 16,
+                                            icon: const Icon(
+                                              FontAwesomeIcons.plus,
+                                              color: ColorsPallete.green60,
+                                              size: 16,
                                             ),
+                                            isUpperCase: false,
+                                            isExpanded: false,
+                                            textAlign: TextAlign.start,
+                                            foregroundColor:
+                                                ColorsPallete.grey70,
+                                            alignment: MainAxisAlignment.start,
+                                            text: word.addToMyPlan,
+                                            style: textTheme.displaySmall!
+                                                .copyWith(
+                                                    fontSize: MediaQuery.sizeOf(
+                                                                context)
+                                                            .width /
+                                                        25),
+                                            onPressed: () {},
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 4),
+                                            fontWeight: FontWeight.normal,
+                                          ),
+                                          IconTextButton(
+                                            height: 26,
+                                            isRounded: false,
+                                            isWidthExpanded: false,
+                                            iconHeight: 16,
+                                            icon: SvgPicture.asset(
+                                              AppIconAssets.starIcon,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            padding: const EdgeInsets.symmetric(
+                                                horizontal: 4),
+                                            isUpperCase: false,
+                                            isExpanded: false,
+                                            textAlign: TextAlign.start,
+                                            alignment: MainAxisAlignment.end,
+                                            text: word.addToFavorites,
+                                            foregroundColor:
+                                                ColorsPallete.grey70,
+                                            fontWeight: FontWeight.normal,
+                                            style: textTheme.displaySmall!
+                                                .copyWith(
+                                                    fontSize: MediaQuery.sizeOf(
+                                                                context)
+                                                            .width /
+                                                        25),
+                                            backgroundColor: Colors.transparent,
+                                            onPressed: () {},
                                           )
                                         ],
                                       )

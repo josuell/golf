@@ -75,7 +75,9 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: widget.category.title),
+                CustomAppBar(
+                  title: "${word.morphotypes} ${widget.category.title}",
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () async {

@@ -108,56 +108,60 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
                               Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
-                                  Expanded(
-                                    child: IconTextButton(
-                                      height: 26,
-                                      iconHeight: 20,
-                                      backgroundColor: Colors.transparent,
-                                      icon: SvgPicture.asset(
-                                        AppIconAssets.whiteCalendar,
-                                        fit: BoxFit.cover,
-                                        width: 12,
-                                        height: 12,
-                                      ),
-                                      isUpperCase: false,
-                                      isExpanded: false,
-                                      textAlign: TextAlign.start,
-                                      alignment: MainAxisAlignment.start,
-                                      text: word.addToMyPlan,
-                                      style: textTheme.displaySmall!.copyWith(
-                                          fontSize:
-                                              MediaQuery.sizeOf(context).width /
-                                                  35),
-                                      onPressed: () {},
-                                      padding: EdgeInsets.zero,
-                                      fontWeight: FontWeight.normal,
+                                  IconTextButton(
+                                    height: 26,
+                                    isWidthExpanded: false,
+                                    iconHeight: 20,
+                                    isRounded: false,
+                                    backgroundColor: Colors.transparent,
+                                    icon: SvgPicture.asset(
+                                      AppIconAssets.whiteCalendar,
+                                      fit: BoxFit.cover,
+                                      width: 12,
+                                      height: 12,
                                     ),
+                                    isUpperCase: false,
+                                    isExpanded: false,
+                                    textAlign: TextAlign.start,
+                                    alignment: MainAxisAlignment.start,
+                                    text: word.addToMyPlan,
+                                    style: textTheme.displaySmall!.copyWith(
+                                        fontSize:
+                                            MediaQuery.sizeOf(context).width /
+                                                35),
+                                    onPressed: () {},
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5),
+                                    fontWeight: FontWeight.normal,
                                   ),
-                                  Expanded(
-                                    child: IconTextButton(
-                                      height: 26,
-                                      iconHeight: 12,
-                                      icon: SvgPicture.asset(
-                                        AppIconAssets.starIcon2,
-                                        fit: BoxFit.cover,
-                                        width: 10,
-                                        height: 10,
-                                      ),
-                                      padding: EdgeInsets.zero,
-                                      isUpperCase: false,
-                                      isExpanded: false,
-                                      textAlign: TextAlign.end,
-                                      alignment: MainAxisAlignment.end,
-                                      text: word.addToFavorites,
-                                      fontWeight: FontWeight.normal,
-                                      style: textTheme.displaySmall!.copyWith(
-                                          fontSize:
-                                              MediaQuery.sizeOf(context).width /
-                                                  35),
-                                      backgroundColor: Colors.transparent,
-                                      onPressed: () {},
+                                  IconTextButton(
+                                    height: 26,
+                                    isWidthExpanded: false,
+                                    isRounded: false,
+                                    iconHeight: 12,
+                                    icon: SvgPicture.asset(
+                                      AppIconAssets.starIcon2,
+                                      fit: BoxFit.cover,
+                                      width: 10,
+                                      height: 10,
                                     ),
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5),
+                                    isUpperCase: false,
+                                    isExpanded: false,
+                                    textAlign: TextAlign.end,
+                                    alignment: MainAxisAlignment.end,
+                                    text: word.addToFavorites,
+                                    fontWeight: FontWeight.normal,
+                                    style: textTheme.displaySmall!.copyWith(
+                                        fontSize:
+                                            MediaQuery.sizeOf(context).width /
+                                                35),
+                                    backgroundColor: Colors.transparent,
+                                    onPressed: () {},
                                   )
                                 ],
                               ),
@@ -255,11 +259,14 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                 height: 20,
                               ),
                               Text(
-                                word.description,
+                                "${word.description} :",
                                 style: textTheme.displayLarge!.copyWith(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
                                 ),
+                              ),
+                              const SizedBox(
+                                height: 8,
                               ),
                               Text(
                                 widget.trajectory.details?.description ?? "",

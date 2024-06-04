@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/videos_provide
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
@@ -173,15 +174,19 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         provider.categoriesByType[CategoryType.free]);
                   },
                   onElementPressed: (value) {
-                    pushScreenWithNavBar(context,
-                        ListVideosScreen(onRefresh: (isRefetch) async {
-                      var provider =
-                          Provider.of<VideosProvider>(context, listen: false);
-                      if (isRefetch || value.videos == null) {
-                        await provider.getVideos(category: value);
-                      }
-                      return Future.value(value.videos ?? []);
-                    }));
+                    pushScreenWithNavBar(
+                        context,
+                        ListVideosScreen(
+                          onRefresh: (isRefetch) async {
+                            var provider = Provider.of<VideosProvider>(context,
+                                listen: false);
+                            if (isRefetch || value.videos == null) {
+                              await provider.getVideos(category: value);
+                            }
+                            return Future.value(value.videos ?? []);
+                          },
+                          title: value.title,
+                        ));
                   },
                   appBarTitle: AppLocalizations.of(context)!.freeVideo,
                   onCreatingElement: (value) {
@@ -213,17 +218,21 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         provider.categoriesByType[CategoryType.pro]);
                   },
                   onElementPressed: (value) {
-                    pushScreenWithNavBar(context,
-                        ListVideosScreen(onRefresh: (isRefetch) async {
-                      var provider =
-                          Provider.of<VideosProvider>(context, listen: false);
-                      if (isRefetch || value.videos == null) {
-                        await provider.getVideos(category: value);
-                      }
-                      return Future.value(value.videos ?? []);
-                    }));
+                    pushScreenWithNavBar(
+                        context,
+                        ListVideosScreen(
+                          onRefresh: (isRefetch) async {
+                            var provider = Provider.of<VideosProvider>(context,
+                                listen: false);
+                            if (isRefetch || value.videos == null) {
+                              await provider.getVideos(category: value);
+                            }
+                            return Future.value(value.videos ?? []);
+                          },
+                          title: value.title,
+                        ));
                   },
-                  appBarTitle: AppLocalizations.of(context)!.freeVideo,
+                  appBarTitle: AppLocalizations.of(context)!.videoPerPro,
                   onCreatingElement: (value) {
                     return ElementData(
                       imageUrl: value.imageUrl,
@@ -240,6 +249,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                                   .copyWith(
                                     color: Colors.white,
                                   ),
+                            ),
+                            const SizedBox(
+                              height: 10,
                             ),
                             Text(
                               "Pro golf",
@@ -512,6 +524,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   showBadge: false,
                   isLoading: morphotypesProvider.onLoading,
                   index: index + 1,
+                  onTap: () {
+                    pushScreenWithNavBar(
+                      context,
+                      MorphotypesScreen(
+                          category: morphotypesProvider.categories![index]),
+                    );
+                  },
                 );
         },
       ),
@@ -532,15 +551,19 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             var categoryVideo = categoriesList[index];
             return SmallGallery(
               onTap: () {
-                pushScreenWithNavBar(context,
-                    ListVideosScreen(onRefresh: (isRefetch) async {
-                  var provider =
-                      Provider.of<VideosProvider>(context, listen: false);
-                  if (isRefetch || categoryVideo.videos == null) {
-                    await provider.getVideos(category: categoryVideo);
-                  }
-                  return Future.value(categoryVideo.videos ?? []);
-                }));
+                pushScreenWithNavBar(
+                    context,
+                    ListVideosScreen(
+                      onRefresh: (isRefetch) async {
+                        var provider =
+                            Provider.of<VideosProvider>(context, listen: false);
+                        if (isRefetch || categoryVideo.videos == null) {
+                          await provider.getVideos(category: categoryVideo);
+                        }
+                        return Future.value(categoryVideo.videos ?? []);
+                      },
+                      title: categoryVideo.title,
+                    ));
               },
               imageUrl: categoryVideo.imageUrl,
               title: categoryVideo.title,
@@ -567,20 +590,50 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             var categoryVideo = categoriesList[index];
             return SmallGallery(
               onTap: () {
-                pushScreenWithNavBar(context,
-                    ListVideosScreen(onRefresh: (isRefetch) async {
-                  var provider =
-                      Provider.of<VideosProvider>(context, listen: false);
-                  if (isRefetch || categoryVideo.videos == null) {
-                    await provider.getVideos(category: categoryVideo);
-                  }
-                  return Future.value(categoryVideo.videos ?? []);
-                }));
+                pushScreenWithNavBar(
+                    context,
+                    ListVideosScreen(
+                      onRefresh: (isRefetch) async {
+                        var provider =
+                            Provider.of<VideosProvider>(context, listen: false);
+                        if (isRefetch || categoryVideo.videos == null) {
+                          await provider.getVideos(category: categoryVideo);
+                        }
+                        return Future.value(categoryVideo.videos ?? []);
+                      },
+                      title: categoryVideo.title,
+                    ));
               },
               imageUrl: categoryVideo.imageUrl,
               title: categoryVideo.title,
               showBadge: false,
               index: index + 1,
+              tag: Padding(
+                padding: const EdgeInsets.only(
+                  top: 9,
+                  right: 14,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(2),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        color: ColorsPallete.orange90,
+                      ),
+                      child: Text(
+                        "Free",
+                        style:
+                            Theme.of(context).textTheme.displayMedium!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
             );
           },
         );

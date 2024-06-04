@@ -18,6 +18,7 @@ class SmallGallery extends StatelessWidget {
   final double? height;
   final bool? isLoading;
   final Function()? onTap;
+  final Widget? tag;
   const SmallGallery({
     super.key,
     this.width = 155,
@@ -30,6 +31,7 @@ class SmallGallery extends StatelessWidget {
     this.badgeColor = ColorsPallete.orange90,
     this.isLoading = false,
     this.onTap,
+    this.tag,
   });
 
   @override
@@ -130,6 +132,9 @@ class SmallGallery extends StatelessWidget {
                   ),
                 ),
               ),
+            ),
+            Positioned.fill(
+              child: tag ?? Container(),
             ),
           ],
         ),

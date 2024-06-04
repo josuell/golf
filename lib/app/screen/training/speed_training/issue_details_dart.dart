@@ -217,52 +217,53 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             height: 10,
           ),
           Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Expanded(
-                child: IconTextButton(
-                  height: 26,
-                  iconHeight: 14,
-                  backgroundColor: Colors.transparent,
-                  icon: SvgPicture.asset(
-                    AppIconAssets.whiteCalendar,
-                    fit: BoxFit.cover,
-                    width: 12,
-                    height: 12,
-                  ),
-                  isUpperCase: false,
-                  isExpanded: false,
-                  textAlign: TextAlign.start,
-                  alignment: MainAxisAlignment.start,
-                  text: word.addToMyPlan,
-                  fontWeight: FontWeight.normal,
-                  style: textTheme.displaySmall!.copyWith(
-                      fontSize: MediaQuery.sizeOf(context).width / 35),
-                  onPressed: () {},
-                  padding: EdgeInsets.zero,
+              IconTextButton(
+                height: 26,
+                iconHeight: 14,
+                isRounded: false,
+                isWidthExpanded: false,
+                backgroundColor: Colors.transparent,
+                icon: SvgPicture.asset(
+                  AppIconAssets.whiteCalendar,
+                  fit: BoxFit.cover,
+                  width: 12,
+                  height: 12,
                 ),
+                isUpperCase: false,
+                isExpanded: false,
+                textAlign: TextAlign.start,
+                alignment: MainAxisAlignment.start,
+                text: word.addToMyPlan,
+                fontWeight: FontWeight.normal,
+                style: textTheme.displaySmall!
+                    .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
+                onPressed: () {},
+                padding: const EdgeInsets.symmetric(horizontal: 4),
               ),
-              Expanded(
-                child: IconTextButton(
-                  height: 26,
-                  iconHeight: 12,
-                  icon: SvgPicture.asset(
-                    AppIconAssets.starIcon2,
-                    width: 12,
-                    height: 12,
-                    fit: BoxFit.cover,
-                  ),
-                  padding: EdgeInsets.zero,
-                  fontWeight: FontWeight.normal,
-                  isUpperCase: false,
-                  isExpanded: false,
-                  textAlign: TextAlign.start,
-                  alignment: MainAxisAlignment.end,
-                  text: word.addToFavorites,
-                  style: textTheme.displaySmall!.copyWith(
-                      fontSize: MediaQuery.sizeOf(context).width / 35),
-                  backgroundColor: Colors.transparent,
-                  onPressed: () {},
+              IconTextButton(
+                height: 26,
+                iconHeight: 12,
+                isRounded: false,
+                isWidthExpanded: false,
+                icon: SvgPicture.asset(
+                  AppIconAssets.starIcon2,
+                  width: 12,
+                  height: 12,
+                  fit: BoxFit.cover,
                 ),
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                fontWeight: FontWeight.normal,
+                isUpperCase: false,
+                isExpanded: false,
+                textAlign: TextAlign.start,
+                alignment: MainAxisAlignment.end,
+                text: word.addToFavorites,
+                style: textTheme.displaySmall!
+                    .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
+                backgroundColor: Colors.transparent,
+                onPressed: () {},
               )
             ],
           )

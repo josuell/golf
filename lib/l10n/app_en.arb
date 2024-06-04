@@ -766,5 +766,9 @@
     "steps":"étapes",
     "@steps": {
         "description": "étapes"
+    },
+    "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
+    "@freeVideos": {
+        "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
     }
 }
