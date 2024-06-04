@@ -531,6 +531,17 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           itemBuilder: (context, index) {
             var categoryVideo = categoriesList[index];
             return SmallGallery(
+              onTap: () {
+                pushScreenWithNavBar(context,
+                    ListVideosScreen(onRefresh: (isRefetch) async {
+                  var provider =
+                      Provider.of<VideosProvider>(context, listen: false);
+                  if (isRefetch || categoryVideo.videos == null) {
+                    await provider.getVideos(category: categoryVideo);
+                  }
+                  return Future.value(categoryVideo.videos ?? []);
+                }));
+              },
               imageUrl: categoryVideo.imageUrl,
               title: categoryVideo.title,
               showBadge: true,
@@ -555,6 +566,17 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           itemBuilder: (context, index) {
             var categoryVideo = categoriesList[index];
             return SmallGallery(
+              onTap: () {
+                pushScreenWithNavBar(context,
+                    ListVideosScreen(onRefresh: (isRefetch) async {
+                  var provider =
+                      Provider.of<VideosProvider>(context, listen: false);
+                  if (isRefetch || categoryVideo.videos == null) {
+                    await provider.getVideos(category: categoryVideo);
+                  }
+                  return Future.value(categoryVideo.videos ?? []);
+                }));
+              },
               imageUrl: categoryVideo.imageUrl,
               title: categoryVideo.title,
               showBadge: false,
