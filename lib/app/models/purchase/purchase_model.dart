@@ -5,5 +5,9 @@ class PurchaseModel<T> {
   final Widget? title;
   final Widget child;
 
-  PurchaseModel({required this.value, required this.child, this.title});
+  PurchaseModel({
+    required this.value,
+    required this.child,
+    this.title,
+  });
 }

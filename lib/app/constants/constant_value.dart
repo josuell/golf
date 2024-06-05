@@ -9,6 +9,7 @@ class ConstantValue {
   static const int timeoutDuration = 30;
 
   static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
+  static String stripePublishKey = dotenv.env['STRIPE_PUBLISH_KEY']!;
 
   static String baseUrl() {
     switch (ConstantValue.productionMode) {

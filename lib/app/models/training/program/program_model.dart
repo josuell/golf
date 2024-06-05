@@ -17,10 +17,13 @@ class ProgramModel {
 
   factory ProgramModel.fromJson(Map<String, dynamic> json) {
     return ProgramModel(
-        id: json["id"],
-        name: json["name"],
-        imageUrl: json["imageUrl"],
-        specifications: List<String>.from(json["specifications"] as List));
+      id: json["id"],
+      name: json["name"],
+      imageUrl: json["imageUrl"],
+      specifications: List<String>.from(
+        json["specifications"] as List,
+      ),
+    );
   }
 }
 
@@ -41,10 +44,11 @@ class SubProgramModel {
 
   factory SubProgramModel.fromJson(Map<String, dynamic> json) {
     return SubProgramModel(
-        id: json["id"],
-        name: json["name"],
-        imageUrl: json["imageUrl"],
-        description: json["description"]);
+      id: json["id"],
+      name: json["name"],
+      imageUrl: json["imageUrl"],
+      description: json["description"],
+    );
   }
 
   int programDuration() {
