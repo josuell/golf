@@ -6,8 +6,13 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class SearchTextField extends StatefulWidget {
   final String hintText;
+  final TextEditingController? controller;
 
-  const SearchTextField({super.key, required this.hintText});
+  const SearchTextField({
+    super.key,
+    required this.hintText,
+    this.controller,
+  });
 
   @override
   State<SearchTextField> createState() => _SearchTextFieldState();
@@ -16,34 +21,53 @@ class SearchTextField extends StatefulWidget {
 class _SearchTextFieldState extends State<SearchTextField> {
   @override
   Widget build(BuildContext context) {
-    // TextTheme textTheme = Theme.of(context).textTheme;
-    BorderRadius borderRadius = BorderRadius.circular(26.0);
-    BorderSide borderSide = const BorderSide(
-      color: ColorsPallete.grey10,
-    );
-    OutlineInputBorder outlineInputBorder =
-        OutlineInputBorder(borderRadius: borderRadius, borderSide: borderSide);
+    bool isFocused = false;
 
     return Container(
       width: double.maxFinite,
-      height: 38,
+      height: 50,
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: ColorsPallete.grey10,
+            color:
+                isFocused == true ? ColorsPallete.blue80 : ColorsPallete.grey10,
             width: 1,
           )),
       padding: const EdgeInsets.symmetric(
         horizontal: 18,
-        vertical: 7,
       ),
       child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           SvgPicture.asset(
             AppIconAssets.searchIcon,
             width: 24,
             height: 24,
             fit: BoxFit.cover,
+          ),
+          const SizedBox(
+            width: 2,
+          ),
+          Expanded(
+            child: TextFormField(
+              controller: widget.controller,
+              onTap: () {
+                setState(() {
+                  isFocused = true;
+                });
+              },
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                errorBorder: InputBorder.none,
+                hintText: widget.hintText,
+                hintStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      color: ColorsPallete.blue80,
+                    ),
+                labelStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      color: ColorsPallete.blue80,
+                    ),
+              ),
+            ),
           )
         ],
       ),
