@@ -369,7 +369,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
     return GestureDetector(
       onTap: () {
         pushScreenWithNavBar(context,
-            ProgramStepScreen(completeProgramNstep: widget.programModel.id));
+            ProgramStepScreen(completeProgramNstep: widget.programModel));
       },
       child: SizedBox(
         height: 120,

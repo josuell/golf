@@ -1,7 +1,5 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -19,7 +17,7 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
-  final dynamic completeProgramNstep;
+  final SubProgramModel completeProgramNstep;
 
   const ProgramStepScreen({
     super.key,
@@ -36,25 +34,25 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   @override
   void initState() {
     super.initState();
+    print("completeProgramNstep: ${widget.completeProgramNstep.name}");
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      getStepList();
+      // getStepList();
     });
   }
 
-  getStepList() async {
-    try {
-      var provider = Provider.of<ProgramProvider>(context, listen: false);
-      await provider.getStepPlanList(widget.completeProgramNstep);
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
-    }
-  }
+  // getStepList() async {
+  //   try {
+  //     var provider = Provider.of<ProgramProvider>(context, listen: false);
+  //     await provider.getStepPlanList(widget.completeProgramNstep);
+  //   } catch (error) {
+  //     setState(() {
+  //       onError = true;
+  //     });
+  //   }
+  // }
 
   @override
   Widget build(BuildContext context) {
-    
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
@@ -111,7 +109,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               Expanded(
                                 child: Center(
                                   child: Text(
-                                    "Plan étape 1",
+                                    widget.completeProgramNstep.name,
                                     style: textTheme.titleSmall!
                                         .copyWith(color: Colors.white),
                                   ),
@@ -157,7 +155,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                   width: 8,
                                 ),
                                 Text(
-                                  "Leçons : ${(provider.stepPrograms["videos"] as List).length}",
+                                  "Leçons : 5",
                                   style: textTheme.displayLarge!.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),

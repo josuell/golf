@@ -82,16 +82,5 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getStepPlanList(int programId) async {
-    try {
-      changeLoading(true);
-      stepPrograms = await _service.getStepProgramList(programId: programId);
-      print("stepPrograms $stepPrograms");
-    } catch (error) {
-      setErrorValue(hasError: true);
-      throw Exception(error);
-    } finally {
-      changeLoading(false);
-    }
-  }
+
 }
