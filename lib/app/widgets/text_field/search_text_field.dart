@@ -24,22 +24,29 @@ class _SearchTextFieldState extends State<SearchTextField> {
     OutlineInputBorder outlineInputBorder =
         OutlineInputBorder(borderRadius: borderRadius, borderSide: borderSide);
 
-    return TextField(
-        decoration: InputDecoration(
-      filled: true,
-      fillColor: ColorsPallete.white,
-      contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-      hintText: widget.hintText,
-      hintStyle: const TextStyle(
-        color: ColorsPallete.blue80,
-        fontSize: 12.8,
+    return Container(
+      width: double.maxFinite,
+      height: 38,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color: ColorsPallete.grey10,
+            width: 1,
+          )),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 18,
+        vertical: 7,
       ),
-      enabledBorder: outlineInputBorder,
-      focusedBorder: outlineInputBorder,
-      prefixIcon: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 2),
-        child: SvgPicture.asset(AppIconAssets.searchIcon),
+      child: Row(
+        children: [
+          SvgPicture.asset(
+            AppIconAssets.searchIcon,
+            width: 24,
+            height: 24,
+            fit: BoxFit.cover,
+          )
+        ],
       ),
-    ));
+    );
   }
 }
