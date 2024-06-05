@@ -19,7 +19,12 @@ import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
   final TrajectoryModel trajectory;
-  const MorphotypesDetailsScreen({super.key, required this.trajectory});
+  final String title;
+  const MorphotypesDetailsScreen({
+    super.key,
+    required this.trajectory,
+    required this.title,
+  });
 
   @override
   State<MorphotypesDetailsScreen> createState() =>
@@ -28,10 +33,6 @@ class MorphotypesDetailsScreen extends StatefulWidget {
 
 class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
   bool onError = false;
-
-  final GlobalKey<RefreshIndicatorState> _refreshIndicatorKey =
-      GlobalKey<RefreshIndicatorState>();
-  final ValueNotifier<bool> _isRefreshing = ValueNotifier<bool>(false);
 
   @override
   void initState() {
@@ -84,13 +85,14 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: widget.trajectory.title),
+                CustomAppBar(
+                  title: widget.title,
+                ),
                 const SizedBox(
                   height: 8,
                 ),
                 Expanded(
                   child: RefreshIndicator(
-                    key: _refreshIndicatorKey,
                     onRefresh: () async {
                       fetchDetails();
                     },
@@ -98,187 +100,189 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                     backgroundColor: ColorsPallete.green60,
                     displacement: 0,
                     edgeOffset: 10,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          VideoWidget(
-                            videoId: widget.trajectory.details?.videoUrl ?? "",
-                            defaultImageUrl:
-                                widget.trajectory.details?.thumbnail ?? "",
-                          ),
-                          Container(
-                            color: ColorsPallete.blue80,
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.start,
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Row(
-                                  children: [
-                                    Expanded(
-                                      child: IconTextButton(
-                                        height: 26,
-                                        iconHeight: 20,
-                                        backgroundColor: Colors.transparent,
-                                        icon: SvgPicture.asset(
-                                          AppIconAssets.whiteCalendar,
-                                          fit: BoxFit.cover,
-                                          width: 12,
-                                          height: 12,
-                                        ),
-                                        isUpperCase: false,
-                                        isExpanded: false,
-                                        textAlign: TextAlign.start,
-                                        alignment: MainAxisAlignment.start,
-                                        text: word.addToMyPlan,
-                                        style: textTheme.displaySmall!.copyWith(
-                                            fontSize: MediaQuery.sizeOf(context)
-                                                    .width /
+                    child: ListView(
+                      children: [
+                        VideoWidget(
+                          videoId: widget.trajectory.details?.videoUrl ?? "",
+                          defaultImageUrl:
+                              widget.trajectory.details?.thumbnail ?? "",
+                        ),
+                        Container(
+                          color: ColorsPallete.blue80,
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Row(
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
+                                children: [
+                                  IconTextButton(
+                                    height: 26,
+                                    isWidthExpanded: false,
+                                    iconHeight: 20,
+                                    isRounded: false,
+                                    backgroundColor: Colors.transparent,
+                                    icon: SvgPicture.asset(
+                                      AppIconAssets.whiteCalendar,
+                                      fit: BoxFit.cover,
+                                      width: 12,
+                                      height: 12,
+                                    ),
+                                    isUpperCase: false,
+                                    isExpanded: false,
+                                    textAlign: TextAlign.start,
+                                    alignment: MainAxisAlignment.start,
+                                    text: word.addToMyPlan,
+                                    style: textTheme.displaySmall!.copyWith(
+                                        fontSize:
+                                            MediaQuery.sizeOf(context).width /
                                                 35),
-                                        onPressed: () {},
-                                        padding: EdgeInsets.zero,
-                                        fontWeight: FontWeight.normal,
-                                      ),
-                                    ),
-                                    Expanded(
-                                      child: IconTextButton(
-                                        height: 26,
-                                        iconHeight: 12,
-                                        icon: SvgPicture.asset(
-                                          AppIconAssets.starIcon2,
-                                          fit: BoxFit.cover,
-                                          width: 10,
-                                          height: 10,
-                                        ),
-                                        padding: EdgeInsets.zero,
-                                        isUpperCase: false,
-                                        isExpanded: false,
-                                        textAlign: TextAlign.end,
-                                        alignment: MainAxisAlignment.end,
-                                        text: word.addToFavorites,
-                                        fontWeight: FontWeight.normal,
-                                        style: textTheme.displaySmall!.copyWith(
-                                            fontSize: MediaQuery.sizeOf(context)
-                                                    .width /
-                                                35),
-                                        backgroundColor: Colors.transparent,
-                                        onPressed: () {},
-                                      ),
-                                    )
-                                  ],
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                Row(
-                                  children: [
-                                    NetworkCircleAvatar(
-                                      imageUrl: widget.trajectory.details
-                                              ?.professionalImageUrl ??
-                                          "",
-                                      borderColor: Colors.transparent,
-                                    ),
-                                    const SizedBox(
-                                      width: 10,
-                                    ),
-                                    Column(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.start,
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          word.pro,
-                                          style: textTheme.displayMedium!
-                                              .copyWith(color: Colors.white),
-                                        ),
-                                        Text(
-                                          widget.trajectory.details
-                                                  ?.professionalName ??
-                                              "",
-                                          style: textTheme.displayMedium!
-                                              .copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold),
-                                        )
-                                      ],
-                                    )
-                                  ],
-                                ),
-                                Column(
-                                  children: List.generate(
-                                      widget.trajectory.details?.metadata
-                                              .length ??
-                                          0, (index) {
-                                    var metadata = widget
-                                        .trajectory.details!.metadata[index];
-                                    return ExpandedTextsBloc(
-                                      leading: Row(
-                                        children: [
-                                          const Icon(
-                                            FontAwesomeIcons.check,
-                                            color: ColorsPallete.green60,
-                                            size: 12,
-                                          ),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          Text(metadata.text,
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold,
-                                              ))
-                                        ],
-                                      ),
-                                      ending: metadata.type ==
-                                              MorphotypeMetaDataType.text
-                                          ? Text(
-                                              metadata.value.toString(),
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
-                                                      color: Colors.white),
-                                            )
-                                          : Wrap(
-                                              spacing: 5,
-                                              children: List.generate(
-                                                  metadata.value as int,
-                                                  (index) => SvgPicture.asset(
-                                                        AppIconAssets.starIcon,
-                                                        width: 17,
-                                                        height: 17,
-                                                        fit: BoxFit.cover,
-                                                      ))),
-                                      addDivider: false,
-                                    );
-                                  }),
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                const Divider(
-                                  color: Colors.white,
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Text(
-                                  word.description,
-                                  style: textTheme.displayLarge!.copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
+                                    onPressed: () {},
+                                    padding: const EdgeInsets.symmetric(
+                                        horizontal: 5),
+                                    fontWeight: FontWeight.normal,
                                   ),
+                                  IconTextButton(
+                                    height: 26,
+                                    isWidthExpanded: false,
+                                    isRounded: false,
+                                    iconHeight: 12,
+                                    icon: SvgPicture.asset(
+                                      AppIconAssets.starIcon2,
+                                      fit: BoxFit.cover,
+                                      width: 10,
+                                      height: 10,
+                                    ),
+                                    padding: EdgeInsets.zero,
+                                    isUpperCase: false,
+                                    isExpanded: false,
+                                    textAlign: TextAlign.end,
+                                    alignment: MainAxisAlignment.end,
+                                    text: word.addToFavorites,
+                                    fontWeight: FontWeight.normal,
+                                    style: textTheme.displaySmall!.copyWith(
+                                        fontSize:
+                                            MediaQuery.sizeOf(context).width /
+                                                35),
+                                    backgroundColor: Colors.transparent,
+                                    onPressed: () {},
+                                  )
+                                ],
+                              ),
+                              const SizedBox(
+                                height: 16,
+                              ),
+                              Row(
+                                children: [
+                                  NetworkCircleAvatar(
+                                    imageUrl: widget.trajectory.details
+                                            ?.professionalImageUrl ??
+                                        "",
+                                    borderColor: Colors.transparent,
+                                  ),
+                                  const SizedBox(
+                                    width: 10,
+                                  ),
+                                  Column(
+                                    mainAxisAlignment: MainAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        word.pro,
+                                        style: textTheme.displayMedium!
+                                            .copyWith(color: Colors.white),
+                                      ),
+                                      Text(
+                                        widget.trajectory.details
+                                                ?.professionalName ??
+                                            "",
+                                        style: textTheme.displayMedium!
+                                            .copyWith(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold),
+                                      )
+                                    ],
+                                  )
+                                ],
+                              ),
+                              Column(
+                                children: List.generate(
+                                    widget.trajectory.details?.metadata
+                                            .length ??
+                                        0, (index) {
+                                  var metadata = widget
+                                      .trajectory.details!.metadata[index];
+                                  return ExpandedTextsBloc(
+                                    leading: Row(
+                                      children: [
+                                        const Icon(
+                                          FontAwesomeIcons.check,
+                                          color: ColorsPallete.green60,
+                                          size: 12,
+                                        ),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(metadata.text,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ))
+                                      ],
+                                    ),
+                                    ending: metadata.type ==
+                                            MorphotypeMetaDataType.text
+                                        ? Text(
+                                            metadata.value.toString(),
+                                            style: textTheme.displayMedium!
+                                                .copyWith(color: Colors.white),
+                                          )
+                                        : Wrap(
+                                            spacing: 5,
+                                            children: List.generate(
+                                                metadata.value as int,
+                                                (index) => SvgPicture.asset(
+                                                      AppIconAssets.starIcon,
+                                                      width: 17,
+                                                      height: 17,
+                                                      fit: BoxFit.cover,
+                                                    ))),
+                                    addDivider: false,
+                                  );
+                                }),
+                              ),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              const Divider(
+                                color: Colors.white,
+                              ),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              Text(
+                                "${word.description} :",
+                                style: textTheme.displayLarge!.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
                                 ),
-                                Text(
-                                  widget.trajectory.details?.description ?? "",
-                                  style: textTheme.displayMedium!
-                                      .copyWith(color: Colors.white),
-                                )
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                              ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Text(
+                                widget.trajectory.details?.description ?? "",
+                                style: textTheme.displayMedium!
+                                    .copyWith(color: Colors.white),
+                              )
+                            ],
+                          ),
+                        )
+                      ],
                     ),
                   ),
                 )

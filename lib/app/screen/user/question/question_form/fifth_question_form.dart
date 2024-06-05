@@ -93,6 +93,12 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
               fontWeight: FontWeight.bold,
             ),
           ),
+          Text(
+            word.questionRequired,
+            style: textTheme.displayMedium!.copyWith(
+              color: ColorsPallete.blue80,
+            ),
+          ),
           const SizedBox(
             height: 20,
           ),
@@ -144,7 +150,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 ),
               ),
               const SizedBox(
-                height: 20,
+                height: 5,
               ),
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,

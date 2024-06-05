@@ -13,7 +13,7 @@ class ConstantValue {
   static String baseUrl() {
     switch (ConstantValue.productionMode) {
       case ProductionMode.dev:
-        return "https://spin360.madiapps.com";
+        return "http://54.37.227.218:5001";
       case ProductionMode.preprod:
         return "https://preprod.in-sidegolf.com";
       case ProductionMode.prod:

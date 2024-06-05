@@ -26,7 +26,9 @@ class InsertWidget<T> extends StatelessWidget {
               borderRadius: BorderRadius.circular(8),
               child: background,
             ),
-            text
+            Positioned.fill(
+              child: text,
+            )
           ],
         ),
       ),

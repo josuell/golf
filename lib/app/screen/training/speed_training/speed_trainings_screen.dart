@@ -26,14 +26,14 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      fetchSpeedTrainings();
+      fetchSpeedTrainings(refetch: true);
     });
   }
 
   fetchSpeedTrainings({bool refetch = false}) async {
     try {
       var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
-      if (provider.speedTrainings == null || refetch) {
+      if (refetch) {
         await provider.getSpeedTrainings();
       }
     } catch (error) {
@@ -92,7 +92,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                         const double spacing = 16;
                         final aspecRatio = ((width - spacing) / 2) / height;
                         return GridView.builder(
-                            itemCount: provider.speedTrainings?.length ?? 0,
+                            itemCount: provider.speedTrainings.length,
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 2,
@@ -102,14 +102,14 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
                               var speedTraining =
-                                  provider.speedTrainings![index];
+                                  provider.speedTrainings[index];
                               return GestureDetector(
                                 onTap: () {
                                   pushScreenWithNavBar(
                                       context,
                                       SubThemeScreen(
                                         speedTraining:
-                                            provider.speedTrainings![index],
+                                            provider.speedTrainings[index],
                                       ));
                                 },
                                 child: SizedBox(

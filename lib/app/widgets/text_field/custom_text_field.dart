@@ -31,12 +31,13 @@ class CustomTextField extends StatefulWidget {
   final int? maxLength;
   final List<TextInputFormatter>? inputFormateurs;
   final Widget? prefixIcon;
+  final EdgeInsets? contentPadding;
 
   const CustomTextField({
     Key? key,
     required this.hintText,
     this.hintColor,
-    this.textColor = Colors.black,
+    this.textColor = ColorsPallete.blue80,
     this.backgroundColor = Colors.white,
     this.size,
     this.inputType,
@@ -59,6 +60,7 @@ class CustomTextField extends StatefulWidget {
     this.fieldValidatorStatus,
     this.prefixIcon,
     this.activateErrorBorder = false,
+    this.contentPadding = const EdgeInsets.all(16),
   }) : super(key: key);
 
   @override
@@ -164,8 +166,10 @@ class _CustomTextFieldState extends State<CustomTextField> {
                   )
                 : (widget.suffixIcon),
             hintText: widget.hintText,
-            hintStyle:
-                textTheme.displayMedium!.copyWith(color: ColorsPallete.grey70),
+            hintStyle: textTheme.displayMedium!.copyWith(
+              color: widget.hintColor ?? ColorsPallete.grey70,
+              fontSize: 12,
+            ),
             border: OutlineInputBorder(
               borderSide: BorderSide(
                 width: 1,
@@ -246,7 +250,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
               borderRadius: BorderRadius.circular(16),
             ),
-            contentPadding: const EdgeInsets.all(16),
+            contentPadding: widget.contentPadding ?? const EdgeInsets.all(16),
             isDense: true,
             filled: true,
             fillColor: Colors.white,
