@@ -98,14 +98,15 @@ class _VideoWidgetState extends State<VideoWidget> {
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
-    );
+    )..initialise();
     return PodVideoPlayer(
       controller: controller,
       matchVideoAspectRatioToFrame: false,
       matchFrameAspectRatioToVideo: false,
       alwaysShowProgressBar: false,
-      videoThumbnail:
-          DecorationImage(image: NetworkImage(widget.defaultImageUrl)),
+      videoThumbnail: DecorationImage(
+        image: NetworkImage(widget.defaultImageUrl),
+      ),
     );
   }
 
@@ -174,15 +175,12 @@ class _VideoWidgetState extends State<VideoWidget> {
                 child: _defaultPodPlayer(),
               );
             }
-            return AlertDialog(
+            return Dialog(
               insetPadding: const EdgeInsets.all(20),
-              backgroundColor: Colors.white,
+              backgroundColor: Colors.transparent,
               shape: RoundedRectangleBorder(
                   borderRadius: BorderRadius.circular(16)),
-              contentPadding: const EdgeInsets.symmetric(horizontal: 16),
-              content: SizedBox(
-                height: 300,
-                width: double.maxFinite,
+              child: IntrinsicHeight(
                 child: Center(
                   child: _defaultPodPlayer(),
                 ),

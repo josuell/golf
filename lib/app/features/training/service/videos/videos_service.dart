@@ -1,0 +1,34 @@
+import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/features/training/service/videos/videos_endpoint.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
+import 'package:inside_golf_mobile/core/api/dio_client.dart';
+
+class VideosService {
+  final DioClient _api = DioClient();
+
+  Future<List<VideoCategoryModel>> getCategories(CategoryType category) async {
+    Response response = await _api
+        .dio()
+        .then((value) => value.get(VideosEndpoint.categories(category)));
+    return (response.data["trainingVideoCategories"] as List)
+        .map((json) => VideoCategoryModel.fromJson(
+              json,
+              category,
+            ))
+        .toList();
+  }
+
+  Future<List<VideoModel>> getVideosByCategory(
+      {required int categoryId, required CategoryType category}) async {
+    Response response = await _api
+        .dio()
+        .then((value) => value.get(VideosEndpoint.categoryVideos(
+              category: category,
+              categoryId: categoryId,
+            )));
+    return (response.data["videos"] as List)
+        .map((json) => VideoModel.fromJson(json))
+        .toList();
+  }
+}

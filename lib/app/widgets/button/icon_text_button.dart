@@ -5,6 +5,7 @@ class IconTextButton extends StatelessWidget {
   final String text;
   final Color? backgroundColor;
   final Color? foregroundColor;
+  final Color? borderColor;
   final bool? isExpanded;
   final Widget icon;
   final void Function() onPressed;
@@ -19,6 +20,8 @@ class IconTextButton extends StatelessWidget {
   final MainAxisAlignment? alignment;
   final bool? softWrap;
   final FontWeight? fontWeight;
+  final bool? isRounded;
+  final bool? isWidthExpanded;
   const IconTextButton({
     super.key,
     required this.text,
@@ -35,16 +38,19 @@ class IconTextButton extends StatelessWidget {
     this.overflow,
     this.padding,
     this.alignment,
-    this.width = double.maxFinite,
+    this.width,
     this.softWrap = true,
     this.fontWeight = FontWeight.bold,
+    this.isRounded = true,
+    this.isWidthExpanded = true,
+    this.borderColor = Colors.transparent,
   });
 
   @override
   Widget build(BuildContext context) {
     return SizedBox(
       height: height ?? 48,
-      width: width ?? double.maxFinite,
+      width: width ?? (isWidthExpanded == true ? double.maxFinite : null),
       child: ElevatedButton(
           onPressed: () => onPressed(),
           style: ElevatedButton.styleFrom(
@@ -52,7 +58,10 @@ class IconTextButton extends StatelessWidget {
             backgroundColor: backgroundColor,
             padding: padding ?? const EdgeInsets.symmetric(horizontal: 16),
             shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(25),
+              borderRadius: BorderRadius.circular(
+                isRounded == true ? 25 : 0,
+              ),
+              side: BorderSide(color: borderColor!, width: 1),
             ),
           ),
           child: isExpanded!

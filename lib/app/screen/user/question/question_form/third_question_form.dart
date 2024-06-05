@@ -97,6 +97,12 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               fontWeight: FontWeight.bold,
             ),
           ),
+          Text(
+            word.questionRequired,
+            style: textTheme.displayMedium!.copyWith(
+              color: ColorsPallete.blue80,
+            ),
+          ),
           const SizedBox(
             height: 20,
           ),
