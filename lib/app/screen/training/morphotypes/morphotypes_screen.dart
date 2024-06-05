@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/app/models/training/morphotypes/category_mode
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morhpotypes_trajectories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -76,7 +75,9 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: widget.category.title),
+                CustomAppBar(
+                  title: "${word.morphotypes} ${widget.category.title}",
+                ),
                 Expanded(
                   child: RefreshIndicator(
                     onRefresh: () async {
@@ -116,13 +117,20 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                                     child: Column(
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
-                                        Text(
-                                          morphotype.title,
-                                          textAlign: TextAlign.center,
-                                          overflow: TextOverflow.clip,
-                                          style: textTheme.titleSmall!.copyWith(
-                                            color: Colors.white,
-                                            fontWeight: FontWeight.bold,
+                                        SizedBox(
+                                          width: MediaQuery.of(context)
+                                                  .size
+                                                  .width /
+                                              2,
+                                          child: Text(
+                                            morphotype.title,
+                                            textAlign: TextAlign.center,
+                                            overflow: TextOverflow.clip,
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ),
                                       ],
@@ -131,7 +139,8 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                                   onInsertPressed: () => pushScreenWithNavBar(
                                       context,
                                       MorphotypesTrajectoriesScreen(
-                                          morphotype: morphotype)),
+                                        morphotype: morphotype,
+                                      )),
                                   value: null);
                             });
                       }),

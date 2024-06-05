@@ -88,6 +88,12 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
               fontWeight: FontWeight.bold,
             ),
           ),
+          Text(
+            word.questionRequired,
+            style: textTheme.displayMedium!.copyWith(
+              color: ColorsPallete.blue80,
+            ),
+          ),
           const SizedBox(
             height: 20,
           ),

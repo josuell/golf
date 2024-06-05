@@ -9,6 +9,12 @@ class MorphotypesProvider with ChangeNotifier {
   final MorphotypesService _service = MorphotypesService();
   List<MorphotypeCategoryModel>? categories;
 
+  MorphotypeCategoryModel defaultMorphotypeCategory = MorphotypeCategoryModel(
+    id: 0,
+    title: "Morphotype",
+    imageUrl: "",
+  );
+
   changeLoading(bool onLoading) {
     this.onLoading = onLoading;
     notifyListeners();

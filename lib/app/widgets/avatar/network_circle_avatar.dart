@@ -8,12 +8,14 @@ class NetworkCircleAvatar extends StatefulWidget {
   final String? imageUrl;
   final Color? borderColor;
   final bool? fromUrl;
+  final double? size;
   const NetworkCircleAvatar({
     super.key,
     this.isActivate = false,
     this.imageUrl,
     this.borderColor,
     this.fromUrl = true,
+    this.size = 40,
   });
 
   @override
@@ -29,10 +31,12 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
   @override
   Widget build(BuildContext context) {
     return Container(
-      height: 40,
-      width: 40,
+      height: widget.size ?? 40,
+      width: widget.size ?? 40,
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(200),
+          borderRadius: BorderRadius.circular(
+            (widget.size) ?? 40 * 5,
+          ),
           border: Border.all(
             color: widget.borderColor != null
                 ? widget.borderColor!

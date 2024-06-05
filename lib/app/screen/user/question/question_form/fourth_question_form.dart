@@ -2,6 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
@@ -61,6 +63,7 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
@@ -79,6 +82,12 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
             textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               fontWeight: FontWeight.bold,
+            ),
+          ),
+          Text(
+            word.questionRequired,
+            style: textTheme.displayMedium!.copyWith(
+              color: ColorsPallete.blue80,
             ),
           ),
           const SizedBox(
