@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -17,7 +18,7 @@ import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
-  final SubProgramModel completeProgramNstep;
+  final ProgramPlanModel completeProgramNstep;
 
   const ProgramStepScreen({
     super.key,
@@ -30,208 +31,199 @@ class ProgramStepScreen extends StatefulWidget {
 
 class _ProgramStepScreenState extends State<ProgramStepScreen> {
   bool onError = false;
+  final Map<String, String> headers = {};
 
   @override
   void initState() {
+    initVimeoHeadersAutorization();
     super.initState();
-    print("completeProgramNstep: ${widget.completeProgramNstep.name}");
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      // getStepList();
-    });
   }
 
-  // getStepList() async {
-  //   try {
-  //     var provider = Provider.of<ProgramProvider>(context, listen: false);
-  //     await provider.getStepPlanList(widget.completeProgramNstep);
-  //   } catch (error) {
-  //     setState(() {
-  //       onError = true;
-  //     });
-  //   }
-  // }
+  String formatDuration(int milliseconds) {
+    int totalMinutes = (milliseconds / 60000).round();
+    int totalHours = totalMinutes ~/ 60;
+    if (totalHours > 0) {
+      return '$totalHours h';
+    }
+    return "$totalMinutes min";
+  }
+
+  int calculateTotalDuration(List<StepVideoModel> videos) {
+    int totalDuration = 0;
+    for (var video in videos) {
+      totalDuration += video.duration;
+    }
+    return totalDuration;
+  }
+
+  void initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+  }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+    String formattedDuration = formatDuration(
+        calculateTotalDuration(widget.completeProgramNstep.videos));
 
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
-      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        // print("provider value : ${provider.stepPrograms}");
-        // if (onError) {
-        //   showDialog(
-        //       context: context,
-        //       builder: (_) => MessageDialog(
-        //             text: word.errorOnLoadingPrograms,
-        //             dialogType: DialogType.error,
-        //             primaryButtonText: word.yes,
-        //             primaryButtonColor: ColorsPallete.green60,
-        //             secondaryButtonText: word.no,
-        //             autoCloseOnPrimaryButtonClicked: true,
-        //             autoCloseOnSencondButtonClicked: true,
-        //             primaryButtonAction: () {
-        //               getStepList();
-        //             },
-        //           ));
-        // }
-      });
-      return LoaderWrapper(
-        isLoading: provider.isOnLoading,
-        child: Scaffold(
-          body: SingleChildScrollView(
-            child: Column(
-              children: [
-                SizedBox(
-                  height: 177,
-                  child: Stack(
-                    fit: StackFit.expand,
-                    children: [
-                      const CustomCachedImage(imageUrl: ""),
-                      Positioned.fill(
-                          child: Center(
-                        child: Container(
-                          padding: const EdgeInsets.only(top: 30),
-                          width: MediaQuery.of(context).size.width,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            crossAxisAlignment: CrossAxisAlignment.center,
-                            children: [
-                              const Padding(
-                                padding: EdgeInsets.all(8.0),
-                                child: CustomBackButton(
-                                  isWhite: true,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 10,
-                              ),
-                              Expanded(
-                                child: Center(
-                                  child: Text(
-                                    widget.completeProgramNstep.name,
-                                    style: textTheme.titleSmall!
-                                        .copyWith(color: Colors.white),
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                      ))
-                    ],
-                  ),
-                ),
-                Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.start,
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Text(
-                        "${provider.stepPrograms["description"]}",
-                        overflow: TextOverflow.clip,
-                        style: textTheme.displayMedium!
-                            .copyWith(fontWeight: FontWeight.bold),
-                      ),
-                      const SizedBox(
-                        height: 20,
-                      ),
-                      Container(
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            color: ColorsPallete.blue),
-                        child: Column(
+      return Scaffold(
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 177,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CustomCachedImage(
+                        imageUrl: widget.completeProgramNstep.imageUrl),
+                    Positioned.fill(
+                        child: Center(
+                      child: Container(
+                        padding: const EdgeInsets.only(top: 30),
+                        width: MediaQuery.of(context).size.width,
+                        child: Row(
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          crossAxisAlignment: CrossAxisAlignment.center,
                           children: [
-                            Row(
-                              children: [
-                                const Expanded(
-                                    child: CoachContainer(
-                                  coaches: [],
-                                )),
-                                verticalDivider(),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                Text(
-                                  "Leçons : 5",
-                                  style: textTheme.displayLarge!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                verticalDivider(),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                SvgPicture.asset(
-                                  AppIconAssets.browserIcon,
-                                  height: 15,
-                                  width: 17,
-                                  fit: BoxFit.cover,
-                                ),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                Text(
-                                  "45 mins",
-                                  style: textTheme.displayLarge!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              ],
+                            const Padding(
+                              padding: EdgeInsets.all(8.0),
+                              child: CustomBackButton(
+                                isWhite: true,
+                              ),
                             ),
                             const SizedBox(
-                              height: 8,
+                              width: 10,
                             ),
-                            Row(
-                              crossAxisAlignment: CrossAxisAlignment.end,
-                              children: [
-                                Text(word.realize,
-                                    style: textTheme.displayLarge),
-                                Expanded(
-                                    child: Column(
-                                  mainAxisAlignment: MainAxisAlignment.end,
-                                  children: [
-                                    Text(
-                                      "50%",
-                                      style: textTheme.displayMedium!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: ColorsPallete.orange60,
-                                      ),
-                                    ),
-                                    LinearPercentIndicator(
-                                      lineHeight: 15,
-                                      backgroundColor: Colors.white,
-                                      percent: 0.5,
-                                      barRadius: const Radius.circular(8),
-                                      progressColor: ColorsPallete.orange60,
-                                    )
-                                  ],
-                                )),
-                                Text(word.realize2,
-                                    style: textTheme.displayLarge),
-                              ],
+                            Expanded(
+                              child: Center(
+                                child: Text(
+                                  widget.completeProgramNstep.name,
+                                  style: textTheme.titleSmall!
+                                      .copyWith(color: Colors.white),
+                                ),
+                              ),
                             )
                           ],
                         ),
                       ),
-                      Column(
-                        children: List.generate(
-                            10,
-                            (index) => Container(
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                child: lessonContainer(
-                                    textTheme: textTheme, word: word))),
-                      )
-                    ],
-                  ),
-                )
-              ],
-            ),
+                    ))
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.completeProgramNstep.stepPlanDescription,
+                      overflow: TextOverflow.clip,
+                      style: textTheme.displayMedium!
+                          .copyWith(fontWeight: FontWeight.bold),
+                    ),
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: ColorsPallete.blue),
+                      child: Column(
+                        children: [
+                          Row(
+                            children: [
+                              const Expanded(
+                                  child: CoachContainer(
+                                coaches: [],
+                              )),
+                              verticalDivider(),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                "Leçons : ${widget.completeProgramNstep.videos.length}",
+                                style: textTheme.displayLarge!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              verticalDivider(),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              SvgPicture.asset(
+                                AppIconAssets.browserIcon,
+                                height: 15,
+                                width: 17,
+                                fit: BoxFit.cover,
+                              ),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                formattedDuration,
+                                style: textTheme.displayLarge!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
+                          ),
+                          const SizedBox(
+                            height: 8,
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(word.realize, style: textTheme.displayLarge),
+                              Expanded(
+                                  child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    "50%",
+                                    style: textTheme.displayMedium!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: ColorsPallete.orange60,
+                                    ),
+                                  ),
+                                  LinearPercentIndicator(
+                                    lineHeight: 15,
+                                    backgroundColor: Colors.white,
+                                    percent: 0.5,
+                                    barRadius: const Radius.circular(8),
+                                    progressColor: ColorsPallete.orange60,
+                                  )
+                                ],
+                              )),
+                              Text(word.realize2,
+                                  style: textTheme.displayLarge),
+                            ],
+                          )
+                        ],
+                      ),
+                    ),
+                    Column(
+                      children: List.generate(
+                          widget.completeProgramNstep.videos.length,
+                          (index) => Container(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              child: lessonContainer(
+                                  textTheme: textTheme,
+                                  word: word,
+                                  videoLessonData: widget
+                                      .completeProgramNstep.videos[index]))),
+                    )
+                  ],
+                ),
+              )
+            ],
           ),
         ),
       );
@@ -247,7 +239,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   }
 
   Widget lessonContainer(
-      {required TextTheme textTheme, required AppLocalizations word}) {
+      {required TextTheme textTheme,
+      required AppLocalizations word,
+      required StepVideoModel videoLessonData}) {
     return SizedBox(
       height: 104,
       child: Row(
@@ -257,37 +251,14 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
             height: 104,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: const VideoWidget(
-                defaultImageUrl: "",
-                videoId: "",
+              child: VideoWidget(
+                defaultImageUrl: videoLessonData.thumbnail,
+                videoId: videoLessonData.videoUrl,
                 isLocked: false,
                 canDisplayToFullScreen: true,
                 lockIconSize: 25,
               ),
             ),
-            // child: Stack(
-            //   children: [
-            //     ClipRRect(
-            //       borderRadius: BorderRadius.circular(8),
-            //       child: const CustomCachedImage(
-            //         imageUrl: "",
-            //       ),
-            //     ),
-            //     Positioned.fill(
-            //       child: Visibility(
-            //         visible: true,
-            //         child: Container(
-            //           decoration: BoxDecoration(
-            //               borderRadius: BorderRadius.circular(8),
-            //               color: ColorsPallete.blue80.withOpacity(.6)),
-            //           child: Center(
-            //             child: SvgPicture.asset(AppIconAssets.lockIcon2),
-            //           ),
-            //         ),
-            //       ),
-            //     )
-            //   ],
-            // ),
           ),
           Expanded(
             child: Padding(

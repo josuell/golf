@@ -30,12 +30,14 @@ class SubProgramModel {
   final String description;
   final String imageUrl;
   SubProgramDetails? details;
+  final String? stepPlanDescription;
   List<ProgramPlanModel>? plans;
 
   SubProgramModel({
     required this.id,
     required this.name,
     required this.description,
+    this.stepPlanDescription,
     required this.imageUrl,
   });
 
@@ -106,6 +108,7 @@ class ProgramPlanModel {
   final String name;
   final List<String> improvements;
   final String imageUrl;
+  final String stepPlanDescription;
   final List<StepVideoModel> videos;
 
   ProgramPlanModel({
@@ -113,6 +116,7 @@ class ProgramPlanModel {
     required this.name,
     required this.improvements,
     required this.imageUrl,
+    required this.stepPlanDescription,
     required this.videos,
   });
 
@@ -122,6 +126,7 @@ class ProgramPlanModel {
       name: json["name"],
       improvements: List<String>.from(json["improvements"] as List),
       imageUrl: json["imageUrl"],
+      stepPlanDescription: json["stepPlanDescription"],
       videos: (json["videos"] as List)
           .map((e) => StepVideoModel.fromJson(e))
           .toList(),
@@ -144,26 +149,29 @@ class ProgramPlanModel {
 
 class StepVideoModel {
   final int id;
+  final String uuid;
   final String title;
+  final String videoUrl;
+  final String thumbnail;
   final int duration;
   final bool isViewed;
   final bool isCompleted;
-  final String videoUrl;
-  final String thumbnail;
 
   StepVideoModel({
     required this.id,
+    required this.uuid,
     required this.title,
+    required this.videoUrl,
+    required this.thumbnail,
     required this.duration,
     required this.isViewed,
     required this.isCompleted,
-    required this.videoUrl,
-    required this.thumbnail,
   });
 
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {
     return StepVideoModel(
       id: json["id"] ?? 0,
+      uuid: json["uuid"] ?? "",
       title: json["title"] ?? "",
       duration: json["duration"] ?? 0,
       isViewed: json["isViewed"] ?? false,

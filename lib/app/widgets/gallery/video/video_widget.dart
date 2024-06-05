@@ -16,6 +16,7 @@ class VideoWidget extends StatefulWidget {
   final double? lockIconSize;
   final double? height;
   final String defaultImageUrl;
+  
   const VideoWidget({
     super.key,
     required this.videoId,
