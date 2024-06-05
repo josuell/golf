@@ -148,6 +148,8 @@ class StepVideoModel {
   final int duration;
   final bool isViewed;
   final bool isCompleted;
+  final String videoUrl;
+  final String thumbnail;
 
   StepVideoModel({
     required this.id,
@@ -155,15 +157,19 @@ class StepVideoModel {
     required this.duration,
     required this.isViewed,
     required this.isCompleted,
+    required this.videoUrl,
+    required this.thumbnail,
   });
 
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {
     return StepVideoModel(
-      id: json["id"],
-      title: json["title"],
-      duration: json["duration"],
-      isViewed: json["isViewed"],
-      isCompleted: json["isCompleted"],
+      id: json["id"] ?? 0,
+      title: json["title"] ?? "",
+      duration: json["duration"] ?? 0,
+      isViewed: json["isViewed"] ?? false,
+      isCompleted: json["isCompleted"] ?? false,
+      videoUrl: json["videoUrl"] ?? "",
+      thumbnail: json["thumbnail"] ?? "",
     );
   }
 }
