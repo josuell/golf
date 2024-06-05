@@ -188,6 +188,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                             return Future.value(value.videos ?? []);
                           },
                           title: value.title,
+                          addPrefix: false,
                         ));
                   },
                   appBarTitle: AppLocalizations.of(context)!.freeVideo,
@@ -232,6 +233,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                             return Future.value(value.videos ?? []);
                           },
                           title: value.title,
+                          addPrefix: true,
                         ));
                   },
                   appBarTitle: AppLocalizations.of(context)!.videoPerPro,
@@ -578,12 +580,40 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         return Future.value(categoryVideo.videos ?? []);
                       },
                       title: categoryVideo.title,
+                      addPrefix: false,
                     ));
               },
               imageUrl: categoryVideo.imageUrl,
               title: categoryVideo.title,
               showBadge: true,
               index: index + 1,
+              tag: Padding(
+                padding: const EdgeInsets.only(
+                  top: 9,
+                  right: 14,
+                ),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(5),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(14),
+                        color: ColorsPallete.orange90,
+                      ),
+                      child: Text(
+                        "Free",
+                        style:
+                            Theme.of(context).textTheme.displayMedium!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: Colors.white,
+                                ),
+                      ),
+                    )
+                  ],
+                ),
+              ),
             );
           },
         );
@@ -617,38 +647,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         return Future.value(categoryVideo.videos ?? []);
                       },
                       title: categoryVideo.title,
+                      addPrefix: true,
                     ));
               },
               imageUrl: categoryVideo.imageUrl,
               title: categoryVideo.title,
               showBadge: false,
               index: index + 1,
-              tag: Padding(
-                padding: const EdgeInsets.only(
-                  top: 9,
-                  right: 14,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(2),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        color: ColorsPallete.orange90,
-                      ),
-                      child: Text(
-                        "Free",
-                        style:
-                            Theme.of(context).textTheme.displayMedium!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: Colors.white,
-                                ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
             );
           },
         );
