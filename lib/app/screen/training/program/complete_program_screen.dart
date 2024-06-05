@@ -47,7 +47,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
 
   bool onError = false;
   fetchPlan({bool refetchOnNull = false}) async {
-    onError = false;
+    setState(() {
+      onError = false;
+    });
     try {
       var provider = Provider.of<ProgramProvider>(context, listen: false);
       if (widget.programModel.plans == null || refetchOnNull == true) {
