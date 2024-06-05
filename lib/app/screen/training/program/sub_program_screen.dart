@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';

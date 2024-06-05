@@ -23,4 +23,25 @@ class SubProgramModel {
         imageUrl: json["imageUrl"],
         description: json["description"]);
   }
+
+  int programDuration() {
+    int sum = 0;
+    if (plans != null) {
+      for (var plan in plans!) {
+        sum += plan.planDuration();
+      }
+    }
+    return sum;
+  }
+
+  double percentCompleted() {
+    double percent = 0;
+    if (plans != null) {
+      for (var plan in plans!) {
+        percent = plan.stepCompletedInPercent();
+      }
+    }
+
+    return percent / (plans?.length ?? 1);
+  }
 }
