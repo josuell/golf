@@ -4,17 +4,31 @@ import 'package:inside_golf_mobile/app/models/training/videos/video_category_mod
 
 class VideosProvider with ChangeNotifier {
   final VideosService _service = VideosService();
-  bool onLoading = false;
-  Map<CategoryType, List<VideoCategoryModel>> categoriesByType = {};
-  changeLoading(bool onLoading) {
-    this.onLoading = onLoading;
+  bool isLoading = false;
+  List<VideoCategoryModel> proVideoList = [];
+  List<VideoCategoryModel> freeVideoList = [];
+  List<VideoCategoryModel> otherVideoList = [];
+
+  List<VideoCategoryModel> globalCategoryList = [];
+
+  changeLoading(bool isLoading) {
+    this.isLoading = isLoading;
     notifyListeners();
   }
 
   Future<void> getCategories(CategoryType category) async {
     try {
       changeLoading(true);
-      categoriesByType[category] = await _service.getCategories(category);
+      List<VideoCategoryModel> list = await _service.getCategories(category);
+      globalCategoryList.clear();
+      globalCategoryList = list;
+      if (category == CategoryType.pro) {
+        proVideoList = list;
+      } else if (category == CategoryType.free) {
+        freeVideoList = list;
+      } else {
+        otherVideoList = list;
+      }
     } catch (error) {
       throw Exception(error);
     } finally {
@@ -34,18 +48,5 @@ class VideosProvider with ChangeNotifier {
     } finally {
       changeLoading(false);
     }
-  }
-
-  bool isNull(CategoryType category) {
-    var checkIf = categoriesByType.containsKey(category);
-    return !checkIf;
-  }
-
-  List<VideoCategoryModel> getCategoriesByKey(CategoryType type) {
-    var checkif = isNull(type);
-    if (checkif) {
-      return [];
-    }
-    return categoriesByType[type]!;
   }
 }
