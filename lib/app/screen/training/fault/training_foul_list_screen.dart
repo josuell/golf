@@ -100,23 +100,29 @@ class _TrainingFoulListScreenState extends State<TrainingFoulListScreen> {
   }
 
   foulWidget() {
-    return Column(
-      children: [
-        const NetworkCircleAvatar(
-          size: 114,
-          borderColor: Colors.transparent,
-          imageUrl: "",
+    return GestureDetector(
+      onTap: () {},
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          children: [
+            const NetworkCircleAvatar(
+              size: 114,
+              borderColor: Colors.transparent,
+              imageUrl: "",
+            ),
+            const SizedBox(
+              height: 7,
+            ),
+            Text(
+              "Position",
+              style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                    fontSize: 14,
+                  ),
+            )
+          ],
         ),
-        const SizedBox(
-          height: 7,
-        ),
-        Text(
-          "Position",
-          style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                fontSize: 14,
-              ),
-        )
-      ],
+      ),
     );
   }
 }
