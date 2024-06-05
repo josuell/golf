@@ -9,6 +9,7 @@ class ProgramProvider with ChangeNotifier {
   bool hasError = false;
   String errorMessage = "";
   List<ProgramModel> programs = [];
+  Map<String, dynamic> stepPrograms = {};
   ProgramModel defaultProgram = ProgramModel(
     id: 0,
     name: "Program",
@@ -73,6 +74,19 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(true);
       subProgramModel.plans =
           await _service.getCompletePlan(programId: subProgramModel.id);
+    } catch (error) {
+      setErrorValue(hasError: true);
+      throw Exception(error);
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getStepPlanList(int programId) async {
+    try {
+      changeLoading(true);
+      stepPrograms = await _service.getStepProgramList(programId: programId);
+      print("stepPrograms $stepPrograms");
     } catch (error) {
       setErrorValue(hasError: true);
       throw Exception(error);

@@ -41,6 +41,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
   @override
   void initState() {
     super.initState();
+
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchPlan();
     });
@@ -369,7 +370,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
       required ProgramPlanModel plan}) {
     return GestureDetector(
       onTap: () {
-        pushScreenWithNavBar(context, const ProgramStepScreen());
+        pushScreenWithNavBar(context,
+            ProgramStepScreen(completeProgramNstep: widget.programModel.id));
       },
       child: SizedBox(
         height: 120,

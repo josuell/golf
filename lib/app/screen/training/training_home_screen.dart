@@ -222,6 +222,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         title: trainingLayout[index].title,
                         isBackgroundDark: index.isEven,
                         gallery: trainingLayout[index].gallery,
+                        onButtonPressed: trainingLayout[index].onButtonPressed,
                         cardContent: buildWidgetLayout(
                           trainingLayout[index].layoutIndex!,
                           index.isEven,

@@ -1,182 +1,243 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
+import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
-  const ProgramStepScreen({super.key});
+  final dynamic completeProgramNstep;
+
+  const ProgramStepScreen({
+    super.key,
+    required this.completeProgramNstep,
+  });
 
   @override
   State<ProgramStepScreen> createState() => _ProgramStepScreenState();
 }
 
 class _ProgramStepScreenState extends State<ProgramStepScreen> {
+  bool onError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      getStepList();
+    });
+  }
+
+  getStepList() async {
+    try {
+      var provider = Provider.of<ProgramProvider>(context, listen: false);
+      await provider.getStepPlanList(widget.completeProgramNstep);
+    } catch (error) {
+      setState(() {
+        onError = true;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
+    
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Expanded(
-        child: SingleChildScrollView(
-      child: Column(
-        children: [
-          SizedBox(
-            height: 177,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const CustomCachedImage(imageUrl: ""),
-                Positioned.fill(
-                    child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.only(top: 30),
-                    width: MediaQuery.of(context).size.width,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: CustomBackButton(
-                            isWhite: true,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              "Plan étape 1",
-                              style: textTheme.titleSmall!
-                                  .copyWith(color: Colors.white),
-                            ),
-                          ),
-                        )
-                      ],
-                    ),
-                  ),
-                ))
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
+
+    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        // print("provider value : ${provider.stepPrograms}");
+        // if (onError) {
+        //   showDialog(
+        //       context: context,
+        //       builder: (_) => MessageDialog(
+        //             text: word.errorOnLoadingPrograms,
+        //             dialogType: DialogType.error,
+        //             primaryButtonText: word.yes,
+        //             primaryButtonColor: ColorsPallete.green60,
+        //             secondaryButtonText: word.no,
+        //             autoCloseOnPrimaryButtonClicked: true,
+        //             autoCloseOnSencondButtonClicked: true,
+        //             primaryButtonAction: () {
+        //               getStepList();
+        //             },
+        //           ));
+        // }
+      });
+      return LoaderWrapper(
+        isLoading: provider.isOnLoading,
+        child: Scaffold(
+          body: SingleChildScrollView(
             child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
               children: [
-                Text(
-                  "Comment jouer 90 coups en 6 semaines d’entrainements ! ",
-                  overflow: TextOverflow.clip,
-                  style: textTheme.displayMedium!
-                      .copyWith(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: ColorsPallete.blue),
-                  child: Column(
+                SizedBox(
+                  height: 177,
+                  child: Stack(
+                    fit: StackFit.expand,
                     children: [
-                      Row(
-                        children: [
-                          const Expanded(
-                              child: CoachContainer(
-                            coaches: [],
-                          )),
-                          verticalDivider(),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Text(
-                            "Leçons : 5",
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          verticalDivider(),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          SvgPicture.asset(
-                            AppIconAssets.browserIcon,
-                            height: 15,
-                            width: 17,
-                            fit: BoxFit.cover,
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Text(
-                            "45 mins",
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 8,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(word.realize, style: textTheme.displayLarge),
-                          Expanded(
-                              child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
+                      const CustomCachedImage(imageUrl: ""),
+                      Positioned.fill(
+                          child: Center(
+                        child: Container(
+                          padding: const EdgeInsets.only(top: 30),
+                          width: MediaQuery.of(context).size.width,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                            crossAxisAlignment: CrossAxisAlignment.center,
                             children: [
-                              Text(
-                                "50%",
-                                style: textTheme.displayMedium!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: ColorsPallete.orange60,
+                              const Padding(
+                                padding: EdgeInsets.all(8.0),
+                                child: CustomBackButton(
+                                  isWhite: true,
                                 ),
                               ),
-                              LinearPercentIndicator(
-                                lineHeight: 15,
-                                backgroundColor: Colors.white,
-                                percent: 0.5,
-                                barRadius: const Radius.circular(8),
-                                progressColor: ColorsPallete.orange60,
+                              const SizedBox(
+                                width: 10,
+                              ),
+                              Expanded(
+                                child: Center(
+                                  child: Text(
+                                    "Plan étape 1",
+                                    style: textTheme.titleSmall!
+                                        .copyWith(color: Colors.white),
+                                  ),
+                                ),
                               )
                             ],
-                          )),
-                          Text(word.realize2, style: textTheme.displayLarge),
-                        ],
-                      )
+                          ),
+                        ),
+                      ))
                     ],
                   ),
                 ),
-                Column(
-                  children: List.generate(
-                      10,
-                      (index) => Container(
-                          margin: const EdgeInsets.symmetric(vertical: 8),
-                          child: lessonContainer(
-                              textTheme: textTheme, word: word))),
+                Padding(
+                  padding: const EdgeInsets.all(16),
+                  child: Column(
+                    mainAxisAlignment: MainAxisAlignment.start,
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Text(
+                        "${provider.stepPrograms["description"]}",
+                        overflow: TextOverflow.clip,
+                        style: textTheme.displayMedium!
+                            .copyWith(fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(
+                        height: 20,
+                      ),
+                      Container(
+                        padding: const EdgeInsets.all(8),
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(16),
+                            color: ColorsPallete.blue),
+                        child: Column(
+                          children: [
+                            Row(
+                              children: [
+                                const Expanded(
+                                    child: CoachContainer(
+                                  coaches: [],
+                                )),
+                                verticalDivider(),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Text(
+                                  "Leçons : ${(provider.stepPrograms["videos"] as List).length}",
+                                  style: textTheme.displayLarge!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                verticalDivider(),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                SvgPicture.asset(
+                                  AppIconAssets.browserIcon,
+                                  height: 15,
+                                  width: 17,
+                                  fit: BoxFit.cover,
+                                ),
+                                const SizedBox(
+                                  width: 8,
+                                ),
+                                Text(
+                                  "45 mins",
+                                  style: textTheme.displayLarge!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 8,
+                            ),
+                            Row(
+                              crossAxisAlignment: CrossAxisAlignment.end,
+                              children: [
+                                Text(word.realize,
+                                    style: textTheme.displayLarge),
+                                Expanded(
+                                    child: Column(
+                                  mainAxisAlignment: MainAxisAlignment.end,
+                                  children: [
+                                    Text(
+                                      "50%",
+                                      style: textTheme.displayMedium!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: ColorsPallete.orange60,
+                                      ),
+                                    ),
+                                    LinearPercentIndicator(
+                                      lineHeight: 15,
+                                      backgroundColor: Colors.white,
+                                      percent: 0.5,
+                                      barRadius: const Radius.circular(8),
+                                      progressColor: ColorsPallete.orange60,
+                                    )
+                                  ],
+                                )),
+                                Text(word.realize2,
+                                    style: textTheme.displayLarge),
+                              ],
+                            )
+                          ],
+                        ),
+                      ),
+                      Column(
+                        children: List.generate(
+                            10,
+                            (index) => Container(
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                                child: lessonContainer(
+                                    textTheme: textTheme, word: word))),
+                      )
+                    ],
+                  ),
                 )
               ],
             ),
-          )
-        ],
-      ),
-    ));
+          ),
+        ),
+      );
+    });
   }
 
   Widget verticalDivider() {
@@ -198,10 +259,10 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
             height: 104,
             child: ClipRRect(
               borderRadius: BorderRadius.circular(16),
-              child: VideoWidget(
+              child: const VideoWidget(
                 defaultImageUrl: "",
                 videoId: "",
-                isLocked: true,
+                isLocked: false,
                 canDisplayToFullScreen: true,
                 lockIconSize: 25,
               ),
