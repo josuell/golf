@@ -19,10 +19,12 @@ import 'package:provider/provider.dart';
 class ListVideosScreen extends StatefulWidget {
   final Future<List<VideoModel>> Function(bool isRefetch) onRefresh;
   final String title;
+  final bool addPrefix;
   const ListVideosScreen({
     super.key,
     required this.onRefresh,
     required this.title,
+    required this.addPrefix,
   });
 
   @override
@@ -84,7 +86,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: "${word.video} ${widget.title}",
+                  title: widget.addPrefix
+                      ? "${word.video} ${widget.title}"
+                      : widget.title,
                 ),
                 Expanded(
                   child: Padding(
@@ -154,6 +158,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                             defaultImageUrl: video.thumbnail,
                                             canDisplayToFullScreen: true,
                                             isLocked: false,
+                                            videoUuid: video.uuid,
                                           ),
                                         ),
                                       ),
@@ -175,7 +180,12 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               ),
                                             ),
                                           ),
+                                          const SizedBox(
+                                            width: 16,
+                                          ),
                                           Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.end,
                                             children: [
                                               SvgPicture.asset(
                                                 AppIconAssets.browserIcon,
@@ -186,13 +196,29 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               const SizedBox(
                                                 width: 8,
                                               ),
-                                              Text(
-                                                "${FormatStringUtils.formatDuration(video.duration)} min",
-                                                style: textTheme.displayLarge!
-                                                    .copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
+                                              RichText(
+                                                  text: TextSpan(
+                                                      text:
+                                                          "${FormatStringUtils.formatDuration(video.duration)}",
+                                                      style: textTheme
+                                                          .titleSmall!
+                                                          .copyWith(
+                                                        fontSize: 14,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                      children: [
+                                                    TextSpan(
+                                                      text: "\tmin",
+                                                      style: textTheme
+                                                          .titleSmall!
+                                                          .copyWith(
+                                                        fontSize: 10,
+                                                        fontWeight:
+                                                            FontWeight.w500,
+                                                      ),
+                                                    )
+                                                  ]))
                                             ],
                                           )
                                         ],
@@ -229,8 +255,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                             .width /
                                                         25),
                                             onPressed: () {},
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 4),
+                                            padding: EdgeInsets.zero,
                                             fontWeight: FontWeight.normal,
                                           ),
                                           IconTextButton(
@@ -242,8 +267,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               AppIconAssets.starIcon,
                                               fit: BoxFit.cover,
                                             ),
-                                            padding: const EdgeInsets.symmetric(
-                                                horizontal: 4),
+                                            padding: EdgeInsets.zero,
                                             isUpperCase: false,
                                             isExpanded: false,
                                             textAlign: TextAlign.start,

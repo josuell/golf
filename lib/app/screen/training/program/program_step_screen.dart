@@ -5,6 +5,8 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
@@ -266,24 +268,39 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
             width: 104,
             height: 104,
             child: ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: videoLessonData.videoUrl.isNotEmpty
-                    ? VideoWidget(
-                        defaultImageUrl: videoLessonData.thumbnail,
-                        videoId: videoLessonData.videoUrl,
-                        isLocked: false,
-                        canDisplayToFullScreen: true,
-                        lockIconSize: 25,
-                      )
-                    : null
-                // VideoWidget(
-                //   defaultImageUrl: videoLessonData.thumbnail,
-                //   videoId: videoLessonData.videoUrl,
-                //   isLocked: false,
-                //   canDisplayToFullScreen: true,
-                //   lockIconSize: 25,
-                // ),
-                ),
+              borderRadius: BorderRadius.circular(16),
+              child: VideoWidget(
+                defaultImageUrl: "",
+                videoUuid: "",
+                videoId: "",
+                isLocked: true,
+                canDisplayToFullScreen: true,
+                lockIconSize: 25,
+              ),
+            ),
+            // child: Stack(
+            //   children: [
+            //     ClipRRect(
+            //       borderRadius: BorderRadius.circular(8),
+            //       child: const CustomCachedImage(
+            //         imageUrl: "",
+            //       ),
+            //     ),
+            //     Positioned.fill(
+            //       child: Visibility(
+            //         visible: true,
+            //         child: Container(
+            //           decoration: BoxDecoration(
+            //               borderRadius: BorderRadius.circular(8),
+            //               color: ColorsPallete.blue80.withOpacity(.6)),
+            //           child: Center(
+            //             child: SvgPicture.asset(AppIconAssets.lockIcon2),
+            //           ),
+            //         ),
+            //       ),
+            //     )
+            //   ],
+            // ),
           ),
           Expanded(
             child: Padding(

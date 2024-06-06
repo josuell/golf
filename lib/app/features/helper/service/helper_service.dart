@@ -10,7 +10,7 @@ class UtilsService {
     try {
       Dio dio = await _client.dio();
       final method = await dio
-          .get(UtilsEndPoint.shareLink)
+          .get(HelperEndPoint.shareLink)
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return method.data["url"] ?? "";
     } on DioException catch (error) {
@@ -22,7 +22,7 @@ class UtilsService {
     try {
       Dio dio = await _client.dio();
       final response = await dio
-          .get(UtilsEndPoint.onBoarding)
+          .get(HelperEndPoint.onBoarding)
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return HomePageParameter.fromJson(response.data);
     } on DioException catch (error) {
@@ -41,5 +41,13 @@ class UtilsService {
     } catch (e) {
       throw Exception(e);
     }
+  }
+
+  Future<void> viewVideo({required String videoUuid}) async {
+    await _client.dio().then(
+          (value) => value.patch(
+            HelperEndPoint.viewedVideo(videoUuid),
+          ),
+        );
   }
 }

@@ -106,6 +106,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                           videoId: widget.trajectory.details?.videoUrl ?? "",
                           defaultImageUrl:
                               widget.trajectory.details?.thumbnail ?? "",
+                          videoUuid: widget.trajectory.details?.uuid ?? "",
                         ),
                         Container(
                           color: ColorsPallete.blue80,
@@ -155,8 +156,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       width: 10,
                                       height: 10,
                                     ),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 5),
+                                    padding: EdgeInsets.zero,
                                     isUpperCase: false,
                                     isExpanded: false,
                                     textAlign: TextAlign.end,

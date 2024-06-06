@@ -6,8 +6,13 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class SearchTextField extends StatefulWidget {
   final String hintText;
+  final TextEditingController? controller;
 
-  const SearchTextField({super.key, required this.hintText});
+  const SearchTextField({
+    super.key,
+    required this.hintText,
+    this.controller,
+  });
 
   @override
   State<SearchTextField> createState() => _SearchTextFieldState();
@@ -16,30 +21,56 @@ class SearchTextField extends StatefulWidget {
 class _SearchTextFieldState extends State<SearchTextField> {
   @override
   Widget build(BuildContext context) {
-    // TextTheme textTheme = Theme.of(context).textTheme;
-    BorderRadius borderRadius = BorderRadius.circular(26.0);
-    BorderSide borderSide = const BorderSide(
-      color: ColorsPallete.grey10,
-    );
-    OutlineInputBorder outlineInputBorder =
-        OutlineInputBorder(borderRadius: borderRadius, borderSide: borderSide);
+    bool isFocused = false;
 
-    return TextField(
-        decoration: InputDecoration(
-      filled: true,
-      fillColor: ColorsPallete.white,
-      contentPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 16),
-      hintText: widget.hintText,
-      hintStyle: const TextStyle(
-        color: ColorsPallete.blue80,
-        fontSize: 12.8,
+    return Container(
+      width: double.maxFinite,
+      height: 50,
+      decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(
+            color:
+                isFocused == true ? ColorsPallete.blue80 : ColorsPallete.grey10,
+            width: 1,
+          )),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 18,
       ),
-      enabledBorder: outlineInputBorder,
-      focusedBorder: outlineInputBorder,
-      prefixIcon: Padding(
-        padding: const EdgeInsets.only(left: 16, right: 2),
-        child: SvgPicture.asset(AppIconAssets.searchIcon),
+      child: Row(
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: [
+          SvgPicture.asset(
+            AppIconAssets.searchIcon,
+            width: 24,
+            height: 24,
+            fit: BoxFit.cover,
+          ),
+          const SizedBox(
+            width: 2,
+          ),
+          Expanded(
+            child: TextFormField(
+              controller: widget.controller,
+              onTap: () {
+                setState(() {
+                  isFocused = true;
+                });
+              },
+              decoration: InputDecoration(
+                border: InputBorder.none,
+                errorBorder: InputBorder.none,
+                hintText: widget.hintText,
+                hintStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      color: ColorsPallete.blue80,
+                    ),
+                labelStyle: Theme.of(context).textTheme.displayMedium!.copyWith(
+                      color: ColorsPallete.blue80,
+                    ),
+              ),
+            ),
+          )
+        ],
       ),
-    ));
+    );
   }
 }

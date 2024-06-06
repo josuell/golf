@@ -45,7 +45,7 @@ class _ProfilTabState extends State<ProfilTab> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<ProfilProvider, UtilsProvider>(
+    return Consumer2<ProfilProvider, HelperProvider>(
         builder: (context, profilProvider, utilsProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onEditError) {

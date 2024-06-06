@@ -25,7 +25,7 @@ class ShareWithFriendsButton extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         try {
-          var link = await Provider.of<UtilsProvider>(context, listen: false)
+          var link = await Provider.of<HelperProvider>(context, listen: false)
               .shareLink();
           await Share.share(link);
         } catch (error) {

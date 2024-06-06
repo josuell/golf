@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/issue_details_model.dart';
 
 class IssueModel {
   final int id;

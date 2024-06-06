@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_service.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 
 class ProgramProvider with ChangeNotifier {
   final ProgramService _service = ProgramService();
