@@ -125,6 +125,8 @@ class _TrainingFoulListScreenState extends State<TrainingFoulListScreen> {
                                 provider.foulGeneralParameter?.videoUrl ?? "",
                             defaultImageUrl:
                                 provider.foulGeneralParameter?.thumbnail ?? "",
+                            videoUuid:
+                                provider.foulGeneralParameter?.uuid ?? "",
                           ),
                           const SizedBox(
                             height: 24,

@@ -158,6 +158,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                             defaultImageUrl: video.thumbnail,
                                             canDisplayToFullScreen: true,
                                             isLocked: false,
+                                            videoUuid: video.uuid,
                                           ),
                                         ),
                                       ),

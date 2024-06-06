@@ -5,6 +5,7 @@ class FoulGeneralParameterModel {
   final String videoUrl;
   final String thumbnail;
   final String description;
+  final String uuid;
   List<SectionFoulModel>? sections;
 
   FoulGeneralParameterModel({
@@ -12,6 +13,7 @@ class FoulGeneralParameterModel {
     required this.videoUrl,
     required this.thumbnail,
     required this.description,
+    required this.uuid,
   });
 
   factory FoulGeneralParameterModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class FoulGeneralParameterModel {
       videoUrl: json["videoUrl"] ?? "",
       thumbnail: json["thumbnail"] ?? "",
       description: json["description"] ?? "",
+      uuid: json["uuid"] ?? "",
     );
   }
 }

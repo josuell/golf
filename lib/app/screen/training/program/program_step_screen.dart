@@ -200,6 +200,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
               borderRadius: BorderRadius.circular(16),
               child: VideoWidget(
                 defaultImageUrl: "",
+                videoUuid: "",
                 videoId: "",
                 isLocked: true,
                 canDisplayToFullScreen: true,

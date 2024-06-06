@@ -4,6 +4,7 @@ class StepVideoModel {
   final int duration;
   final bool isViewed;
   final bool isCompleted;
+  final String uuid;
 
   StepVideoModel({
     required this.id,
@@ -11,6 +12,7 @@ class StepVideoModel {
     required this.duration,
     required this.isViewed,
     required this.isCompleted,
+    required this.uuid,
   });
 
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class StepVideoModel {
       duration: json["duration"],
       isViewed: json["isViewed"],
       isCompleted: json["isCompleted"],
+      uuid: json["uuid"],
     );
   }
 }

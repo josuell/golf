@@ -9,6 +9,7 @@ import 'package:pod_player/pod_player.dart';
 
 class VideoWidget extends StatefulWidget {
   final String videoId;
+  final String videoUuid;
   final bool? canDisplayToFullScreen;
   final bool? isLocked;
   final double? playIconSize;
@@ -26,6 +27,7 @@ class VideoWidget extends StatefulWidget {
     required this.defaultImageUrl,
     this.canDisplayToFullScreen = false,
     this.height,
+    required this.videoUuid,
   });
 
   @override

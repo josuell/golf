@@ -112,6 +112,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       defaultImageUrl: widget.subProgram.details
                                               ?.video.thumbnail ??
                                           "",
+                                      videoUuid: widget
+                                              .subProgram.details?.video.uuid ??
+                                          "",
                                     ),
                                     Positioned(
                                         top: 0,
