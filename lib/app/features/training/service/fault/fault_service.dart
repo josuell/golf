@@ -1,15 +1,15 @@
 import 'package:dio/dio.dart';
-import 'package:inside_golf_mobile/app/features/training/service/foul/foul_endpoint.dart';
+import 'package:inside_golf_mobile/app/features/training/service/fault/fault_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/faults_general_parameter_model.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
-class FoulService {
+class FaultService {
   final DioClient _api = DioClient();
 
   Future<FaultGeneralParameterModel> getTrainingFaults() async {
     Response response = await _api.dio().then(
-          (value) => value.get(FoulEndpoint.list),
+          (value) => value.get(FaultEndpoint.list),
         );
     FaultGeneralParameterModel? generalParameterModel;
     List<SectionFaultModel> sections = [];
