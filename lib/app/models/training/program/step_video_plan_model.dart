@@ -17,12 +17,12 @@ class StepVideoModel {
 
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {
     return StepVideoModel(
-      id: json["id"],
-      title: json["title"],
-      duration: json["duration"],
-      isViewed: json["isViewed"],
-      isCompleted: json["isCompleted"],
-      uuid: json["uuid"],
+      id: json["id"] ?? 0,
+      title: json["title"] ?? "",
+      duration: json["duration"] ?? 0,
+      isViewed: json["isViewed"] ?? false,
+      isCompleted: json["isCompleted"] ?? false,
+      uuid: json["uuid"] ?? "",
     );
   }
 }
