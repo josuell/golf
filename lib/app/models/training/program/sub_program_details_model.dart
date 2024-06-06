@@ -1,5 +1,5 @@
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
-import 'package:inside_golf_mobile/app/models/utils/video_model.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 
 class SubProgramDetails {
   final String objectif;

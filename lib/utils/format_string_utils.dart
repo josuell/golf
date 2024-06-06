@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class FormatStringUtils {
   static Map<String, String> formatFullName(String? fullName) {
     List<String> nameParts = fullName!.split(" ");
@@ -23,5 +25,13 @@ class FormatStringUtils {
     final secondsFormat = seconds.toString().padLeft(2, '0');
 
     return "$minutesFormat:$secondsFormat";
+  }
+
+  static String formatToEuro(double amount) {
+    final NumberFormat euroFormat = NumberFormat.currency(
+      locale: 'fr_FR',
+      symbol: '€',
+    );
+    return euroFormat.format(amount);
   }
 }
