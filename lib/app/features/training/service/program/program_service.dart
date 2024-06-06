@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 class ProgramService {

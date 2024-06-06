@@ -155,8 +155,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       width: 10,
                                       height: 10,
                                     ),
-                                    padding: const EdgeInsets.symmetric(
-                                        horizontal: 5),
+                                    padding: EdgeInsets.zero,
                                     isUpperCase: false,
                                     isExpanded: false,
                                     textAlign: TextAlign.end,

@@ -87,6 +87,12 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               fontWeight: FontWeight.bold,
             ),
           ),
+          Text(
+            word.questionRequired,
+            style: textTheme.displayMedium!.copyWith(
+              color: ColorsPallete.blue80,
+            ),
+          ),
           const SizedBox(
             height: 20,
           ),
@@ -96,15 +102,6 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               color: ColorsPallete.green50,
               fontWeight: FontWeight.bold,
             ),
-          ),
-          Text(
-            word.questionRequired,
-            style: textTheme.displayMedium!.copyWith(
-              color: ColorsPallete.blue80,
-            ),
-          ),
-          const SizedBox(
-            height: 20,
           ),
           ListView.builder(
             shrinkWrap: true,
