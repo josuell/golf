@@ -3,7 +3,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solution_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -100,6 +101,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                             defaultImageUrl:
                                 widget.issue.details?.thumbnail ?? "",
                             canDisplayToFullScreen: false,
+                            videoUuid: widget.issue.details?.uuid ?? "",
                           ),
                           Padding(
                             padding: const EdgeInsets.all(16),
@@ -181,6 +183,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                             solution.videoUrl),
                         defaultImageUrl: solution.thumbnail,
                         canDisplayToFullScreen: true,
+                        videoUuid: solution.uuid,
                       ),
                     )),
               ),

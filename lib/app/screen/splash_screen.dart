@@ -36,8 +36,8 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   Future<void> loadAsync() async {
-    UtilsProvider utilsProvider =
-        Provider.of<UtilsProvider>(context, listen: false);
+    HelperProvider utilsProvider =
+        Provider.of<HelperProvider>(context, listen: false);
 
     AuthProvider authProvider =
         Provider.of<AuthProvider>(context, listen: false);

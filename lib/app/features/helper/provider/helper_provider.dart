@@ -9,13 +9,14 @@ import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
-class UtilsProvider with ChangeNotifier {
+class HelperProvider with ChangeNotifier {
   final UtilsService _service = UtilsService();
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
   PersistentTabController? controller;
   TabController? tabController;
+  bool hasError = false;
   HomePageParameter onBoardingParameter = HomePageParameter(
     description: [],
     imageUrl: "",
@@ -26,6 +27,11 @@ class UtilsProvider with ChangeNotifier {
 
   onLoading(bool loading) {
     isLoading = loading;
+    notifyListeners();
+  }
+
+  setError(bool error) {
+    hasError = error;
     notifyListeners();
   }
 
@@ -133,6 +139,16 @@ class UtilsProvider with ChangeNotifier {
         );
         throw Exception(e);
       }
+    }
+  }
+
+  Future<void> viewedVideo({required videoUuid}) async {
+    try {
+      await _service.viewVideo(
+        videoUuid: videoUuid,
+      );
+    } catch (error) {
+      setError(false);
     }
   }
 

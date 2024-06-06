@@ -3,12 +3,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:pod_player/pod_player.dart';
+import 'package:provider/provider.dart';
 
 class VideoWidget extends StatefulWidget {
   final String videoId;
+  final String videoUuid;
   final bool? canDisplayToFullScreen;
   final bool? isLocked;
   final double? playIconSize;
@@ -16,6 +19,7 @@ class VideoWidget extends StatefulWidget {
   final double? lockIconSize;
   final double? height;
   final String defaultImageUrl;
+  
   const VideoWidget({
     super.key,
     required this.videoId,
@@ -26,6 +30,7 @@ class VideoWidget extends StatefulWidget {
     required this.defaultImageUrl,
     this.canDisplayToFullScreen = false,
     this.height,
+    required this.videoUuid,
   });
 
   @override
@@ -99,6 +104,18 @@ class _VideoWidgetState extends State<VideoWidget> {
         videoQualityPriority: [1080, 720, 480, 360],
       ),
     )..initialise();
+
+    controller.addListener(
+      () {
+        var duration = controller.currentVideoPosition.inSeconds;
+        if (duration >= 6) {
+          Provider.of<HelperProvider>(context, listen: false).viewedVideo(
+            videoUuid: widget.videoUuid,
+          );
+          print(widget.videoUuid);
+        }
+      },
+    );
     return PodVideoPlayer(
       controller: controller,
       matchVideoAspectRatioToFrame: false,

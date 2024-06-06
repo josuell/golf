@@ -8,6 +8,7 @@ class MorphotypeDetails {
   final List<MorphoTypeMetaDataModel> metadata;
   final String professionalName;
   final String professionalImageUrl;
+  final String uuid;
   factory MorphotypeDetails.fromJson(Map<String, dynamic> json) {
     return MorphotypeDetails(
       id: json["id"] ?? 0,
@@ -17,6 +18,7 @@ class MorphotypeDetails {
       professionalName: json["professional"]["fullname"] ?? "",
       professionalImageUrl: json["professional"]["imageUrl"] ?? "",
       metadata: _fetchMetaData(json["metadata"]["hydra:member"][0]),
+      uuid: json["uuid"] ?? "",
     );
   }
 
@@ -42,5 +44,6 @@ class MorphotypeDetails {
     required this.metadata,
     required this.professionalImageUrl,
     required this.professionalName,
+    required this.uuid,
   });
 }

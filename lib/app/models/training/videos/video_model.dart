@@ -4,6 +4,7 @@ class VideoModel {
   final String videoUrl;
   final String thumbnail;
   final int duration;
+  final String uuid;
 
   VideoModel({
     required this.id,
@@ -11,6 +12,7 @@ class VideoModel {
     required this.videoUrl,
     required this.thumbnail,
     required this.duration,
+    required this.uuid,
   });
 
   factory VideoModel.fromJson(Map<String, dynamic> json) {
@@ -20,6 +22,7 @@ class VideoModel {
       videoUrl: json["videoUrl"],
       thumbnail: json["thumbnail"],
       duration: json["duration"],
+      uuid: json["uuid"],
     );
   }
 }

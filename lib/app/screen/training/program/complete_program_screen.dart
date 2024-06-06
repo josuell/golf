@@ -40,6 +40,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
   @override
   void initState() {
     super.initState();
+
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchPlan();
     });
@@ -336,7 +337,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           text: word.toSubscribe,
                           backgroundColor: ColorsPallete.blue80,
                           onPressed: () {
-                            var provider = Provider.of<UtilsProvider>(context,
+                            var provider = Provider.of<HelperProvider>(context,
                                 listen: false);
                             var tabController = provider.controller;
                             if (tabController != null) {
@@ -371,7 +372,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
       required ProgramPlanModel plan}) {
     return GestureDetector(
       onTap: () {
-        pushScreenWithNavBar(context, const ProgramStepScreen());
+        pushScreenWithNavBar(
+            context, ProgramStepScreen(completeProgramNstep: plan));
       },
       child: SizedBox(
         height: 120,

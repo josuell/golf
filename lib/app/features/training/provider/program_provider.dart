@@ -10,6 +10,7 @@ class ProgramProvider with ChangeNotifier {
   bool hasError = false;
   String errorMessage = "";
   List<ProgramModel> programs = [];
+  Map<String, dynamic> stepPrograms = {};
   ProgramModel defaultProgram = ProgramModel(
     id: 0,
     name: "Program",
@@ -81,4 +82,6 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(false);
     }
   }
+
+
 }

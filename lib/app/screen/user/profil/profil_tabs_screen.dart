@@ -26,14 +26,14 @@ class _ProfilScreenState extends State<ProfilScreen>
   void initState() {
     super.initState();
     _controller = TabController(length: 3, vsync: this);
-    Provider.of<UtilsProvider>(context, listen: false).tabController =
+    Provider.of<HelperProvider>(context, listen: false).tabController =
         _controller;
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<UtilsProvider>(builder: (context, provider, child) {
+    return Consumer<HelperProvider>(builder: (context, provider, child) {
       return Scaffold(
           body: CustomTabView(
         controller: _controller,

@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/speed_training/speed_training_service.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_sub_theme_model.dart';
 
 class SpeedTrainingProvider with ChangeNotifier {
   final SpeedTrainingService _service = SpeedTrainingService();

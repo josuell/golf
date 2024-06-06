@@ -40,4 +40,10 @@ class ProgramService {
     var list = response.data["hydra:member"] as List<dynamic>;
     return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
   }
+
+  Future<dynamic> getStepProgramList({required programId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.get(ProgramEndPoint.stepProgram(programId: programId)));
+    return response.data;
+  }
 }

@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/speed_training
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/fault/training_faults_list_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
@@ -145,7 +146,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         title: AppLocalizations.of(context)!.trainingFault,
         isBackgroundDark: true,
         gallery: TrainingLayoutGallery.trainingFault,
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          pushScreenWithNavBar(
+            context,
+            const TrainingFaultsListScreen(),
+          );
+        },
         cardContent: Container(),
       ),
       TrainingLayout(

@@ -1,0 +1,248 @@
+import 'package:flutter/cupertino.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
+import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:provider/provider.dart';
+// import 'package:inside_golf_mobile/utils/common.dart';
+
+class TrainingFaultsListScreen extends StatefulWidget {
+  const TrainingFaultsListScreen({super.key});
+
+  @override
+  State<TrainingFaultsListScreen> createState() =>
+      _TrainingFaultsListScreenState();
+}
+
+class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
+  bool onError = false;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      _fetchData();
+    });
+  }
+
+  _fetchData({bool refetch = false}) async {
+    try {
+      var provider = Provider.of<FoulProvider>(context, listen: false);
+      if (provider.foulGeneralParameter == null || refetch) {
+        await provider.getTrainingFoul();
+      }
+    } catch (error) {
+      setState(() {
+        onError = true;
+      });
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Consumer<FoulProvider>(
+      builder: (context, provider, child) {
+        SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+          if (onError) {
+            setState(() {
+              onError = false;
+            });
+            showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                text: word.errorOnLoadingPrograms,
+                dialogType: DialogType.error,
+                primaryButtonText: word.yes,
+                primaryButtonColor: ColorsPallete.green60,
+                secondaryButtonText: word.no,
+                primaryButtonAction: () {
+                  _fetchData();
+                },
+              ),
+            );
+          }
+        });
+        return LoaderWrapper(
+          isLoading: provider.onLoading,
+          child: Scaffold(
+            body: SafeArea(
+              child: Column(
+                children: [
+                  const CustomAppBar(title: "Training fautes"),
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                    ),
+                    child: CustomTextField(
+                      hintText: "Recherche une faute",
+                      onChange: (value) {},
+                      validator: (validator) => null,
+                      prefixIcon: Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 16, vertical: 5),
+                        padding: const EdgeInsets.all(5),
+                        height: 38,
+                        width: 38,
+                        child: SvgPicture.asset(
+                          AppIconAssets.searchIcon,
+                          fit: BoxFit.contain,
+                        ),
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  Expanded(
+                    child: RefreshIndicator(
+                      onRefresh: () async {
+                        _fetchData(refetch: true);
+                      },
+                      color: Colors.white,
+                      backgroundColor: ColorsPallete.green60,
+                      displacement: 50,
+                      edgeOffset: 10,
+                      child: ListView(
+                        children: [
+                          VideoWidget(
+                            videoId: FormatStringUtils.parseVimeoUrlToID(
+                              provider.foulGeneralParameter?.videoUrl ?? "",
+                            ),
+                            defaultImageUrl:
+                                provider.foulGeneralParameter?.thumbnail ?? "",
+                            videoUuid:
+                                provider.foulGeneralParameter?.uuid ?? "",
+                          ),
+                          const SizedBox(
+                            height: 24,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                Text(
+                                  provider.foulGeneralParameter?.description ??
+                                      "",
+                                  style: textTheme.displayLarge!.copyWith(
+                                    color: ColorsPallete.blue80,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 24,
+                                ),
+                                Column(
+                                  children: List.generate(
+                                    provider.foulGeneralParameter?.sections
+                                            ?.length ??
+                                        0,
+                                    (index) {
+                                      var section = provider
+                                          .foulGeneralParameter!
+                                          .sections![index];
+                                      return foulSection(
+                                        section,
+                                      );
+                                    },
+                                  ),
+                                )
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  )
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+
+  foulSection(SectionFaultModel section) {
+    return Container(
+      margin: const EdgeInsets.symmetric(
+        vertical: 8,
+      ),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            section.title,
+            style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                  fontSize: 20,
+                ),
+          ),
+          const SizedBox(
+            height: 16,
+          ),
+          SizedBox(
+            height: 141,
+            child: ListView.builder(
+              itemCount: section.faults.length,
+              scrollDirection: Axis.horizontal,
+              itemBuilder: (context, index) {
+                return foulWidget(
+                  section.faults[index],
+                );
+              },
+            ),
+          )
+        ],
+      ),
+    );
+  }
+
+  foulWidget(FaultModel foul) {
+    return GestureDetector(
+      onTap: () {},
+      child: Container(
+        margin: const EdgeInsets.symmetric(vertical: 8),
+        child: Column(
+          children: [
+            Expanded(
+              child: LayoutBuilder(builder: (context, constraints) {
+                var height = constraints.maxHeight;
+                return NetworkCircleAvatar(
+                  size: height,
+                  borderColor: Colors.transparent,
+                  imageUrl: foul.poster,
+                );
+              }),
+            ),
+            const SizedBox(
+              height: 7,
+            ),
+            Text(
+              foul.title,
+              style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                    fontSize: 14,
+                  ),
+            )
+          ],
+        ),
+      ),
+    );
+  }
+}
