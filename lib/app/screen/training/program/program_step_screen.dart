@@ -246,8 +246,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: VideoWidget(
-                  defaultImageUrl:
-                      "https://spin360.madiapps.com/image/gros-plan-joueur-golf.avif",
+                  defaultImageUrl: videoLessonData.thumbnail,
                   videoUuid: videoLessonData.uuid,
                   videoId: videoLessonData.videoUrl,
                   isLocked: false,
