@@ -107,10 +107,12 @@ class _VideoWidgetState extends State<VideoWidget> {
     controller.addListener(
       () {
         var duration = controller.currentVideoPosition.inSeconds;
-        Provider.of<HelperProvider>(context, listen: false).viewedVideo(
-          videoUuid: widget.videoUuid,
-        );
-        print(widget.videoUuid);
+        if (duration >= 6) {
+          Provider.of<HelperProvider>(context, listen: false).viewedVideo(
+            videoUuid: widget.videoUuid,
+          );
+          print(widget.videoUuid);
+        }
       },
     );
     return PodVideoPlayer(
