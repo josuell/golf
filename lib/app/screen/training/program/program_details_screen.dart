@@ -104,37 +104,39 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Stack(
-                                alignment: Alignment.center,
-                                // fit: StackFit.expand,
-                                children: [
-                                  VideoWidget(
-                                    videoId:
-                                        FormatStringUtils.parseVimeoUrlToID(
-                                            widget.subProgram.details?.video
-                                                    .videoUrl ??
-                                                ""),
-                                    defaultImageUrl: widget.subProgram.details
-                                            ?.video.thumbnail ??
-                                        "",
-                                    videoUuid: '',
-                                  ),
-                                  Positioned(
-                                    top: 0,
-                                    child: Container(
-                                      padding: const EdgeInsets.only(top: 30),
-                                      width: MediaQuery.of(context).size.width,
-                                      child: CustomAppBar(
-                                        isWhite: true,
-                                        title: widget.subProgram.name[0]
-                                                .toUpperCase() +
-                                            widget.subProgram.name
-                                                .substring(1)
-                                                .toLowerCase(),
-                                      ),
+                                  alignment: Alignment.center,
+                                  // fit: StackFit.expand,
+                                  children: [
+                                    VideoWidget(
+                                      videoId:
+                                          FormatStringUtils.parseVimeoUrlToID(
+                                              widget.subProgram.details?.video
+                                                      .videoUrl ??
+                                                  ""),
+                                      defaultImageUrl: widget.subProgram.details
+                                              ?.video.thumbnail ??
+                                          "",
+                                      videoUuid: widget
+                                              .subProgram.details?.video.uuid ??
+                                          "",
                                     ),
-                                  ),
-                                ],
-                              ),
+                                    Positioned(
+                                        top: 0,
+                                        child: Container(
+                                            padding:
+                                                const EdgeInsets.only(top: 30),
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            child: CustomAppBar(
+                                              isWhite: true,
+                                              title: widget.subProgram.name[0]
+                                                      .toUpperCase() +
+                                                  widget.subProgram.name
+                                                      .substring(1)
+                                                      .toLowerCase(),
+                                            )))
+                                  ]),
                             ],
                           ),
                           Padding(
