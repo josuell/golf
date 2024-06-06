@@ -5,6 +5,8 @@ import 'package:inside_golf_mobile/app/models/training/videos/video_category_mod
 class VideosProvider with ChangeNotifier {
   final VideosService _service = VideosService();
   bool isLoading = false;
+  bool hasError = false;
+
   List<VideoCategoryModel> proVideoList = [];
   List<VideoCategoryModel> freeVideoList = [];
   List<VideoCategoryModel> otherVideoList = [];
@@ -13,6 +15,11 @@ class VideosProvider with ChangeNotifier {
 
   changeLoading(bool isLoading) {
     this.isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void resetError() {
+    hasError = false;
     notifyListeners();
   }
 
@@ -30,6 +37,7 @@ class VideosProvider with ChangeNotifier {
         otherVideoList = list;
       }
     } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       changeLoading(false);
@@ -44,6 +52,7 @@ class VideosProvider with ChangeNotifier {
         category: category.categoryType,
       );
     } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       changeLoading(false);

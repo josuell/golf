@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
@@ -36,21 +35,13 @@ class ListVideosScreen extends StatefulWidget {
 }
 
 class _ListVideosScreenState extends State<ListVideosScreen> {
-  bool onError = false;
-
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<VideosProvider>(context, listen: false)
-          .getVideos(
-            category: widget.videoCategoryModel,
-          )
-          .onError(
-            (error, stackTrace) => setState(() {
-              onError = true;
-            }),
-          );
+      Provider.of<VideosProvider>(context, listen: false).getVideos(
+        category: widget.videoCategoryModel,
+      );
     });
   }
 
@@ -60,7 +51,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<VideosProvider>(builder: (context, videoProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (videoProvider.hasError) {
+          videoProvider.resetError();
           showDialog(
             context: context,
             builder: (_) => MessageDialog(
@@ -71,9 +63,6 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
               secondaryButtonText: word.no,
               autoCloseOnSencondButtonClicked: true,
               primaryButtonAction: () {
-                setState(() {
-                  onError = false;
-                });
                 videoProvider.getVideos(category: widget.videoCategoryModel);
               },
             ),
