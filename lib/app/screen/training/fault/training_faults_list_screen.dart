@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -122,8 +123,9 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                       child: ListView(
                         children: [
                           VideoWidget(
-                            videoId:
-                                provider.foulGeneralParameter?.videoUrl ?? "",
+                            videoId: FormatStringUtils.parseVimeoUrlToID(
+                              provider.foulGeneralParameter?.videoUrl ?? "",
+                            ),
                             defaultImageUrl:
                                 provider.foulGeneralParameter?.thumbnail ?? "",
                           ),
