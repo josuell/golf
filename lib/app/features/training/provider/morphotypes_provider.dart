@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/models/training/morphotypes/trajectory_mo
 class MorphotypesProvider with ChangeNotifier {
   bool onLoading = false;
   final MorphotypesService _service = MorphotypesService();
-  List<MorphotypeCategoryModel>? categories;
+  List<MorphotypeCategoryModel> categories = [];
 
   MorphotypeCategoryModel defaultMorphotypeCategory = MorphotypeCategoryModel(
     id: 0,

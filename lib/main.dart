@@ -10,8 +10,10 @@ import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/foul_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
@@ -36,10 +38,14 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  dotenv.load(fileName: ".env");
   SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
   await init();
+
+  Stripe.publishableKey = ConstantValue.stripePublishKey;
+  await Stripe.instance.applySettings();
+
   PodVideoPlayer.enableLogs = true;
-  dotenv.load(fileName: ".env");
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );

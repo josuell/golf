@@ -4,6 +4,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/list_videos_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -11,21 +12,17 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class VideosCategoriesScreen extends StatefulWidget {
-  final Function(VideoCategoryModel value) onElementPressed;
-  final ElementData Function(VideoCategoryModel value) onCreatingElement;
-  final Future<List<VideoCategoryModel>> Function(bool refetch) onRefresh;
+  final CategoryType categoryType;
   final String appBarTitle;
-  final Function(String value)? onSearching;
+
   const VideosCategoriesScreen({
     super.key,
-    required this.onRefresh,
-    required this.onElementPressed,
     required this.appBarTitle,
-    required this.onCreatingElement,
-    this.onSearching,
+    required this.categoryType,
   });
 
   @override
@@ -34,28 +31,18 @@ class VideosCategoriesScreen extends StatefulWidget {
 
 class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
   bool onError = false;
-  List<VideoCategoryModel>? data;
-  List<VideoCategoryModel> defaultData = [];
-
-  _getData({bool refetch = false}) async {
-    setState(() {
-      onError = false;
-    });
-    try {
-      defaultData = await widget.onRefresh(refetch);
-    } catch (error) {
-      print(error);
-      setState(() {
-        onError = true;
-      });
-    }
-  }
 
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      _getData();
+      Provider.of<VideosProvider>(context, listen: false)
+          .getCategories(
+            widget.categoryType,
+          )
+          .onError((error, stackTrace) => setState(() {
+                onError = true;
+              }));
     });
   }
 
@@ -63,26 +50,30 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<VideosProvider>(builder: (context, provider, child) {
+    return Consumer<VideosProvider>(builder: (context, videoProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (onError) {
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      _getData();
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                setState(() {
+                  onError = false;
+                });
+                videoProvider.getCategories(widget.categoryType);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: videoProvider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(
@@ -101,17 +92,7 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                       children: [
                         CustomTextField(
                             hintText: word.programsHint,
-                            onChange: (value) {
-                              if (widget.onSearching != null) {
-                                if (value.isEmpty) {
-                                  setState(() {
-                                    data = null;
-                                  });
-                                } else {
-                                  widget.onSearching!(value);
-                                }
-                              }
-                            },
+                            onChange: (value) {},
                             validator: (validator) => null,
                             prefixIcon: Container(
                               margin: const EdgeInsets.symmetric(
@@ -128,7 +109,7 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                           height: 10,
                         ),
                         Text(
-                          word.freeVideos,
+                          widget.appBarTitle,
                           style: textTheme.titleSmall!.copyWith(fontSize: 16),
                         ),
                         const SizedBox(
@@ -137,22 +118,30 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                         Expanded(
                           child: RefreshIndicator(
                             onRefresh: () async {
-                              _getData(refetch: true);
+                              videoProvider.getCategories(widget.categoryType);
                             },
                             color: Colors.white,
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
                             child: ListView.builder(
-                                itemCount: data?.length ?? defaultData.length,
+                                itemCount:
+                                    videoProvider.globalCategoryList.length,
                                 itemBuilder: ((context, index) {
                                   var element =
-                                      data?[index] ?? defaultData[index];
-                                  var elementData =
-                                      widget.onCreatingElement(element);
+                                      videoProvider.globalCategoryList[index];
+                                  element.setCategoryType(widget.categoryType);
                                   return GestureDetector(
                                     onTap: () {
-                                      widget.onElementPressed(element);
+                                      pushScreenWithNavBar(
+                                        context,
+                                        ListVideosScreen(
+                                          videoCategoryModel: element,
+                                          title: element.title,
+                                          addPrefix: true,
+                                          categoryType: widget.categoryType,
+                                        ),
+                                      );
                                     },
                                     child: Container(
                                         margin: const EdgeInsets.symmetric(
@@ -165,10 +154,40 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                                               borderRadius:
                                                   BorderRadius.circular(16),
                                               child: CustomCachedImage(
-                                                imageUrl: elementData.imageUrl,
+                                                imageUrl: element.imageUrl,
                                               ),
                                             ),
-                                            elementData.title
+                                            Padding(
+                                              padding: const EdgeInsets.only(
+                                                  bottom: 16),
+                                              child: Column(
+                                                mainAxisAlignment:
+                                                    MainAxisAlignment.end,
+                                                children: [
+                                                  Text(
+                                                    element.title.toUpperCase(),
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .titleMedium!
+                                                        .copyWith(
+                                                          color: Colors.white,
+                                                        ),
+                                                  ),
+                                                  const SizedBox(
+                                                    height: 10,
+                                                  ),
+                                                  Text(
+                                                    "Pro golf",
+                                                    style: Theme.of(context)
+                                                        .textTheme
+                                                        .displayMedium!
+                                                        .copyWith(
+                                                          color: Colors.white,
+                                                        ),
+                                                  )
+                                                ],
+                                              ),
+                                            ),
                                           ],
                                         )),
                                   );
@@ -186,14 +205,4 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
       );
     });
   }
-}
-
-class ElementData {
-  final String imageUrl;
-  final Widget title;
-
-  ElementData({
-    required this.imageUrl,
-    required this.title,
-  });
 }

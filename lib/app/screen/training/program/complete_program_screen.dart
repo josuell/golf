@@ -7,9 +7,9 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_step_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -318,14 +318,15 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   ),
                                   children: [
                                     PurchaseModel(
-                                        value: 0,
-                                        child: Text(
-                                          "programme",
-                                          style:
-                                              textTheme.displayMedium!.copyWith(
-                                            color: Colors.white,
-                                          ),
-                                        ))
+                                      value: 0,
+                                      child: Text(
+                                        "programme",
+                                        style:
+                                            textTheme.displayMedium!.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    )
                                   ],
                                 );
                               }))),
