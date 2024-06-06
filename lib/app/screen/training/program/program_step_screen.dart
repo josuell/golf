@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
@@ -31,11 +32,13 @@ class ProgramStepScreen extends StatefulWidget {
 
 class _ProgramStepScreenState extends State<ProgramStepScreen> {
   bool onError = false;
-  final Map<String, String> headers = {};
+  Map<String, String> headers = {};
+  late PodPlayerController _playerController;
 
   @override
   void initState() {
     initVimeoHeadersAutorization();
+    initVideoPlayer();
     super.initState();
   }
 
@@ -58,6 +61,19 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
 
   void initVimeoHeadersAutorization() {
     headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+  }
+
+  initVideoPlayer() {
+    if (widget.completeProgramNstep.videos.isNotEmpty) {
+      for (var video in widget.completeProgramNstep.videos) {
+        _playerController = PodPlayerController(
+            playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(video.videoUrl,
+                httpHeaders: headers),
+            podPlayerConfig: const PodPlayerConfig(
+                autoPlay: false, videoQualityPriority: [1080, 720, 480, 360]))
+          ..initialise();
+      }
+    }
   }
 
   @override
@@ -250,15 +266,24 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
             width: 104,
             height: 104,
             child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: VideoWidget(
-                defaultImageUrl: videoLessonData.thumbnail,
-                videoId: videoLessonData.videoUrl,
-                isLocked: false,
-                canDisplayToFullScreen: true,
-                lockIconSize: 25,
-              ),
-            ),
+                borderRadius: BorderRadius.circular(16),
+                child: videoLessonData.videoUrl.isNotEmpty
+                    ? VideoWidget(
+                        defaultImageUrl: videoLessonData.thumbnail,
+                        videoId: videoLessonData.videoUrl,
+                        isLocked: false,
+                        canDisplayToFullScreen: true,
+                        lockIconSize: 25,
+                      )
+                    : null
+                // VideoWidget(
+                //   defaultImageUrl: videoLessonData.thumbnail,
+                //   videoId: videoLessonData.videoUrl,
+                //   isLocked: false,
+                //   canDisplayToFullScreen: true,
+                //   lockIconSize: 25,
+                // ),
+                ),
           ),
           Expanded(
             child: Padding(
