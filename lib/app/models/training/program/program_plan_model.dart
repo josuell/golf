@@ -5,6 +5,7 @@ class ProgramPlanModel {
   final String name;
   final List<String> improvements;
   final String imageUrl;
+  final String stepPlanDescription;
   final List<StepVideoModel> videos;
 
   ProgramPlanModel({
@@ -12,6 +13,7 @@ class ProgramPlanModel {
     required this.name,
     required this.improvements,
     required this.imageUrl,
+    required this.stepPlanDescription,
     required this.videos,
   });
 
@@ -21,6 +23,7 @@ class ProgramPlanModel {
       name: json["name"],
       improvements: List<String>.from(json["improvements"] as List),
       imageUrl: json["imageUrl"],
+      stepPlanDescription: json["stepPlanDescription"],
       videos: (json["videos"] as List)
           .map((e) => StepVideoModel.fromJson(e))
           .toList(),

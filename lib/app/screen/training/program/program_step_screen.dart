@@ -6,8 +6,9 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/program_step_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -66,24 +67,24 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   }
 
   initVideoPlayer() {
-    if (widget.completeProgramNstep.videos.isNotEmpty) {
-      for (var video in widget.completeProgramNstep.videos) {
-        _playerController = PodPlayerController(
-            playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(video.videoUrl,
-                httpHeaders: headers),
-            podPlayerConfig: const PodPlayerConfig(
-                autoPlay: false, videoQualityPriority: [1080, 720, 480, 360]))
-          ..initialise();
-      }
-    }
+    // if (widget.completeProgramNstep.videos.isNotEmpty) {
+    //   for (var video in widget.completeProgramNstep.videos) {
+    //     _playerController = PodPlayerController(
+    //         playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(video.videoUrl,
+    //             httpHeaders: headers),
+    //         podPlayerConfig: const PodPlayerConfig(
+    //             autoPlay: false, videoQualityPriority: [1080, 720, 480, 360]))
+    //       ..initialise();
+    //   }
+    // }
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    String formattedDuration = formatDuration(
-        calculateTotalDuration(widget.completeProgramNstep.videos));
+    // String formattedDuration = formatDuration(
+    //     calculateTotalDuration(widget.completeProgramNstep.videos));
 
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       return Scaffold(
@@ -99,35 +100,10 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         imageUrl: widget.completeProgramNstep.imageUrl),
                     Positioned.fill(
                         child: Center(
-                      child: Container(
-                        padding: const EdgeInsets.only(top: 30),
-                        width: MediaQuery.of(context).size.width,
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          crossAxisAlignment: CrossAxisAlignment.center,
-                          children: [
-                            const Padding(
-                              padding: EdgeInsets.all(8.0),
-                              child: CustomBackButton(
-                                isWhite: true,
-                              ),
-                            ),
-                            const SizedBox(
-                              width: 10,
-                            ),
-                            Expanded(
-                              child: Center(
-                                child: Text(
-                                  widget.completeProgramNstep.name,
-                                  style: textTheme.titleSmall!
-                                      .copyWith(color: Colors.white),
-                                ),
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ))
+                            child: CustomAppBar(
+                      title: widget.completeProgramNstep.name,
+                      isWhite: true,
+                    )))
                   ],
                 ),
               ),
@@ -186,7 +162,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                 width: 8,
                               ),
                               Text(
-                                formattedDuration,
+                                "0 mn",
                                 style: textTheme.displayLarge!.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -265,43 +241,20 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
       child: Row(
         children: [
           SizedBox(
-            width: 104,
-            height: 104,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: VideoWidget(
-                defaultImageUrl: "",
-                videoUuid: "",
-                videoId: "",
-                isLocked: true,
-                canDisplayToFullScreen: true,
-                lockIconSize: 25,
-              ),
-            ),
-            // child: Stack(
-            //   children: [
-            //     ClipRRect(
-            //       borderRadius: BorderRadius.circular(8),
-            //       child: const CustomCachedImage(
-            //         imageUrl: "",
-            //       ),
-            //     ),
-            //     Positioned.fill(
-            //       child: Visibility(
-            //         visible: true,
-            //         child: Container(
-            //           decoration: BoxDecoration(
-            //               borderRadius: BorderRadius.circular(8),
-            //               color: ColorsPallete.blue80.withOpacity(.6)),
-            //           child: Center(
-            //             child: SvgPicture.asset(AppIconAssets.lockIcon2),
-            //           ),
-            //         ),
-            //       ),
-            //     )
-            //   ],
-            // ),
-          ),
+              width: 104,
+              height: 104,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: VideoWidget(
+                  defaultImageUrl:
+                      "https://spin360.madiapps.com/image/gros-plan-joueur-golf.avif",
+                  videoUuid: videoLessonData.uuid,
+                  videoId: videoLessonData.videoUrl,
+                  isLocked: false,
+                  canDisplayToFullScreen: true,
+                  lockIconSize: 25,
+                ),
+              )),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),

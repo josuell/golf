@@ -4,6 +4,8 @@ class StepVideoModel {
   final int duration;
   final bool isViewed;
   final bool isCompleted;
+  final String thumbnail;
+  final String videoUrl;
   final String uuid;
 
   StepVideoModel({
@@ -12,6 +14,8 @@ class StepVideoModel {
     required this.duration,
     required this.isViewed,
     required this.isCompleted,
+    required this.thumbnail,
+    required this.videoUrl,
     required this.uuid,
   });
 
@@ -22,6 +26,8 @@ class StepVideoModel {
       duration: json["duration"] ?? 0,
       isViewed: json["isViewed"] ?? false,
       isCompleted: json["isCompleted"] ?? false,
+      thumbnail: json["thumbnail"] ?? "",
+      videoUrl: json["videoUrl"] ?? "",
       uuid: json["uuid"] ?? "",
     );
   }
