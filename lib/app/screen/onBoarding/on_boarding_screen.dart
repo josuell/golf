@@ -68,7 +68,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    var utilsProvider = Provider.of<UtilsProvider>(context, listen: false);
+    var utilsProvider = Provider.of<HelperProvider>(context, listen: false);
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
       return Scaffold(
         body: LoaderWrapper(

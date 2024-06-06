@@ -78,7 +78,7 @@ void main() async {
           create: (context) => ProfilProvider(),
         ),
         ChangeNotifierProvider(
-          create: (context) => UtilsProvider(),
+          create: (context) => HelperProvider(),
         ),
         ChangeNotifierProvider(
           create: (context) => ProgramProvider(),

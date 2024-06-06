@@ -335,7 +335,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           text: word.toSubscribe,
                           backgroundColor: ColorsPallete.blue80,
                           onPressed: () {
-                            var provider = Provider.of<UtilsProvider>(context,
+                            var provider = Provider.of<HelperProvider>(context,
                                 listen: false);
                             var tabController = provider.controller;
                             if (tabController != null) {

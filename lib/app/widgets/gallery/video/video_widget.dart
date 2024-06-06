@@ -3,9 +3,11 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:pod_player/pod_player.dart';
+import 'package:provider/provider.dart';
 
 class VideoWidget extends StatefulWidget {
   final String videoId;
@@ -101,6 +103,16 @@ class _VideoWidgetState extends State<VideoWidget> {
         videoQualityPriority: [1080, 720, 480, 360],
       ),
     )..initialise();
+
+    controller.addListener(
+      () {
+        var duration = controller.currentVideoPosition.inSeconds;
+        Provider.of<HelperProvider>(context, listen: false).viewedVideo(
+          videoUuid: widget.videoUuid,
+        );
+        print(widget.videoUuid);
+      },
+    );
     return PodVideoPlayer(
       controller: controller,
       matchVideoAspectRatioToFrame: false,
