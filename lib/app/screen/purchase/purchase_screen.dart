@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/purchase_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
@@ -33,7 +33,6 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   Widget? leading;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     setState(() {
       if (widget.leading == null && widget.leadingIsDynamic == true) {
@@ -80,27 +79,30 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                           .copyWith(fontWeight: FontWeight.bold),
                     ),
                     IconButton(
-                        onPressed: () {},
-                        icon: Container(
-                          height: 20,
-                          width: 20,
-                          decoration: BoxDecoration(
-                              border: Border.all(
-                                  color: ColorsPallete.blue80, width: 2),
-                              borderRadius: BorderRadius.circular(20)),
-                          child: const Center(
-                              child: Icon(
-                            Icons.question_mark,
-                            size: 10,
-                            color: ColorsPallete.blue80,
-                          )),
-                        ))
+                      onPressed: () {},
+                      icon: Container(
+                        height: 20,
+                        width: 20,
+                        decoration: BoxDecoration(
+                          border:
+                              Border.all(color: ColorsPallete.blue80, width: 2),
+                          borderRadius: BorderRadius.circular(20),
+                        ),
+                        child: const Center(
+                            child: Icon(
+                          Icons.question_mark,
+                          size: 10,
+                          color: ColorsPallete.blue80,
+                        )),
+                      ),
+                    )
                   ],
                 ),
                 CustomTextField(
-                    hintText: word.enterCodePlaceholder,
-                    onChange: (value) {},
-                    validator: (validator) => null),
+                  hintText: word.enterCodePlaceholder,
+                  onChange: (value) {},
+                  validator: (validator) => null,
+                ),
                 const SizedBox(
                   height: 15,
                 ),
@@ -167,77 +169,119 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                         height: 10,
                       ),
                       CollapsibleBloc(
-                          iconSize: 27,
-                          iconColor: Colors.white,
-                          content: Column(
-                            children: [
-                              ExpandedTextsBloc(
-                                  height: 50,
-                                  leading: Text(word.priceTTC,
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white)),
-                                  ending: Text("444",
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18,
-                                          color: Colors.white,
-                                          decoration: isDiscountPrice
-                                              ? TextDecoration.lineThrough
-                                              : TextDecoration.none))),
-                              Visibility(
-                                visible: isDiscountPrice,
-                                child: ExpandedTextsBloc(
-                                    leading: Text(word.priceAfterPromo,
-                                        style: textTheme.titleSmall!.copyWith(
-                                            fontSize: 18, color: Colors.white)),
-                                    ending: Expanded(
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Text("161",
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                      fontSize: 18,
-                                                      color: ColorsPallete
-                                                          .green40)),
-                                          Text("10% soit -17,90 d'économie",
-                                              textAlign: TextAlign.end,
-                                              overflow: TextOverflow.clip,
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                      fontSize: 18,
-                                                      color: ColorsPallete
-                                                          .green40))
-                                        ],
-                                      ),
-                                    )),
+                        iconSize: 27,
+                        iconColor: Colors.white,
+                        content: Column(
+                          children: [
+                            ExpandedTextsBloc(
+                              height: 50,
+                              leading: Text(
+                                word.priceTTC,
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
                               ),
-                              ExpandedTextsBloc(
-                                  height: 50,
-                                  leading: Text(word.ht,
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white)),
-                                  ending: Text("444",
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white))),
-                              ExpandedTextsBloc(
-                                  height: 50,
-                                  leading: Text(word.tva,
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white)),
-                                  ending: Text("444",
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white))),
-                              ExpandedTextsBloc(
-                                  height: 50,
-                                  leading: Text(word.total,
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white)),
-                                  ending: Text("444",
-                                      style: textTheme.titleSmall!.copyWith(
-                                          fontSize: 18, color: Colors.white))),
-                            ],
-                          ))
+                              ending: Text(
+                                "444",
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                  decoration: isDiscountPrice
+                                      ? TextDecoration.lineThrough
+                                      : TextDecoration.none,
+                                ),
+                              ),
+                            ),
+                            Visibility(
+                              visible: isDiscountPrice,
+                              child: ExpandedTextsBloc(
+                                leading: Text(
+                                  word.priceAfterPromo,
+                                  style: textTheme.titleSmall!.copyWith(
+                                    fontSize: 18,
+                                    color: Colors.white,
+                                  ),
+                                ),
+                                ending: Expanded(
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "161",
+                                        style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18,
+                                          color: ColorsPallete.green40,
+                                        ),
+                                      ),
+                                      Text(
+                                        "10% soit -17,90 d'économie",
+                                        textAlign: TextAlign.end,
+                                        overflow: TextOverflow.clip,
+                                        style: textTheme.titleSmall!.copyWith(
+                                          fontSize: 18,
+                                          color: ColorsPallete.green40,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                            ),
+                            ExpandedTextsBloc(
+                              height: 50,
+                              leading: Text(
+                                word.ht,
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              ending: Text(
+                                "444",
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                            ExpandedTextsBloc(
+                              height: 50,
+                              leading: Text(
+                                word.tva,
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              ending: Text(
+                                "444",
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                            ExpandedTextsBloc(
+                              height: 50,
+                              leading: Text(
+                                word.total,
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                              ending: Text(
+                                "444",
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 18,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                          ],
+                        ),
+                      )
                     ],
                   ),
                 ),
@@ -275,47 +319,50 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                   height: 16,
                 ),
                 CustomButton(
-                    text: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          word.payWith,
-                          style: textTheme.displayMedium,
-                        ),
-                        SvgPicture.asset(AppIconAssets.paypal)
-                      ],
-                    ),
-                    onPressed: () {}),
+                  text: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        word.payWith,
+                        style: textTheme.displayMedium,
+                      ),
+                      SvgPicture.asset(AppIconAssets.paypal)
+                    ],
+                  ),
+                  onPressed: () {},
+                ),
                 const SizedBox(
                   height: 16,
                 ),
                 CustomButton(
-                    text: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          word.payWith,
-                          style: textTheme.displayMedium,
-                        ),
-                        SvgPicture.asset(AppIconAssets.googlePay)
-                      ],
-                    ),
-                    onPressed: () {}),
+                  text: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        word.payWith,
+                        style: textTheme.displayMedium,
+                      ),
+                      SvgPicture.asset(AppIconAssets.googlePay)
+                    ],
+                  ),
+                  onPressed: () {},
+                ),
                 const SizedBox(
                   height: 16,
                 ),
                 CustomButton(
-                    text: Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        Text(
-                          word.payWith,
-                          style: textTheme.displayMedium,
-                        ),
-                        SvgPicture.asset(AppIconAssets.applePay)
-                      ],
-                    ),
-                    onPressed: () {}),
+                  text: Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      Text(
+                        word.payWith,
+                        style: textTheme.displayMedium,
+                      ),
+                      SvgPicture.asset(AppIconAssets.applePay)
+                    ],
+                  ),
+                  onPressed: () {},
+                ),
                 const SizedBox(
                   height: 16,
                 ),

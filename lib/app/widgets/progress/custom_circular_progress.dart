@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 

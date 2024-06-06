@@ -8,10 +8,20 @@
 	<string>We need to access to read in your photo library</string>
 	<key>NSCameraUsageDescription</key>
 	<string>Nous avons besoin d&apos;acceder à votre gallery</string>
+
+	<key>NSCameraUsageDescription
+	&lt;string&gt;To scan cards&lt;/string&gt;</key>
+	<string>To scan cards</string>
+	
 	<key>NSMicrophoneUsageDescription</key>
 	<string>Nous avons besoin d&apos;acceder à votre gallery</string>
 	<key>NSPhotoLibraryAddUsageDescription</key>
 	<string>We need to access to write in your photo library</string>
+
+	<key>NSCameraUsageDescription
+	&lt;string&gt;To scan cards&lt;/string&gt;</key>
+	<string>To scan cards</string>
+
 	<key>NSAppTransportSecurity</key>
 	<dict>
 		<key>NSAllowsArbitraryLoads</key>
