@@ -16,12 +16,22 @@ class FormatStringUtils {
   }
 
   static formatDuration(int totalSeconds) {
-    final minutes = totalSeconds ~/ 60;
+    int? hours;
+    var minutes = totalSeconds ~/ 60;
     final seconds = totalSeconds % 60;
+
+    if (minutes > 60) {
+      hours = minutes ~/ 60;
+      minutes = minutes % 60;
+    }
 
     final minutesFormat = minutes.toString().padLeft(2, '0');
     final secondsFormat = seconds.toString().padLeft(2, '0');
 
+    if (hours != null) {
+      final hoursFormat = hours.toString().padLeft(2, "0");
+      return "$hoursFormat:$minutesFormat:$secondsFormat";
+    }
     return "$minutesFormat:$secondsFormat";
   }
 }
