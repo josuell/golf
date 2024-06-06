@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/foul/foul_service.dart';
-import 'package:inside_golf_mobile/app/models/training/foul/foul_general_parameter_model.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/faults_general_parameter_model.dart';
 
 class FoulProvider with ChangeNotifier {
   bool onLoading = false;
-  FoulGeneralParameterModel? foulGeneralParameter;
+  FaultGeneralParameterModel? foulGeneralParameter;
   final FoulService _service = FoulService();
   changeLoading(bool onLoading) {
     this.onLoading = onLoading;

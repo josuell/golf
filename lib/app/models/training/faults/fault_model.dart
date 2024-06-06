@@ -1,16 +1,16 @@
-class FoulModel {
+class FaultModel {
   final int id;
   final String title;
   final String poster;
 
-  FoulModel({
+  FaultModel({
     required this.id,
     required this.title,
     required this.poster,
   });
 
-  factory FoulModel.fromJson(Map<String, dynamic> json) {
-    return FoulModel(
+  factory FaultModel.fromJson(Map<String, dynamic> json) {
+    return FaultModel(
       id: json["id"] ?? "",
       title: json["title"] ?? "",
       poster: json["poster"] ?? "",

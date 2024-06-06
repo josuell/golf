@@ -5,8 +5,8 @@ import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/foul_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/foul/foul_model.dart';
-import 'package:inside_golf_mobile/app/models/training/foul/section_foul_model.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -18,14 +18,15 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
-class TrainingFoulListScreen extends StatefulWidget {
-  const TrainingFoulListScreen({super.key});
+class TrainingFaultsListScreen extends StatefulWidget {
+  const TrainingFaultsListScreen({super.key});
 
   @override
-  State<TrainingFoulListScreen> createState() => _TrainingFoulListScreenState();
+  State<TrainingFaultsListScreen> createState() =>
+      _TrainingFaultsListScreenState();
 }
 
-class _TrainingFoulListScreenState extends State<TrainingFoulListScreen> {
+class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
   bool onError = false;
 
   @override
@@ -175,7 +176,7 @@ class _TrainingFoulListScreenState extends State<TrainingFoulListScreen> {
     );
   }
 
-  foulSection(SectionFoulModel section) {
+  foulSection(SectionFaultModel section) {
     return Container(
       margin: const EdgeInsets.symmetric(
         vertical: 8,
@@ -195,11 +196,11 @@ class _TrainingFoulListScreenState extends State<TrainingFoulListScreen> {
           SizedBox(
             height: 141,
             child: ListView.builder(
-              itemCount: section.fouls.length,
+              itemCount: section.faults.length,
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
                 return foulWidget(
-                  section.fouls[index],
+                  section.faults[index],
                 );
               },
             ),
@@ -209,7 +210,7 @@ class _TrainingFoulListScreenState extends State<TrainingFoulListScreen> {
     );
   }
 
-  foulWidget(FoulModel foul) {
+  foulWidget(FaultModel foul) {
     return GestureDetector(
       onTap: () {},
       child: Container(
