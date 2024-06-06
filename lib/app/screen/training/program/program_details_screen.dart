@@ -3,7 +3,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -11,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -63,19 +66,20 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (onError) {
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchDetails(refetch: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchDetails(refetch: true);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
@@ -159,20 +163,22 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         CustomColumnButton(
-                                            leading: SvgPicture.asset(
-                                              AppIconAssets.shareIcon,
-                                              height: 35,
-                                              width: 35,
-                                              fit: BoxFit.cover,
+                                          leading: SvgPicture.asset(
+                                            AppIconAssets.shareIcon,
+                                            height: 35,
+                                            width: 35,
+                                            fit: BoxFit.cover,
+                                          ),
+                                          text: Text(
+                                            word.share,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: ColorsPallete.blue80,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.bold,
                                             ),
-                                            text: Text(word.share,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                        color: ColorsPallete
-                                                            .blue80,
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.bold))),
+                                          ),
+                                        ),
                                       ],
                                     )
                                   ],
@@ -427,24 +433,50 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CustomTextButton(
-                            text: word.viewFullProgram,
-                            onPressed: () => pushWithNavBar(context,
-                                    MaterialPageRoute(builder: (_) {
-                                  return CompleteProgram(
-                                    programModel: widget.subProgram,
-                                  );
-                                }))),
+                          text: word.viewFullProgram,
+                          onPressed: () => pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) {
+                                return CompleteProgram(
+                                  programModel: widget.subProgram,
+                                );
+                              },
+                            ),
+                          ),
+                        ),
                         const SizedBox(
                           height: 16,
                         ),
                         CustomTextButton(
-                            text: word.buyProgram,
-                            backgroundColor: ColorsPallete.blue80,
-                            onPressed: () {}),
-                        // onPressed: () => pushWithNavBar(context,
-                        //         MaterialPageRoute(builder: (_) {
-                        //       return const CompleteProgram();
-                        //     })))
+                          text: word.buyProgram,
+                          backgroundColor: ColorsPallete.blue80,
+                          onPressed: () => pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) {
+                                return PurchaseScreen<String>(
+                                  title:
+                                      widget.subProgram.name[0].toUpperCase() +
+                                          widget.subProgram.name
+                                              .substring(1)
+                                              .toLowerCase(),
+                                  leading: CustomCachedImage(
+                                    imageUrl: widget.subProgram.imageUrl,
+                                  ),
+                                  children: [
+                                    PurchaseModel(
+                                      value: "formation",
+                                      child: const Text(
+                                        "Paiment pour la formation de 170",
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              },
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

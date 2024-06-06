@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/profil/subscription/subscription_model.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/purchase_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';

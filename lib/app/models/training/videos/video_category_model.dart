@@ -5,7 +5,7 @@ class VideoCategoryModel {
   final String title;
   final String imageUrl;
   List<VideoModel>? videos;
-  final CategoryType categoryType;
+  late CategoryType categoryType;
 
   VideoCategoryModel({
     required this.id,
@@ -13,6 +13,10 @@ class VideoCategoryModel {
     required this.imageUrl,
     required this.categoryType,
   });
+
+  setCategoryType(CategoryType categoryType) {
+    this.categoryType = categoryType;
+  }
 
   factory VideoCategoryModel.fromJson(
       Map<String, dynamic> json, CategoryType categoryType) {
@@ -25,4 +29,4 @@ class VideoCategoryModel {
   }
 }
 
-enum CategoryType { free, pro }
+enum CategoryType { free, pro, other }

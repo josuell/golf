@@ -32,7 +32,7 @@ if (keystorePropertiesFile.exists()) {
 
 android {
     namespace "com.idevshop.oppgolf"
-    compileSdkVersion flutter.compileSdkVersion
+    compileSdkVersion 34
     ndkVersion flutter.ndkVersion
 
     compileOptions {
@@ -74,6 +74,8 @@ android {
         release {
             signingConfig signingConfigs.debug
             signingConfig signingConfigs.release
+
+            proguardFiles getDefaultProguardFile("proguard-android.txt"), "proguard-rules.pro"
         }
     }
 }
@@ -88,4 +90,5 @@ dependencies {
     
     implementation 'androidx.window:window:1.0.0'
     implementation 'androidx.window:window-java:1.0.0'
+    implementation 'com.stripe:stripe-android:17.1.1'
 }

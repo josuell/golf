@@ -19,14 +19,18 @@ class VideosService {
         .toList();
   }
 
-  Future<List<VideoModel>> getVideosByCategory(
-      {required int categoryId, required CategoryType category}) async {
-    Response response = await _api
-        .dio()
-        .then((value) => value.get(VideosEndpoint.categoryVideos(
+  Future<List<VideoModel>> getVideosByCategory({
+    required int categoryId,
+    required CategoryType category,
+  }) async {
+    Response response = await _api.dio().then(
+          (value) => value.get(
+            VideosEndpoint.categoryVideos(
               category: category,
               categoryId: categoryId,
-            )));
+            ),
+          ),
+        );
     return (response.data["videos"] as List)
         .map((json) => VideoModel.fromJson(json))
         .toList();
