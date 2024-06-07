@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
@@ -42,6 +43,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   void initState() {
     initVimeoHeadersAutorization();
     initVideoPlayer();
+    print("coach: ${widget.completeProgramNstep.coaches}");
     super.initState();
   }
 
@@ -83,8 +85,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    // String formattedDuration = formatDuration(
-    //     calculateTotalDuration(widget.completeProgramNstep.videos));
+    String formattedDuration = formatDuration(
+        calculateTotalDuration(widget.completeProgramNstep.videos));
 
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       return Scaffold(
@@ -131,9 +133,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         children: [
                           Row(
                             children: [
-                              const Expanded(
+                              Expanded(
                                   child: CoachContainer(
-                                coaches: [],
+                                coaches: widget.completeProgramNstep.coaches!,
                               )),
                               verticalDivider(),
                               const SizedBox(
@@ -162,7 +164,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                 width: 8,
                               ),
                               Text(
-                                "0 mn",
+                                formattedDuration,
                                 style: textTheme.displayLarge!.copyWith(
                                   fontWeight: FontWeight.bold,
                                 ),
@@ -248,7 +250,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                 child: VideoWidget(
                   defaultImageUrl: videoLessonData.thumbnail,
                   videoUuid: videoLessonData.uuid,
-                  videoId: videoLessonData.videoUrl,
+                  videoId: FormatStringUtils.parseVimeoUrlToID(
+                      videoLessonData.videoUrl),
                   isLocked: false,
                   canDisplayToFullScreen: true,
                   lockIconSize: 25,
@@ -295,7 +298,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               SizedBox(
                                 width: 30,
                                 child: Checkbox(
-                                  value: true,
+                                  value: false,
                                   onChanged: (value) {},
                                   activeColor: ColorsPallete.green60,
                                 ),
