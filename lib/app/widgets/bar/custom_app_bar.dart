@@ -12,7 +12,7 @@ class CustomAppBar extends StatelessWidget {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18),
-      child: Stack(
+      child: Row(
         children: [
           CustomBackButton(
             isWhite: isWhite,
