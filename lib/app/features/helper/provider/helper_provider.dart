@@ -147,6 +147,7 @@ class HelperProvider with ChangeNotifier {
       await _service.viewVideo(
         videoUuid: videoUuid,
       );
+      print("viewed");
     } catch (error) {
       setError(false);
     }

@@ -44,10 +44,13 @@ class UtilsService {
   }
 
   Future<void> viewVideo({required String videoUuid}) async {
-    await _client.dio().then(
-          (value) => value.patch(
-            HelperEndPoint.viewedVideo(videoUuid),
-          ),
-        );
+    final dio = await _client.dio();
+    dio.options.headers["Content-Type"] = "application/merge-patch+json";
+    await dio.patch(
+      HelperEndPoint.viewedVideo(videoUuid),
+      data: {
+        "isViewed": true,
+      },
+    );
   }
 }
