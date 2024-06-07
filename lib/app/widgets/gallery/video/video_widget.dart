@@ -39,7 +39,8 @@ class VideoWidget extends StatefulWidget {
 
 class _VideoWidgetState extends State<VideoWidget> {
   final bool _isPlaying = false;
-
+  PodPlayerController? _controller;
+  bool _isViewed = false;
   @override
   void initState() {
     // TODO: implement initState
@@ -50,6 +51,9 @@ class _VideoWidgetState extends State<VideoWidget> {
   void dispose() {
     // TODO: implement dispose
     super.dispose();
+    if (_controller != null) {
+      _controller!.dispose();
+    }
   }
 
   @override
@@ -90,11 +94,20 @@ class _VideoWidgetState extends State<VideoWidget> {
     );
   }
 
+  Future<void> _viewVideo() async {
+    await Provider.of<HelperProvider>(context, listen: false).viewedVideo(
+      videoUuid: widget.videoUuid,
+    );
+    setState(() {
+      _isViewed = true;
+    });
+  }
+
   _defaultPodPlayer({bool autoPlay = false}) {
     Map<String, String> headers = {
       "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
     };
-    final controller = PodPlayerController(
+    _controller = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         widget.videoId,
         httpHeaders: headers,
@@ -106,19 +119,16 @@ class _VideoWidgetState extends State<VideoWidget> {
       ),
     )..initialise();
 
-    controller.addListener(
+    _controller!.addListener(
       () {
-        var duration = controller.currentVideoPosition.inSeconds;
-        if (duration >= 6) {
-          Provider.of<HelperProvider>(context, listen: false).viewedVideo(
-            videoUuid: widget.videoUuid,
-          );
-          print(widget.videoUuid);
+        var duration = _controller!.currentVideoPosition.inSeconds;
+        if (duration >= 6 && !_isViewed) {
+          _viewVideo();
         }
       },
     );
     return PodVideoPlayer(
-      controller: controller,
+      controller: _controller!,
       matchVideoAspectRatioToFrame: false,
       matchFrameAspectRatioToVideo: false,
       alwaysShowProgressBar: false,
@@ -183,28 +193,31 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   void _showPopupVideo(BuildContext context) {
     showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return OrientationBuilder(builder: (builder, orientation) {
-            if (orientation == Orientation.landscape) {
-              return SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
-                child: _defaultPodPlayer(),
-              );
-            }
-            return Dialog(
-              insetPadding: const EdgeInsets.all(20),
-              backgroundColor: Colors.transparent,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
-              child: IntrinsicHeight(
-                child: Center(
-                  child: _defaultPodPlayer(),
-                ),
-              ),
+      context: context,
+      builder: (BuildContext context) {
+        return OrientationBuilder(builder: (builder, orientation) {
+          if (orientation == Orientation.landscape) {
+            return SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: _defaultPodPlayer(),
             );
-          });
+          }
+          return Dialog(
+            insetPadding: const EdgeInsets.all(20),
+            backgroundColor: Colors.transparent,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            child: IntrinsicHeight(
+              child: Center(
+                child: _defaultPodPlayer(),
+              ),
+            ),
+          );
         });
+      },
+    ).then(
+      (value) => _controller!.dispose(),
+    );
   }
 }
