@@ -238,6 +238,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
       {required TextTheme textTheme,
       required AppLocalizations word,
       required StepVideoModel videoLessonData}) {
+    var provider = Provider.of<ProgramProvider>(context, listen: false);
     return SizedBox(
       height: 104,
       child: Row(
@@ -298,8 +299,12 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               SizedBox(
                                 width: 30,
                                 child: Checkbox(
-                                  value: false,
-                                  onChanged: (value) {},
+                                  value: videoLessonData.isCompleted,
+                                  onChanged: (value) async {
+                                    var res = await provider.patchVideoStep(
+                                        videoLessonData.uuid as StepVideoModel);
+                                    print('value video: $res');
+                                  },
                                   activeColor: ColorsPallete.green60,
                                 ),
                               ),

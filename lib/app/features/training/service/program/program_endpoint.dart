@@ -16,4 +16,8 @@ class ProgramEndPoint {
   static stepProgram({required int programId}) {
     return '/api/sub-programme/complete-plan/$programId/steps';
   }
+
+  static completeVideoStep({required int videoUuid}) {
+    return '/api/sub-program/complete-plan/video/completed/$videoUuid';
+  }
 }

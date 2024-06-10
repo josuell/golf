@@ -46,4 +46,11 @@ class ProgramService {
         value.get(ProgramEndPoint.stepProgram(programId: programId)));
     return response.data;
   }
+
+  Future<dynamic> patchVideoToCompleted({required videoUuId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.patch(ProgramEndPoint.completeVideoStep(videoUuid: videoUuId)));
+    return response.data;
+  }
+  
 }
