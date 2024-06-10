@@ -46,20 +46,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
     });
   }
 
-  bool onError = false;
   fetchPlan({bool refetchOnNull = false}) async {
-    setState(() {
-      onError = false;
-    });
-    try {
-      var provider = Provider.of<ProgramProvider>(context, listen: false);
-      if (widget.programModel.plans == null || refetchOnNull == true) {
-        await provider.getCompletePlan(widget.programModel);
-      }
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
+    var provider = Provider.of<ProgramProvider>(context, listen: false);
+    if (widget.programModel.plans == null || refetchOnNull == true) {
+      await provider.getCompletePlan(widget.programModel);
     }
   }
 
@@ -69,7 +59,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.setErrorValue(hasError: false);
           showDialog(
               context: context,
               builder: (_) => MessageDialog(

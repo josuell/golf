@@ -30,19 +30,13 @@ class VideosCategoriesScreen extends StatefulWidget {
 }
 
 class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
-  bool onError = false;
-
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<VideosProvider>(context, listen: false)
-          .getCategories(
-            widget.categoryType,
-          )
-          .onError((error, stackTrace) => setState(() {
-                onError = true;
-              }));
+      Provider.of<VideosProvider>(context, listen: false).getCategories(
+        widget.categoryType,
+      );
     });
   }
 
@@ -50,159 +44,160 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<VideosProvider>(builder: (context, videoProvider, child) {
-      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
-          showDialog(
-            context: context,
-            builder: (_) => MessageDialog(
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
-                setState(() {
-                  onError = false;
-                });
-                videoProvider.getCategories(widget.categoryType);
-              },
-            ),
-          );
-        }
-      });
-      return LoaderWrapper(
-        isLoading: videoProvider.isLoading,
-        child: Scaffold(
-          body: SafeArea(
-            child: Column(
-              children: [
-                CustomAppBar(
-                  title: widget.appBarTitle[0].toUpperCase() +
-                      widget.appBarTitle.substring(1).toLowerCase(),
-                ),
-                const SizedBox(
-                  height: 16,
-                ),
-                Expanded(
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        CustomTextField(
-                            hintText: word.programsHint,
-                            onChange: (value) {},
-                            validator: (validator) => null,
-                            prefixIcon: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 5),
-                              padding: const EdgeInsets.all(5),
-                              height: 38,
-                              width: 38,
-                              child: SvgPicture.asset(
-                                AppIconAssets.searchIcon,
-                                fit: BoxFit.contain,
-                              ),
-                            )),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Text(
-                          widget.appBarTitle,
-                          style: textTheme.titleSmall!.copyWith(fontSize: 16),
-                        ),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        Expanded(
-                          child: RefreshIndicator(
-                            onRefresh: () async {
-                              videoProvider.getCategories(widget.categoryType);
-                            },
-                            color: Colors.white,
-                            backgroundColor: ColorsPallete.green60,
-                            displacement: 0,
-                            edgeOffset: 10,
-                            child: ListView.builder(
-                                itemCount:
-                                    videoProvider.globalCategoryList.length,
-                                itemBuilder: ((context, index) {
-                                  var element =
-                                      videoProvider.globalCategoryList[index];
-                                  element.setCategoryType(widget.categoryType);
-                                  return GestureDetector(
-                                    onTap: () {
-                                      pushScreenWithNavBar(
-                                        context,
-                                        ListVideosScreen(
-                                          videoCategoryModel: element,
-                                          title: element.title,
-                                          addPrefix: true,
-                                          categoryType: widget.categoryType,
-                                        ),
-                                      );
-                                    },
-                                    child: Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        height: 162,
-                                        child: Stack(
-                                          fit: StackFit.expand,
-                                          children: [
-                                            ClipRRect(
-                                              borderRadius:
-                                                  BorderRadius.circular(16),
-                                              child: CustomCachedImage(
-                                                imageUrl: element.imageUrl,
-                                              ),
-                                            ),
-                                            Padding(
-                                              padding: const EdgeInsets.only(
-                                                  bottom: 16),
-                                              child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                children: [
-                                                  Text(
-                                                    element.title.toUpperCase(),
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .titleMedium!
-                                                        .copyWith(
-                                                          color: Colors.white,
-                                                        ),
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 10,
-                                                  ),
-                                                  Text(
-                                                    "Pro golf",
-                                                    style: Theme.of(context)
-                                                        .textTheme
-                                                        .displayMedium!
-                                                        .copyWith(
-                                                          color: Colors.white,
-                                                        ),
-                                                  )
-                                                ],
-                                              ),
-                                            ),
-                                          ],
-                                        )),
-                                  );
-                                })),
+    return Consumer<VideosProvider>(
+      builder: (context, provider, child) {
+        SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+          if (provider.hasError) {
+            provider.resetError();
+            showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                text: word.errorOnLoadingPrograms,
+                dialogType: DialogType.error,
+                primaryButtonText: word.yes,
+                primaryButtonColor: ColorsPallete.green60,
+                secondaryButtonText: word.no,
+                autoCloseOnSencondButtonClicked: true,
+                primaryButtonAction: () {
+                  provider.getCategories(widget.categoryType);
+                },
+              ),
+            );
+          }
+        });
+        return LoaderWrapper(
+          isLoading: provider.isLoading,
+          child: Scaffold(
+            body: SafeArea(
+              child: Column(
+                children: [
+                  CustomAppBar(
+                    title: widget.appBarTitle[0].toUpperCase() +
+                        widget.appBarTitle.substring(1).toLowerCase(),
+                  ),
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: Column(
+                        children: [
+                          CustomTextField(
+                              hintText: word.programsHint,
+                              onChange: (value) {},
+                              validator: (validator) => null,
+                              prefixIcon: Container(
+                                margin: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 5),
+                                padding: const EdgeInsets.all(5),
+                                height: 38,
+                                width: 38,
+                                child: SvgPicture.asset(
+                                  AppIconAssets.searchIcon,
+                                  fit: BoxFit.contain,
+                                ),
+                              )),
+                          const SizedBox(
+                            height: 10,
                           ),
-                        )
-                      ],
+                          Text(
+                            widget.appBarTitle,
+                            style: textTheme.titleSmall!.copyWith(fontSize: 16),
+                          ),
+                          const SizedBox(
+                            height: 10,
+                          ),
+                          Expanded(
+                            child: RefreshIndicator(
+                              onRefresh: () async {
+                                provider.getCategories(widget.categoryType);
+                              },
+                              color: Colors.white,
+                              backgroundColor: ColorsPallete.green60,
+                              displacement: 0,
+                              edgeOffset: 10,
+                              child: ListView.builder(
+                                  itemCount: provider.globalCategoryList.length,
+                                  itemBuilder: ((context, index) {
+                                    var element =
+                                        provider.globalCategoryList[index];
+                                    element
+                                        .setCategoryType(widget.categoryType);
+                                    return GestureDetector(
+                                      onTap: () {
+                                        pushScreenWithNavBar(
+                                          context,
+                                          ListVideosScreen(
+                                            videoCategoryModel: element,
+                                            title: element.title,
+                                            addPrefix: true,
+                                            categoryType: widget.categoryType,
+                                          ),
+                                        );
+                                      },
+                                      child: Container(
+                                          margin: const EdgeInsets.symmetric(
+                                              vertical: 8),
+                                          height: 162,
+                                          child: Stack(
+                                            fit: StackFit.expand,
+                                            children: [
+                                              ClipRRect(
+                                                borderRadius:
+                                                    BorderRadius.circular(16),
+                                                child: CustomCachedImage(
+                                                  imageUrl: element.imageUrl,
+                                                ),
+                                              ),
+                                              Padding(
+                                                padding: const EdgeInsets.only(
+                                                    bottom: 16),
+                                                child: Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.end,
+                                                  children: [
+                                                    Text(
+                                                      element.title
+                                                          .toUpperCase(),
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .titleMedium!
+                                                          .copyWith(
+                                                            color: Colors.white,
+                                                          ),
+                                                    ),
+                                                    const SizedBox(
+                                                      height: 10,
+                                                    ),
+                                                    Text(
+                                                      "Pro golf",
+                                                      style: Theme.of(context)
+                                                          .textTheme
+                                                          .displayMedium!
+                                                          .copyWith(
+                                                            color: Colors.white,
+                                                          ),
+                                                    )
+                                                  ],
+                                                ),
+                                              ),
+                                            ],
+                                          )),
+                                    );
+                                  })),
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }
