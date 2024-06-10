@@ -7,6 +7,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/fault/fault_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -16,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -215,7 +217,10 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
 
   foulWidget(FaultModel foul) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        pushScreenWithNavBar(context,
+            FaultDetailsScreen(fault: foul,));
+      },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
         child: Column(

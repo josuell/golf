@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/training/service/fault/fault_endpoint.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/fault_details.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/faults_general_parameter_model.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
@@ -27,5 +28,10 @@ class FaultService {
       generalParameterModel.sections = sections;
     }
     return generalParameterModel!;
+  }
+
+  Future<FaultDetailsModel> getTrainingFaultDetails(int faultId) async{
+    Response response = await _api.dio().then((value) => value.get(FaultEndpoint.details(faultId : faultId)));
+    return FaultDetailsModel.fromJson(response.data);
   }
 }
