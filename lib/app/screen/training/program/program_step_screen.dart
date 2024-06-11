@@ -1,20 +1,15 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
@@ -37,7 +32,7 @@ class ProgramStepScreen extends StatefulWidget {
 class _ProgramStepScreenState extends State<ProgramStepScreen> {
   bool onError = false;
   Map<String, String> headers = {};
-  late PodPlayerController _playerController;
+  late PodPlayerController playerController;
 
   @override
   void initState() {

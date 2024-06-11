@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/models/profil/subscription/subscription_model.dart';
-import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
@@ -139,62 +139,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                         text: word.chooseOffer,
                         onPressed: () {
                           pushWithNavBar(
-                              context,
-                              MaterialPageRoute(
-                                  builder: (builder) => PurchaseScreen(
-                                        title:
-                                            "${word.subscription} ${SubscriptionModel.defaultSubscriptions[_index].name}",
-                                        leadingIsDynamic: true,
-                                        children: List.generate(offers.length,
-                                            (index) {
-                                          var offer = offers[index];
-                                          return PurchaseModel(
-                                              value: offer,
-                                              child: Text(
-                                                offer.title,
-                                                overflow: TextOverflow.clip,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: Colors.white,
-                                                  fontSize: 12,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              title: Container(
-                                                width: 134,
-                                                height: 126,
-                                                decoration: BoxDecoration(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            16),
-                                                    border: Border.all(
-                                                        color: ColorsPallete
-                                                            .green60,
-                                                        width: 2),
-                                                    color: Colors.white),
-                                                child: Column(
-                                                  mainAxisAlignment:
-                                                      MainAxisAlignment.center,
-                                                  crossAxisAlignment:
-                                                      CrossAxisAlignment.center,
-                                                  children: [
-                                                    Text(
-                                                      offer.price.toString(),
-                                                      style:
-                                                          textTheme.titleSmall,
-                                                    ),
-                                                    Text(
-                                                      offer.description,
-                                                      overflow:
-                                                          TextOverflow.clip,
-                                                      textAlign:
-                                                          TextAlign.center,
-                                                    )
-                                                  ],
-                                                ),
-                                              ));
-                                        }),
-                                      )));
+                            context,
+                            MaterialPageRoute(
+                              builder: (builder) => PurchaseScreen(
+                                offerModel: OfferModel(
+                                  title: "Premium",
+                                  description: "Description de l'abonnement",
+                                ),
+                              ),
+                            ),
+                          );
                         }),
                     const SizedBox(
                       height: 10,
@@ -216,45 +170,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
         ),
       ),
     );
-  }
-
-  PurchaseModel purchaseWidget({
-    required TextTheme textTheme,
-    required SubscriptionOfferModel model,
-  }) {
-    return PurchaseModel(
-        value: model,
-        child: Text(
-          model.title,
-          overflow: TextOverflow.clip,
-          textAlign: TextAlign.center,
-          style: textTheme.displayMedium!
-              .copyWith(fontWeight: FontWeight.bold, color: Colors.white),
-        ),
-        title: Container(
-          width: 136,
-          height: 126,
-          decoration: BoxDecoration(
-              color: Colors.white,
-              border: Border.all(color: ColorsPallete.green30, width: 1),
-              borderRadius: BorderRadius.circular(16)),
-          padding: const EdgeInsets.all(8),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Text(
-                "${model.price}",
-                style: textTheme.titleSmall,
-              ),
-              Text(
-                model.description,
-                overflow: TextOverflow.clip,
-                textAlign: TextAlign.center,
-                style: textTheme.displaySmall,
-              )
-            ],
-          ),
-        ));
   }
 
   Widget questionsContainer({required BuildContext context}) {

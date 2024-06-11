@@ -3,7 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
@@ -13,7 +13,6 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -37,7 +36,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool onError = false;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchDetails();
@@ -104,39 +102,39 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Stack(
-                                  alignment: Alignment.center,
-                                  // fit: StackFit.expand,
-                                  children: [
-                                    VideoWidget(
-                                      videoId:
-                                          FormatStringUtils.parseVimeoUrlToID(
-                                              widget.subProgram.details?.video
-                                                      .videoUrl ??
-                                                  ""),
-                                      defaultImageUrl: widget.subProgram.details
-                                              ?.video.thumbnail ??
-                                          "",
-                                      videoUuid: widget
-                                              .subProgram.details?.video.uuid ??
-                                          "",
+                                alignment: Alignment.center,
+                                // fit: StackFit.expand,
+                                children: [
+                                  VideoWidget(
+                                    videoId:
+                                        FormatStringUtils.parseVimeoUrlToID(
+                                            widget.subProgram.details?.video
+                                                    .videoUrl ??
+                                                ""),
+                                    defaultImageUrl: widget.subProgram.details
+                                            ?.video.thumbnail ??
+                                        "",
+                                    videoUuid:
+                                        widget.subProgram.details?.video.uuid ??
+                                            "",
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    child: Container(
+                                      padding: const EdgeInsets.only(top: 30),
+                                      width: MediaQuery.of(context).size.width,
+                                      child: CustomAppBar(
+                                        isWhite: true,
+                                        title: widget.subProgram.name[0]
+                                                .toUpperCase() +
+                                            widget.subProgram.name
+                                                .substring(1)
+                                                .toLowerCase(),
+                                      ),
                                     ),
-                                    Positioned(
-                                        top: 0,
-                                        child: Container(
-                                            padding:
-                                                const EdgeInsets.only(top: 30),
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .width,
-                                            child: CustomAppBar(
-                                              isWhite: true,
-                                              title: widget.subProgram.name[0]
-                                                      .toUpperCase() +
-                                                  widget.subProgram.name
-                                                      .substring(1)
-                                                      .toLowerCase(),
-                                            )))
-                                  ]),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                           Padding(
@@ -455,23 +453,16 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             context,
                             MaterialPageRoute(
                               builder: (_) {
-                                return PurchaseScreen<String>(
-                                  title:
-                                      widget.subProgram.name[0].toUpperCase() +
-                                          widget.subProgram.name
-                                              .substring(1)
-                                              .toLowerCase(),
-                                  leading: CustomCachedImage(
-                                    imageUrl: widget.subProgram.imageUrl,
+                                return PurchaseScreen(
+                                  isOffer: false,
+                                  offerModel: OfferModel(
+                                    title: widget.subProgram.name[0]
+                                            .toUpperCase() +
+                                        widget.subProgram.name
+                                            .substring(1)
+                                            .toLowerCase(),
+                                    description: widget.subProgram.description,
                                   ),
-                                  children: [
-                                    PurchaseModel(
-                                      value: "formation",
-                                      child: const Text(
-                                        "Paiment pour la formation de 170",
-                                      ),
-                                    ),
-                                  ],
                                 );
                               },
                             ),

@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
@@ -71,19 +71,20 @@ class _CompleteProgramState extends State<CompleteProgram> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (onError) {
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchPlan(refetchOnNull: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchPlan(refetchOnNull: true);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
@@ -303,33 +304,26 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CustomTextButton(
-                          text: word.buyFormation,
-                          onPressed: () => pushWithNavBar(context,
-                                  MaterialPageRoute(builder: (_) {
-                                return PurchaseScreen(
-                                  title: "Formation name",
-                                  leading: Container(
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: Colors.white, width: 1)),
-                                    child: const CustomCachedImage(
-                                      imageUrl: "",
-                                    ),
-                                  ),
-                                  children: [
-                                    PurchaseModel(
-                                      value: 0,
-                                      child: Text(
-                                        "programme",
-                                        style:
-                                            textTheme.displayMedium!.copyWith(
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                );
-                              }))),
+                        text: word.buyFormation,
+                        onPressed: () => pushWithNavBar(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) {
+                              return PurchaseScreen(
+                                isOffer: false,
+                                offerModel: OfferModel(
+                                  title: widget.programModel.name[0]
+                                          .toUpperCase() +
+                                      widget.programModel.name
+                                          .substring(1)
+                                          .toLowerCase(),
+                                  description: widget.programModel.description,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
                       const SizedBox(
                         height: 16,
                       ),

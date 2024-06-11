@@ -117,10 +117,9 @@
     "questionsTitle":"Les questions qui nous sont régulièrement posées ",
     "chooseOffer":"Choisir cette offre",
     "chooseOfferDescription":"Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
-    "profilTabTitle":"Profil",
-    "progressionTabTitle":"Progression",
-    "subscriptionTabTitle":"Abonnement",
-    "confirmOfferTitle":"Confirmation d'achat",
+    "profilTab":"Profil",
+    "progression":"Progression",
+    "confirmOffer":"Confirmation d'achat",
     "reductionCode":"J'ai un code de réduction !",
     "enterCodePlaceholder":"Entrer mon code",
     "priceTTC":"Prix TTC",
@@ -187,5 +186,7 @@
     "trajectory":"Trajectoire",
     "steps":"étapes",
     "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
-    "questionRequired":"Les questions sont obligatoires afin de définir votre profil"
+    "questionRequired":"Les questions sont obligatoires afin de définir votre profil",
+    "promoText" : "{promoRate}% soit -{promoPrice} d'économie",
+    "formation" : "Formation"
 }

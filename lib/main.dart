@@ -13,6 +13,7 @@ import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -100,6 +101,9 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (context) => FoulProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => SubscriptionProvider(),
         ),
       ],
       child: const InsideGolfApp(),

@@ -491,20 +491,16 @@
     "@chooseOfferDescription": {
         "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
     },
-    "profilTabTitle": "Profil",
-    "@profilTabTitle": {
+    "profilTab": "Profil",
+    "@profilTab": {
         "description": "Profil"
     },
-    "progressionTabTitle": "Progression",
-    "@progressionTabTitle": {
+    "progression": "Progression",
+    "@progression": {
         "description": "Progression"
     },
-    "subscriptionTabTitle": "Abonnement",
-    "@subscriptionTabTitle": {
-        "description": "Abonnement"
-    },
-    "confirmOfferTitle":"Confirmation d'achat",
-    "@confirmOfferTitle": {
+    "confirmOffer":"Confirmation d'achat",
+    "@confirmOffer": {
         "description": "Confirmation d'achat"
     },
     "reductionCode":"J'ai un code de réduction !",
@@ -774,5 +770,24 @@
     "questionRequired":"Les questions sont obligatoires afin de définir votre profil",
     "@questionRequired":{
         "description":"Les questions sont obligatoires afin de définir votre profil"
+    },
+    "promoText" : "{promoRate}% soit -{promoPrice} d'économie",
+    "@promoText": {
+        "description": "Promo Rate",
+        "placeholders" : {
+            "promoRate" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "promoPrice" : {
+                "type" : "double",
+                "format": "decimalPattern",
+                "example" : "1.0"
+            }
+        }
+    },
+    "formation" : "Formation",
+    "@formation": {
+        "description": "Formation"
     }
 }
