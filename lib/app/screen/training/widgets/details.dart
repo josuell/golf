@@ -10,107 +10,108 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class Details extends StatelessWidget {
-  final String detailsTitle;
   final String videoUrl;
   final String thumbnail;
   final String uuid;
   final String subTitle;
   final int solutionsLength;
+  final String solutionTitle;
+  final String solutionVideoUrl;
+  final String solutionThumbnailUrl;
+  final String solutionUuid;
+  final int solutionDescriptionLength;
+  final List<String> solutionDescription;
 
   const Details(
       {super.key,
-      required this.detailsTitle,
       required this.videoUrl,
       required this.thumbnail,
       required this.uuid,
       required this.subTitle,
-      required this.solutionsLength});
+      required this.solutionsLength,
+      required this.solutionTitle,
+      required this.solutionVideoUrl,
+      required this.solutionThumbnailUrl,
+      required this.solutionUuid,
+      required this.solutionDescriptionLength,
+      required this.solutionDescription});
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return LoaderWrapper(
-      isLoading: false,
-      child: Scaffold(
-        body: SafeArea(
-          child: Column(
-            children: [
-              CustomAppBar(title: detailsTitle),
-              const SizedBox(
-                height: 24,
-              ),
-              Expanded(
-                child: RefreshIndicator(
-                  onRefresh: () async {},
-                  color: Colors.white,
-                  backgroundColor: ColorsPallete.green60,
-                  displacement: 0,
-                  edgeOffset: 10,
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        VideoWidget(
-                          videoId: FormatStringUtils.parseVimeoUrlToID(
-                              videoUrl ?? ""),
-                          defaultImageUrl: thumbnail ?? "",
-                          canDisplayToFullScreen: false,
-                          videoUuid: uuid ?? "",
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                subTitle ?? "",
-                                style: textTheme.displayLarge!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: ColorsPallete.blue80),
-                              ),
-                              const SizedBox(
-                                height: 5,
-                              ),
-                              Text(
-                                "",
-                                style: textTheme.displayMedium,
-                              ),
-                              const SizedBox(
-                                height: 8,
-                              ),
-                              Column(
-                                children: List.generate(
-                                    solutionsLength,
-                                    (index) => Container(
-                                          margin: const EdgeInsets.symmetric(
-                                              vertical: 8),
-                                          child: correctionContainer(
-                                            context: context,
-                                            word: word,
-                                            textTheme: textTheme,
-                                            videoUrl: 'https://vimeo.com/943430183/f45781f231?share=copy',
-                                            thumbnail: 'https://spin360.madiapps.com/image/image-default-for-all.png',
-                                            uuid: '1ef23fc3-3e2d-6508-91ea-bbaba01e3874',
-                                            title: 'test',
-                                            descriptionLength: 1,
-                                            description: [
-                                              "Reserver les pieds pour assurer la rotation autour de l'axe",
-                                              "Close your feet and turn arrounf vertical line!"
-                                            ],
-                                          ),
-                                        )),
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            // CustomAppBar(title: detailsTitle),
+            const SizedBox(
+              height: 24,
+            ),
+            Expanded(
+              child: RefreshIndicator(
+                onRefresh: () async {},
+                color: Colors.white,
+                backgroundColor: ColorsPallete.green60,
+                displacement: 0,
+                edgeOffset: 10,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      VideoWidget(
+                        videoId:
+                            FormatStringUtils.parseVimeoUrlToID(videoUrl ?? ""),
+                        defaultImageUrl: thumbnail ?? "",
+                        canDisplayToFullScreen: false,
+                        videoUuid: uuid ?? "",
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              subTitle ?? "",
+                              style: textTheme.displayLarge!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  color: ColorsPallete.blue80),
+                            ),
+                            const SizedBox(
+                              height: 5,
+                            ),
+                            Text(
+                              "",
+                              style: textTheme.displayMedium,
+                            ),
+                            const SizedBox(
+                              height: 8,
+                            ),
+                            Column(children: [
+                              Container(
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                                child: correctionContainer(
+                                  context: context,
+                                  word: word,
+                                  textTheme: textTheme,
+                                  videoUrl: solutionVideoUrl,
+                                  thumbnail: solutionThumbnailUrl,
+                                  uuid: solutionUuid,
+                                  title: solutionTitle,
+                                  descriptionLength: solutionDescriptionLength,
+                                  description: solutionDescription,
+                                ),
                               )
-                            ],
-                          ),
-                        )
-                      ],
-                    ),
+                            ])
+                          ],
+                        ),
+                      )
+                    ],
                   ),
                 ),
-              )
-            ],
-          ),
+              ),
+            )
+          ],
         ),
       ),
     );

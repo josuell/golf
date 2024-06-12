@@ -20,25 +20,22 @@ class FaultDetailsModel {
   });
 
   factory FaultDetailsModel.fromJson(Map<String, dynamic> json) {
-    var solutionsList = json['solutions'] ;
-    List<Solution> solutions =
-        solutionsList.map((i) => Solution.fromJson(i)).toList();
-
     return FaultDetailsModel(
-      id: json['@id'] ?? "",
+      id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
       subTitle: json['subTitle'] ?? "",
       description: json['description'] ?? "",
       videoUrl: json['videoUrl'] ?? "",
       thumbnail: json['thumbnail'] ?? "",
-      solutions: List<Solution>.from(json['solutions']) ?? [],
+      solutions:
+          (json["solutions"] as List).map((e) => Solution.fromJson(e)).toList(),
     );
   }
 }
 
 class Solution {
-  final String id;
+  final int id;
   final String uuid;
   final String title;
   final String thumbnail;
@@ -54,7 +51,7 @@ class Solution {
 
   factory Solution.fromJson(Map<String, dynamic> json) {
     return Solution(
-      id: json['@id'] ?? "",
+      id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
       description: List<String>.from(json['description'] ?? []),
@@ -62,6 +59,3 @@ class Solution {
     );
   }
 }
-
-
-

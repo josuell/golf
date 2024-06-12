@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/fault/fault_service.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/fault_details.dart';
+import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/faults_general_parameter_model.dart';
 
 class FoulProvider with ChangeNotifier {
@@ -9,8 +10,7 @@ class FoulProvider with ChangeNotifier {
   String errorMessage = "";
   FaultGeneralParameterModel? foulGeneralParameter;
   final FaultService _service = FaultService();
-  late FaultDetailsModel faultDetailsData;
-
+  FaultDetailsModel? faultDetailsData;
 
   changeLoading(bool onLoading) {
     this.onLoading = onLoading;
@@ -37,14 +37,15 @@ class FoulProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getTrainingFaultDetails(FaultDetailsModel faultId) async {
-    try{
+  Future<void> getTrainingFaultDetails({required FaultModel faultId}) async {
+    try {
       changeLoading(true);
-      faultDetailsData = await _service.getTrainingFaultDetails(faultId.id);
-    }catch(error){
+      faultDetailsData =
+          await _service.getTrainingFaultDetails(faultId: faultId.id);
+    } catch (error) {
       setErrorValue(hasError: true);
       throw Exception(error);
-    }finally {
+    } finally {
       changeLoading(false);
     }
   }

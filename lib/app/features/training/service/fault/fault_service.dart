@@ -30,8 +30,11 @@ class FaultService {
     return generalParameterModel!;
   }
 
-  Future<FaultDetailsModel> getTrainingFaultDetails(int faultId) async{
-    Response response = await _api.dio().then((value) => value.get(FaultEndpoint.details(faultId : faultId)));
+  Future<FaultDetailsModel> getTrainingFaultDetails(
+      {required int faultId}) async {
+    Response response = await _api
+        .dio()
+        .then((value) => value.get(FaultEndpoint.details(faultId: faultId)));
     return FaultDetailsModel.fromJson(response.data);
   }
 }
