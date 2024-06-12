@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -6,11 +7,14 @@ import 'package:inside_golf_mobile/app/features/subscription/provider/subscripti
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_card.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
@@ -31,6 +35,16 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   bool isPromo = false;
   TextEditingController promoCode = TextEditingController();
   PriceModel? _selectedValue;
+
+  @override
+  void initState() {
+    super.initState();
+    _selectedValue = PriceModel(
+      price: 50,
+      interval: "3 mois",
+      promoReductionRate: 10,
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -62,136 +76,193 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    CustomTextField(
-                      controller: promoCode,
-                      hintText: word.enterCodePlaceholder,
-                      labelText: word.reductionCode,
-                      tooltipMessage: "Misy tooltip",
-                      onChange: (value) {
+                    Column(
+                      children: [
+                        CustomTextField(
+                          controller: promoCode,
+                          hintText: word.enterCodePlaceholder,
+                          labelText: word.reductionCode,
+                          tooltipMessage: "Misy tooltip",
+                          onChange: (value) {
+                            setState(() {
+                              promoCode.text = value;
+                            });
+                          },
+                          validator: (validator) => null,
+                        ),
+                        Visibility(
+                          visible: promoCode.text.isNotEmpty,
+                          child: Column(
+                            children: [
+                              const SizedBox(
+                                height: 16,
+                              ),
+                              IgnorePointer(
+                                ignoring: isPromo,
+                                child: CustomTextButton(
+                                  text: word.validate,
+                                  backgroundColor: isPromo
+                                      ? ColorsPallete.grey40
+                                      : ColorsPallete.green60,
+                                  onPressed: () {
+                                    setState(() {
+                                      isPromo = true;
+                                    });
+                                  },
+                                ),
+                              ),
+                            ],
+                          ),
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    PurchaseCard(
+                      title: widget.isOffer!
+                          ? "${word.subscription} ${widget.offerModel.title}"
+                          : "${word.formation} ${widget.offerModel.title}",
+                      priceList: widget.offerModel.prices ??
+                          [
+                            PriceModel(
+                              price: 50,
+                              interval: "3 mois",
+                              promoReductionRate: 10,
+                            ),
+                            PriceModel(
+                              price: 22,
+                              interval: "3 mois",
+                              promoReductionRate: 2,
+                            ),
+                          ],
+                      isOffer: widget.isOffer,
+                      isPromo: isPromo,
+                      onCallback: (price) {
                         setState(() {
-                          promoCode.text = value;
+                          _selectedValue = price;
                         });
                       },
-                      validator: (validator) => null,
-                    ),
-                    Visibility(
-                      visible: promoCode.text.isNotEmpty,
-                      child: CustomTextButton(
-                        text: word.validate,
-                        onPressed: () {},
-                      ),
                     ),
                     const SizedBox(
                       height: 16,
                     ),
-                    // Expanded(
-                    //   child: PurchaseCard(
-                    //     title: widget.isOffer!
-                    //         ? "${word.subscription} ${widget.offerModel.title}"
-                    //         : "${word.formation} ${widget.offerModel.title}",
-                    //     priceList: widget.offerModel.prices ?? [],
-                    //     isOffer: widget.isOffer,
-                    //     isPromo: isPromo,
-                    //     onCallback: (price) {
-                    //       SchedulerBinding.instance.addPostFrameCallback((_) {
-                    //         setState(() {
-                    //           _selectedValue = price;
-                    //         });
-                    //       });
-                    //     },
-                    //   ),
-                    // ),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                    Text(
-                      word.paymentMethod,
-                      style: textTheme.titleMedium,
-                    ),
-                    const SizedBox(
-                      height: 4,
-                    ),
-                    Text(
-                      word.paymentMethodDescription,
-                      style: textTheme.displayMedium!
-                          .copyWith(fontWeight: FontWeight.bold),
-                    ),
-                    const SizedBox(
-                      height: 24,
-                    ),
-                    CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
+                    Column(
+                      children: [
+                        Text(
+                          word.paymentMethod,
+                          style: textTheme.titleMedium,
+                        ),
+                        const SizedBox(
+                          height: 4,
+                        ),
+                        Text(
+                          word.paymentMethodDescription,
+                          style: textTheme.displayMedium!
+                              .copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(
+                          height: 24,
+                        ),
+                        CustomButton(
+                          text: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                word.payWith,
+                                style: textTheme.displayMedium,
+                              ),
+                              SvgPicture.asset(AppIconAssets.stripe),
+                            ],
                           ),
-                          SvgPicture.asset(AppIconAssets.stripe),
-                        ],
-                      ),
-                      onPressed: () async {
-                        try {
-                          await subscriptionProvider.initPaymentSheet(
-                            currency: "eur",
-                            amount: 200, //_selectedValue!.price,
-                            description:
-                                "Test Payment Mobile", //widget.offerModel.description,
-                            email: profilProvider.profil.email,
-                          );
-                          await Stripe.instance.presentPaymentSheet();
-                        } catch (e) {
-                          print(e);
-                        }
-                      },
-                    ),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                    CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
+                          onPressed: () async {
+                            try {
+                              await subscriptionProvider.initPaymentSheet(
+                                currency: "eur",
+                                amount: _selectedValue!.price,
+                                description:
+                                    "Test Payment Mobile", //widget.offerModel.description,
+                                email: profilProvider.profil.email,
+                              );
+                              await Stripe.instance.presentPaymentSheet();
+                              successDialog(
+                                word.paymentSucces,
+                                onCallback: (ctx) {
+                                  subscriptionProvider.onLoading(false);
+                                },
+                              );
+                            } on StripeException catch (e) {
+                              if (e.error.code.name
+                                  .toLowerCase()
+                                  .contains("canceled")) {
+                                subscriptionProvider.onLoading(false);
+                              } else {
+                                errorDialog(
+                                  word.paymentError,
+                                  onCallback: () {
+                                    subscriptionProvider.onLoading(false);
+                                  },
+                                );
+                              }
+                            } catch (e) {
+                              errorDialog(
+                                word.paymentErrorOnInit,
+                                onCallback: () {
+                                  subscriptionProvider.onLoading(false);
+                                },
+                              );
+                            }
+                          },
+                        ),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        CustomButton(
+                          text: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                word.payWith,
+                                style: textTheme.displayMedium,
+                              ),
+                              SvgPicture.asset(AppIconAssets.paypal)
+                            ],
                           ),
-                          SvgPicture.asset(AppIconAssets.paypal)
-                        ],
-                      ),
-                      onPressed: () {},
-                    ),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                    CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
+                          onPressed: () {},
+                        ),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        CustomButton(
+                          text: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                word.payWith,
+                                style: textTheme.displayMedium,
+                              ),
+                              SvgPicture.asset(AppIconAssets.googlePay)
+                            ],
                           ),
-                          SvgPicture.asset(AppIconAssets.googlePay)
-                        ],
-                      ),
-                      onPressed: () {},
-                    ),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                    CustomButton(
-                      text: Row(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        children: [
-                          Text(
-                            word.payWith,
-                            style: textTheme.displayMedium,
+                          onPressed: () {},
+                        ),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        CustomButton(
+                          text: Row(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Text(
+                                word.payWith,
+                                style: textTheme.displayMedium,
+                              ),
+                              SvgPicture.asset(AppIconAssets.applePay)
+                            ],
                           ),
-                          SvgPicture.asset(AppIconAssets.applePay)
-                        ],
-                      ),
-                      onPressed: () {},
+                          onPressed: () {},
+                        ),
+                      ],
                     ),
                     const SizedBox(
                       height: 16,
@@ -204,5 +275,56 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         ),
       );
     });
+  }
+
+  void successDialog(
+    String message, {
+    void Function(BuildContext ctx)? onCallback,
+    bool canPop = true,
+    bool autoClosed = true,
+    String? buttonText,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (ctx) {
+        return PopScope(
+          canPop: canPop,
+          child: MessageDialog(
+            text: message,
+            autoCloseOnPrimaryButtonClicked: autoClosed,
+            primaryButtonText: buttonText ?? "OK",
+            dialogType: DialogType.success,
+            primaryButtonAction: () => onCallback!(ctx),
+          ),
+        );
+      },
+    );
+  }
+
+  void errorDialog(
+    String message, {
+    void Function()? onCallback,
+    String? textButton,
+  }) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          canPop: false,
+          child: MessageDialog(
+            text: message,
+            primaryButtonText: textButton,
+            dialogType: DialogType.error,
+            primaryButtonAction: () {
+              if (onCallback != null) {
+                onCallback();
+              }
+            },
+          ),
+        );
+      },
+    );
   }
 }

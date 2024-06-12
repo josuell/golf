@@ -7,15 +7,20 @@ import 'package:inside_golf_mobile/app/features/subscription/service/stripe_serv
 class SubscriptionProvider with ChangeNotifier {
   bool isLoading = false;
   final StripeService _stripeService = StripeService();
+
+  void onLoading(bool isLoading) {
+    this.isLoading = isLoading;
+    notifyListeners();
+  }
+
   Future<void> initPaymentSheet({
     required String currency,
-    required int amount,
+    required double amount,
     required String description,
     required String email,
   }) async {
     try {
-      isLoading = true;
-      notifyListeners();
+      onLoading(true);
       final data = await _stripeService.createPaymentIntent(
         currency: currency,
         amount: amount,
@@ -30,6 +35,7 @@ class SubscriptionProvider with ChangeNotifier {
           paymentIntentClientSecret: data['client_secret'],
           customerEphemeralKeySecret: data['ephemeralKey'],
           customerId: data['id'],
+          billingDetails: BillingDetails(email: email, name: "Fmap"),
           // applePay: const PaymentSheetApplePay(
           //   merchantCountryCode: "FR",
           // ),
@@ -37,13 +43,9 @@ class SubscriptionProvider with ChangeNotifier {
           //   merchantCountryCode: "FR",
           //   testEnv: true,
           // ),
-          style: ThemeMode.dark,
+          style: ThemeMode.light,
         ),
       );
-      isLoading = true;
-      notifyListeners();
-    } on StripeException catch (e) {
-      throw Exception(e);
     } catch (e) {
       throw Exception();
     }

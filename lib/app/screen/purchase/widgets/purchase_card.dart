@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
@@ -46,7 +45,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
   }
 
   double currencyWithPromo(PriceModel price) {
-    return (price.promoReductionRate! * price.price) / 100;
+    return ((price.promoReductionRate ?? 1) * price.price) / 100;
   }
 
   double totalPrice(PriceModel price) {
@@ -57,7 +56,6 @@ class _PurchaseCardState extends State<PurchaseCard> {
   void initState() {
     super.initState();
     _selectedValue = widget.priceList[0];
-    widget.onCallback(_selectedValue);
   }
 
   @override
@@ -84,201 +82,246 @@ class _PurchaseCardState extends State<PurchaseCard> {
           const SizedBox(
             height: 10,
           ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              widget.isOffer!
-                  ? Container(
-                      width: 136,
-                      height: 136,
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        children: [
-                          Text(
-                            FormatStringUtils.formatCurrencyToEuro(
-                              _selectedValue.price,
+          SizedBox(
+            height: 136,
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: [
+                widget.isOffer!
+                    ? Container(
+                        width: 136,
+                        padding: const EdgeInsets.all(16),
+                        decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(
+                            color: ColorsPallete.green60,
+                          ),
+                          color: ColorsPallete.white,
+                        ),
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            Text(
+                              FormatStringUtils.formatCurrencyToEuro(
+                                _selectedValue.price,
+                              ),
+                              style: textTheme.titleSmall!.copyWith(
+                                fontSize: 20,
+                                color: ColorsPallete.blue80,
+                              ),
                             ),
-                          ),
-                          Text(_selectedValue.interval!),
-                        ],
-                      ),
-                    )
-                  : Image.asset(AppImageAssets.swing),
-              Container(
-                margin: const EdgeInsets.only(left: 24),
-                child: ListView.builder(
-                  itemCount: widget.priceList.length,
-                  shrinkWrap: true,
-                  itemBuilder: (context, index) {
-                    return SizedBox(
-                      width: double.maxFinite,
-                      child: Column(
-                        children: [
-                          RadioListTile<PriceModel>(
-                            value: widget.priceList[index],
-                            groupValue: _selectedValue,
-                            onChanged: (value) {
-                              setState(() {
-                                _selectedValue = value!;
-                              });
-                              widget.onCallback(_selectedValue);
-                            },
-                            title: Text(
-                              widget.priceList[index].price.toString(),
+                            Text(
+                              "(${_selectedValue.interval!})",
+                              style: textTheme.displaySmall!.copyWith(
+                                fontSize: 8,
+                                color: ColorsPallete.blue80,
+                              ),
                             ),
-                            activeColor: ColorsPallete.green60,
-                            contentPadding: EdgeInsets.zero,
-                          ),
-                          Visibility(
-                            visible: widget.isOffer!,
-                            child: Text(widget.priceList[index].interval!),
-                          ),
-                        ],
-                      ),
-                    );
-                  },
+                          ],
+                        ),
+                      )
+                    : Image.asset(AppImageAssets.swing),
+                Expanded(
+                  child: Container(
+                    margin: const EdgeInsets.only(left: 24),
+                    child: ListView(
+                      children: widget.priceList.map((element) {
+                        return Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Row(
+                              children: [
+                                Radio<PriceModel>(
+                                  value: element,
+                                  groupValue: _selectedValue,
+                                  onChanged: (value) {
+                                    setState(() {
+                                      _selectedValue = value!;
+                                    });
+                                    widget.onCallback(_selectedValue);
+                                  },
+                                  materialTapTargetSize:
+                                      MaterialTapTargetSize.shrinkWrap,
+                                  activeColor: ColorsPallete.green60,
+                                  autofocus: true,
+                                ),
+                                Text(
+                                  element.price.toString(),
+                                  style: textTheme.displaySmall!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: ColorsPallete.white,
+                                  ),
+                                ),
+                              ],
+                            ),
+                            Visibility(
+                              visible: widget.isOffer!,
+                              child: Container(
+                                margin: const EdgeInsets.only(left: 10),
+                                child: Text(
+                                  element.interval!,
+                                  style: textTheme.displaySmall!.copyWith(
+                                    color: ColorsPallete.white,
+                                  ),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                          ],
+                        );
+                      }).toList(),
+                    ),
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
           const SizedBox(
             height: 10,
           ),
-          // CollapsibleBloc(
-          //   iconSize: 27,
-          //   iconColor: Colors.white,
-          //   content: Column(
-          //     children: [
-          //       ExpandedTextsBloc(
-          //         height: 50,
-          //         leading: Text(
-          //           word.priceTTC,
-          //           style: textTheme.titleSmall!.copyWith(
-          //             fontSize: 18,
-          //             color: Colors.white,
-          //           ),
-          //         ),
-          //         ending: Text(
-          //           FormatStringUtils.formatCurrencyToEuro(
-          //               _selectedValue.price),
-          //           style: textTheme.titleSmall!.copyWith(
-          //             fontSize: 18,
-          //             color: Colors.white,
-          //             decoration: widget.isPromo!
-          //                 ? TextDecoration.lineThrough
-          //                 : TextDecoration.none,
-          //           ),
-          //         ),
-          //       ),
-          //       Visibility(
-          //         visible: widget.isPromo!,
-          //         child: ExpandedTextsBloc(
-          //           leading: Text(
-          //             word.priceAfterPromo,
-          //             style: textTheme.titleSmall!.copyWith(
-          //               fontSize: 18,
-          //               color: Colors.white,
-          //             ),
-          //           ),
-          //           ending: Expanded(
-          //             child: Column(
-          //               crossAxisAlignment: CrossAxisAlignment.end,
-          //               children: [
-          //                 Text(
-          //                   FormatStringUtils.formatCurrencyToEuro(
-          //                     totalPrice(_selectedValue),
-          //                   ),
-          //                   style: textTheme.titleSmall!.copyWith(
-          //                     fontSize: 18,
-          //                     color: ColorsPallete.green40,
-          //                   ),
-          //                 ),
-          //                 Text(
-          //                   word.promoText(
-          //                     _selectedValue.promoReductionRate!,
-          //                     currencyWithPromo(_selectedValue),
-          //                   ),
-          //                   textAlign: TextAlign.end,
-          //                   overflow: TextOverflow.clip,
-          //                   style: textTheme.titleSmall!.copyWith(
-          //                     fontSize: 18,
-          //                     color: ColorsPallete.green40,
-          //                   ),
-          //                 ),
-          //               ],
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //       ExpandedTextsBloc(
-          //         height: 50,
-          //         leading: Text(
-          //           word.ht,
-          //           style: textTheme.titleSmall!.copyWith(
-          //             fontSize: 18,
-          //             color: Colors.white,
-          //           ),
-          //         ),
-          //         ending: Text(
-          //           FormatStringUtils.formatCurrencyToEuro(
-          //             calculateHT(
-          //               _selectedValue.price,
-          //               20,
-          //             ),
-          //           ),
-          //           style: textTheme.titleSmall!.copyWith(
-          //             fontSize: 18,
-          //             color: Colors.white,
-          //           ),
-          //         ),
-          //       ),
-          //       ExpandedTextsBloc(
-          //         height: 50,
-          //         leading: Text(
-          //           word.tva,
-          //           style: textTheme.titleSmall!.copyWith(
-          //             fontSize: 18,
-          //             color: Colors.white,
-          //           ),
-          //         ),
-          //         ending: Text(
-          //           FormatStringUtils.formatCurrencyToEuro(
-          //             calculateTVA(
-          //               _selectedValue.price,
-          //               20,
-          //             ),
-          //           ),
-          //           style: textTheme.titleSmall!.copyWith(
-          //             fontSize: 18,
-          //             color: Colors.white,
-          //           ),
-          //         ),
-          //       ),
-          //       Visibility(
-          //         visible: widget.isPromo!,
-          //         child: ExpandedTextsBloc(
-          //           height: 50,
-          //           leading: Text(
-          //             word.total,
-          //             style: textTheme.titleSmall!.copyWith(
-          //               fontSize: 18,
-          //               color: Colors.white,
-          //             ),
-          //           ),
-          //           ending: Text(
-          //             FormatStringUtils.formatCurrencyToEuro(
-          //               totalPrice(_selectedValue),
-          //             ),
-          //             style: textTheme.titleSmall!.copyWith(
-          //               fontSize: 18,
-          //               color: Colors.white,
-          //             ),
-          //           ),
-          //         ),
-          //       ),
-          //     ],
-          //   ),
-          // )
+          CollapsibleBloc(
+            iconSize: 27,
+            iconColor: Colors.white,
+            content: Column(
+              children: [
+                ExpandedTextsBloc(
+                  height: 50,
+                  leading: Text(
+                    word.priceTTC,
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                  ending: Text(
+                    FormatStringUtils.formatCurrencyToEuro(
+                      _selectedValue.price,
+                    ),
+                    textAlign: TextAlign.center,
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 18,
+                      color: Colors.white,
+                      decorationColor: ColorsPallete.white,
+                      decorationThickness: 2,
+                      decoration: widget.isPromo!
+                          ? TextDecoration.lineThrough
+                          : TextDecoration.none,
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: widget.isPromo!,
+                  child: ExpandedTextsBloc(
+                    leading: Expanded(
+                      child: Text(
+                        word.priceAfterPromo,
+                        style: textTheme.titleSmall!.copyWith(
+                          fontSize: 18,
+                          color: Colors.white,
+                        ),
+                      ),
+                    ),
+                    ending: Expanded(
+                      child: Column(
+                        crossAxisAlignment: CrossAxisAlignment.end,
+                        children: [
+                          Text(
+                            FormatStringUtils.formatCurrencyToEuro(
+                              totalPrice(_selectedValue),
+                            ),
+                            style: textTheme.displayMedium!.copyWith(
+                              color: ColorsPallete.green40,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          Text(
+                            word.promoText(
+                              _selectedValue.promoReductionRate!,
+                              currencyWithPromo(_selectedValue),
+                            ),
+                            textAlign: TextAlign.end,
+                            overflow: TextOverflow.clip,
+                            style: textTheme.displayMedium!.copyWith(
+                              color: ColorsPallete.green40,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ),
+                ),
+                ExpandedTextsBloc(
+                  height: 50,
+                  leading: Text(
+                    word.ht,
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                  ending: Text(
+                    FormatStringUtils.formatCurrencyToEuro(
+                      calculateHT(
+                        _selectedValue.price,
+                        20,
+                      ),
+                    ),
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                ExpandedTextsBloc(
+                  height: 50,
+                  leading: Text(
+                    word.tva,
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                  ending: Text(
+                    FormatStringUtils.formatCurrencyToEuro(
+                      calculateTVA(
+                        _selectedValue.price,
+                        20,
+                      ),
+                    ),
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 18,
+                      color: Colors.white,
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: widget.isPromo!,
+                  child: ExpandedTextsBloc(
+                    height: 50,
+                    leading: Text(
+                      word.total,
+                      style: textTheme.titleSmall!.copyWith(
+                        fontSize: 18,
+                        color: Colors.white,
+                      ),
+                    ),
+                    ending: Text(
+                      FormatStringUtils.formatCurrencyToEuro(
+                        totalPrice(_selectedValue),
+                      ),
+                      style: textTheme.titleSmall!.copyWith(
+                        fontSize: 18,
+                        color: Colors.white,
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          )
         ],
       ),
     );

@@ -187,6 +187,9 @@
     "steps":"étapes",
     "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
     "questionRequired":"Les questions sont obligatoires afin de définir votre profil",
-    "promoText" : "{promoRate}% soit -{promoPrice} d'économie",
-    "formation" : "Formation"
+    "promoText" : "{promoRate}% soit -{promoPrice} € d'économie",
+    "formation" : "Formation",
+    "paymentErrorOnInit" : "Une erreur c'est produite lors de l'initialization du payments",
+    "paymentError" : "Une erreur c'est produite lors de la procédure de payment",
+    "paymentSucces" : "Votre payment est effectué avec succès"
 }

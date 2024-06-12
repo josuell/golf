@@ -771,7 +771,7 @@
     "@questionRequired":{
         "description":"Les questions sont obligatoires afin de définir votre profil"
     },
-    "promoText" : "{promoRate}% soit -{promoPrice} d'économie",
+    "promoText" : "{promoRate}% soit -{promoPrice} € d'économie",
     "@promoText": {
         "description": "Promo Rate",
         "placeholders" : {
@@ -789,5 +789,17 @@
     "formation" : "Formation",
     "@formation": {
         "description": "Formation"
+    },
+    "paymentErrorOnInit" : "Une erreur c'est produite lors de l'initialization du payments",
+    "@paymentErrorOnInit": {
+        "description": "Une erreur c'est produite lors de l'initialization du payments"
+    },
+    "paymentError" : "Une erreur c'est produite lors de la procédure de payment",
+    "@paymentError": {
+        "description": "Une erreur c'est produite lors de la procédure de payment"
+    },
+    "paymentSucces" : "Votre payment est effectué avec succès",
+    "@paymentSucces": {
+        "description": "Votre payment est effectué avec succès"
     }
 }

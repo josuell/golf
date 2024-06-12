@@ -24,7 +24,7 @@ class StripeService {
 
   Future<Map<String, dynamic>> createPaymentIntent({
     required String currency,
-    required int amount,
+    required double amount,
     required String description,
     required String email,
   }) async {
@@ -39,10 +39,11 @@ class StripeService {
         ),
         data: {
           "currency": currency,
-          "amount": amount.toString(),
+          "amount": (amount.toInt() * 100).toString(),
           "automatic_payment_methods[enabled]": true,
           "description": description,
           "receipt_email": email,
+          "use_stripe_sdk": true,
           // "customer": email,
         },
       );
