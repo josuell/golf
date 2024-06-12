@@ -59,13 +59,13 @@ class Details extends StatelessWidget {
                 child: SingleChildScrollView(
                   child: Column(
                     children: [
-                      VideoWidget(
-                        videoId:
-                            FormatStringUtils.parseVimeoUrlToID(videoUrl ?? ""),
-                        defaultImageUrl: thumbnail ?? "",
-                        canDisplayToFullScreen: false,
-                        videoUuid: uuid ?? "",
-                      ),
+                      // VideoWidget(
+                      //   videoId:
+                      //       FormatStringUtils.parseVimeoUrlToID(videoUrl ?? ""),
+                      //   defaultImageUrl: thumbnail ?? "",
+                      //   canDisplayToFullScreen: false,
+                      //   videoUuid: uuid ?? "",
+                      // ),
                       Padding(
                         padding: const EdgeInsets.all(16),
                         child: Column(
