@@ -30,6 +30,8 @@ class TrainingFaultsListScreen extends StatefulWidget {
 }
 
 class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
+  List<SectionFaultModel>? fromSearch;
+
   @override
   void initState() {
     super.initState();
@@ -43,6 +45,48 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     if (provider.foulGeneralParameter == null || refetch) {
       await provider.getTrainingFoul();
     }
+  }
+
+  _searchFault(String value) {
+    List<SectionFaultModel> newSections = [];
+    var provider = Provider.of<FoulProvider>(context, listen: false);
+    if (provider.foulGeneralParameter != null &&
+        provider.foulGeneralParameter!.sections != null) {
+      var sections = provider.foulGeneralParameter!.sections;
+      for (var section in sections!) {
+        var checkIf = section.title.toLowerCase().contains(
+              value.toLowerCase(),
+            );
+        var checkFaults = _deepSearch(
+          section,
+          value,
+        );
+
+        if (checkFaults.isEmpty && checkIf) {
+          newSections.add(section);
+        } else if (checkFaults.isNotEmpty) {
+          newSections.add(
+            SectionFaultModel(title: section.title, faults: checkFaults),
+          );
+        }
+      }
+    }
+    setState(() {
+      fromSearch = newSections;
+    });
+  }
+
+  List<FaultModel> _deepSearch(
+    SectionFaultModel section,
+    String value,
+  ) {
+    return section.faults
+        .where(
+          (fault) => fault.title.toLowerCase().contains(
+                value.toLowerCase(),
+              ),
+        )
+        .toList();
   }
 
   @override
@@ -87,7 +131,11 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                     ),
                     child: CustomTextField(
                       hintText: "Recherche une faute",
-                      onChange: (value) {},
+                      onChange: (value) {
+                        if (value.isNotEmpty) {
+                          _searchFault(value);
+                        }
+                      },
                       validator: (validator) => null,
                       prefixIcon: Container(
                         margin: const EdgeInsets.symmetric(
@@ -144,13 +192,15 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                                 ),
                                 Column(
                                   children: List.generate(
-                                    provider.foulGeneralParameter?.sections
-                                            ?.length ??
-                                        0,
+                                    fromSearch != null
+                                        ? fromSearch!.length
+                                        : (provider.foulGeneralParameter
+                                                ?.sections?.length ??
+                                            0),
                                     (index) {
-                                      var section = provider
-                                          .foulGeneralParameter!
-                                          .sections![index];
+                                      var section = (fromSearch ??
+                                          provider.foulGeneralParameter!
+                                              .sections!)[index];
                                       return foulSection(
                                         section,
                                       );
@@ -210,8 +260,11 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
   foulWidget(FaultModel foul) {
     return GestureDetector(
       onTap: () {
-        pushScreenWithNavBar(context,
-            FaultDetailsScreen(fault: foul,));
+        pushScreenWithNavBar(
+            context,
+            FaultDetailsScreen(
+              fault: foul,
+            ));
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
