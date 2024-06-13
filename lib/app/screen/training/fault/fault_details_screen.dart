@@ -50,91 +50,88 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
         isLoading: provider.onLoading,
         child: Scaffold(
           body: SafeArea(
-              child: SingleChildScrollView(
-            child: Column(
-              children: [
-                CustomAppBar(title: provider.faultDetailsData!.title),
-                const SizedBox(
-                  height: 24,
-                ),
-                VideoWidget(
-                  videoId: FormatStringUtils.parseVimeoUrlToID(
-                      provider.faultDetailsData!.videoUrl),
-                  defaultImageUrl: provider.faultDetailsData!.thumbnail,
-                  canDisplayToFullScreen: false,
-                  videoUuid: provider.faultDetailsData!.uuid,
-                ),
-                const SizedBox(
-                  height: 24,
-                ),
-                Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                  child: Column(
-                    children: [
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          provider.faultDetailsData!.subTitle,
-                          style: textTheme.displayLarge!.copyWith(
-                            fontWeight: FontWeight.bold,
-                            color: ColorsPallete.blue80,
-                          ),
+              child: Column(
+            children: [
+              CustomAppBar(title: provider.faultDetailsData!.title),
+              const SizedBox(
+                height: 24,
+              ),
+              VideoWidget(
+                videoId: FormatStringUtils.parseVimeoUrlToID(
+                    provider.faultDetailsData!.videoUrl),
+                defaultImageUrl: provider.faultDetailsData!.thumbnail,
+                canDisplayToFullScreen: false,
+                videoUuid: provider.faultDetailsData!.uuid,
+              ),
+              const SizedBox(
+                height: 24,
+              ),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                child: Column(
+                  children: [
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        provider.faultDetailsData!.subTitle,
+                        style: textTheme.displayLarge!.copyWith(
+                          fontWeight: FontWeight.bold,
+                          color: ColorsPallete.blue80,
                         ),
                       ),
-                      Align(
-                        alignment: Alignment.centerLeft,
-                        child: Text(
-                          provider.faultDetailsData!.description,
-                          style: textTheme.displayMedium,
-                        ),
+                    ),
+                    Align(
+                      alignment: Alignment.centerLeft,
+                      child: Text(
+                        provider.faultDetailsData!.description,
+                        style: textTheme.displayMedium,
                       ),
-                    ],
-                  ),
+                    ),
+                  ],
                 ),
-                const SizedBox(
-                  height: 24,
-                ),
-                SizedBox(
-                  height: MediaQuery.of(context).size.height,
-                  child: ListView.builder(
-                    shrinkWrap: true,
-                    itemCount: provider.faultDetailsData!.solutions.length,
-                    itemBuilder: (context, index) {
-                      return Column(
-                        children: [
-                          SizedBox(
-                            height: MediaQuery.of(context).size.height / 4,
-                            child: Details(
-                              videoUrl: provider.faultDetailsData!.videoUrl,
-                              thumbnail: provider.faultDetailsData!.thumbnail,
-                              uuid: provider.faultDetailsData!.uuid,
-                              subTitle: provider.faultDetailsData!.subTitle,
-                              solutionsLength:
-                                  provider.faultDetailsData!.solutions.length,
-                              solutionTitle: provider
-                                  .faultDetailsData!.solutions[index].title,
-                              solutionVideoUrl:
-                                  "https://vimeo.com/943430183/f45781f231?share=copy",
-                              solutionThumbnailUrl: provider
-                                  .faultDetailsData!.solutions[index].thumbnail,
-                              solutionUuid: provider
-                                  .faultDetailsData!.solutions[index].uuid,
-                              solutionDescriptionLength: provider
-                                  .faultDetailsData!
-                                  .solutions[index]
-                                  .description
-                                  .length,
-                              solutionDescription: provider.faultDetailsData!
-                                  .solutions[index].description,
-                            ),
+              ),
+              const SizedBox(
+                height: 24,
+              ),
+              Flexible(
+                child: ListView.builder(
+                  shrinkWrap: true,
+                  itemCount: provider.faultDetailsData!.solutions.length,
+                  itemBuilder: (context, index) {
+                    return Column(
+                      children: [
+                        SizedBox(
+                          height: MediaQuery.of(context).size.height / 4,
+                          child: Details(
+                            videoUrl: provider.faultDetailsData!.videoUrl,
+                            thumbnail: provider.faultDetailsData!.thumbnail,
+                            uuid: provider.faultDetailsData!.uuid,
+                            subTitle: provider.faultDetailsData!.subTitle,
+                            solutionsLength:
+                                provider.faultDetailsData!.solutions.length,
+                            solutionTitle: provider
+                                .faultDetailsData!.solutions[index].title,
+                            solutionVideoUrl:
+                                "https://vimeo.com/943430183/f45781f231?share=copy",
+                            solutionThumbnailUrl: provider
+                                .faultDetailsData!.solutions[index].thumbnail,
+                            solutionUuid: provider
+                                .faultDetailsData!.solutions[index].uuid,
+                            solutionDescriptionLength: provider
+                                .faultDetailsData!
+                                .solutions[index]
+                                .description
+                                .length,
+                            solutionDescription: provider
+                                .faultDetailsData!.solutions[index].description,
                           ),
-                        ],
-                      );
-                    },
-                  ),
-                )
-              ],
-            ),
+                        ),
+                      ],
+                    );
+                  },
+                ),
+              )
+            ],
           )),
         ),
       );
