@@ -44,69 +44,31 @@ class Details extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             // CustomAppBar(title: detailsTitle),
-            const SizedBox(
-              height: 24,
-            ),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async {},
-                color: Colors.white,
-                backgroundColor: ColorsPallete.green60,
-                displacement: 0,
-                edgeOffset: 10,
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      // VideoWidget(
-                      //   videoId:
-                      //       FormatStringUtils.parseVimeoUrlToID(videoUrl ?? ""),
-                      //   defaultImageUrl: thumbnail ?? "",
-                      //   canDisplayToFullScreen: false,
-                      //   videoUuid: uuid ?? "",
-                      // ),
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              subTitle ?? "",
-                              style: textTheme.displayLarge!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: ColorsPallete.blue80),
-                            ),
-                            const SizedBox(
-                              height: 5,
-                            ),
-                            Text(
-                              "",
-                              style: textTheme.displayMedium,
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Column(children: [
-                              Container(
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                child: correctionContainer(
-                                  context: context,
-                                  word: word,
-                                  textTheme: textTheme,
-                                  videoUrl: solutionVideoUrl,
-                                  thumbnail: solutionThumbnailUrl,
-                                  uuid: solutionUuid,
-                                  title: solutionTitle,
-                                  descriptionLength: solutionDescriptionLength,
-                                  description: solutionDescription,
-                                ),
-                              )
-                            ])
-                          ],
-                        ),
-                      )
-                    ],
+            // const SizedBox(
+            //   height: 24,
+            // ),
+            RefreshIndicator(
+              onRefresh: () async {},
+              color: Colors.white,
+              backgroundColor: ColorsPallete.green60,
+              displacement: 0,
+              edgeOffset: 10,
+              child: SingleChildScrollView(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: correctionContainer(
+                    context: context,
+                    word: word,
+                    textTheme: textTheme,
+                    videoUrl: solutionVideoUrl,
+                    thumbnail: solutionThumbnailUrl,
+                    uuid: solutionUuid,
+                    title: solutionTitle,
+                    descriptionLength: solutionDescriptionLength,
+                    description: solutionDescription,
                   ),
                 ),
               ),
