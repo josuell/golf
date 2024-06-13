@@ -3,7 +3,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -31,10 +33,8 @@ class ProgramDetailsScreen extends StatefulWidget {
 }
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
-  bool onError = false;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchDetails();
@@ -43,14 +43,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   fetchDetails({bool refetch = false}) async {
     if (widget.subProgram.details == null || refetch == true) {
-      try {
-        var provider = Provider.of<ProgramProvider>(context, listen: false);
-        await provider.getSubProgramDetails(widget.subProgram);
-      } catch (error) {
-        setState(() {
-          onError = true;
-        });
-      }
+      var provider = Provider.of<ProgramProvider>(context, listen: false);
+      await provider.getSubProgramDetails(widget.subProgram);
     }
   }
 
@@ -61,21 +55,23 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.setErrorValue(hasError: false);
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchDetails(refetch: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchDetails(refetch: true);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
@@ -100,36 +96,39 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             mainAxisSize: MainAxisSize.min,
                             children: [
                               Stack(
-                                  alignment: Alignment.center,
-                                  // fit: StackFit.expand,
-                                  children: [
-                                    VideoWidget(
-                                      videoId:
-                                          FormatStringUtils.parseVimeoUrlToID(
-                                              widget.subProgram.details?.video
-                                                      .videoUrl ??
-                                                  ""),
-                                      defaultImageUrl: widget.subProgram.details
-                                              ?.video.thumbnail ??
-                                          "",
+                                alignment: Alignment.center,
+                                // fit: StackFit.expand,
+                                children: [
+                                  VideoWidget(
+                                    videoId:
+                                        FormatStringUtils.parseVimeoUrlToID(
+                                            widget.subProgram.details?.video
+                                                    .videoUrl ??
+                                                ""),
+                                    defaultImageUrl: widget.subProgram.details
+                                            ?.video.thumbnail ??
+                                        "",
+                                    videoUuid:
+                                        widget.subProgram.details?.video.uuid ??
+                                            "",
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    child: Container(
+                                      padding: const EdgeInsets.only(top: 30),
+                                      width: MediaQuery.of(context).size.width,
+                                      child: CustomAppBar(
+                                        isWhite: true,
+                                        title: widget.subProgram.name[0]
+                                                .toUpperCase() +
+                                            widget.subProgram.name
+                                                .substring(1)
+                                                .toLowerCase(),
+                                      ),
                                     ),
-                                    Positioned(
-                                        top: 0,
-                                        child: Container(
-                                            padding:
-                                                const EdgeInsets.only(top: 30),
-                                            width: MediaQuery.of(context)
-                                                .size
-                                                .width,
-                                            child: CustomAppBar(
-                                              isWhite: true,
-                                              title: widget.subProgram.name[0]
-                                                      .toUpperCase() +
-                                                  widget.subProgram.name
-                                                      .substring(1)
-                                                      .toLowerCase(),
-                                            )))
-                                  ]),
+                                  ),
+                                ],
+                              ),
                             ],
                           ),
                           Padding(
@@ -156,20 +155,22 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           MainAxisAlignment.spaceBetween,
                                       children: [
                                         CustomColumnButton(
-                                            leading: SvgPicture.asset(
-                                              AppIconAssets.shareIcon,
-                                              height: 35,
-                                              width: 35,
-                                              fit: BoxFit.cover,
+                                          leading: SvgPicture.asset(
+                                            AppIconAssets.shareIcon,
+                                            height: 35,
+                                            width: 35,
+                                            fit: BoxFit.cover,
+                                          ),
+                                          text: Text(
+                                            word.share,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: ColorsPallete.blue80,
+                                              fontSize: 10,
+                                              fontWeight: FontWeight.bold,
                                             ),
-                                            text: Text(word.share,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                        color: ColorsPallete
-                                                            .blue80,
-                                                        fontSize: 10,
-                                                        fontWeight:
-                                                            FontWeight.bold))),
+                                          ),
+                                        ),
                                       ],
                                     )
                                   ],
@@ -382,7 +383,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                   imageUrl: coach.imageUrl,
                                                 ),
                                                 Text(
-                                                  coach.name,
+                                                  coach.fullname,
                                                   style: textTheme
                                                       .displayMedium!
                                                       .copyWith(
@@ -424,24 +425,43 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         CustomTextButton(
-                            text: word.viewFullProgram,
-                            onPressed: () => pushWithNavBar(context,
-                                    MaterialPageRoute(builder: (_) {
-                                  return CompleteProgram(
-                                    programModel: widget.subProgram,
-                                  );
-                                }))),
+                          text: word.viewFullProgram,
+                          onPressed: () => pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) {
+                                return CompleteProgram(
+                                  programModel: widget.subProgram,
+                                );
+                              },
+                            ),
+                          ),
+                        ),
                         const SizedBox(
                           height: 16,
                         ),
                         CustomTextButton(
-                            text: word.buyProgram,
-                            backgroundColor: ColorsPallete.blue80,
-                            onPressed: () {}),
-                        // onPressed: () => pushWithNavBar(context,
-                        //         MaterialPageRoute(builder: (_) {
-                        //       return const CompleteProgram();
-                        //     })))
+                          text: word.buyProgram,
+                          backgroundColor: ColorsPallete.blue80,
+                          onPressed: () => pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) {
+                                return PurchaseScreen(
+                                  isOffer: false,
+                                  offerModel: OfferModel(
+                                    title: widget.subProgram.name[0]
+                                            .toUpperCase() +
+                                        widget.subProgram.name
+                                            .substring(1)
+                                            .toLowerCase(),
+                                    description: widget.subProgram.description,
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
                       ],
                     ),
                   ),

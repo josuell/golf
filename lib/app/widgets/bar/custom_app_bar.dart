@@ -13,7 +13,6 @@ class CustomAppBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           CustomBackButton(
             isWhite: isWhite,

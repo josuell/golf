@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/speed_training
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/fault/training_faults_list_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
@@ -86,8 +87,14 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         if (speedTrainingProvider.speedTrainings.isEmpty) {
           trainingLayout.removeAt(ConstantValue.speedTrainingLayoutIndex);
         }
-        if (morphotypesProvider.categories?.isEmpty ?? true) {
+        if (morphotypesProvider.categories.isEmpty) {
           trainingLayout.removeAt(ConstantValue.morphotypeTrainingLayoutIndex);
+        }
+        if (videosProvider.proVideoList.isEmpty) {
+          trainingLayout.removeAt(ConstantValue.proVideoTrainingLayoutIndex);
+        }
+        if (videosProvider.freeVideoList.isEmpty) {
+          trainingLayout.removeAt(ConstantValue.freeVideoTrainingLayoutIndex);
         }
       });
     } catch (e) {
@@ -139,7 +146,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         title: AppLocalizations.of(context)!.trainingFault,
         isBackgroundDark: true,
         gallery: TrainingLayoutGallery.trainingFault,
-        onButtonPressed: () {},
+        onButtonPressed: () {
+          pushScreenWithNavBar(
+            context,
+            const TrainingFaultsListScreen(),
+          );
+        },
         cardContent: Container(),
       ),
       TrainingLayout(
@@ -164,40 +176,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         gallery: TrainingLayoutGallery.small,
         onButtonPressed: () {
           pushScreenWithNavBar(
-              context,
-              VideosCategoriesScreen(
-                  onRefresh: (isRefetch) async {
-                    var provider =
-                        Provider.of<VideosProvider>(context, listen: false);
-                    if (isRefetch || provider.isNull(CategoryType.free)) {
-                      await provider.getCategories(CategoryType.free);
-                    }
-                    return Future.value(
-                        provider.categoriesByType[CategoryType.free]);
-                  },
-                  onElementPressed: (value) {
-                    pushScreenWithNavBar(
-                        context,
-                        ListVideosScreen(
-                          onRefresh: (isRefetch) async {
-                            var provider = Provider.of<VideosProvider>(context,
-                                listen: false);
-                            if (isRefetch || value.videos == null) {
-                              await provider.getVideos(category: value);
-                            }
-                            return Future.value(value.videos ?? []);
-                          },
-                          title: value.title,
-                          addPrefix: false,
-                        ));
-                  },
-                  appBarTitle: AppLocalizations.of(context)!.freeVideo,
-                  onCreatingElement: (value) {
-                    return ElementData(
-                      imageUrl: value.imageUrl,
-                      title: Container(),
-                    );
-                  }));
+            context,
+            VideosCategoriesScreen(
+              categoryType: CategoryType.free,
+              appBarTitle: AppLocalizations.of(context)!.freeVideo,
+            ),
+          );
         },
         cardContent: Container(),
       ),
@@ -209,66 +193,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         gallery: TrainingLayoutGallery.small,
         onButtonPressed: () {
           pushScreenWithNavBar(
-              context,
-              VideosCategoriesScreen(
-                  onRefresh: (isRefetch) async {
-                    var provider =
-                        Provider.of<VideosProvider>(context, listen: false);
-                    if (isRefetch || provider.isNull(CategoryType.pro)) {
-                      await provider.getCategories(CategoryType.pro);
-                    }
-                    return Future.value(
-                        provider.categoriesByType[CategoryType.pro]);
-                  },
-                  onElementPressed: (value) {
-                    pushScreenWithNavBar(
-                        context,
-                        ListVideosScreen(
-                          onRefresh: (isRefetch) async {
-                            var provider = Provider.of<VideosProvider>(context,
-                                listen: false);
-                            if (isRefetch || value.videos == null) {
-                              await provider.getVideos(category: value);
-                            }
-                            return Future.value(value.videos ?? []);
-                          },
-                          title: value.title,
-                          addPrefix: true,
-                        ));
-                  },
-                  appBarTitle: AppLocalizations.of(context)!.videoPerPro,
-                  onCreatingElement: (value) {
-                    return ElementData(
-                      imageUrl: value.imageUrl,
-                      title: Padding(
-                        padding: const EdgeInsets.only(bottom: 16),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.end,
-                          children: [
-                            Text(
-                              value.title.toUpperCase(),
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .titleMedium!
-                                  .copyWith(
-                                    color: Colors.white,
-                                  ),
-                            ),
-                            const SizedBox(
-                              height: 10,
-                            ),
-                            Text(
-                              "Pro golf",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayMedium!
-                                  .copyWith(color: Colors.white),
-                            )
-                          ],
-                        ),
-                      ),
-                    );
-                  }));
+            context,
+            VideosCategoriesScreen(
+              categoryType: CategoryType.pro,
+              appBarTitle: AppLocalizations.of(context)!.videoPerPro,
+            ),
+          );
         },
         cardContent: Container(),
       ),
@@ -523,7 +453,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       child: ListView.builder(
         itemCount: morphotypesProvider.onLoading
             ? 3
-            : morphotypesProvider.categories?.length ?? 0,
+            : morphotypesProvider.categories.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           return morphotypesProvider.onLoading
@@ -536,8 +466,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   index: 1,
                 )
               : SmallGallery(
-                  imageUrl: morphotypesProvider.categories![index].imageUrl,
-                  title: morphotypesProvider.categories![index].title,
+                  imageUrl: morphotypesProvider.categories[index].imageUrl,
+                  title: morphotypesProvider.categories[index].title,
                   showBadge: false,
                   isLoading: morphotypesProvider.onLoading,
                   index: index + 1,
@@ -545,7 +475,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     pushScreenWithNavBar(
                       context,
                       MorphotypesScreen(
-                          category: morphotypesProvider.categories![index]),
+                          category: morphotypesProvider.categories[index]),
                     );
                   },
                 );
@@ -558,66 +488,67 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     return SizedBox(
       width: 155,
       height: 207,
-      child: Builder(builder: (context) {
-        var categoriesList =
-            videosProvider.getCategoriesByKey(CategoryType.free);
-        return ListView.builder(
-          itemCount: videosProvider.onLoading ? 2 : categoriesList.length,
-          scrollDirection: Axis.horizontal,
-          itemBuilder: (context, index) {
-            var categoryVideo = categoriesList[index];
-            return SmallGallery(
-              onTap: () {
-                pushScreenWithNavBar(
-                    context,
-                    ListVideosScreen(
-                      onRefresh: (isRefetch) async {
-                        var provider =
-                            Provider.of<VideosProvider>(context, listen: false);
-                        if (isRefetch || categoryVideo.videos == null) {
-                          await provider.getVideos(category: categoryVideo);
-                        }
-                        return Future.value(categoryVideo.videos ?? []);
-                      },
-                      title: categoryVideo.title,
-                      addPrefix: false,
-                    ));
-              },
-              imageUrl: categoryVideo.imageUrl,
-              title: categoryVideo.title,
-              showBadge: true,
-              index: index + 1,
-              tag: Padding(
-                padding: const EdgeInsets.only(
-                  top: 9,
-                  right: 14,
-                ),
-                child: Row(
-                  mainAxisAlignment: MainAxisAlignment.end,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Container(
-                      padding: const EdgeInsets.all(5),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(14),
-                        color: ColorsPallete.orange90,
+      child: ListView.builder(
+        itemCount:
+            videosProvider.isLoading ? 3 : videosProvider.freeVideoList.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return videosProvider.isLoading
+              ? const SmallGallery(
+                  title: "Free video",
+                  imageUrl: "imageUrl",
+                  isLoading: true,
+                  showBadge: false,
+                  index: 1,
+                )
+              : SmallGallery(
+                  onTap: () {
+                    pushScreenWithNavBar(
+                      context,
+                      ListVideosScreen(
+                        title: videosProvider.freeVideoList[index].title,
+                        addPrefix: false,
+                        categoryType: CategoryType.free,
+                        videoCategoryModel: videosProvider.freeVideoList[index],
                       ),
-                      child: Text(
-                        "Free",
-                        style:
-                            Theme.of(context).textTheme.displayMedium!.copyWith(
+                    );
+                  },
+                  imageUrl: videosProvider.freeVideoList[index].imageUrl,
+                  title: videosProvider.freeVideoList[index].title,
+                  showBadge: true,
+                  index: index + 1,
+                  tag: Padding(
+                    padding: const EdgeInsets.only(
+                      top: 9,
+                      right: 14,
+                    ),
+                    child: Row(
+                      mainAxisAlignment: MainAxisAlignment.end,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Container(
+                          padding: const EdgeInsets.all(5),
+                          decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(14),
+                            color: ColorsPallete.orange90,
+                          ),
+                          child: Text(
+                            "Free",
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayMedium!
+                                .copyWith(
                                   fontWeight: FontWeight.bold,
                                   color: Colors.white,
                                 ),
-                      ),
-                    )
-                  ],
-                ),
-              ),
-            );
-          },
-        );
-      }),
+                          ),
+                        )
+                      ],
+                    ),
+                  ),
+                );
+        },
+      ),
     );
   }
 
@@ -626,35 +557,37 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       width: 155,
       height: 207,
       child: Builder(builder: (context) {
-        var categoriesList =
-            videosProvider.getCategoriesByKey(CategoryType.pro);
         return ListView.builder(
-          itemCount: videosProvider.onLoading ? 2 : categoriesList.length,
+          itemCount:
+              videosProvider.isLoading ? 3 : videosProvider.proVideoList.length,
           scrollDirection: Axis.horizontal,
           itemBuilder: (context, index) {
-            var categoryVideo = categoriesList[index];
-            return SmallGallery(
-              onTap: () {
-                pushScreenWithNavBar(
-                    context,
-                    ListVideosScreen(
-                      onRefresh: (isRefetch) async {
-                        var provider =
-                            Provider.of<VideosProvider>(context, listen: false);
-                        if (isRefetch || categoryVideo.videos == null) {
-                          await provider.getVideos(category: categoryVideo);
-                        }
-                        return Future.value(categoryVideo.videos ?? []);
-                      },
-                      title: categoryVideo.title,
-                      addPrefix: true,
-                    ));
-              },
-              imageUrl: categoryVideo.imageUrl,
-              title: categoryVideo.title,
-              showBadge: false,
-              index: index + 1,
-            );
+            return videosProvider.isLoading
+                ? const SmallGallery(
+                    title: "Free video",
+                    imageUrl: "imageUrl",
+                    isLoading: true,
+                    showBadge: false,
+                    index: 1,
+                  )
+                : SmallGallery(
+                    onTap: () {
+                      pushScreenWithNavBar(
+                        context,
+                        ListVideosScreen(
+                          videoCategoryModel:
+                              videosProvider.proVideoList[index],
+                          title: videosProvider.proVideoList[index].title,
+                          addPrefix: true,
+                          categoryType: CategoryType.pro,
+                        ),
+                      );
+                    },
+                    imageUrl: videosProvider.proVideoList[index].imageUrl,
+                    title: videosProvider.proVideoList[index].title,
+                    showBadge: false,
+                    index: index + 1,
+                  );
           },
         );
       }),

@@ -10,12 +10,16 @@ class ProgramService {
   final DioClient _api = DioClient();
 
   Future<List<ProgramModel>> getAllPrograms() async {
-    Response response = await _api.dio().then(
-          (value) => value.get(ProgramEndPoint.programs),
-        );
-    return (response.data["hydra:member"] as List<dynamic>)
-        .map((e) => ProgramModel.fromJson(e))
-        .toList();
+    try {
+      Response response = await _api.dio().then(
+            (value) => value.get(ProgramEndPoint.programs),
+          );
+      return (response.data["hydra:member"] as List<dynamic>)
+          .map((e) => ProgramModel.fromJson(e))
+          .toList();
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
@@ -39,5 +43,17 @@ class ProgramService {
         value.get(ProgramEndPoint.completePlan(subProgramId: programId)));
     var list = response.data["hydra:member"] as List<dynamic>;
     return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
+  }
+
+  Future<dynamic> getStepProgramList({required programId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.get(ProgramEndPoint.stepProgram(programId: programId)));
+    return response.data;
+  }
+
+  Future<dynamic> patchVideoToCompleted({required videoUuId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.patch(ProgramEndPoint.completeVideoStep(videoUuid: videoUuId)));
+    return response.data;
   }
 }

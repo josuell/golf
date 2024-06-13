@@ -18,7 +18,7 @@ class CoachContainer extends StatelessWidget {
             coaches.length,
             (index) => avatarWithBottomText(
                   imageUrl: coaches[index].imageUrl,
-                  name: coaches[index].name,
+                  name: coaches[index].fullname,
                   textTheme: textTheme,
                 )));
   }

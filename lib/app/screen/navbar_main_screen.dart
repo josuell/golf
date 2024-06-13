@@ -30,7 +30,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
   @override
   void initState() {
     controller = PersistentTabController(initialIndex: tabIndex);
-    Provider.of<UtilsProvider>(context, listen: false).controller = controller;
+    Provider.of<HelperProvider>(context, listen: false).controller = controller;
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       fetchProfile();

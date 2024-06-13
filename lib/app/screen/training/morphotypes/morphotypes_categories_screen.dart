@@ -23,7 +23,6 @@ class MorphotypesCategoriesScreen extends StatefulWidget {
 
 class _MorphotypesCategoriesScreenState
     extends State<MorphotypesCategoriesScreen> {
-  bool onError = false;
   @override
   void initState() {
     // TODO: implement initState
@@ -34,14 +33,8 @@ class _MorphotypesCategoriesScreenState
   }
 
   fetchCategories() async {
-    try {
-      var provider = Provider.of<MorphotypesProvider>(context, listen: false);
-      await provider.getCategories();
-    } catch (e) {
-      setState(() {
-        onError = true;
-      });
-    }
+    var provider = Provider.of<MorphotypesProvider>(context, listen: false);
+    await provider.getCategories();
   }
 
   @override
@@ -50,7 +43,8 @@ class _MorphotypesCategoriesScreenState
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<MorphotypesProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.resetError();
           showDialog(
             context: context,
             builder: (_) => MessageDialog(
@@ -88,7 +82,7 @@ class _MorphotypesCategoriesScreenState
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing) / 2) / height;
                         return GridView.builder(
-                            itemCount: provider.categories?.length ?? 0,
+                            itemCount: provider.categories.length,
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
                                     crossAxisCount: 2,
@@ -96,7 +90,7 @@ class _MorphotypesCategoriesScreenState
                                     crossAxisSpacing: spacing,
                                     childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
-                              var category = provider.categories![index];
+                              var category = provider.categories[index];
                               return InsertWidget(
                                   background: CustomCachedImage(
                                     imageUrl: category.imageUrl,

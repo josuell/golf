@@ -4,12 +4,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -17,14 +18,16 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:provider/provider.dart';
 
 class ListVideosScreen extends StatefulWidget {
-  final Future<List<VideoModel>> Function(bool isRefetch) onRefresh;
   final String title;
   final bool addPrefix;
+  final CategoryType categoryType;
+  final VideoCategoryModel videoCategoryModel;
   const ListVideosScreen({
     super.key,
-    required this.onRefresh,
     required this.title,
     required this.addPrefix,
+    required this.categoryType,
+    required this.videoCategoryModel,
   });
 
   @override
@@ -32,28 +35,13 @@ class ListVideosScreen extends StatefulWidget {
 }
 
 class _ListVideosScreenState extends State<ListVideosScreen> {
-  bool onError = false;
-  List<VideoModel>? data;
-  List<VideoModel> defaultData = [];
-
-  _getData({bool refetch = false}) async {
-    setState(() {
-      onError = false;
-    });
-    try {
-      defaultData = await widget.onRefresh(refetch);
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
-    }
-  }
-
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      _getData();
+      Provider.of<VideosProvider>(context, listen: false).getVideos(
+        category: widget.videoCategoryModel,
+      );
     });
   }
 
@@ -61,27 +49,28 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<VideosProvider>(builder: (context, provider, child) {
-      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
-          showDialog(
+    return Consumer<VideosProvider>(
+      builder: (context, provider, child) {
+        SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+          if (provider.hasError) {
+            provider.resetError();
+            showDialog(
               context: context,
               builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      _getData();
-                    },
-                  ));
-        }
-      });
-      return LoaderWrapper(
-        isLoading: provider.onLoading,
-        child: Scaffold(
+                text: word.errorOnLoadingPrograms,
+                dialogType: DialogType.error,
+                primaryButtonText: word.yes,
+                primaryButtonColor: ColorsPallete.green60,
+                secondaryButtonText: word.no,
+                autoCloseOnSencondButtonClicked: true,
+                primaryButtonAction: () {
+                  provider.getVideos(category: widget.videoCategoryModel);
+                },
+              ),
+            );
+          }
+        });
+        return Scaffold(
           body: SafeArea(
             child: Column(
               children: [
@@ -90,56 +79,55 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                       ? "${word.video} ${widget.title}"
                       : widget.title,
                 ),
-                Expanded(
+                IgnorePointer(
+                  ignoring: provider.isLoading,
                   child: Padding(
                     padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        CustomTextField(
-                            hintColor: ColorsPallete.blue80,
-                            hintText: word.programsHint,
-                            onChange: (value) {
-                              setState(() {
-                                if (value.isEmpty) {
-                                  data = null;
-                                } else {
-                                  var searchResult = defaultData
-                                      .where((element) => element.title
-                                          .toLowerCase()
-                                          .contains(value.toLowerCase()))
-                                      .toList();
-                                  data = searchResult;
-                                }
-                              });
-                            },
-                            validator: (validator) => null,
-                            prefixIcon: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 0, vertical: 5),
-                              padding: const EdgeInsets.all(5),
-                              height: 38,
-                              width: 38,
-                              child: SvgPicture.asset(
-                                AppIconAssets.searchIcon,
-                                fit: BoxFit.contain,
-                              ),
-                            )),
-                        const SizedBox(
-                          height: 16,
+                    child: CustomTextField(
+                      hintColor: ColorsPallete.blue80,
+                      hintText: word.programsHint,
+                      onChange: (value) {
+                        setState(() {});
+                      },
+                      validator: (validator) => null,
+                      prefixIcon: Container(
+                        margin: const EdgeInsets.symmetric(
+                            horizontal: 0, vertical: 5),
+                        padding: const EdgeInsets.all(5),
+                        height: 38,
+                        width: 38,
+                        child: SvgPicture.asset(
+                          AppIconAssets.searchIcon,
+                          fit: BoxFit.contain,
                         ),
-                        Expanded(
+                      ),
+                    ),
+                  ),
+                ),
+                provider.isLoading
+                    ? const Expanded(child: Loader())
+                    : Expanded(
+                        child: Container(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          height: double.maxFinite,
                           child: RefreshIndicator(
                             onRefresh: () async {
-                              _getData(refetch: true);
+                              provider.getVideos(
+                                category: widget.videoCategoryModel,
+                              );
                             },
                             color: Colors.white,
                             backgroundColor: ColorsPallete.green60,
-                            displacement: 0,
-                            edgeOffset: 10,
+                            displacement: 20,
+                            edgeOffset: 0,
                             child: ListView.builder(
-                              itemCount: data?.length ?? defaultData.length,
+                              itemCount: provider.globalCategoryList.length,
+                              physics: const AlwaysScrollableScrollPhysics(
+                                parent: BouncingScrollPhysics(),
+                              ),
                               itemBuilder: (_, index) {
-                                var video = data?[index] ?? defaultData[index];
+                                VideoModel video =
+                                    widget.videoCategoryModel.videos![index];
                                 return Container(
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 8),
@@ -158,6 +146,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                             defaultImageUrl: video.thumbnail,
                                             canDisplayToFullScreen: true,
                                             isLocked: false,
+                                            videoUuid: video.uuid,
                                           ),
                                         ),
                                       ),
@@ -292,16 +281,13 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                               },
                             ),
                           ),
-                        )
-                      ],
-                    ),
-                  ),
-                )
+                        ),
+                      ),
               ],
             ),
           ),
-        ),
-      );
-    });
+        );
+      },
+    );
   }
 }

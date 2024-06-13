@@ -32,8 +32,6 @@ class MorphotypesDetailsScreen extends StatefulWidget {
 }
 
 class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
-  bool onError = false;
-
   @override
   void initState() {
     // TODO: implement initState
@@ -44,17 +42,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
   }
 
   fetchDetails() async {
-    try {
-      setState(() {
-        onError = false;
-      });
-      var provider = Provider.of<MorphotypesProvider>(context, listen: false);
-      await provider.getDetails(trajectory: widget.trajectory);
-    } catch (e) {
-      setState(() {
-        onError = true;
-      });
-    }
+    var provider = Provider.of<MorphotypesProvider>(context, listen: false);
+    await provider.getDetails(trajectory: widget.trajectory);
   }
 
   @override
@@ -63,7 +52,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<MorphotypesProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.resetError();
           showDialog(
             context: context,
             builder: (_) => MessageDialog(
@@ -106,6 +96,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                           videoId: widget.trajectory.details?.videoUrl ?? "",
                           defaultImageUrl:
                               widget.trajectory.details?.thumbnail ?? "",
+                          videoUuid: widget.trajectory.details?.uuid ?? "",
                         ),
                         Container(
                           color: ColorsPallete.blue80,

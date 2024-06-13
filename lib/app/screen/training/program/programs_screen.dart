@@ -51,6 +51,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
         builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
+          programProvider.setErrorValue(hasError: false);
           showDialog(
             context: context,
             builder: (_) => MessageDialog(

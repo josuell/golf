@@ -1,182 +1,224 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
+import 'package:pod_player/pod_player.dart';
+import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
-  const ProgramStepScreen({super.key});
+  final ProgramPlanModel completeProgramNstep;
+
+  const ProgramStepScreen({
+    super.key,
+    required this.completeProgramNstep,
+  });
 
   @override
   State<ProgramStepScreen> createState() => _ProgramStepScreenState();
 }
 
 class _ProgramStepScreenState extends State<ProgramStepScreen> {
+  bool onError = false;
+  Map<String, String> headers = {};
+  late PodPlayerController playerController;
+
+  @override
+  void initState() {
+    initVimeoHeadersAutorization();
+    initVideoPlayer();
+    print("coach: ${widget.completeProgramNstep.coaches}");
+    super.initState();
+  }
+
+  String formatDuration(int milliseconds) {
+    int totalMinutes = (milliseconds / 60000).round();
+    int totalHours = totalMinutes ~/ 60;
+    if (totalHours > 0) {
+      return '$totalHours h';
+    }
+    return "$totalMinutes min";
+  }
+
+  int calculateTotalDuration(List<StepVideoModel> videos) {
+    int totalDuration = 0;
+    for (var video in videos) {
+      totalDuration += video.duration;
+    }
+    return totalDuration;
+  }
+
+  void initVimeoHeadersAutorization() {
+    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+  }
+
+  initVideoPlayer() {
+    // if (widget.completeProgramNstep.videos.isNotEmpty) {
+    //   for (var video in widget.completeProgramNstep.videos) {
+    //     _playerController = PodPlayerController(
+    //         playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(video.videoUrl,
+    //             httpHeaders: headers),
+    //         podPlayerConfig: const PodPlayerConfig(
+    //             autoPlay: false, videoQualityPriority: [1080, 720, 480, 360]))
+    //       ..initialise();
+    //   }
+    // }
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Expanded(
-        child: SingleChildScrollView(
-      child: Column(
-        children: [
-          SizedBox(
-            height: 177,
-            child: Stack(
-              fit: StackFit.expand,
-              children: [
-                const CustomCachedImage(imageUrl: ""),
-                Positioned.fill(
-                    child: Center(
-                  child: Container(
-                    padding: const EdgeInsets.only(top: 30),
-                    width: MediaQuery.of(context).size.width,
-                    child: Row(
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        const Padding(
-                          padding: EdgeInsets.all(8.0),
-                          child: CustomBackButton(
-                            isWhite: true,
-                          ),
-                        ),
-                        const SizedBox(
-                          width: 10,
-                        ),
-                        Expanded(
-                          child: Center(
-                            child: Text(
-                              "Plan étape 1",
-                              style: textTheme.titleSmall!
-                                  .copyWith(color: Colors.white),
-                            ),
-                          ),
-                        )
-                      ],
+    String formattedDuration = formatDuration(
+        calculateTotalDuration(widget.completeProgramNstep.videos));
+
+    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+      return Scaffold(
+        body: SingleChildScrollView(
+          child: Column(
+            children: [
+              SizedBox(
+                height: 177,
+                child: Stack(
+                  fit: StackFit.expand,
+                  children: [
+                    CustomCachedImage(
+                        imageUrl: widget.completeProgramNstep.imageUrl),
+                    Positioned.fill(
+                        child: Center(
+                            child: CustomAppBar(
+                      title: widget.completeProgramNstep.name,
+                      isWhite: true,
+                    )))
+                  ],
+                ),
+              ),
+              Padding(
+                padding: const EdgeInsets.all(16),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.start,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      widget.completeProgramNstep.stepPlanDescription,
+                      overflow: TextOverflow.clip,
+                      style: textTheme.displayMedium!
+                          .copyWith(fontWeight: FontWeight.bold),
                     ),
-                  ),
-                ))
-              ],
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.all(16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  "Comment jouer 90 coups en 6 semaines d’entrainements ! ",
-                  overflow: TextOverflow.clip,
-                  style: textTheme.displayMedium!
-                      .copyWith(fontWeight: FontWeight.bold),
-                ),
-                const SizedBox(
-                  height: 20,
-                ),
-                Container(
-                  padding: const EdgeInsets.all(8),
-                  decoration: BoxDecoration(
-                      borderRadius: BorderRadius.circular(16),
-                      color: ColorsPallete.blue),
-                  child: Column(
-                    children: [
-                      Row(
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: BoxDecoration(
+                          borderRadius: BorderRadius.circular(16),
+                          color: ColorsPallete.blue),
+                      child: Column(
                         children: [
-                          const Expanded(
-                              child: CoachContainer(
-                            coaches: [],
-                          )),
-                          verticalDivider(),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Text(
-                            "Leçons : 5",
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          verticalDivider(),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          SvgPicture.asset(
-                            AppIconAssets.browserIcon,
-                            height: 15,
-                            width: 17,
-                            fit: BoxFit.cover,
-                          ),
-                          const SizedBox(
-                            width: 8,
-                          ),
-                          Text(
-                            "45 mins",
-                            style: textTheme.displayLarge!.copyWith(
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 8,
-                      ),
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.end,
-                        children: [
-                          Text(word.realize, style: textTheme.displayLarge),
-                          Expanded(
-                              child: Column(
-                            mainAxisAlignment: MainAxisAlignment.end,
+                          Row(
                             children: [
+                              Expanded(
+                                  child: CoachContainer(
+                                coaches: widget.completeProgramNstep.coaches!,
+                              )),
+                              verticalDivider(),
+                              const SizedBox(
+                                width: 8,
+                              ),
                               Text(
-                                "50%",
-                                style: textTheme.displayMedium!.copyWith(
+                                "Leçons : ${widget.completeProgramNstep.videos.length}",
+                                style: textTheme.displayLarge!.copyWith(
                                   fontWeight: FontWeight.bold,
-                                  color: ColorsPallete.orange60,
                                 ),
                               ),
-                              LinearPercentIndicator(
-                                lineHeight: 15,
-                                backgroundColor: Colors.white,
-                                percent: 0.5,
-                                barRadius: const Radius.circular(8),
-                                progressColor: ColorsPallete.orange60,
-                              )
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              verticalDivider(),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              SvgPicture.asset(
+                                AppIconAssets.browserIcon,
+                                height: 15,
+                                width: 17,
+                                fit: BoxFit.cover,
+                              ),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Text(
+                                formattedDuration,
+                                style: textTheme.displayLarge!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
                             ],
-                          )),
-                          Text(word.realize2, style: textTheme.displayLarge),
+                          ),
+                          const SizedBox(
+                            height: 8,
+                          ),
+                          Row(
+                            crossAxisAlignment: CrossAxisAlignment.end,
+                            children: [
+                              Text(word.realize, style: textTheme.displayLarge),
+                              Expanded(
+                                  child: Column(
+                                mainAxisAlignment: MainAxisAlignment.end,
+                                children: [
+                                  Text(
+                                    "50%",
+                                    style: textTheme.displayMedium!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: ColorsPallete.orange60,
+                                    ),
+                                  ),
+                                  LinearPercentIndicator(
+                                    lineHeight: 15,
+                                    backgroundColor: Colors.white,
+                                    percent: 0.5,
+                                    barRadius: const Radius.circular(8),
+                                    progressColor: ColorsPallete.orange60,
+                                  )
+                                ],
+                              )),
+                              Text(word.realize2,
+                                  style: textTheme.displayLarge),
+                            ],
+                          )
                         ],
-                      )
-                    ],
-                  ),
+                      ),
+                    ),
+                    Column(
+                      children: List.generate(
+                          widget.completeProgramNstep.videos.length,
+                          (index) => Container(
+                              margin: const EdgeInsets.symmetric(vertical: 8),
+                              child: lessonContainer(
+                                  textTheme: textTheme,
+                                  word: word,
+                                  videoLessonData: widget
+                                      .completeProgramNstep.videos[index]))),
+                    )
+                  ],
                 ),
-                Column(
-                  children: List.generate(
-                      10,
-                      (index) => Container(
-                          margin: const EdgeInsets.symmetric(vertical: 8),
-                          child: lessonContainer(
-                              textTheme: textTheme, word: word))),
-                )
-              ],
-            ),
-          )
-        ],
-      ),
-    ));
+              )
+            ],
+          ),
+        ),
+      );
+    });
   }
 
   Widget verticalDivider() {
@@ -188,48 +230,29 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   }
 
   Widget lessonContainer(
-      {required TextTheme textTheme, required AppLocalizations word}) {
+      {required TextTheme textTheme,
+      required AppLocalizations word,
+      required StepVideoModel videoLessonData}) {
+    var provider = Provider.of<ProgramProvider>(context, listen: false);
     return SizedBox(
       height: 104,
       child: Row(
         children: [
           SizedBox(
-            width: 104,
-            height: 104,
-            child: ClipRRect(
-              borderRadius: BorderRadius.circular(16),
-              child: VideoWidget(
-                defaultImageUrl: "",
-                videoId: "",
-                isLocked: true,
-                canDisplayToFullScreen: true,
-                lockIconSize: 25,
-              ),
-            ),
-            // child: Stack(
-            //   children: [
-            //     ClipRRect(
-            //       borderRadius: BorderRadius.circular(8),
-            //       child: const CustomCachedImage(
-            //         imageUrl: "",
-            //       ),
-            //     ),
-            //     Positioned.fill(
-            //       child: Visibility(
-            //         visible: true,
-            //         child: Container(
-            //           decoration: BoxDecoration(
-            //               borderRadius: BorderRadius.circular(8),
-            //               color: ColorsPallete.blue80.withOpacity(.6)),
-            //           child: Center(
-            //             child: SvgPicture.asset(AppIconAssets.lockIcon2),
-            //           ),
-            //         ),
-            //       ),
-            //     )
-            //   ],
-            // ),
-          ),
+              width: 104,
+              height: 104,
+              child: ClipRRect(
+                borderRadius: BorderRadius.circular(16),
+                child: VideoWidget(
+                  defaultImageUrl: videoLessonData.thumbnail,
+                  videoUuid: videoLessonData.uuid,
+                  videoId: FormatStringUtils.parseVimeoUrlToID(
+                      videoLessonData.videoUrl),
+                  isLocked: false,
+                  canDisplayToFullScreen: true,
+                  lockIconSize: 25,
+                ),
+              )),
           Expanded(
             child: Padding(
               padding: const EdgeInsets.symmetric(horizontal: 8),
@@ -271,8 +294,12 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               SizedBox(
                                 width: 30,
                                 child: Checkbox(
-                                  value: true,
-                                  onChanged: (value) {},
+                                  value: videoLessonData.isCompleted,
+                                  onChanged: (value) async {
+                                    var res = await provider.patchVideoStep(
+                                        videoLessonData.uuid as StepVideoModel);
+                                    print('value video: $res');
+                                  },
                                   activeColor: ColorsPallete.green60,
                                 ),
                               ),

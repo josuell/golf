@@ -23,7 +23,6 @@ class MorphotypesScreen extends StatefulWidget {
 }
 
 class _MorphotypesScreenState extends State<MorphotypesScreen> {
-  bool onError = false;
   @override
   void initState() {
     // TODO: implement initState
@@ -34,17 +33,8 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
   }
 
   fetchMorphotypes() async {
-    try {
-      setState(() {
-        onError = false;
-      });
-      var provider = Provider.of<MorphotypesProvider>(context, listen: false);
-      await provider.getMorphotypes(category: widget.category);
-    } catch (e) {
-      setState(() {
-        onError = true;
-      });
-    }
+    var provider = Provider.of<MorphotypesProvider>(context, listen: false);
+    await provider.getMorphotypes(category: widget.category);
   }
 
   @override
@@ -53,7 +43,8 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<MorphotypesProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.resetError();
           showDialog(
             context: context,
             builder: (_) => MessageDialog(

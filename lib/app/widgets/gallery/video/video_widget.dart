@@ -3,12 +3,15 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:pod_player/pod_player.dart';
+import 'package:provider/provider.dart';
 
 class VideoWidget extends StatefulWidget {
   final String videoId;
+  final String videoUuid;
   final bool? canDisplayToFullScreen;
   final bool? isLocked;
   final double? playIconSize;
@@ -16,6 +19,7 @@ class VideoWidget extends StatefulWidget {
   final double? lockIconSize;
   final double? height;
   final String defaultImageUrl;
+
   const VideoWidget({
     super.key,
     required this.videoId,
@@ -26,6 +30,7 @@ class VideoWidget extends StatefulWidget {
     required this.defaultImageUrl,
     this.canDisplayToFullScreen = false,
     this.height,
+    required this.videoUuid,
   });
 
   @override
@@ -33,7 +38,9 @@ class VideoWidget extends StatefulWidget {
 }
 
 class _VideoWidgetState extends State<VideoWidget> {
-  bool _isPlaying = false;
+  final bool _isPlaying = false;
+  PodPlayerController? _controller;
+  bool _isViewed = false;
   @override
   void initState() {
     // TODO: implement initState
@@ -44,6 +51,9 @@ class _VideoWidgetState extends State<VideoWidget> {
   void dispose() {
     // TODO: implement dispose
     super.dispose();
+    if (_controller != null) {
+      _controller!.dispose();
+    }
   }
 
   @override
@@ -84,11 +94,20 @@ class _VideoWidgetState extends State<VideoWidget> {
     );
   }
 
+  Future<void> _viewVideo() async {
+    await Provider.of<HelperProvider>(context, listen: false).viewedVideo(
+      videoUuid: widget.videoUuid,
+    );
+    setState(() {
+      _isViewed = true;
+    });
+  }
+
   _defaultPodPlayer({bool autoPlay = false}) {
     Map<String, String> headers = {
       "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
     };
-    final controller = PodPlayerController(
+    _controller = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         widget.videoId,
         httpHeaders: headers,
@@ -99,8 +118,17 @@ class _VideoWidgetState extends State<VideoWidget> {
         videoQualityPriority: [1080, 720, 480, 360],
       ),
     )..initialise();
+
+    _controller!.addListener(
+      () {
+        var duration = _controller!.currentVideoPosition.inSeconds;
+        if (duration >= 6 && !_isViewed) {
+          _viewVideo();
+        }
+      },
+    );
     return PodVideoPlayer(
-      controller: controller,
+      controller: _controller!,
       matchVideoAspectRatioToFrame: false,
       matchFrameAspectRatioToVideo: false,
       alwaysShowProgressBar: false,
@@ -165,28 +193,31 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   void _showPopupVideo(BuildContext context) {
     showDialog(
-        context: context,
-        builder: (BuildContext context) {
-          return OrientationBuilder(builder: (builder, orientation) {
-            if (orientation == Orientation.landscape) {
-              return SizedBox(
-                width: MediaQuery.of(context).size.width,
-                height: MediaQuery.of(context).size.height,
-                child: _defaultPodPlayer(),
-              );
-            }
-            return Dialog(
-              insetPadding: const EdgeInsets.all(20),
-              backgroundColor: Colors.transparent,
-              shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(16)),
-              child: IntrinsicHeight(
-                child: Center(
-                  child: _defaultPodPlayer(),
-                ),
-              ),
+      context: context,
+      builder: (BuildContext context) {
+        return OrientationBuilder(builder: (builder, orientation) {
+          if (orientation == Orientation.landscape) {
+            return SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: _defaultPodPlayer(),
             );
-          });
+          }
+          return Dialog(
+            insetPadding: const EdgeInsets.all(20),
+            backgroundColor: Colors.transparent,
+            shape:
+                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+            child: IntrinsicHeight(
+              child: Center(
+                child: _defaultPodPlayer(),
+              ),
+            ),
+          );
         });
+      },
+    ).then(
+      (value) => _controller!.dispose(),
+    );
   }
 }

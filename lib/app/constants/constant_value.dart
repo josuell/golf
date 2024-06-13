@@ -10,18 +10,11 @@ class ConstantValue {
 
   static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
 
-  static String baseUrl() {
-    switch (ConstantValue.productionMode) {
-      case ProductionMode.dev:
-        return "http://54.37.227.218:5001";
-      case ProductionMode.preprod:
-        return "https://preprod.in-sidegolf.com";
-      case ProductionMode.prod:
-        return "";
-      default:
-        return "http://54.37.227.218:5001";
-    }
-  }
+  static String stripeBaseUrl = dotenv.env['STRIPE_BASE_URL']!;
+  static String stripePublishKey = dotenv.env['STRIPE_PUBLISH_KEY']!;
+  static String stripeSecretKey = dotenv.env['STRIPE_SECRET_KEY']!;
+
+  static String baseUrl = dotenv.env['APP_BASE_URL']!;
 
   static const int programTrainingLayoutIndex = 0;
   static const int topTrainingLayoutIndex = 1;
