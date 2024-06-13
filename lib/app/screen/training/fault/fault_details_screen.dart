@@ -112,7 +112,7 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
                             solutionTitle: provider
                                 .faultDetailsData!.solutions[index].title,
                             solutionVideoUrl:
-                                "https://vimeo.com/943430183/f45781f231?share=copy",
+                                provider.faultDetailsData!.solutions[index].videoUrl,
                             solutionThumbnailUrl: provider
                                 .faultDetailsData!.solutions[index].thumbnail,
                             solutionUuid: provider

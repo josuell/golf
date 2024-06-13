@@ -39,9 +39,11 @@ class Solution {
   final String uuid;
   final String title;
   final String thumbnail;
+  final String videoUrl;
   final List<String> description;
 
   Solution({
+    required this.videoUrl,
     required this.id,
     required this.uuid,
     required this.title,
@@ -54,6 +56,7 @@ class Solution {
       id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
+      videoUrl: json['videoUrl'] ?? "",
       description: List<String>.from(json['description'] ?? []),
       thumbnail: json['thumbnail'] ?? "",
     );
