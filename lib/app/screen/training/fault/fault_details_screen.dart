@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/fault_details.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/details.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class FaultDetailsScreen extends StatefulWidget {
@@ -28,19 +30,36 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
   }
 
   getFaultDetails() async {
-    try {
-      var provider = Provider.of<FoulProvider>(context, listen: false);
-      await provider.getTrainingFaultDetails(faultId: widget.fault);
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
-    }
+    var provider = Provider.of<FoulProvider>(context, listen: false);
+    await provider.getTrainingFaultDetails(faultId: widget.fault);
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<FoulProvider>(builder: (context, provider, child) {
+      SchedulerBinding.instance.addPostFrameCallback(
+        (timeStamp) {
+          if (provider.hasError) {
+            provider.resetError();
+            showDialog(
+              context: context,
+              builder: (_) => MessageDialog(
+                text: word.errorOnLoadingPrograms,
+                dialogType: DialogType.error,
+                primaryButtonText: word.yes,
+                primaryButtonColor: ColorsPallete.green60,
+                secondaryButtonText: word.no,
+                autoCloseOnPrimaryButtonClicked: true,
+                autoCloseOnSencondButtonClicked: true,
+                primaryButtonAction: () {
+                  getFaultDetails();
+                },
+              ),
+            );
+          }
+        },
+      );
       return LoaderWrapper(
         isLoading: provider.onLoading,
         child: Scaffold(
