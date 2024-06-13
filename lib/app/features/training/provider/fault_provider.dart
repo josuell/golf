@@ -6,6 +6,13 @@ class FoulProvider with ChangeNotifier {
   bool onLoading = false;
   FaultGeneralParameterModel? foulGeneralParameter;
   final FaultService _service = FaultService();
+  bool hasError = false;
+
+  void resetError() {
+    hasError = false;
+    notifyListeners();
+  }
+
   changeLoading(bool onLoading) {
     this.onLoading = onLoading;
     notifyListeners();
@@ -16,7 +23,7 @@ class FoulProvider with ChangeNotifier {
       changeLoading(true);
       foulGeneralParameter = await _service.getTrainingFaults();
     } catch (error) {
-      throw Exception(error);
+      hasError = true;
     } finally {
       changeLoading(false);
     }

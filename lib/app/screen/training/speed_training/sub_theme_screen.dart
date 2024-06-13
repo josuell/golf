@@ -25,8 +25,6 @@ class SubThemeScreen extends StatefulWidget {
 }
 
 class _SubThemeScreenState extends State<SubThemeScreen> {
-  bool onError = false;
-
   @override
   void initState() {
     super.initState();
@@ -36,15 +34,9 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
   }
 
   fetchSubThemes({bool refetch = false}) async {
-    try {
-      var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
-      if (widget.speedTraining.subThemes == null || refetch) {
-        await provider.getSubThemes(speedTraining: widget.speedTraining);
-      }
-    } catch (e) {
-      setState(() {
-        onError = false;
-      });
+    if (widget.speedTraining.subThemes == null || refetch) {
+      await Provider.of<SpeedTrainingProvider>(context, listen: false)
+          .getSubThemes(speedTraining: widget.speedTraining);
     }
   }
 
@@ -54,7 +46,8 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<SpeedTrainingProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.resetError();
           showDialog(
               context: context,
               builder: (_) => MessageDialog(

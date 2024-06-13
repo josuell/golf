@@ -25,7 +25,6 @@ class SubProgramScreen extends StatefulWidget {
 }
 
 class _SubProgramScreenState extends State<SubProgramScreen> {
-  bool onError = false;
   List<SubProgramModel>? subProgramsFromSearch;
 
   @override
@@ -49,14 +48,8 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
 
   Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
     if (widget.program.subPrograms.isEmpty || fetchOnEmpty) {
-      try {
-        var provider = Provider.of<ProgramProvider>(context, listen: false);
-        await provider.getSubPrograms(widget.program);
-      } catch (error) {
-        setState(() {
-          onError = true;
-        });
-      }
+      var provider = Provider.of<ProgramProvider>(context, listen: false);
+      await provider.getSubPrograms(widget.program);
     }
   }
 
@@ -66,7 +59,8 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.setErrorValue(hasError: false);
           showDialog(
               context: context,
               builder: (_) => MessageDialog(

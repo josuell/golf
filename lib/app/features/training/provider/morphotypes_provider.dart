@@ -15,6 +15,13 @@ class MorphotypesProvider with ChangeNotifier {
     imageUrl: "",
   );
 
+  bool hasError = false;
+
+  void resetError() {
+    hasError = false;
+    notifyListeners();
+  }
+
   changeLoading(bool onLoading) {
     this.onLoading = onLoading;
     notifyListeners();
@@ -25,7 +32,7 @@ class MorphotypesProvider with ChangeNotifier {
       changeLoading(true);
       categories = await _service.getCategories();
     } catch (e) {
-      throw Exception(e);
+      hasError = true;
     } finally {
       changeLoading(false);
     }
@@ -38,7 +45,7 @@ class MorphotypesProvider with ChangeNotifier {
       category.morphotypes =
           await _service.getMorphotypes(categoryId: category.id);
     } catch (e) {
-      throw Exception(e);
+      hasError = true;
     } finally {
       changeLoading(false);
     }
@@ -50,7 +57,7 @@ class MorphotypesProvider with ChangeNotifier {
       morphotype.trajectories =
           await _service.getTrajectories(morphotypeId: morphotype.id);
     } catch (e) {
-      throw Exception(e);
+      hasError = true;
     } finally {
       changeLoading(false);
     }
@@ -62,7 +69,7 @@ class MorphotypesProvider with ChangeNotifier {
       trajectory.details =
           await _service.getDetails(trajectoryId: trajectory.id);
     } catch (e) {
-      throw Exception(e);
+      hasError = true;
     } finally {
       changeLoading(false);
     }

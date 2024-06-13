@@ -39,7 +39,6 @@ class ProgramProvider with ChangeNotifier {
       programs = await _service.getAllPrograms();
     } catch (error) {
       setErrorValue(hasError: true);
-      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -52,7 +51,6 @@ class ProgramProvider with ChangeNotifier {
           await _service.getSubProgram(programId: programModel.id);
     } catch (error) {
       setErrorValue(hasError: true);
-      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -65,7 +63,6 @@ class ProgramProvider with ChangeNotifier {
           await _service.getSubProgramDetails(subProgramId: subProgramModel.id);
     } catch (error) {
       setErrorValue(hasError: true);
-      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -78,7 +75,6 @@ class ProgramProvider with ChangeNotifier {
           await _service.getCompletePlan(programId: subProgramModel.id);
     } catch (error) {
       setErrorValue(hasError: true);
-      throw Exception(error);
     } finally {
       changeLoading(false);
     }

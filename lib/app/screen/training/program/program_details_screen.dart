@@ -33,7 +33,6 @@ class ProgramDetailsScreen extends StatefulWidget {
 }
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
-  bool onError = false;
   @override
   void initState() {
     super.initState();
@@ -44,14 +43,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   fetchDetails({bool refetch = false}) async {
     if (widget.subProgram.details == null || refetch == true) {
-      try {
-        var provider = Provider.of<ProgramProvider>(context, listen: false);
-        await provider.getSubProgramDetails(widget.subProgram);
-      } catch (error) {
-        setState(() {
-          onError = true;
-        });
-      }
+      var provider = Provider.of<ProgramProvider>(context, listen: false);
+      await provider.getSubProgramDetails(widget.subProgram);
     }
   }
 
@@ -62,7 +55,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.setErrorValue(hasError: false);
           showDialog(
             context: context,
             builder: (_) => MessageDialog(

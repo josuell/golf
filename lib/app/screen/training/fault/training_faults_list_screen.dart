@@ -28,8 +28,6 @@ class TrainingFaultsListScreen extends StatefulWidget {
 }
 
 class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
-  bool onError = false;
-
   @override
   void initState() {
     super.initState();
@@ -39,15 +37,9 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
   }
 
   _fetchData({bool refetch = false}) async {
-    try {
-      var provider = Provider.of<FoulProvider>(context, listen: false);
-      if (provider.foulGeneralParameter == null || refetch) {
-        await provider.getTrainingFoul();
-      }
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
+    var provider = Provider.of<FoulProvider>(context, listen: false);
+    if (provider.foulGeneralParameter == null || refetch) {
+      await provider.getTrainingFoul();
     }
   }
 
@@ -58,10 +50,8 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     return Consumer<FoulProvider>(
       builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-          if (onError) {
-            setState(() {
-              onError = false;
-            });
+          if (provider.hasError) {
+            provider.resetError();
             showDialog(
               context: context,
               builder: (_) => MessageDialog(
@@ -83,7 +73,9 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Training fautes"),
+                  const CustomAppBar(
+                    title: "Training fautes",
+                  ),
                   const SizedBox(
                     height: 16,
                   ),
