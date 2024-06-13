@@ -1,9 +1,16 @@
 class CoachModel {
   final String imageUrl;
-  final String name;
+  final String fullname;
 
   CoachModel({
     required this.imageUrl,
-    required this.name,
+    required this.fullname,
   });
+
+  factory CoachModel.fromJson(Map<String, dynamic> json) {
+    return CoachModel(
+      fullname: json["fullname"] ?? "",
+      imageUrl: json["imageUrl"] ?? "",
+    );
+  }
 }

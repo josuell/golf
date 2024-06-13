@@ -1,3 +1,4 @@
+import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 
 class ProgramPlanModel {
@@ -6,6 +7,7 @@ class ProgramPlanModel {
   final List<String> improvements;
   final String imageUrl;
   final String stepPlanDescription;
+  final List<CoachModel>? coaches;
   final List<StepVideoModel> videos;
 
   ProgramPlanModel({
@@ -14,6 +16,7 @@ class ProgramPlanModel {
     required this.improvements,
     required this.imageUrl,
     required this.stepPlanDescription,
+    this.coaches,
     required this.videos,
   });
 
@@ -24,6 +27,9 @@ class ProgramPlanModel {
       improvements: List<String>.from(json["improvements"] as List),
       imageUrl: json["imageUrl"],
       stepPlanDescription: json["stepPlanDescription"],
+      coaches:
+          (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
+          
       videos: (json["videos"] as List)
           .map((e) => StepVideoModel.fromJson(e))
           .toList(),

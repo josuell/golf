@@ -38,7 +38,7 @@ class VideoWidget extends StatefulWidget {
 }
 
 class _VideoWidgetState extends State<VideoWidget> {
-  bool _isPlaying = false;
+  final bool _isPlaying = false;
   PodPlayerController? _controller;
   bool _isViewed = false;
   @override
