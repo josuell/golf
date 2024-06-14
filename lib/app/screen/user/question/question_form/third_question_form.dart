@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -29,6 +30,7 @@ class ThirdQuestionForm extends StatefulWidget {
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   late final PodPlayerController _controller;
   final Map<String, String> headers = {};
+  List<String> trainingTimeHome = ["0 min"];
 
   Map<String, String> initVimeoHeadersAutorization() {
     headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
@@ -50,8 +52,10 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           videoQualityPriority: [1080, 720, 480, 360],
         ),
       )..initialise();
-      super.initState();
     }
+    trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
+    print(trainingTimeHome.length);
+    super.initState();
   }
 
   @override
@@ -66,6 +70,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
+
     return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -145,10 +150,10 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(widget.trainingTimeValue.length,
-                (index) => widget.trainingTimeValue.values.elementAt(index)),
-            selectedValue: widget.trainingTimeValue.values
-                .elementAt(userProvider.trainingTimeHomeResponse["8"]! - 1),
+            dropdownList: List.generate(
+                trainingTimeHome.length, (index) => trainingTimeHome[index]),
+            selectedValue:
+                trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
             onChange: (dropIndex, value) {
               userProvider.setTrainingTimeHomeResponse(dropIndex);
             },
