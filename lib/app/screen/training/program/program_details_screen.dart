@@ -2,9 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
@@ -20,12 +20,15 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import 'package:share_plus/share_plus.dart';
 
 class ProgramDetailsScreen extends StatefulWidget {
-  final SubProgramModel subProgram;
+  final String subProgramTitle;
+  final int subProgramID;
   const ProgramDetailsScreen({
     super.key,
-    required this.subProgram,
+    required this.subProgramTitle,
+    required this.subProgramID,
   });
 
   @override
@@ -42,10 +45,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   }
 
   fetchDetails({bool refetch = false}) async {
-    if (widget.subProgram.details == null || refetch == true) {
-      var provider = Provider.of<ProgramProvider>(context, listen: false);
-      await provider.getSubProgramDetails(widget.subProgram);
-    }
+    var provider = Provider.of<ProgramProvider>(context, listen: false);
+    await provider.getSubProgramDetails(widget.subProgramID);
   }
 
   int? maxLines = 6;
@@ -53,10 +54,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+    return Consumer<ProgramProvider>(
+        builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (provider.hasError) {
-          provider.setErrorValue(hasError: false);
+        if (programProvider.hasError) {
+          programProvider.setErrorValue(hasError: false);
           showDialog(
             context: context,
             builder: (_) => MessageDialog(
@@ -70,12 +72,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               primaryButtonAction: () {
                 fetchDetails(refetch: true);
               },
+              secondaryButtonAction: () {
+                if (programProvider.subProgramDetails == null) {
+                  Future.delayed(const Duration(milliseconds: 700), () {
+                    Navigator.of(context).pop();
+                  });
+                }
+              },
             ),
           );
         }
       });
       return LoaderWrapper(
-        isLoading: provider.isOnLoading,
+        isLoading: programProvider.isOnLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(
@@ -99,18 +108,21 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 alignment: Alignment.center,
                                 // fit: StackFit.expand,
                                 children: [
-                                  VideoWidget(
-                                    videoId:
-                                        FormatStringUtils.parseVimeoUrlToID(
-                                            widget.subProgram.details?.video
-                                                    .videoUrl ??
-                                                ""),
-                                    defaultImageUrl: widget.subProgram.details
-                                            ?.video.thumbnail ??
-                                        "",
-                                    videoUuid:
-                                        widget.subProgram.details?.video.uuid ??
-                                            "",
+                                  Visibility(
+                                    visible: programProvider
+                                            .subProgramDetails!.video !=
+                                        null,
+                                    child: VideoWidget(
+                                      videoId:
+                                          FormatStringUtils.parseVimeoUrlToID(
+                                        programProvider
+                                            .subProgramDetails!.video!.videoUrl,
+                                      ),
+                                      defaultImageUrl: programProvider
+                                          .subProgramDetails!.video!.thumbnail,
+                                      videoUuid: programProvider
+                                          .subProgramDetails!.video!.uuid,
+                                    ),
                                   ),
                                   Positioned(
                                     top: 0,
@@ -118,10 +130,12 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       padding: const EdgeInsets.only(top: 30),
                                       width: MediaQuery.of(context).size.width,
                                       child: CustomAppBar(
-                                        isWhite: true,
-                                        title: widget.subProgram.name[0]
+                                        isWhite: programProvider
+                                                .subProgramDetails!.video !=
+                                            null,
+                                        title: widget.subProgramTitle[0]
                                                 .toUpperCase() +
-                                            widget.subProgram.name
+                                            widget.subProgramTitle
                                                 .substring(1)
                                                 .toLowerCase(),
                                       ),
@@ -140,7 +154,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   children: [
                                     Expanded(
                                       child: Text(
-                                        "${word.welcome2} ${widget.subProgram.name}",
+                                        "${word.welcome2} ${widget.subProgramTitle}",
                                         overflow: TextOverflow.clip,
                                         style: textTheme.titleSmall!.copyWith(
                                             fontSize: 24,
@@ -170,6 +184,15 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
+                                          onPressed: () {
+                                            String title =
+                                                widget.subProgramTitle;
+                                            int id = widget.subProgramID;
+                                            String url =
+                                                "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
+                                            Uri uri = Uri.parse(url);
+                                            Share.shareUri(uri);
+                                          },
                                         ),
                                       ],
                                     )
@@ -179,9 +202,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   height: 10,
                                 ),
                                 LayoutBuilder(builder: (context, constaints) {
-                                  // var text =
-                                  //     "Lorem Ipsum is simply dummy text of the printing and typesetting industry. Lorem Ipsum has been the industry's standard dummy text ever since the 1500s, when an unknown printer took a galley of type and scrambled it to make a type specimen book. It has survived not only five centuries, but also the leap into electronic typesetting, remaining essentially unchanged. It was popularised in the 1960s with the release of Letraset sheets containing Lorem Ipsum passages, and more recently with desktop publishing software like Aldus PageMaker including versions of Lorem Ipsum.\nContrary to popular belief, Lorem Ipsum is not simply random text. It has roots in a piece of classical Latin literature from 45 BC, making it over 2000 years old. Richard McClintock, a Latin professor at Hampden-Sydney College in Virginia, looked up one of the more obscure Latin words, consectetur, from a Lorem Ipsum passage, and going through the cites of the word in classical literature, discovered the undoubtable source. Lorem Ipsum comes from sections 1.10.32 and 1.10.33 of de Finibus Bonorum et Malorum (The Extremes of Good and Evil) by Cicero, written in 45 BC. This book is a treatise on the theory of ethics, very popular during the Renaissance. The first line of Lorem Ipsum, Lorem ipsum dolor sit amet comes from a line in section 1.10.32.";
-                                  var text = widget.subProgram.description;
+                                  var text = programProvider
+                                      .subProgramDetails!.description!;
                                   var textSpan = TextSpan(
                                     text: text,
                                     style: textTheme.displaySmall!.copyWith(
@@ -194,7 +216,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   );
 
                                   textPainter.layout(
-                                      maxWidth: constaints.maxWidth);
+                                    maxWidth: constaints.maxWidth,
+                                  );
 
                                   var lineMetrics =
                                       textPainter.computeLineMetrics();
@@ -234,10 +257,10 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 : word.seeMore,
                                             style: textTheme.displayMedium!
                                                 .copyWith(
-                                                    decoration: TextDecoration
-                                                        .underline,
-                                                    fontWeight:
-                                                        FontWeight.bold),
+                                              decoration:
+                                                  TextDecoration.underline,
+                                              fontWeight: FontWeight.bold,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -275,7 +298,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             ),
                                           ),
                                           ending: Text(
-                                            widget.subProgram.details
+                                            programProvider.subProgramDetails
                                                     ?.objectif ??
                                                 "",
                                             style: textTheme.displayMedium!
@@ -295,7 +318,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             ),
                                           ),
                                           ending: Text(
-                                            widget.subProgram.details
+                                            programProvider.subProgramDetails
                                                     ?.playerLevel ??
                                                 "",
                                             style: textTheme.displayMedium!
@@ -315,7 +338,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             ),
                                           ),
                                           ending: Text(
-                                            widget.subProgram.details
+                                            programProvider.subProgramDetails
                                                     ?.duration ??
                                                 "",
                                             style: textTheme.displayMedium!
@@ -332,70 +355,85 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           fontWeight: FontWeight.bold,
                                         ),
                                       ),
-                                      Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: List.generate(
-                                            widget
-                                                    .subProgram
-                                                    .details
-                                                    ?.needsAndMaterials
-                                                    .length ??
-                                                0,
+                                      Visibility(
+                                        visible: programProvider
+                                                .subProgramDetails!
+                                                .needsAndMaterials !=
+                                            null,
+                                        child: Column(
+                                          crossAxisAlignment:
+                                              CrossAxisAlignment.start,
+                                          children: List.generate(
+                                            programProvider.subProgramDetails!
+                                                .needsAndMaterials!.length,
                                             (index) => Text(
-                                                  widget.subProgram.details
-                                                              ?.needsAndMaterials[
-                                                          index] ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 12,
-                                                  ),
-                                                )),
-                                      ),
-                                      const SizedBox(
-                                        height: 32,
-                                      ),
-                                      Text(
-                                        word.coachs.toUpperCase(),
-                                        style: textTheme.titleSmall!
-                                            .copyWith(color: Colors.white),
-                                      ),
-                                      const SizedBox(
-                                        height: 16,
-                                      ),
-                                      SizedBox(
-                                        height: 60,
-                                        child: ListView.builder(
-                                          itemCount: widget.subProgram.details
-                                                  ?.coachs.length ??
-                                              0,
-                                          itemBuilder: (context, index) {
-                                            var coach = widget.subProgram
-                                                .details!.coachs[index];
-                                            return Column(
-                                              children: [
-                                                NetworkCircleAvatar(
-                                                  borderColor:
-                                                      Colors.transparent,
-                                                  imageUrl: coach.imageUrl,
-                                                ),
-                                                Text(
-                                                  coach.fullname,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                )
-                                              ],
-                                            );
-                                          },
+                                              programProvider.subProgramDetails!
+                                                  .needsAndMaterials![index],
+                                              style: textTheme.displayMedium!
+                                                  .copyWith(
+                                                color: ColorsPallete.grey10,
+                                                fontSize: 12,
+                                              ),
+                                            ),
+                                          ),
                                         ),
-                                      )
+                                      ),
+                                      Visibility(
+                                        visible: programProvider
+                                            .subProgramDetails!
+                                            .coachs!
+                                            .isNotEmpty,
+                                        child: Column(
+                                          children: [
+                                            const SizedBox(
+                                              height: 32,
+                                            ),
+                                            Text(
+                                              word.coachs.toUpperCase(),
+                                              style: textTheme.titleSmall!
+                                                  .copyWith(
+                                                      color: Colors.white),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
+                                            SizedBox(
+                                              height: 60,
+                                              child: ListView.builder(
+                                                itemCount: programProvider
+                                                    .subProgramDetails!
+                                                    .coachs!
+                                                    .length,
+                                                itemBuilder: (context, index) {
+                                                  var coach = programProvider
+                                                      .subProgramDetails!
+                                                      .coachs![index];
+                                                  return Column(
+                                                    children: [
+                                                      NetworkCircleAvatar(
+                                                        borderColor:
+                                                            Colors.transparent,
+                                                        imageUrl:
+                                                            coach.imageUrl,
+                                                      ),
+                                                      Text(
+                                                        coach.fullname,
+                                                        style: textTheme
+                                                            .displayMedium!
+                                                            .copyWith(
+                                                          color: Colors.white,
+                                                          fontWeight:
+                                                              FontWeight.bold,
+                                                        ),
+                                                      )
+                                                    ],
+                                                  );
+                                                },
+                                              ),
+                                            ),
+                                          ],
+                                        ),
+                                      ),
                                     ],
                                   ),
                                 )
@@ -431,7 +469,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             MaterialPageRoute(
                               builder: (_) {
                                 return CompleteProgram(
-                                  programModel: widget.subProgram,
+                                  subProgramTitle: widget.subProgramTitle,
+                                  subProgramDetails:
+                                      programProvider.subProgramDetails!,
                                 );
                               },
                             ),
@@ -450,12 +490,13 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 return PurchaseScreen(
                                   isOffer: false,
                                   offerModel: OfferModel(
-                                    title: widget.subProgram.name[0]
+                                    title: widget.subProgramTitle[0]
                                             .toUpperCase() +
-                                        widget.subProgram.name
+                                        widget.subProgramTitle
                                             .substring(1)
                                             .toLowerCase(),
-                                    description: widget.subProgram.description,
+                                    description: programProvider
+                                        .subProgramDetails!.description!,
                                   ),
                                 );
                               },

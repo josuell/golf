@@ -1,15 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/encart/encart_middle.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -25,22 +22,11 @@ class ProgramsScreen extends StatefulWidget {
 }
 
 class _ProgramsScreenState extends State<ProgramsScreen> {
-  List<ProgramModel>? programsFromSearch;
+  TextEditingController searchController = TextEditingController();
+
   @override
   void initState() {
     super.initState();
-  }
-
-  _searchPrograms(String value) {
-    var provider = Provider.of<ProgramProvider>(context, listen: false);
-    setState(() {
-      programsFromSearch = provider.programs
-          .where(
-            (element) =>
-                element.name.toLowerCase().contains(value.toLowerCase()),
-          )
-          .toList();
-    });
   }
 
   @override
@@ -84,15 +70,11 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                     child: Column(
                       children: [
                         CustomTextField(
+                          controller: searchController,
                           hintText: word.programsHint,
                           onChange: (value) {
-                            if (value.isEmpty) {
-                              setState(() {
-                                programsFromSearch = null;
-                              });
-                            } else {
-                              _searchPrograms(value);
-                            }
+                            programProvider
+                                .searchPrograms(searchController.text);
                           },
                           validator: (validator) => null,
                           prefixIcon: Container(
@@ -131,8 +113,10 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                               final aspectRatio =
                                   ((width - spacing) / 2) / height;
                               return GridView.builder(
-                                itemCount: programsFromSearch?.length ??
-                                    programProvider.programs.length,
+                                itemCount: programProvider
+                                        .programsFromSearch.isNotEmpty
+                                    ? programProvider.programsFromSearch.length
+                                    : programProvider.programs.length,
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
@@ -141,9 +125,24 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                   childAspectRatio: aspectRatio,
                                 ),
                                 itemBuilder: (context, index) {
-                                  var program = programsFromSearch?[index] ??
-                                      programProvider.programs[index];
-                                  return ProgramWidget(programModel: program);
+                                  var program = programProvider
+                                          .programsFromSearch.isNotEmpty
+                                      ? programProvider
+                                          .programsFromSearch[index]
+                                      : programProvider.programs[index];
+                                  return EncartMiddle(
+                                    name: program.name,
+                                    infoList: program.specifications,
+                                    imageUrl: program.imageUrl,
+                                    onPressed: () {
+                                      pushScreenWithNavBar(
+                                        context,
+                                        SubProgramScreen(
+                                          program: program,
+                                        ),
+                                      );
+                                    },
+                                  );
                                 },
                               );
                             }),
@@ -157,122 +156,5 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
             ),
           )));
     });
-  }
-}
-
-class ProgramWidget extends StatefulWidget {
-  final ProgramModel programModel;
-  const ProgramWidget({
-    super.key,
-    required this.programModel,
-  });
-
-  @override
-  State<ProgramWidget> createState() => _ProgramWidgetState();
-}
-
-class _ProgramWidgetState extends State<ProgramWidget> {
-  bool showInfo = false;
-  @override
-  Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: CustomCachedImage(
-            imageUrl: widget.programModel.imageUrl,
-          ),
-        ),
-        Positioned.fill(
-            child: AnimatedOpacity(
-          opacity: showInfo ? 1 : 0,
-          duration: const Duration(milliseconds: 200),
-          child: Container(
-            decoration: BoxDecoration(
-                color: ColorsPallete.blue80.withOpacity(.6),
-                borderRadius: BorderRadius.circular(16)),
-          ),
-        )),
-        Positioned.fill(
-          child: Padding(
-            padding: const EdgeInsets.all(8),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.start,
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Expanded(
-                  child: Visibility(
-                    visible: showInfo,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(vertical: 8),
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: List.generate(
-                          widget.programModel.specifications.length,
-                          (index) => Text(
-                            widget.programModel.specifications[index],
-                            textAlign: TextAlign.start,
-                            style: textTheme.displayMedium!.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                        ),
-                      ),
-                    ),
-                  ),
-                ),
-                Row(
-                  children: [
-                    Expanded(
-                      child: CustomTextButton(
-                          text: widget.programModel.name,
-                          textStyle:
-                              textTheme.displaySmall!.copyWith(fontSize: 11),
-                          onPressed: () {
-                            pushScreenWithNavBar(
-                                context,
-                                SubProgramScreen(
-                                  program: widget.programModel,
-                                ));
-                          }),
-                    ),
-                    const SizedBox(
-                      width: 8,
-                    ),
-                    Container(
-                      height: 40,
-                      width: 40,
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20)),
-                      child: IconButton(
-                        onPressed: () {
-                          setState(() {
-                            showInfo = !showInfo;
-                          });
-                        },
-                        icon: Image.asset(
-                          showInfo
-                              ? AppIconAssets.eyeSlashIcon
-                              : AppIconAssets.eyeIcon,
-                          width: 15,
-                          height: 15,
-                          fit: BoxFit.cover,
-                        ),
-                        color: Colors.white,
-                      ),
-                    )
-                  ],
-                ),
-              ],
-            ),
-          ),
-        )
-      ],
-    );
   }
 }
