@@ -63,6 +63,14 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
+  getCustomSectionList() async {
+    try {
+      // todos
+    } catch (error) {
+      print(error);
+    }
+  }
+
   Future<void> fetchData() async {
     try {
       ProgramProvider programProvider =
