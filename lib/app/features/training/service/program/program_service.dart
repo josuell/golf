@@ -32,9 +32,13 @@ class ProgramService {
 
   Future<SubProgramDetails> getSubProgramDetails(
       {required int subProgramId}) async {
-    Response response = await _api.dio().then((value) => value
-        .get(ProgramEndPoint.subProgramDetails(subProgramId: subProgramId)));
-    return SubProgramDetails.fromJson(response.data);
+    try {
+      Response response = await _api.dio().then((value) => value
+          .get(ProgramEndPoint.subProgramDetails(subProgramId: subProgramId)));
+      return SubProgramDetails.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<List<ProgramPlanModel>> getCompletePlan(

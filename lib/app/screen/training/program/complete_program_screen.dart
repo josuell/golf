@@ -80,7 +80,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
         }
       });
       return LoaderWrapper(
-        isLoading: programProvider.isOnLoading,
+        isLoading: programProvider.isLoading,
         child: Scaffold(
           body: Padding(
             padding: const EdgeInsets.only(bottom: 100),
@@ -328,7 +328,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           onPressed: () {
                             var provider = Provider.of<HelperProvider>(context,
                                 listen: false);
-                            var tabController = provider.controller;
+                            var tabController =
+                                provider.persistentTabController;
                             if (tabController != null) {
                               tabController
                                   .jumpToTab(MainBottomTabbarConstants.profil);

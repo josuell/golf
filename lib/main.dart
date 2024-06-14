@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:app_links/app_links.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
@@ -23,12 +25,14 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/services/notification/notification_service.dart';
 import 'package:inside_golf_mobile/services/notification/notification_template.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
@@ -124,6 +128,8 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   String defaultLocale = "";
 
   late StreamSubscription subscription;
+  final _appLinks = AppLinks();
+  late StreamSubscription<Uri> linkSubscription;
 
   var isDeviceConnected = false;
   bool isAlertSet = false;
@@ -140,6 +146,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
     super.initState();
     changeStatusBarColor();
     getConnectivity();
+    listenDeepLink();
   }
 
   getConnectivity() {
@@ -151,6 +158,29 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         setState(() => isAlertSet = true);
         isNotConnectedDialog();
       }
+    });
+  }
+
+  void listenDeepLink() async {
+    linkSubscription = _appLinks.uriLinkStream.listen((link) {
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
+        Uri? deepLink = await _appLinks.getLatestAppLink();
+        if ((deepLink != null) && (deepLink.path == "/share")) {
+          Map<String, String> query = deepLink.queryParameters;
+          pushWithNavBar(
+            Provider.of<HelperProvider>(context, listen: false)
+                .persistentTabController!
+                .scaffoldKey
+                .currentContext!,
+            MaterialPageRoute(
+              builder: (_) => ProgramDetailsScreen(
+                subProgramTitle: query["program_title"]!,
+                subProgramID: int.tryParse(query["program_id"]!)!,
+              ),
+            ),
+          );
+        }
+      });
     });
   }
 

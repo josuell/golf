@@ -14,7 +14,7 @@ class HelperProvider with ChangeNotifier {
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
-  PersistentTabController? controller;
+  PersistentTabController? persistentTabController;
   TabController? tabController;
   bool hasError = false;
   HomePageParameter onBoardingParameter = HomePageParameter(

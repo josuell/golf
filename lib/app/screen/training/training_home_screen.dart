@@ -336,10 +336,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       height: 252,
       child: ListView.builder(
         itemCount:
-            programProvider.isOnLoading ? 2 : programProvider.programs.length,
+            programProvider.isLoading ? 2 : programProvider.programs.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return programProvider.isOnLoading
+          return programProvider.isLoading
               ? BigGallery(
                   imageUrl: programProvider.defaultProgram.imageUrl,
                   title: programProvider.defaultProgram.name,
@@ -349,7 +349,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   imageUrl: programProvider.programs[index].imageUrl,
                   title: programProvider.programs[index].name,
                   isLocked: true,
-                  isLoading: programProvider.isOnLoading,
+                  isLoading: programProvider.isLoading,
                   showInfo: allProgramIndexSelected == index,
                   infoList: programProvider.programs[index].specifications,
                   onExplore: () {
@@ -387,7 +387,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             imageUrl:
                 'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
             title: 'Chipping',
-            isLoading: programProvider.isOnLoading,
+            isLoading: programProvider.isLoading,
             showBadge: false,
             index: index + 1,
           );
@@ -596,39 +596,39 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(
       QuestionProvider userProvider, AppLocalizations word) {
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (userProvider.questionModel != null &&
-          !isQuestionOnScreen &&
-          !userProvider.questionModel!.isAnsweredQuestion!) {
-        isQuestionOnScreen = true;
-        showDialog(
-          context: context,
-          barrierDismissible: false,
-          builder: (context) => PopScope(
-            canPop: false,
-            child: QuestionScreen(
-              questionModel: userProvider.questionModel!,
-              onCallback: () async {
-                await Provider.of<ProfilProvider>(context, listen: false)
-                    .getProfil(context);
-                successDialog(
-                  word.userCreatedSuccess,
-                  canPop: false,
-                  autoClosed: userProvider.welcomeVideoUrl.isEmpty,
-                  buttonText: word.iExplore,
-                  onCallback: (ctx) {
-                    if (userProvider.welcomeVideoUrl.isNotEmpty) {
-                      Navigator.of(ctx).pop();
-                      welcomeVideoDialog(userProvider);
-                    }
-                  },
-                );
-              },
-            ),
-          ),
-        );
-      }
-    });
+    // SchedulerBinding.instance.addPostFrameCallback((_) {
+    //   if (userProvider.questionModel != null &&
+    //       !isQuestionOnScreen &&
+    //       !userProvider.questionModel!.isAnsweredQuestion!) {
+    //     isQuestionOnScreen = true;
+    //     showDialog(
+    //       context: context,
+    //       barrierDismissible: false,
+    //       builder: (context) => PopScope(
+    //         canPop: false,
+    //         child: QuestionScreen(
+    //           questionModel: userProvider.questionModel!,
+    //           onCallback: () async {
+    //             await Provider.of<ProfilProvider>(context, listen: false)
+    //                 .getProfil(context);
+    //             successDialog(
+    //               word.userCreatedSuccess,
+    //               canPop: false,
+    //               autoClosed: userProvider.welcomeVideoUrl.isEmpty,
+    //               buttonText: word.iExplore,
+    //               onCallback: (ctx) {
+    //                 if (userProvider.welcomeVideoUrl.isNotEmpty) {
+    //                   Navigator.of(ctx).pop();
+    //                   welcomeVideoDialog(userProvider);
+    //                 }
+    //               },
+    //             );
+    //           },
+    //         ),
+    //       ),
+    //     );
+    //   }
+    // });
   }
 
   void welcomeVideoDialog(QuestionProvider questionProvider) async {
@@ -680,6 +680,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           child: MessageDialog(
             text: message,
             primaryButtonText: textButton,
+            secondaryButtonText: AppLocalizations.of(context)!.close,
+            primaryButtonColor: ColorsPallete.blue80,
             dialogType: DialogType.error,
             primaryButtonAction: () {
               if (onCallback != null) {

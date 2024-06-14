@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/app/models/training/program/sub_program_model
 class ProgramProvider with ChangeNotifier {
   final ProgramService _service = ProgramService();
 
-  bool isOnLoading = false;
+  bool isLoading = false;
   bool hasError = false;
   String errorMessage = "";
   List<ProgramModel> programs = [];
@@ -27,7 +27,7 @@ class ProgramProvider with ChangeNotifier {
   SubProgramDetails? subProgramDetails;
 
   void changeLoading(bool loading) {
-    isOnLoading = loading;
+    isLoading = loading;
     notifyListeners();
   }
 

@@ -55,7 +55,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
         }
       });
       return LoaderWrapper(
-          isLoading: programProvider.isOnLoading,
+          isLoading: programProvider.isLoading,
           child: Scaffold(
               body: SafeArea(
             child: Column(

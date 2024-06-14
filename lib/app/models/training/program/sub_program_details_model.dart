@@ -39,9 +39,15 @@ class SubProgramDetails {
       learning: json["learning"] ?? "",
       needsAndMaterials: List<String>.from(json["needsAndMaterials"] as List),
       coachs: [],
-      video: VideoModel.fromJson(
-        json["video"],
-      ),
+      video: json["video"] != null
+          ? VideoModel.fromJson(
+              json["video"],
+            )
+          : VideoModel(
+              videoUrl: "",
+              thumbnail: "",
+              uuid: "",
+            ),
     );
   }
 

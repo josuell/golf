@@ -70,7 +70,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
         }
       });
       return LoaderWrapper(
-        isLoading: programProvider.isOnLoading,
+        isLoading: programProvider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(

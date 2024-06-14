@@ -16,7 +16,9 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class NavbarMainScreen extends StatefulWidget {
-  const NavbarMainScreen({super.key});
+  const NavbarMainScreen({
+    super.key,
+  });
 
   @override
   State<NavbarMainScreen> createState() => _NavbarMainScreenState();
@@ -30,7 +32,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
   @override
   void initState() {
     controller = PersistentTabController(initialIndex: tabIndex);
-    Provider.of<HelperProvider>(context, listen: false).controller = controller;
+    HelperProvider provider =
+        Provider.of<HelperProvider>(context, listen: false);
+
+    if (provider.persistentTabController != null) {
+    } else {
+      provider.persistentTabController = controller;
+    }
+
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       fetchProfile();
