@@ -4,7 +4,6 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
@@ -45,7 +44,9 @@ class Details extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            // CustomAppBar(title: detailsTitle),
+            CustomAppBar(
+              title: solutionTitle,
+            ),
             const SizedBox(
               height: 24,
             ),

@@ -36,18 +36,22 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   }
 
   _searchSubPrograms(String value) {
-    setState(() {
-      subProgramsFromSearch = widget.program.subPrograms
-          .where(
-            (element) =>
-                element.name.toLowerCase().contains(value.toLowerCase()),
-          )
-          .toList();
-    });
+    if (widget.program.subPrograms != null) {
+      setState(
+        () {
+          subProgramsFromSearch = widget.program.subPrograms!
+              .where(
+                (element) =>
+                    element.name.toLowerCase().contains(value.toLowerCase()),
+              )
+              .toList();
+        },
+      );
+    }
   }
 
   Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
-    if (widget.program.subPrograms.isEmpty || fetchOnEmpty) {
+    if (widget.program.subPrograms == null || fetchOnEmpty) {
       var provider = Provider.of<ProgramProvider>(context, listen: false);
       await provider.getSubPrograms(widget.program);
     }
@@ -137,35 +141,35 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             displacement: 0,
                             edgeOffset: 10,
                             child: ListView.builder(
-                                itemCount: subProgramsFromSearch?.length ??
-                                    widget.program.subPrograms.length,
-                                itemBuilder: ((context, index) {
-                                  var subProgram =
-                                      subProgramsFromSearch?[index] ??
-                                          widget.program.subPrograms[index];
-                                  return GestureDetector(
-                                    onTap: () {
-                                      pushWithNavBar(
-                                          context,
-                                          MaterialPageRoute(
-                                              builder: (_) =>
-                                                  ProgramDetailsScreen(
-                                                    subProgram: subProgram,
-                                                  )));
-                                    },
-                                    child: Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 8),
-                                      height: 162,
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(16),
-                                        child: CustomCachedImage(
-                                          imageUrl: subProgram.imageUrl,
-                                        ),
+                              itemCount: subProgramsFromSearch?.length ??
+                                  widget.program.subPrograms?.length,
+                              itemBuilder: ((context, index) {
+                                var subProgram = (subProgramsFromSearch ??
+                                    widget.program.subPrograms)![index];
+                                return GestureDetector(
+                                  onTap: () {
+                                    pushWithNavBar(
+                                        context,
+                                        MaterialPageRoute(
+                                            builder: (_) =>
+                                                ProgramDetailsScreen(
+                                                  subProgram: subProgram,
+                                                )));
+                                  },
+                                  child: Container(
+                                    margin:
+                                        const EdgeInsets.symmetric(vertical: 8),
+                                    height: 162,
+                                    child: ClipRRect(
+                                      borderRadius: BorderRadius.circular(16),
+                                      child: CustomCachedImage(
+                                        imageUrl: subProgram.imageUrl,
                                       ),
                                     ),
-                                  );
-                                })),
+                                  ),
+                                );
+                              }),
+                            ),
                           ),
                         )
                       ],
