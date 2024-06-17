@@ -38,7 +38,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   }
 
   Future<void> fetchSubPrograms() async {
-    if (widget.program.subPrograms.isEmpty) {
+    if (widget.program.subPrograms!.isEmpty) {
       var provider = Provider.of<ProgramProvider>(context, listen: false);
       await provider.getSubPrograms(widget.program);
     }

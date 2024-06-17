@@ -66,7 +66,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
           }
         });
         return LoaderWrapper(
-          isLoading: programProvider.isOnLoading,
+          isLoading: programProvider.isLoading,
           child: Container(
             padding:
                 const EdgeInsets.only(top: 61, left: 16, right: 16, bottom: 31),
