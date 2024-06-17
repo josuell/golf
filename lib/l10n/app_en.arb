@@ -801,5 +801,13 @@
     "paymentSucces" : "Votre payment est effectué avec succès",
     "@paymentSucces": {
         "description": "Votre payment est effectué avec succès"
+    },
+    "noTraining":"Pas d'entrainement",
+    "@noTraining": {
+        "description": "Pas d'entrainement"
+    },
+    "trainingSheet":"Fiche d'entrainement",
+    "@trainingSheet": {
+        "description": "Fiche d'entrainement"
     }
 }

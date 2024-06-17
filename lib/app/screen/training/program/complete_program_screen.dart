@@ -42,13 +42,13 @@ class _CompleteProgramState extends State<CompleteProgram> {
     super.initState();
 
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      fetchPlan();
+      fetchPlan(refetchOnNull: true);
     });
   }
 
   fetchPlan({bool refetchOnNull = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    if (widget.programModel.plans == null || refetchOnNull == true) {
+    if (refetchOnNull == true) {
       await provider.getCompletePlan(widget.programModel);
     }
   }
@@ -94,187 +94,183 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     backgroundColor: ColorsPallete.green60,
                     displacement: 50,
                     edgeOffset: 10,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.start,
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          SizedBox(
-                            height: 177,
-                            width: double.maxFinite,
-                            child: Stack(
-                              fit: StackFit.expand,
-                              children: [
-                                CustomCachedImage(
-                                  imageUrl: widget.programModel.imageUrl,
-                                  onErrorWidget: Image.asset(
-                                    AppImageAssets.photo2,
-                                    fit: BoxFit.cover,
-                                  ),
+                    child: ListView(
+                      children: [
+                        SizedBox(
+                          height: 177,
+                          width: double.maxFinite,
+                          child: Stack(
+                            fit: StackFit.expand,
+                            children: [
+                              CustomCachedImage(
+                                imageUrl: widget.programModel.imageUrl,
+                                onErrorWidget: Image.asset(
+                                  AppImageAssets.photo2,
+                                  fit: BoxFit.cover,
                                 ),
-                                Positioned.fill(
-                                    child: Center(
-                                  child: Container(
-                                      padding: const EdgeInsets.only(top: 30),
-                                      width: MediaQuery.of(context).size.width,
-                                      child: CustomAppBar(
-                                        title: widget.programModel.name[0]
-                                                .toUpperCase() +
-                                            widget.programModel.name
-                                                .substring(1)
-                                                .toLowerCase(),
-                                        isWhite: true,
-                                      )),
-                                ))
-                              ],
-                            ),
+                              ),
+                              Positioned.fill(
+                                  child: Center(
+                                child: Container(
+                                    padding: const EdgeInsets.only(top: 30),
+                                    width: MediaQuery.of(context).size.width,
+                                    child: CustomAppBar(
+                                      title: widget.programModel.name[0]
+                                              .toUpperCase() +
+                                          widget.programModel.name
+                                              .substring(1)
+                                              .toLowerCase(),
+                                      isWhite: true,
+                                    )),
+                              ))
+                            ],
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.programModel.description,
-                                  overflow: TextOverflow.clip,
-                                  style: textTheme.displayMedium!
-                                      .copyWith(fontWeight: FontWeight.bold),
-                                ),
-                                const SizedBox(
-                                  height: 20,
-                                ),
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      color: ColorsPallete.blue),
-                                  child: Column(
-                                    children: [
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
-                                        children: [
-                                          Expanded(
-                                            child: CoachContainer(
-                                              coaches: widget.programModel
-                                                      .details?.coachs ??
-                                                  [],
-                                            ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                widget.programModel.description,
+                                overflow: TextOverflow.clip,
+                                style: textTheme.displayMedium!
+                                    .copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              Container(
+                                padding: const EdgeInsets.all(8),
+                                decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    color: ColorsPallete.blue),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.center,
+                                      children: [
+                                        Expanded(
+                                          child: CoachContainer(
+                                            coaches: widget.programModel.details
+                                                    ?.coachs ??
+                                                [],
                                           ),
-                                          verticalDivider(),
-                                          const SizedBox(
-                                            width: 8,
+                                        ),
+                                        verticalDivider(),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(
+                                          "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.programModel.plans.length.toString()}",
+                                          style:
+                                              textTheme.displayLarge!.copyWith(
+                                            fontWeight: FontWeight.bold,
                                           ),
-                                          Text(
-                                            "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.programModel.plans?.length.toString() ?? "0"}",
-                                            style: textTheme.displayLarge!
-                                                .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                                        ),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        verticalDivider(),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        SvgPicture.asset(
+                                          AppIconAssets.browserIcon,
+                                          height: 15,
+                                          width: 17,
+                                          fit: BoxFit.cover,
+                                        ),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(
+                                          FormatStringUtils.formatDuration(
+                                            widget.programModel
+                                                .programDuration(),
                                           ),
-                                          const SizedBox(
-                                            width: 8,
+                                          style:
+                                              textTheme.displayLarge!.copyWith(
+                                            fontWeight: FontWeight.bold,
                                           ),
-                                          verticalDivider(),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          SvgPicture.asset(
-                                            AppIconAssets.browserIcon,
-                                            height: 15,
-                                            width: 17,
-                                            fit: BoxFit.cover,
-                                          ),
-                                          const SizedBox(
-                                            width: 8,
-                                          ),
-                                          Text(
-                                            FormatStringUtils.formatDuration(
-                                              widget.programModel
-                                                  .programDuration(),
-                                            ),
-                                            style: textTheme.displayLarge!
-                                                .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
-                                          ),
-                                        ],
-                                      ),
-                                      const SizedBox(
-                                        height: 8,
-                                      ),
-                                      Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.end,
-                                        children: [
-                                          Text(word.realize,
-                                              style: textTheme.displayMedium),
-                                          const SizedBox(
-                                            width: 6,
-                                          ),
-                                          Expanded(child:
-                                              Builder(builder: (context) {
-                                            var percent = widget.programModel
-                                                .percentCompleted()
-                                                .round();
-                                            return Column(
-                                              mainAxisAlignment:
-                                                  MainAxisAlignment.end,
-                                              children: [
-                                                Text(
-                                                  "$percent%",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color:
-                                                        ColorsPallete.orange60,
-                                                  ),
+                                        ),
+                                      ],
+                                    ),
+                                    const SizedBox(
+                                      height: 8,
+                                    ),
+                                    Row(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.end,
+                                      children: [
+                                        Text(word.realize,
+                                            style: textTheme.displayMedium),
+                                        const SizedBox(
+                                          width: 6,
+                                        ),
+                                        Expanded(
+                                            child: Builder(builder: (context) {
+                                          var percent = widget.programModel
+                                              .percentCompleted()
+                                              .round();
+                                          return Column(
+                                            mainAxisAlignment:
+                                                MainAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                "$percent%",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: ColorsPallete.orange60,
                                                 ),
-                                                LinearPercentIndicator(
-                                                  lineHeight: 15,
-                                                  backgroundColor: Colors.white,
-                                                  percent: percent / 100,
-                                                  barRadius:
-                                                      const Radius.circular(8),
-                                                  progressColor:
-                                                      ColorsPallete.orange60,
-                                                )
-                                              ],
-                                            );
-                                          })),
-                                          const SizedBox(
-                                            width: 6,
-                                          ),
-                                          Text(word.realize2,
-                                              style: textTheme.displayMedium),
-                                        ],
-                                      )
-                                    ],
-                                  ),
+                                              ),
+                                              LinearPercentIndicator(
+                                                lineHeight: 15,
+                                                backgroundColor: Colors.white,
+                                                percent: percent / 100,
+                                                barRadius:
+                                                    const Radius.circular(8),
+                                                progressColor:
+                                                    ColorsPallete.orange60,
+                                              )
+                                            ],
+                                          );
+                                        })),
+                                        const SizedBox(
+                                          width: 6,
+                                        ),
+                                        Text(word.realize2,
+                                            style: textTheme.displayMedium),
+                                      ],
+                                    )
+                                  ],
                                 ),
-                                const SizedBox(
-                                  height: 8,
-                                ),
-                                Column(
-                                  children: List.generate(
-                                      widget.programModel.plans?.length ?? 0,
-                                      (index) {
+                              ),
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Column(
+                                children: List.generate(
+                                  widget.programModel.plans.length,
+                                  (index) {
                                     return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        child: stepContainer(
-                                            textTheme: textTheme,
-                                            word: word,
-                                            plan: widget
-                                                .programModel.plans![index]));
-                                  }),
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 8),
+                                      child: stepContainer(
+                                        textTheme: textTheme,
+                                        word: word,
+                                        plan: widget.programModel.plans[index],
+                                      ),
+                                    );
+                                  },
                                 ),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                              ),
+                            ],
+                          ),
+                        )
+                      ],
                     ),
                   ),
                 ),

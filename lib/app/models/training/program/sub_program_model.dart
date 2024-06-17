@@ -7,7 +7,7 @@ class SubProgramModel {
   final String description;
   final String imageUrl;
   SubProgramDetails? details;
-  List<ProgramPlanModel>? plans;
+  List<ProgramPlanModel> plans = [];
 
   SubProgramModel({
     required this.id,
@@ -26,22 +26,18 @@ class SubProgramModel {
 
   int programDuration() {
     int sum = 0;
-    if (plans != null) {
-      for (var plan in plans!) {
-        sum += plan.planDuration();
-      }
+    for (var plan in plans) {
+      sum += plan.planDuration();
     }
     return sum;
   }
 
   double percentCompleted() {
     double percent = 0;
-    if (plans != null) {
-      for (var plan in plans!) {
-        percent = plan.stepCompletedInPercent();
-      }
+    for (var plan in plans) {
+      percent = plan.stepCompletedInPercent();
     }
 
-    return percent / (plans?.length ?? 1);
+    return percent / (plans.isEmpty ? 1 : plans.length);
   }
 }

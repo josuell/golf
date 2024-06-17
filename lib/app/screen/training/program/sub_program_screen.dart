@@ -36,18 +36,16 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   }
 
   _searchSubPrograms(String value) {
-    if (widget.program.subPrograms != null) {
-      setState(
-        () {
-          subProgramsFromSearch = widget.program.subPrograms!
-              .where(
-                (element) =>
-                    element.name.toLowerCase().contains(value.toLowerCase()),
-              )
-              .toList();
-        },
-      );
-    }
+    setState(
+      () {
+        subProgramsFromSearch = widget.program.subPrograms!
+            .where(
+              (element) =>
+                  element.name.toLowerCase().contains(value.toLowerCase()),
+            )
+            .toList();
+      },
+    );
   }
 
   Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
@@ -142,7 +140,8 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             edgeOffset: 10,
                             child: ListView.builder(
                               itemCount: subProgramsFromSearch?.length ??
-                                  widget.program.subPrograms?.length,
+                                  widget.program.subPrograms?.length ??
+                                  0,
                               itemBuilder: ((context, index) {
                                 var subProgram = (subProgramsFromSearch ??
                                     widget.program.subPrograms)![index];

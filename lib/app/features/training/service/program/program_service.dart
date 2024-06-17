@@ -25,9 +25,16 @@ class ProgramService {
   Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
     Response response = await _api.dio().then((value) =>
         value.get(ProgramEndPoint.subPrograms(programId: programId)));
-    return (response.data["hydra:member"] as List<dynamic>)
-        .map((e) => SubProgramModel.fromJson(e))
-        .toList();
+    if (response.data is List) {
+      return (response.data as List<dynamic>)
+          .map((e) => SubProgramModel.fromJson(e))
+          .toList();
+    } else if (response.data is Map<String, dynamic>) {
+      return (response.data["hydra:member"] as List<dynamic>)
+          .map((e) => SubProgramModel.fromJson(e))
+          .toList();
+    }
+    throw Exception();
   }
 
   Future<SubProgramDetails> getSubProgramDetails(

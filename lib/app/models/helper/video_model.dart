@@ -9,7 +9,14 @@ class VideoModel {
     required this.uuid,
   });
 
-  factory VideoModel.fromJson(Map<String, dynamic> json) {
+  factory VideoModel.fromJson(Map<String, dynamic>? json) {
+    if (json == null) {
+      return VideoModel(
+        videoUrl: "",
+        thumbnail: "",
+        uuid: "",
+      );
+    }
     return VideoModel(
       videoUrl: json["videoUrl"] ?? "",
       thumbnail: json["thumbnail"] ?? "",
