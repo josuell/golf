@@ -14,6 +14,7 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
@@ -24,6 +25,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/videos_provide
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -32,7 +34,6 @@ import 'package:inside_golf_mobile/services/notification/notification_template.d
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
@@ -167,18 +168,25 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         Uri? deepLink = await _appLinks.getLatestAppLink();
         if ((deepLink != null) && (deepLink.path == "/share")) {
           Map<String, String> query = deepLink.queryParameters;
-          pushWithNavBar(
-            Provider.of<HelperProvider>(context, listen: false)
-                .persistentTabController!
-                .scaffoldKey
-                .currentContext!,
-            MaterialPageRoute(
-              builder: (_) => ProgramDetailsScreen(
+          // ignore: use_build_context_synchronously
+          bool hasToken =
+              await Provider.of<AuthProvider>(context, listen: false)
+                  .hasToken();
+          if (hasToken) {
+            // ignore: use_build_context_synchronously
+            HelperProvider helperProvider =
+                Provider.of<HelperProvider>(context, listen: false);
+            helperProvider.redirectionTo(
+              ProgramDetailsScreen(
                 subProgramTitle: query["program_title"]!,
                 subProgramID: int.tryParse(query["program_id"]!)!,
               ),
-            ),
-          );
+            );
+            // ignore: use_build_context_synchronously
+            helperProvider.persistentTabController!.jumpToTab(
+              BottomTabbarConstants.training,
+            );
+          }
         }
       });
     });

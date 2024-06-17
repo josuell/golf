@@ -332,7 +332,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 provider.persistentTabController;
                             if (tabController != null) {
                               tabController
-                                  .jumpToTab(MainBottomTabbarConstants.profil);
+                                  .jumpToTab(BottomTabbarConstants.profil);
                               provider
                                   .jumpToTab(ProfilTabbarConstants.subscribe);
                             }
