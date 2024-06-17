@@ -43,6 +43,7 @@ class Details extends StatelessWidget {
     return Scaffold(
       body: SafeArea(
         child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
           children: [
             CustomAppBar(
               title: solutionTitle,
