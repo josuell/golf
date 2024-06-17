@@ -4,7 +4,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -18,14 +17,17 @@ import 'package:provider/provider.dart';
 
 class SubProgramScreen extends StatefulWidget {
   final ProgramModel program;
-  const SubProgramScreen({super.key, required this.program});
+  const SubProgramScreen({
+    super.key,
+    required this.program,
+  });
 
   @override
   State<SubProgramScreen> createState() => _SubProgramScreenState();
 }
 
 class _SubProgramScreenState extends State<SubProgramScreen> {
-  List<SubProgramModel>? subProgramsFromSearch;
+  TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
@@ -35,21 +37,8 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
     });
   }
 
-  _searchSubPrograms(String value) {
-    setState(
-      () {
-        subProgramsFromSearch = widget.program.subPrograms!
-            .where(
-              (element) =>
-                  element.name.toLowerCase().contains(value.toLowerCase()),
-            )
-            .toList();
-      },
-    );
-  }
-
-  Future<void> fetchSubPrograms({bool fetchOnEmpty = false}) async {
-    if (widget.program.subPrograms == null || fetchOnEmpty) {
+  Future<void> fetchSubPrograms() async {
+    if (widget.program.subPrograms.isEmpty) {
       var provider = Provider.of<ProgramProvider>(context, listen: false);
       await provider.getSubPrograms(widget.program);
     }
@@ -59,27 +48,29 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+    return Consumer<ProgramProvider>(
+        builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (provider.hasError) {
-          provider.setErrorValue(hasError: false);
+        if (programProvider.hasError) {
+          programProvider.setErrorValue(hasError: false);
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchSubPrograms(fetchOnEmpty: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchSubPrograms();
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
-        isLoading: provider.isOnLoading,
+        isLoading: programProvider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(
@@ -97,28 +88,25 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                     child: Column(
                       children: [
                         CustomTextField(
-                            hintText: word.programsHint,
-                            onChange: (value) {
-                              if (value.isEmpty) {
-                                setState(() {
-                                  subProgramsFromSearch = null;
-                                });
-                              } else {
-                                _searchSubPrograms(value);
-                              }
-                            },
-                            validator: (validator) => null,
-                            prefixIcon: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 5),
-                              padding: const EdgeInsets.all(5),
-                              height: 38,
-                              width: 38,
-                              child: SvgPicture.asset(
-                                AppIconAssets.searchIcon,
-                                fit: BoxFit.contain,
-                              ),
-                            )),
+                          controller: searchController,
+                          hintText: word.programsHint,
+                          onChange: (value) {
+                            programProvider
+                                .searchSubPrograms(searchController.text);
+                          },
+                          validator: (validator) => null,
+                          prefixIcon: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 5),
+                            padding: const EdgeInsets.all(5),
+                            height: 38,
+                            width: 38,
+                            child: SvgPicture.asset(
+                              AppIconAssets.searchIcon,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
+                        ),
                         const SizedBox(
                           height: 10,
                         ),
@@ -132,43 +120,49 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                         Expanded(
                           child: RefreshIndicator(
                             onRefresh: () async {
-                              fetchSubPrograms(fetchOnEmpty: true);
+                              fetchSubPrograms();
                             },
                             color: Colors.white,
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
                             child: ListView.builder(
-                              itemCount: subProgramsFromSearch?.length ??
-                                  widget.program.subPrograms?.length ??
-                                  0,
-                              itemBuilder: ((context, index) {
-                                var subProgram = (subProgramsFromSearch ??
-                                    widget.program.subPrograms)![index];
-                                return GestureDetector(
-                                  onTap: () {
-                                    pushWithNavBar(
+                                itemCount: programProvider
+                                        .subProgramsFromSearch.isNotEmpty
+                                    ? programProvider
+                                        .subProgramsFromSearch.length
+                                    : programProvider.subPrograms.length,
+                                itemBuilder: ((context, index) {
+                                  var subProgram = programProvider
+                                          .subProgramsFromSearch.isNotEmpty
+                                      ? programProvider
+                                          .subProgramsFromSearch[index]
+                                      : programProvider.subPrograms[index];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      pushWithNavBar(
                                         context,
                                         MaterialPageRoute(
-                                            builder: (_) =>
-                                                ProgramDetailsScreen(
-                                                  subProgram: subProgram,
-                                                )));
-                                  },
-                                  child: Container(
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 8),
-                                    height: 162,
-                                    child: ClipRRect(
-                                      borderRadius: BorderRadius.circular(16),
-                                      child: CustomCachedImage(
-                                        imageUrl: subProgram.imageUrl,
+                                          builder: (_) => ProgramDetailsScreen(
+                                            subProgramTitle: subProgram.name,
+                                            subProgramID: subProgram.id,
+                                          ),
+                                        ),
+                                      );
+                                    },
+                                    child: Container(
+                                      margin: const EdgeInsets.symmetric(
+                                          vertical: 8),
+                                      height: 162,
+                                      child: ClipRRect(
+                                        borderRadius: BorderRadius.circular(16),
+                                        child: CustomCachedImage(
+                                          imageUrl: subProgram.imageUrl,
+                                        ),
                                       ),
                                     ),
-                                  ),
-                                );
-                              }),
-                            ),
+                                  );
+                                })),
                           ),
                         )
                       ],

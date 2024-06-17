@@ -192,6 +192,7 @@
     "paymentErrorOnInit" : "Une erreur c'est produite lors de l'initialization du payments",
     "paymentError" : "Une erreur c'est produite lors de la procédure de payment",
     "paymentSucces" : "Votre payment est effectué avec succès",
+    "close" : "Fermer",
     "noTraining":"Pas d'entrainement",
     "trainingSheet":"Fiche d'entrainement"
 }

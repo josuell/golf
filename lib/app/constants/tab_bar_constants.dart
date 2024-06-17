@@ -1,4 +1,4 @@
-class MainBottomTabbarConstants {
+class BottomTabbarConstants {
   static const myPlan = 0;
   static const testing = 1;
   static const training = 2;

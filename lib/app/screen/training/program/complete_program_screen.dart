@@ -9,7 +9,7 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_step_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -26,10 +26,12 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class CompleteProgram extends StatefulWidget {
-  final SubProgramModel programModel;
+  final String subProgramTitle;
+  final SubProgramDetails subProgramDetails;
   const CompleteProgram({
     super.key,
-    required this.programModel,
+    required this.subProgramTitle,
+    required this.subProgramDetails,
   });
 
   @override
@@ -48,19 +50,18 @@ class _CompleteProgramState extends State<CompleteProgram> {
 
   fetchPlan({bool refetchOnNull = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    if (refetchOnNull == true) {
-      await provider.getCompletePlan(widget.programModel);
-    }
+    await provider.getCompletePlan(widget.subProgramDetails);
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+    return Consumer<ProgramProvider>(
+        builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (provider.hasError) {
-          provider.setErrorValue(hasError: false);
+        if (programProvider.hasError) {
+          programProvider.setErrorValue(hasError: false);
           showDialog(
             context: context,
             builder: (_) => MessageDialog(
@@ -79,7 +80,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
         }
       });
       return LoaderWrapper(
-        isLoading: provider.isOnLoading,
+        isLoading: programProvider.isLoading,
         child: Scaffold(
           body: Padding(
             padding: const EdgeInsets.only(bottom: 100),
@@ -94,183 +95,189 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     backgroundColor: ColorsPallete.green60,
                     displacement: 50,
                     edgeOffset: 10,
-                    child: ListView(
-                      children: [
-                        SizedBox(
-                          height: 177,
-                          width: double.maxFinite,
-                          child: Stack(
-                            fit: StackFit.expand,
-                            children: [
-                              CustomCachedImage(
-                                imageUrl: widget.programModel.imageUrl,
-                                onErrorWidget: Image.asset(
-                                  AppImageAssets.photo2,
-                                  fit: BoxFit.cover,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.start,
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        children: [
+                          SizedBox(
+                            height: 177,
+                            width: double.maxFinite,
+                            child: Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                CustomCachedImage(
+                                  imageUrl: widget.subProgramDetails.imageUrl!,
+                                  onErrorWidget: Image.asset(
+                                    AppImageAssets.photo2,
+                                    fit: BoxFit.cover,
+                                  ),
                                 ),
-                              ),
-                              Positioned.fill(
-                                  child: Center(
-                                child: Container(
+                                Positioned.fill(
+                                    child: Center(
+                                  child: Container(
                                     padding: const EdgeInsets.only(top: 30),
                                     width: MediaQuery.of(context).size.width,
                                     child: CustomAppBar(
-                                      title: widget.programModel.name[0]
+                                      title: widget.subProgramTitle[0]
                                               .toUpperCase() +
-                                          widget.programModel.name
+                                          widget.subProgramTitle
                                               .substring(1)
                                               .toLowerCase(),
                                       isWhite: true,
-                                    )),
-                              ))
-                            ],
+                                    ),
+                                  ),
+                                ))
+                              ],
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Text(
-                                widget.programModel.description,
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displayMedium!
-                                    .copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                              Container(
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(16),
-                                    color: ColorsPallete.blue),
-                                child: Column(
-                                  children: [
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.center,
-                                      children: [
-                                        Expanded(
-                                          child: CoachContainer(
-                                            coaches: widget.programModel.details
-                                                    ?.coachs ??
-                                                [],
-                                          ),
-                                        ),
-                                        verticalDivider(),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        Text(
-                                          "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.programModel.plans.length.toString()}",
-                                          style:
-                                              textTheme.displayLarge!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        verticalDivider(),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        SvgPicture.asset(
-                                          AppIconAssets.browserIcon,
-                                          height: 15,
-                                          width: 17,
-                                          fit: BoxFit.cover,
-                                        ),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        Text(
-                                          FormatStringUtils.formatDuration(
-                                            widget.programModel
-                                                .programDuration(),
-                                          ),
-                                          style:
-                                              textTheme.displayLarge!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 8,
-                                    ),
-                                    Row(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.end,
-                                      children: [
-                                        Text(word.realize,
-                                            style: textTheme.displayMedium),
-                                        const SizedBox(
-                                          width: 6,
-                                        ),
-                                        Expanded(
-                                            child: Builder(builder: (context) {
-                                          var percent = widget.programModel
-                                              .percentCompleted()
-                                              .round();
-                                          return Column(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.end,
-                                            children: [
-                                              Text(
-                                                "$percent%",
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                  color: ColorsPallete.orange60,
-                                                ),
-                                              ),
-                                              LinearPercentIndicator(
-                                                lineHeight: 15,
-                                                backgroundColor: Colors.white,
-                                                percent: percent / 100,
-                                                barRadius:
-                                                    const Radius.circular(8),
-                                                progressColor:
-                                                    ColorsPallete.orange60,
-                                              )
-                                            ],
-                                          );
-                                        })),
-                                        const SizedBox(
-                                          width: 6,
-                                        ),
-                                        Text(word.realize2,
-                                            style: textTheme.displayMedium),
-                                      ],
-                                    )
-                                  ],
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  widget.subProgramDetails.description!,
+                                  overflow: TextOverflow.clip,
+                                  style: textTheme.displayMedium!
+                                      .copyWith(fontWeight: FontWeight.bold),
                                 ),
-                              ),
-                              const SizedBox(
-                                height: 8,
-                              ),
-                              Column(
-                                children: List.generate(
-                                  widget.programModel.plans.length,
-                                  (index) {
-                                    return Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 8),
-                                      child: stepContainer(
-                                        textTheme: textTheme,
-                                        word: word,
-                                        plan: widget.programModel.plans[index],
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: BoxDecoration(
+                                      borderRadius: BorderRadius.circular(16),
+                                      color: ColorsPallete.blue),
+                                  child: Column(
+                                    children: [
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          Expanded(
+                                            child: CoachContainer(
+                                              coaches: widget.subProgramDetails
+                                                      .coachs ??
+                                                  [],
+                                            ),
+                                          ),
+                                          verticalDivider(),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Text(
+                                            "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans?.length.toString() ?? "0"}",
+                                            style: textTheme.displayLarge!
+                                                .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          verticalDivider(),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          SvgPicture.asset(
+                                            AppIconAssets.browserIcon,
+                                            height: 15,
+                                            width: 17,
+                                            fit: BoxFit.cover,
+                                          ),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Text(
+                                            FormatStringUtils.formatDuration(
+                                              widget.subProgramDetails
+                                                  .programDuration(),
+                                            ),
+                                            style: textTheme.displayLarge!
+                                                .copyWith(
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    );
-                                  },
+                                      const SizedBox(
+                                        height: 8,
+                                      ),
+                                      Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.end,
+                                        children: [
+                                          Text(word.realize,
+                                              style: textTheme.displayMedium),
+                                          const SizedBox(
+                                            width: 6,
+                                          ),
+                                          Expanded(child:
+                                              Builder(builder: (context) {
+                                            var percent = widget
+                                                .subProgramDetails
+                                                .percentCompleted()
+                                                .round();
+                                            return Column(
+                                              mainAxisAlignment:
+                                                  MainAxisAlignment.end,
+                                              children: [
+                                                Text(
+                                                  "$percent%",
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    fontWeight: FontWeight.bold,
+                                                    color:
+                                                        ColorsPallete.orange60,
+                                                  ),
+                                                ),
+                                                LinearPercentIndicator(
+                                                  lineHeight: 15,
+                                                  backgroundColor: Colors.white,
+                                                  percent: percent / 100,
+                                                  barRadius:
+                                                      const Radius.circular(8),
+                                                  progressColor:
+                                                      ColorsPallete.orange60,
+                                                )
+                                              ],
+                                            );
+                                          })),
+                                          const SizedBox(
+                                            width: 6,
+                                          ),
+                                          Text(word.realize2,
+                                              style: textTheme.displayMedium),
+                                        ],
+                                      )
+                                    ],
+                                  ),
                                 ),
-                              ),
-                            ],
-                          ),
-                        )
-                      ],
+                                const SizedBox(
+                                  height: 8,
+                                ),
+                                Column(
+                                  children: List.generate(
+                                      widget.subProgramDetails.plans?.length ??
+                                          0, (index) {
+                                    return Container(
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 8),
+                                        child: stepContainer(
+                                            textTheme: textTheme,
+                                            word: word,
+                                            plan: widget.subProgramDetails
+                                                .plans![index]));
+                                  }),
+                                ),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
                   ),
                 ),
@@ -299,12 +306,13 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               return PurchaseScreen(
                                 isOffer: false,
                                 offerModel: OfferModel(
-                                  title: widget.programModel.name[0]
-                                          .toUpperCase() +
-                                      widget.programModel.name
-                                          .substring(1)
-                                          .toLowerCase(),
-                                  description: widget.programModel.description,
+                                  title:
+                                      widget.subProgramTitle[0].toUpperCase() +
+                                          widget.subProgramTitle
+                                              .substring(1)
+                                              .toLowerCase(),
+                                  description:
+                                      widget.subProgramDetails.description!,
                                 ),
                               );
                             },
@@ -320,10 +328,11 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           onPressed: () {
                             var provider = Provider.of<HelperProvider>(context,
                                 listen: false);
-                            var tabController = provider.controller;
+                            var tabController =
+                                provider.persistentTabController;
                             if (tabController != null) {
                               tabController
-                                  .jumpToTab(MainBottomTabbarConstants.profil);
+                                  .jumpToTab(BottomTabbarConstants.profil);
                               provider
                                   .jumpToTab(ProfilTabbarConstants.subscribe);
                             }

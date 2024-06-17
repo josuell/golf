@@ -19,6 +19,7 @@ class AuthProvider with ChangeNotifier {
   SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
+  bool isConnected = false;
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -75,6 +76,7 @@ class AuthProvider with ChangeNotifier {
         refreshToken: response.refreshToken,
         firebaseToken: fcmToken,
       );
+      isConnected = true;
       onLoading(false);
     } on DioException catch (error) {
       if (error.response?.data["code"] == 401) {
@@ -125,6 +127,8 @@ class AuthProvider with ChangeNotifier {
         default:
           break;
       }
+      isConnected = false;
+      notifyListeners();
     } catch (e) {
       throw Exception();
     }

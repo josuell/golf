@@ -802,6 +802,10 @@
     "@paymentSucces": {
         "description": "Votre payment est effectué avec succès"
     },
+    "close" : "Fermer",
+    "@close": {
+        "description": "Fermer"
+    },
     "noTraining":"Pas d'entrainement",
     "@noTraining": {
         "description": "Pas d'entrainement"
