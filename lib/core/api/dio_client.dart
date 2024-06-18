@@ -1,0 +1,104 @@
+import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
+import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
+
+class DioClient {
+  Dio api = Dio();
+  String? _token = "";
+  String? _refreshToken = "";
+  bool isRefreshing = false;
+  String refreshTokenEndPoint = "/api/token/refresh";
+
+  int tokenUtilsIndex = 0;
+  int refreshTokenUtilsIndex = 1;
+
+  final prefs = SharedPreferencesUtils.instance;
+
+  Future<void> accessToken() async {
+    if (isRefreshing) {
+      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+    }
+    _token = await prefs.getStringValue('access_token');
+    _refreshToken = await prefs.getStringValue("refresh_token");
+  }
+
+  Future<void> updateToken(newToken, newRefreshToken) async {
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
+    await prefs.setStringValue(
+        SharedPreferenceKey.refreshToken, newRefreshToken);
+    _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
+    _refreshToken =
+        await prefs.getStringValue(SharedPreferenceKey.refreshToken);
+  }
+
+  Future<void> deleteToken() async {
+    await prefs.setStringValue('access_token', "");
+    await prefs.setStringValue('refresh_token', "");
+  }
+
+  Future<Dio> dio({String? resetPasswordToken = ""}) async {
+    await accessToken();
+    // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
+
+    api.interceptors
+        .add(InterceptorsWrapper(onRequest: (options, handler) async {
+      if (!options.path.contains('https')) {
+        options.path = options.path;
+      }
+
+      options.baseUrl = ConstantValue.baseUrl;
+      options.headers['Accept'] = "application/json";
+
+      if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
+        options.headers['Authorization'] = resetPasswordToken!.isNotEmpty
+            ? resetPasswordToken
+            : "Bearer $_token";
+      }
+
+      return handler.next(options);
+    }, onError: (DioException error, handler) async {
+      if (error.response?.statusCode == 401 &&
+          (error.response?.data['message'] == "Expired JWT Token")) {
+        if (_refreshToken!.isNotEmpty) {
+          isRefreshing = true;
+          await refreshToken();
+          return handler.resolve(await _retry(error.requestOptions));
+        }
+      } else if (error.response?.statusCode == 401 &&
+          (error.response?.data['errorCode'] == 2)) {
+      } else if (error.response?.statusCode == 401 &&
+          (error.response?.data['errorCode'] == 3)) {}
+      return handler.next(error);
+    }));
+    return api;
+  }
+
+  Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
+    final options =
+        Options(method: requestOptions.method, headers: requestOptions.headers);
+    return dio().then((method) => method.request<dynamic>(requestOptions.path,
+        data: requestOptions.data,
+        queryParameters: requestOptions.queryParameters,
+        options: options));
+  }
+
+  Future<void> refreshToken() async {
+    final response = await dio().then(
+      (method) => method.post(
+        refreshTokenEndPoint,
+        data: {'refresh_token': _refreshToken},
+      ),
+    );
+
+    if (response.statusCode == 200) {
+      isRefreshing = false;
+      String newToken = response.data['token'];
+      String newRefreshToken = response.data['refresh_token'];
+      await updateToken(newToken, newRefreshToken);
+    } else {
+      _token = null;
+      await deleteToken();
+    }
+  }
+}

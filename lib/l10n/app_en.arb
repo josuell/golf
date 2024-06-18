@@ -1,0 +1,821 @@
+{   
+    "@@locale": "en",
+    "welcome": "Bienvenue dans InsideGolf !",
+    "@welcome": {
+        "description": "Bienvenue dans InsideGolf !"
+    },
+    "welcome2": "Bienvenue dans ",
+    "@welcome2": {
+        "description": "Bienvenue dans "
+    },
+    "onBoardingMotivation": "Révèle le potentiel qui est en toi !",
+    "@onBoardingMotivation": {
+        "description": "Révèle le potentiel qui est en toi !"
+    },
+    "onBoardingInformation": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil",
+    "@onBoardingInformation": {
+        "description": "Découvrez les tests, vidéos et trainings pour progresser en fonction de votre profil"
+    },
+    "connect": "Se connecter",
+    "@connect": {
+        "description": "Se connecter"
+    },
+    "noInternet": "Vous êtes hors ligne!\nVerifier votre connexion internet!",
+    "@noInternet": {
+        "description": "Hors ligne!\nVerifier votre connexion internet!"
+    },
+    "createAccount": "Créer un compte",
+    "@createAccount": {
+        "description": "Créer un compte"
+    },
+    "signInWithFacebook": "Continue with Facebook",
+    "@signInWithFacebook": {
+        "description": "Continue with Facebook"
+    },
+    "signInWithGoogle": "Continue with Google",
+    "@signInWithGoogle": {
+        "description": "Continue with Google"
+    },
+    "signInWithApple": "Continue with Apple",
+    "@signInWithApple": {
+        "description": "Continue with Apple"
+    },
+    "forgotPassword": "Récupérer mon mot de passe",
+    "@forgotPassword": {
+        "description": "Récupérer mon mot de passe"
+    },
+    "or": "or",
+    "@or": {
+        "description": "or"
+    },
+    "createMyAccount": "Je crée mon compte",
+    "@createMyAccount": {
+        "description": "Je crée mon compte"
+    },
+    "createAccountInfo": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
+    "@createAccountInfo": {
+        "description": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf."
+    },
+    "enterEmail": "Entrer votre email",
+    "@enterEmail": {
+        "description": "Entrer votre email"
+    },
+    "password": "Mot de passe",
+    "@password": {
+        "description": "Mot de passe"
+    },
+    "yourFirstName": "Your first name",
+    "@yourFirstName": {
+        "description": "Your first name"
+    },
+    "yourName": "Your name",
+    "@yourName": {
+        "description": "Your name"
+    },
+    "phoneNumber": "Phone number",
+    "@phoneNumber": {
+        "description": "Phone number"
+    },
+    "registered": "S'inscrire",
+    "@registered": {
+        "description": "S'inscrire"
+    },
+    "createAccountInstruction": "En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application",
+    "@createAccountInstruction": {
+        "description": "S'En cliquant sur le bouton “S'inscrire”, vous acceptez les conditions et la confidentialité de cette application"
+    },
+    "fieldNotEnougthLength" : "This field must contain at least 8 characters.",
+    "@fieldNotEnougthLength" :{
+
+        "description" : "This field must contain at least 8 characters."
+    },
+    "caseEmptyError": "Ce champ ne doit pas être vide!",
+    "@caseEmptyError": {
+        "description": "Ce champ ne doit pas être vide!"
+    },
+    "emailInvalid": "L'Email que vous avez saisi n'est pas valide!",
+    "@emailInvalid": {
+        "description": "L'Email que vous avez saisi n'est pas valide!"
+    },
+    "lowPasswordSecurity": "Mot de passe faible",
+    "@lowPasswordSecurity": {
+        "description": "Mot de passe faible"
+    },
+    "cancel": "Annuler",
+    "@cancel": {
+        "description": "Annuler"
+    },
+    "wantConnect": "Je me connecte",
+    "@wantConnect": {
+        "description": "Je me connecte"
+    },
+    "connectInstruction": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf",
+    "@connectInstruction": {
+        "description": "Connectez-vous à votre compte pour accéder à toutes les fonctionnalités d'InsideGolf"
+    },
+    "firstName": "Prénom",
+    "@firstName": {
+        "description": "Prénom"
+    },
+    "name": "Nom",
+    "@name": {
+        "description": "Nom"
+    },
+    "phone": "Téléphone",
+    "@phone": {
+        "description": "Téléphone"
+    },
+    "confirmPassword": "Confirmation du mot de passe",
+    "@confirmPassword": {
+        "description": "Confirmation du mot de passe"
+    },
+    "id": "Identifiant",
+    "@id": {
+        "description": "Identifiant"
+    },
+    "userCreatedSuccess": "Votre compte a été créé avec succès",
+    "@userCreatedSuccess": {
+        "description": "Votre compte a été créé avec succès"
+    },
+    "badCredentialMessage": "Identifiant ou mot de passe erroné.\nVeuillez réessayer!",
+    "@badCredentialMessage": {
+        "description": "Identifiant ou Mot de passe erroné. Veuillez réessayer!"
+    },
+    "emailExist": "L'Email que vous avez saisi a déjà été utilisé",
+    "@emailExist": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistFacebook": "L'Email est déjà utilisé.\nEssayé de connecter avec Google/Apple ou un Identifiant!",
+    "@emailExistFacebook": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistGoogle": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Apple ou un Identifiant!",
+    "@emailExistGoogle": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailExistApple": "L'Email est déjà utilisé.\nEssayé de connecter avec Facebook/Google ou un Identifiant!",
+    "@emailExistApple": {
+        "description": "L'Email que vous avez saisi a déjà été utilisé"
+    },
+    "emailNotExist": "L'Email que vous avez saisie n'existe pas!",
+    "@emailNotExist": {
+        "description": "L'Email que vous avez saisie n'existe pas!"
+    },
+    "emailSendedSuccess": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail",
+    "@emailSendedSuccess": {
+        "description": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail"
+    },
+    "userNotCreatedError": "Votre compte n'a pas été créé. Veuillez réessayer!",
+    "@userNotCreatedError": {
+        "description": "Votre compte n'a pas été créé. Veuillez réessayer!"
+    },
+    "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement!",
+    "@unexpectedError": {
+        "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
+    },
+    "iExplore": "Je découvre",
+    "@iExplore": {
+        "description": "Je découvre"
+    },
+    "explore": "Découvrir",
+    "@explore": {
+        "description": "Découvrir"
+    },
+    "infos": "Info",
+    "@infos": {
+        "description": "Info"
+    },
+    "passwordEmailSended": "Votre mot de passe a été envoyé par email",
+    "@passwordEmailSended": {
+        "description": "Votre mot de passe a été envoyé par email"
+    },
+    "passwordNotMatch": "Les mots de passe ne correspondent pas",
+    "@passwordNotMatch": {
+        "description": "Les mots de passe ne correspondent pas"
+    },
+    "passwordMatch": "Les mots de passe correspondent",
+    "@passwordMatch": {
+        "description": "Les mots de passe correspondent"
+    },
+    "passwordRequirement" : "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre. ",
+    "@passwordRequirement": {
+        "description": "Votre mot de passe doit comprendre au minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "resetMyPassword": "Récupérer mon mot de passe",
+    "@resetMyPassword": {
+        "description": "Récupérer mon mot de passe"
+    },
+    "resetPasswordInstruction": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire.",
+    "@resetPasswordInstruction": {
+        "description": "Veuillez saisir votre adresse mail et valider afin de récupérer votre mot de passe temporaire."
+    },
+    "renterYourEmail": "Rentrez votre adresse mail",
+    "@renterYourEmail": {
+        "description": "Rentrez votre adresse mail"
+    },
+    "createYourNewPassword": "Créer votre nouveau mot de passe",
+    "@createYourNewPassword": {
+        "description": "Créer votre nouveau mot de passe"
+    },
+    "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au ",
+    "@createYourNewPasswordInstruction": {
+        "description": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au "
+    },
+    "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "@newPasswordInstruction": {
+        "description": "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "renterYourPassword": "Rentrez votre nouveau mot de passe",
+    "@renterYourPassword": {
+        "description": "Rentrez votre nouveau mot de passe"
+    },
+    "confirmNewPassword": "Confirmer votre nouveau mot de passe",
+    "@confirmNewPassword": {
+        "description": "Confirmer votre nouveau mot de passe"
+    },
+    "resetNewPasswordSuccess": "Votre mot de passe a été changé avec succès!",
+    "@resetNewPasswordSuccess": {
+        "description": "Votre mot de passe a été changé avec succès!"
+    },
+    "linkExpired": "Le temps de validation du lien a expiré.\nVeuillez refaire une requête pour génerer un nouveau lien",
+    "@linkExpired": {
+        "description": "Le temps de validation du lien a expiré.\nVeuillez refaire une requête pour génerer un nouveau lien"
+    },
+    "askMeLater": "Me demander plus tard",
+    "@askMeLater": {
+        "description": "Me demander plus tard"
+    },
+    "validate": "Valider",
+    "@validate": {
+        "description": "Valider"
+    },
+    "question1Index" : "Quel est votre index ?",
+    "@question1Index": {
+        "description": "Quel est votre index ?"
+    },
+    "questionWithParams" : "Question N°{number}",
+    "@questionWithParams" : {
+        "description" : "Question",
+        "placeholders" : {
+            "number" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "myPlan": "Mon Plan",
+    "@myPlan": {
+        "description": "Mon Plan"
+    },
+    "testing": "Testing",
+    "@testing": {
+        "description": "Testing"
+    },
+    "training": "Training",
+    "@training": {
+        "description": "Training"
+    },
+    "video": "Vidéo",
+    "@video": {
+        "description": "Vidéo"
+    },
+    "profil": "Profil",
+    "@profil": {
+        "description": "Profil"
+    },
+    "allProgram": "Tous nos programmes",
+    "@allProgram": {
+        "description": "Tous nos programmes"
+    },
+    "top": "Top {number}",
+    "@top" : {
+        "description" : "Top",
+        "placeholders" : {
+            "number" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "speedTraining": "Speed training",
+    "@speedTraining": {
+        "description": "Speed training"
+    },
+    "trainingFault": "Training fautes",
+    "@trainingFault": {
+        "description": "Training fautes"
+    },
+    "morphotypes": "Morphotypes",
+    "@morphotypes": {
+        "description": "Morphotypes"
+    },
+    "freeVideo": "Vidéos gratuites",
+    "@freeVideo": {
+        "description": "Vidéos gratuites"
+    },
+    "videoPerPro": "Vidéo par pro",
+    "@videoPerPro": {
+        "description": "Vidéo par pro"
+    },
+    "see": "Voir",
+    "@see": {
+        "description": "Voir"
+    },
+    "searchYourProgram": "Trouve ton programme / ta séance",
+    "@searchYourProgram": {
+        "description": "Trouve ton programme / ta séance"
+    },
+    "next": "Suivant",
+    "@next": {
+        "description": "Suivant"
+    },
+    "previous": "Précédent",
+    "@previous": {
+        "description": "Précédent"
+    },
+    "send": "Envoyer",
+    "@send": {
+        "description": "Envoyer"
+    },
+    "atGolf": "Au Golf",
+    "@atGolf": {
+        "description": "Au Golf"
+    },
+    "inHouse": "À la maison",
+    "@inHouse": {
+        "description": "À la maison"
+    },
+    "technical": "Technique",
+    "@technical": {
+        "description": "Technique"
+    },
+    "physical": "Physique",
+    "@physical": {
+        "description": "Physique"
+    },
+    "tactical": "Tactique",
+    "@tactical": {
+        "description": "Tactique"
+    },
+    "mental": "Mental",
+    "@mental": {
+        "description": "Mental"
+    },
+    "improvementPhysicDescription": "Quantifier vos qualités physique entre {firstInterval} et {lastInterval}",
+    "@improvementPhysicDescription": {
+        "description": "Quantifier vos qualités physique",
+        "placeholders" : {
+            "firstInterval" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "lastInterval" : {
+                "type" : "int",
+                "example" : "1"
+            }
+        }
+    },
+    "improvementPhysicDescriptionExp": "(vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis)",
+    "@improvementPhysicDescriptionExp": {
+        "description": "(vous pourrez retrouver les tests dans la plateforme pour connaitre vos résultats précis)"
+    },
+    "membership": "Membre depuis",
+    "@membership": {
+        "description": "Membre depuis"
+    },
+    "favorites": "Mes favoris",
+    "@favorites": {
+        "description": "Mes favoris"
+    },
+    "age": "Age",
+    "@age": {
+        "description": "Age"
+    },
+    "city": "Ville",
+    "@city": {
+        "description": "Ville"
+    },
+    "country": "Pays",
+    "@country": {
+        "description": "Pays"
+    },
+    "email": "Email",
+    "@email": {
+        "description": "Email"
+    },
+    "subscription": "Abonnement",
+    "@subscription": {
+        "description": "Abonnement"
+    },
+    "updateInfo": "Modifer mes infos",
+    "@updateInfo": {
+        "description": "Modifier mes infos"
+    },
+    "logout": "Me déconnecter",
+    "@logout": {
+        "description": "Me déconnecter"
+    },
+    "inviteFriends": "Inviter vos amis !",
+    "@inviteFriends": {
+        "description": "Inviter vos amis !"
+    },
+    "inviteFriends2": "et partager vos statistiques",
+    "@inviteFriends2": {
+        "description": "et partager vos statistiques"
+    },
+    "scores": "Mes notes",
+    "@scores": {
+        "description": "Mes notes"
+    },
+    "scoresDescription": "Vos notes par secteurs de jeu à ne pas manquer !",
+    "@scoresDescription": {
+        "description": "Vos notes par secteurs de jeu à ne pas manquer !"
+    },
+    "scoringGoal": "Mon objectif scoring",
+    "@scoringGoal": {
+        "description": "Mon objectif scoring"
+    },
+    "scoringGoalDescription": "Cliquer sur l'objectif que vous souhaitez jouer !",
+    "@scoringGoalDescription": {
+        "description": "Cliquer sur l'objectif que vous souhaitez jouer !"
+    },
+    "currentLevel": "Mon niveau de jeu actuel",
+    "@currentLevel": {
+        "description": "Mon niveau de jeu actuel"
+    },
+    "practice": "Practice",
+    "@practice": {
+        "description": "Practice"
+    },
+    "course": "Parcours",
+    "@course": {
+        "description": "Parcours"
+    },
+    "monthlyProgress": "Ma progression mensuelle",
+    "@monthlyProgress": {
+        "description": "Ma progression mensuelle"
+    },
+    "monthlyProgressDescription": "Bilan du niveau en HCP sur vos entrainements practice et parcours!",
+    "@monthlyProgressDescription": {
+        "description": "Bilan du niveau en HCP sur vos entrainements practice et parcours!"
+    },
+    "momentSwing": "Mon swing du moment à retenir (garder le bon mind-set)",
+    "@momentSwing": {
+        "description": "Mon swing du moment à retenir (garder le bon mind-set)"
+    },
+    "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
+    "@months": {
+        "description": "Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre"
+    },
+    "importVideo": "Importer une vidéo",
+    "@importVideo": {
+        "description": "Importer une vidéo"
+    },
+    "subscriptionSilver": "Silver",
+    "@subscriptionSilver": {
+        "description": "Silver"
+    },
+    "subscriptionPremium": "Premium",
+    "@subscriptionPremium": {
+        "description": "Premium"
+    },
+    "questionsTitle": "Les questions qui nous sont régulièrement posées ",
+    "@questionsTitle": {
+        "description": "Les questions qui nous sont régulièrement posées "
+    },
+    "chooseOffer": "Choisir cette offre",
+    "@chooseOffer": {
+        "description": "Choisir cette offre"
+    },
+    "chooseOfferDescription": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois",
+    "@chooseOfferDescription": {
+        "description": "Abonnement résiliable à tout moment, automatiquement renouvelé et facturé chaque mois"
+    },
+    "profilTab": "Profil",
+    "@profilTab": {
+        "description": "Profil"
+    },
+    "progression": "Progression",
+    "@progression": {
+        "description": "Progression"
+    },
+    "confirmOffer":"Confirmation d'achat",
+    "@confirmOffer": {
+        "description": "Confirmation d'achat"
+    },
+    "reductionCode":"J'ai un code de réduction !",
+    "@reductionCode": {
+        "description": "J'ai un code de réduction !"
+    },
+    "enterCodePlaceholder":"Entrer mon code",
+    "@enterCodePlaceholder": {
+        "description": "Entrer mon code"
+    },
+    "priceTTC":"Prix TTC",
+    "@priceTTC": {
+        "description": "Prix TTC"
+    },
+    "priceAfterPromo":"Prix après code promo",
+    "@priceAfterPromo": {
+        "description": "Prix après code promo"
+    },
+    "ht":"HT (hors taxe)",
+    "@ht": {
+        "description": "HT (hors taxe)"
+    },
+    "tva":"TVA (20%)",
+    "@tva": {
+        "description": "TVA (20%)"
+    },
+    "paymentMethod":"Mode de paiement",
+    "@paymentMethod": {
+        "description": "Mode de paiement"
+    },
+    "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
+    "@paymentMethodDescription": {
+        "description": "Choisissez votre mode paiement poour valider votre achat."
+    },
+    "total":"Total",
+    "@total": {
+        "description": "Total"
+    },
+    "payWith":"Payer avec ",
+    "@payWith": {
+        "description": "Payer avec "
+    },
+    "logoutMessage":"Voulez-vous vous déconnecter de l'application?",
+    "@logoutMessage": {
+        "description": "Voulez-vous vous déconnecter de l'application?"
+    },
+    "yes":"Oui",
+    "@yes": {
+        "description": "Oui"
+    },
+    "no":"Non",
+    "@no": {
+        "description": "Non"
+    },
+    "years":"ans",
+    "@years": {
+        "description": "ans"
+    },
+    "programs":"Tous nos programmes",
+    "@programs": {
+        "description": "Tous nos programmes"
+    },
+    "programsHint":"Trouve ton programme / ta séance",
+    "@programsHint": {
+        "description": "Trouve ton programme / ta séance"
+    },
+    "programsInfo":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
+    "@programsInfo": {
+        "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
+    },
+    "programTextZone":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! ",
+    "@programTextZone":{
+        "description":"Se former et progresser pour connaitre tous les secrets dans chaque secteur de jeu ! "
+    },
+    "finished":"J'ai réalisé",
+    "@finished": {
+        "description": "J'ai réalisé"
+    },
+    "share":"Partager",
+    "@share": {
+        "description": "Partager"
+    },
+    "seeMore":"Voir plus",
+    "@seeMore": {
+        "description": "Voir plus"
+    },
+    "seeLess":"Voir moins",
+    "@seeLess": {
+        "description": "Voir moins"
+    },
+    "informations":"Informations",
+    "@informations": {
+        "description": "Informations"
+    },
+    "goal":"Objectif",
+    "@goal": {
+        "description": "Objectif"
+    },
+    "level":"Niveau",
+    "@level": {
+        "description": "Niveau"
+    },
+    "duration":"Duration",
+    "@duration": {
+        "description": "Duration"
+    },
+    "needs":"Besoins & matériels",
+    "@needs": {
+        "description": "Besoins & matériels"
+    },
+    "byeProgram":"Acheter ce programme",
+    "@byeProgram": {
+        "description": "Acheter ce programme"
+    },
+    "subscribe":"S'abonner",
+    "@subscribe": {
+        "description": "S'abonner"
+    },
+    "shareLinkError":"Impossible de partager le lien",
+    "@shareLinkError":{
+        "description":"Impossible de partager le lien"
+    },
+    "errorOnLoadingProfile":"Impossible de charger les informations vous concernant",
+    "@errorOnLoadingProfile":{
+        "description":"Impossible de charger les informations vous concernant"
+    },
+    "realize":"J'ai réalisé",
+    "@realize":{
+        "description":"J'ai réalisé"
+    },
+    "realize2":"de la formation",
+    "@realize2":{
+        "description":"de la formation"
+    },
+    "addToFavorites":"Ajouter aux favoris",
+    "@addToFavorites":{
+        "description":"Ajouter aux favoris"
+    },
+    "view":"Vu",
+    "@view":{
+        "description":"Vu"
+    },
+    "acquired":"Acquis",
+    "@acquired":{
+        "description":"Acquis"
+    },
+    "form":"Fiche",
+    "@form":{
+        "description":"Fiche"
+    },
+    "viewFullProgram":"Voir le plan complet",
+    "@viewFullProgram":{
+        "description":"Voir le plan complet"
+    },
+    "buyProgram":"Acheter ce programme",
+    "@buyProgram":{
+        "description":"Acheter ce programme"
+    },
+    "editProfileImageError":"Impossible de modifier votre photo de profil",
+    "@editProfileImageError": {
+        "description": "Impossible de modifier votre photo de profil"
+    },
+    "choosePhoto":"Choisisser une photo",
+    "@choosePhoto": {
+        "description": "Choisisser une photo"
+    },
+    "fromGallery":"Depuis la gallerie",
+    "@fromGallery": {
+        "description": "Depuis la gallerie"
+    },
+    "fromCamera":"Prendre une photo",
+    "@fromCamera": {
+        "description": "Prendre une photo"
+    },
+    "fileTooLarge":"L'image ne doit pas dépasser 10 Mb",
+    "@fileTooLarge": {
+        "description": "L'image ne doit pas dépasser 10 Mb"
+    },
+    "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
+    "@permissionsSettingsMessage": {
+        "description": "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application"
+    },
+    "reload" : "Relancer",
+    "@reload": {
+        "description": "Relancer"
+    },
+    "exit" : "Quitter",
+    "@exit": {
+        "description": "Quitter"
+    },
+    "addToMyPlan":"Ajouter à mon plan",
+    "@addToMyPlan": {
+        "description": "Ajouter à mon plan"
+    },
+    "pro":"Professionnel",
+    "@pro": {
+        "description": "Professionnel"
+    },
+    "size":"Taille",
+    "@size": {
+        "description": "Taille"
+    },
+    "flexibility":"Souplesse",
+    "@flexibility": {
+        "description": "Souplesse"
+    },
+    "power":"Puissance",
+    "@power": {
+        "description": "Puissance"
+    },
+    "clubSpeed":"Vitesse club speed",
+    "@clubSpeed": {
+        "description": "Vitesse club speed"
+    },
+    "trajectoryTrend":"Tendance De Trajectoire",
+    "@trajectoryTrend": {
+        "description": "Tendance De Trajectoire"
+    },
+    "description":"Descriptif",
+    "@description": {
+        "description": "Descriptif"
+    },
+    "buyFormation":"Acheter la formation",
+    "@buyFormation": {
+        "description": "Acheter la formation"
+    },
+    "toSubscribe":"S'abonner",
+    "@toSubscribe": {
+        "description": "S'abonner"
+    },
+    "top10":"Vidéos top 10",
+    "@top10": {
+        "description": "Vidéos top 10"
+    },
+    "faultDescription":"Trouver votre faute motrice et appliquer les drills adaptés pour corriger.",
+    "@faultDescription": {
+        "description": "Trouver votre faute motrice et appliquer les drills adaptés pour corriger."
+    },
+    "errorOnLoadingPrograms":"Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?",
+    "@errorOnLoadingPrograms": {
+        "description": "Impossible d'obtenir la liste des programmes. Voulez-vous ressayer?"
+    },
+    "coachs":"Coachs",
+    "@coachs": {
+        "description": "Coachs"
+    },
+    "free":"Free",
+    "@free": {
+        "description": "Free"
+    },
+    "whatIsYourProblem":"Quel est votre problème?",
+    "@whatIsYourProblem":{
+        "description":"Quel est votre problème?"
+    },
+    "trajectory":"Trajectoire",
+    "@trajectory": {
+        "description": "Trajectoire"
+    },
+    "steps":"étapes",
+    "@steps": {
+        "description": "étapes"
+    },
+    "freeVideos":"Formations en vidéos pour apprendre et progresser en fonction de vos problématiques",
+    "@freeVideos": {
+        "description": "Formations en vidéos pour apprendre et progresser en fonction de vos problématiques"
+    },
+    "questionRequired":"Les questions sont obligatoires afin de définir votre profil",
+    "@questionRequired":{
+        "description":"Les questions sont obligatoires afin de définir votre profil"
+    },
+    "promoText" : "{promoRate}% soit -{promoPrice} € d'économie",
+    "@promoText": {
+        "description": "Promo Rate",
+        "placeholders" : {
+            "promoRate" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "promoPrice" : {
+                "type" : "double",
+                "format": "decimalPattern",
+                "example" : "1.0"
+            }
+        }
+    },
+    "formation" : "Formation",
+    "@formation": {
+        "description": "Formation"
+    },
+    "paymentErrorOnInit" : "Une erreur c'est produite lors de l'initialization du payments",
+    "@paymentErrorOnInit": {
+        "description": "Une erreur c'est produite lors de l'initialization du payments"
+    },
+    "paymentError" : "Une erreur c'est produite lors de la procédure de payment",
+    "@paymentError": {
+        "description": "Une erreur c'est produite lors de la procédure de payment"
+    },
+    "paymentSucces" : "Votre payment est effectué avec succès",
+    "@paymentSucces": {
+        "description": "Votre payment est effectué avec succès"
+    },
+    "close" : "Fermer",
+    "@close": {
+        "description": "Fermer"
+    },
+    "noTraining":"Pas d'entrainement",
+    "@noTraining": {
+        "description": "Pas d'entrainement"
+    },
+    "trainingSheet":"Fiche d'entrainement",
+    "@trainingSheet": {
+        "description": "Fiche d'entrainement"
+    },
+    "noDataSet":"Aucune donnée Ajouter",
+    "@trainingSheet": {
+        "description": "Aucune donnée Ajouter"
+    }
+}

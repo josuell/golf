@@ -1,6 +1,7 @@
-package com.example.inside_golf_mobile
+package com.idevshop.oppgolf
 
 import io.flutter.embedding.android.FlutterActivity
+import io.flutter.embedding.android.FlutterFragmentActivity
 
-class MainActivity: FlutterActivity() {
+class MainActivity: FlutterFragmentActivity() {
 }

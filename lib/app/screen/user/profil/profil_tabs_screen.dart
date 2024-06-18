@@ -1,0 +1,68 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/profil_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
+import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:provider/provider.dart';
+
+class ProfilScreen extends StatefulWidget {
+  final int? tabIndex;
+  const ProfilScreen({super.key, this.tabIndex});
+
+  @override
+  State<ProfilScreen> createState() => _ProfilScreenState();
+}
+
+class _ProfilScreenState extends State<ProfilScreen>
+    with SingleTickerProviderStateMixin {
+  bool tabIsStack = false;
+  late TabController _controller;
+
+  @override
+  void initState() {
+    super.initState();
+    _controller = TabController(length: 3, vsync: this);
+    Provider.of<HelperProvider>(context, listen: false).tabController =
+        _controller;
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return Consumer<HelperProvider>(builder: (context, provider, child) {
+      return Scaffold(
+          body: CustomTabView(
+        controller: _controller,
+        tabIsStack: tabIsStack,
+        stackContent: Image.asset(
+          AppImageAssets.photo2,
+          fit: BoxFit.cover,
+        ),
+        stackHeight: 300,
+        onIndexChanged: (index) {
+          setState(() {
+            tabIsStack = index == 2;
+          });
+        },
+        items: [
+          TabItem(
+            text: word.profil,
+            widget: const ProfilTab(),
+          ),
+          TabItem(
+            text: word.progression,
+            widget: const ProgressionTab(),
+          ),
+          TabItem(
+            text: word.subscription,
+            widget: const SubscriptionScreen(),
+          )
+        ],
+      ));
+    });
+  }
+}

@@ -1,125 +1,243 @@
+import 'dart:async';
+
+import 'package:app_links/app_links.dart';
+import 'package:connectivity_plus/connectivity_plus.dart';
+import 'package:country_code_picker/country_code_picker.dart';
+import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:flutter_dotenv/flutter_dotenv.dart';
+import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
+import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:flutter_localizations/flutter_localizations.dart';
+import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
+import 'package:flutter_stripe/flutter_stripe.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/services/notification/notification_service.dart';
+import 'package:inside_golf_mobile/services/notification/notification_template.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
+import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:pod_player/pod_player.dart';
+import 'package:provider/provider.dart';
+import 'package:inside_golf_mobile/services/firebase_service.dart';
 
-void main() {
-  runApp(const MyApp());
+Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
+  await Firebase.initializeApp();
 }
 
-class MyApp extends StatelessWidget {
-  const MyApp({super.key});
+void main() async {
+  WidgetsFlutterBinding.ensureInitialized();
+  dotenv.load(fileName: ".env");
+  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  await init();
 
-  // This widget is the root of your application.
+  Stripe.publishableKey = ConstantValue.stripePublishKey;
+  await Stripe.instance.applySettings();
+
+  PodVideoPlayer.enableLogs = true;
+  await Firebase.initializeApp(
+    options: FirebaseConfiguration.currentPlatform,
+  );
+
+  final FlutterLocalNotificationsPlugin notificationsPlugin =
+      FlutterLocalNotificationsPlugin();
+  final NotificationTemplate notificationTemplate = NotificationTemplate();
+  final NotificationService notificationService = NotificationService();
+
+  await notificationTemplate.initialize(notificationsPlugin);
+
+  notificationService.checkNotificationPermissionService();
+  FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
+
+  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+    if (message.notification != null) {
+      notificationTemplate.showSimpleNotification(
+        id: 0, // int.parse(message.messageId!),
+        title: message.notification!.title,
+        body: message.notification!.body,
+        flutterNotification: notificationsPlugin,
+      );
+    }
+  });
+
+  runApp(
+    MultiProvider(
+      providers: [
+        ChangeNotifierProvider(
+          create: (context) => AuthProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => QuestionProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProfilProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => HelperProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => ProgramProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => SpeedTrainingProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => MorphotypesProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => VideosProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => FoulProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => SubscriptionProvider(),
+        ),
+      ],
+      child: const InsideGolfApp(),
+    ),
+  );
+}
+
+class InsideGolfApp extends StatefulWidget {
+  const InsideGolfApp({super.key});
+
   @override
-  Widget build(BuildContext context) {
-    return MaterialApp(
-      title: 'Flutter Demo',
-      theme: ThemeData(
-        // This is the theme of your application.
-        //
-        // TRY THIS: Try running your application with "flutter run". You'll see
-        // the application has a purple toolbar. Then, without quitting the app,
-        // try changing the seedColor in the colorScheme below to Colors.green
-        // and then invoke "hot reload" (save your changes or press the "hot
-        // reload" button in a Flutter-supported IDE, or press "r" if you used
-        // the command line to start the app).
-        //
-        // Notice that the counter didn't reset back to zero; the application
-        // state is not lost during the reload. To reset the state, use hot
-        // restart instead.
-        //
-        // This works for code too, not just values: Most code changes can be
-        // tested with just a hot reload.
-        colorScheme: ColorScheme.fromSeed(seedColor: Colors.deepPurple),
-        useMaterial3: true,
-      ),
-      home: const MyHomePage(title: 'Flutter Demo Home Page'),
-    );
+  State<InsideGolfApp> createState() => _InsideGolfAppState();
+}
+
+class _InsideGolfAppState extends State<InsideGolfApp> {
+  final navigatorKey = GlobalKey<NavigatorState>();
+  String word = "";
+  String defaultLocale = "";
+
+  late StreamSubscription subscription;
+  final _appLinks = AppLinks();
+  late StreamSubscription<Uri> linkSubscription;
+
+  var isDeviceConnected = false;
+  bool isAlertSet = false;
+  void changeStatusBarColor() {
+    // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
+    FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
+    SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [
+      SystemUiOverlay.top,
+    ]);
   }
-}
-
-class MyHomePage extends StatefulWidget {
-  const MyHomePage({super.key, required this.title});
-
-  // This widget is the home page of your application. It is stateful, meaning
-  // that it has a State object (defined below) that contains fields that affect
-  // how it looks.
-
-  // This class is the configuration for the state. It holds the values (in this
-  // case the title) provided by the parent (in this case the App widget) and
-  // used by the build method of the State. Fields in a Widget subclass are
-  // always marked "final".
-
-  final String title;
 
   @override
-  State<MyHomePage> createState() => _MyHomePageState();
-}
+  void initState() {
+    super.initState();
+    changeStatusBarColor();
+    getConnectivity();
+    listenDeepLink();
+  }
 
-class _MyHomePageState extends State<MyHomePage> {
-  int _counter = 0;
-
-  void _incrementCounter() {
-    setState(() {
-      // This call to setState tells the Flutter framework that something has
-      // changed in this State, which causes it to rerun the build method below
-      // so that the display can reflect the updated values. If we changed
-      // _counter without calling setState(), then the build method would not be
-      // called again, and so nothing would appear to happen.
-      _counter++;
+  getConnectivity() {
+    subscription = Connectivity()
+        .onConnectivityChanged
+        .listen((ConnectivityResult result) async {
+      isDeviceConnected = await InternetConnectionChecker().hasConnection;
+      if (!isDeviceConnected && !isAlertSet) {
+        setState(() => isAlertSet = true);
+        isNotConnectedDialog();
+      }
     });
   }
 
+  void listenDeepLink() async {
+    linkSubscription = _appLinks.uriLinkStream.listen((link) {
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
+        Uri? deepLink = await _appLinks.getLatestAppLink();
+        if ((deepLink != null) && (deepLink.path == "/share")) {
+          Map<String, String> query = deepLink.queryParameters;
+          // ignore: use_build_context_synchronously
+          bool hasToken =
+              await Provider.of<AuthProvider>(context, listen: false)
+                  .hasToken();
+          if (hasToken) {
+            // ignore: use_build_context_synchronously
+            HelperProvider helperProvider =
+                Provider.of<HelperProvider>(context, listen: false);
+            helperProvider.redirectionTo(
+              ProgramDetailsScreen(
+                subProgramTitle: query["program_title"]!,
+                subProgramID: int.tryParse(query["program_id"]!)!,
+              ),
+            );
+            // ignore: use_build_context_synchronously
+            helperProvider.persistentTabController!.jumpToTab(
+              BottomTabbarConstants.training,
+            );
+          }
+        }
+      });
+    });
+  }
+
+  isNotConnectedDialog() {
+    final context = navigatorKey.currentState!.overlay!.context;
+    showDialog(
+      barrierDismissible: false,
+      context: context,
+      builder: (ctx) => MessageDialog(
+        text: AppLocalizations.of(context)!.noInternet,
+        dialogType: DialogType.error,
+        autoCloseOnPrimaryButtonClicked: false,
+        primaryButtonAction: () async {
+          setState(() => isAlertSet = false);
+          isDeviceConnected = await InternetConnectionChecker().hasConnection;
+          if (!isDeviceConnected) {
+            Future.delayed(const Duration(milliseconds: 700), () {
+              Navigator.of(context).pop();
+              isNotConnectedDialog();
+              setState(() => isAlertSet = true);
+            });
+          } else {
+            Future.delayed(const Duration(milliseconds: 700), () {
+              Navigator.of(context).pop();
+              setState(() => isAlertSet = false);
+            });
+          }
+        },
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    // This method is rerun every time setState is called, for instance as done
-    // by the _incrementCounter method above.
-    //
-    // The Flutter framework has been optimized to make rerunning build methods
-    // fast, so that you can just rebuild anything that needs updating rather
-    // than having to individually change instances of widgets.
-    return Scaffold(
-      appBar: AppBar(
-        // TRY THIS: Try changing the color here to a specific color (to
-        // Colors.amber, perhaps?) and trigger a hot reload to see the AppBar
-        // change color while the other colors stay the same.
-        backgroundColor: Theme.of(context).colorScheme.inversePrimary,
-        // Here we take the value from the MyHomePage object that was created by
-        // the App.build method, and use it to set our appbar title.
-        title: Text(widget.title),
-      ),
-      body: Center(
-        // Center is a layout widget. It takes a single child and positions it
-        // in the middle of the parent.
-        child: Column(
-          // Column is also a layout widget. It takes a list of children and
-          // arranges them vertically. By default, it sizes itself to fit its
-          // children horizontally, and tries to be as tall as its parent.
-          //
-          // Column has various properties to control how it sizes itself and
-          // how it positions its children. Here we use mainAxisAlignment to
-          // center the children vertically; the main axis here is the vertical
-          // axis because Columns are vertical (the cross axis would be
-          // horizontal).
-          //
-          // TRY THIS: Invoke "debug painting" (choose the "Toggle Debug Paint"
-          // action in the IDE, or press "p" in the console), to see the
-          // wireframe for each widget.
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: <Widget>[
-            const Text(
-              'You have pushed the button this many times:',
-            ),
-            Text(
-              '$_counter',
-              style: Theme.of(context).textTheme.headlineMedium,
-            ),
-          ],
-        ),
-      ),
-      floatingActionButton: FloatingActionButton(
-        onPressed: _incrementCounter,
-        tooltip: 'Increment',
-        child: const Icon(Icons.add),
-      ), // This trailing comma makes auto-formatting nicer for build methods.
+    return MaterialApp(
+      navigatorKey: navigatorKey,
+      debugShowCheckedModeBanner: false,
+      theme: TextAppTheme.appTheme,
+      localizationsDelegates: const [
+        AppLocalizations.delegate,
+        CountryLocalizations.delegate,
+        GlobalMaterialLocalizations.delegate,
+        GlobalCupertinoLocalizations.delegate,
+        GlobalWidgetsLocalizations.delegate,
+      ],
+      supportedLocales: const [
+        Locale('en'),
+        Locale('fr'),
+      ],
+      home: const SplashScreen(),
     );
   }
 }

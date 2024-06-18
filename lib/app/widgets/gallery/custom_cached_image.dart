@@ -1,0 +1,30 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+
+class CustomCachedImage extends StatelessWidget {
+  final String imageUrl;
+  final Widget? onErrorWidget;
+  final String? defaultImageErrorPath;
+  const CustomCachedImage({
+    super.key,
+    required this.imageUrl,
+    this.onErrorWidget,
+    this.defaultImageErrorPath,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return CachedNetworkImage(
+      imageUrl: imageUrl,
+      fit: BoxFit.cover,
+      errorWidget: (context, url, error) =>
+          onErrorWidget ??
+          Image.asset(
+            defaultImageErrorPath ?? AppImageAssets.userDefaultAvatar,
+            fit: BoxFit.cover,
+            alignment: Alignment.center,
+          ),
+    );
+  }
+}

@@ -1,0 +1,74 @@
+import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/features/training/service/program/program_endpoint.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
+import 'package:inside_golf_mobile/core/api/dio_client.dart';
+
+class ProgramService {
+  final DioClient _api = DioClient();
+
+  Future<List<ProgramModel>> getAllPrograms() async {
+    try {
+      Response response = await _api.dio().then(
+            (value) => value.get(ProgramEndPoint.programs),
+          );
+      return (response.data["hydra:member"] as List<dynamic>)
+          .map((e) => ProgramModel.fromJson(e))
+          .toList();
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
+  Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.get(ProgramEndPoint.subPrograms(programId: programId)));
+    if (response.data is List) {
+      return (response.data as List<dynamic>)
+          .map((e) => SubProgramModel.fromJson(e))
+          .toList();
+    } else if (response.data is Map<String, dynamic>) {
+      return (response.data["hydra:member"] as List<dynamic>)
+          .map((e) => SubProgramModel.fromJson(e))
+          .toList();
+    }
+    throw Exception();
+  }
+
+  Future<SubProgramDetails> getSubProgramDetails(
+      {required int subProgramId}) async {
+    try {
+      Response response = await _api.dio().then((value) => value
+          .get(ProgramEndPoint.subProgramDetails(subProgramId: subProgramId)));
+      return SubProgramDetails.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
+  Future<List<ProgramPlanModel>> getCompletePlan(
+      {required int programId}) async {
+    try {
+      Response response = await _api.dio().then((value) =>
+          value.get(ProgramEndPoint.completePlan(subProgramId: programId)));
+      var list = response.data["hydra:member"] as List<dynamic>;
+      return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
+  Future<dynamic> getStepProgramList({required programId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.get(ProgramEndPoint.stepProgram(programId: programId)));
+    return response.data;
+  }
+
+  Future<dynamic> patchVideoToCompleted({required videoUuId}) async {
+    Response response = await _api.dio().then((value) =>
+        value.patch(ProgramEndPoint.completeVideoStep(videoUuid: videoUuId)));
+    return response.data;
+  }
+}
