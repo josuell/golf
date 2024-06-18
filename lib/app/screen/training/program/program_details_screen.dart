@@ -7,7 +7,6 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
@@ -186,9 +185,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               overflow: TextOverflow.clip,
                                               style: textTheme.titleSmall!
                                                   .copyWith(
-                                                      fontSize: 24,
-                                                      overflow:
-                                                          TextOverflow.clip),
+                                                fontSize: 24,
+                                                overflow: TextOverflow.clip,
+                                              ),
                                             ),
                                           ),
                                           const SizedBox(
