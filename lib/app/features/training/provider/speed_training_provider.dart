@@ -15,6 +15,14 @@ class SpeedTrainingProvider with ChangeNotifier {
     title: "Title",
     isActive: false,
   );
+
+  bool hasError = false;
+
+  void resetError() {
+    hasError = false;
+    notifyListeners();
+  }
+
   changeLoader(bool loading) {
     onLoading = loading;
     notifyListeners();
@@ -25,7 +33,7 @@ class SpeedTrainingProvider with ChangeNotifier {
       changeLoader(true);
       speedTrainings = await _service.getSpeedTrainings();
     } catch (error) {
-      throw Exception(error);
+      hasError = true;
     } finally {
       changeLoader(false);
     }
@@ -37,7 +45,7 @@ class SpeedTrainingProvider with ChangeNotifier {
       speedTraining.subThemes =
           await _service.getSubThemes(speedTrainingId: speedTraining.id);
     } catch (error) {
-      throw Exception(error);
+      hasError = true;
     } finally {
       changeLoader(false);
     }
@@ -48,7 +56,7 @@ class SpeedTrainingProvider with ChangeNotifier {
       changeLoader(true);
       subTheme.issues = await _service.getIssues(subThemeId: subTheme.id);
     } catch (e) {
-      throw Exception(e);
+      hasError = true;
     } finally {
       changeLoader(false);
     }
@@ -59,7 +67,7 @@ class SpeedTrainingProvider with ChangeNotifier {
       changeLoader(true);
       issue.details = await _service.getIssueDetails(issue: issue.id);
     } catch (e) {
-      throw Exception(e);
+      hasError = true;
     } finally {
       changeLoader(false);
     }

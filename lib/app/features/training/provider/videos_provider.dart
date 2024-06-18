@@ -38,7 +38,6 @@ class VideosProvider with ChangeNotifier {
       }
     } catch (error) {
       hasError = true;
-      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -53,7 +52,6 @@ class VideosProvider with ChangeNotifier {
       );
     } catch (error) {
       hasError = true;
-      throw Exception(error);
     } finally {
       changeLoading(false);
     }

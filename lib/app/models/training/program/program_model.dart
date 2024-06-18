@@ -5,7 +5,7 @@ class ProgramModel {
   final String name;
   final String imageUrl;
   final List<String> specifications;
-  List<SubProgramModel> subPrograms = [];
+  List<SubProgramModel>? subPrograms;
 
   ProgramModel({
     required this.id,

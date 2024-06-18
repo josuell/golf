@@ -37,7 +37,7 @@ class FormatStringUtils {
     return "$minutesFormat:$secondsFormat";
   }
 
-  static String formatToEuro(double amount) {
+  static String formatCurrencyToEuro(double amount) {
     final NumberFormat euroFormat = NumberFormat.currency(
       locale: 'fr_FR',
       symbol: '€',

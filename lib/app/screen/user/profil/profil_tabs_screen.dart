@@ -50,15 +50,15 @@ class _ProfilScreenState extends State<ProfilScreen>
         },
         items: [
           TabItem(
-            text: word.profilTabTitle,
+            text: word.profil,
             widget: const ProfilTab(),
           ),
           TabItem(
-            text: word.progressionTabTitle,
+            text: word.progression,
             widget: const ProgressionTab(),
           ),
           TabItem(
-            text: word.subscriptionTabTitle,
+            text: word.subscription,
             widget: const SubscriptionScreen(),
           )
         ],

@@ -1,9 +1,11 @@
 import 'dart:async';
 
+import 'package:app_links/app_links.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_dotenv/flutter_dotenv.dart';
 import 'package:flutter_libphonenumber/flutter_libphonenumber.dart';
@@ -12,7 +14,9 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -22,6 +26,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/services/notification/notification_service.dart';
 import 'package:inside_golf_mobile/services/notification/notification_template.dart';
@@ -101,6 +106,9 @@ void main() async {
         ChangeNotifierProvider(
           create: (context) => FoulProvider(),
         ),
+        ChangeNotifierProvider(
+          create: (context) => SubscriptionProvider(),
+        ),
       ],
       child: const InsideGolfApp(),
     ),
@@ -120,6 +128,8 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   String defaultLocale = "";
 
   late StreamSubscription subscription;
+  final _appLinks = AppLinks();
+  late StreamSubscription<Uri> linkSubscription;
 
   var isDeviceConnected = false;
   bool isAlertSet = false;
@@ -136,6 +146,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
     super.initState();
     changeStatusBarColor();
     getConnectivity();
+    listenDeepLink();
   }
 
   getConnectivity() {
@@ -147,6 +158,36 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         setState(() => isAlertSet = true);
         isNotConnectedDialog();
       }
+    });
+  }
+
+  void listenDeepLink() async {
+    linkSubscription = _appLinks.uriLinkStream.listen((link) {
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
+        Uri? deepLink = await _appLinks.getLatestAppLink();
+        if ((deepLink != null) && (deepLink.path == "/share")) {
+          Map<String, String> query = deepLink.queryParameters;
+          // ignore: use_build_context_synchronously
+          bool hasToken =
+              await Provider.of<AuthProvider>(context, listen: false)
+                  .hasToken();
+          if (hasToken) {
+            // ignore: use_build_context_synchronously
+            HelperProvider helperProvider =
+                Provider.of<HelperProvider>(context, listen: false);
+            helperProvider.redirectionTo(
+              ProgramDetailsScreen(
+                subProgramTitle: query["program_title"]!,
+                subProgramID: int.tryParse(query["program_id"]!)!,
+              ),
+            );
+            // ignore: use_build_context_synchronously
+            helperProvider.persistentTabController!.jumpToTab(
+              BottomTabbarConstants.training,
+            );
+          }
+        }
+      });
     });
   }
 

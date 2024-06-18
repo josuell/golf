@@ -14,7 +14,9 @@ class HelperProvider with ChangeNotifier {
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
-  PersistentTabController? controller;
+  PersistentTabController? persistentTabController;
+  GlobalKey<NavigatorState>? navigatorKey;
+  Widget? screenRedirection;
   TabController? tabController;
   bool hasError = false;
   HomePageParameter onBoardingParameter = HomePageParameter(
@@ -24,6 +26,23 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+
+  void setPersistenNavbarConfig(
+      {required PersistentTabController controller,
+      required GlobalKey<NavigatorState> key}) {
+    persistentTabController = controller;
+    navigatorKey = key;
+  }
+
+  void redirectionTo(Widget screen) {
+    screenRedirection = screen;
+    notifyListeners();
+  }
+
+  void resetRedirection() {
+    screenRedirection = null;
+    notifyListeners();
+  }
 
   onLoading(bool loading) {
     isLoading = loading;

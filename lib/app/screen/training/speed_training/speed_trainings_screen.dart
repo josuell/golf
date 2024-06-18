@@ -20,8 +20,6 @@ class SpeedTrainingsScreen extends StatefulWidget {
 }
 
 class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
-  bool onError = false;
-
   @override
   void initState() {
     super.initState();
@@ -31,15 +29,9 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
   }
 
   fetchSpeedTrainings({bool refetch = false}) async {
-    try {
-      var provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
-      if (refetch) {
-        await provider.getSpeedTrainings();
-      }
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
+    if (refetch) {
+      await Provider.of<SpeedTrainingProvider>(context, listen: false)
+          .getSpeedTrainings();
     }
   }
 
@@ -49,7 +41,8 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<SpeedTrainingProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (provider.hasError) {
+          provider.resetError();
           showDialog(
               context: context,
               builder: (_) => MessageDialog(

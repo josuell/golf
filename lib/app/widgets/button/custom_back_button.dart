@@ -4,13 +4,18 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 
 class CustomBackButton extends StatelessWidget {
   final bool? isWhite;
-  const CustomBackButton({super.key, this.isWhite = false});
+  final void Function() onPressed;
+  const CustomBackButton({
+    super.key,
+    this.isWhite = false,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
     return GestureDetector(
       onTap: () {
-        Navigator.pop(context);
+        onPressed();
       },
       child: SvgPicture.asset(
         isWhite == true

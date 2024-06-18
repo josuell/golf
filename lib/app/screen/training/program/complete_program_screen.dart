@@ -7,9 +7,9 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/purchase_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_step_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -26,10 +26,12 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class CompleteProgram extends StatefulWidget {
-  final SubProgramModel programModel;
+  final String subProgramTitle;
+  final SubProgramDetails subProgramDetails;
   const CompleteProgram({
     super.key,
-    required this.programModel,
+    required this.subProgramTitle,
+    required this.subProgramDetails,
   });
 
   @override
@@ -42,52 +44,43 @@ class _CompleteProgramState extends State<CompleteProgram> {
     super.initState();
 
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      fetchPlan();
+      fetchPlan(refetchOnNull: true);
     });
   }
 
-  bool onError = false;
   fetchPlan({bool refetchOnNull = false}) async {
-    setState(() {
-      onError = false;
-    });
-    try {
-      var provider = Provider.of<ProgramProvider>(context, listen: false);
-      if (widget.programModel.plans == null || refetchOnNull == true) {
-        await provider.getCompletePlan(widget.programModel);
-      }
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
-    }
+    var provider = Provider.of<ProgramProvider>(context, listen: false);
+    await provider.getCompletePlan(widget.subProgramDetails);
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(builder: (context, provider, child) {
+    return Consumer<ProgramProvider>(
+        builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (onError) {
+        if (programProvider.hasError) {
+          programProvider.setErrorValue(hasError: false);
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchPlan(refetchOnNull: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchPlan(refetchOnNull: true);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
-        isLoading: provider.isOnLoading,
+        isLoading: programProvider.isLoading,
         child: Scaffold(
           body: Padding(
             padding: const EdgeInsets.only(bottom: 100),
@@ -114,7 +107,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               fit: StackFit.expand,
                               children: [
                                 CustomCachedImage(
-                                  imageUrl: widget.programModel.imageUrl,
+                                  imageUrl: widget.subProgramDetails.imageUrl!,
                                   onErrorWidget: Image.asset(
                                     AppImageAssets.photo2,
                                     fit: BoxFit.cover,
@@ -123,16 +116,17 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 Positioned.fill(
                                     child: Center(
                                   child: Container(
-                                      padding: const EdgeInsets.only(top: 30),
-                                      width: MediaQuery.of(context).size.width,
-                                      child: CustomAppBar(
-                                        title: widget.programModel.name[0]
-                                                .toUpperCase() +
-                                            widget.programModel.name
-                                                .substring(1)
-                                                .toLowerCase(),
-                                        isWhite: true,
-                                      )),
+                                    padding: const EdgeInsets.only(top: 30),
+                                    width: MediaQuery.of(context).size.width,
+                                    child: CustomAppBar(
+                                      title: widget.subProgramTitle[0]
+                                              .toUpperCase() +
+                                          widget.subProgramTitle
+                                              .substring(1)
+                                              .toLowerCase(),
+                                      isWhite: true,
+                                    ),
+                                  ),
                                 ))
                               ],
                             ),
@@ -143,7 +137,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
                                 Text(
-                                  widget.programModel.description,
+                                  widget.subProgramDetails.description!,
                                   overflow: TextOverflow.clip,
                                   style: textTheme.displayMedium!
                                       .copyWith(fontWeight: FontWeight.bold),
@@ -164,8 +158,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                         children: [
                                           Expanded(
                                             child: CoachContainer(
-                                              coaches: widget.programModel
-                                                      .details?.coachs ??
+                                              coaches: widget.subProgramDetails
+                                                      .coachs ??
                                                   [],
                                             ),
                                           ),
@@ -174,7 +168,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             width: 8,
                                           ),
                                           Text(
-                                            "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.programModel.plans?.length.toString() ?? "0"}",
+                                            "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
                                             style: textTheme.displayLarge!
                                                 .copyWith(
                                               fontWeight: FontWeight.bold,
@@ -198,7 +192,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           ),
                                           Text(
                                             FormatStringUtils.formatDuration(
-                                              widget.programModel
+                                              widget.subProgramDetails
                                                   .programDuration(),
                                             ),
                                             style: textTheme.displayLarge!
@@ -222,7 +216,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           ),
                                           Expanded(child:
                                               Builder(builder: (context) {
-                                            var percent = widget.programModel
+                                            var percent = widget
+                                                .subProgramDetails
                                                 .percentCompleted()
                                                 .round();
                                             return Column(
@@ -266,17 +261,20 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 ),
                                 Column(
                                   children: List.generate(
-                                      widget.programModel.plans?.length ?? 0,
-                                      (index) {
-                                    return Container(
+                                    widget.subProgramDetails.plans.length,
+                                    (index) {
+                                      return Container(
                                         margin: const EdgeInsets.symmetric(
                                             vertical: 8),
                                         child: stepContainer(
-                                            textTheme: textTheme,
-                                            word: word,
-                                            plan: widget
-                                                .programModel.plans![index]));
-                                  }),
+                                          textTheme: textTheme,
+                                          word: word,
+                                          plan: widget
+                                              .subProgramDetails.plans[index],
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ],
                             ),
@@ -303,33 +301,27 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
                       CustomTextButton(
-                          text: word.buyFormation,
-                          onPressed: () => pushWithNavBar(context,
-                                  MaterialPageRoute(builder: (_) {
-                                return PurchaseScreen(
-                                  title: "Formation name",
-                                  leading: Container(
-                                    decoration: BoxDecoration(
-                                        border: Border.all(
-                                            color: Colors.white, width: 1)),
-                                    child: const CustomCachedImage(
-                                      imageUrl: "",
-                                    ),
-                                  ),
-                                  children: [
-                                    PurchaseModel(
-                                      value: 0,
-                                      child: Text(
-                                        "programme",
-                                        style:
-                                            textTheme.displayMedium!.copyWith(
-                                          color: Colors.white,
-                                        ),
-                                      ),
-                                    )
-                                  ],
-                                );
-                              }))),
+                        text: word.buyFormation,
+                        onPressed: () => pushWithNavBar(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) {
+                              return PurchaseScreen(
+                                isOffer: false,
+                                offerModel: OfferModel(
+                                  title:
+                                      widget.subProgramTitle[0].toUpperCase() +
+                                          widget.subProgramTitle
+                                              .substring(1)
+                                              .toLowerCase(),
+                                  description:
+                                      widget.subProgramDetails.description!,
+                                ),
+                              );
+                            },
+                          ),
+                        ),
+                      ),
                       const SizedBox(
                         height: 16,
                       ),
@@ -339,10 +331,11 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           onPressed: () {
                             var provider = Provider.of<HelperProvider>(context,
                                 listen: false);
-                            var tabController = provider.controller;
+                            var tabController =
+                                provider.persistentTabController;
                             if (tabController != null) {
                               tabController
-                                  .jumpToTab(MainBottomTabbarConstants.profil);
+                                  .jumpToTab(BottomTabbarConstants.profil);
                               provider
                                   .jumpToTab(ProfilTabbarConstants.subscribe);
                             }

@@ -7,6 +7,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
 import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/fault/fault_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -16,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -28,7 +30,7 @@ class TrainingFaultsListScreen extends StatefulWidget {
 }
 
 class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
-  bool onError = false;
+  List<SectionFaultModel>? fromSearch;
 
   @override
   void initState() {
@@ -39,16 +41,52 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
   }
 
   _fetchData({bool refetch = false}) async {
-    try {
-      var provider = Provider.of<FoulProvider>(context, listen: false);
-      if (provider.foulGeneralParameter == null || refetch) {
-        await provider.getTrainingFoul();
-      }
-    } catch (error) {
-      setState(() {
-        onError = true;
-      });
+    var provider = Provider.of<FoulProvider>(context, listen: false);
+    if (provider.foulGeneralParameter == null || refetch) {
+      await provider.getTrainingFoul();
     }
+  }
+
+  _searchFault(String value) {
+    List<SectionFaultModel> newSections = [];
+    var provider = Provider.of<FoulProvider>(context, listen: false);
+    if (provider.foulGeneralParameter != null &&
+        provider.foulGeneralParameter!.sections != null) {
+      var sections = provider.foulGeneralParameter!.sections;
+      for (var section in sections!) {
+        var checkIf = section.title.toLowerCase().contains(
+              value.toLowerCase(),
+            );
+        var checkFaults = _deepSearch(
+          section,
+          value,
+        );
+
+        if (checkFaults.isEmpty && checkIf) {
+          newSections.add(section);
+        } else if (checkFaults.isNotEmpty) {
+          newSections.add(
+            SectionFaultModel(title: section.title, faults: checkFaults),
+          );
+        }
+      }
+    }
+    setState(() {
+      fromSearch = newSections;
+    });
+  }
+
+  List<FaultModel> _deepSearch(
+    SectionFaultModel section,
+    String value,
+  ) {
+    return section.faults
+        .where(
+          (fault) => fault.title.toLowerCase().contains(
+                value.toLowerCase(),
+              ),
+        )
+        .toList();
   }
 
   @override
@@ -58,10 +96,8 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     return Consumer<FoulProvider>(
       builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-          if (onError) {
-            setState(() {
-              onError = false;
-            });
+          if (provider.hasError) {
+            provider.resetError();
             showDialog(
               context: context,
               builder: (_) => MessageDialog(
@@ -83,7 +119,9 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Training fautes"),
+                  const CustomAppBar(
+                    title: "Training fautes",
+                  ),
                   const SizedBox(
                     height: 16,
                   ),
@@ -93,7 +131,11 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                     ),
                     child: CustomTextField(
                       hintText: "Recherche une faute",
-                      onChange: (value) {},
+                      onChange: (value) {
+                        if (value.isNotEmpty) {
+                          _searchFault(value);
+                        }
+                      },
                       validator: (validator) => null,
                       prefixIcon: Container(
                         margin: const EdgeInsets.symmetric(
@@ -150,13 +192,15 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                                 ),
                                 Column(
                                   children: List.generate(
-                                    provider.foulGeneralParameter?.sections
-                                            ?.length ??
-                                        0,
+                                    fromSearch != null
+                                        ? fromSearch!.length
+                                        : (provider.foulGeneralParameter
+                                                ?.sections?.length ??
+                                            0),
                                     (index) {
-                                      var section = provider
-                                          .foulGeneralParameter!
-                                          .sections![index];
+                                      var section = (fromSearch ??
+                                          provider.foulGeneralParameter!
+                                              .sections!)[index];
                                       return foulSection(
                                         section,
                                       );
@@ -215,7 +259,13 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
 
   foulWidget(FaultModel foul) {
     return GestureDetector(
-      onTap: () {},
+      onTap: () {
+        pushScreenWithNavBar(
+            context,
+            FaultDetailsScreen(
+              fault: foul,
+            ));
+      },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
         child: Column(

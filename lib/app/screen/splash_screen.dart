@@ -61,9 +61,9 @@ class _SplashScreenState extends State<SplashScreen> {
           }
         }
       } catch (e) {
-        // setState(() {
-        //   hasError = true;
-        // });
+        setState(() {
+          hasError = true;
+        });
         if (mounted) {
           ScaffoldMessenger.of(context).showSnackBar(
             SnackBar(

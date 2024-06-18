@@ -47,7 +47,7 @@ class DioClient {
         options.path = options.path;
       }
 
-      options.baseUrl = ConstantValue.baseUrl();
+      options.baseUrl = ConstantValue.baseUrl;
       options.headers['Accept'] = "application/json";
 
       if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
