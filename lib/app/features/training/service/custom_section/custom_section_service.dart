@@ -6,9 +6,11 @@ import 'package:inside_golf_mobile/core/api/dio_client.dart';
 class CustomSectionService {
   final DioClient _api = DioClient();
 
-  Future<CustomSectionModel> getCustomSections() async {
+  Future<List<CustomSectionModel>> getCustomSections() async {
     Response response =
         await _api.dio().then((value) => value.get(CustomSectionEndpoint.list));
-    return CustomSectionModel.fromJson(response.data);
+    return (response.data['hydra:member'])
+        .map((e) => e)
+        .toList();
   }
 }

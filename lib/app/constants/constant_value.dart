@@ -31,6 +31,7 @@ class ConstantValue {
   static const int morphotypeTrainingLayoutIndex = 4;
   static const int freeVideoTrainingLayoutIndex = 5;
   static const int proVideoTrainingLayoutIndex = 6;
+  static const int customSectionLayoutIndex = 7;
 }
 
 enum ProductionMode { dev, preprod, prod }

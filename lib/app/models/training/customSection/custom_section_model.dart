@@ -2,7 +2,6 @@ import 'package:inside_golf_mobile/app/models/training/customSection/custom_sect
 
 class CustomSectionModel {
   final int id;
-  final String type;
   final String uuid;
   final String title;
   final String description;
@@ -10,7 +9,6 @@ class CustomSectionModel {
 
   CustomSectionModel(
       {required this.id,
-      required this.type,
       required this.uuid,
       required this.title,
       required this.description,
@@ -18,14 +16,11 @@ class CustomSectionModel {
 
   factory CustomSectionModel.fromJson(Map<String, dynamic> json) {
     return CustomSectionModel(
-      id: json['id'] ?? 0,
-      type: json['type'] ?? '',
-      uuid: json['uuid'] ?? '',
-      title: json['title'] ?? '',
-      description: json['description'] ?? '',
-      trainingVideoCategories: (json['trainingVideoCategories'] as List)
-          .map((e) => TrainingVideoCategories.fromJson(e))
-          .toList(),
-    );
+        id: json['id'] ?? 0,
+        uuid: json['uuid'] ?? '',
+        title: json['title'] ?? '',
+        description: json['description'] ?? '',
+        trainingVideoCategories: List<TrainingVideoCategories>.from(
+            json['trainingVideoCategories'] ?? []));
   }
 }

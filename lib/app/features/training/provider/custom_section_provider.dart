@@ -7,7 +7,7 @@ class CustomSectionProvider with ChangeNotifier {
   bool onLoading = false;
   bool hasError = false;
   String errorMessage = "";
-  CustomSectionModel? customSectionList;
+  List<dynamic> customSectionList = [];
 
   changeLoading(bool onLoading) {
     this.onLoading = onLoading;

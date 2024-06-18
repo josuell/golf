@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/custom_section_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
@@ -45,6 +46,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   int allProgramIndexSelected = -1;
   bool fetchDataHasError = false;
   List<TrainingLayout> trainingLayout = [];
+  List<dynamic> customTrainingLayout = [];
 
   @override
   void initState() {
@@ -61,13 +63,25 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         });
       }
     });
+    getCustomSectionList();
   }
 
   getCustomSectionList() async {
+    CustomSectionProvider customSectionProvider =
+        Provider.of<CustomSectionProvider>(context, listen: false);
     try {
-      // todos
-    } catch (error) {
-      print(error);
+      await customSectionProvider.getCustmSectionList();
+      if (customSectionProvider.customSectionList.isNotEmpty) {
+        customTrainingLayout = customSectionProvider.customSectionList;
+        for (var i = 0; i < customTrainingLayout.length; i++) {
+          print(
+              "customTrainingLayout: ${customTrainingLayout[i]['trainingVideoCategories']}");
+        }
+      }
+    } catch (e) {
+      setState(() {
+        fetchDataHasError = true;
+      });
     }
   }
 
@@ -80,8 +94,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       var morphotypesProvider =
           Provider.of<MorphotypesProvider>(context, listen: false);
       var videosProvider = Provider.of<VideosProvider>(context, listen: false);
+
       buildTrainingLayout(
           programProvider, speedTrainingProvider, morphotypesProvider);
+
       Future.wait([
         programProvider.getAllPrograms(),
         speedTrainingProvider.getSpeedTrainings(),
@@ -111,10 +127,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   }
 
   void buildTrainingLayout(
-    ProgramProvider programProvider,
-    SpeedTrainingProvider speedTrainingProvider,
-    MorphotypesProvider morphotypesProvider,
-  ) {
+      ProgramProvider programProvider,
+      SpeedTrainingProvider speedTrainingProvider,
+      MorphotypesProvider morphotypesProvider) {
     trainingLayout = [
       TrainingLayout(
         layoutIndex: ConstantValue.programTrainingLayoutIndex,
@@ -216,10 +231,17 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer5<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
-            MorphotypesProvider, VideosProvider>(
-        builder: (context, questionProvider, programProvider,
-            speedTrainingProvider, morphotypesProvider, videosProvider, _) {
+
+    return Consumer6<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
+            MorphotypesProvider, VideosProvider, CustomSectionProvider>(
+        builder: (context,
+            questionProvider,
+            programProvider,
+            speedTrainingProvider,
+            morphotypesProvider,
+            videosProvider,
+            customSectionProvider,
+            _) {
       if (questionProvider.onFetchQuestionError || fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           questionProvider.resetErrorState();
@@ -239,7 +261,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           );
         });
       } else {
-        showQuestionDialog(questionProvider, word);
+        // showQuestionDialog(questionProvider, word);
       }
       return LoaderWrapper(
         isLoading: questionProvider.isLoading,
@@ -269,17 +291,17 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             ),
           ),
           body: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewInsets.bottom),
-              child: Column(
-                children: [
-                  ListView.builder(
-                    itemCount: trainingLayout.length,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return TrainingLayout(
+            child: Column(
+              children: [
+                ListView.builder(
+                  padding: EdgeInsets.zero,
+                  itemCount: trainingLayout.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return Visibility(
+                      visible: index < trainingLayout.length,
+                      child: TrainingLayout(
                         title: trainingLayout[index].title,
                         isBackgroundDark: index.isEven,
                         gallery: trainingLayout[index].gallery,
@@ -288,11 +310,57 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                           trainingLayout[index].layoutIndex!,
                           index.isEven,
                         ),
-                      );
-                    },
-                  ),
-                ],
-              ),
+                      ),
+                    );
+                  },
+                ),
+                ListView.builder(
+                  itemCount: customSectionProvider.customSectionList.length,
+                  shrinkWrap: true,
+                  physics: const NeverScrollableScrollPhysics(),
+                  itemBuilder: (context, index) {
+                    return Visibility(
+                      visible: customSectionProvider
+                          .customSectionList[index]['trainingVideoCategories']
+                          .isNotEmpty,
+                      child: TrainingLayout(
+                        isBackgroundDark: index.isEven,
+                        layoutIndex: index,
+                        title: customSectionProvider.customSectionList[index]
+                            ['title'],
+                        cardContent: SizedBox(
+                          width: 155,
+                          height: 207,
+                          child: ListView.builder(
+                            itemCount: customSectionProvider
+                                .customSectionList[index]
+                                    ['trainingVideoCategories']
+                                .length,
+                            // shrinkWrap: true,
+                            scrollDirection: Axis.horizontal,
+                            // physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (context, innerIndex) {
+                              return SmallGallery(
+                                imageUrl: customSectionProvider
+                                            .customSectionList[index]
+                                        ['trainingVideoCategories'][innerIndex]
+                                    ['imageUrl'],
+                                title: customSectionProvider
+                                            .customSectionList[index]
+                                        ['trainingVideoCategories'][innerIndex]
+                                    ['title'],
+                                isLoading: customSectionProvider.onLoading,
+                                showBadge: false,
+                                index: innerIndex + 1,
+                              );
+                            },
+                          ),
+                        ),
+                      ),
+                    );
+                  },
+                ),
+              ],
             ),
           ),
         ),
@@ -331,11 +399,36 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         return buildTrainingLayoutProVideo(
           Provider.of<VideosProvider>(context, listen: false),
         );
+      case ConstantValue.customSectionLayoutIndex:
+        return buildTrainingCustomLayout(
+            Provider.of<CustomSectionProvider>(context, listen: false));
       default:
         return buildTrainingLayoutProgram(
           Provider.of<ProgramProvider>(context, listen: false),
         );
     }
+  }
+
+  Widget buildTrainingCustomLayout(
+      CustomSectionProvider customSectionProvider) {
+    return SizedBox(
+      width: 155,
+      height: 207,
+      child: ListView.builder(
+        itemCount: customSectionProvider.customSectionList.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return SmallGallery(
+            imageUrl:
+                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
+            title: customSectionProvider.customSectionList[index]['title'],
+            isLoading: customSectionProvider.onLoading,
+            showBadge: false,
+            index: index + 1,
+          );
+        },
+      ),
+    );
   }
 
   Widget buildTrainingLayoutProgram(ProgramProvider programProvider) {
