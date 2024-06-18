@@ -1,5 +1,9 @@
 <?xml version="1.0" encoding="utf-8"?>
-<resources>
+<!-- <resources>
     <string name="facebook_app_id">786147340288996</string>
     <string name="facebook_client_token">8f79499428f501cc580dc500f7759435</string>
+</resources> -->
+<resources>
+    <string name="facebook_app_id">1041763784249967</string>
+    <string name="facebook_client_token">68d012cff13d5027af7f1fe3793d1d2e</string>
 </resources>
