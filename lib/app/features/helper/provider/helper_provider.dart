@@ -17,6 +17,7 @@ class HelperProvider with ChangeNotifier {
   PersistentTabController? persistentTabController;
   GlobalKey<NavigatorState>? navigatorKey;
   Widget? screenRedirection;
+  bool isRedirected = false;
   TabController? tabController;
   bool hasError = false;
   HomePageParameter onBoardingParameter = HomePageParameter(
@@ -36,11 +37,17 @@ class HelperProvider with ChangeNotifier {
 
   void redirectionTo(Widget screen) {
     screenRedirection = screen;
+    isRedirected = true;
     notifyListeners();
   }
 
-  void resetRedirection() {
-    screenRedirection = null;
+  void resetRedirection({bool? isRedirected, bool? resetScreen = false}) {
+    if (resetScreen!) {
+      screenRedirection = null;
+    }
+    if (isRedirected != null) {
+      this.isRedirected = isRedirected;
+    }
     notifyListeners();
   }
 

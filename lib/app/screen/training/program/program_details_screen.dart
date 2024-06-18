@@ -41,6 +41,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      Provider.of<HelperProvider>(context, listen: false).resetRedirection(
+        isRedirected: false,
+      );
       fetchDetails();
     });
   }
@@ -165,22 +168,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             widget.subProgramTitle
                                                 .substring(1)
                                                 .toLowerCase(),
-                                        autoPop: !(helperProvider
-                                                .screenRedirection !=
-                                            null),
-                                        onPressed: () {
-                                          if (helperProvider
-                                                  .screenRedirection !=
-                                              null) {
-                                            pushWithNavBar(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (_) =>
-                                                    const TrainingHomeScreen(),
-                                              ),
-                                            );
-                                          }
-                                        },
                                       ),
                                     ),
                                   ],

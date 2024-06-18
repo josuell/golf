@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
@@ -208,10 +209,26 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer5<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
-            MorphotypesProvider, VideosProvider>(
-        builder: (context, questionProvider, programProvider,
-            speedTrainingProvider, morphotypesProvider, videosProvider, _) {
+    return Consumer6<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
+            MorphotypesProvider, VideosProvider, HelperProvider>(
+        builder: (context,
+            questionProvider,
+            programProvider,
+            speedTrainingProvider,
+            morphotypesProvider,
+            videosProvider,
+            helperProvider,
+            _) {
+      if (helperProvider.isRedirected) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          pushWithNavBar(
+            context,
+            MaterialPageRoute(
+              builder: (_) => helperProvider.screenRedirection!,
+            ),
+          );
+        });
+      }
       if (questionProvider.onFetchQuestionError || fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           questionProvider.resetErrorState();

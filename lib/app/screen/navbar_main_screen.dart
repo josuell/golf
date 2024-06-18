@@ -140,9 +140,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 ),
               ),
               PersistentTabConfig(
-                screen: helperProvider.screenRedirection != null
-                    ? helperProvider.screenRedirection!
-                    : const TrainingHomeScreen(),
+                screen: const TrainingHomeScreen(),
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.trainingIcon,
