@@ -50,10 +50,14 @@ class ProgramService {
 
   Future<List<ProgramPlanModel>> getCompletePlan(
       {required int programId}) async {
-    Response response = await _api.dio().then((value) =>
-        value.get(ProgramEndPoint.completePlan(subProgramId: programId)));
-    var list = response.data["hydra:member"] as List<dynamic>;
-    return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
+    try {
+      Response response = await _api.dio().then((value) =>
+          value.get(ProgramEndPoint.completePlan(subProgramId: programId)));
+      var list = response.data["hydra:member"] as List<dynamic>;
+      return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<dynamic> getStepProgramList({required programId}) async {

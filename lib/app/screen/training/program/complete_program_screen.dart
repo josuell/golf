@@ -168,7 +168,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             width: 8,
                                           ),
                                           Text(
-                                            "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans?.length.toString() ?? "0"}",
+                                            "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
                                             style: textTheme.displayLarge!
                                                 .copyWith(
                                               fontWeight: FontWeight.bold,
@@ -261,17 +261,20 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 ),
                                 Column(
                                   children: List.generate(
-                                      widget.subProgramDetails.plans?.length ??
-                                          0, (index) {
-                                    return Container(
+                                    widget.subProgramDetails.plans.length,
+                                    (index) {
+                                      return Container(
                                         margin: const EdgeInsets.symmetric(
                                             vertical: 8),
                                         child: stepContainer(
-                                            textTheme: textTheme,
-                                            word: word,
-                                            plan: widget.subProgramDetails
-                                                .plans![index]));
-                                  }),
+                                          textTheme: textTheme,
+                                          word: word,
+                                          plan: widget
+                                              .subProgramDetails.plans[index],
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ),
                               ],
                             ),

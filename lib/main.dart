@@ -25,7 +25,6 @@ import 'package:inside_golf_mobile/app/features/training/provider/videos_provide
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
-import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';

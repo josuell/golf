@@ -32,7 +32,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
       fetchSubPrograms();
     });
   }
@@ -118,7 +118,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                         Expanded(
                           child: RefreshIndicator(
                             onRefresh: () async {
-                              fetchSubPrograms();
+                              programProvider.getSubPrograms(widget.program);
                             },
                             color: Colors.white,
                             backgroundColor: ColorsPallete.green60,

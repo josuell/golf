@@ -13,7 +13,7 @@ class SubProgramDetails {
   final List<String>? needsAndMaterials;
   final List<CoachModel>? coachs;
   final VideoModel? video;
-  List<ProgramPlanModel>? plans;
+  List<ProgramPlanModel> plans = [];
 
   SubProgramDetails({
     this.id,
@@ -53,22 +53,18 @@ class SubProgramDetails {
 
   int programDuration() {
     int sum = 0;
-    if (plans != null) {
-      for (var plan in plans!) {
-        sum += plan.planDuration();
-      }
+    for (var plan in plans) {
+      sum += plan.planDuration();
     }
     return sum;
   }
 
   double percentCompleted() {
     double percent = 0;
-    if (plans != null) {
-      for (var plan in plans!) {
-        percent = plan.stepCompletedInPercent();
-      }
+    for (var plan in plans) {
+      percent = plan.stepCompletedInPercent();
     }
 
-    return percent / (plans?.length ?? 1);
+    return percent / (plans.isEmpty ? 1 : plans.length);
   }
 }

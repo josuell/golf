@@ -194,5 +194,6 @@
     "paymentSucces" : "Votre payment est effectué avec succès",
     "close" : "Fermer",
     "noTraining":"Pas d'entrainement",
-    "trainingSheet":"Fiche d'entrainement"
+    "trainingSheet":"Fiche d'entrainement",
+    "noDataSet":"Aucune donnée Ajouter"
 }

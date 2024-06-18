@@ -813,5 +813,9 @@
     "trainingSheet":"Fiche d'entrainement",
     "@trainingSheet": {
         "description": "Fiche d'entrainement"
+    },
+    "noDataSet":"Aucune donnée Ajouter",
+    "@trainingSheet": {
+        "description": "Aucune donnée Ajouter"
     }
 }
