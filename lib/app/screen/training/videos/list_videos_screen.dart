@@ -20,13 +20,13 @@ import 'package:provider/provider.dart';
 class ListVideosScreen extends StatefulWidget {
   final String title;
   final bool addPrefix;
-  final CategoryType categoryType;
+  final CategoryType? categoryType;
   final VideoCategoryModel videoCategoryModel;
   const ListVideosScreen({
     super.key,
     required this.title,
     required this.addPrefix,
-    required this.categoryType,
+    this.categoryType,
     required this.videoCategoryModel,
   });
 

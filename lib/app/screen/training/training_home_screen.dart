@@ -62,8 +62,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           fetchDataHasError = true;
         });
       }
+      getCustomSectionList();
     });
-    getCustomSectionList();
   }
 
   getCustomSectionList() async {

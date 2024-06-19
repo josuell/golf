@@ -1,23 +1,22 @@
 class TrainingVideoCategories {
-  int? id;
-  String? uuid;
-  String? title;
-  String? imageUrl;
-  String? comment;
+  int id;
+  String uuid;
+  String title;
+  String imageUrl;
 
-  TrainingVideoCategories(
-      {required this.id,
-      required this.uuid,
-      required this.title,
-      required this.imageUrl,
-      required this.comment});
+  TrainingVideoCategories({
+    required this.id,
+    required this.uuid,
+    required this.title,
+    required this.imageUrl,
+  });
 
   factory TrainingVideoCategories.fromJson(Map<String, dynamic> json) {
     return TrainingVideoCategories(
-        id: json['id'] ?? 0,
-        uuid: json['uuid'] ?? '',
-        title: json['title'] ?? '',
-        imageUrl: json['imageUrl'] ?? '',
-        comment: json['comment'] ?? '');
+      id: json['id'] ?? 0,
+      uuid: json['uuid'] ?? '',
+      title: json['title'] ?? '',
+      imageUrl: json['imageUrl'] ?? '',
+    );
   }
 }

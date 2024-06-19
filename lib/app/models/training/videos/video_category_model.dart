@@ -5,13 +5,13 @@ class VideoCategoryModel {
   final String title;
   final String imageUrl;
   List<VideoModel>? videos;
-  late CategoryType categoryType;
+  CategoryType? categoryType;
 
   VideoCategoryModel({
     required this.id,
     required this.title,
     required this.imageUrl,
-    required this.categoryType,
+    this.categoryType,
   });
 
   setCategoryType(CategoryType categoryType) {
