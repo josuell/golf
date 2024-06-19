@@ -62,7 +62,7 @@ class VideosProvider with ChangeNotifier {
       changeLoading(true);
       category.videos = await _service.getVideosByCategory(
         categoryId: category.id,
-        category: category.categoryType,
+        category: category.categoryType!,
       );
     } catch (error) {
       hasError = true;

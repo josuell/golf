@@ -1,14 +1,14 @@
-import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/section_training_faults_model.dart';
 
-class FaultGeneralParameterModel {
+class TrainingFaultParameterModel {
   final int id;
   final String uuid;
   final String videoUrl;
   final String thumbnail;
   final String description;
-  List<SectionFaultModel>? sections;
+  List<SectionTrainingFaultModel>? sections;
 
-  FaultGeneralParameterModel({
+  TrainingFaultParameterModel({
     required this.id,
     required this.uuid,
     required this.videoUrl,
@@ -16,8 +16,8 @@ class FaultGeneralParameterModel {
     required this.description,
   });
 
-  factory FaultGeneralParameterModel.fromJson(Map<String, dynamic> json) {
-    return FaultGeneralParameterModel(
+  factory TrainingFaultParameterModel.fromJson(Map<String, dynamic> json) {
+    return TrainingFaultParameterModel(
       id: json["id"] ?? 0,
       uuid: json["uuid"] ?? "",
       videoUrl: json["videoUrl"] ?? "",

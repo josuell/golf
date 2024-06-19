@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/details.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
@@ -14,7 +14,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class FaultDetailsScreen extends StatefulWidget {
-  final FaultModel fault;
+  final TrainingFaultModel fault;
 
   const FaultDetailsScreen({super.key, required this.fault});
 
@@ -34,7 +34,7 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
   }
 
   getFaultDetails() async {
-    var provider = Provider.of<FoulProvider>(context, listen: false);
+    var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     await provider.getTrainingFaultDetails(faultId: widget.fault);
   }
 
@@ -42,7 +42,7 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<FoulProvider>(builder: (context, provider, child) {
+    return Consumer<TrainingFaultProvider>(builder: (context, provider, child) {
       SchedulerBinding.instance.addPostFrameCallback(
         (timeStamp) {
           if (provider.hasError) {
@@ -130,8 +130,8 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
                                 provider.faultDetailsData!.solutions.length,
                             solutionTitle: provider
                                 .faultDetailsData!.solutions[index].title,
-                            solutionVideoUrl:
-                                "https://vimeo.com/943430183/f45781f231?share=copy",
+                            solutionVideoUrl: provider
+                                .faultDetailsData!.solutions[index].videoUrl,
                             solutionThumbnailUrl: provider
                                 .faultDetailsData!.solutions[index].thumbnail,
                             solutionUuid: provider

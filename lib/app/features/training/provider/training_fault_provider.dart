@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/training/service/fault/fault_service.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/fault_details.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/faults_general_parameter_model.dart';
+import 'package:inside_golf_mobile/app/features/training/service/fault/training_fault_service.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_details.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/training_faults_parameter_model.dart';
 
-class FoulProvider with ChangeNotifier {
+class TrainingFaultProvider with ChangeNotifier {
   bool onLoading = false;
   bool hasError = false;
   String errorMessage = "";
-  FaultGeneralParameterModel? foulGeneralParameter;
+  TrainingFaultParameterModel? foulGeneralParameter;
   final FaultService _service = FaultService();
-  FaultDetailsModel? faultDetailsData;
+  TrainingFaultDetailsModel? faultDetailsData;
 
   void resetError() {
     hasError = false;
@@ -31,7 +31,7 @@ class FoulProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getTrainingFoul() async {
+  Future<void> getTrainingFaults() async {
     try {
       changeLoading(true);
       foulGeneralParameter = await _service.getTrainingFaults();
@@ -42,7 +42,8 @@ class FoulProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getTrainingFaultDetails({required FaultModel faultId}) async {
+  Future<void> getTrainingFaultDetails(
+      {required TrainingFaultModel faultId}) async {
     try {
       changeLoading(true);
       faultDetailsData =

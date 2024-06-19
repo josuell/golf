@@ -1,13 +1,11 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/fault_model.dart';
-import 'package:inside_golf_mobile/app/models/training/faults/section_faults_model.dart';
-import 'package:inside_golf_mobile/app/screen/training/fault/fault_details_screen.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/section_training_faults_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/training_fault/training_fault_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -30,7 +28,7 @@ class TrainingFaultsListScreen extends StatefulWidget {
 }
 
 class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
-  List<SectionFaultModel>? fromSearch;
+  List<SectionTrainingFaultModel>? fromSearch;
 
   @override
   void initState() {
@@ -41,15 +39,15 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
   }
 
   _fetchData({bool refetch = false}) async {
-    var provider = Provider.of<FoulProvider>(context, listen: false);
+    var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     if (provider.foulGeneralParameter == null || refetch) {
-      await provider.getTrainingFoul();
+      await provider.getTrainingFaults();
     }
   }
 
   _searchFault(String value) {
-    List<SectionFaultModel> newSections = [];
-    var provider = Provider.of<FoulProvider>(context, listen: false);
+    List<SectionTrainingFaultModel> newSections = [];
+    var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     if (provider.foulGeneralParameter != null &&
         provider.foulGeneralParameter!.sections != null) {
       var sections = provider.foulGeneralParameter!.sections;
@@ -66,7 +64,8 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
           newSections.add(section);
         } else if (checkFaults.isNotEmpty) {
           newSections.add(
-            SectionFaultModel(title: section.title, faults: checkFaults),
+            SectionTrainingFaultModel(
+                title: section.title, faults: checkFaults),
           );
         }
       }
@@ -76,8 +75,8 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     });
   }
 
-  List<FaultModel> _deepSearch(
-    SectionFaultModel section,
+  List<TrainingFaultModel> _deepSearch(
+    SectionTrainingFaultModel section,
     String value,
   ) {
     return section.faults
@@ -93,7 +92,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<FoulProvider>(
+    return Consumer<TrainingFaultProvider>(
       builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (provider.hasError) {
@@ -223,7 +222,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     );
   }
 
-  foulSection(SectionFaultModel section) {
+  foulSection(SectionTrainingFaultModel section) {
     return Container(
       margin: const EdgeInsets.symmetric(
         vertical: 8,
@@ -257,7 +256,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     );
   }
 
-  foulWidget(FaultModel foul) {
+  foulWidget(TrainingFaultModel foul) {
     return GestureDetector(
       onTap: () {
         pushScreenWithNavBar(
