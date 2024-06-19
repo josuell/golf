@@ -1,3 +1,4 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -5,7 +6,9 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
@@ -43,17 +46,15 @@ class _VideoWidgetState extends State<VideoWidget> {
   bool _isViewed = false;
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
   }
 
   @override
   void dispose() {
-    // TODO: implement dispose
-    super.dispose();
     if (_controller != null) {
       _controller!.dispose();
     }
+    super.dispose();
   }
 
   @override
@@ -133,7 +134,8 @@ class _VideoWidgetState extends State<VideoWidget> {
       matchFrameAspectRatioToVideo: false,
       alwaysShowProgressBar: false,
       videoThumbnail: DecorationImage(
-        image: NetworkImage(widget.defaultImageUrl),
+        fit: BoxFit.cover,
+        image: CachedNetworkImageProvider(widget.defaultImageUrl),
       ),
     );
   }
@@ -182,7 +184,7 @@ class _VideoWidgetState extends State<VideoWidget> {
                 size: widget.playIconSize ?? 65,
               ),
               onPressed: () {
-                _showPopupVideo(context);
+                _displayVideo(context);
               },
             ),
           ),
@@ -191,33 +193,12 @@ class _VideoWidgetState extends State<VideoWidget> {
     );
   }
 
-  void _showPopupVideo(BuildContext context) {
-    showDialog(
-      context: context,
-      builder: (BuildContext context) {
-        return OrientationBuilder(builder: (builder, orientation) {
-          if (orientation == Orientation.landscape) {
-            return SizedBox(
-              width: MediaQuery.of(context).size.width,
-              height: MediaQuery.of(context).size.height,
-              child: _defaultPodPlayer(),
-            );
-          }
-          return Dialog(
-            insetPadding: const EdgeInsets.all(20),
-            backgroundColor: Colors.transparent,
-            shape:
-                RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-            child: IntrinsicHeight(
-              child: Center(
-                child: _defaultPodPlayer(),
-              ),
-            ),
-          );
-        });
-      },
-    ).then(
-      (value) => _controller!.dispose(),
+  void _displayVideo(BuildContext context) {
+    pushScreenWithoutNavBar(
+      context,
+      VideoPreview(
+        videoPreview: _defaultPodPlayer(),
+      ),
     );
   }
 }

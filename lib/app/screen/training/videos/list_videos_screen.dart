@@ -127,7 +127,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                               ),
                               itemBuilder: (_, index) {
                                 VideoModel video =
-                                    widget.videoCategoryModel.videos![index];
+                                    widget.videoCategoryModel.videos[index];
                                 return Container(
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 8),
