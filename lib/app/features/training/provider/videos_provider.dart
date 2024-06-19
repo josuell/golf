@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/videos/videos_service.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
 
 class VideosProvider with ChangeNotifier {
   final VideosService _service = VideosService();
@@ -13,6 +14,8 @@ class VideosProvider with ChangeNotifier {
 
   List<VideoCategoryModel> globalCategoryList = [];
 
+  List<VideoModel> top10 = [];
+
   changeLoading(bool isLoading) {
     this.isLoading = isLoading;
     notifyListeners();
@@ -21,6 +24,17 @@ class VideosProvider with ChangeNotifier {
   void resetError() {
     hasError = false;
     notifyListeners();
+  }
+
+  Future<void> getTop10() async {
+    try {
+      changeLoading(true);
+      top10 = await _service.getTop10();
+    } catch (error) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
   }
 
   Future<void> getCategories(CategoryType category) async {
