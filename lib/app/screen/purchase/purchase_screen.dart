@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -22,10 +20,12 @@ import 'package:provider/provider.dart';
 class PurchaseScreen extends StatefulWidget {
   final OfferModel offerModel;
   final bool? isOffer;
+  final String? imageUrl;
   const PurchaseScreen({
     super.key,
     required this.offerModel,
     this.isOffer = true,
+    this.imageUrl,
   });
 
   @override
@@ -40,11 +40,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   @override
   void initState() {
     super.initState();
-    _selectedValue = PriceModel(
-      price: 50,
-      interval: "3 mois",
-      promoReductionRate: 10,
-    );
+    _selectedValue = widget.offerModel.prices!.isNotEmpty
+        ? widget.offerModel.prices![0]
+        : PriceModel(
+            price: 50,
+            interval: 3,
+            promoReductionRate: 10,
+          );
   }
 
   @override
@@ -118,17 +120,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                 [
                                   PriceModel(
                                     price: 50,
-                                    interval: "3 mois",
+                                    interval: 3,
                                     promoReductionRate: 10,
-                                  ),
-                                  PriceModel(
-                                    price: 22,
-                                    interval: "3 mois",
-                                    promoReductionRate: 2,
                                   ),
                                 ],
                             isOffer: widget.isOffer,
                             isPromo: isPromo,
+                            imageUrl: widget.imageUrl,
                             onCallback: (price) {
                               setState(() {
                                 _selectedValue = price;

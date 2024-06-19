@@ -815,7 +815,43 @@
         "description": "Fiche d'entrainement"
     },
     "noDataSet":"Aucune donnée Ajouter",
-    "@trainingSheet": {
+    "@noDataSet": {
         "description": "Aucune donnée Ajouter"
+    },
+    "annualPayment":"Paiement annuelle",
+    "@annualPayment": {
+        "description": "Paiement annuelle"
+    },
+    "monthlyPayment":"Paiement annuelle",
+    "@monthlyPayment": {
+        "description": "Paiement mensuelle"
+    },
+    "subscriptionPayFor":"Paiement pour {interval} mois de {price}",
+    "@subscriptionPayFor": {
+        "description": "Paiement",
+        "placeholders" : {
+            "interval" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "price" : {
+                "type" : "String",
+                "example" : "Bonjour"
+            }
+        }
+    },
+    "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
+    "@formationPayFor": {
+        "description": "Paiement",
+        "placeholders" : {
+            "interval" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "price" : {
+                "type" : "String",
+                "example" : "Bonjour"
+            }
+        }
     }
 }

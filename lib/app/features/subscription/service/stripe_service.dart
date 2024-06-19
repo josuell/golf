@@ -22,6 +22,27 @@ class StripeService {
     }
   }
 
+  Future<Map<String, dynamic>> createInvoices({
+    required String customerID,
+    required String priceID,
+  }) async {
+    try {
+      Response response = await dio.post(
+        SubscriptionEndPoint.stripeCustomers,
+        options: Options(
+          headers: {"Authorization": "Bearer ${ConstantValue.stripeSecretKey}"},
+        ),
+        data: {
+          "customer": customerID,
+          "price": priceID,
+        },
+      );
+      return response.data!;
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
   Future<Map<String, dynamic>> createPaymentIntent({
     required String currency,
     required double amount,

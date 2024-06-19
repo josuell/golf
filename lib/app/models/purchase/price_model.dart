@@ -1,7 +1,8 @@
 class PriceModel {
   final int? id;
   final String? uuid;
-  final String? interval;
+  final int? interval;
+  final bool? isMonth;
   final double price;
   final String? promoCode;
   final int? promoReductionRate;
@@ -12,6 +13,7 @@ class PriceModel {
     this.id,
     this.uuid,
     this.interval,
+    this.isMonth,
     required this.price,
     this.promoCode,
     this.promoReductionRate,
@@ -23,8 +25,9 @@ class PriceModel {
     return PriceModel(
       id: json["id"] ?? 0,
       uuid: json["uuid"] ?? "",
-      interval: json["interval"] ?? "",
-      price: json["price"],
+      interval: json["stepInterval"] ?? "",
+      isMonth: json["isMonth"] ?? "",
+      price: double.tryParse(json["price"].toString())!,
       promoCode: json["promoCode"] ?? "",
       promoReductionRate: json["promoReductionRate"] ?? 1,
       promoExpireAt: json["promoExpireAt"] ?? "",
@@ -40,6 +43,7 @@ class PriceModel {
         other.id == id &&
         other.uuid == uuid &&
         other.interval == interval &&
+        other.isMonth == isMonth &&
         other.price == price &&
         other.promoCode == promoCode &&
         other.promoReductionRate == promoReductionRate &&
@@ -52,6 +56,7 @@ class PriceModel {
     return id.hashCode ^
         uuid.hashCode ^
         interval.hashCode ^
+        isMonth.hashCode ^
         price.hashCode ^
         promoCode.hashCode ^
         promoReductionRate.hashCode ^

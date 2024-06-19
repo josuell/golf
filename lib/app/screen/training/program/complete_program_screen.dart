@@ -7,13 +7,13 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_step_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -284,19 +284,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     ),
                   ),
                 ),
-                Container(
-                  height: 192,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                          color: Colors.black.withOpacity(.18),
-                          spreadRadius: 5,
-                          blurRadius: 7,
-                          offset: const Offset(0, -8))
-                    ],
-                  ),
+                ExpandedBottomBar(
+                  iconSize: 25,
+                  iconColor: ColorsPallete.blue70,
                   child: Column(
                     mainAxisAlignment: MainAxisAlignment.center,
                     children: [
@@ -308,15 +298,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                             builder: (_) {
                               return PurchaseScreen(
                                 isOffer: false,
-                                offerModel: OfferModel(
-                                  title:
-                                      widget.subProgramTitle[0].toUpperCase() +
-                                          widget.subProgramTitle
-                                              .substring(1)
-                                              .toLowerCase(),
-                                  description:
-                                      widget.subProgramDetails.description!,
-                                ),
+                                offerModel: widget.subProgramDetails.offer!,
+                                imageUrl: widget.subProgramDetails.imageUrl,
                               );
                             },
                           ),
@@ -326,20 +309,19 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         height: 16,
                       ),
                       CustomTextButton(
-                          text: word.toSubscribe,
-                          backgroundColor: ColorsPallete.blue80,
-                          onPressed: () {
-                            var provider = Provider.of<HelperProvider>(context,
-                                listen: false);
-                            var tabController =
-                                provider.persistentTabController;
-                            if (tabController != null) {
-                              tabController
-                                  .jumpToTab(BottomTabbarConstants.profil);
-                              provider
-                                  .jumpToTab(ProfilTabbarConstants.subscribe);
-                            }
-                          })
+                        text: word.toSubscribe,
+                        backgroundColor: ColorsPallete.blue80,
+                        onPressed: () {
+                          var provider = Provider.of<HelperProvider>(context,
+                              listen: false);
+                          var tabController = provider.persistentTabController;
+                          if (tabController != null) {
+                            tabController
+                                .jumpToTab(BottomTabbarConstants.profil);
+                            provider.jumpToTab(ProfilTabbarConstants.subscribe);
+                          }
+                        },
+                      )
                     ],
                   ),
                 )

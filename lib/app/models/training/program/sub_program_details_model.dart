@@ -1,5 +1,6 @@
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 
 class SubProgramDetails {
@@ -12,6 +13,7 @@ class SubProgramDetails {
   final String? learning;
   final List<String>? needsAndMaterials;
   final List<CoachModel>? coachs;
+  final OfferModel? offer;
   final VideoModel? video;
   List<ProgramPlanModel> plans = [];
 
@@ -25,6 +27,7 @@ class SubProgramDetails {
     this.learning,
     this.needsAndMaterials,
     this.coachs,
+    this.offer,
     this.video,
   });
 
@@ -38,6 +41,7 @@ class SubProgramDetails {
       duration: json["duration"] ?? "",
       learning: json["learning"] ?? "",
       needsAndMaterials: List<String>.from(json["needsAndMaterials"] as List),
+      offer: OfferModel.fromJson(json["offer"]),
       coachs: [],
       video: json["video"] != null
           ? VideoModel.fromJson(

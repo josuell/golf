@@ -87,22 +87,28 @@ class _CustomTabViewState extends State<CustomTabView> {
           color: Colors.white,
           boxShadow: [
             BoxShadow(
-                blurRadius: 5,
-                offset: const Offset(0, 4),
-                spreadRadius: 0,
-                color: Colors.black.withOpacity(0.06))
+              blurRadius: 5,
+              offset: const Offset(0, 4),
+              spreadRadius: 0,
+              color: Colors.black.withOpacity(0.06),
+            )
           ],
         ),
         unselectedLabelColor: ColorsPallete.grey70,
         labelColor: ColorsPallete.green60,
-        labelStyle:
-            textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
+        labelStyle: textTheme.displaySmall!.copyWith(
+          fontSize: 11,
+          color: ColorsPallete.green60,
+          fontWeight: FontWeight.bold,
+        ),
         tabAlignment: TabAlignment.fill,
         tabs: widget.items
-            .map((item) => Text(
-                  item.text.toUpperCase(),
-                  textAlign: TextAlign.center,
-                ))
+            .map(
+              (item) => Text(
+                item.text.toUpperCase(),
+                textAlign: TextAlign.center,
+              ),
+            )
             .toList(),
       ),
     );
