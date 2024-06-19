@@ -278,7 +278,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             icon: Image.asset(
                               AppImageAssets.facebook,
                             ),
-                            onPressed: () {},
+                            onPressed: () async {
+                              await authProvider.signingWithFacebook(context);
+                            },
                           ),
                           const SizedBox(
                             height: 12,

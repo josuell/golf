@@ -46,10 +46,14 @@
 	</array>
 	<key>FlutterDeepLinkingEnabled</key>
 	<true/>
-	<key>FacebookAppID</key>
+	<!-- <key>FacebookAppID</key>
 	<string>786147340288996</string>
 	<key>FacebookClientToken</key>
-	<string>8f79499428f501cc580dc500f7759435</string>
+	<string>8f79499428f501cc580dc500f7759435</string> -->
+	<key>FacebookAppID</key>
+	<string>1041763784249967</string>
+	<key>FacebookClientToken</key>
+	<string>68d012cff13d5027af7f1fe3793d1d2e</string>
 	<key>FacebookDisplayName</key>
 	<string>Inside Golf</string>
 	<key>LSApplicationQueriesSchemes</key>

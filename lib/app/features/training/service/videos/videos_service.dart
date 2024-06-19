@@ -7,6 +7,17 @@ import 'package:inside_golf_mobile/core/api/dio_client.dart';
 class VideosService {
   final DioClient _api = DioClient();
 
+  Future<List<VideoModel>> getTop10() async {
+    Response response = await _api.dio().then(
+          (value) => value.get(
+            VideosEndpoint.top10,
+          ),
+        );
+    return (response.data["hydra:member"] as List)
+        .map((json) => VideoModel.fromJson(json))
+        .toList();
+  }
+
   Future<List<VideoCategoryModel>> getCategories(CategoryType category) async {
     Response response = await _api
         .dio()

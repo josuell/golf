@@ -1,6 +1,7 @@
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
 
 class VideosEndpoint {
+  static const top10 = "/api/video/rating";
   static categories(CategoryType category) {
     return "/api/training-video/${category == CategoryType.free ? "frees" : "pros"}";
   }

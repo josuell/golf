@@ -4,7 +4,7 @@ class VideoCategoryModel {
   final int id;
   final String title;
   final String imageUrl;
-  List<VideoModel>? videos;
+  List<VideoModel> videos = [];
   late CategoryType categoryType;
 
   VideoCategoryModel({
@@ -21,9 +21,9 @@ class VideoCategoryModel {
   factory VideoCategoryModel.fromJson(
       Map<String, dynamic> json, CategoryType categoryType) {
     return VideoCategoryModel(
-      id: json["id"],
-      title: json["title"],
-      imageUrl: json["imageUrl"],
+      id: json["id"] ?? 0,
+      title: json["title"] ?? "",
+      imageUrl: json["imageUrl"] ?? "",
       categoryType: categoryType,
     );
   }
