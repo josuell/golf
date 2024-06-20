@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/videos/videos_service.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
-import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
 
 class VideosProvider with ChangeNotifier {
   final VideosService _service = VideosService();

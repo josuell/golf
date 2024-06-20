@@ -9,7 +9,6 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
@@ -80,7 +79,6 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
                     provider.faultDetailsData!.videoUrl),
                 defaultImageUrl: provider.faultDetailsData!.thumbnail,
                 canDisplayToFullScreen: false,
-                videoUuid: provider.faultDetailsData!.uuid,
               ),
               const SizedBox(
                 height: 24,

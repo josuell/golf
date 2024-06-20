@@ -71,4 +71,9 @@ class ProgramService {
         value.patch(ProgramEndPoint.completeVideoStep(videoUuid: videoUuId)));
     return response.data;
   }
+
+  Future<void> getSheet({required int stepPlanId, required String path}) async {
+    return _api.dio().then((value) => value.download(
+        ProgramEndPoint.formSheet(stepPlanId: stepPlanId), path));
+  }
 }

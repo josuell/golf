@@ -169,7 +169,6 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                             ),
                             defaultImageUrl:
                                 provider.foulGeneralParameter?.thumbnail ?? "",
-                            videoUuid: "",
                           ),
                           const SizedBox(
                             height: 24,

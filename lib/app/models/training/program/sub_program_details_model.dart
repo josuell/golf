@@ -48,9 +48,11 @@ class SubProgramDetails {
               json["video"],
             )
           : VideoModel(
+              title: "",
               videoUrl: "",
               thumbnail: "",
               uuid: "",
+              duration: 0,
             ),
     );
   }

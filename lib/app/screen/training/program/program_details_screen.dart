@@ -129,8 +129,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .subProgramDetails!
                                                 .video!
                                                 .thumbnail,
-                                            videoUuid: programProvider
-                                                .subProgramDetails!.video!.uuid,
+                                            video: programProvider
+                                                .subProgramDetails!.video,
                                           ),
                                           Positioned(
                                             top: 0,

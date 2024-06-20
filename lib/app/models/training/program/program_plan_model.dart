@@ -1,5 +1,5 @@
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/step_plan_model.dart';
 
 class ProgramPlanModel {
   final int id;
@@ -8,7 +8,7 @@ class ProgramPlanModel {
   final String imageUrl;
   final String stepPlanDescription;
   final List<CoachModel>? coaches;
-  final List<StepVideoModel> videos;
+  final List<StepPlanModel> stepPlanList;
 
   ProgramPlanModel({
     required this.id,
@@ -17,7 +17,7 @@ class ProgramPlanModel {
     required this.imageUrl,
     required this.stepPlanDescription,
     this.coaches,
-    required this.videos,
+    required this.stepPlanList,
   });
 
   factory ProgramPlanModel.fromJson(Map<String, dynamic> json) {
@@ -29,23 +29,23 @@ class ProgramPlanModel {
       stepPlanDescription: json["stepPlanDescription"],
       coaches:
           (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
-          
-      videos: (json["videos"] as List)
-          .map((e) => StepVideoModel.fromJson(e))
+      stepPlanList: (json["stepPlans"] as List)
+          .map((e) => StepPlanModel.fromJson(e))
           .toList(),
     );
   }
 
   int planDuration() {
     int sum = 0;
-    for (var video in videos) {
-      sum += video.duration;
+    for (var stepPlan in stepPlanList) {
+      sum += stepPlan.video.duration;
     }
     return sum;
   }
 
   double stepCompletedInPercent() {
-    var completed = videos.where((element) => element.isCompleted).length;
-    return (completed / videos.length) * 100;
+    var completed =
+        stepPlanList.where((element) => element.video.isCompleted).length;
+    return (completed / stepPlanList.length) * 100;
   }
 }

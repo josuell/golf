@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/custom_section/custom_section_service.dart';
-import 'package:inside_golf_mobile/app/models/training/customSection/custom_section_model.dart';
 
 class CustomSectionProvider with ChangeNotifier {
   final CustomSectionService _customSectionService = CustomSectionService();
