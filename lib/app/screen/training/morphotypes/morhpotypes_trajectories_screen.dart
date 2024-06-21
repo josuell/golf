@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_mo
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_solution_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -86,6 +87,11 @@ class _MorphotypesTrajectoriesScreenState
                         const height = 162;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing)) / height;
+                        if (!provider.isLoading &&
+                            (widget.morphotype.trajectories!.isEmpty ||
+                                widget.morphotype.trajectories == null)) {
+                          return const NoDataBloc();
+                        }
                         return GridView.builder(
                             itemCount:
                                 widget.morphotype.trajectories?.length ?? 0,

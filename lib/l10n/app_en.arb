@@ -853,5 +853,9 @@
                 "example" : "Bonjour"
             }
         }
+    },
+    "noData":"Aucune donnée disponible pour le moment",
+    "@noData":{
+        "description":"Aucune donnée disponible pour le moment"
     }
 }

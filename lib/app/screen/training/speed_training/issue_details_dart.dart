@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/speed_training
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solution_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
@@ -116,22 +117,32 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                 const SizedBox(
                                   height: 8,
                                 ),
-                                Column(
-                                  children: List.generate(
-                                      widget.issue.details?.solutions.length ??
-                                          0,
-                                      (index) => Container(
-                                            margin: const EdgeInsets.symmetric(
-                                                vertical: 8),
-                                            child: correctionContainer(
-                                              context: context,
-                                              word: word,
-                                              textTheme: textTheme,
-                                              solution: widget.issue.details!
-                                                  .solutions[index],
-                                            ),
-                                          )),
-                                )
+                                Builder(builder: (context) {
+                                  if ((widget.issue.details == null ||
+                                          widget.issue.details!.solutions
+                                              .isEmpty) &&
+                                      !provider.isLoading) {
+                                    return const NoDataBloc();
+                                  }
+                                  return Column(
+                                    children: List.generate(
+                                        widget.issue.details?.solutions
+                                                .length ??
+                                            0,
+                                        (index) => Container(
+                                              margin:
+                                                  const EdgeInsets.symmetric(
+                                                      vertical: 8),
+                                              child: correctionContainer(
+                                                context: context,
+                                                word: word,
+                                                textTheme: textTheme,
+                                                solution: widget.issue.details!
+                                                    .solutions[index],
+                                              ),
+                                            )),
+                                  );
+                                })
                               ],
                             ),
                           )

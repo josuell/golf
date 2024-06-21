@@ -7,6 +7,7 @@ import 'package:inside_golf_mobile/app/models/training/program/program_plan_mode
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/step_plan_video.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -160,7 +161,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                     mainAxisAlignment: MainAxisAlignment.end,
                                     children: [
                                       Text(
-                                        "50%",
+                                        "${widget.completeProgramNstep.stepCompletedInPercent()}%",
                                         style:
                                             textTheme.displayMedium!.copyWith(
                                           fontWeight: FontWeight.bold,
@@ -170,7 +171,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                       LinearPercentIndicator(
                                         lineHeight: 15,
                                         backgroundColor: Colors.white,
-                                        percent: 0.5,
+                                        percent: widget.completeProgramNstep
+                                                .stepCompletedInPercent() /
+                                            100,
                                         barRadius: const Radius.circular(8),
                                         progressColor: ColorsPallete.orange60,
                                       )
@@ -183,17 +186,24 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             ],
                           ),
                         ),
-                        Column(
-                          children: List.generate(
-                            widget.completeProgramNstep.stepPlanList.length,
-                            (index) => Container(
-                              margin: const EdgeInsets.symmetric(vertical: 8),
-                              child: StepPlanVideo(
-                                  stepPlan: widget.completeProgramNstep
-                                      .stepPlanList[index]),
+                        Builder(builder: (context) {
+                          if (widget
+                                  .completeProgramNstep.stepPlanList.isEmpty ||
+                              !provider.isLoading) {
+                            return const NoDataBloc();
+                          }
+                          return Column(
+                            children: List.generate(
+                              widget.completeProgramNstep.stepPlanList.length,
+                              (index) => Container(
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                                child: StepPlanVideo(
+                                    stepPlan: widget.completeProgramNstep
+                                        .stepPlanList[index]),
+                              ),
                             ),
-                          ),
-                        )
+                          );
+                        })
                       ],
                     ),
                   )

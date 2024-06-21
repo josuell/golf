@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -84,6 +85,10 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                         const height = 214;
                         const double spacing = 16;
                         final aspecRatio = ((width - spacing) / 2) / height;
+                        if (!provider.isLoading &&
+                            provider.speedTrainings.isEmpty) {
+                          return const NoDataBloc();
+                        }
                         return GridView.builder(
                             itemCount: provider.speedTrainings.length,
                             gridDelegate:

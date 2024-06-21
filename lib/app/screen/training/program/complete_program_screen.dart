@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/screen/training/program/program_step_scre
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -259,23 +260,32 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 const SizedBox(
                                   height: 8,
                                 ),
-                                Column(
-                                  children: List.generate(
-                                    widget.subProgramDetails.plans.length,
-                                    (index) {
-                                      return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        child: stepContainer(
-                                          textTheme: textTheme,
-                                          word: word,
-                                          plan: widget
-                                              .subProgramDetails.plans[index],
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ),
+                                Builder(
+                                  builder: (context) {
+                                    if (widget
+                                            .subProgramDetails.plans.isEmpty &&
+                                        !programProvider.isLoading) {
+                                      return const NoDataBloc();
+                                    }
+                                    return Column(
+                                      children: List.generate(
+                                        widget.subProgramDetails.plans.length,
+                                        (index) {
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                                vertical: 8),
+                                            child: stepContainer(
+                                              textTheme: textTheme,
+                                              word: word,
+                                              plan: widget.subProgramDetails
+                                                  .plans[index],
+                                            ),
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                )
                               ],
                             ),
                           )

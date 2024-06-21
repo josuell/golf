@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/speed_training
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/issue_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -89,6 +90,11 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                         const height = 214;
                         const double spacing = 16;
                         final aspecRatio = ((width - spacing) / 2) / height;
+                        if (!provider.isLoading &&
+                            (widget.speedTraining.subThemes == null ||
+                                widget.speedTraining.subThemes!.isEmpty)) {
+                          return const NoDataBloc();
+                        }
                         return GridView.builder(
                             itemCount:
                                 widget.speedTraining.subThemes?.length ?? 0,
