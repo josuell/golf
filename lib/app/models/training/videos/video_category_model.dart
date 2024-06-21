@@ -29,4 +29,4 @@ class VideoCategoryModel {
   }
 }
 
-enum CategoryType { free, pro, other }
+enum CategoryType { free, pro, top, other }

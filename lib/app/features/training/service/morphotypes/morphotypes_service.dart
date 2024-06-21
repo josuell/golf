@@ -20,13 +20,19 @@ class MorphotypesService {
 
   Future<List<MorphotypeModel>> getMorphotypes(
       {required int categoryId}) async {
-    Response response = await _api.dio().then(
-          (value) => value
-              .get(MorphotypesEndpoint.morphotypes(categoryId: categoryId)),
-        );
-    return (response.data["morphotypes"] as List<dynamic>)
-        .map((e) => MorphotypeModel.fromJson(e))
-        .toList();
+    try {
+      Response response = await _api.dio().then(
+            (value) => value
+                .get(MorphotypesEndpoint.morphotypes(categoryId: categoryId)),
+          );
+      return response.data["morphotypes"] != null
+          ? (response.data["morphotypes"] as List<dynamic>)
+              .map((e) => MorphotypeModel.fromJson(e))
+              .toList()
+          : [];
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<List<TrajectoryModel>> getTrajectories(

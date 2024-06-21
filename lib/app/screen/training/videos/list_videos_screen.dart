@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -19,15 +20,17 @@ import 'package:provider/provider.dart';
 
 class ListVideosScreen extends StatefulWidget {
   final String title;
-  final bool addPrefix;
+  final bool? addPrefix;
   final CategoryType? categoryType;
-  final VideoCategoryModel videoCategoryModel;
+  final VideoCategoryModel? videoCategoryModel;
+  final List<VideoModel>? videoList;
   const ListVideosScreen({
     super.key,
     required this.title,
-    required this.addPrefix,
+    this.addPrefix = false,
     this.categoryType,
-    required this.videoCategoryModel,
+    this.videoCategoryModel,
+    this.videoList,
   });
 
   @override
@@ -39,9 +42,11 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<VideosProvider>(context, listen: false).getVideos(
-        category: widget.videoCategoryModel,
-      );
+      if (widget.categoryType != CategoryType.top) {
+        Provider.of<VideosProvider>(context, listen: false).getVideos(
+          category: widget.videoCategoryModel!,
+        );
+      }
     });
   }
 
@@ -64,7 +69,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                 secondaryButtonText: word.no,
                 autoCloseOnSencondButtonClicked: true,
                 primaryButtonAction: () {
-                  provider.getVideos(category: widget.videoCategoryModel);
+                  if (widget.categoryType != CategoryType.top) {
+                    provider.getVideos(category: widget.videoCategoryModel!);
+                  }
                 },
               ),
             );
@@ -75,30 +82,33 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: widget.addPrefix
+                  title: widget.addPrefix!
                       ? "${word.video} ${widget.title}"
                       : widget.title,
                 ),
-                IgnorePointer(
-                  ignoring: provider.isLoading,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: CustomTextField(
-                      hintColor: ColorsPallete.blue80,
-                      hintText: word.programsHint,
-                      onChange: (value) {
-                        setState(() {});
-                      },
-                      validator: (validator) => null,
-                      prefixIcon: Container(
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 0, vertical: 5),
-                        padding: const EdgeInsets.all(5),
-                        height: 38,
-                        width: 38,
-                        child: SvgPicture.asset(
-                          AppIconAssets.searchIcon,
-                          fit: BoxFit.contain,
+                Visibility(
+                  visible: widget.categoryType != CategoryType.top,
+                  child: IgnorePointer(
+                    ignoring: provider.isLoading,
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: CustomTextField(
+                        hintColor: ColorsPallete.blue80,
+                        hintText: word.programsHint,
+                        onChange: (value) {
+                          setState(() {});
+                        },
+                        validator: (validator) => null,
+                        prefixIcon: Container(
+                          margin: const EdgeInsets.symmetric(
+                              horizontal: 0, vertical: 5),
+                          padding: const EdgeInsets.all(5),
+                          height: 38,
+                          width: 38,
+                          child: SvgPicture.asset(
+                            AppIconAssets.searchIcon,
+                            fit: BoxFit.contain,
+                          ),
                         ),
                       ),
                     ),
@@ -112,23 +122,27 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                           height: double.maxFinite,
                           child: RefreshIndicator(
                             onRefresh: () async {
-                              provider.getVideos(
-                                category: widget.videoCategoryModel,
-                              );
+                              if (widget.categoryType != CategoryType.top) {
+                                provider.getVideos(
+                                    category: widget.videoCategoryModel!);
+                              }
                             },
                             color: Colors.white,
                             backgroundColor: ColorsPallete.green60,
                             displacement: 20,
                             edgeOffset: 0,
                             child: ListView.builder(
-                              itemCount:
-                                  widget.videoCategoryModel.videos.length,
+                              itemCount: widget.categoryType != CategoryType.top
+                                  ? widget.videoCategoryModel!.videos.length
+                                  : widget.videoList!.length,
                               physics: const AlwaysScrollableScrollPhysics(
                                 parent: BouncingScrollPhysics(),
                               ),
                               itemBuilder: (_, index) {
-                                VideoModel video =
-                                    widget.videoCategoryModel.videos[index];
+                                VideoModel video = widget.categoryType !=
+                                        CategoryType.top
+                                    ? widget.videoCategoryModel!.videos[index]
+                                    : widget.videoList![index];
                                 return Container(
                                   margin:
                                       const EdgeInsets.symmetric(vertical: 8),

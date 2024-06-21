@@ -179,7 +179,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                           gallery: TrainingLayoutGallery.big,
                           onButtonPressed: () {
                             pushScreenWithNavBar(
-                                context, const ProgramsScreen());
+                              context,
+                              const ProgramsScreen(),
+                            );
                           },
                           cardContent: _buildWidgetLayout(
                             ConstantValue.programTrainingLayoutIndex,
@@ -195,7 +197,14 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                           title: AppLocalizations.of(context)!.top(10),
                           gallery: TrainingLayoutGallery.small,
                           isBackgroundDark: false,
-                          onButtonPressed: () {},
+                          onButtonPressed: () {
+                            pushScreenWithNavBar(
+                              context,
+                              ListVideosScreen(
+                                title: word.top(10),
+                              ),
+                            );
+                          },
                           cardContent: _buildWidgetLayout(
                             ConstantValue.topTrainingLayoutIndex,
                           ),
