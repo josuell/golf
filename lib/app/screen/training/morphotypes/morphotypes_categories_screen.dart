@@ -61,7 +61,7 @@ class _MorphotypesCategoriesScreenState
         }
       });
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(

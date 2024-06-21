@@ -19,15 +19,14 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
-class TrainingFaultsListScreen extends StatefulWidget {
-  const TrainingFaultsListScreen({super.key});
+class TrainingFaultsScreen extends StatefulWidget {
+  const TrainingFaultsScreen({super.key});
 
   @override
-  State<TrainingFaultsListScreen> createState() =>
-      _TrainingFaultsListScreenState();
+  State<TrainingFaultsScreen> createState() => _TrainingFaultsScreenState();
 }
 
-class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
+class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
 
   @override
@@ -40,52 +39,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
 
   _fetchData({bool refetch = false}) async {
     var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
-    if (provider.foulGeneralParameter == null || refetch) {
-      await provider.getTrainingFaults();
-    }
-  }
-
-  _searchFault(String value) {
-    List<SectionTrainingFaultModel> newSections = [];
-    var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
-    if (provider.foulGeneralParameter != null &&
-        provider.foulGeneralParameter!.sections != null) {
-      var sections = provider.foulGeneralParameter!.sections;
-      for (var section in sections!) {
-        var checkIf = section.title.toLowerCase().contains(
-              value.toLowerCase(),
-            );
-        var checkFaults = _deepSearch(
-          section,
-          value,
-        );
-
-        if (checkFaults.isEmpty && checkIf) {
-          newSections.add(section);
-        } else if (checkFaults.isNotEmpty) {
-          newSections.add(
-            SectionTrainingFaultModel(
-                title: section.title, faults: checkFaults),
-          );
-        }
-      }
-    }
-    setState(() {
-      fromSearch = newSections;
-    });
-  }
-
-  List<TrainingFaultModel> _deepSearch(
-    SectionTrainingFaultModel section,
-    String value,
-  ) {
-    return section.faults
-        .where(
-          (fault) => fault.title.toLowerCase().contains(
-                value.toLowerCase(),
-              ),
-        )
-        .toList();
+    await provider.getTrainingFaults();
   }
 
   @override
@@ -113,7 +67,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
           }
         });
         return LoaderWrapper(
-          isLoading: provider.onLoading,
+          isLoading: provider.isLoading,
           child: Scaffold(
             body: SafeArea(
               child: Column(
@@ -132,7 +86,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                       hintText: "Recherche une faute",
                       onChange: (value) {
                         if (value.isNotEmpty) {
-                          _searchFault(value);
+                          // _searchFault(value);
                         }
                       },
                       validator: (validator) => null,
@@ -165,10 +119,10 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                         children: [
                           VideoWidget(
                             videoId: FormatStringUtils.parseVimeoUrlToID(
-                              provider.foulGeneralParameter?.videoUrl ?? "",
+                              provider.trainingFaultParams.videoUrl ?? "",
                             ),
                             defaultImageUrl:
-                                provider.foulGeneralParameter?.thumbnail ?? "",
+                                provider.trainingFaultParams.thumbnail ?? "",
                             videoUuid: "",
                           ),
                           const SizedBox(
@@ -179,7 +133,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                             child: Column(
                               children: [
                                 Text(
-                                  provider.foulGeneralParameter?.description ??
+                                  provider.trainingFaultParams.description ??
                                       "",
                                   style: textTheme.displayLarge!.copyWith(
                                     color: ColorsPallete.blue80,
@@ -193,12 +147,12 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                                   children: List.generate(
                                     fromSearch != null
                                         ? fromSearch!.length
-                                        : (provider.foulGeneralParameter
-                                                ?.sections?.length ??
+                                        : (provider.trainingFaultParams.sections
+                                                ?.length ??
                                             0),
                                     (index) {
                                       var section = (fromSearch ??
-                                          provider.foulGeneralParameter!
+                                          provider.trainingFaultParams
                                               .sections!)[index];
                                       return foulSection(
                                         section,
@@ -245,7 +199,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
               itemCount: section.faults.length,
               scrollDirection: Axis.horizontal,
               itemBuilder: (context, index) {
-                return foulWidget(
+                return _trainingFaultWidget(
                   section.faults[index],
                 );
               },
@@ -256,14 +210,15 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
     );
   }
 
-  foulWidget(TrainingFaultModel foul) {
+  _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
       onTap: () {
         pushScreenWithNavBar(
-            context,
-            FaultDetailsScreen(
-              fault: foul,
-            ));
+          context,
+          FaultDetailsScreen(
+            fault: fault,
+          ),
+        );
       },
       child: Container(
         margin: const EdgeInsets.symmetric(vertical: 8),
@@ -275,7 +230,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
                 return NetworkCircleAvatar(
                   size: height,
                   borderColor: Colors.transparent,
-                  imageUrl: foul.poster,
+                  imageUrl: fault.poster,
                 );
               }),
             ),
@@ -283,7 +238,7 @@ class _TrainingFaultsListScreenState extends State<TrainingFaultsListScreen> {
               height: 7,
             ),
             Text(
-              foul.title,
+              fault.title!,
               style: Theme.of(context).textTheme.titleSmall!.copyWith(
                     fontSize: 14,
                   ),

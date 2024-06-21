@@ -67,7 +67,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         }
       });
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(

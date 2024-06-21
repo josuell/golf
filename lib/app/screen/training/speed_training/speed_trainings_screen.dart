@@ -60,7 +60,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
         }
       });
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
             body: SafeArea(
           child: Column(

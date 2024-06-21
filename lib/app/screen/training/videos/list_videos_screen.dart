@@ -121,7 +121,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                             displacement: 20,
                             edgeOffset: 0,
                             child: ListView.builder(
-                              itemCount: provider.globalCategoryList.length,
+                              itemCount:
+                                  widget.videoCategoryModel.videos.length,
                               physics: const AlwaysScrollableScrollPhysics(
                                 parent: BouncingScrollPhysics(),
                               ),
@@ -141,12 +142,12 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                           child: VideoWidget(
                                             videoId: FormatStringUtils
                                                 .parseVimeoUrlToID(
-                                              video.videoUrl,
+                                              video.videoUrl!,
                                             ),
-                                            defaultImageUrl: video.thumbnail,
+                                            defaultImageUrl: video.thumbnail!,
                                             canDisplayToFullScreen: true,
                                             isLocked: false,
-                                            videoUuid: video.uuid,
+                                            videoUuid: video.uuid!,
                                           ),
                                         ),
                                       ),
@@ -159,7 +160,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                         children: [
                                           Expanded(
                                             child: Text(
-                                              video.title,
+                                              video.title!,
                                               overflow: TextOverflow.clip,
                                               style: textTheme.displayMedium!
                                                   .copyWith(
@@ -187,7 +188,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               RichText(
                                                   text: TextSpan(
                                                       text:
-                                                          "${FormatStringUtils.formatDuration(video.duration)}",
+                                                          "${FormatStringUtils.formatDuration(video.duration!)}",
                                                       style: textTheme
                                                           .titleSmall!
                                                           .copyWith(

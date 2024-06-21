@@ -1,22 +1,22 @@
 class TrainingFaultDetailsModel {
-  final int id;
-  final String uuid;
-  final String title;
-  final String subTitle;
-  final String description;
-  final String videoUrl;
-  final String thumbnail;
-  final List<Solution> solutions;
+  final int? id;
+  final String? uuid;
+  final String? title;
+  final String? subTitle;
+  final String? description;
+  final String? videoUrl;
+  final String? thumbnail;
+  List<Solution>? solutions = [];
 
   TrainingFaultDetailsModel({
-    required this.id,
-    required this.uuid,
-    required this.title,
-    required this.subTitle,
-    required this.description,
-    required this.videoUrl,
-    required this.thumbnail,
-    required this.solutions,
+    this.id,
+    this.uuid,
+    this.title,
+    this.subTitle,
+    this.description,
+    this.videoUrl,
+    this.thumbnail,
+    this.solutions,
   });
 
   factory TrainingFaultDetailsModel.fromJson(Map<String, dynamic> json) {

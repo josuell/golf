@@ -46,7 +46,7 @@ class _SplashScreenState extends State<SplashScreen> {
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
       try {
-        await utilsProvider.onBoarding();
+        await utilsProvider.onBoarding().then((value) {});
         if (mounted) {
           if (!hasToken) {
             Navigator.pushAndRemoveUntil(
@@ -65,23 +65,26 @@ class _SplashScreenState extends State<SplashScreen> {
           hasError = true;
         });
         if (mounted) {
-          ScaffoldMessenger.of(context).showSnackBar(
-            SnackBar(
-              content: Text(AppLocalizations.of(context)!.unexpectedError),
-              backgroundColor: ColorsPallete.red70,
-            ),
-          );
-          if (!hasToken) {
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-              (Route<dynamic> route) => false,
-            );
-          } else {
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-            );
-          }
+          setState(() {
+            hasError = true;
+          });
+          // ScaffoldMessenger.of(context).showSnackBar(
+          //   SnackBar(
+          //     content: Text(AppLocalizations.of(context)!.unexpectedError),
+          //     backgroundColor: ColorsPallete.red70,
+          //   ),
+          // );
+          // if (!hasToken) {
+          //   Navigator.pushAndRemoveUntil(
+          //     context,
+          //     MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+          //     (Route<dynamic> route) => false,
+          //   );
+          // } else {
+          //   Navigator.of(context).pushReplacement(
+          //     MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+          //   );
+          // }
         }
         throw Exception(e);
       }

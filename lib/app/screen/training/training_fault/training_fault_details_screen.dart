@@ -9,7 +9,6 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
@@ -66,21 +65,21 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
         },
       );
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
           body: SafeArea(
               child: Column(
             children: [
-              CustomAppBar(title: provider.faultDetailsData!.title),
+              CustomAppBar(title: provider.trainingFaultDetails.title!),
               const SizedBox(
                 height: 24,
               ),
               VideoWidget(
                 videoId: FormatStringUtils.parseVimeoUrlToID(
-                    provider.faultDetailsData!.videoUrl),
-                defaultImageUrl: provider.faultDetailsData!.thumbnail,
+                    provider.trainingFaultDetails.videoUrl!),
+                defaultImageUrl: provider.trainingFaultDetails.thumbnail!,
                 canDisplayToFullScreen: false,
-                videoUuid: provider.faultDetailsData!.uuid,
+                videoUuid: provider.trainingFaultDetails.uuid!,
               ),
               const SizedBox(
                 height: 24,
@@ -92,7 +91,7 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        provider.faultDetailsData!.subTitle,
+                        provider.trainingFaultDetails.subTitle!,
                         style: textTheme.displayLarge!.copyWith(
                           fontWeight: FontWeight.bold,
                           color: ColorsPallete.blue80,
@@ -102,7 +101,7 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
                     Align(
                       alignment: Alignment.centerLeft,
                       child: Text(
-                        provider.faultDetailsData!.description,
+                        provider.trainingFaultDetails.description!,
                         style: textTheme.displayMedium,
                       ),
                     ),
@@ -115,34 +114,34 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
               Flexible(
                 child: ListView.builder(
                   shrinkWrap: true,
-                  itemCount: provider.faultDetailsData!.solutions.length,
+                  itemCount: provider.trainingFaultDetails.solutions!.length,
                   itemBuilder: (context, index) {
                     return Column(
                       children: [
                         SizedBox(
                           height: MediaQuery.of(context).size.height / 4,
                           child: Details(
-                            videoUrl: provider.faultDetailsData!.videoUrl,
-                            thumbnail: provider.faultDetailsData!.thumbnail,
-                            uuid: provider.faultDetailsData!.uuid,
-                            subTitle: provider.faultDetailsData!.subTitle,
+                            videoUrl: provider.trainingFaultDetails.videoUrl!,
+                            thumbnail: provider.trainingFaultDetails.thumbnail!,
+                            uuid: provider.trainingFaultDetails.uuid!,
+                            subTitle: provider.trainingFaultDetails.subTitle!,
                             solutionsLength:
-                                provider.faultDetailsData!.solutions.length,
+                                provider.trainingFaultDetails.solutions!.length,
                             solutionTitle: provider
-                                .faultDetailsData!.solutions[index].title,
-                            solutionVideoUrl: provider
-                                .faultDetailsData!.solutions[index].videoUrl,
-                            solutionThumbnailUrl: provider
-                                .faultDetailsData!.solutions[index].thumbnail,
+                                .trainingFaultDetails.solutions![index].title,
+                            solutionVideoUrl: provider.trainingFaultDetails
+                                .solutions![index].videoUrl,
+                            solutionThumbnailUrl: provider.trainingFaultDetails
+                                .solutions![index].thumbnail,
                             solutionUuid: provider
-                                .faultDetailsData!.solutions[index].uuid,
+                                .trainingFaultDetails.solutions![index].uuid,
                             solutionDescriptionLength: provider
-                                .faultDetailsData!
-                                .solutions[index]
+                                .trainingFaultDetails
+                                .solutions![index]
                                 .description
                                 .length,
-                            solutionDescription: provider
-                                .faultDetailsData!.solutions[index].description,
+                            solutionDescription: provider.trainingFaultDetails
+                                .solutions![index].description,
                           ),
                         ),
                       ],

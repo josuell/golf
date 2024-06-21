@@ -70,7 +70,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
         }
       });
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(

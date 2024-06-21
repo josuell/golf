@@ -18,11 +18,13 @@ import 'package:provider/provider.dart';
 class VideosCategoriesScreen extends StatefulWidget {
   final CategoryType categoryType;
   final String appBarTitle;
+  final int? sectionID;
 
   const VideosCategoriesScreen({
     super.key,
     required this.appBarTitle,
     required this.categoryType,
+    this.sectionID,
   });
 
   @override
@@ -34,9 +36,16 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      Provider.of<VideosProvider>(context, listen: false).getCategories(
-        widget.categoryType,
-      );
+      VideosProvider videoProvider =
+          Provider.of<VideosProvider>(context, listen: false);
+      if (widget.categoryType != CategoryType.other) {
+        videoProvider.getVideoCategories(
+          category: widget.categoryType,
+          setGlobalList: true,
+        );
+      } else {
+        videoProvider.getCustomVideoCategories(sectionId: widget.sectionID!);
+      }
     });
   }
 
@@ -45,10 +54,10 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<VideosProvider>(
-      builder: (context, provider, child) {
+      builder: (context, videoProvider, child) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-          if (provider.hasError) {
-            provider.resetError();
+          if (videoProvider.hasError) {
+            videoProvider.resetError();
             showDialog(
               context: context,
               builder: (_) => MessageDialog(
@@ -59,14 +68,22 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                 secondaryButtonText: word.no,
                 autoCloseOnSencondButtonClicked: true,
                 primaryButtonAction: () {
-                  provider.getCategories(widget.categoryType);
+                  if (widget.categoryType != CategoryType.other) {
+                    videoProvider.getVideoCategories(
+                      category: widget.categoryType,
+                      setGlobalList: true,
+                    );
+                  } else {
+                    videoProvider.getCustomVideoCategories(
+                        sectionId: widget.sectionID!);
+                  }
                 },
               ),
             );
           }
         });
         return LoaderWrapper(
-          isLoading: provider.isLoading,
+          isLoading: videoProvider.isLoading,
           child: Scaffold(
             body: SafeArea(
               child: Column(
@@ -111,17 +128,27 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                           Expanded(
                             child: RefreshIndicator(
                               onRefresh: () async {
-                                provider.getCategories(widget.categoryType);
+                                if (widget.categoryType != CategoryType.other) {
+                                  videoProvider.getVideoCategories(
+                                    category: widget.categoryType,
+                                    setGlobalList: true,
+                                  );
+                                } else {
+                                  videoProvider.getCustomVideoCategories(
+                                    sectionId: widget.sectionID!,
+                                  );
+                                }
                               },
                               color: Colors.white,
                               backgroundColor: ColorsPallete.green60,
                               displacement: 0,
                               edgeOffset: 10,
                               child: ListView.builder(
-                                  itemCount: provider.globalCategoryList.length,
+                                  itemCount:
+                                      videoProvider.globalCategoryList.length,
                                   itemBuilder: ((context, index) {
                                     var element =
-                                        provider.globalCategoryList[index];
+                                        videoProvider.globalCategoryList[index];
                                     element
                                         .setCategoryType(widget.categoryType);
                                     return GestureDetector(
@@ -170,15 +197,15 @@ class _VideosCategoriesScreenState extends State<VideosCategoriesScreen> {
                                                     const SizedBox(
                                                       height: 10,
                                                     ),
-                                                    Text(
-                                                      "Pro golf",
-                                                      style: Theme.of(context)
-                                                          .textTheme
-                                                          .displayMedium!
-                                                          .copyWith(
-                                                            color: Colors.white,
-                                                          ),
-                                                    )
+                                                    // Text(
+                                                    //   element.,
+                                                    //   style: Theme.of(context)
+                                                    //       .textTheme
+                                                    //       .displayMedium!
+                                                    //       .copyWith(
+                                                    //         color: Colors.white,
+                                                    //       ),
+                                                    // )
                                                   ],
                                                 ),
                                               ),

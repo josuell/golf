@@ -16,7 +16,6 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/custom_section_provider.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
@@ -106,9 +105,6 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (context) => TrainingFaultProvider(),
-        ),
-        ChangeNotifierProvider(
-          create: (context) => CustomSectionProvider(),
         ),
         ChangeNotifierProvider(
           create: (context) => SubscriptionProvider(),

@@ -1,16 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/training/service/fault/training_fault_service.dart';
+import 'package:inside_golf_mobile/app/features/training/service/training_fault/training_fault_service.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_details.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
-import 'package:inside_golf_mobile/app/models/training/training_faults/training_faults_parameter_model.dart';
+import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_params_model.dart';
 
 class TrainingFaultProvider with ChangeNotifier {
-  bool onLoading = false;
+  bool isLoading = false;
   bool hasError = false;
   String errorMessage = "";
-  TrainingFaultParameterModel? foulGeneralParameter;
+  TrainingFaultParamsModel trainingFaultParams = TrainingFaultParamsModel(
+    sections: [],
+  );
+  List<TrainingFaultModel> trainingFaultList = [];
   final FaultService _service = FaultService();
-  TrainingFaultDetailsModel? faultDetailsData;
+  TrainingFaultDetailsModel trainingFaultDetails = TrainingFaultDetailsModel(
+    solutions: [],
+  );
 
   void resetError() {
     hasError = false;
@@ -18,7 +23,7 @@ class TrainingFaultProvider with ChangeNotifier {
   }
 
   changeLoading(bool onLoading) {
-    this.onLoading = onLoading;
+    isLoading = onLoading;
     notifyListeners();
   }
 
@@ -34,7 +39,8 @@ class TrainingFaultProvider with ChangeNotifier {
   Future<void> getTrainingFaults() async {
     try {
       changeLoading(true);
-      foulGeneralParameter = await _service.getTrainingFaults();
+      trainingFaultParams = await _service.getTrainingFaults();
+      print(trainingFaultDetails);
     } catch (error) {
       hasError = true;
     } finally {
@@ -42,12 +48,22 @@ class TrainingFaultProvider with ChangeNotifier {
     }
   }
 
+  void setTrainingFaultList() {
+    for (var section in trainingFaultParams.sections!) {
+      for (var fault in section.faults) {
+        if (!trainingFaultList.contains(fault)) {
+          trainingFaultList.add(fault);
+        }
+      }
+    }
+  }
+
   Future<void> getTrainingFaultDetails(
       {required TrainingFaultModel faultId}) async {
     try {
       changeLoading(true);
-      faultDetailsData =
-          await _service.getTrainingFaultDetails(faultId: faultId.id);
+      trainingFaultDetails =
+          await _service.getTrainingFaultDetails(faultId: faultId.id!);
     } catch (error) {
       setErrorValue(hasError: true);
       throw Exception(error);
