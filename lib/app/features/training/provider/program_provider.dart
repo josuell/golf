@@ -1,7 +1,6 @@
 import 'dart:io';
 import 'dart:math';
 
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_service.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
@@ -18,7 +17,6 @@ class ProgramProvider with ChangeNotifier {
   String errorMessage = "";
   List<ProgramModel> programs = [];
   Map<String, dynamic> stepPrograms = {};
-  final Dio _dio = Dio();
   final Random _random = Random();
   ProgramModel defaultProgram = ProgramModel(
     id: 0,
@@ -32,6 +30,8 @@ class ProgramProvider with ChangeNotifier {
 
   List<SubProgramModel> subPrograms = [];
   SubProgramDetails? subProgramDetails;
+
+  Map<int, String> temporaryFiles = {};
 
   void changeLoading(bool loading) {
     isLoading = loading;
@@ -123,22 +123,6 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<String?> _downloadPdfToCache(String url) async {
-    try {
-      changeLoading(true);
-      var cacheDir = await getTemporaryDirectory();
-
-      String savePath = await _getRandomPath(cacheDir.path);
-      await _dio.download(url, savePath);
-      return savePath;
-    } catch (e) {
-      hasError = true;
-      throw Exception(e);
-    } finally {
-      changeLoading(false);
-    }
-  }
-
   Future<String> _getRandomPath(String path) async {
     final random = _random.nextInt(10000000);
     var file = File("$path/$random");
@@ -149,7 +133,22 @@ class ProgramProvider with ChangeNotifier {
     return "$path/$random";
   }
 
-  Future<String?> trainingSheetPath(String url) {
-    return _downloadPdfToCache(url);
+  Future<String?> trainingSheetPath({required int stepPlanId}) async {
+    try {
+      changeLoading(true);
+      if (temporaryFiles.containsKey(stepPlanId)) {
+        return temporaryFiles[stepPlanId];
+      }
+      var cacheDir = await getTemporaryDirectory();
+      String savePath = await _getRandomPath(cacheDir.path);
+      await _service.getSheet(stepPlanId: stepPlanId, path: savePath);
+      temporaryFiles[stepPlanId] = savePath;
+      return savePath;
+    } catch (e) {
+      hasError = true;
+      throw Exception(e);
+    } finally {
+      changeLoading(false);
+    }
   }
 }

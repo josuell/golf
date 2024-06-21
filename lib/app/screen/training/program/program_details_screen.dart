@@ -113,7 +113,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       visible: programProvider
                                           .subProgramDetails!
                                           .video!
-                                          .videoUrl
+                                          .videoUrl!
                                           .isNotEmpty,
                                       child: Stack(
                                         alignment: Alignment.center,
@@ -123,14 +123,14 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             videoId: FormatStringUtils
                                                 .parseVimeoUrlToID(
                                               programProvider.subProgramDetails!
-                                                  .video!.videoUrl,
+                                                  .video!.videoUrl!,
                                             ),
                                             defaultImageUrl: programProvider
                                                 .subProgramDetails!
                                                 .video!
-                                                .thumbnail,
-                                            videoUuid: programProvider
-                                                .subProgramDetails!.video!.uuid,
+                                                .thumbnail!,
+                                            video: programProvider
+                                                .subProgramDetails!.video,
                                           ),
                                           Positioned(
                                             top: 0,
@@ -158,7 +158,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       visible: programProvider
                                           .subProgramDetails!
                                           .video!
-                                          .videoUrl
+                                          .videoUrl!
                                           .isEmpty,
                                       child: CustomAppBar(
                                         isWhite: false,

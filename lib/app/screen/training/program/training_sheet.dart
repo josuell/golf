@@ -9,7 +9,8 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class TrainingSheet extends StatefulWidget {
-  const TrainingSheet({super.key});
+  final int stepPlanId;
+  const TrainingSheet({super.key, required this.stepPlanId});
 
   @override
   State<TrainingSheet> createState() => _TrainingSheetState();
@@ -18,8 +19,6 @@ class TrainingSheet extends StatefulWidget {
 class _TrainingSheetState extends State<TrainingSheet> {
   bool onError = false;
   String? path;
-  final String defaultPdf =
-      "https://spin360.madiapps.com/uploads/pdf/stepPlan/test-pdf-pdf-1718349220";
 
   @override
   void initState() {
@@ -33,7 +32,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
   _getPath() {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     setState(() async {
-      path = await provider.trainingSheetPath(defaultPdf);
+      path = await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
     });
   }
 

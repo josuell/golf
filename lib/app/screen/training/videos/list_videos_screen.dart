@@ -5,8 +5,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
-import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -161,7 +161,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                             defaultImageUrl: video.thumbnail!,
                                             canDisplayToFullScreen: true,
                                             isLocked: false,
-                                            videoUuid: video.uuid!,
+                                            video: video,
                                           ),
                                         ),
                                       ),

@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/app/models/training/videos/video_model.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 
 class VideoCategoryModel {
   final int id;

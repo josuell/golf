@@ -151,7 +151,6 @@ class Details extends StatelessWidget {
                         videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
                         defaultImageUrl: thumbnail,
                         canDisplayToFullScreen: true,
-                        videoUuid: uuid,
                       ),
                     )),
               ),

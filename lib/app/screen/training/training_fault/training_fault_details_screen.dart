@@ -79,7 +79,6 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
                     provider.trainingFaultDetails.videoUrl!),
                 defaultImageUrl: provider.trainingFaultDetails.thumbnail!,
                 canDisplayToFullScreen: false,
-                videoUuid: provider.trainingFaultDetails.uuid!,
               ),
               const SizedBox(
                 height: 24,

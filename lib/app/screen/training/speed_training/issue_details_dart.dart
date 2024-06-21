@@ -94,7 +94,6 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                             defaultImageUrl:
                                 widget.issue.details?.thumbnail ?? "",
                             canDisplayToFullScreen: false,
-                            videoUuid: widget.issue.details?.uuid ?? "",
                           ),
                           Padding(
                             padding: const EdgeInsets.all(16),
@@ -176,7 +175,6 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                             solution.videoUrl),
                         defaultImageUrl: solution.thumbnail,
                         canDisplayToFullScreen: true,
-                        videoUuid: solution.uuid,
                       ),
                     )),
               ),

@@ -123,7 +123,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                             ),
                             defaultImageUrl:
                                 provider.trainingFaultParams.thumbnail ?? "",
-                            videoUuid: "",
                           ),
                           const SizedBox(
                             height: 24,
