@@ -38,7 +38,7 @@ class ProgramPlanModel {
   int planDuration() {
     int sum = 0;
     for (var stepPlan in stepPlanList) {
-      sum += stepPlan.video.duration;
+      sum += stepPlan.video.duration!;
     }
     return sum;
   }
