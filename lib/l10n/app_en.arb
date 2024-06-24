@@ -857,5 +857,9 @@
     "noData":"Aucune donnée disponible pour le moment",
     "@noData":{
         "description":"Aucune donnée disponible pour le moment"
+    },
+    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
+    "@errorOnActivateProgram":{
+        "description":"Une erreur c'est produite lors de l'activation du programme"
     }
 }

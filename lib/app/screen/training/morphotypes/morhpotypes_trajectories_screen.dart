@@ -31,7 +31,6 @@ class _MorphotypesTrajectoriesScreenState
     extends State<MorphotypesTrajectoriesScreen> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchTrajectories();

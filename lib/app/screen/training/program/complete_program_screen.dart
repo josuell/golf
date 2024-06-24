@@ -102,8 +102,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            height: 177,
                             width: double.maxFinite,
+                            height: 200,
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
@@ -149,8 +149,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      color: ColorsPallete.blue),
+                                    borderRadius: BorderRadius.circular(16),
+                                    color: ColorsPallete.blue,
+                                  ),
                                   child: Column(
                                     children: [
                                       Row(
@@ -159,9 +160,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                         children: [
                                           Expanded(
                                             child: CoachContainer(
-                                              coaches: widget.subProgramDetails
-                                                      .coachs ??
-                                                  [],
+                                              coaches: widget
+                                                  .subProgramDetails.coachs!,
                                             ),
                                           ),
                                           verticalDivider(),
@@ -258,34 +258,33 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   ),
                                 ),
                                 const SizedBox(
-                                  height: 8,
+                                  height: 16,
                                 ),
-                                Builder(
-                                  builder: (context) {
+                                ListView.builder(
+                                  itemCount:
+                                      widget.subProgramDetails.plans.length,
+                                  shrinkWrap: true,
+                                  padding: EdgeInsets.zero,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
                                     if (widget
                                             .subProgramDetails.plans.isEmpty &&
                                         !programProvider.isLoading) {
                                       return const NoDataBloc();
                                     }
-                                    return Column(
-                                      children: List.generate(
-                                        widget.subProgramDetails.plans.length,
-                                        (index) {
-                                          return Container(
-                                            margin: const EdgeInsets.symmetric(
-                                                vertical: 8),
-                                            child: stepContainer(
-                                              textTheme: textTheme,
-                                              word: word,
-                                              plan: widget.subProgramDetails
-                                                  .plans[index],
-                                            ),
-                                          );
-                                        },
+                                    return Container(
+                                      margin: const EdgeInsets.symmetric(
+                                        vertical: 8,
+                                      ),
+                                      child: stepContainer(
+                                        textTheme: textTheme,
+                                        word: word,
+                                        plan: widget
+                                            .subProgramDetails.plans[index],
                                       ),
                                     );
                                   },
-                                )
+                                ),
                               ],
                             ),
                           )
@@ -294,45 +293,58 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     ),
                   ),
                 ),
-                ExpandedBottomBar(
-                  iconSize: 25,
-                  iconColor: ColorsPallete.blue70,
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomTextButton(
-                        text: word.buyFormation,
-                        onPressed: () => pushWithNavBar(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) {
-                              return PurchaseScreen(
-                                isOffer: false,
-                                offerModel: widget.subProgramDetails.offer!,
-                                imageUrl: widget.subProgramDetails.imageUrl,
-                              );
-                            },
+                Visibility(
+                  visible: !widget.subProgramDetails.isEnabled!,
+                  child: ExpandedBottomBar(
+                    iconSize: 25,
+                    iconColor: ColorsPallete.blue70,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomTextButton(
+                          text: word.buyFormation,
+                          onPressed: () => pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) {
+                                return PurchaseScreen(
+                                  isOffer: false,
+                                  offerModel: widget.subProgramDetails.offer!,
+                                  imageUrl: widget.subProgramDetails.imageUrl,
+                                  programUuid: widget.subProgramDetails.uuid!,
+                                );
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 16,
-                      ),
-                      CustomTextButton(
-                        text: word.toSubscribe,
-                        backgroundColor: ColorsPallete.blue80,
-                        onPressed: () {
-                          var provider = Provider.of<HelperProvider>(context,
-                              listen: false);
-                          var tabController = provider.persistentTabController;
-                          if (tabController != null) {
-                            tabController
-                                .jumpToTab(BottomTabbarConstants.profil);
-                            provider.jumpToTab(ProfilTabbarConstants.subscribe);
-                          }
-                        },
-                      )
-                    ],
+                        Column(
+                          children: [
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            CustomTextButton(
+                              text: word.toSubscribe,
+                              backgroundColor: ColorsPallete.blue80,
+                              onPressed: () {
+                                var provider = Provider.of<HelperProvider>(
+                                    context,
+                                    listen: false);
+                                var tabController =
+                                    provider.persistentTabController;
+                                if (tabController != null) {
+                                  tabController.jumpToTab(
+                                    BottomTabbarConstants.profil,
+                                  );
+                                  provider.jumpToTab(
+                                    ProfilTabbarConstants.subscribe,
+                                  );
+                                }
+                              },
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 )
               ],
@@ -351,45 +363,56 @@ class _CompleteProgramState extends State<CompleteProgram> {
     );
   }
 
-  Widget stepContainer(
-      {required TextTheme textTheme,
-      required AppLocalizations word,
-      required ProgramPlanModel plan}) {
+  Widget stepContainer({
+    required TextTheme textTheme,
+    required AppLocalizations word,
+    required ProgramPlanModel plan,
+  }) {
     return GestureDetector(
       onTap: () {
         pushScreenWithNavBar(
-            context, ProgramStepScreen(completeProgramNstep: plan));
+          context,
+          ProgramStepScreen(
+            completeProgramNstep: plan,
+            isEnabled: widget.subProgramDetails.isEnabled,
+          ),
+        );
       },
       child: SizedBox(
         height: 120,
-        width: double.maxFinite,
+        width: MediaQuery.of(context).size.width,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
               width: 104,
               height: 104,
-              child: Stack(children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: CustomCachedImage(
-                    imageUrl: plan.imageUrl,
-                    onErrorWidget: Image.asset(AppImageAssets.step),
-                  ),
-                ),
-                Positioned.fill(
-                    child: Visibility(
-                  visible: true,
-                  child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: ColorsPallete.blue80.withOpacity(.6)),
-                    child: Center(
-                      child: SvgPicture.asset(AppIconAssets.lockIcon2),
+              child: Stack(
+                children: [
+                  Positioned.fill(
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(8),
+                      child: CustomCachedImage(
+                        imageUrl: plan.imageUrl!,
+                        onErrorWidget: Image.asset(AppImageAssets.step),
+                      ),
                     ),
                   ),
-                ))
-              ]),
+                  Positioned.fill(
+                    child: Visibility(
+                      visible: !widget.subProgramDetails.isEnabled!,
+                      child: Container(
+                        decoration: BoxDecoration(
+                            borderRadius: BorderRadius.circular(8),
+                            color: ColorsPallete.blue80.withOpacity(.6)),
+                        child: Center(
+                          child: SvgPicture.asset(AppIconAssets.lockIcon2),
+                        ),
+                      ),
+                    ),
+                  )
+                ],
+              ),
             ),
             Expanded(
               child: Padding(

@@ -17,10 +17,12 @@ import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
   final ProgramPlanModel completeProgramNstep;
+  final bool? isEnabled;
 
   const ProgramStepScreen({
     super.key,
     required this.completeProgramNstep,
+    this.isEnabled = false,
   });
 
   @override
@@ -73,7 +75,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                       fit: StackFit.expand,
                       children: [
                         CustomCachedImage(
-                            imageUrl: widget.completeProgramNstep.imageUrl),
+                          imageUrl: widget.completeProgramNstep.imageUrl!,
+                        ),
                         Positioned.fill(
                           child: Center(
                             child: CustomAppBar(
@@ -198,8 +201,10 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               (index) => Container(
                                 margin: const EdgeInsets.symmetric(vertical: 8),
                                 child: StepPlanVideo(
-                                    stepPlan: widget.completeProgramNstep
-                                        .stepPlanList[index]),
+                                  stepPlan: widget
+                                      .completeProgramNstep.stepPlanList[index],
+                                  isEnabled: widget.isEnabled,
+                                ),
                               ),
                             ),
                           );

@@ -15,7 +15,12 @@ import 'package:provider/provider.dart';
 
 class StepPlanVideo extends StatefulWidget {
   final StepPlanModel stepPlan;
-  const StepPlanVideo({super.key, required this.stepPlan});
+  final bool? isEnabled;
+  const StepPlanVideo({
+    super.key,
+    required this.stepPlan,
+    this.isEnabled = false,
+  });
 
   @override
   State<StepPlanVideo> createState() => _StepPlanVideoState();
@@ -42,7 +47,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                   videoId: FormatStringUtils.parseVimeoUrlToID(
                     widget.stepPlan.video.videoUrl!,
                   ),
-                  isLocked: false,
+                  isLocked: widget.isEnabled,
                   canDisplayToFullScreen: true,
                   lockIconSize: 25,
                 ),

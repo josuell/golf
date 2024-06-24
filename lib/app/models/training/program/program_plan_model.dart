@@ -3,18 +3,20 @@ import 'package:inside_golf_mobile/app/models/training/program/step_plan_model.d
 
 class ProgramPlanModel {
   final int id;
+  final String? uuid;
   final String name;
   final List<String> improvements;
-  final String imageUrl;
+  final String? imageUrl;
   final String stepPlanDescription;
   final List<CoachModel>? coaches;
   final List<StepPlanModel> stepPlanList;
 
   ProgramPlanModel({
     required this.id,
+    this.uuid,
     required this.name,
     required this.improvements,
-    required this.imageUrl,
+    this.imageUrl,
     required this.stepPlanDescription,
     this.coaches,
     required this.stepPlanList,
@@ -23,10 +25,11 @@ class ProgramPlanModel {
   factory ProgramPlanModel.fromJson(Map<String, dynamic> json) {
     return ProgramPlanModel(
       id: json["id"],
+      uuid: json["uuid"] ?? "",
       name: json["name"],
       improvements: List<String>.from(json["improvements"] as List),
-      imageUrl: json["imageUrl"],
-      stepPlanDescription: json["stepPlanDescription"],
+      imageUrl: json["imageUrl"] ?? "",
+      stepPlanDescription: json["description"],
       coaches:
           (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
       stepPlanList: (json["stepPlans"] as List)

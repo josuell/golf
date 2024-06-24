@@ -119,11 +119,13 @@ class _SplashScreenState extends State<SplashScreen> {
                 dialogType: DialogType.error,
                 primaryButtonText: AppLocalizations.of(context)!.reload,
                 primaryButtonColor: ColorsPallete.blue80,
+                autoCloseOnPrimaryButtonClicked: false,
                 primaryButtonAction: () {
                   setState(() {
                     isLoading = true;
                   });
                   loadAsync();
+                  Navigator.of(context).pop();
                 },
                 secondaryButtonText: AppLocalizations.of(context)!.exit,
                 secondaryButtonAction: () {
@@ -140,7 +142,7 @@ class _SplashScreenState extends State<SplashScreen> {
         child: Stack(
           alignment: Alignment.center,
           children: [
-            Positioned(
+            const Positioned(
               child: SizedBox(
                 width: 147,
                 height: 147,

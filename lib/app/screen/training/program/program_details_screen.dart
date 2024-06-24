@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
@@ -135,7 +136,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           Positioned(
                                             top: 0,
                                             child: Container(
-                                              color: Colors.black,
                                               padding: const EdgeInsets.only(
                                                   top: 30),
                                               width: MediaQuery.of(context)
@@ -219,7 +219,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                       widget.subProgramTitle;
                                                   int id = widget.subProgramID;
                                                   String url =
-                                                      "https://spin360.madiapps.com/share?program_title=$title&&program_id=$id";
+                                                      "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
                                                   Uri uri = Uri.parse(url);
                                                   Share.shareUri(uri);
                                                 },
@@ -530,32 +530,42 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               );
                             },
                           ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          CustomTextButton(
-                            text: word.buyProgram,
-                            backgroundColor: ColorsPallete.blue80,
-                            onPressed: () {
-                              Provider.of<HelperProvider>(
-                                context,
-                                listen: false,
-                              ).resetRedirection();
-                              pushWithNavBar(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) {
-                                    return PurchaseScreen(
-                                      isOffer: false,
-                                      offerModel: programProvider
-                                          .subProgramDetails!.offer!,
-                                      imageUrl: programProvider
-                                          .subProgramDetails!.imageUrl!,
+                          Visibility(
+                            visible:
+                                !programProvider.subProgramDetails!.isEnabled!,
+                            child: Column(
+                              children: [
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                CustomTextButton(
+                                  text: word.buyProgram,
+                                  backgroundColor: ColorsPallete.blue80,
+                                  onPressed: () {
+                                    Provider.of<HelperProvider>(
+                                      context,
+                                      listen: false,
+                                    ).resetRedirection();
+                                    pushWithNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) {
+                                          return PurchaseScreen(
+                                            isOffer: false,
+                                            offerModel: programProvider
+                                                .subProgramDetails!.offer!,
+                                            imageUrl: programProvider
+                                                .subProgramDetails!.imageUrl!,
+                                            programUuid: programProvider
+                                                .subProgramDetails!.uuid!,
+                                          );
+                                        },
+                                      ),
                                     );
                                   },
                                 ),
-                              );
-                            },
+                              ],
+                            ),
                           ),
                         ],
                       ),

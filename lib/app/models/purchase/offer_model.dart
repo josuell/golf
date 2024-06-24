@@ -7,6 +7,7 @@ class OfferModel {
   final String description;
   final String? stripeProductId;
   final String? expireAt;
+  final String? customerID;
   final List<PriceModel>? prices;
 
   OfferModel({
@@ -17,6 +18,7 @@ class OfferModel {
     this.stripeProductId,
     this.expireAt,
     this.prices,
+    this.customerID,
   });
 
   factory OfferModel.fromJson(Map<String, dynamic> json) {
@@ -27,6 +29,7 @@ class OfferModel {
       description: json["description"],
       stripeProductId: json["stripeProductId"] ?? "",
       expireAt: json["expireAt"] ?? "",
+      customerID: json["customerId"] ?? "",
       prices:
           (json["prices"] as List).map((e) => PriceModel.fromJson(e)).toList(),
     );

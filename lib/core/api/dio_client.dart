@@ -89,21 +89,22 @@ class DioClient {
   }
 
   Future<void> refreshToken() async {
-    final response = await dio().then(
-      (method) => method.post(
-        refreshTokenEndPoint,
-        data: {'refresh_token': _refreshToken},
-      ),
-    );
+    try {
+      final response = await dio().then(
+        (method) => method.post(
+          refreshTokenEndPoint,
+          data: {'refresh_token': _refreshToken},
+        ),
+      );
 
-    if (response.statusCode == 200) {
       isRefreshing = false;
       String newToken = response.data['token'];
       String newRefreshToken = response.data['refresh_token'];
       await updateToken(newToken, newRefreshToken);
-    } else {
+    } catch (e) {
       _token = null;
       await deleteToken();
+      throw Exception();
     }
   }
 }
