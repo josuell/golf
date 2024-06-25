@@ -201,5 +201,14 @@
     "subscriptionPayFor":"Paiement pour {interval} mois de {price}",
     "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
     "noData":"Aucune donnée disponible pour le moment",
-    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme"
+    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
+    "select":"Sélectionner",
+    "addTraining":"Ajouter un entrainement",
+    "schedule":"Horaire",
+    "sector":"Secteur",
+    "theme":"Thème",
+    "time":"Temps",
+    "myTrainingPlan":"Mon plan d'entrainement",
+    "trainigPercent":"% de training",
+    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
 }

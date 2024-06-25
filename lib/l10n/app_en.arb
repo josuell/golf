@@ -861,5 +861,41 @@
     "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
     "@errorOnActivateProgram":{
         "description":"Une erreur c'est produite lors de l'activation du programme"
+    },
+    "select":"Sélectionner",
+    "@select":{
+        "description":"Sélectionner"
+    },
+    "addTraining":"Ajouter un entrainement",
+    "@addTraining":{
+        "description":"Ajouter un entrainement"
+    },
+    "schedule":"Horaire",
+    "@schedule":{
+        "description":"Horaire"
+    },
+    "sector":"Secteur",
+    "@sector":{
+        "description":"Secteur"
+    },
+    "theme":"Thème",
+    "@theme":{
+        "description":"theme"
+    },
+    "time":"Temps",
+    "@time":{
+        "description":"Temps"
+    },
+    "myTrainingPlan":"Mon plan d'entrainement",
+    "@myTrainingPlan":{
+        "description":"Mon plan d'entrainement"
+    },
+    "trainigPercent":"% de training",
+    "@trainigPercent":{
+        "description":"% de training"
+    },
+    "days":"Dimanche.Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi",
+    "@days":{
+        "description":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
     }
 }
