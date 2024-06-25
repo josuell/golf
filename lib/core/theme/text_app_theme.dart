@@ -30,15 +30,15 @@ class TextAppTheme {
       ),
       displayLarge: TextStyle(
         fontSize: 16,
-        color: Colors.black,
+        color: ColorsPallete.blue80,
       ),
       displayMedium: TextStyle(
         fontSize: 14,
-        color: Colors.black,
+        color: ColorsPallete.blue80,
       ),
       displaySmall: TextStyle(
         fontSize: 12,
-        color: Colors.black,
+        color: ColorsPallete.blue80,
       ),
     ),
   );

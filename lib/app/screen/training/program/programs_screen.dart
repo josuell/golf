@@ -113,15 +113,13 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                               const double spacing = 16;
                               final aspectRatio =
                                   ((width - spacing) / 2) / height;
-                              if (programProvider.programs.isEmpty &&
+                              if (programProvider.programsFromSearch.isEmpty &&
                                   !programProvider.isLoading) {
                                 return const NoDataBloc();
                               }
                               return GridView.builder(
-                                itemCount: programProvider
-                                        .programsFromSearch.isNotEmpty
-                                    ? programProvider.programsFromSearch.length
-                                    : programProvider.programs.length,
+                                itemCount:
+                                    programProvider.programsFromSearch.length,
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,

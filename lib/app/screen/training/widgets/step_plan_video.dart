@@ -47,7 +47,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                   videoId: FormatStringUtils.parseVimeoUrlToID(
                     widget.stepPlan.video.videoUrl!,
                   ),
-                  isLocked: widget.isEnabled,
+                  isLocked: !widget.isEnabled!,
                   canDisplayToFullScreen: true,
                   lockIconSize: 25,
                 ),
