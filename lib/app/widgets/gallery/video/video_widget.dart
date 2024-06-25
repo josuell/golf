@@ -23,6 +23,7 @@ class VideoWidget extends StatefulWidget {
   final double? height;
   final String defaultImageUrl;
   final VideoModel? video;
+  final bool? autoPlay;
 
   const VideoWidget({
     super.key,
@@ -35,6 +36,7 @@ class VideoWidget extends StatefulWidget {
     this.canDisplayToFullScreen = false,
     this.height,
     this.video,
+    this.autoPlay = false,
   });
 
   @override
@@ -107,7 +109,7 @@ class _VideoWidgetState extends State<VideoWidget> {
     }
   }
 
-  _defaultPodPlayer({bool autoPlay = false}) {
+  _defaultPodPlayer() {
     Map<String, String> headers = {
       "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
     };
@@ -117,7 +119,7 @@ class _VideoWidgetState extends State<VideoWidget> {
         httpHeaders: headers,
       ),
       podPlayerConfig: PodPlayerConfig(
-        autoPlay: autoPlay,
+        autoPlay: widget.autoPlay!,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
@@ -151,7 +153,10 @@ class _VideoWidgetState extends State<VideoWidget> {
         CustomCachedImage(
           imageUrl: widget.defaultImageUrl,
         ),
-        Visibility(visible: _isPlaying, child: _defaultPodPlayer()),
+        Visibility(
+          visible: _isPlaying,
+          child: _defaultPodPlayer(),
+        ),
         Positioned.fill(
             child: Visibility(
           visible: !_isPlaying,
