@@ -126,6 +126,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               programProvider.subProgramDetails!
                                                   .video!.videoUrl!,
                                             ),
+                                            autoPlay: true,
                                             defaultImageUrl: programProvider
                                                 .subProgramDetails!
                                                 .video!
