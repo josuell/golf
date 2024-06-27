@@ -14,6 +14,7 @@ class CoachContainer extends StatelessWidget {
       crossAxisCount: 2,
       shrinkWrap: true,
       padding: EdgeInsets.zero,
+      childAspectRatio: .5,
       children: List.generate(
         coaches.length,
         (index) => avatarWithBottomText(
