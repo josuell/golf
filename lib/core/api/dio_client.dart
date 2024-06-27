@@ -49,7 +49,7 @@ class DioClient {
       }
 
       options.baseUrl = ConstantValue.baseUrl;
-      options.headers['Content-Type'] = "application/merge-patch+json";
+      options.headers['Content-Type'] = "application/json";
 
       if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
         options.headers['Authorization'] = resetPasswordToken!.isNotEmpty
