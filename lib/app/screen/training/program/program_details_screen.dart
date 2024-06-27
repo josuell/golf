@@ -473,7 +473,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                   .imageUrl,
                                                             ),
                                                             Text(
-                                                              coach.fullname,
+                                                              coach.fullname!,
                                                               style: textTheme
                                                                   .displayMedium!
                                                                   .copyWith(
