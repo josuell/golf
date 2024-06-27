@@ -465,39 +465,18 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         );
                       }),
                     ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              SvgPicture.asset(
-                                AppIconAssets.browserIcon,
-                                height: 15,
-                                fit: BoxFit.cover,
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  "${FormatStringUtils.formatDuration(plan.planDuration())} min",
-                                  style: textTheme.displayMedium!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: GestureDetector(
+                    LayoutBuilder(builder: (context, constraints) {
+                      final width = constraints.maxWidth / 2;
+                      final fontSize = width / 10;
+                      return Row(
+                        crossAxisAlignment: CrossAxisAlignment.center,
+                        children: [
+                          Expanded(
                             child: Row(
                               children: [
                                 SvgPicture.asset(
-                                  AppIconAssets.starIcon2,
-                                  width: 12,
-                                  height: 12,
+                                  AppIconAssets.browserIcon,
+                                  height: 15,
                                   fit: BoxFit.cover,
                                 ),
                                 const SizedBox(
@@ -505,18 +484,46 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 ),
                                 Expanded(
                                   child: Text(
-                                    word.addToFavorites,
-                                    overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!
-                                        .copyWith(color: ColorsPallete.grey60),
+                                    "${FormatStringUtils.formatDuration(
+                                      plan.planDuration(),
+                                    )}",
+                                    style: textTheme.displayMedium!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      fontSize: fontSize,
+                                    ),
                                   ),
                                 )
                               ],
                             ),
                           ),
-                        )
-                      ],
-                    )
+                          Expanded(
+                            child: GestureDetector(
+                              child: Row(
+                                children: [
+                                  SvgPicture.asset(
+                                    AppIconAssets.starIcon2,
+                                    width: 12,
+                                    height: 12,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      word.addToFavorites,
+                                      overflow: TextOverflow.clip,
+                                      style: textTheme.displayMedium!.copyWith(
+                                          color: ColorsPallete.grey60),
+                                    ),
+                                  )
+                                ],
+                              ),
+                            ),
+                          )
+                        ],
+                      );
+                    })
                   ],
                 ),
               ),

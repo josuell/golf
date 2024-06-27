@@ -1,12 +1,11 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/default_pod_playler.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -24,6 +23,7 @@ class VideoWidget extends StatefulWidget {
   final String defaultImageUrl;
   final VideoModel? video;
   final bool? autoPlay;
+  final void Function(PodPlayerController controller)? onVideoInit;
 
   const VideoWidget({
     super.key,
@@ -37,6 +37,7 @@ class VideoWidget extends StatefulWidget {
     this.height,
     this.video,
     this.autoPlay = false,
+    this.onVideoInit,
   });
 
   @override
@@ -44,8 +45,6 @@ class VideoWidget extends StatefulWidget {
 }
 
 class _VideoWidgetState extends State<VideoWidget> {
-  final bool _isPlaying = false;
-  PodPlayerController? _controller;
   bool _isViewed = false;
   @override
   void initState() {
@@ -54,9 +53,6 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   @override
   void dispose() {
-    if (_controller != null) {
-      _controller!.dispose();
-    }
     super.dispose();
   }
 
@@ -64,9 +60,16 @@ class _VideoWidgetState extends State<VideoWidget> {
   Widget build(BuildContext context) {
     if (widget.isLocked!) {
       return isLocked();
-    } else if (widget.isLocked! == false &&
-        widget.canDisplayToFullScreen! == false) {
-      return _defaultPodPlayer();
+    } else if (!widget.isLocked! && !widget.canDisplayToFullScreen!) {
+      return DefaultPodPlayler(
+        videoId: widget.videoId,
+        defaultImageUrl: widget.defaultImageUrl,
+        controller: (controller) {
+          if (widget.onVideoInit != null) {
+            widget.onVideoInit!(controller);
+          }
+        },
+      );
     }
     return unlockedAndToFullScreen();
   }
@@ -109,71 +112,44 @@ class _VideoWidgetState extends State<VideoWidget> {
     }
   }
 
-  _defaultPodPlayer() {
-    Map<String, String> headers = {
-      "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
-    };
-    _controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        widget.videoId,
-        httpHeaders: headers,
-      ),
-      podPlayerConfig: PodPlayerConfig(
-        autoPlay: widget.autoPlay!,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
-      ),
-    )..initialise();
+  // _defaultPodPlayer() {
+  //   if (mounted) {
+  //     Map<String, String> headers = {
+  //       "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
+  //     };
+  //     _controller = PodPlayerController(
+  //       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+  //         widget.videoId,
+  //         httpHeaders: headers,
+  //       ),
+  //       podPlayerConfig: PodPlayerConfig(
+  //         autoPlay: widget.autoPlay!,
+  //         isLooping: true,
+  //         videoQualityPriority: [1080, 720, 480, 360],
+  //       ),
+  //     )..initialise();
 
-    _controller!.addListener(
-      () {
-        var duration = _controller!.currentVideoPosition.inSeconds;
-        if ((_controller!.totalVideoLength.inSeconds - duration) <= 6 &&
-            !_isViewed) {
-          _viewVideo();
-        }
-      },
-    );
-    return PodVideoPlayer(
-      controller: _controller!,
-      matchVideoAspectRatioToFrame: false,
-      matchFrameAspectRatioToVideo: false,
-      alwaysShowProgressBar: false,
-      videoThumbnail: DecorationImage(
-        fit: BoxFit.cover,
-        image: CachedNetworkImageProvider(widget.defaultImageUrl),
-      ),
-    );
-  }
-
-  unlocked() {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        CustomCachedImage(
-          imageUrl: widget.defaultImageUrl,
-        ),
-        Visibility(
-          visible: _isPlaying,
-          child: _defaultPodPlayer(),
-        ),
-        Positioned.fill(
-            child: Visibility(
-          visible: !_isPlaying,
-          child: Center(
-            child: IconButton(
-              icon: Icon(
-                FontAwesomeIcons.play,
-                color: Colors.white,
-                size: widget.playIconSize ?? 65,
-              ),
-              onPressed: () {},
-            ),
-          ),
-        ))
-      ],
-    );
-  }
+  //     _controller.addListener(
+  //       () {
+  //         var duration = _controller.currentVideoPosition.inSeconds;
+  //         if ((_controller.totalVideoLength.inSeconds - duration) <= 6 &&
+  //             !_isViewed) {
+  //           _viewVideo();
+  //         }
+  //       },
+  //     );
+  //   }
+  //   return PodVideoPlayer(
+  //     controller: _controller,
+  //     matchVideoAspectRatioToFrame: false,
+  //     matchFrameAspectRatioToVideo: false,
+  //     alwaysShowProgressBar: false,
+  //     videoThumbnail: DecorationImage(
+  //       fit: BoxFit.cover,
+  //       image: CachedNetworkImageProvider(widget.defaultImageUrl),
+  //     ),
+  //   );
+  // }
 
   unlockedAndToFullScreen() {
     return Stack(
@@ -183,19 +159,16 @@ class _VideoWidgetState extends State<VideoWidget> {
           imageUrl: widget.defaultImageUrl,
         ),
         Positioned.fill(
-            child: Visibility(
-          visible: !_isPlaying,
-          child: Center(
-            child: IconButton(
-              icon: Icon(
-                FontAwesomeIcons.play,
-                color: Colors.white,
-                size: widget.playIconSize ?? 65,
-              ),
-              onPressed: () {
-                _displayVideo(context);
-              },
+            child: Center(
+          child: IconButton(
+            icon: Icon(
+              FontAwesomeIcons.play,
+              color: Colors.white,
+              size: widget.playIconSize ?? 65,
             ),
+            onPressed: () {
+              _displayVideo(context);
+            },
           ),
         ))
       ],
@@ -206,7 +179,8 @@ class _VideoWidgetState extends State<VideoWidget> {
     pushScreenWithoutNavBar(
       context,
       VideoPreview(
-        videoPreview: _defaultPodPlayer(),
+        videoId: widget.videoId,
+        defaultImageUrl: widget.defaultImageUrl,
       ),
     );
   }

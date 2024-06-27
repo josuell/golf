@@ -1,0 +1,79 @@
+import 'package:cached_network_image/cached_network_image.dart';
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:pod_player/pod_player.dart';
+
+class DefaultPodPlayler extends StatefulWidget {
+  final String videoId;
+  final void Function(int duration, int totalDuration)? durationChanged;
+  final String defaultImageUrl;
+  final void Function(PodPlayerController controller)? controller;
+  const DefaultPodPlayler({
+    super.key,
+    required this.videoId,
+    this.durationChanged,
+    required this.defaultImageUrl,
+    this.controller,
+  });
+
+  @override
+  State<DefaultPodPlayler> createState() => _DefaultPodPlaylerState();
+}
+
+class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
+  late PodPlayerController _controller;
+  @override
+  void initState() {
+    super.initState();
+    Map<String, String> headers = {
+      "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
+    };
+    _controller = PodPlayerController(
+      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+        widget.videoId,
+        httpHeaders: headers,
+      ),
+      podPlayerConfig: const PodPlayerConfig(
+        autoPlay: false,
+        isLooping: true,
+        videoQualityPriority: [1080, 720, 480, 360],
+      ),
+    )..initialise().then((value) {
+        widget.controller!(_controller);
+      });
+  }
+
+  void disposeController() {
+    _controller.removeListener(_durationChanged);
+    _controller.pause();
+    _controller.dispose();
+  }
+
+  @override
+  void dispose() {
+    super.dispose();
+  }
+
+  _durationChanged() {
+    if (widget.durationChanged != null) {
+      widget.durationChanged!(
+        _controller.currentVideoPosition.inSeconds,
+        _controller.totalVideoLength.inSeconds,
+      );
+    }
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return PodVideoPlayer(
+      controller: _controller,
+      matchVideoAspectRatioToFrame: false,
+      matchFrameAspectRatioToVideo: false,
+      alwaysShowProgressBar: false,
+      videoThumbnail: DecorationImage(
+        fit: BoxFit.cover,
+        image: CachedNetworkImageProvider(widget.defaultImageUrl),
+      ),
+    );
+  }
+}
