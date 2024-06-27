@@ -38,6 +38,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   void initState() {
     initVimeoHeadersAutorization();
     super.initState();
+    print("missing data: ${widget.completeProgramNstep.stepPlanList.length}");
   }
 
   String formatDuration(int milliseconds) {
@@ -191,7 +192,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         ),
                         Builder(builder: (context) {
                           if (widget
-                                  .completeProgramNstep.stepPlanList.isEmpty ||
+                                  .completeProgramNstep.stepPlanList.isEmpty &&
                               !provider.isLoading) {
                             return const NoDataBloc();
                           }
