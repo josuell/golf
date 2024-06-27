@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 class ProgramService {
   final DioClient _api = DioClient();
+  Dio api = Dio();
 
   Future<List<ProgramModel>> getAllPrograms() async {
     try {
@@ -75,5 +76,22 @@ class ProgramService {
   Future<void> getSheet({required int stepPlanId, required String path}) async {
     return _api.dio().then((value) => value.download(
         ProgramEndPoint.formSheet(stepPlanId: stepPlanId), path));
+  }
+
+  Future<dynamic> makeVideoAcquired(
+      {required String videoUuId, required Map<String, dynamic> params}) async {
+    Response res = await api.patch(
+      ProgramEndPoint.acquiredStep(videoUuId: videoUuId),
+      data: params,
+      options: Options(contentType: 'application/merge-patch+json'),
+    );
+    // Response res = await _api.dio().then((value) => value.patch(
+    //       ProgramEndPoint.acquiredStep(videoUuId: videoUuId),
+    //       data: params,
+    // options: Options(
+    //   contentType : 'application/merge-patch+json'
+    // ),
+    //     ));
+    return res.data;
   }
 }

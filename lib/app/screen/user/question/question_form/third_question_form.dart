@@ -52,7 +52,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         ),
       )..initialise();
     }
-    trainingTimeHome.add(AppLocalizations.of(context)!.noTraining);
+    trainingTimeHome.add("0 min");
     trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
     print(trainingTimeHome.length);
     super.initState();

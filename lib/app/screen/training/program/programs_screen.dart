@@ -113,10 +113,12 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                               const double spacing = 16;
                               final aspectRatio =
                                   ((width - spacing) / 2) / height;
+
                               if (programProvider.programsFromSearch.isEmpty &&
                                   !programProvider.isLoading) {
                                 return const NoDataBloc();
                               }
+
                               return GridView.builder(
                                 itemCount:
                                     programProvider.programsFromSearch.length,

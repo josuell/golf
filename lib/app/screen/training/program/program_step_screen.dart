@@ -38,6 +38,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   void initState() {
     initVimeoHeadersAutorization();
     super.initState();
+    print("missing data: ${widget.completeProgramNstep.stepPlanList.length}");
   }
 
   String formatDuration(int milliseconds) {
