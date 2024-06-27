@@ -127,7 +127,7 @@ class _BigGalleryState extends State<BigGallery> {
                                 })
                               : [
                                   Text(
-                                    "·\t\t Aucune description",
+                                    "·\t\t ${word.noDescription}",
                                     style: textTheme.displayMedium!.copyWith(
                                       color: ColorsPallete.white,
                                       fontWeight: FontWeight.bold,
@@ -166,6 +166,7 @@ class _BigGalleryState extends State<BigGallery> {
                         Expanded(
                           child: CustomTextButton(
                             text: word.explore,
+                            isUpperCase: false,
                             onPressed: () {
                               if (widget.onExplore != null) {
                                 widget.onExplore!();
@@ -180,6 +181,7 @@ class _BigGalleryState extends State<BigGallery> {
                         ),
                         Expanded(
                           child: IconTextButton(
+                            isUpperCase: false,
                             icon: Image.asset(
                               widget.showInfo!
                                   ? AppIconAssets.eyeSlashIcon

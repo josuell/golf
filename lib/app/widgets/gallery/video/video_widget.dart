@@ -58,7 +58,7 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isLocked! == true) {
+    if (widget.isLocked!) {
       return isLocked();
     } else if (!widget.isLocked! && !widget.canDisplayToFullScreen!) {
       return DefaultPodPlayler(

@@ -45,7 +45,7 @@
     "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement! ",
     "iExplore": "Je découvre",
     "explore": "Découvrir",
-    "infos": "Info",
+    "infos": "Infos",
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "passwordNotMatch": "Les mots de passe ne correspondent pas",
     "passwordMatch": "Les mots de passe correspondent",
@@ -201,5 +201,6 @@
     "subscriptionPayFor":"Paiement pour {interval} mois de {price}",
     "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
     "noData":"Aucune donnée disponible pour le moment",
-    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme"
+    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
+    "noDescription":"Aucune description"
 }

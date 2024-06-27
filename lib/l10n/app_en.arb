@@ -181,9 +181,9 @@
     "@explore": {
         "description": "Découvrir"
     },
-    "infos": "Info",
+    "infos": "Infos",
     "@infos": {
-        "description": "Info"
+        "description": "Infos"
     },
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "@passwordEmailSended": {
@@ -861,5 +861,9 @@
     "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
     "@errorOnActivateProgram":{
         "description":"Une erreur c'est produite lors de l'activation du programme"
+    },
+    "noDescription":"Aucune description",
+    "@noDescription":{
+        "description":"Aucune description"
     }
 }

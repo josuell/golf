@@ -79,6 +79,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         trainingFaultProvider.getTrainingFaults(),
         videosProvider.getVideoCategories(category: CategoryType.pro),
         videosProvider.getVideoCategories(category: CategoryType.free),
+        videosProvider.getTop10(),
         videosProvider.getCustomSectionList(),
       ]).then((value) => print("Request done"));
     } catch (e) {
@@ -133,7 +134,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           );
         });
       } else {
-        // showQuestionDialog(questionProvider, word);
+        showQuestionDialog(questionProvider, word);
       }
       return LoaderWrapper(
         isLoading: questionProvider.isLoading,
