@@ -47,6 +47,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchPlan(refetchOnNull: true);
     });
+
+
   }
 
   fetchPlan({bool refetchOnNull = false}) async {

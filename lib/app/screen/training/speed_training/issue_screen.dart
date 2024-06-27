@@ -75,7 +75,7 @@ class _IssueScreenState extends State<IssueScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 100),
                 child: Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(16),
                   child: SingleChildScrollView(
                     child: RefreshIndicator(
                       onRefresh: () async {
@@ -130,7 +130,7 @@ class _IssueScreenState extends State<IssueScreen> {
                                         child: Center(
                                           child: Text(
                                             issue.title,
-                                            style: textTheme.displayMedium!
+                                            style: textTheme.titleSmall!
                                                 .copyWith(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,

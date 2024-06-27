@@ -95,4 +95,16 @@ class ProgramService {
     return _api.dio().then((value) => value.download(
         ProgramEndPoint.formSheet(stepPlanId: stepPlanId), path));
   }
+
+  Future<dynamic> makeVideoAcquired(
+      {required String videoUuId, required Map<String, dynamic> params}) async {
+    Response res = await _api.dio().then((value) => value.patch(
+          ProgramEndPoint.acquiredStep(videoUuId: videoUuId),
+          data: params,
+          // options: Options(
+          //   contentType : 'application/merge-patch+json'
+          // ),
+        ));
+    return res.data;
+  }
 }

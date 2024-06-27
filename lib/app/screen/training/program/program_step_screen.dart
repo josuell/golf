@@ -37,6 +37,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   @override
   void initState() {
     super.initState();
+    print("missing data: ${widget.completeProgramNstep.stepPlanList.length}");
   }
 
   @override
