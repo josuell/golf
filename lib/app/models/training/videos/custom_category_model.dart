@@ -1,13 +1,14 @@
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 
-class VideoCategoryModel {
+class CustomCategoryModel {
   final int id;
   final String title;
   final String imageUrl;
   CategoryType? categoryType;
   List<VideoModel> videos = [];
 
-  VideoCategoryModel({
+  CustomCategoryModel({
     required this.id,
     required this.title,
     this.categoryType,
@@ -18,15 +19,12 @@ class VideoCategoryModel {
     this.categoryType = categoryType;
   }
 
-  factory VideoCategoryModel.fromJson(Map<String, dynamic> json,
-      {CategoryType? categoryType}) {
-    return VideoCategoryModel(
+  factory CustomCategoryModel.fromJson(Map<String, dynamic> json) {
+    return CustomCategoryModel(
       id: json["id"] ?? 0,
       title: json["title"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
-      categoryType: categoryType ?? CategoryType.other,
+      categoryType: CategoryType.custom,
     );
   }
 }
-
-enum CategoryType { free, pro, top, other }

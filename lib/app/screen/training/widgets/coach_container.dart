@@ -17,8 +17,8 @@ class CoachContainer extends StatelessWidget {
       children: List.generate(
         coaches.length,
         (index) => avatarWithBottomText(
-          imageUrl: coaches[index].imageUrl,
-          name: coaches[index].fullname,
+          imageUrl: coaches[index].imageUrl!,
+          name: coaches[index].fullname!,
           textTheme: textTheme,
         ),
       ),

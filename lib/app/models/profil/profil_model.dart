@@ -17,18 +17,19 @@ class ProfilModel {
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
-        email: json["email"],
-        firstname: json["firstname"],
-        lastname: json["lastname"],
-        uuid: json["uuid"],
-        phone: json["phone"] ?? "",
-        imageUrl: json["imageUrl"] ?? "",
-        age: json["age"] ?? 0,
-        country: json["countryCode"] ?? "",
-        city: json["city"] ?? "",
-        subscription: json["subscription"] ?? "",
-        createdAt: json["createdAt"],
-        userParameters: json["userParameters"] ?? {"hcp": 1});
+      email: json["email"],
+      firstname: json["firstname"],
+      lastname: json["lastname"],
+      uuid: json["uuid"],
+      phone: json["phone"] ?? "",
+      imageUrl: json["imageUrl"] ?? "",
+      age: json["age"] ?? 0,
+      country: json["countryCode"] ?? "",
+      city: json["city"] ?? "",
+      subscription: json["subscription"] ?? "",
+      createdAt: json["createdAt"],
+      userParameters: json["userParameters"] ?? {"hcp": 1},
+    );
   }
 
   ProfilModel({
