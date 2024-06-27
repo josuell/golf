@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
