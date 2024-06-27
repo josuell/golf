@@ -34,7 +34,7 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
         httpHeaders: headers,
       ),
       podPlayerConfig: const PodPlayerConfig(
-        autoPlay: false,
+        autoPlay: true,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
@@ -51,6 +51,7 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
 
   @override
   void dispose() {
+    disposeController();
     super.dispose();
   }
 

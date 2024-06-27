@@ -38,6 +38,7 @@ class ProgramDetailsScreen extends StatefulWidget {
 }
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
+  bool isPushed = false;
   late PodPlayerController _controller;
   @override
   void initState() {
@@ -143,6 +144,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .subProgramDetails!.video,
                                             onVideoInit: (controller) {
                                               _controller = controller;
+                                              if (isPushed) {
+                                                _controller.pause();
+                                              }
                                             },
                                           ),
                                           Positioned(
@@ -525,6 +529,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           CustomTextButton(
                             text: word.viewFullProgram,
                             onPressed: () {
+                              setState(() {
+                                isPushed = true;
+                              });
                               Provider.of<HelperProvider>(context,
                                       listen: false)
                                   .resetRedirection();

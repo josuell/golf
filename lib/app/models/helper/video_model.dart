@@ -4,6 +4,7 @@ class VideoModel {
   final String? thumbnail;
   final String uuid;
   final int? duration;
+  bool isPlaying = false;
   bool? isViewed;
 
   VideoModel({

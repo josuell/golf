@@ -42,12 +42,8 @@ class VideoWidget extends StatefulWidget {
   State<VideoWidget> createState() => _VideoWidgetState();
 }
 
-class _VideoWidgetState extends State<VideoWidget> {
-  @override
-  void initState() {
-    super.initState();
-  }
-
+class _VideoWidgetState extends State<VideoWidget>
+    with AutomaticKeepAliveClientMixin {
   @override
   void dispose() {
     super.dispose();
@@ -55,6 +51,7 @@ class _VideoWidgetState extends State<VideoWidget> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     if (widget.isLocked!) {
       return isLocked();
     } else if (!widget.isLocked! && !widget.canDisplayToFullScreen!) {
@@ -98,45 +95,6 @@ class _VideoWidgetState extends State<VideoWidget> {
     );
   }
 
-  // _defaultPodPlayer() {
-  //   if (mounted) {
-  //     Map<String, String> headers = {
-  //       "Authorization": 'Bearer ${ConstantValue.vimeoCredential}'
-  //     };
-  //     _controller = PodPlayerController(
-  //       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-  //         widget.videoId,
-  //         httpHeaders: headers,
-  //       ),
-  //       podPlayerConfig: PodPlayerConfig(
-  //         autoPlay: widget.autoPlay!,
-  //         isLooping: true,
-  //         videoQualityPriority: [1080, 720, 480, 360],
-  //       ),
-  //     )..initialise();
-
-  //     _controller.addListener(
-  //       () {
-  //         var duration = _controller.currentVideoPosition.inSeconds;
-  //         if ((_controller.totalVideoLength.inSeconds - duration) <= 6 &&
-  //             !_isViewed) {
-  //           _viewVideo();
-  //         }
-  //       },
-  //     );
-  //   }
-  //   return PodVideoPlayer(
-  //     controller: _controller,
-  //     matchVideoAspectRatioToFrame: false,
-  //     matchFrameAspectRatioToVideo: false,
-  //     alwaysShowProgressBar: false,
-  //     videoThumbnail: DecorationImage(
-  //       fit: BoxFit.cover,
-  //       image: CachedNetworkImageProvider(widget.defaultImageUrl),
-  //     ),
-  //   );
-  // }
-
   unlockedAndToFullScreen() {
     return Stack(
       fit: StackFit.expand,
@@ -171,4 +129,7 @@ class _VideoWidgetState extends State<VideoWidget> {
       ),
     );
   }
+
+  @override
+  bool get wantKeepAlive => true;
 }

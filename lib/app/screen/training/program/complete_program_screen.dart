@@ -47,8 +47,6 @@ class _CompleteProgramState extends State<CompleteProgram> {
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchPlan(refetchOnNull: true);
     });
-
-
   }
 
   fetchPlan({bool refetchOnNull = false}) async {
@@ -387,8 +385,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              width: 104,
-              height: 104,
+              width: 120,
+              height: 120,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -465,18 +463,41 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         );
                       }),
                     ),
-                    LayoutBuilder(builder: (context, constraints) {
-                      final width = constraints.maxWidth / 2;
-                      final fontSize = width / 10;
-                      return Row(
-                        crossAxisAlignment: CrossAxisAlignment.center,
-                        children: [
-                          Expanded(
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.center,
+                      children: [
+                        Expanded(
+                          child: Row(
+                            children: [
+                              SvgPicture.asset(
+                                AppIconAssets.browserIcon,
+                                height: 15,
+                                fit: BoxFit.cover,
+                              ),
+                              const SizedBox(
+                                width: 8,
+                              ),
+                              Expanded(
+                                child: Text(
+                                  "${FormatStringUtils.formatDuration(
+                                    plan.planDuration(),
+                                  )}",
+                                  style: textTheme.displayMedium!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                        Expanded(
+                          child: GestureDetector(
                             child: Row(
                               children: [
                                 SvgPicture.asset(
-                                  AppIconAssets.browserIcon,
-                                  height: 15,
+                                  AppIconAssets.starIcon2,
+                                  width: 12,
+                                  height: 12,
                                   fit: BoxFit.cover,
                                 ),
                                 const SizedBox(
@@ -484,46 +505,19 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 ),
                                 Expanded(
                                   child: Text(
-                                    "${FormatStringUtils.formatDuration(
-                                      plan.planDuration(),
-                                    )}",
+                                    word.addToFavorites,
+                                    overflow: TextOverflow.clip,
                                     style: textTheme.displayMedium!.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      fontSize: fontSize,
+                                      color: ColorsPallete.grey60,
                                     ),
                                   ),
                                 )
                               ],
                             ),
                           ),
-                          Expanded(
-                            child: GestureDetector(
-                              child: Row(
-                                children: [
-                                  SvgPicture.asset(
-                                    AppIconAssets.starIcon2,
-                                    width: 12,
-                                    height: 12,
-                                    fit: BoxFit.cover,
-                                  ),
-                                  const SizedBox(
-                                    width: 8,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      word.addToFavorites,
-                                      overflow: TextOverflow.clip,
-                                      style: textTheme.displayMedium!.copyWith(
-                                          color: ColorsPallete.grey60),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                          )
-                        ],
-                      );
-                    })
+                        )
+                      ],
+                    )
                   ],
                 ),
               ),
