@@ -172,13 +172,18 @@ class HelperProvider with ChangeNotifier {
   Future<void> viewedVideo({required VideoModel video}) async {
     try {
       await _service.viewVideo(
-        videoUuid: video.uuid!,
+        videoUuid: video.uuid,
       );
       video.isViewed = true;
       notifyListeners();
     } catch (error) {
       setError(false);
     }
+  }
+
+  void pauseVideo(VideoModel video) {
+    video.isPlaying = false;
+    notifyListeners();
   }
 
   jumpToTab(int index) {
