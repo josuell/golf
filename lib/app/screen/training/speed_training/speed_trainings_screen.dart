@@ -70,7 +70,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
               Padding(
                 padding: const EdgeInsets.only(bottom: 100),
                 child: Padding(
-                  padding: const EdgeInsets.all(8),
+                  padding: const EdgeInsets.all(16),
                   child: SingleChildScrollView(
                     child: RefreshIndicator(
                       onRefresh: () async {
@@ -129,7 +129,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                                         child: Center(
                                           child: Text(
                                             speedTraining.title,
-                                            style: textTheme.displayMedium!
+                                            style: textTheme.titleSmall!
                                                 .copyWith(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
