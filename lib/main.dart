@@ -222,22 +222,25 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      theme: TextAppTheme.appTheme,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        CountryLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('fr'),
-      ],
-      home: const SplashScreen(),
+    return PopScope(
+      canPop: false,
+      child: MaterialApp(
+        navigatorKey: navigatorKey,
+        debugShowCheckedModeBanner: false,
+        theme: TextAppTheme.appTheme,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          CountryLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('en'),
+          Locale('fr'),
+        ],
+        home: const SplashScreen(),
+      ),
     );
   }
 }

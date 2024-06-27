@@ -25,5 +25,5 @@ class ProgramEndPoint {
     return "/api/sub-step/$stepPlanId/fiche";
   }
 
-  static acquiredStep({required String videoUuId}) => "/api/video/completed/$videoUuId";
+  static acquiredStep({required String videoUuId}) => "http://54.37.227.218:5001/api/video/completed/$videoUuId";
 }
