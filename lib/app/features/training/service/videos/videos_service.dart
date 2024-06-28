@@ -11,14 +11,18 @@ class VideosService {
   final DioClient _api = DioClient();
 
   Future<List<VideoModel>> getTop10() async {
-    Response response = await _api.dio().then(
-          (value) => value.get(
-            VideosEndpoint.top10,
-          ),
-        );
-    return (response.data["hydra:member"] as List)
-        .map((json) => VideoModel.fromJson(json))
-        .toList();
+    try {
+      Response response = await _api.dio().then(
+            (value) => value.get(
+              VideosEndpoint.top10,
+            ),
+          );
+      return (response.data["hydra:member"] as List)
+          .map((json) => VideoModel.fromJson(json))
+          .toList();
+    } catch (e) {
+      throw Exception(e);
+    }
   }
 
   Future<List<FreeCategoryModel>> getFreeCategories() async {
@@ -52,12 +56,16 @@ class VideosService {
   }
 
   Future<List<CustomSectionModel>> getCustomSections() async {
-    Response response = await _api
-        .dio()
-        .then((value) => value.get(VideosEndpoint.customSectionList));
-    return (response.data["hydra:member"] as List)
-        .map((json) => CustomSectionModel.fromJson(json))
-        .toList();
+    try {
+      Response response = await _api
+          .dio()
+          .then((value) => value.get(VideosEndpoint.customSectionList));
+      return (response.data["hydra:member"] as List)
+          .map((json) => CustomSectionModel.fromJson(json))
+          .toList();
+    } catch (e) {
+      throw Exception(e);
+    }
   }
 
   Future<List<CustomCategoryModel>> getCustomCategories(int videoCateId) async {

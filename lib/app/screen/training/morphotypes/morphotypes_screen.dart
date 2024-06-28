@@ -26,14 +26,13 @@ class MorphotypesScreen extends StatefulWidget {
 class _MorphotypesScreenState extends State<MorphotypesScreen> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchMorphotypes();
     });
   }
 
-  fetchMorphotypes() async {
+  Future<void> fetchMorphotypes() async {
     var provider = Provider.of<MorphotypesProvider>(context, listen: false);
     await provider.getMorphotypes(category: widget.category);
   }

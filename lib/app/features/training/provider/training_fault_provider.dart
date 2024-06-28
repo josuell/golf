@@ -40,7 +40,7 @@ class TrainingFaultProvider with ChangeNotifier {
     try {
       changeLoading(true);
       trainingFaultParams = await _service.getTrainingFaults();
-      print(trainingFaultDetails);
+      setTrainingFaultList();
     } catch (error) {
       hasError = true;
     } finally {

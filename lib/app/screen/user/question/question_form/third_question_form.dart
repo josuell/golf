@@ -52,8 +52,12 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         ),
       )..initialise();
     }
-    trainingTimeHome.add("0 min");
-    trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
+    trainingTimeHome.addAll(
+      [...widget.trainingTimeValue.values],
+    );
+    widget.trainingTimeValue.remove(
+      widget.trainingTimeValue.keys.elementAt(32),
+    );
     print(trainingTimeHome.length);
     super.initState();
   }
@@ -157,6 +161,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                 trainingTimeHome.length, (index) => trainingTimeHome[index]),
             selectedValue:
                 trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
+            autoSelectLastIndex: true,
             onChange: (dropIndex, value) {
               userProvider.setTrainingTimeHomeResponse(dropIndex);
             },

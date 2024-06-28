@@ -45,19 +45,20 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
         if (provider.hasError) {
           provider.resetError();
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchSpeedTrainings(refetch: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchSpeedTrainings(refetch: true);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(
@@ -104,11 +105,12 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                               return GestureDetector(
                                 onTap: () {
                                   pushScreenWithNavBar(
-                                      context,
-                                      SubThemeScreen(
-                                        speedTraining:
-                                            provider.speedTrainings[index],
-                                      ));
+                                    context,
+                                    SubThemeScreen(
+                                      speedTraining:
+                                          provider.speedTrainings[index],
+                                    ),
+                                  );
                                 },
                                 child: SizedBox(
                                   height: 214,
@@ -129,8 +131,8 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                                         child: Center(
                                           child: Text(
                                             speedTraining.title,
-                                            style: textTheme.titleSmall!
-                                                .copyWith(
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
                                             ),

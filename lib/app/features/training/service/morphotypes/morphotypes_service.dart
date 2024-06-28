@@ -11,15 +11,19 @@ class MorphotypesService {
   final DioClient _api = DioClient();
 
   Future<List<MorphotypeCategoryModel>> getCategories() async {
-    Response response = await _api
-        .dio()
-        .then(
-          (value) => value.get(MorphotypesEndpoint.categories),
-        )
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    return (response.data["hydra:member"] as List<dynamic>)
-        .map((e) => MorphotypeCategoryModel.fromJson(e))
-        .toList();
+    try {
+      Response response = await _api
+          .dio()
+          .then(
+            (value) => value.get(MorphotypesEndpoint.categories),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return (response.data["hydra:member"] as List<dynamic>)
+          .map((e) => MorphotypeCategoryModel.fromJson(e))
+          .toList();
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<List<MorphotypeModel>> getMorphotypes(
@@ -61,13 +65,17 @@ class MorphotypesService {
   }
 
   Future<MorphotypeDetails> getDetails({required int trajectoryId}) async {
-    Response response = await _api
-        .dio()
-        .then(
-          (value) => value
-              .get(MorphotypesEndpoint.details(trajectoryId: trajectoryId)),
-        )
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    return MorphotypeDetails.fromJson(response.data);
+    try {
+      Response response = await _api
+          .dio()
+          .then(
+            (value) => value
+                .get(MorphotypesEndpoint.details(trajectoryId: trajectoryId)),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return MorphotypeDetails.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
   }
 }
