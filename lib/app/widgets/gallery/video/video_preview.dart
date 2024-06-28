@@ -29,7 +29,7 @@ class _VideoPreviewState extends State<VideoPreview> {
           videoId: widget.videoId,
           defaultImageUrl: widget.defaultImageUrl,
           durationChanged: (current, length) async {
-            if (current == length - 6) {
+            if (current == length - 6 && widget.video.isViewed != true) {
               await Provider.of<HelperProvider>(context, listen: false)
                   .viewedVideo(
                 video: widget.video,

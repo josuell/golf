@@ -58,8 +58,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(
-        builder: (context, programProvider, child) {
+    return Consumer2<ProgramProvider, HelperProvider>(
+        builder: (context, programProvider, libraryProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -447,8 +447,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   checkIfAllViewed
                                       ? Image.asset(
                                           AppIconAssets.checkIcon,
-                                          width: 8,
-                                          height: 8,
+                                          width: 12,
+                                          height: 12,
                                           fit: BoxFit.cover,
                                         )
                                       : const Icon(
