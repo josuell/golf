@@ -160,7 +160,7 @@ class ProgramProvider with ChangeNotifier {
   }
 
   Future<dynamic> makeVideoAcquired(
-       String videoUuId,  Map<String, dynamic> params) async {
+      String videoUuId, Map<String, dynamic> params) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(
