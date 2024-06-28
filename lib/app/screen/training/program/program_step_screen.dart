@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -11,6 +10,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
@@ -36,31 +36,14 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
 
   @override
   void initState() {
-    initVimeoHeadersAutorization();
     super.initState();
-  }
-
-  String formatDuration(int milliseconds) {
-    int totalMinutes = (milliseconds / 60000).round();
-    int totalHours = totalMinutes ~/ 60;
-    if (totalHours > 0) {
-      return '$totalHours h';
-    }
-    return "$totalMinutes min";
-  }
-
-  void initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
+    print("missing data: ${widget.completeProgramNstep.stepPlanList.length}");
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    String formattedDuration = formatDuration(
-      (widget.completeProgramNstep.planDuration()),
-    );
-
     return Consumer<ProgramProvider>(builder: (context, provider, child) {
       return Scaffold(
         body: Padding(
@@ -144,7 +127,10 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                     width: 8,
                                   ),
                                   Text(
-                                    formattedDuration,
+                                    FormatStringUtils.formatDuration(
+                                      widget.completeProgramNstep
+                                          .planDuration(),
+                                    ),
                                     style: textTheme.displayLarge!.copyWith(
                                       fontWeight: FontWeight.bold,
                                     ),
@@ -189,26 +175,26 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             ],
                           ),
                         ),
-                        Builder(builder: (context) {
-                          if (widget
-                                  .completeProgramNstep.stepPlanList.isEmpty ||
-                              !provider.isLoading) {
-                            return const NoDataBloc();
-                          }
-                          return Column(
-                            children: List.generate(
-                              widget.completeProgramNstep.stepPlanList.length,
-                              (index) => Container(
+                        ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount:
+                                widget.completeProgramNstep.stepPlanList.length,
+                            itemBuilder: (context, index) {
+                              if (widget.completeProgramNstep.stepPlanList
+                                      .isEmpty &&
+                                  !provider.isLoading) {
+                                return const NoDataBloc();
+                              }
+                              return Container(
                                 margin: const EdgeInsets.symmetric(vertical: 8),
                                 child: StepPlanVideo(
                                   stepPlan: widget
                                       .completeProgramNstep.stepPlanList[index],
                                   isEnabled: widget.isEnabled,
                                 ),
-                              ),
-                            ),
-                          );
-                        })
+                              );
+                            })
                       ],
                     ),
                   )

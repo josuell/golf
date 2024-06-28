@@ -385,8 +385,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
             SizedBox(
-              width: 104,
-              height: 104,
+              width: 120,
+              height: 120,
               child: Stack(
                 children: [
                   Positioned.fill(
@@ -479,7 +479,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               ),
                               Expanded(
                                 child: Text(
-                                  "${FormatStringUtils.formatDuration(plan.planDuration())} min",
+                                  "${FormatStringUtils.formatDuration(
+                                    plan.planDuration(),
+                                  )}",
                                   style: textTheme.displayMedium!.copyWith(
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -505,8 +507,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   child: Text(
                                     word.addToFavorites,
                                     overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!
-                                        .copyWith(color: ColorsPallete.grey60),
+                                    style: textTheme.displayMedium!.copyWith(
+                                      color: ColorsPallete.grey60,
+                                    ),
                                   ),
                                 )
                               ],

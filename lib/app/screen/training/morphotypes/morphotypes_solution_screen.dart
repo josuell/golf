@@ -96,6 +96,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                           videoId: widget.trajectory.details?.videoUrl ?? "",
                           defaultImageUrl:
                               widget.trajectory.details?.thumbnail ?? "",
+                          autoPlay: true,
                         ),
                         Container(
                           color: ColorsPallete.blue80,

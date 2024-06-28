@@ -32,9 +32,9 @@ class FormatStringUtils {
 
     if (hours != null) {
       final hoursFormat = hours.toString().padLeft(2, "0");
-      return "$hoursFormat:$minutesFormat:$secondsFormat";
+      return "$hoursFormat h:$minutesFormat mins:$secondsFormat";
     }
-    return "$minutesFormat:$secondsFormat";
+    return "$minutesFormat mins:$secondsFormat";
   }
 
   static String formatCurrencyToEuro(double amount) {

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -30,7 +29,7 @@ class ThirdQuestionForm extends StatefulWidget {
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   late final PodPlayerController _controller;
   final Map<String, String> headers = {};
-  List<String> trainingTimeHome = ["0 min"];
+  List<String> trainingTimeHome = [];
 
   Map<String, String> initVimeoHeadersAutorization() {
     headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
@@ -53,6 +52,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         ),
       )..initialise();
     }
+    trainingTimeHome.add("0 min");
     trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
     print(trainingTimeHome.length);
     super.initState();
@@ -82,8 +82,11 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               matchFrameAspectRatioToVideo: true,
             ),
           ],
-          const SizedBox(
-            height: 22,
+          Visibility(
+            visible: widget.videoID!.isNotEmpty,
+            child: const SizedBox(
+              height: 16,
+            ),
           ),
           Text(
             widget.question,

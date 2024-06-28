@@ -27,10 +27,19 @@ class StepPlanVideo extends StatefulWidget {
 }
 
 class _StepPlanVideoState extends State<StepPlanVideo> {
+  bool checkboxValue = false;
+
+  @override
+  void initState() {
+    print('isCompleted ${widget.stepPlan}');
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+
     return Consumer<HelperProvider>(builder: (context, provider, child) {
       return SizedBox(
         height: 104,
@@ -47,7 +56,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                   videoId: FormatStringUtils.parseVimeoUrlToID(
                     widget.stepPlan.video.videoUrl!,
                   ),
-                  isLocked: widget.isEnabled,
+                  isLocked: !widget.isEnabled!,
                   canDisplayToFullScreen: true,
                   lockIconSize: 25,
                 ),
@@ -70,23 +79,29 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                         Expanded(
                             child: Row(
                           children: [
-                            IgnorePointer(
-                              child: Row(
-                                children: [
-                                  SizedBox(
+                            Row(
+                              children: [
+                                IgnorePointer(
+                                  child: SizedBox(
                                     width: 30,
                                     child: Checkbox(
                                       value: widget.stepPlan.video.isViewed,
-                                      onChanged: (value) {},
+                                      onChanged: (bool? value) async {
+                                        // await Provider.of<ProgramProvider>(
+                                        //         context,
+                                        //         listen: false)
+                                        //     .patchVideoStep(widget.stepPlan
+                                        //         .video.uuid as StepVideoModel);
+                                      },
                                       activeColor: ColorsPallete.green60,
                                     ),
                                   ),
-                                  Text(
-                                    word.view,
-                                    style: textTheme.displaySmall,
-                                  ),
-                                ],
-                              ),
+                                ),
+                                Text(
+                                  word.view,
+                                  style: textTheme.displaySmall,
+                                ),
+                              ],
                             ),
                             const SizedBox(
                               width: 20,
@@ -101,8 +116,9 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                       await Provider.of<ProgramProvider>(
                                               context,
                                               listen: false)
-                                          .patchVideoStep(widget.stepPlan.video
-                                              .uuid as StepVideoModel);
+                                          .makeVideoAcquired(
+                                              widget.stepPlan.video.uuid,
+                                              {"isCompleted": true});
                                     },
                                     activeColor: ColorsPallete.green60,
                                   ),

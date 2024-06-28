@@ -95,6 +95,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                             defaultImageUrl:
                                 widget.issue.details?.thumbnail ?? "",
                             canDisplayToFullScreen: false,
+                            autoPlay: true,
                           ),
                           Padding(
                             padding: const EdgeInsets.all(16),

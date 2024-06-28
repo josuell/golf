@@ -84,7 +84,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                     displacement: 0,
                     edgeOffset: 10,
                     child: Padding(
-                      padding: const EdgeInsets.all(8),
+                      padding: const EdgeInsets.all(16),
                       child: Builder(builder: (context) {
                         final width = MediaQuery.of(context).size.width;
                         const height = 214;
@@ -136,7 +136,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                                         child: Center(
                                           child: Text(
                                             subTheme.title,
-                                            style: textTheme.displayMedium!
+                                            style: textTheme.titleSmall!
                                                 .copyWith(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
