@@ -8,6 +8,7 @@ class CustomTextButton extends StatelessWidget {
   final void Function() onPressed;
   final double? height;
   final TextStyle? textStyle;
+  final bool? isUpperCase;
 
   const CustomTextButton({
     super.key,
@@ -17,6 +18,7 @@ class CustomTextButton extends StatelessWidget {
     required this.onPressed,
     this.height = 48,
     this.textStyle,
+    this.isUpperCase = true,
   });
 
   @override
@@ -33,7 +35,7 @@ class CustomTextButton extends StatelessWidget {
           ),
         ),
         child: Text(
-          text.toUpperCase(),
+          isUpperCase! ? text.toUpperCase() : text,
           style:
               (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
             fontWeight: FontWeight.bold,

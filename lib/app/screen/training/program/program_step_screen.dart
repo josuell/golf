@@ -190,26 +190,26 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             ],
                           ),
                         ),
-                        Builder(builder: (context) {
-                          if (widget
-                                  .completeProgramNstep.stepPlanList.isEmpty &&
-                              !provider.isLoading) {
-                            return const NoDataBloc();
-                          }
-                          return Column(
-                            children: List.generate(
-                              widget.completeProgramNstep.stepPlanList.length,
-                              (index) => Container(
+                        ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount:
+                                widget.completeProgramNstep.stepPlanList.length,
+                            itemBuilder: (context, index) {
+                              if (widget.completeProgramNstep.stepPlanList
+                                      .isEmpty &&
+                                  !provider.isLoading) {
+                                return const NoDataBloc();
+                              }
+                              return Container(
                                 margin: const EdgeInsets.symmetric(vertical: 8),
                                 child: StepPlanVideo(
                                   stepPlan: widget
                                       .completeProgramNstep.stepPlanList[index],
                                   isEnabled: widget.isEnabled,
                                 ),
-                              ),
-                            ),
-                          );
-                        })
+                              );
+                            })
                       ],
                     ),
                   )

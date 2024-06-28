@@ -93,7 +93,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
         }
       });
       return PopScope(
-        canPop: false,
+        canPop: true,
         child: Scaffold(
           body: PersistentTabView(
             key: navigatorKey,

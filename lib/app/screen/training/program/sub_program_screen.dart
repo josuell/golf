@@ -127,15 +127,13 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             edgeOffset: 10,
                             child: Builder(builder: (context) {
                               if (!programProvider.isLoading &&
-                                  programProvider.subPrograms.isEmpty) {
+                                  programProvider
+                                      .subProgramsFromSearch.isEmpty) {
                                 return const NoDataBloc();
                               }
                               return ListView.builder(
                                   itemCount: programProvider
-                                          .subProgramsFromSearch.isNotEmpty
-                                      ? programProvider
-                                          .subProgramsFromSearch.length
-                                      : programProvider.subPrograms.length,
+                                      .subProgramsFromSearch.length,
                                   itemBuilder: ((context, index) {
                                     var subProgram = programProvider
                                             .subProgramsFromSearch.isNotEmpty
