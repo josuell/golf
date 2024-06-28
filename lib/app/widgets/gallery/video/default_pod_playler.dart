@@ -41,6 +41,8 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
     )..initialise().then((value) {
         widget.controller!(_controller);
       });
+
+    _controller.addListener(_durationChanged);
   }
 
   void disposeController() {

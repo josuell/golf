@@ -368,6 +368,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
     required AppLocalizations word,
     required ProgramPlanModel plan,
   }) {
+    final checkIfAllViewed =
+        plan.stepPlanList.where((plan) => plan.video.isViewed!).length ==
+            plan.stepPlanList.length;
     return GestureDetector(
       onTap: () {
         pushScreenWithNavBar(
@@ -441,11 +444,18 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               child: Row(
                                 crossAxisAlignment: CrossAxisAlignment.center,
                                 children: [
-                                  const Icon(
-                                    FontAwesomeIcons.circleCheck,
-                                    size: 8,
-                                    color: ColorsPallete.green60,
-                                  ),
+                                  checkIfAllViewed
+                                      ? Image.asset(
+                                          AppIconAssets.checkIcon,
+                                          width: 8,
+                                          height: 8,
+                                          fit: BoxFit.cover,
+                                        )
+                                      : const Icon(
+                                          FontAwesomeIcons.circleCheck,
+                                          size: 8,
+                                          color: ColorsPallete.grey60,
+                                        ),
                                   const SizedBox(
                                     width: 5,
                                   ),

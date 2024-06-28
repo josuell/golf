@@ -4,7 +4,6 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/training_sheet.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
@@ -31,7 +30,6 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
 
   @override
   void initState() {
-    print('isCompleted ${widget.stepPlan}');
     super.initState();
   }
 
@@ -86,13 +84,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                     width: 30,
                                     child: Checkbox(
                                       value: widget.stepPlan.video.isViewed,
-                                      onChanged: (bool? value) async {
-                                        // await Provider.of<ProgramProvider>(
-                                        //         context,
-                                        //         listen: false)
-                                        //     .patchVideoStep(widget.stepPlan
-                                        //         .video.uuid as StepVideoModel);
-                                      },
+                                      onChanged: (bool? value) async {},
                                       activeColor: ColorsPallete.green60,
                                     ),
                                   ),
