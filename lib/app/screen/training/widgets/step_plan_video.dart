@@ -38,7 +38,8 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Consumer<HelperProvider>(builder: (context, provider, child) {
+    return Consumer2<HelperProvider, ProgramProvider>(
+        builder: (context, provider, child, programProvider) {
       return SizedBox(
         height: 104,
         child: Row(
@@ -105,6 +106,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                   child: Checkbox(
                                     value: widget.stepPlan.video.isCompleted,
                                     onChanged: (value) async {
+                                      print("test");
                                       await Provider.of<ProgramProvider>(
                                               context,
                                               listen: false)
