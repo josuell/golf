@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -106,13 +107,14 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                   child: Checkbox(
                                     value: widget.stepPlan.video.isCompleted,
                                     onChanged: (value) async {
-                                      print("test");
+                                      widget.stepPlan.video.isCompleted =
+                                          !widget.stepPlan.video.isCompleted;
                                       await Provider.of<ProgramProvider>(
                                               context,
                                               listen: false)
-                                          .makeVideoAcquired(
-                                              widget.stepPlan.video.uuid,
-                                              {"isCompleted": true});
+                                          .changeVideAcquiredValue(
+                                        video: widget.stepPlan.video,
+                                      );
                                     },
                                     activeColor: ColorsPallete.green60,
                                   ),
@@ -185,11 +187,10 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                             child: IconTextButton(
                               backgroundColor: Colors.transparent,
                               foregroundColor: ColorsPallete.grey60,
-                              icon: Image.asset(
-                                AppIconAssets.calendarIcon,
-                                fit: BoxFit.cover,
-                                width: 12,
-                                height: 12,
+                              icon: const Icon(
+                                FontAwesomeIcons.plus,
+                                color: ColorsPallete.green60,
+                                size: 16,
                               ),
                               isUpperCase: false,
                               isExpanded: false,
@@ -208,11 +209,12 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                             width: 75,
                             backgroundColor: Colors.transparent,
                             foregroundColor: ColorsPallete.grey60,
+                            iconHeight: 12,
                             icon: SvgPicture.asset(
-                              AppIconAssets.starIcon,
+                              AppIconAssets.starIcon2,
                               fit: BoxFit.cover,
-                              width: 12,
-                              height: 12,
+                              width: 5,
+                              height: 5,
                             ),
                             isUpperCase: false,
                             isExpanded: false,

@@ -2,7 +2,7 @@ import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 
 class StepVideoModel extends VideoModel {
   final int id;
-  final bool isCompleted;
+  bool isCompleted;
 
   StepVideoModel({
     required this.id,

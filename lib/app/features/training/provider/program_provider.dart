@@ -65,8 +65,6 @@ class ProgramProvider with ChangeNotifier {
       programs = await _service.getAllPrograms();
       programsFromSearch.clear();
       programsFromSearch = programs;
-      programsFromSearch.clear();
-      programsFromSearch = programs;
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -79,8 +77,6 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(true);
       subPrograms = await _service.getSubProgram(programId: programModel.id);
       programModel.subPrograms = subPrograms;
-      subProgramsFromSearch.clear();
-      subProgramsFromSearch = subPrograms;
       subProgramsFromSearch.clear();
       subProgramsFromSearch = subPrograms;
     } catch (error) {
@@ -163,17 +159,13 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<dynamic> makeVideoAcquired(
-      String videoUuId, Map<String, dynamic> params) async {
+  Future<void> changeVideAcquiredValue({required StepVideoModel video}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(
-          videoUuId: videoUuId, params: params);
-      getAllPrograms();
-      return responseAcquiredVideo;
+          videoUuId: video.uuid, isAcquired: video.isCompleted);
     } catch (e) {
-      hasError = true;
-      throw Exception(e);
+      setErrorValue(hasError: true);
     } finally {
       changeLoading(false);
     }

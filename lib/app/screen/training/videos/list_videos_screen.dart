@@ -246,28 +246,12 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                 const SizedBox(
                                                   width: 8,
                                                 ),
-                                                RichText(
-                                                  text: TextSpan(
-                                                    text:
-                                                        "${FormatStringUtils.formatDuration(video.duration!)}",
-                                                    style: textTheme.titleSmall!
-                                                        .copyWith(
-                                                      fontSize: 14,
-                                                      fontWeight:
-                                                          FontWeight.w500,
-                                                    ),
-                                                    children: [
-                                                      TextSpan(
-                                                        text: "\tmin",
-                                                        style: textTheme
-                                                            .titleSmall!
-                                                            .copyWith(
-                                                          fontSize: 10,
-                                                          fontWeight:
-                                                              FontWeight.w500,
-                                                        ),
-                                                      )
-                                                    ],
+                                                Text(
+                                                  "${FormatStringUtils.formatDuration(video.duration!)}",
+                                                  style: textTheme.titleSmall!
+                                                      .copyWith(
+                                                    fontSize: 14,
+                                                    fontWeight: FontWeight.w500,
                                                   ),
                                                 )
                                               ],
@@ -318,7 +302,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isWidthExpanded: false,
                                               iconHeight: 16,
                                               icon: SvgPicture.asset(
-                                                AppIconAssets.starIcon,
+                                                AppIconAssets.starIcon2,
                                                 fit: BoxFit.cover,
                                               ),
                                               padding: EdgeInsets.zero,
