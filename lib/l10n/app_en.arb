@@ -865,5 +865,9 @@
     "noDescription":"Aucune description",
     "@noDescription":{
         "description":"Aucune description"
+    },
+    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
+    "@days":{
+        "description":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
     }
 }
