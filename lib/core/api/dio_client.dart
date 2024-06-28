@@ -107,20 +107,4 @@ class DioClient {
       throw Exception();
     }
   }
-
-  Future<Response> customPatch({
-    required String url,
-    required Map<String, dynamic> data,
-  }) async {
-    final dioClient = await dio();
-    return dioClient.patch(
-      url,
-      data: data,
-      options: Options(
-        headers: {
-          Headers.contentTypeHeader: 'application/merge-patch+json',
-        },
-      ),
-    );
-  }
 }
