@@ -12,7 +12,9 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   @override
   Widget build(BuildContext context) {
     return const Scaffold(
-      body: AddPlan()
+      body: Center(
+        child: AddPlan(),
+      )
     );
   }
 }
