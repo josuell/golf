@@ -16,6 +16,7 @@ class HelperProvider with ChangeNotifier {
   bool isLoading = false;
   bool isConnectedToInternet = true;
   PersistentTabController? persistentTabController;
+  bool hideBottomNavbar = false;
   GlobalKey<NavigatorState>? navigatorKey;
   Widget? screenRedirection;
   bool isRedirected = false;
@@ -28,6 +29,11 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+
+  void setBottomNavbarVisibility(bool hide) {
+    hideBottomNavbar = hide;
+    notifyListeners();
+  }
 
   void setPersistenNavbarConfig(
       {required PersistentTabController controller,

@@ -10,10 +10,11 @@ import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/free_category_model.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -137,11 +138,11 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  // CustomAppBar(
-                  //   title: widget.addPrefix!
-                  //       ? "${word.video} ${widget.title}"
-                  //       : widget.title,
-                  // ),
+                  CustomAppBar(
+                    title: widget.addPrefix!
+                        ? "${word.video} ${widget.title}"
+                        : widget.title,
+                  ),
                   IgnorePointer(
                     ignoring: videoProvider.isLoading,
                     child: Padding(
@@ -200,7 +201,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                           child: ClipRRect(
                                             borderRadius:
                                                 BorderRadius.circular(16),
-                                            child: VideoWidget(
+                                            child: VideoDetailsPreview(
                                               videoId: FormatStringUtils
                                                   .parseVimeoUrlToID(
                                                 video.videoUrl!,

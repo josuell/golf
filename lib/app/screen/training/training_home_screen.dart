@@ -537,11 +537,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                       speedTrainingProvider.speedTrainings[index].imageUrl,
                   title: speedTrainingProvider.speedTrainings[index].title,
                   onTap: () {
-                    pushScreen(
+                    pushWithNavBar(
                       context,
-                      screen: SubThemeScreen(
-                        speedTraining:
-                            speedTrainingProvider.speedTrainings[index],
+                      MaterialPageRoute(
+                        builder: (_) => SubThemeScreen(
+                          speedTraining:
+                              speedTrainingProvider.speedTrainings[index],
+                        ),
                       ),
                     );
                   },

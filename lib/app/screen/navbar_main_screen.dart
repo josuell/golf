@@ -100,6 +100,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             key: navigatorKey,
             navBarHeight: 70,
             controller: controller,
+            hideNavigationBar: helperProvider.hideBottomNavbar,
             onTabChanged: (value) {
               setState(() {
                 tabIndex = value;

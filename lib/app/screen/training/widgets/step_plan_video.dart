@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/models/training/program/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/training_sheet.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
@@ -50,7 +50,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
               height: 104,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: VideoWidget(
+                child: VideoDetailsPreview(
                   defaultImageUrl: widget.stepPlan.video.thumbnail!,
                   video: widget.stepPlan.video,
                   videoId: FormatStringUtils.parseVimeoUrlToID(

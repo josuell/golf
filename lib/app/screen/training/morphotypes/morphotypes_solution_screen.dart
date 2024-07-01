@@ -12,7 +12,7 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -94,7 +94,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                     edgeOffset: 10,
                     child: ListView(
                       children: [
-                        VideoWidget(
+                        VideoDetailsPreview(
                           videoId: FormatStringUtils.parseVimeoUrlToID(
                             widget.trajectory.details!.videoUrl!,
                           ),
