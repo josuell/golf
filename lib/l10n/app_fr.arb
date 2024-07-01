@@ -199,7 +199,7 @@
     "annualPayment":"Paiement annuelle",
     "monthlyPayment":"Paiement annuelle",
     "subscriptionPayFor":"Paiement pour {interval} mois de {price}",
-    "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
+    "formationPayFor":"Paiement pour la formation de {price}",
     "noData":"Aucune donnée disponible pour le moment",
     "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
     "noDescription":"Aucune description"
