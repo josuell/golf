@@ -159,17 +159,13 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<dynamic> makeVideoAcquired(
-       String videoUuId,  Map<String, dynamic> params) async {
+  Future<void> changeVideAcquiredValue({required StepVideoModel video}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(
-          videoUuId: videoUuId, params: params);
-      getAllPrograms();
-      return responseAcquiredVideo;
+          videoUuId: video.uuid, isAcquired: video.isCompleted);
     } catch (e) {
-      hasError = true;
-      throw Exception(e);
+      setErrorValue(hasError: true);
     } finally {
       changeLoading(false);
     }

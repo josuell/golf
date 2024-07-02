@@ -42,7 +42,6 @@ class _ProCategoriesScreenState extends State<ProCategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<CoachProvider>(
       builder: (context, coachProvider, _) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
@@ -99,13 +98,6 @@ class _ProCategoriesScreenState extends State<ProCategoriesScreen> {
                                 fit: BoxFit.contain,
                               ),
                             ),
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Text(
-                            widget.appBarTitle,
-                            style: textTheme.titleSmall!.copyWith(fontSize: 16),
                           ),
                           const SizedBox(
                             height: 10,

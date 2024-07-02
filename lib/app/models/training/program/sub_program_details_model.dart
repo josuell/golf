@@ -75,7 +75,7 @@ class SubProgramDetails {
   double percentCompleted() {
     double percent = 0;
     for (var plan in plans) {
-      percent = plan.stepCompletedInPercent();
+      percent += plan.stepCompletedInPercent();
     }
 
     return percent / (plans.isEmpty ? 1 : plans.length);

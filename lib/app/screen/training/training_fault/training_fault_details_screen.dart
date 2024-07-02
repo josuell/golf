@@ -4,12 +4,13 @@ import 'package:inside_golf_mobile/app/features/training/provider/training_fault
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/details.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FaultDetailsScreen extends StatefulWidget {
@@ -23,6 +24,7 @@ class FaultDetailsScreen extends StatefulWidget {
 
 class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
   bool onError = false;
+  PodPlayerController? _videoMainController;
 
   @override
   void initState() {
@@ -74,11 +76,14 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
               const SizedBox(
                 height: 24,
               ),
-              VideoWidget(
+              VideoDetailsPreview(
                 videoId: FormatStringUtils.parseVimeoUrlToID(
                     provider.trainingFaultDetails.videoUrl!),
                 defaultImageUrl: provider.trainingFaultDetails.thumbnail!,
                 canDisplayToFullScreen: false,
+                videoController: (controller) {
+                  _videoMainController = controller;
+                },
               ),
               const SizedBox(
                 height: 24,
@@ -110,43 +115,39 @@ class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
               const SizedBox(
                 height: 24,
               ),
-              Flexible(
-                child: ListView.builder(
-                  shrinkWrap: true,
-                  itemCount: provider.trainingFaultDetails.solutions!.length,
-                  itemBuilder: (context, index) {
-                    return Column(
-                      children: [
-                        SizedBox(
-                          height: MediaQuery.of(context).size.height / 4,
-                          child: Details(
-                            videoUrl: provider.trainingFaultDetails.videoUrl!,
-                            thumbnail: provider.trainingFaultDetails.thumbnail!,
-                            uuid: provider.trainingFaultDetails.uuid!,
-                            subTitle: provider.trainingFaultDetails.subTitle!,
-                            solutionsLength:
-                                provider.trainingFaultDetails.solutions!.length,
-                            solutionTitle: provider
-                                .trainingFaultDetails.solutions![index].title,
-                            solutionVideoUrl: provider.trainingFaultDetails
-                                .solutions![index].videoUrl,
-                            solutionThumbnailUrl: provider.trainingFaultDetails
-                                .solutions![index].thumbnail,
-                            solutionUuid: provider
-                                .trainingFaultDetails.solutions![index].uuid,
-                            solutionDescriptionLength: provider
-                                .trainingFaultDetails
-                                .solutions![index]
-                                .description
-                                .length,
-                            solutionDescription: provider.trainingFaultDetails
-                                .solutions![index].description,
-                          ),
-                        ),
-                      ],
-                    );
-                  },
-                ),
+              ListView.builder(
+                shrinkWrap: true,
+                itemCount: provider.trainingFaultDetails.solutions!.length,
+                itemBuilder: (context, index) {
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    child: Details(
+                      videoUrl: provider.trainingFaultDetails.videoUrl!,
+                      thumbnail: provider.trainingFaultDetails.thumbnail!,
+                      uuid: provider.trainingFaultDetails.uuid!,
+                      subTitle: provider.trainingFaultDetails.subTitle!,
+                      solutionsLength:
+                          provider.trainingFaultDetails.solutions!.length,
+                      solutionTitle:
+                          provider.trainingFaultDetails.solutions![index].title,
+                      solutionVideoUrl: provider
+                          .trainingFaultDetails.solutions![index].videoUrl,
+                      solutionThumbnailUrl: provider
+                          .trainingFaultDetails.solutions![index].thumbnail,
+                      solutionUuid:
+                          provider.trainingFaultDetails.solutions![index].uuid,
+                      solutionDescriptionLength: provider.trainingFaultDetails
+                          .solutions![index].description.length,
+                      solutionDescription: provider
+                          .trainingFaultDetails.solutions![index].description,
+                      onThumbnailClicked: () {
+                        if (_videoMainController!.isInitialised) {
+                          _videoMainController!.pause();
+                        }
+                      },
+                    ),
+                  );
+                },
               )
             ],
           )),

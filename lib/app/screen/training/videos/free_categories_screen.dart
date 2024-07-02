@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/screen/training/videos/list_videos_screen.dart';
@@ -42,7 +43,6 @@ class _FreeCategoriesScreenState extends State<FreeCategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<VideosProvider>(
       builder: (context, videoProvider, child) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
@@ -103,13 +103,6 @@ class _FreeCategoriesScreenState extends State<FreeCategoriesScreen> {
                           const SizedBox(
                             height: 10,
                           ),
-                          Text(
-                            widget.appBarTitle,
-                            style: textTheme.titleSmall!.copyWith(fontSize: 16),
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
                           Expanded(
                             child: RefreshIndicator(
                               onRefresh: () async {
@@ -154,10 +147,13 @@ class _FreeCategoriesScreenState extends State<FreeCategoriesScreen> {
                                                   ClipRRect(
                                                     borderRadius:
                                                         BorderRadius.circular(
-                                                            16),
+                                                      16,
+                                                    ),
                                                     child: CustomCachedImage(
                                                       imageUrl:
                                                           element.imageUrl!,
+                                                      defaultImageErrorPath:
+                                                          AppImageAssets.swing,
                                                     ),
                                                   ),
                                                   Padding(

@@ -105,8 +105,8 @@ class _DateTextFieldState extends State<DateTextField> {
             fontWeight: FontWeight.bold,
           ),
         ),
-        okButton: Padding(
-          padding: const EdgeInsets.only(left: 30, right: 30),
+        okButton: Container(
+          margin: const EdgeInsets.only(right: 16),
           child: Text(
             "OK",
             style: textTheme.displayMedium!.copyWith(
@@ -115,9 +115,9 @@ class _DateTextFieldState extends State<DateTextField> {
             ),
           ),
         ),
-        buttonPadding: const EdgeInsets.symmetric(horizontal: 5),
+        buttonPadding: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
       ),
-      dialogSize: const Size(325, 400),
+      dialogSize: const Size(325, 430),
       borderRadius: BorderRadius.circular(30),
     );
     return dateSelected;

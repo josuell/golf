@@ -14,7 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -51,7 +51,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     });
   }
 
-  fetchDetails({bool refetch = false}) async {
+  Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getSubProgramDetails(widget.subProgramID);
   }
@@ -129,7 +129,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         alignment: Alignment.center,
                                         // fit: StackFit.expand,
                                         children: [
-                                          VideoWidget(
+                                          VideoDetailsPreview(
                                             videoId: FormatStringUtils
                                                 .parseVimeoUrlToID(
                                               programProvider.subProgramDetails!
@@ -142,7 +142,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .thumbnail!,
                                             video: programProvider
                                                 .subProgramDetails!.video,
-                                            onVideoInit: (controller) {
+                                            videoController: (controller) {
                                               _controller = controller;
                                               if (isPushed) {
                                                 _controller.pause();

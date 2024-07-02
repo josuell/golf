@@ -45,7 +45,6 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<VideosProvider>(
       builder: (context, videoProvider, child) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
@@ -75,8 +74,8 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
               child: Column(
                 children: [
                   CustomAppBar(
-                    title: widget.appBarTitle[0].toUpperCase() +
-                        widget.appBarTitle.substring(1).toLowerCase(),
+                    title:
+                        "${word.video} ${widget.appBarTitle[0].toUpperCase() + widget.appBarTitle.substring(1).toLowerCase()}",
                   ),
                   const SizedBox(
                     height: 16,
@@ -103,13 +102,6 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
                                 fit: BoxFit.contain,
                               ),
                             ),
-                          ),
-                          const SizedBox(
-                            height: 10,
-                          ),
-                          Text(
-                            widget.appBarTitle,
-                            style: textTheme.titleSmall!.copyWith(fontSize: 16),
                           ),
                           const SizedBox(
                             height: 10,

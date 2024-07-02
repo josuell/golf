@@ -23,12 +23,16 @@ class SpeedTrainingService {
   }
 
   Future<List<SpeedTrainingModel>> getSpeedTrainings() async {
-    Response response = await _api
-        .dio()
-        .then((value) => value.get(SpeedTrainingEndPoint.speedTrainings))
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    var list = response.data["hydra:member"] as List<dynamic>;
-    return list.map((e) => SpeedTrainingModel.fromJson(e)).toList();
+    try {
+      Response response = await _api
+          .dio()
+          .then((value) => value.get(SpeedTrainingEndPoint.speedTrainings))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      var list = response.data["hydra:member"] as List<dynamic>;
+      return list.map((e) => SpeedTrainingModel.fromJson(e)).toList();
+    } catch (e) {
+      throw Exception(e);
+    }
   }
 
   Future<List<SpeedTrainingSubThemeModel>> getSubThemes(

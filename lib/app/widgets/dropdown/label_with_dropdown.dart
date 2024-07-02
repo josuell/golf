@@ -10,6 +10,7 @@ class LabelWithDropdown extends StatefulWidget {
   final List<String> dropdownList;
   final void Function(int index, int labelIndex) onChange;
   final String? selectedValue;
+  final bool? autoSelectLastIndex;
   const LabelWithDropdown({
     super.key,
     this.labelText = "",
@@ -18,6 +19,7 @@ class LabelWithDropdown extends StatefulWidget {
     this.preffixText = "",
     this.selectedValue,
     this.labelIndex = 0,
+    this.autoSelectLastIndex = false,
   });
 
   @override
@@ -35,7 +37,11 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
     if (widget.selectedValue != null) {
       selectedValue = widget.selectedValue!;
     } else {
-      selectedValue = widget.dropdownList[0];
+      if (widget.autoSelectLastIndex!) {
+        selectedValue = widget.dropdownList.last;
+      } else {
+        selectedValue = widget.dropdownList[0];
+      }
     }
   }
 

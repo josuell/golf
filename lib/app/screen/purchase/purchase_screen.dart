@@ -3,6 +3,7 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
@@ -19,7 +20,8 @@ import 'package:provider/provider.dart';
 
 class PurchaseScreen extends StatefulWidget {
   final OfferModel offerModel;
-  final String programUuid;
+  final String? programUuid;
+  final int? programId;
   final bool? isOffer;
   final String? imageUrl;
   const PurchaseScreen({
@@ -27,7 +29,8 @@ class PurchaseScreen extends StatefulWidget {
     required this.offerModel,
     this.isOffer = true,
     this.imageUrl,
-    required this.programUuid,
+    this.programUuid,
+    this.programId,
   });
 
   @override
@@ -170,6 +173,10 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                   await stripeOperation(
                                     word,
                                     subscriptionProvider,
+                                    Provider.of<ProgramProvider>(
+                                      context,
+                                      listen: false,
+                                    ),
                                   );
                                 },
                               ),
@@ -242,6 +249,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   Future<void> stripeOperation(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
+    ProgramProvider programProvider,
   ) async {
     try {
       await subscriptionProvider.initPaymentSheet(
@@ -252,10 +260,11 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         customerID: widget.offerModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider.activateProgram(widget.programUuid);
+      await subscriptionProvider.activateProgram(widget.programUuid!);
       successDialog(
         word.paymentSucces,
-        onCallback: (ctx) {
+        onCallback: (ctx) async {
+          await programProvider.getSubProgramDetails(widget.programId!);
           subscriptionProvider.onLoading(false);
         },
       );
@@ -272,7 +281,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
       }
     } catch (e) {
       if (e.toString().contains("Activate Error")) {
-        refetch(word, subscriptionProvider);
+        refetch(word, subscriptionProvider, programProvider);
       } else {
         errorDialog(
           word.paymentErrorOnInit,
@@ -287,6 +296,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   Future<void> refetch(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
+    ProgramProvider programProvider,
   ) async {
     Future.delayed(const Duration(seconds: 2), () {
       errorDialog(
@@ -295,19 +305,20 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         onCallback: () async {
           await subscriptionProvider
               .activateProgram(
-            widget.programUuid,
+            widget.programUuid!,
           )
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {
               successDialog(
                 word.paymentSucces,
-                onCallback: (ctx) {
+                onCallback: (ctx) async {
+                  await programProvider.getSubProgramDetails(widget.programId!);
                   subscriptionProvider.onLoading(false);
                 },
               );
             });
           }).onError((error, stackTrace) {
-            refetch(word, subscriptionProvider);
+            refetch(word, subscriptionProvider, programProvider);
           });
         },
       );

@@ -38,7 +38,8 @@ class DioClient {
     await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
   }
 
-  Future<Dio> dio({String? resetPasswordToken = ""}) async {
+  Future<Dio> dio(
+      {String? resetPasswordToken = "", String? contentType}) async {
     await accessToken();
     // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
 
@@ -49,7 +50,7 @@ class DioClient {
       }
 
       options.baseUrl = ConstantValue.baseUrl;
-      options.headers['Content-Type'] = "application/json";
+      options.headers['Content-Type'] = contentType ?? "application/json";
 
       if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
         options.headers['Authorization'] = resetPasswordToken!.isNotEmpty

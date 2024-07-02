@@ -46,20 +46,22 @@ class _SplashScreenState extends State<SplashScreen> {
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
       try {
-        await utilsProvider.onBoarding().then((value) {});
-        if (mounted) {
-          if (!hasToken) {
-            Navigator.pushAndRemoveUntil(
-              context,
-              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-              (Route<dynamic> route) => false,
-            );
-          } else {
-            Navigator.of(context).pushReplacement(
-              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-            );
+        await utilsProvider.onBoarding().then((value) {
+          if (mounted) {
+            if (!hasToken) {
+              Navigator.pushAndRemoveUntil(
+                context,
+                MaterialPageRoute(
+                    builder: (context) => const OnBoardingScreen()),
+                (Route<dynamic> route) => false,
+              );
+            } else {
+              Navigator.of(context).pushReplacement(
+                MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+              );
+            }
           }
-        }
+        });
       } catch (e) {
         setState(() {
           hasError = true;

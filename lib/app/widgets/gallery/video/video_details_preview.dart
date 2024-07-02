@@ -10,7 +10,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
 
-class VideoWidget extends StatefulWidget {
+class VideoDetailsPreview extends StatefulWidget {
   final String videoId;
   final bool? canDisplayToFullScreen;
   final bool? isLocked;
@@ -21,9 +21,10 @@ class VideoWidget extends StatefulWidget {
   final String defaultImageUrl;
   final VideoModel? video;
   final bool? autoPlay;
-  final void Function(PodPlayerController controller)? onVideoInit;
+  final void Function()? onThumbnailClicked;
+  final void Function(PodPlayerController controller)? videoController;
 
-  const VideoWidget({
+  const VideoDetailsPreview({
     super.key,
     required this.videoId,
     this.isLocked = false,
@@ -35,14 +36,15 @@ class VideoWidget extends StatefulWidget {
     this.height,
     this.video,
     this.autoPlay = false,
-    this.onVideoInit,
+    this.videoController,
+    this.onThumbnailClicked,
   });
 
   @override
-  State<VideoWidget> createState() => _VideoWidgetState();
+  State<VideoDetailsPreview> createState() => _VideoDetailsPreviewState();
 }
 
-class _VideoWidgetState extends State<VideoWidget>
+class _VideoDetailsPreviewState extends State<VideoDetailsPreview>
     with AutomaticKeepAliveClientMixin {
   @override
   void dispose() {
@@ -59,8 +61,8 @@ class _VideoWidgetState extends State<VideoWidget>
         videoId: widget.videoId,
         defaultImageUrl: widget.defaultImageUrl,
         controller: (controller) {
-          if (widget.onVideoInit != null) {
-            widget.onVideoInit!(controller);
+          if (widget.videoController != null) {
+            widget.videoController!(controller);
           }
         },
       );
@@ -111,6 +113,9 @@ class _VideoWidgetState extends State<VideoWidget>
               size: widget.playIconSize ?? 65,
             ),
             onPressed: () {
+              if (widget.onThumbnailClicked != null) {
+                widget.onThumbnailClicked!();
+              }
               _displayVideo(context);
             },
           ),
@@ -125,7 +130,7 @@ class _VideoWidgetState extends State<VideoWidget>
       VideoPreview(
         videoId: widget.videoId,
         defaultImageUrl: widget.defaultImageUrl,
-        video: widget.video!,
+        video: widget.video,
       ),
     );
   }
