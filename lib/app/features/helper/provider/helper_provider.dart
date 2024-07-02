@@ -16,6 +16,7 @@ class HelperProvider with ChangeNotifier {
   bool isLoading = false;
   bool isConnectedToInternet = true;
   PersistentTabController? persistentTabController;
+  bool hideBottomNavbar = false;
   GlobalKey<NavigatorState>? navigatorKey;
   Widget? screenRedirection;
   bool isRedirected = false;
@@ -28,6 +29,11 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+
+  void setBottomNavbarVisibility(bool hide) {
+    hideBottomNavbar = hide;
+    notifyListeners();
+  }
 
   void setPersistenNavbarConfig(
       {required PersistentTabController controller,
@@ -172,13 +178,18 @@ class HelperProvider with ChangeNotifier {
   Future<void> viewedVideo({required VideoModel video}) async {
     try {
       await _service.viewVideo(
-        videoUuid: video.uuid!,
+        videoUuid: video.uuid,
       );
       video.isViewed = true;
       notifyListeners();
     } catch (error) {
       setError(false);
     }
+  }
+
+  void pauseVideo(VideoModel video) {
+    video.isPlaying = false;
+    notifyListeners();
   }
 
   jumpToTab(int index) {

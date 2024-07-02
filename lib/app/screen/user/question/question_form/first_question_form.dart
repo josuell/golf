@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
@@ -78,8 +79,11 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
               matchFrameAspectRatioToVideo: true,
             ),
           ],
-          const SizedBox(
-            height: 22,
+          Visibility(
+            visible: widget.videoID!.isNotEmpty,
+            child: const SizedBox(
+              height: 16,
+            ),
           ),
           Text(
             widget.question,
@@ -90,7 +94,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           ),
           Text(
             word.questionRequired,
-            style: textTheme.displayMedium!.copyWith(
+            style: textTheme.displaySmall!.copyWith(
               color: ColorsPallete.blue80,
             ),
           ),

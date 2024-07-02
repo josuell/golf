@@ -22,20 +22,10 @@ class ExpandedTextsBloc extends StatelessWidget {
       height: height,
       child: Column(
         children: [
-          height == null
-              ? const SizedBox(
-                  height: 10,
-                )
-              : const Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [leading, ending],
           ),
-          height == null
-              ? const SizedBox(
-                  height: 10,
-                )
-              : const Spacer(),
           Visibility(
             visible: addDivider!,
             child: Divider(

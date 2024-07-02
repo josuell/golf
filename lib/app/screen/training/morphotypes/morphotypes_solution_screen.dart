@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_rating_stars/flutter_rating_stars.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -11,10 +12,11 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
@@ -41,7 +43,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
     });
   }
 
-  fetchDetails() async {
+  Future<void> fetchDetails() async {
     var provider = Provider.of<MorphotypesProvider>(context, listen: false);
     await provider.getDetails(trajectory: widget.trajectory);
   }
@@ -92,14 +94,18 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                     edgeOffset: 10,
                     child: ListView(
                       children: [
-                        VideoWidget(
-                          videoId: widget.trajectory.details?.videoUrl ?? "",
+                        VideoDetailsPreview(
+                          videoId: FormatStringUtils.parseVimeoUrlToID(
+                            widget.trajectory.details!.videoUrl!,
+                          ),
                           defaultImageUrl:
                               widget.trajectory.details?.thumbnail ?? "",
+                          autoPlay: true,
                         ),
                         Container(
                           color: ColorsPallete.blue80,
                           padding: const EdgeInsets.all(16),
+                          height: double.maxFinite,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -171,6 +177,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                             ?.professionalImageUrl ??
                                         "",
                                     borderColor: Colors.transparent,
+                                    size: 50,
                                   ),
                                   const SizedBox(
                                     width: 10,
@@ -182,66 +189,67 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                     children: [
                                       Text(
                                         word.pro,
-                                        style: textTheme.displayMedium!
-                                            .copyWith(color: Colors.white),
+                                        style:
+                                            textTheme.displayMedium!.copyWith(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 5,
                                       ),
                                       Text(
-                                        widget.trajectory.details
-                                                ?.professionalName ??
-                                            "",
-                                        style: textTheme.displayMedium!
-                                            .copyWith(
-                                                color: Colors.white,
-                                                fontWeight: FontWeight.bold),
+                                        widget.trajectory.details!
+                                            .professionalName!,
+                                        style:
+                                            textTheme.displayMedium!.copyWith(
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold,
+                                        ),
                                       )
                                     ],
                                   )
                                 ],
                               ),
+                              const SizedBox(
+                                height: 16,
+                              ),
                               Column(
                                 children: List.generate(
-                                    widget.trajectory.details?.metadata
-                                            .length ??
-                                        0, (index) {
+                                    widget.trajectory.details!.metadata!.length,
+                                    (index) {
                                   var metadata = widget
-                                      .trajectory.details!.metadata[index];
-                                  return ExpandedTextsBloc(
-                                    leading: Row(
-                                      children: [
-                                        const Icon(
-                                          FontAwesomeIcons.check,
-                                          color: ColorsPallete.green60,
-                                          size: 12,
-                                        ),
-                                        const SizedBox(
-                                          width: 8,
-                                        ),
-                                        Text(metadata.text,
-                                            style: textTheme.displayMedium!
+                                      .trajectory.details!.metadata![index];
+                                  return Container(
+                                    margin: const EdgeInsets.only(
+                                      bottom: 5,
+                                    ),
+                                    child: ExpandedTextsBloc(
+                                      leading: Row(
+                                        children: [
+                                          const Icon(
+                                            FontAwesomeIcons.check,
+                                            color: ColorsPallete.green60,
+                                            size: 12,
+                                          ),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Text(
+                                            "${metadata.title} :",
+                                            style: textTheme.displayLarge!
                                                 .copyWith(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
-                                            ))
-                                      ],
-                                    ),
-                                    ending: metadata.type ==
-                                            MorphotypeMetaDataType.text
-                                        ? Text(
-                                            metadata.value.toString(),
-                                            style: textTheme.displayMedium!
-                                                .copyWith(color: Colors.white),
+                                            ),
                                           )
-                                        : Wrap(
-                                            spacing: 5,
-                                            children: List.generate(
-                                                metadata.value as int,
-                                                (index) => SvgPicture.asset(
-                                                      AppIconAssets.starIcon,
-                                                      width: 17,
-                                                      height: 17,
-                                                      fit: BoxFit.cover,
-                                                    ))),
-                                    addDivider: false,
+                                        ],
+                                      ),
+                                      ending: _buildMetadata(
+                                        metadata.type,
+                                        metadata.value,
+                                      ),
+                                      addDivider: false,
+                                    ),
                                   );
                                 }),
                               ),
@@ -282,5 +290,46 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
         ),
       );
     });
+  }
+
+  Widget _buildMetadata(MorphotypeMetaDataType type, String value) {
+    late Widget widget;
+    switch (type) {
+      case MorphotypeMetaDataType.star:
+        widget = RatingStars(
+          value: double.tryParse(value)!,
+          onValueChanged: (v) {},
+          starBuilder: (index, color) => SvgPicture.asset(
+            AppIconAssets.starIcon,
+            color: color,
+          ),
+          starCount: 5,
+          starSize: 16,
+          valueLabelColor: Colors.transparent,
+          valueLabelTextStyle: const TextStyle(
+            color: Colors.transparent,
+          ),
+          maxValue: 5,
+          starSpacing: 2,
+          animationDuration: const Duration(milliseconds: 1000),
+          valueLabelPadding:
+              const EdgeInsets.symmetric(vertical: 1, horizontal: 8),
+          valueLabelMargin: const EdgeInsets.only(right: 8),
+          starOffColor: Colors.white,
+          starColor: ColorsPallete.orange30,
+        );
+        break;
+      case MorphotypeMetaDataType.text:
+        widget = Text(
+          value.toString(),
+          style: Theme.of(context)
+              .textTheme
+              .displayMedium!
+              .copyWith(color: Colors.white),
+        );
+        break;
+    }
+
+    return widget;
   }
 }

@@ -2,15 +2,16 @@ class VideoModel {
   final String? title;
   final String? videoUrl;
   final String? thumbnail;
-  final String? uuid;
+  final String uuid;
   final int? duration;
+  bool isPlaying = false;
   bool? isViewed;
 
   VideoModel({
     this.title,
     this.videoUrl,
     this.thumbnail,
-    this.uuid,
+    required this.uuid,
     this.duration,
     this.isViewed,
   });

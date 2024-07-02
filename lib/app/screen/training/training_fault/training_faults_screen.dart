@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
@@ -9,13 +10,14 @@ import 'package:inside_golf_mobile/app/screen/training/training_fault/training_f
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -28,6 +30,7 @@ class TrainingFaultsScreen extends StatefulWidget {
 
 class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
+  PodPlayerController? _videoMainController;
 
   @override
   void initState() {
@@ -117,12 +120,16 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                       edgeOffset: 10,
                       child: ListView(
                         children: [
-                          VideoWidget(
+                          VideoDetailsPreview(
                             videoId: FormatStringUtils.parseVimeoUrlToID(
                               provider.trainingFaultParams.videoUrl ?? "",
                             ),
                             defaultImageUrl:
                                 provider.trainingFaultParams.thumbnail ?? "",
+                            canDisplayToFullScreen: false,
+                            videoController: (controller) {
+                              _videoMainController = controller;
+                            },
                           ),
                           const SizedBox(
                             height: 24,
@@ -142,23 +149,21 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                 const SizedBox(
                                   height: 24,
                                 ),
-                                Column(
-                                  children: List.generate(
-                                    fromSearch != null
-                                        ? fromSearch!.length
-                                        : (provider.trainingFaultParams.sections
-                                                ?.length ??
-                                            0),
-                                    (index) {
-                                      var section = (fromSearch ??
-                                          provider.trainingFaultParams
-                                              .sections!)[index];
-                                      return foulSection(
-                                        section,
-                                      );
-                                    },
-                                  ),
-                                )
+                                ListView.builder(
+                                  shrinkWrap: true,
+                                  itemCount: fromSearch != null
+                                      ? fromSearch!.length
+                                      : provider
+                                          .trainingFaultParams.sections?.length,
+                                  itemBuilder: (context, index) {
+                                    var section = (fromSearch ??
+                                        provider.trainingFaultParams
+                                            .sections!)[index];
+                                    return foulSection(
+                                      section,
+                                    );
+                                  },
+                                ),
                               ],
                             ),
                           )
@@ -212,6 +217,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
       onTap: () {
+        if (_videoMainController!.isInitialised) {
+          _videoMainController!.pause();
+        }
         pushScreenWithNavBar(
           context,
           FaultDetailsScreen(

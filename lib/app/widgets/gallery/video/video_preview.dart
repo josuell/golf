@@ -1,11 +1,19 @@
 import 'package:flutter/material.dart';
-import 'package:pod_player/pod_player.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/default_pod_playler.dart';
+import 'package:provider/provider.dart';
 
 class VideoPreview extends StatefulWidget {
-  final PodVideoPlayer videoPreview;
+  final String videoId;
+  final String defaultImageUrl;
+  final VideoModel? video;
   const VideoPreview({
     super.key,
-    required this.videoPreview,
+    required this.videoId,
+    required this.defaultImageUrl,
+    this.video,
   });
 
   @override
@@ -17,15 +25,34 @@ class _VideoPreviewState extends State<VideoPreview> {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: Colors.black,
-      body: Center(
-        child: widget.videoPreview,
+      body: Stack(
+        children: [
+          Positioned(
+            left: 16,
+            top: 50,
+            child: CustomBackButton(
+              isWhite: true,
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+            ),
+          ),
+          DefaultPodPlayler(
+            videoId: widget.videoId,
+            defaultImageUrl: widget.defaultImageUrl,
+            durationChanged: (current, length) async {
+              if (widget.video != null) {
+                if (current == length - 6 && !widget.video!.isViewed!) {
+                  await Provider.of<HelperProvider>(context, listen: false)
+                      .viewedVideo(
+                    video: widget.video!,
+                  );
+                }
+              }
+            },
+          ),
+        ],
       ),
     );
-  }
-
-  @override
-  void dispose() {
-    widget.videoPreview.controller.dispose();
-    super.dispose();
   }
 }

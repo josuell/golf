@@ -1,7 +1,9 @@
-import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 
 class VideosEndpoint {
   static const top10 = "/api/video/rating";
+  static const freeCategories = "/api/freevideo";
+
   static categories(CategoryType category) {
     return "/api/training-video/${category == CategoryType.free ? "frees" : "pros"}";
   }
@@ -18,9 +20,5 @@ class VideosEndpoint {
 
   static String customCategoryVideos(int categoryId) {
     return '/api/training/homepage/section/category/$categoryId/videos';
-  }
-
-  static String customListVideos(int categoryId) {
-    return '/api/training/homepage/section/category/1/videos';
   }
 }

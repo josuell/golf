@@ -14,12 +14,13 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -37,10 +38,12 @@ class ProgramDetailsScreen extends StatefulWidget {
 }
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
+  bool isPushed = false;
+  late PodPlayerController _controller;
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       Provider.of<HelperProvider>(context, listen: false).resetRedirection(
         isRedirected: false,
       );
@@ -48,9 +51,15 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     });
   }
 
-  fetchDetails({bool refetch = false}) async {
+  Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getSubProgramDetails(widget.subProgramID);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   int? maxLines = 6;
@@ -120,18 +129,25 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         alignment: Alignment.center,
                                         // fit: StackFit.expand,
                                         children: [
-                                          VideoWidget(
+                                          VideoDetailsPreview(
                                             videoId: FormatStringUtils
                                                 .parseVimeoUrlToID(
                                               programProvider.subProgramDetails!
                                                   .video!.videoUrl!,
                                             ),
+                                            autoPlay: true,
                                             defaultImageUrl: programProvider
                                                 .subProgramDetails!
                                                 .video!
                                                 .thumbnail!,
                                             video: programProvider
                                                 .subProgramDetails!.video,
+                                            videoController: (controller) {
+                                              _controller = controller;
+                                              if (isPushed) {
+                                                _controller.pause();
+                                              }
+                                            },
                                           ),
                                           Positioned(
                                             top: 0,
@@ -473,7 +489,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                   .imageUrl,
                                                             ),
                                                             Text(
-                                                              coach.fullname,
+                                                              coach.fullname!,
                                                               style: textTheme
                                                                   .displayMedium!
                                                                   .copyWith(
@@ -513,12 +529,16 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           CustomTextButton(
                             text: word.viewFullProgram,
                             onPressed: () {
+                              setState(() {
+                                isPushed = true;
+                              });
                               Provider.of<HelperProvider>(context,
                                       listen: false)
                                   .resetRedirection();
                               pushWithNavBar(
                                 context,
                                 MaterialPageRoute(
+                                  maintainState: false,
                                   builder: (_) {
                                     return CompleteProgram(
                                       subProgramTitle: widget.subProgramTitle,

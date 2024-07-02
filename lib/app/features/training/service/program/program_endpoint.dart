@@ -24,4 +24,7 @@ class ProgramEndPoint {
   static formSheet({required int stepPlanId}) {
     return "/api/sub-step/$stepPlanId/fiche";
   }
+
+  static acquiredStep({required String videoUuId}) =>
+      "/api/video/completed/$videoUuId";
 }

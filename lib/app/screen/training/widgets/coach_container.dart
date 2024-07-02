@@ -14,11 +14,12 @@ class CoachContainer extends StatelessWidget {
       crossAxisCount: 2,
       shrinkWrap: true,
       padding: EdgeInsets.zero,
+      childAspectRatio: .5,
       children: List.generate(
         coaches.length,
         (index) => avatarWithBottomText(
-          imageUrl: coaches[index].imageUrl,
-          name: coaches[index].fullname,
+          imageUrl: coaches[index].imageUrl!,
+          name: coaches[index].fullname!,
           textTheme: textTheme,
         ),
       ),

@@ -1,11 +1,11 @@
-import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
 
 class CustomSectionModel {
   final int id;
   final String uuid;
   final String title;
   final String description;
-  List<VideoCategoryModel>? videoCategories = [];
+  List<CustomCategoryModel>? videoCategories = [];
 
   CustomSectionModel({
     required this.id,
@@ -22,7 +22,7 @@ class CustomSectionModel {
       title: json['title'] ?? '',
       description: json['description'] ?? '',
       videoCategories: (json['trainingVideoCategories'] as List)
-          .map((json) => VideoCategoryModel.fromJson(json))
+          .map((json) => CustomCategoryModel.fromJson(json))
           .toList(),
     );
   }

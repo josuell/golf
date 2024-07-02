@@ -32,6 +32,7 @@ class ProgramProvider with ChangeNotifier {
   SubProgramDetails? subProgramDetails;
 
   Map<int, String> temporaryFiles = {};
+  Map<String, dynamic> responseAcquiredVideo = {};
 
   void changeLoading(bool loading) {
     isLoading = loading;
@@ -47,6 +48,8 @@ class ProgramProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  // Future<void>
+
   void searchPrograms(String value) {
     programsFromSearch = programs
         .where(
@@ -60,6 +63,8 @@ class ProgramProvider with ChangeNotifier {
     try {
       changeLoading(true);
       programs = await _service.getAllPrograms();
+      programsFromSearch.clear();
+      programsFromSearch = programs;
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -72,6 +77,8 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(true);
       subPrograms = await _service.getSubProgram(programId: programModel.id);
       programModel.subPrograms = subPrograms;
+      subProgramsFromSearch.clear();
+      subProgramsFromSearch = subPrograms;
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -147,6 +154,18 @@ class ProgramProvider with ChangeNotifier {
     } catch (e) {
       hasError = true;
       throw Exception(e);
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> changeVideAcquiredValue({required StepVideoModel video}) async {
+    try {
+      changeLoading(true);
+      responseAcquiredVideo = await _service.makeVideoAcquired(
+          videoUuId: video.uuid, isAcquired: video.isCompleted);
+    } catch (e) {
+      setErrorValue(hasError: true);
     } finally {
       changeLoading(false);
     }

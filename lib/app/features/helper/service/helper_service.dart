@@ -21,9 +21,7 @@ class UtilsService {
   Future<HomePageParameter> getParameters() async {
     try {
       Dio dio = await _client.dio();
-      final response = await dio
-          .get(HelperEndPoint.onBoarding)
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      final response = await dio.get(HelperEndPoint.onBoarding);
       return HomePageParameter.fromJson(response.data);
     } on DioException catch (error) {
       throw Exception(error);
@@ -44,8 +42,7 @@ class UtilsService {
   }
 
   Future<void> viewVideo({required String videoUuid}) async {
-    final dio = await _client.dio();
-    dio.options.headers["Content-Type"] = "application/merge-patch+json";
+    final dio = await _client.dio(contentType: "application/merge-patch+json");
     await dio.patch(
       HelperEndPoint.viewedVideo(videoUuid),
       data: {
