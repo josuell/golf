@@ -11,6 +11,7 @@ class TrainingFautesGallery extends StatelessWidget {
   final Color? backgroundColor;
   final bool? isDarker;
   final bool? isLoading;
+  final Function()? onTap;
   const TrainingFautesGallery({
     super.key,
     this.size = 114,
@@ -19,49 +20,53 @@ class TrainingFautesGallery extends StatelessWidget {
     required this.labelText,
     this.isDarker = true,
     this.isLoading = false,
+    this.onTap,
   });
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Container(
-      margin: const EdgeInsets.only(
-        left: 16,
-      ),
-      child: Column(
-        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-        children: [
-          Skeletonizer(
-            enabled: isLoading!,
-            child: Container(
-              width: size,
-              height: size,
-              decoration: BoxDecoration(
-                borderRadius: BorderRadius.circular(100),
-                color: backgroundColor,
-              ),
-              padding: const EdgeInsets.all(15),
-              child: SvgPicture.network(
-                imageUrl,
-                placeholderBuilder: (context) => SvgPicture.asset(
-                  AppImageAssets.trainingFauteSilohette,
+    return GestureDetector(
+      onTap: onTap,
+      child: Container(
+        margin: const EdgeInsets.only(
+          left: 16,
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Skeletonizer(
+              enabled: isLoading!,
+              child: Container(
+                width: size,
+                height: size,
+                decoration: BoxDecoration(
+                  borderRadius: BorderRadius.circular(100),
+                  color: backgroundColor,
+                ),
+                padding: const EdgeInsets.all(15),
+                child: SvgPicture.network(
+                  imageUrl,
+                  placeholderBuilder: (context) => SvgPicture.asset(
+                    AppImageAssets.trainingFauteSilohette,
+                  ),
                 ),
               ),
             ),
-          ),
-          Skeletonizer(
-            enabled: isLoading!,
-            child: Text(
-              labelText,
-              softWrap: false,
-              textAlign: TextAlign.center,
-              style: textTheme.displayMedium!.copyWith(
-                color: isDarker! ? ColorsPallete.white : ColorsPallete.blue80,
-                fontWeight: FontWeight.bold,
+            Skeletonizer(
+              enabled: isLoading!,
+              child: Text(
+                labelText,
+                softWrap: false,
+                textAlign: TextAlign.center,
+                style: textTheme.displayMedium!.copyWith(
+                  color: isDarker! ? ColorsPallete.white : ColorsPallete.blue80,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
