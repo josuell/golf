@@ -26,6 +26,7 @@ class ColorsPallete {
   static const Color blue90 = Color(0xff082044);
   static const Color blue100 = Color(0xff041227);
   static const Color blueFacebook = Color(0xff1877F2);
+  static const Color uploadDialogBackground = Color.fromARGB(191, 11, 29, 55);
 
   // Grey
   static const Color grey = Color(0xffE6EDF8);
