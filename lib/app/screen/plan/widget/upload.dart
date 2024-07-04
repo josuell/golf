@@ -16,7 +16,7 @@ class _UploadState extends State<Upload> {
 
   uploadHandler() async {
     try {
-      _dialogBuilder(context);
+      await _dialogBuilder(context);
 
       // result = (await FilePicker.platform.pickFiles(allowMultiple: true))!;
       // if (result == FilePickerResult([])) {
@@ -35,39 +35,60 @@ class _UploadState extends State<Upload> {
   }
 
   Future<void> _dialogBuilder(BuildContext context) {
-
+    final txt = ["Entry A", "Entry B", "Entry C","Entry C","Entry C","Entry C"];
     return showDialog<void>(
       context: context,
       builder: (BuildContext context) {
-      TextTheme textTheme = Theme.of(context).textTheme;
+        TextTheme textTheme = Theme.of(context).textTheme;
 
-        return AlertDialog(
-          backgroundColor:  ColorsPallete.uploadDialogBackground,
-          title:  Text(textAlign: TextAlign.center,'Importer une vidéo de', style: textTheme.labelLarge?.copyWith(
-            fontSize: 18,
-            color: ColorsPallete.white
-          )),
-          content: Text("dsd"),
-          actions: <Widget>[
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
+        return SizedBox(
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              AlertDialog(
+                backgroundColor: const Color.fromARGB(191, 11, 29, 55),
+                title: Text(
+                    textAlign: TextAlign.center,
+                    'Importer une vidéo de',
+                    style: textTheme.labelLarge
+                        ?.copyWith(fontSize: 18, color: Colors.white)),
+                content: SizedBox(
+                  // height: 300,
+                  width: 300,
+                  child: ListView.separated(
+                    separatorBuilder: (context, index) => const Divider(
+                      color: Colors.white,
+                    ),
+                    shrinkWrap: true,
+                    itemCount: txt.length,
+                    itemBuilder: (context, index) {
+                      return ListTile(
+                        title: Text(
+                          textAlign: TextAlign.center,
+                          txt[index],
+                          style: const TextStyle(color: Colors.white),
+                        ),
+                      );
+                    },
+                  ),
+                ),
               ),
-              child: const Text('Disable'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-            TextButton(
-              style: TextButton.styleFrom(
-                textStyle: Theme.of(context).textTheme.labelLarge,
-              ),
-              child: const Text('Enable'),
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-            ),
-          ],
+              Container(
+                width: 320,
+                decoration: const BoxDecoration(
+                    color: Color.fromARGB(191, 11, 29, 55),
+                    borderRadius: BorderRadius.all(Radius.circular(18))),
+                child: TextButton(
+                    style: TextButton.styleFrom(
+                      foregroundColor: Colors.white,
+                    ),
+                    onPressed: () {
+                      Navigator.of(context).pop();
+                    },
+                    child: const Text("Cancel")),
+              )
+            ],
+          ),
         );
       },
     );
