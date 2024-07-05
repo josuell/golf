@@ -1,11 +1,13 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class Upload extends StatefulWidget {
+  final List<String> menuImportData;
   final void Function(FilePickerResult?) onHandleUpload;
 
-  const Upload({super.key, required this.onHandleUpload});
+  const Upload({super.key, required this.onHandleUpload, required this.menuImportData});
 
   @override
   State<Upload> createState() => _UploadState();
@@ -65,7 +67,7 @@ class _UploadState extends State<Upload> {
                       return ListTile(
                         title: Text(
                           textAlign: TextAlign.center,
-                          txt[index],
+                         widget.menuImportData[index],
                           style: const TextStyle(color: Colors.white),
                         ),
                       );

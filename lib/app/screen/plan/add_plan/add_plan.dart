@@ -23,6 +23,8 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
   List<String> planHoursData = [];
+  List<String> sectorTitle = [];
+  List<String> themeTitle = ["spin"];
 
   @override
   void initState() {
@@ -30,6 +32,8 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
     tabController = TabController(length: 3, vsync: this);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       getAddPlanHours();
+      getSectornTheme();
+      getMenuImportList();
     });
   }
 
@@ -43,6 +47,19 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
     var provider = Provider.of<AddPlanProvider>(context, listen: false);
     await provider.getPlanHours();
     planHoursData = provider.planHours.map((model) => model.duration).toList();
+  }
+
+  getSectornTheme() async {
+    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    await provider.getSectornThemeData();
+    sectorTitle =
+        provider.sectornThemePlan.map((sector) => sector.title).toList();
+    print("sector title: ${provider.sectornThemePlan}");
+  }
+
+  getMenuImportList() async {
+    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    await provider.getMenuImportList();
   }
 
   @override
@@ -97,38 +114,53 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
                               onTimeChanged: handleTimeChanged,
                             ),
                             const SizedBox(height: 15),
-                            planHoursData.isNotEmpty ?
-                            LabelWithDropdown(
-                              dropdownList: planHoursData,
-                              labelText: "Temps",
-                              direction: Axis.vertical,
-                              onChange: (index, labelIndex) {},
-                            ) : Container(),
+                            planHoursData.isNotEmpty
+                                ? LabelWithDropdown(
+                                    dropdownList: planHoursData,
+                                    labelText: "Temps",
+                                    direction: Axis.vertical,
+                                    onChange: (index, labelIndex) {},
+                                  )
+                                : Container(),
                             const SizedBox(height: 24),
                             TabNav(
                               tabBarViewContent: [
                                 Column(
                                   children: [
-                                    LabelWithDropdown(
-                                      dropdownList: List.generate(
-                                          days.length, (i) => days[i]),
-                                      labelText: "Secteur",
-                                      direction: Axis.vertical,
-                                      onChange: (index, labelIndex) {},
-                                    ),
+                                    addPlanProvider.sectornThemePlan.isNotEmpty
+                                        ? LabelWithDropdown(
+                                            dropdownList: addPlanProvider
+                                                .sectornThemePlan
+                                                .map((sector) => sector.title)
+                                                .toList(),
+                                            labelText: "Secteur",
+                                            direction: Axis.vertical,
+                                            onChange: (index, labelIndex) {
+                                              addPlanProvider
+                                                  .updateThemes(index);
+                                            },
+                                          )
+                                        : Container(),
                                     const SizedBox(height: 16),
-                                    LabelWithDropdown(
-                                      dropdownList: List.generate(
-                                          days.length, (i) => days[i]),
-                                      labelText: "Thème",
-                                      direction: Axis.vertical,
-                                      onChange: (index, labelIndex) {},
-                                    ),
+                                    addPlanProvider.themes.isNotEmpty
+                                        ? LabelWithDropdown(
+                                            dropdownList: addPlanProvider.themes
+                                                .map((theme) => theme.title)
+                                                .toList(),
+                                            labelText: "Thème",
+                                            direction: Axis.vertical,
+                                            onChange: (index, labelIndex) {},
+                                          )
+                                        : Container(),
                                     const SizedBox(height: 16),
                                     Upload(
                                       onHandleUpload: (value) {
                                         print(value);
                                       },
+                                      menuImportData: addPlanProvider
+                                          .menuImportList
+                                          .map((menu) => menu.title)
+                                          .toList(),
                                     )
                                   ],
                                 ),
