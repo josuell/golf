@@ -49,6 +49,7 @@ class TrainingFaultProvider with ChangeNotifier {
   }
 
   void setTrainingFaultList() {
+    trainingFaultList.clear();
     for (var section in trainingFaultParams.sections!) {
       for (var fault in section.faults) {
         if (!trainingFaultList.contains(fault)) {

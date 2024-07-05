@@ -29,7 +29,8 @@ class ThirdQuestionForm extends StatefulWidget {
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   late final PodPlayerController _controller;
   final Map<String, String> headers = {};
-  List<String> trainingTimeHome = [];
+  List trainingTimeHome = [];
+  Map<String, dynamic> trainingTimeValue = {};
 
   Map<String, String> initVimeoHeadersAutorization() {
     headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
@@ -52,13 +53,11 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         ),
       )..initialise();
     }
-    trainingTimeHome.addAll(
-      [...widget.trainingTimeValue.values],
+    trainingTimeValue.addAll(widget.trainingTimeValue);
+    trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
+    trainingTimeValue.remove(
+      widget.trainingTimeValue.keys.last,
     );
-    widget.trainingTimeValue.remove(
-      widget.trainingTimeValue.keys.elementAt(32),
-    );
-    print(trainingTimeHome.length);
     super.initState();
   }
 
@@ -124,14 +123,14 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
                   dropdownList: List.generate(
-                      widget.trainingTimeValue.length,
-                      (valueTimeIndex) => widget.trainingTimeValue.values
-                          .elementAt(valueTimeIndex)),
+                      trainingTimeValue.length,
+                      (valueTimeIndex) =>
+                          trainingTimeValue.values.elementAt(valueTimeIndex)),
                   labelText: widget.trainingDay[(userProvider
                       .trainingTimeResponse.keys
                       .elementAt(trainingIndex))],
                   labelIndex: trainingIndex,
-                  selectedValue: widget.trainingTimeValue.values.elementAt(
+                  selectedValue: trainingTimeValue.values.elementAt(
                       (userProvider.trainingTimeResponse.values
                               .elementAt(trainingIndex)) -
                           1),
@@ -157,8 +156,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(
-                trainingTimeHome.length, (index) => trainingTimeHome[index]),
+            dropdownList: List.generate(trainingTimeHome.length,
+                (index) => trainingTimeHome[index].toString()),
             selectedValue:
                 trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
             autoSelectLastIndex: true,

@@ -13,7 +13,7 @@ class QuestionProvider with ChangeNotifier {
   double hcpResponse = 1;
   List<String> trainingDayResponse = [];
   Map<String, int> trainingTimeResponse = {};
-  Map<String, int> trainingTimeHomeResponse = {"8": 0};
+  Map<String, int> trainingTimeHomeResponse = {"8": 32};
   Map<String, int> gameSectorResponse = {
     "1": 1,
     "2": 1,

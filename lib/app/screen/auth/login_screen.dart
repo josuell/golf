@@ -256,26 +256,8 @@ class _LoginScreenState extends State<LoginScreen> {
                 icon: Image.asset(
                   AppImageAssets.google,
                 ),
-                onPressed: () async {
-                  try {
-                    setState(() {
-                      isLoading = true;
-                    });
-                    await authProvider.signingWithGoogle(context);
-                    // ignore: use_build_context_synchronously
-                    Navigator.of(context).pushReplacement(
-                      MaterialPageRoute(
-                        builder: (_) => const NavbarMainScreen(),
-                      ),
-                    );
-                  } catch (e) {
-                    setState(() {
-                      isLoading = false;
-                    });
-                    if (!e.toString().contains("Dissmiss")) {
-                      errorDialog(authProvider.errorMessage);
-                    }
-                  }
+                onPressed: () {
+                  signInWithGoogle(authProvider);
                 },
               ),
               const SizedBox(
@@ -290,25 +272,7 @@ class _LoginScreenState extends State<LoginScreen> {
                     AppImageAssets.apple,
                   ),
                   onPressed: () async {
-                    try {
-                      setState(() {
-                        isLoading = true;
-                      });
-                      await authProvider.sigingWithApple(context);
-                      // ignore: use_build_context_synchronously
-                      Navigator.of(context).pushReplacement(
-                        MaterialPageRoute(
-                          builder: (_) => const NavbarMainScreen(),
-                        ),
-                      );
-                    } catch (e) {
-                      setState(() {
-                        isLoading = false;
-                      });
-                      if (!e.toString().contains("canceled")) {
-                        errorDialog(authProvider.errorMessage);
-                      }
-                    }
+                    signInWithApple(authProvider);
                   },
                 ),
               ),
@@ -317,6 +281,48 @@ class _LoginScreenState extends State<LoginScreen> {
         ),
       );
     });
+  }
+
+  void signInWithGoogle(AuthProvider authProvider) async {
+    try {
+      setState(() => isLoading = true);
+      await authProvider.signingWithGoogle(context);
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => const NavbarMainScreen(),
+        ),
+      );
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+      if (!e.toString().contains("Dissmiss")) {
+        errorDialog(authProvider.errorMessage);
+      }
+    }
+  }
+
+  void signInWithApple(AuthProvider authProvider) async {
+    try {
+      setState(() {
+        isLoading = true;
+      });
+      await authProvider.sigingWithApple(context);
+      if (!mounted) return;
+      Navigator.of(context).pushReplacement(
+        MaterialPageRoute(
+          builder: (_) => const NavbarMainScreen(),
+        ),
+      );
+    } catch (e) {
+      setState(() {
+        isLoading = false;
+      });
+      if (!e.toString().contains("canceled")) {
+        errorDialog(authProvider.errorMessage);
+      }
+    }
   }
 
   void signIn(AuthProvider authProvider) async {

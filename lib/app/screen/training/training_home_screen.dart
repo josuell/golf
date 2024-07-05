@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/training_fault/training_fault_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_fault/training_faults_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
@@ -576,6 +577,14 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                       trainingFaultProvider.trainingFaultList[index].poster!,
                   labelText:
                       trainingFaultProvider.trainingFaultList[index].title!,
+                  onTap: () {
+                    pushScreenWithNavBar(
+                      context,
+                      TrainingFaultDetailsScreen(
+                        fault: trainingFaultProvider.trainingFaultList[index],
+                      ),
+                    );
+                  },
                 );
         },
       ),

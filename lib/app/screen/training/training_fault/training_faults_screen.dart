@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
@@ -217,12 +216,13 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
       onTap: () {
-        if (_videoMainController!.isInitialised) {
+        if (_videoMainController != null &&
+            _videoMainController!.isInitialised) {
           _videoMainController!.pause();
         }
         pushScreenWithNavBar(
           context,
-          FaultDetailsScreen(
+          TrainingFaultDetailsScreen(
             fault: fault,
           ),
         );

@@ -13,16 +13,18 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
-class FaultDetailsScreen extends StatefulWidget {
+class TrainingFaultDetailsScreen extends StatefulWidget {
   final TrainingFaultModel fault;
 
-  const FaultDetailsScreen({super.key, required this.fault});
+  const TrainingFaultDetailsScreen({super.key, required this.fault});
 
   @override
-  State<FaultDetailsScreen> createState() => _FaultDetailsScreenState();
+  State<TrainingFaultDetailsScreen> createState() =>
+      _TrainingFaultDetailsScreenState();
 }
 
-class _FaultDetailsScreenState extends State<FaultDetailsScreen> {
+class _TrainingFaultDetailsScreenState
+    extends State<TrainingFaultDetailsScreen> {
   bool onError = false;
   PodPlayerController? _videoMainController;
 
