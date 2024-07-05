@@ -901,5 +901,13 @@
     "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
     "@days":{
         "description":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
+    },
+    "startTraining":"Démarrer l'entrainement",
+    "@startTraining":{
+        "description":"Démarrer l'entrainement"
+    },
+    "drill":"Drill",
+    "@drill":{
+        "description":"Drill"
     }
 }

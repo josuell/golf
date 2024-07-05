@@ -211,5 +211,8 @@
     "time":"Temps",
     "myTrainingPlan":"Mon plan d'entrainement",
     "trainigPercent":"% de training",
-    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
+    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
+    "startTraining":"Démarrer l'entrainement",
+    "drill":"Drill"
+
 }
