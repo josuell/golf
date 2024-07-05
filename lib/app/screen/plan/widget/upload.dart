@@ -37,7 +37,6 @@ class _UploadState extends State<Upload> {
   }
 
   Future<void> _dialogBuilder(BuildContext context) {
-    final txt = ["Entry A", "Entry B", "Entry C","Entry C","Entry C","Entry C"];
     return showDialog<void>(
       context: context,
       builder: (BuildContext context) {
@@ -62,7 +61,7 @@ class _UploadState extends State<Upload> {
                       color: Colors.white,
                     ),
                     shrinkWrap: true,
-                    itemCount: txt.length,
+                    itemCount: widget.menuImportData.length,
                     itemBuilder: (context, index) {
                       return ListTile(
                         title: Text(
