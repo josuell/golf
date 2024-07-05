@@ -1,29 +1,85 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class PlanBloc extends StatelessWidget {
-  const PlanBloc({super.key});
+class PlanBloc extends StatefulWidget {
+  final bool? canBeSelected;
+  final void Function(bool selected)? onSelected;
+  const PlanBloc({
+    super.key,
+    this.onSelected,
+    this.canBeSelected = false,
+  });
 
+  @override
+  State<PlanBloc> createState() => _PlanBlocState();
+}
+
+class _PlanBlocState extends State<PlanBloc> {
+  bool isSelected = false;
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       color: Colors.white,
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.symmetric(
+        horizontal: 10,
+        vertical: 16,
+      ),
       child: Row(
-        crossAxisAlignment: CrossAxisAlignment.start,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
-          const Expanded(
-            child: SizedBox(
-                height: 156,
-                child: CustomCachedImage(
-                  imageUrl: "",
-                )),
+          Visibility(
+            visible: widget.canBeSelected!,
+            child: Checkbox(
+              value: isSelected,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(20),
+              ),
+              fillColor: MaterialStateProperty.resolveWith((states) {
+                if (!states.contains(MaterialState.selected)) {
+                  return ColorsPallete.grey20;
+                }
+                return null;
+              }),
+              side: const BorderSide(
+                color: Colors.transparent,
+                width: 0,
+              ),
+              checkColor: Colors.white,
+              activeColor: ColorsPallete.green60,
+              onChanged: (selected) {
+                setState(() {
+                  isSelected = !isSelected;
+                });
+                if (widget.onSelected != null) {
+                  widget.onSelected!(isSelected);
+                }
+              },
+            ),
+          ),
+          Expanded(
+            child: LayoutBuilder(
+              builder: (context, constraints) {
+                return Container(
+                  height: constraints.maxWidth,
+                  width: constraints.maxWidth,
+                  clipBehavior: Clip.antiAlias,
+                  decoration: BoxDecoration(
+                    borderRadius: BorderRadius.circular(10),
+                  ),
+                  child: CustomCachedImage(
+                    imageUrl: "",
+                    defaultImageErrorPath: AppImageAssets.golf,
+                  ),
+                );
+              },
+            ),
           ),
           const SizedBox(
             width: 16,
