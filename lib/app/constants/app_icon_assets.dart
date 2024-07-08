@@ -29,4 +29,9 @@ class AppIconAssets {
   static String backButton = "$iconBasePath/back-button.svg";
   static String backButtonWhite = "$iconBasePath/back-button-white.svg";
   static String whiteCalendar = "$iconBasePath/cal.svg";
+  static String practiceIcon = "$iconBasePath/practiceIcon.svg";
+  static String parcourIcon = "$iconBasePath/parcourIcon.svg";
+  static String physicIcon = "$iconBasePath/physiqueIcon.svg";
+  static String othersIcon = "$iconBasePath/othersIcon.svg";
+  static String others = "$iconBasePath/others.png";
 }
