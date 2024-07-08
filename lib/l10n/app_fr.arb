@@ -202,5 +202,17 @@
     "formationPayFor":"Paiement pour la formation de {price}",
     "noData":"Aucune donnée disponible pour le moment",
     "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
-    "noDescription":"Aucune description"
+    "noDescription":"Aucune description",
+    "select":"Sélectionner",
+    "addTraining":"Ajouter un entrainement",
+    "schedule":"Horaire",
+    "sector":"Secteur",
+    "theme":"Thème",
+    "time":"Temps",
+    "myTrainingPlan":"Mon plan d'entrainement",
+    "trainigPercent":"% de training",
+    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
+    "startTraining":"Démarrer l'entrainement",
+    "drill":"Drill"
+
 }

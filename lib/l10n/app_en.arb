@@ -865,5 +865,49 @@
     "noDescription":"Aucune description",
     "@noDescription":{
         "description":"Aucune description"
+    },
+    "select":"Sélectionner",
+    "@select":{
+        "description":"Sélectionner"
+    },
+    "addTraining":"Ajouter un entrainement",
+    "@addTraining":{
+        "description":"Ajouter un entrainement"
+    },
+    "schedule":"Horaire",
+    "@schedule":{
+        "description":"Horaire"
+    },
+    "sector":"Secteur",
+    "@sector":{
+        "description":"Secteur"
+    },
+    "theme":"Thème",
+    "@theme":{
+        "description":"Thème"
+    },
+    "time":"Temps",
+    "@time":{
+        "description":"Temps"
+    },
+    "myTrainingPlan":"Mon plan d'entrainement",
+    "@myTrainingPlan":{
+        "description":"Mon plan d'entrainement"
+    },
+    "trainigPercent":"% de training",
+    "@trainigPercent":{
+        "description":"% de training"
+    },
+    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
+    "@days":{
+        "description":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
+    },
+    "startTraining":"Démarrer l'entrainement",
+    "@startTraining":{
+        "description":"Démarrer l'entrainement"
+    },
+    "drill":"Drill",
+    "@drill":{
+        "description":"Drill"
     }
 }
