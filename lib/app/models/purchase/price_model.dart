@@ -1,19 +1,21 @@
 class PriceModel {
-  final int? id;
   final String? uuid;
-  final String? interval;
+  final int? interval;
+  final bool? isMonth;
   final double price;
   final String? promoCode;
+  final int? promoPrice;
   final int? promoReductionRate;
   final String? promoExpireAt;
   final String? stripePriceId;
 
   PriceModel({
-    this.id,
     this.uuid,
     this.interval,
+    this.isMonth,
     required this.price,
     this.promoCode,
+    this.promoPrice,
     this.promoReductionRate,
     this.promoExpireAt,
     this.stripePriceId,
@@ -21,11 +23,12 @@ class PriceModel {
 
   factory PriceModel.fromJson(Map<String, dynamic> json) {
     return PriceModel(
-      id: json["id"] ?? 0,
       uuid: json["uuid"] ?? "",
-      interval: json["interval"] ?? "",
-      price: json["price"],
+      interval: json["stepInterval"] ?? 0,
+      isMonth: json["isMonth"] ?? false,
+      price: double.tryParse(json["price"].toString())!,
       promoCode: json["promoCode"] ?? "",
+      promoPrice: json["promoPrice"] ?? 0,
       promoReductionRate: json["promoReductionRate"] ?? 1,
       promoExpireAt: json["promoExpireAt"] ?? "",
       stripePriceId: json["stripePriceId"] ?? "",
@@ -37,9 +40,9 @@ class PriceModel {
     if (identical(this, other)) return true;
 
     return other is PriceModel &&
-        other.id == id &&
         other.uuid == uuid &&
         other.interval == interval &&
+        other.isMonth == isMonth &&
         other.price == price &&
         other.promoCode == promoCode &&
         other.promoReductionRate == promoReductionRate &&
@@ -49,9 +52,9 @@ class PriceModel {
 
   @override
   int get hashCode {
-    return id.hashCode ^
-        uuid.hashCode ^
+    return uuid.hashCode ^
         interval.hashCode ^
+        isMonth.hashCode ^
         price.hashCode ^
         promoCode.hashCode ^
         promoReductionRate.hashCode ^

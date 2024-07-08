@@ -7,17 +7,24 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
-import 'package:inside_golf_mobile/app/screen/training/fault/training_faults_list_screen.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/training_fault/training_fault_details_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/training_fault/training_faults_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/speed_trainings_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/custom_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/videos/list_videos_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/videos/videos_categories_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/free_categories_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/videos/pro_categories_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/training_layout.dart';
 import 'package:inside_golf_mobile/app/screen/user/question/welcome_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -27,9 +34,11 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart
 import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -46,6 +55,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   int allProgramIndexSelected = -1;
   bool fetchDataHasError = false;
   List<TrainingLayout> trainingLayout = [];
+  List<dynamic> customTrainingLayout = [];
 
   @override
   void initState() {
@@ -54,13 +64,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       QuestionProvider questionProvider =
           Provider.of<QuestionProvider>(context, listen: false);
       questionProvider.getQuestion();
-      try {
-        fetchData();
-      } catch (e) {
-        setState(() {
-          fetchDataHasError = true;
-        });
-      }
+      fetchData();
     });
   }
 
@@ -70,168 +74,64 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           Provider.of<ProgramProvider>(context, listen: false);
       SpeedTrainingProvider speedTrainingProvider =
           Provider.of<SpeedTrainingProvider>(context, listen: false);
-      var morphotypesProvider =
+      MorphotypesProvider morphotypesProvider =
           Provider.of<MorphotypesProvider>(context, listen: false);
-      var videosProvider = Provider.of<VideosProvider>(context, listen: false);
-      buildTrainingLayout(
-          programProvider, speedTrainingProvider, morphotypesProvider);
+      VideosProvider videosProvider =
+          Provider.of<VideosProvider>(context, listen: false);
+      TrainingFaultProvider trainingFaultProvider =
+          Provider.of<TrainingFaultProvider>(context, listen: false);
+      CoachProvider coachProvider =
+          Provider.of<CoachProvider>(context, listen: false);
+
       Future.wait([
         programProvider.getAllPrograms(),
         speedTrainingProvider.getSpeedTrainings(),
         morphotypesProvider.getCategories(),
-        videosProvider.getCategories(CategoryType.pro),
-        videosProvider.getCategories(CategoryType.free),
-      ]).then((value) {
-        if (programProvider.programs.isEmpty) {
-          trainingLayout.removeAt(ConstantValue.programTrainingLayoutIndex);
-        }
-        if (speedTrainingProvider.speedTrainings.isEmpty) {
-          trainingLayout.removeAt(ConstantValue.speedTrainingLayoutIndex);
-        }
-        if (morphotypesProvider.categories.isEmpty) {
-          trainingLayout.removeAt(ConstantValue.morphotypeTrainingLayoutIndex);
-        }
-        if (videosProvider.proVideoList.isEmpty) {
-          trainingLayout.removeAt(ConstantValue.proVideoTrainingLayoutIndex);
-        }
-        if (videosProvider.freeVideoList.isEmpty) {
-          trainingLayout.removeAt(ConstantValue.freeVideoTrainingLayoutIndex);
-        }
-      });
+        trainingFaultProvider.getTrainingFaults(),
+        coachProvider.getAllCoaches(),
+        videosProvider.getFreeCategories(),
+        videosProvider.getTop10(),
+        videosProvider.getCustomSectionList(),
+      ]).then((value) => print("Request done"));
     } catch (e) {
+      setState(() {
+        fetchDataHasError = true;
+      });
       throw Exception();
     }
-  }
-
-  void buildTrainingLayout(
-    ProgramProvider programProvider,
-    SpeedTrainingProvider speedTrainingProvider,
-    MorphotypesProvider morphotypesProvider,
-  ) {
-    trainingLayout = [
-      TrainingLayout(
-        layoutIndex: ConstantValue.programTrainingLayoutIndex,
-        heigthCard: MediaQuery.of(context).size.height / 3.5,
-        title: AppLocalizations.of(context)!.allProgram,
-        gallery: TrainingLayoutGallery.big,
-        onButtonPressed: () {
-          pushScreenWithNavBar(context, const ProgramsScreen());
-        },
-        cardContent: Container(),
-      ),
-      TrainingLayout(
-          layoutIndex: ConstantValue.topTrainingLayoutIndex,
-          heigthCard: MediaQuery.of(context).size.height / 3.5,
-          title: AppLocalizations.of(context)!.top(10),
-          gallery: TrainingLayoutGallery.small,
-          isBackgroundDark: false,
-          onButtonPressed: () {},
-          cardContent: Container()),
-      TrainingLayout(
-        layoutIndex: ConstantValue.speedTrainingLayoutIndex,
-        heigthCard: MediaQuery.of(context).size.height / 3.5,
-        title: AppLocalizations.of(context)!.speedTraining,
-        gallery: TrainingLayoutGallery.mid,
-        isBackgroundDark: false,
-        onButtonPressed: () {
-          pushScreenWithNavBar(
-            context,
-            const SpeedTrainingsScreen(),
-          );
-        },
-        cardContent: Container(),
-      ),
-      TrainingLayout(
-        layoutIndex: ConstantValue.faultsTrainingLayoutIndex,
-        heigthCard: MediaQuery.of(context).size.height / 3.5,
-        title: AppLocalizations.of(context)!.trainingFault,
-        isBackgroundDark: true,
-        gallery: TrainingLayoutGallery.trainingFault,
-        onButtonPressed: () {
-          pushScreenWithNavBar(
-            context,
-            const TrainingFaultsListScreen(),
-          );
-        },
-        cardContent: Container(),
-      ),
-      TrainingLayout(
-        layoutIndex: ConstantValue.morphotypeTrainingLayoutIndex,
-        heigthCard: MediaQuery.of(context).size.height / 3.5,
-        title: AppLocalizations.of(context)!.morphotypes,
-        isBackgroundDark: false,
-        gallery: TrainingLayoutGallery.small,
-        onButtonPressed: () {
-          pushScreenWithNavBar(
-            context,
-            const MorphotypesCategoriesScreen(),
-          );
-        },
-        cardContent: Container(),
-      ),
-      TrainingLayout(
-        layoutIndex: ConstantValue.freeVideoTrainingLayoutIndex,
-        heigthCard: MediaQuery.of(context).size.height / 3.5,
-        title: AppLocalizations.of(context)!.freeVideo,
-        isBackgroundDark: true,
-        gallery: TrainingLayoutGallery.small,
-        onButtonPressed: () {
-          pushScreenWithNavBar(
-            context,
-            VideosCategoriesScreen(
-              categoryType: CategoryType.free,
-              appBarTitle: AppLocalizations.of(context)!.freeVideo,
-            ),
-          );
-        },
-        cardContent: Container(),
-      ),
-      TrainingLayout(
-        layoutIndex: ConstantValue.proVideoTrainingLayoutIndex,
-        heigthCard: MediaQuery.of(context).size.height / 3.5,
-        title: AppLocalizations.of(context)!.videoPerPro,
-        isBackgroundDark: false,
-        gallery: TrainingLayoutGallery.small,
-        onButtonPressed: () {
-          pushScreenWithNavBar(
-            context,
-            VideosCategoriesScreen(
-              categoryType: CategoryType.pro,
-              appBarTitle: AppLocalizations.of(context)!.videoPerPro,
-            ),
-          );
-        },
-        cardContent: Container(),
-      ),
-    ];
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer6<QuestionProvider, ProgramProvider, SpeedTrainingProvider,
-            MorphotypesProvider, VideosProvider, HelperProvider>(
+    return Consumer6<CoachProvider, ProgramProvider, SpeedTrainingProvider,
+            MorphotypesProvider, VideosProvider, TrainingFaultProvider>(
         builder: (context,
-            questionProvider,
+            coachProvider,
             programProvider,
             speedTrainingProvider,
             morphotypesProvider,
             videosProvider,
-            helperProvider,
+            trainingFaultProvider,
             _) {
-      if (helperProvider.isRedirected) {
+      if (Provider.of<HelperProvider>(context, listen: false).isRedirected) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           pushWithNavBar(
             context,
             MaterialPageRoute(
-              builder: (_) => helperProvider.screenRedirection!,
+              builder: (_) =>
+                  Provider.of<HelperProvider>(context, listen: false)
+                      .screenRedirection!,
             ),
           );
         });
       }
-      if (questionProvider.onFetchQuestionError || fetchDataHasError) {
+      if (Provider.of<QuestionProvider>(context, listen: false)
+              .onFetchQuestionError ||
+          fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
-          questionProvider.resetErrorState();
+          Provider.of<QuestionProvider>(context, listen: false)
+              .resetErrorState();
           setState(() {
             fetchDataHasError = false;
           });
@@ -242,65 +142,248 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
               if (fetchDataHasError) {
                 fetchData();
               } else {
-                questionProvider.getQuestion();
+                Provider.of<QuestionProvider>(context, listen: false)
+                    .getQuestion();
               }
             },
           );
         });
       } else {
-        showQuestionDialog(questionProvider, word);
+        showQuestionDialog(
+            Provider.of<QuestionProvider>(context, listen: false), word);
       }
       return LoaderWrapper(
-        isLoading: questionProvider.isLoading,
+        isLoading:
+            Provider.of<QuestionProvider>(context, listen: false).isLoading,
         child: Scaffold(
           backgroundColor: ColorsPallete.blue80,
           appBar: AppBar(
             backgroundColor: ColorsPallete.blue80,
             scrolledUnderElevation: 0,
-            title: PreferredSize(
-              preferredSize: const Size.fromHeight(56.0),
-              child: CustomTextField(
-                  hintColor: ColorsPallete.blue80,
-                  hintText: AppLocalizations.of(context)!.programsHint,
-                  onChange: (value) {},
-                  validator: (validator) => null,
-                  prefixIcon: Container(
-                    margin:
-                        const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
-                    padding: const EdgeInsets.all(5),
-                    height: 38,
-                    width: 38,
-                    child: SvgPicture.asset(
-                      AppIconAssets.searchIcon,
-                      fit: BoxFit.contain,
-                    ),
-                  )),
+            title: CustomTextField(
+              hintColor: ColorsPallete.blue80,
+              hintText: AppLocalizations.of(context)!.programsHint,
+              onChange: (value) {},
+              validator: (validator) => null,
+              prefixIcon: Container(
+                margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
+                padding: const EdgeInsets.symmetric(horizontal: 5),
+                height: 38,
+                width: 38,
+                child: SvgPicture.asset(
+                  AppIconAssets.searchIcon,
+                  fit: BoxFit.contain,
+                ),
+              ),
             ),
           ),
-          body: SingleChildScrollView(
-            child: Padding(
-              padding: EdgeInsets.only(
-                  bottom: MediaQuery.of(context).viewInsets.bottom),
-              child: Column(
-                children: [
-                  ListView.builder(
-                    itemCount: trainingLayout.length,
-                    shrinkWrap: true,
-                    physics: const NeverScrollableScrollPhysics(),
-                    itemBuilder: (context, index) {
-                      return TrainingLayout(
-                        title: trainingLayout[index].title,
-                        isBackgroundDark: index.isEven,
-                        gallery: trainingLayout[index].gallery,
-                        onButtonPressed: trainingLayout[index].onButtonPressed,
-                        cardContent: buildWidgetLayout(
-                          trainingLayout[index].layoutIndex!,
-                          index.isEven,
+          body: Padding(
+            padding: const EdgeInsets.only(top: 16),
+            child: RefreshIndicator(
+              onRefresh: fetchData,
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    Column(
+                      children: [
+                        Visibility(
+                          visible: programProvider.programs.isNotEmpty ||
+                              programProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex:
+                                ConstantValue.programTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.allProgram,
+                            gallery: TrainingLayoutGallery.big,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                const ProgramsScreen(),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.programTrainingLayoutIndex,
+                            ),
+                          ),
                         ),
-                      );
-                    },
-                  ),
-                ],
+                        Visibility(
+                          visible: videosProvider.top10.isNotEmpty ||
+                              videosProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex: ConstantValue.topTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.top(10),
+                            gallery: TrainingLayoutGallery.small,
+                            isBackgroundDark: false,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                ListVideosScreen(
+                                  title: word.top(10),
+                                  categoryType: CategoryType.top,
+                                ),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.topTrainingLayoutIndex,
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible:
+                              speedTrainingProvider.speedTrainings.isNotEmpty ||
+                                  speedTrainingProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex: ConstantValue.speedTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.speedTraining,
+                            gallery: TrainingLayoutGallery.mid,
+                            isBackgroundDark: false,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                const SpeedTrainingsScreen(),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.speedTrainingLayoutIndex,
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible: trainingFaultProvider
+                                  .trainingFaultParams.sections!.isNotEmpty ||
+                              trainingFaultProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex:
+                                ConstantValue.faultsTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.trainingFault,
+                            isBackgroundDark: true,
+                            gallery: TrainingLayoutGallery.trainingFault,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                const TrainingFaultsScreen(),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.faultsTrainingLayoutIndex,
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible: morphotypesProvider.categories.isNotEmpty ||
+                              morphotypesProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex:
+                                ConstantValue.morphotypeTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.morphotypes,
+                            isBackgroundDark: false,
+                            gallery: TrainingLayoutGallery.small,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                const MorphotypesCategoriesScreen(),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.morphotypeTrainingLayoutIndex,
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible: videosProvider.freeCategoryList.isNotEmpty ||
+                              videosProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex:
+                                ConstantValue.freeVideoTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.freeVideo,
+                            isBackgroundDark: true,
+                            gallery: TrainingLayoutGallery.small,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                FreeCategoriesScreen(
+                                  appBarTitle:
+                                      AppLocalizations.of(context)!.freeVideo,
+                                ),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.freeVideoTrainingLayoutIndex,
+                            ),
+                          ),
+                        ),
+                        Visibility(
+                          visible: coachProvider.coachList.isNotEmpty ||
+                              videosProvider.isLoading,
+                          child: TrainingLayout(
+                            layoutIndex:
+                                ConstantValue.proVideoTrainingLayoutIndex,
+                            heigthCard:
+                                MediaQuery.of(context).size.height / 3.5,
+                            title: AppLocalizations.of(context)!.videoPerPro,
+                            isBackgroundDark: false,
+                            gallery: TrainingLayoutGallery.small,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                ProCategoriesScreen(
+                                  appBarTitle:
+                                      AppLocalizations.of(context)!.videoPerPro,
+                                ),
+                              );
+                            },
+                            cardContent: _buildWidgetLayout(
+                              ConstantValue.proVideoTrainingLayoutIndex,
+                            ),
+                          ),
+                        ),
+                      ],
+                    ),
+                    ListView.builder(
+                      itemCount: videosProvider.customSectionList.length,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (context, index) {
+                        return Visibility(
+                          visible: videosProvider.customSectionList[index]
+                              .videoCategories!.isNotEmpty,
+                          child: TrainingLayout(
+                            isBackgroundDark: index.isEven,
+                            layoutIndex: index,
+                            title:
+                                videosProvider.customSectionList[index].title,
+                            onButtonPressed: () {
+                              pushScreenWithNavBar(
+                                context,
+                                CustomCategoriesScreen(
+                                  sectionID: videosProvider
+                                      .customSectionList[index].id,
+                                  appBarTitle: videosProvider
+                                      .customSectionList[index].title,
+                                ),
+                              );
+                            },
+                            cardContent: _buildTrainingCustomLayout(
+                              videosProvider
+                                  .customSectionList[index].videoCategories!,
+                            ),
+                          ),
+                        );
+                      },
+                    ),
+                  ],
+                ),
               ),
             ),
           ),
@@ -309,45 +392,44 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  Widget buildWidgetLayout(int index, bool isDarker) {
+  Widget _buildWidgetLayout(int index) {
     switch (index) {
       case ConstantValue.programTrainingLayoutIndex:
-        return buildTrainingLayoutProgram(
+        return _buildTrainingLayoutProgram(
           Provider.of<ProgramProvider>(context, listen: false),
         );
       case ConstantValue.topTrainingLayoutIndex:
-        return buildTrainingLayoutTop(
-          Provider.of<ProgramProvider>(context, listen: false),
+        return _buildTrainingLayoutTop(
+          Provider.of<VideosProvider>(context, listen: false),
         );
       case ConstantValue.speedTrainingLayoutIndex:
-        return buildTrainingLayoutSpeedTraining(
+        return _buildTrainingLayoutSpeedTraining(
           Provider.of<SpeedTrainingProvider>(context, listen: false),
         );
       case ConstantValue.faultsTrainingLayoutIndex:
-        return buildTrainingLayoutTrainingFault(
-          Provider.of<SpeedTrainingProvider>(context, listen: false),
-          isDarker,
+        return _buildTrainingLayoutTrainingFault(
+          Provider.of<TrainingFaultProvider>(context, listen: false),
         );
       case ConstantValue.morphotypeTrainingLayoutIndex:
-        return buildTrainingLayoutMorphotype(
+        return _buildTrainingLayoutMorphotype(
           Provider.of<MorphotypesProvider>(context, listen: false),
         );
       case ConstantValue.freeVideoTrainingLayoutIndex:
-        return buildTrainingLayoutFreeVideo(
+        return _buildTrainingLayoutFreeVideo(
           Provider.of<VideosProvider>(context, listen: false),
         );
       case ConstantValue.proVideoTrainingLayoutIndex:
-        return buildTrainingLayoutProVideo(
-          Provider.of<VideosProvider>(context, listen: false),
+        return _buildTrainingLayoutProVideo(
+          Provider.of<CoachProvider>(context, listen: false),
         );
       default:
-        return buildTrainingLayoutProgram(
+        return _buildTrainingLayoutProgram(
           Provider.of<ProgramProvider>(context, listen: false),
         );
     }
   }
 
-  Widget buildTrainingLayoutProgram(ProgramProvider programProvider) {
+  Widget _buildTrainingLayoutProgram(ProgramProvider programProvider) {
     return SizedBox(
       width: 310,
       height: 252,
@@ -392,39 +474,59 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutTop(ProgramProvider programProvider) {
+  Widget _buildTrainingLayoutTop(VideosProvider videosProvider) {
     return SizedBox(
       width: 155,
       height: 207,
       child: ListView.builder(
-        itemCount: 3,
+        itemCount: videosProvider.isLoading ? 3 : videosProvider.top10.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return SmallGallery(
-            imageUrl:
-                'https://img.freepik.com/photos-gratuite/gros-plan-joueur-golf_23-2150947215.jpg?t=st=1716817090~exp=1716820690~hmac=d0c9a893507a26fb2e0e7816a799d0ff95734e79197eb8018de660ae1c8e891e&w=360',
-            title: 'Chipping',
-            isLoading: programProvider.isLoading,
-            showBadge: false,
-            index: index + 1,
-          );
+          return videosProvider.isLoading
+              ? SmallGallery(
+                  imageUrl: '',
+                  title: 'Chipping',
+                  isLoading: videosProvider.isLoading,
+                  showBadge: false,
+                  index: index + 1,
+                )
+              : SmallGallery(
+                  imageUrl: videosProvider.top10[index].thumbnail!,
+                  title: videosProvider.top10[index].title!,
+                  isLoading: videosProvider.isLoading,
+                  showBadge: false,
+                  index: index + 1,
+                  onTap: () {
+                    pushScreen(
+                      context,
+                      screen: VideoPreview(
+                        videoId: FormatStringUtils.parseVimeoUrlToID(
+                          videosProvider.top10[index].videoUrl!,
+                        ),
+                        defaultImageUrl: videosProvider.top10[index].thumbnail!,
+                        video: videosProvider.top10[index],
+                      ),
+                    );
+                  },
+                );
         },
       ),
     );
   }
 
-  Widget buildTrainingLayoutSpeedTraining(
-      SpeedTrainingProvider speedTrainingProvider) {
+  Widget _buildTrainingLayoutSpeedTraining(
+    SpeedTrainingProvider speedTrainingProvider,
+  ) {
     return SizedBox(
       width: 314,
       height: 119,
       child: ListView.builder(
-        itemCount: speedTrainingProvider.onLoading
+        itemCount: speedTrainingProvider.isLoading
             ? 3
             : speedTrainingProvider.speedTrainings.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return speedTrainingProvider.onLoading
+          return speedTrainingProvider.isLoading
               ? MidGallery(
                   imageUrl:
                       speedTrainingProvider.defaultSpeedTrainings.imageUrl,
@@ -435,45 +537,73 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   imageUrl:
                       speedTrainingProvider.speedTrainings[index].imageUrl,
                   title: speedTrainingProvider.speedTrainings[index].title,
+                  onTap: () {
+                    pushWithNavBar(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => SubThemeScreen(
+                          speedTraining:
+                              speedTrainingProvider.speedTrainings[index],
+                        ),
+                      ),
+                    );
+                  },
                 );
         },
       ),
     );
   }
 
-  Widget buildTrainingLayoutTrainingFault(
-    SpeedTrainingProvider speedTrainingProvider,
-    bool isDarker,
+  Widget _buildTrainingLayoutTrainingFault(
+    TrainingFaultProvider trainingFaultProvider,
   ) {
     return SizedBox(
       width: 114,
       height: 141,
       child: ListView.builder(
-        itemCount: 3,
+        itemCount: trainingFaultProvider.isLoading
+            ? 3
+            : trainingFaultProvider.trainingFaultList.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return TrainingFautesGallery(
-            imageUrl: 'https://www.svgrepo.com/show/19461/url-link.svg',
-            labelText: "Pas d'angles",
-            isDarker: isDarker,
-          );
+          return trainingFaultProvider.isLoading
+              ? const TrainingFautesGallery(
+                  imageUrl: '',
+                  labelText: "Pas d'angles",
+                  isLoading: true,
+                )
+              : TrainingFautesGallery(
+                  imageUrl:
+                      trainingFaultProvider.trainingFaultList[index].poster!,
+                  labelText:
+                      trainingFaultProvider.trainingFaultList[index].title!,
+                  onTap: () {
+                    pushScreenWithNavBar(
+                      context,
+                      TrainingFaultDetailsScreen(
+                        fault: trainingFaultProvider.trainingFaultList[index],
+                      ),
+                    );
+                  },
+                );
         },
       ),
     );
   }
 
-  Widget buildTrainingLayoutMorphotype(
-      MorphotypesProvider morphotypesProvider) {
+  Widget _buildTrainingLayoutMorphotype(
+    MorphotypesProvider morphotypesProvider,
+  ) {
     return SizedBox(
       width: 155,
       height: 207,
       child: ListView.builder(
-        itemCount: morphotypesProvider.onLoading
+        itemCount: morphotypesProvider.isLoading
             ? 3
             : morphotypesProvider.categories.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return morphotypesProvider.onLoading
+          return morphotypesProvider.isLoading
               ? SmallGallery(
                   imageUrl:
                       morphotypesProvider.defaultMorphotypeCategory.imageUrl,
@@ -486,7 +616,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   imageUrl: morphotypesProvider.categories[index].imageUrl,
                   title: morphotypesProvider.categories[index].title,
                   showBadge: false,
-                  isLoading: morphotypesProvider.onLoading,
+                  isLoading: morphotypesProvider.isLoading,
                   index: index + 1,
                   onTap: () {
                     pushScreenWithNavBar(
@@ -501,13 +631,14 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutFreeVideo(VideosProvider videosProvider) {
+  Widget _buildTrainingLayoutFreeVideo(VideosProvider videosProvider) {
     return SizedBox(
       width: 155,
       height: 207,
       child: ListView.builder(
-        itemCount:
-            videosProvider.isLoading ? 3 : videosProvider.freeVideoList.length,
+        itemCount: videosProvider.isLoading
+            ? 3
+            : videosProvider.freeCategoryList.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
           return videosProvider.isLoading
@@ -520,18 +651,21 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                 )
               : SmallGallery(
                   onTap: () {
+                    videosProvider.setFreeVideoList(
+                        videosProvider.freeCategoryList[index]);
                     pushScreenWithNavBar(
                       context,
                       ListVideosScreen(
-                        title: videosProvider.freeVideoList[index].title,
+                        title: videosProvider.freeCategoryList[index].title!,
                         addPrefix: false,
                         categoryType: CategoryType.free,
-                        videoCategoryModel: videosProvider.freeVideoList[index],
+                        freeCategoryModel:
+                            videosProvider.freeCategoryList[index],
                       ),
                     );
                   },
-                  imageUrl: videosProvider.freeVideoList[index].imageUrl,
-                  title: videosProvider.freeVideoList[index].title,
+                  imageUrl: videosProvider.freeCategoryList[index].imageUrl!,
+                  title: videosProvider.freeCategoryList[index].title!,
                   showBadge: true,
                   index: index + 1,
                   tag: Padding(
@@ -569,19 +703,19 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
-  Widget buildTrainingLayoutProVideo(VideosProvider videosProvider) {
+  Widget _buildTrainingLayoutProVideo(CoachProvider coachProvider) {
     return SizedBox(
       width: 155,
       height: 207,
       child: Builder(builder: (context) {
         return ListView.builder(
           itemCount:
-              videosProvider.isLoading ? 3 : videosProvider.proVideoList.length,
+              coachProvider.isLoading ? 3 : coachProvider.coachList.length,
           scrollDirection: Axis.horizontal,
           itemBuilder: (context, index) {
-            return videosProvider.isLoading
+            return coachProvider.isLoading
                 ? const SmallGallery(
-                    title: "Free video",
+                    title: "Pro video",
                     imageUrl: "imageUrl",
                     isLoading: true,
                     showBadge: false,
@@ -589,19 +723,20 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   )
                 : SmallGallery(
                     onTap: () {
+                      coachProvider
+                          .setCoachVideoList(coachProvider.coachList[index]);
                       pushScreenWithNavBar(
                         context,
                         ListVideosScreen(
-                          videoCategoryModel:
-                              videosProvider.proVideoList[index],
-                          title: videosProvider.proVideoList[index].title,
+                          title: coachProvider.coachList[index].firstname!,
                           addPrefix: true,
+                          coachModel: coachProvider.coachList[index],
                           categoryType: CategoryType.pro,
                         ),
                       );
                     },
-                    imageUrl: videosProvider.proVideoList[index].imageUrl,
-                    title: videosProvider.proVideoList[index].title,
+                    imageUrl: coachProvider.coachList[index].imageUrl!,
+                    title: coachProvider.coachList[index].firstname!,
                     showBadge: false,
                     index: index + 1,
                   );
@@ -611,41 +746,73 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     );
   }
 
+  Widget _buildTrainingCustomLayout(List<CustomCategoryModel> videoCategories) {
+    return SizedBox(
+      width: 155,
+      height: 207,
+      child: ListView.builder(
+        itemCount: videoCategories.length,
+        scrollDirection: Axis.horizontal,
+        itemBuilder: (context, index) {
+          return SmallGallery(
+            imageUrl: videoCategories[index].imageUrl,
+            title: videoCategories[index].title,
+            showBadge: false,
+            index: index + 1,
+            onTap: () {
+              Provider.of<VideosProvider>(context, listen: false)
+                  .setCustomVideoList(videoCategories[index]);
+              pushScreenWithNavBar(
+                context,
+                ListVideosScreen(
+                  customCategoryModel: videoCategories[index],
+                  title: videoCategories[index].title,
+                  addPrefix: true,
+                  categoryType: CategoryType.custom,
+                ),
+              );
+            },
+          );
+        },
+      ),
+    );
+  }
+
   void showQuestionDialog(
       QuestionProvider userProvider, AppLocalizations word) {
-    // SchedulerBinding.instance.addPostFrameCallback((_) {
-    //   if (userProvider.questionModel != null &&
-    //       !isQuestionOnScreen &&
-    //       !userProvider.questionModel!.isAnsweredQuestion!) {
-    //     isQuestionOnScreen = true;
-    //     showDialog(
-    //       context: context,
-    //       barrierDismissible: false,
-    //       builder: (context) => PopScope(
-    //         canPop: false,
-    //         child: QuestionScreen(
-    //           questionModel: userProvider.questionModel!,
-    //           onCallback: () async {
-    //             await Provider.of<ProfilProvider>(context, listen: false)
-    //                 .getProfil(context);
-    //             successDialog(
-    //               word.userCreatedSuccess,
-    //               canPop: false,
-    //               autoClosed: userProvider.welcomeVideoUrl.isEmpty,
-    //               buttonText: word.iExplore,
-    //               onCallback: (ctx) {
-    //                 if (userProvider.welcomeVideoUrl.isNotEmpty) {
-    //                   Navigator.of(ctx).pop();
-    //                   welcomeVideoDialog(userProvider);
-    //                 }
-    //               },
-    //             );
-    //           },
-    //         ),
-    //       ),
-    //     );
-    //   }
-    // });
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (userProvider.questionModel != null &&
+          !isQuestionOnScreen &&
+          !userProvider.questionModel!.isAnsweredQuestion!) {
+        isQuestionOnScreen = true;
+        showDialog(
+          context: context,
+          barrierDismissible: false,
+          builder: (context) => PopScope(
+            canPop: false,
+            child: QuestionScreen(
+              questionModel: userProvider.questionModel!,
+              onCallback: () async {
+                await Provider.of<ProfilProvider>(context, listen: false)
+                    .getProfil(context);
+                successDialog(
+                  word.userCreatedSuccess,
+                  canPop: false,
+                  autoClosed: userProvider.welcomeVideoUrl.isEmpty,
+                  buttonText: word.iExplore,
+                  onCallback: (ctx) {
+                    if (userProvider.welcomeVideoUrl.isNotEmpty) {
+                      Navigator.of(ctx).pop();
+                      welcomeVideoDialog(userProvider);
+                    }
+                  },
+                );
+              },
+            ),
+          ),
+        );
+      }
+    });
   }
 
   void welcomeVideoDialog(QuestionProvider questionProvider) async {

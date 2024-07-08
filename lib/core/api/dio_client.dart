@@ -19,8 +19,9 @@ class DioClient {
     if (isRefreshing) {
       await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
     }
-    _token = await prefs.getStringValue('access_token');
-    _refreshToken = await prefs.getStringValue("refresh_token");
+    _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
+    _refreshToken =
+        await prefs.getStringValue(SharedPreferenceKey.refreshToken);
   }
 
   Future<void> updateToken(newToken, newRefreshToken) async {
@@ -33,11 +34,12 @@ class DioClient {
   }
 
   Future<void> deleteToken() async {
-    await prefs.setStringValue('access_token', "");
-    await prefs.setStringValue('refresh_token', "");
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
   }
 
-  Future<Dio> dio({String? resetPasswordToken = ""}) async {
+  Future<Dio> dio(
+      {String? resetPasswordToken = "", String? contentType}) async {
     await accessToken();
     // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
 
@@ -48,7 +50,7 @@ class DioClient {
       }
 
       options.baseUrl = ConstantValue.baseUrl;
-      options.headers['Accept'] = "application/json";
+      options.headers['Content-Type'] = contentType ?? "application/json";
 
       if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
         options.headers['Authorization'] = resetPasswordToken!.isNotEmpty
@@ -77,28 +79,33 @@ class DioClient {
   Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
     final options =
         Options(method: requestOptions.method, headers: requestOptions.headers);
-    return dio().then((method) => method.request<dynamic>(requestOptions.path,
+    return dio().then(
+      (method) => method.request<dynamic>(
+        requestOptions.path,
         data: requestOptions.data,
         queryParameters: requestOptions.queryParameters,
-        options: options));
+        options: options,
+      ),
+    );
   }
 
   Future<void> refreshToken() async {
-    final response = await dio().then(
-      (method) => method.post(
-        refreshTokenEndPoint,
-        data: {'refresh_token': _refreshToken},
-      ),
-    );
+    try {
+      final response = await dio().then(
+        (method) => method.post(
+          refreshTokenEndPoint,
+          data: {'refresh_token': _refreshToken},
+        ),
+      );
 
-    if (response.statusCode == 200) {
       isRefreshing = false;
       String newToken = response.data['token'];
       String newRefreshToken = response.data['refresh_token'];
       await updateToken(newToken, newRefreshToken);
-    } else {
+    } catch (e) {
       _token = null;
       await deleteToken();
+      throw Exception();
     }
   }
 }

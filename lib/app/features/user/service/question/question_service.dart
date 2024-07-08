@@ -17,6 +17,8 @@ class QuestionService {
       return QuestionModel.fromJson(response.data);
     } on DioException catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    } catch (e) {
+      throw Exception(e);
     }
   }
 

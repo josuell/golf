@@ -1,9 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
@@ -20,101 +19,48 @@ class Details extends StatelessWidget {
   final String solutionUuid;
   final int solutionDescriptionLength;
   final List<String> solutionDescription;
+  final void Function()? onThumbnailClicked;
 
-  const Details(
-      {super.key,
-      required this.videoUrl,
-      required this.thumbnail,
-      required this.uuid,
-      required this.subTitle,
-      required this.solutionsLength,
-      required this.solutionTitle,
-      required this.solutionVideoUrl,
-      required this.solutionThumbnailUrl,
-      required this.solutionUuid,
-      required this.solutionDescriptionLength,
-      required this.solutionDescription});
+  const Details({
+    super.key,
+    required this.videoUrl,
+    required this.thumbnail,
+    required this.uuid,
+    required this.subTitle,
+    required this.solutionsLength,
+    required this.solutionTitle,
+    required this.solutionVideoUrl,
+    required this.solutionThumbnailUrl,
+    required this.solutionUuid,
+    required this.solutionDescriptionLength,
+    required this.solutionDescription,
+    this.onThumbnailClicked,
+  });
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            CustomAppBar(
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          Container(
+            margin: const EdgeInsets.symmetric(vertical: 8),
+            child: correctionContainer(
+              context: context,
+              word: word,
+              textTheme: textTheme,
+              videoUrl: solutionVideoUrl,
+              thumbnail: solutionThumbnailUrl,
+              uuid: solutionUuid,
               title: solutionTitle,
+              descriptionLength: solutionDescriptionLength,
+              description: solutionDescription,
             ),
-            const SizedBox(
-              height: 24,
-            ),
-            Expanded(
-              child: RefreshIndicator(
-                onRefresh: () async {},
-                color: Colors.white,
-                backgroundColor: ColorsPallete.green60,
-                displacement: 0,
-                edgeOffset: 10,
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      // VideoWidget(
-                      //   videoId:
-                      //       FormatStringUtils.parseVimeoUrlToID(videoUrl ?? ""),
-                      //   defaultImageUrl: thumbnail ?? "",
-                      //   canDisplayToFullScreen: false,
-                      //   videoUuid: uuid ?? "",
-                      // ),
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              subTitle,
-                              style: textTheme.displayLarge!.copyWith(
-                                  fontWeight: FontWeight.bold,
-                                  color: ColorsPallete.blue80),
-                            ),
-                            const SizedBox(
-                              height: 5,
-                            ),
-                            Text(
-                              "",
-                              style: textTheme.displayMedium,
-                            ),
-                            const SizedBox(
-                              height: 8,
-                            ),
-                            Column(children: [
-                              Container(
-                                margin: const EdgeInsets.symmetric(vertical: 8),
-                                child: correctionContainer(
-                                  context: context,
-                                  word: word,
-                                  textTheme: textTheme,
-                                  videoUrl: solutionVideoUrl,
-                                  thumbnail: solutionThumbnailUrl,
-                                  uuid: solutionUuid,
-                                  title: solutionTitle,
-                                  descriptionLength: solutionDescriptionLength,
-                                  description: solutionDescription,
-                                ),
-                              )
-                            ])
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            )
-          ],
-        ),
+          )
+        ],
       ),
     );
   }
@@ -134,7 +80,9 @@ class Details extends StatelessWidget {
     return Container(
       width: double.maxFinite,
       decoration: BoxDecoration(
-          color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
+        color: ColorsPallete.blue80,
+        borderRadius: BorderRadius.circular(16),
+      ),
       padding: const EdgeInsets.all(16),
       child: Column(
         children: [
@@ -143,17 +91,22 @@ class Details extends StatelessWidget {
             children: [
               Center(
                 child: SizedBox(
-                    width: 104,
-                    height: 104,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: VideoWidget(
-                        videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
-                        defaultImageUrl: thumbnail,
-                        canDisplayToFullScreen: true,
-                        videoUuid: uuid,
-                      ),
-                    )),
+                  width: 104,
+                  height: 104,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: VideoDetailsPreview(
+                      videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
+                      defaultImageUrl: thumbnail,
+                      canDisplayToFullScreen: true,
+                      onThumbnailClicked: () {
+                        if (onThumbnailClicked != null) {
+                          onThumbnailClicked!();
+                        }
+                      },
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(
                 width: 10,
@@ -171,13 +124,14 @@ class Details extends StatelessWidget {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: List.generate(
-                          descriptionLength,
-                          (index) => Text(
-                                "·\t\t${description[index]}",
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displaySmall!
-                                    .copyWith(color: Colors.white),
-                              )),
+                        descriptionLength,
+                        (index) => Text(
+                          "·\t\t${description[index]}",
+                          overflow: TextOverflow.clip,
+                          style: textTheme.displaySmall!
+                              .copyWith(color: Colors.white),
+                        ),
+                      ),
                     )
                   ],
                 ),

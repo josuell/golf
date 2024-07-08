@@ -1,9 +1,11 @@
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 
 class SubProgramDetails {
   final int? id;
+  final String? uuid;
   final String? imageUrl;
   final String? objectif;
   final String? playerLevel;
@@ -12,11 +14,14 @@ class SubProgramDetails {
   final String? learning;
   final List<String>? needsAndMaterials;
   final List<CoachModel>? coachs;
+  final OfferModel? offer;
   final VideoModel? video;
+  final bool? isEnabled;
   List<ProgramPlanModel> plans = [];
 
   SubProgramDetails({
     this.id,
+    this.uuid,
     this.imageUrl,
     this.objectif,
     this.playerLevel,
@@ -25,12 +30,15 @@ class SubProgramDetails {
     this.learning,
     this.needsAndMaterials,
     this.coachs,
+    this.offer,
     this.video,
+    this.isEnabled,
   });
 
   factory SubProgramDetails.fromJson(Map<String, dynamic> json) {
     return SubProgramDetails(
       id: json["id"] ?? 0,
+      uuid: json["uuid"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
       objectif: json["objectif"] ?? "",
       description: json["description"] ?? "",
@@ -38,15 +46,20 @@ class SubProgramDetails {
       duration: json["duration"] ?? "",
       learning: json["learning"] ?? "",
       needsAndMaterials: List<String>.from(json["needsAndMaterials"] as List),
-      coachs: [],
+      offer: OfferModel.fromJson(json["offer"]),
+      coachs:
+          (json["coachs"] as List).map((e) => CoachModel.fromJson(e)).toList(),
+      isEnabled: json["enabled"] ?? false,
       video: json["video"] != null
           ? VideoModel.fromJson(
               json["video"],
             )
           : VideoModel(
+              title: "",
               videoUrl: "",
               thumbnail: "",
               uuid: "",
+              duration: 0,
             ),
     );
   }
@@ -62,7 +75,7 @@ class SubProgramDetails {
   double percentCompleted() {
     double percent = 0;
     for (var plan in plans) {
-      percent = plan.stepCompletedInPercent();
+      percent += plan.stepCompletedInPercent();
     }
 
     return percent / (plans.isEmpty ? 1 : plans.length);

@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_mo
 import 'package:inside_golf_mobile/app/models/training/morphotypes/trajectory_model.dart';
 
 class MorphotypesProvider with ChangeNotifier {
-  bool onLoading = false;
+  bool isLoading = false;
   final MorphotypesService _service = MorphotypesService();
   List<MorphotypeCategoryModel> categories = [];
 
@@ -23,7 +23,7 @@ class MorphotypesProvider with ChangeNotifier {
   }
 
   changeLoading(bool onLoading) {
-    this.onLoading = onLoading;
+    this.isLoading = onLoading;
     notifyListeners();
   }
 

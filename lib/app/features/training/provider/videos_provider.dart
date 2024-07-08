@@ -1,17 +1,26 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/videos/videos_service.dart';
-import 'package:inside_golf_mobile/app/models/training/videos/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/models/training/custom_section/custom_section_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
+import 'package:inside_golf_mobile/app/models/training/videos/free_category_model.dart';
 
 class VideosProvider with ChangeNotifier {
   final VideosService _service = VideosService();
   bool isLoading = false;
   bool hasError = false;
 
-  List<VideoCategoryModel> proVideoList = [];
-  List<VideoCategoryModel> freeVideoList = [];
-  List<VideoCategoryModel> otherVideoList = [];
+  List<FreeCategoryModel> freeCategoryList = [];
+  List<VideoModel> freeVideoList = [];
 
-  List<VideoCategoryModel> globalCategoryList = [];
+  List<CustomSectionModel> customSectionList = [];
+  List<CustomCategoryModel> customCategoryList = [];
+  List<VideoModel> customVideoList = [];
+
+  List<FreeCategoryModel> freeCategorySearch = [];
+  List<CustomCategoryModel> customCategorySearch = [];
+
+  List<VideoModel> top10 = [];
 
   changeLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -23,19 +32,10 @@ class VideosProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getCategories(CategoryType category) async {
+  Future<void> getTop10() async {
     try {
       changeLoading(true);
-      List<VideoCategoryModel> list = await _service.getCategories(category);
-      globalCategoryList.clear();
-      globalCategoryList = list;
-      if (category == CategoryType.pro) {
-        proVideoList = list;
-      } else if (category == CategoryType.free) {
-        freeVideoList = list;
-      } else {
-        otherVideoList = list;
-      }
+      top10 = await _service.getTop10();
     } catch (error) {
       hasError = true;
     } finally {
@@ -43,17 +43,109 @@ class VideosProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getVideos({required VideoCategoryModel category}) async {
+  Future<void> getFreeCategories() async {
     try {
       changeLoading(true);
-      category.videos = await _service.getVideosByCategory(
-        categoryId: category.id,
-        category: category.categoryType,
-      );
+      List<FreeCategoryModel> freeList = await _service.getFreeCategories();
+      freeCategoryList.clear();
+      freeCategoryList = freeList;
+      freeCategorySearch.clear();
+      freeCategorySearch = freeList;
     } catch (error) {
       hasError = true;
     } finally {
       changeLoading(false);
     }
   }
+
+  void setFreeVideoList(FreeCategoryModel freeCategoryModel) {
+    freeVideoList = freeCategoryModel.videos!;
+    notifyListeners();
+  }
+
+  void searchFreeCategory(String value) {
+    freeCategorySearch = freeCategoryList
+        .where(
+          (element) =>
+              element.title!.toLowerCase().contains(value.toLowerCase()),
+        )
+        .toList();
+    notifyListeners();
+  }
+
+  Future<void> getCustomSectionList() async {
+    try {
+      changeLoading(true);
+      customSectionList = await _service.getCustomSections();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getCustomVideoCategories({
+    required int sectionId,
+  }) async {
+    try {
+      changeLoading(true);
+      List<CustomCategoryModel> list =
+          await _service.getCustomCategories(sectionId);
+      customCategoryList.clear();
+      customCategoryList = list;
+      customCategorySearch.clear();
+      customCategorySearch = list;
+    } catch (error) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  void searchCustomCategory(String value) {
+    customCategorySearch = customCategoryList
+        .where(
+          (element) =>
+              element.title.toLowerCase().contains(value.toLowerCase()),
+        )
+        .toList();
+    notifyListeners();
+  }
+
+  void setCustomVideoList(CustomCategoryModel customCategoryModel) {
+    customVideoList.clear();
+    customVideoList = customCategoryModel.videos;
+    notifyListeners();
+  }
+
+  Future<void> getCustomVideos({
+    required CustomCategoryModel customCategory,
+  }) async {
+    try {
+      changeLoading(true);
+      customCategory.videos = await _service.getCustomVideosByCategory(
+        categoryId: customCategory.id,
+      );
+      setCustomVideoList(customCategory);
+    } catch (error) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  // Future<void> getFreeVideos() async {
+  //   try {
+  //     changeLoading(true);
+  //     List<FreeCategoryModel> list = await _service.getFreeCategories();
+  //     freeVideoList.clear();
+  //     freeVideoList = list;
+  //     freeVideoSearch.clear();
+  //     freeVideoSearch = list;
+  //   } catch (error) {
+  //     hasError = true;
+  //   } finally {
+  //     changeLoading(false);
+  //   }
+  // }
 }

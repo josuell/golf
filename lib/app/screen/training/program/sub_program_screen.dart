@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -124,43 +125,49 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
-                            child: ListView.builder(
-                                itemCount: programProvider
-                                        .subProgramsFromSearch.isNotEmpty
-                                    ? programProvider
-                                        .subProgramsFromSearch.length
-                                    : programProvider.subPrograms.length,
-                                itemBuilder: ((context, index) {
-                                  var subProgram = programProvider
-                                          .subProgramsFromSearch.isNotEmpty
-                                      ? programProvider
-                                          .subProgramsFromSearch[index]
-                                      : programProvider.subPrograms[index];
-                                  return GestureDetector(
-                                    onTap: () {
-                                      pushWithNavBar(
-                                        context,
-                                        MaterialPageRoute(
-                                          builder: (_) => ProgramDetailsScreen(
-                                            subProgramTitle: subProgram.name,
-                                            subProgramID: subProgram.id,
+                            child: Builder(builder: (context) {
+                              if (!programProvider.isLoading &&
+                                  programProvider
+                                      .subProgramsFromSearch.isEmpty) {
+                                return const NoDataBloc();
+                              }
+                              return ListView.builder(
+                                  itemCount: programProvider
+                                      .subProgramsFromSearch.length,
+                                  itemBuilder: ((context, index) {
+                                    var subProgram = programProvider
+                                            .subProgramsFromSearch.isNotEmpty
+                                        ? programProvider
+                                            .subProgramsFromSearch[index]
+                                        : programProvider.subPrograms[index];
+                                    return GestureDetector(
+                                      onTap: () {
+                                        pushWithNavBar(
+                                          context,
+                                          MaterialPageRoute(
+                                            builder: (_) =>
+                                                ProgramDetailsScreen(
+                                              subProgramTitle: subProgram.name,
+                                              subProgramID: subProgram.id,
+                                            ),
+                                          ),
+                                        );
+                                      },
+                                      child: Container(
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 8),
+                                        height: 162,
+                                        child: ClipRRect(
+                                          borderRadius:
+                                              BorderRadius.circular(16),
+                                          child: CustomCachedImage(
+                                            imageUrl: subProgram.imageUrl,
                                           ),
                                         ),
-                                      );
-                                    },
-                                    child: Container(
-                                      margin: const EdgeInsets.symmetric(
-                                          vertical: 8),
-                                      height: 162,
-                                      child: ClipRRect(
-                                        borderRadius: BorderRadius.circular(16),
-                                        child: CustomCachedImage(
-                                          imageUrl: subProgram.imageUrl,
-                                        ),
                                       ),
-                                    ),
-                                  );
-                                })),
+                                    );
+                                  }));
+                            }),
                           ),
                         )
                       ],

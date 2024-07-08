@@ -1,19 +1,18 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/program/program_step_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/step_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -57,8 +56,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(
-        builder: (context, programProvider, child) {
+    return Consumer2<ProgramProvider, HelperProvider>(
+        builder: (context, programProvider, libraryProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -101,8 +100,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
                           SizedBox(
-                            height: 177,
                             width: double.maxFinite,
+                            height: 200,
                             child: Stack(
                               fit: StackFit.expand,
                               children: [
@@ -148,8 +147,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 Container(
                                   padding: const EdgeInsets.all(8),
                                   decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      color: ColorsPallete.blue),
+                                    borderRadius: BorderRadius.circular(16),
+                                    color: ColorsPallete.blue,
+                                  ),
                                   child: Column(
                                     children: [
                                       Row(
@@ -158,9 +158,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                         children: [
                                           Expanded(
                                             child: CoachContainer(
-                                              coaches: widget.subProgramDetails
-                                                      .coachs ??
-                                                  [],
+                                              coaches: widget
+                                                  .subProgramDetails.coachs!,
                                             ),
                                           ),
                                           verticalDivider(),
@@ -257,24 +256,33 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   ),
                                 ),
                                 const SizedBox(
-                                  height: 8,
+                                  height: 16,
                                 ),
-                                Column(
-                                  children: List.generate(
-                                    widget.subProgramDetails.plans.length,
-                                    (index) {
-                                      return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        child: stepContainer(
-                                          textTheme: textTheme,
-                                          word: word,
-                                          plan: widget
-                                              .subProgramDetails.plans[index],
-                                        ),
-                                      );
-                                    },
-                                  ),
+                                ListView.builder(
+                                  itemCount:
+                                      widget.subProgramDetails.plans.length,
+                                  shrinkWrap: true,
+                                  padding: EdgeInsets.zero,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  itemBuilder: (context, index) {
+                                    if (widget
+                                            .subProgramDetails.plans.isEmpty &&
+                                        !programProvider.isLoading) {
+                                      return const NoDataBloc();
+                                    }
+                                    return Container(
+                                      margin: const EdgeInsets.symmetric(
+                                        vertical: 8,
+                                      ),
+                                      child: StepWidget(
+                                        plan: widget
+                                            .subProgramDetails.plans[index],
+                                        isEnabled: widget
+                                                .subProgramDetails.isEnabled ??
+                                            false,
+                                      ),
+                                    );
+                                  },
                                 ),
                               ],
                             ),
@@ -284,63 +292,58 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     ),
                   ),
                 ),
-                Container(
-                  height: 192,
-                  padding: const EdgeInsets.all(16),
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    boxShadow: [
-                      BoxShadow(
-                          color: Colors.black.withOpacity(.18),
-                          spreadRadius: 5,
-                          blurRadius: 7,
-                          offset: const Offset(0, -8))
-                    ],
-                  ),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      CustomTextButton(
-                        text: word.buyFormation,
-                        onPressed: () => pushWithNavBar(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) {
-                              return PurchaseScreen(
-                                isOffer: false,
-                                offerModel: OfferModel(
-                                  title:
-                                      widget.subProgramTitle[0].toUpperCase() +
-                                          widget.subProgramTitle
-                                              .substring(1)
-                                              .toLowerCase(),
-                                  description:
-                                      widget.subProgramDetails.description!,
-                                ),
-                              );
-                            },
+                Visibility(
+                  visible: !widget.subProgramDetails.isEnabled!,
+                  child: ExpandedBottomBar(
+                    iconSize: 25,
+                    iconColor: ColorsPallete.blue70,
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        CustomTextButton(
+                          text: word.buyFormation,
+                          onPressed: () => pushWithNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) {
+                                return PurchaseScreen(
+                                  isOffer: false,
+                                  offerModel: widget.subProgramDetails.offer!,
+                                  imageUrl: widget.subProgramDetails.imageUrl,
+                                  programUuid: widget.subProgramDetails.uuid!,
+                                );
+                              },
+                            ),
                           ),
                         ),
-                      ),
-                      const SizedBox(
-                        height: 16,
-                      ),
-                      CustomTextButton(
-                          text: word.toSubscribe,
-                          backgroundColor: ColorsPallete.blue80,
-                          onPressed: () {
-                            var provider = Provider.of<HelperProvider>(context,
-                                listen: false);
-                            var tabController =
-                                provider.persistentTabController;
-                            if (tabController != null) {
-                              tabController
-                                  .jumpToTab(BottomTabbarConstants.profil);
-                              provider
-                                  .jumpToTab(ProfilTabbarConstants.subscribe);
-                            }
-                          })
-                    ],
+                        Column(
+                          children: [
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            CustomTextButton(
+                              text: word.toSubscribe,
+                              backgroundColor: ColorsPallete.blue80,
+                              onPressed: () {
+                                var provider = Provider.of<HelperProvider>(
+                                    context,
+                                    listen: false);
+                                var tabController =
+                                    provider.persistentTabController;
+                                if (tabController != null) {
+                                  tabController.jumpToTab(
+                                    BottomTabbarConstants.profil,
+                                  );
+                                  provider.jumpToTab(
+                                    ProfilTabbarConstants.subscribe,
+                                  );
+                                }
+                              },
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
                   ),
                 )
               ],
@@ -356,157 +359,6 @@ class _CompleteProgramState extends State<CompleteProgram> {
       height: 20,
       width: 1,
       color: ColorsPallete.blue80,
-    );
-  }
-
-  Widget stepContainer(
-      {required TextTheme textTheme,
-      required AppLocalizations word,
-      required ProgramPlanModel plan}) {
-    return GestureDetector(
-      onTap: () {
-        pushScreenWithNavBar(
-            context, ProgramStepScreen(completeProgramNstep: plan));
-      },
-      child: SizedBox(
-        height: 120,
-        width: double.maxFinite,
-        child: Row(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            SizedBox(
-              width: 104,
-              height: 104,
-              child: Stack(children: [
-                ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: CustomCachedImage(
-                    imageUrl: plan.imageUrl,
-                    onErrorWidget: Image.asset(AppImageAssets.step),
-                  ),
-                ),
-                Positioned.fill(
-                    child: Visibility(
-                  visible: true,
-                  child: Container(
-                    decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(8),
-                        color: ColorsPallete.blue80.withOpacity(.6)),
-                    child: Center(
-                      child: SvgPicture.asset(AppIconAssets.lockIcon2),
-                    ),
-                  ),
-                ))
-              ]),
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 8),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.start,
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Text(
-                      plan.name,
-                      style: textTheme.displayLarge!.copyWith(
-                        fontWeight: FontWeight.bold,
-                      ),
-                    ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Expanded(
-                      child: LayoutBuilder(builder: (context, constraints) {
-                        return Wrap(
-                          alignment: WrapAlignment.start,
-                          children:
-                              List.generate(plan.improvements.length, (index) {
-                            return SizedBox(
-                              width: constraints.maxWidth / 2,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  const Icon(
-                                    FontAwesomeIcons.circleCheck,
-                                    size: 8,
-                                    color: ColorsPallete.green60,
-                                  ),
-                                  const SizedBox(
-                                    width: 5,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      plan.improvements[index],
-                                      style: textTheme.displayMedium,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  )
-                                ],
-                              ),
-                            );
-                          }),
-                        );
-                      }),
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              SvgPicture.asset(
-                                AppIconAssets.browserIcon,
-                                height: 15,
-                                fit: BoxFit.cover,
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  "${FormatStringUtils.formatDuration(plan.planDuration())} min",
-                                  style: textTheme.displayMedium!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: GestureDetector(
-                            child: Row(
-                              children: [
-                                SvgPicture.asset(
-                                  AppIconAssets.starIcon2,
-                                  width: 12,
-                                  height: 12,
-                                  fit: BoxFit.cover,
-                                ),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    word.addToFavorites,
-                                    overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!
-                                        .copyWith(color: ColorsPallete.grey60),
-                                  ),
-                                )
-                              ],
-                            ),
-                          ),
-                        )
-                      ],
-                    )
-                  ],
-                ),
-              ),
-            )
-          ],
-        ),
-      ),
     );
   }
 }

@@ -181,9 +181,9 @@
     "@explore": {
         "description": "Découvrir"
     },
-    "infos": "Info",
+    "infos": "Infos",
     "@infos": {
-        "description": "Info"
+        "description": "Infos"
     },
     "passwordEmailSended": "Votre mot de passe a été envoyé par email",
     "@passwordEmailSended": {
@@ -815,7 +815,99 @@
         "description": "Fiche d'entrainement"
     },
     "noDataSet":"Aucune donnée Ajouter",
-    "@trainingSheet": {
+    "@noDataSet": {
         "description": "Aucune donnée Ajouter"
+    },
+    "annualPayment":"Paiement annuelle",
+    "@annualPayment": {
+        "description": "Paiement annuelle"
+    },
+    "monthlyPayment":"Paiement annuelle",
+    "@monthlyPayment": {
+        "description": "Paiement mensuelle"
+    },
+    "subscriptionPayFor":"Paiement pour {interval} mois de {price}",
+    "@subscriptionPayFor": {
+        "description": "Paiement",
+        "placeholders" : {
+            "interval" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "price" : {
+                "type" : "String",
+                "example" : "Bonjour"
+            }
+        }
+    },
+    "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
+    "@formationPayFor": {
+        "description": "Paiement",
+        "placeholders" : {
+            "interval" : {
+                "type" : "int",
+                "example" : "1"
+            },
+            "price" : {
+                "type" : "String",
+                "example" : "Bonjour"
+            }
+        }
+    },
+    "noData":"Aucune donnée disponible pour le moment",
+    "@noData":{
+        "description":"Aucune donnée disponible pour le moment"
+    },
+    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
+    "@errorOnActivateProgram":{
+        "description":"Une erreur c'est produite lors de l'activation du programme"
+    },
+    "noDescription":"Aucune description",
+    "@noDescription":{
+        "description":"Aucune description"
+    },
+    "select":"Sélectionner",
+    "@select":{
+        "description":"Sélectionner"
+    },
+    "addTraining":"Ajouter un entrainement",
+    "@addTraining":{
+        "description":"Ajouter un entrainement"
+    },
+    "schedule":"Horaire",
+    "@schedule":{
+        "description":"Horaire"
+    },
+    "sector":"Secteur",
+    "@sector":{
+        "description":"Secteur"
+    },
+    "theme":"Thème",
+    "@theme":{
+        "description":"Thème"
+    },
+    "time":"Temps",
+    "@time":{
+        "description":"Temps"
+    },
+    "myTrainingPlan":"Mon plan d'entrainement",
+    "@myTrainingPlan":{
+        "description":"Mon plan d'entrainement"
+    },
+    "trainigPercent":"% de training",
+    "@trainigPercent":{
+        "description":"% de training"
+    },
+    "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
+    "@days":{
+        "description":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche"
+    },
+    "startTraining":"Démarrer l'entrainement",
+    "@startTraining":{
+        "description":"Démarrer l'entrainement"
+    },
+    "drill":"Drill",
+    "@drill":{
+        "description":"Drill"
     }
 }

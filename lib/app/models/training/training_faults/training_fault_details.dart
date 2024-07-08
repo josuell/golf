@@ -1,26 +1,26 @@
-class FaultDetailsModel {
-  final int id;
-  final String uuid;
-  final String title;
-  final String subTitle;
-  final String description;
-  final String videoUrl;
-  final String thumbnail;
-  final List<Solution> solutions;
+class TrainingFaultDetailsModel {
+  final int? id;
+  final String? uuid;
+  final String? title;
+  final String? subTitle;
+  final String? description;
+  final String? videoUrl;
+  final String? thumbnail;
+  List<Solution>? solutions = [];
 
-  FaultDetailsModel({
-    required this.id,
-    required this.uuid,
-    required this.title,
-    required this.subTitle,
-    required this.description,
-    required this.videoUrl,
-    required this.thumbnail,
-    required this.solutions,
+  TrainingFaultDetailsModel({
+    this.id,
+    this.uuid,
+    this.title,
+    this.subTitle,
+    this.description,
+    this.videoUrl,
+    this.thumbnail,
+    this.solutions,
   });
 
-  factory FaultDetailsModel.fromJson(Map<String, dynamic> json) {
-    return FaultDetailsModel(
+  factory TrainingFaultDetailsModel.fromJson(Map<String, dynamic> json) {
+    return TrainingFaultDetailsModel(
       id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
@@ -39,9 +39,11 @@ class Solution {
   final String uuid;
   final String title;
   final String thumbnail;
+  final String videoUrl;
   final List<String> description;
 
   Solution({
+    required this.videoUrl,
     required this.id,
     required this.uuid,
     required this.title,
@@ -54,6 +56,7 @@ class Solution {
       id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
+      videoUrl: json['videoUrl'] ?? "",
       description: List<String>.from(json['description'] ?? []),
       thumbnail: json['thumbnail'] ?? "",
     );

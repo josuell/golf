@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/encart/encart_middle.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -112,11 +113,15 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                               const double spacing = 16;
                               final aspectRatio =
                                   ((width - spacing) / 2) / height;
+
+                              if (programProvider.programsFromSearch.isEmpty &&
+                                  !programProvider.isLoading) {
+                                return const NoDataBloc();
+                              }
+
                               return GridView.builder(
-                                itemCount: programProvider
-                                        .programsFromSearch.isNotEmpty
-                                    ? programProvider.programsFromSearch.length
-                                    : programProvider.programs.length,
+                                itemCount:
+                                    programProvider.programsFromSearch.length,
                                 gridDelegate:
                                     SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,

@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/models/training/speed_training/speed_trai
 class SpeedTrainingProvider with ChangeNotifier {
   final SpeedTrainingService _service = SpeedTrainingService();
 
-  bool onLoading = false;
+  bool isLoading = false;
   List<SpeedTrainingModel> speedTrainings = [];
   SpeedTrainingModel defaultSpeedTrainings = SpeedTrainingModel(
     id: 0,
@@ -24,7 +24,7 @@ class SpeedTrainingProvider with ChangeNotifier {
   }
 
   changeLoader(bool loading) {
-    onLoading = loading;
+    isLoading = loading;
     notifyListeners();
   }
 

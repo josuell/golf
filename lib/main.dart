@@ -17,11 +17,12 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/fault_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -44,7 +45,12 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
   dotenv.load(fileName: ".env");
-  SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+  SystemChrome.setPreferredOrientations([
+    DeviceOrientation.portraitUp,
+    // DeviceOrientation.portraitDown,
+    DeviceOrientation.landscapeLeft,
+    // DeviceOrientation.landscapeRight,
+  ]);
   await init();
 
   Stripe.publishableKey = ConstantValue.stripePublishKey;
@@ -104,10 +110,13 @@ void main() async {
           create: (context) => VideosProvider(),
         ),
         ChangeNotifierProvider(
-          create: (context) => FoulProvider(),
+          create: (context) => TrainingFaultProvider(),
         ),
         ChangeNotifierProvider(
           create: (context) => SubscriptionProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => CoachProvider(),
         ),
       ],
       child: const InsideGolfApp(),
@@ -222,22 +231,25 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
 
   @override
   Widget build(BuildContext context) {
-    return MaterialApp(
-      navigatorKey: navigatorKey,
-      debugShowCheckedModeBanner: false,
-      theme: TextAppTheme.appTheme,
-      localizationsDelegates: const [
-        AppLocalizations.delegate,
-        CountryLocalizations.delegate,
-        GlobalMaterialLocalizations.delegate,
-        GlobalCupertinoLocalizations.delegate,
-        GlobalWidgetsLocalizations.delegate,
-      ],
-      supportedLocales: const [
-        Locale('en'),
-        Locale('fr'),
-      ],
-      home: const SplashScreen(),
+    return PopScope(
+      canPop: false,
+      child: MaterialApp(
+        navigatorKey: navigatorKey,
+        debugShowCheckedModeBanner: false,
+        theme: TextAppTheme.appTheme,
+        localizationsDelegates: const [
+          AppLocalizations.delegate,
+          CountryLocalizations.delegate,
+          GlobalMaterialLocalizations.delegate,
+          GlobalCupertinoLocalizations.delegate,
+          GlobalWidgetsLocalizations.delegate,
+        ],
+        supportedLocales: const [
+          Locale('en'),
+          Locale('fr'),
+        ],
+        home: const SplashScreen(),
+      ),
     );
   }
 }

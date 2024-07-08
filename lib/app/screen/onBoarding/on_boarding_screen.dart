@@ -34,6 +34,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
   bool isLoading = false;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
@@ -71,6 +72,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     var utilsProvider = Provider.of<HelperProvider>(context, listen: false);
     return Consumer<AuthProvider>(builder: (context, authProvider, _) {
       return Scaffold(
+        key: _scaffoldKey,
         body: LoaderWrapper(
           isLoading: isLoading,
           child: SizedBox(
@@ -155,47 +157,44 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                 SizedBox(
                                   height: 50,
                                   child: PageView(
-                                      onPageChanged: (value) {
-                                        setState(() {
-                                          instructionIndex = value;
-                                        });
-                                      },
-                                      children: utilsProvider
-                                              .onBoardingParameter
-                                              .description
-                                              .isNotEmpty
-                                          ? List.generate(
-                                              utilsProvider.onBoardingParameter
-                                                  .description.length, (index) {
-                                              return Center(
-                                                child: Text(
-                                                  utilsProvider
-                                                      .onBoardingParameter
-                                                      .description[index],
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              );
-                                            })
-                                          : [
-                                              Center(
-                                                child: Text(
-                                                  word.onBoardingInformation,
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                    onPageChanged: (value) {
+                                      setState(() {
+                                        instructionIndex = value;
+                                      });
+                                    },
+                                    children: utilsProvider.onBoardingParameter
+                                            .description.isNotEmpty
+                                        ? List.generate(
+                                            utilsProvider.onBoardingParameter
+                                                .description.length, (index) {
+                                            return Center(
+                                              child: Text(
+                                                utilsProvider
+                                                    .onBoardingParameter
+                                                    .description[index],
+                                                textAlign: TextAlign.center,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
                                               ),
-                                            ]),
+                                            );
+                                          })
+                                        : [
+                                            Center(
+                                              child: Text(
+                                                word.onBoardingInformation,
+                                                textAlign: TextAlign.center,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                            ),
+                                          ],
+                                  ),
                                 ),
                               ],
                             ),
@@ -278,7 +277,9 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             icon: Image.asset(
                               AppImageAssets.facebook,
                             ),
-                            onPressed: () {},
+                            onPressed: () async {
+                              await authProvider.signingWithFacebook(context);
+                            },
                           ),
                           const SizedBox(
                             height: 12,
@@ -382,7 +383,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   loginModalBottomSheet(AuthProvider authProvider) {
     showModalBottomSheet(
       isScrollControlled: true,
-      context: (context),
+      context: (_scaffoldKey.currentContext!),
       isDismissible: false,
       enableDrag: authProvider.isLoading ? false : true,
       clipBehavior: Clip.antiAlias,

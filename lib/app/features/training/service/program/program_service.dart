@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
@@ -11,9 +12,12 @@ class ProgramService {
 
   Future<List<ProgramModel>> getAllPrograms() async {
     try {
-      Response response = await _api.dio().then(
+      Response response = await _api
+          .dio()
+          .then(
             (value) => value.get(ProgramEndPoint.programs),
-          );
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return (response.data["hydra:member"] as List<dynamic>)
           .map((e) => ProgramModel.fromJson(e))
           .toList();
@@ -23,8 +27,11 @@ class ProgramService {
   }
 
   Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
-    Response response = await _api.dio().then((value) =>
-        value.get(ProgramEndPoint.subPrograms(programId: programId)));
+    Response response = await _api
+        .dio()
+        .then((value) =>
+            value.get(ProgramEndPoint.subPrograms(programId: programId)))
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     if (response.data is List) {
       return (response.data as List<dynamic>)
           .map((e) => SubProgramModel.fromJson(e))
@@ -40,8 +47,11 @@ class ProgramService {
   Future<SubProgramDetails> getSubProgramDetails(
       {required int subProgramId}) async {
     try {
-      Response response = await _api.dio().then((value) => value
-          .get(ProgramEndPoint.subProgramDetails(subProgramId: subProgramId)));
+      Response response = await _api
+          .dio()
+          .then((value) => value.get(
+              ProgramEndPoint.subProgramDetails(subProgramId: subProgramId)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return SubProgramDetails.fromJson(response.data);
     } catch (e) {
       throw Exception();
@@ -51,8 +61,11 @@ class ProgramService {
   Future<List<ProgramPlanModel>> getCompletePlan(
       {required int programId}) async {
     try {
-      Response response = await _api.dio().then((value) =>
-          value.get(ProgramEndPoint.completePlan(subProgramId: programId)));
+      Response response = await _api
+          .dio()
+          .then((value) =>
+              value.get(ProgramEndPoint.completePlan(subProgramId: programId)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       var list = response.data["hydra:member"] as List<dynamic>;
       return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
     } catch (e) {
@@ -61,14 +74,38 @@ class ProgramService {
   }
 
   Future<dynamic> getStepProgramList({required programId}) async {
-    Response response = await _api.dio().then((value) =>
-        value.get(ProgramEndPoint.stepProgram(programId: programId)));
+    Response response = await _api
+        .dio()
+        .then((value) =>
+            value.get(ProgramEndPoint.stepProgram(programId: programId)))
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     return response.data;
   }
 
   Future<dynamic> patchVideoToCompleted({required videoUuId}) async {
-    Response response = await _api.dio().then((value) =>
-        value.patch(ProgramEndPoint.completeVideoStep(videoUuid: videoUuId)));
+    Response response = await _api
+        .dio()
+        .then((value) => value
+            .patch(ProgramEndPoint.completeVideoStep(videoUuid: videoUuId)))
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     return response.data;
+  }
+
+  Future<void> getSheet({required int stepPlanId, required String path}) async {
+    return _api.dio().then((value) => value.download(
+        ProgramEndPoint.formSheet(stepPlanId: stepPlanId), path));
+  }
+
+  Future<dynamic> makeVideoAcquired(
+      {required String videoUuId, required bool isAcquired}) async {
+    Response res = await _api
+        .dio()
+        .then(
+          (value) => value.post(
+              ProgramEndPoint.acquiredStep(videoUuId: videoUuId),
+              data: {"isCompleted": isAcquired}),
+        )
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    return res.data;
   }
 }

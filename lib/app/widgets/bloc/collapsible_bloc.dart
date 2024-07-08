@@ -7,12 +7,14 @@ class CollapsibleBloc extends StatefulWidget {
   final Widget content;
   final Color? iconColor;
   final double? iconSize;
-  const CollapsibleBloc(
-      {super.key,
-      this.heading,
-      required this.content,
-      this.iconColor,
-      this.iconSize});
+
+  const CollapsibleBloc({
+    super.key,
+    this.heading,
+    required this.content,
+    this.iconColor,
+    this.iconSize,
+  });
 
   @override
   State<CollapsibleBloc> createState() => _CollapsiblePanelState();
@@ -65,66 +67,90 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        widget.heading == null
-            ? Center(
-                child: IconButton(
-                icon: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  transitionBuilder: (child, anim) => RotationTransition(
-                    turns: child.key == const ValueKey('icon1')
-                        ? Tween<double>(begin: 1, end: 0).animate(anim)
-                        : Tween<double>(begin: 0, end: 1).animate(anim),
-                    child: FadeTransition(opacity: anim, child: child),
+    return AnimatedContainer(
+      duration: const Duration(milliseconds: 500),
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          widget.heading == null
+              ? Center(
+                  child: IconButton(
+                    icon: AnimatedSwitcher(
+                      duration: const Duration(milliseconds: 300),
+                      transitionBuilder: (child, anim) => RotationTransition(
+                        turns: child.key == const ValueKey('icon1')
+                            ? Tween<double>(begin: 1, end: 0).animate(anim)
+                            : Tween<double>(begin: 0, end: 1).animate(anim),
+                        child: FadeTransition(opacity: anim, child: child),
+                      ),
+                      child: _currIndex == 0
+                          ? Icon(
+                              FontAwesomeIcons.chevronDown,
+                              key: const ValueKey('icon1'),
+                              size: widget.iconSize ?? 14,
+                              color: widget.iconColor ?? ColorsPallete.blue80,
+                            )
+                          : Icon(
+                              FontAwesomeIcons.chevronUp,
+                              key: const ValueKey('icon2'),
+                              size: widget.iconSize ?? 14,
+                              color: widget.iconColor ?? ColorsPallete.blue80,
+                            ),
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        _currIndex = _currIndex == 0 ? 1 : 0;
+                        _isVisible = !_isVisible;
+                        _runExpandCheck();
+                      });
+                    },
                   ),
-                  child: _currIndex == 0
-                      ? const Icon(
-                          FontAwesomeIcons.chevronDown,
-                          color: ColorsPallete.white,
-                          key: ValueKey('icon1'),
-                        )
-                      : const Icon(
-                          FontAwesomeIcons.chevronUp,
-                          color: ColorsPallete.white,
-                          key: ValueKey('icon2'),
+                )
+              : Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  crossAxisAlignment: CrossAxisAlignment.center,
+                  children: [
+                    widget.heading!,
+                    IconButton(
+                      icon: AnimatedSwitcher(
+                        duration: const Duration(milliseconds: 300),
+                        transitionBuilder: (child, anim) => RotationTransition(
+                          turns: child.key == const ValueKey('icon1')
+                              ? Tween<double>(begin: 1, end: 0).animate(anim)
+                              : Tween<double>(begin: 0, end: 1).animate(anim),
+                          child: FadeTransition(opacity: anim, child: child),
                         ),
-                ),
-                onPressed: () {
-                  setState(() {
-                    _currIndex = _currIndex == 0 ? 1 : 0;
-                    _isVisible = !_isVisible;
-                    _runExpandCheck();
-                  });
-                },
-              ))
-            : Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                crossAxisAlignment: CrossAxisAlignment.center,
-                children: [
-                  widget.heading!,
-                  IconButton(
+                        child: _currIndex == 0
+                            ? Icon(
+                                FontAwesomeIcons.chevronDown,
+                                key: const ValueKey('icon1'),
+                                size: widget.iconSize ?? 14,
+                                color: widget.iconColor ?? ColorsPallete.blue80,
+                              )
+                            : Icon(
+                                FontAwesomeIcons.chevronUp,
+                                key: const ValueKey('icon2'),
+                                size: widget.iconSize ?? 14,
+                                color: widget.iconColor ?? ColorsPallete.blue80,
+                              ),
+                      ),
                       onPressed: () {
                         setState(() {
+                          _currIndex = _currIndex == 0 ? 1 : 0;
                           _isVisible = !_isVisible;
+                          _runExpandCheck();
                         });
                       },
-                      icon: Icon(
-                        _isVisible
-                            ? FontAwesomeIcons.chevronUp
-                            : FontAwesomeIcons.chevronDown,
-                        size: widget.iconSize ?? 14,
-                        color: widget.iconColor ?? ColorsPallete.blue80,
-                      ))
-                ],
-              ),
-        SizeTransition(
-          axisAlignment: 1.0,
-          sizeFactor: expandAnimation,
-          child: widget.content,
-        ),
-      ],
+                    )
+                  ],
+                ),
+          SizeTransition(
+            axisAlignment: 1.0,
+            sizeFactor: expandAnimation,
+            child: widget.content,
+          ),
+        ],
+      ),
     );
   }
 }

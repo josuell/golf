@@ -1,18 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
-import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart'
-    hide CustomTabView;
 
 class SubscriptionScreen extends StatefulWidget {
-  const SubscriptionScreen({super.key});
+  const SubscriptionScreen({
+    super.key,
+  });
 
   @override
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
@@ -93,32 +91,34 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                           borderRadius: BorderRadius.circular(16),
                           color: ColorsPallete.grey),
                       child: TabBar(
-                          controller: _tabController,
-                          dividerColor: Colors.transparent,
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          indicator: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                  blurRadius: 5,
-                                  offset: const Offset(0, 4),
-                                  spreadRadius: 0,
-                                  color: Colors.black.withOpacity(0.06))
-                            ],
-                          ),
-                          unselectedLabelColor: ColorsPallete.grey70,
-                          labelColor: ColorsPallete.green60,
-                          labelStyle: textTheme.displaySmall!
-                              .copyWith(color: ColorsPallete.green60),
-                          tabAlignment: TabAlignment.fill,
-                          tabs: List.generate(
-                              SubscriptionModel.defaultSubscriptions.length,
-                              (index) {
+                        controller: _tabController,
+                        dividerColor: Colors.transparent,
+                        indicatorSize: TabBarIndicatorSize.tab,
+                        indicator: BoxDecoration(
+                          borderRadius: BorderRadius.circular(12),
+                          color: Colors.white,
+                          boxShadow: [
+                            BoxShadow(
+                                blurRadius: 5,
+                                offset: const Offset(0, 4),
+                                spreadRadius: 0,
+                                color: Colors.black.withOpacity(0.06))
+                          ],
+                        ),
+                        unselectedLabelColor: ColorsPallete.grey70,
+                        labelColor: ColorsPallete.green60,
+                        labelStyle: textTheme.displaySmall!
+                            .copyWith(color: ColorsPallete.green60),
+                        tabAlignment: TabAlignment.fill,
+                        tabs: List.generate(
+                          SubscriptionModel.defaultSubscriptions.length,
+                          (index) {
                             return Text(SubscriptionModel
                                 .defaultSubscriptions[index].name
                                 .toUpperCase());
-                          })),
+                          },
+                        ),
+                      ),
                     ),
                     subscriptionScreens![_index],
                     Padding(
@@ -138,17 +138,17 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                     CustomTextButton(
                         text: word.chooseOffer,
                         onPressed: () {
-                          pushWithNavBar(
-                            context,
-                            MaterialPageRoute(
-                              builder: (builder) => PurchaseScreen(
-                                offerModel: OfferModel(
-                                  title: "Premium",
-                                  description: "Description de l'abonnement",
-                                ),
-                              ),
-                            ),
-                          );
+                          // pushWithNavBar(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (builder) => PurchaseScreen(
+                          //       offerModel: OfferModel(
+                          //         title: "Premium",
+                          //         description: "Description de l'abonnement",
+                          //       ),
+                          //     ),
+                          //   ),
+                          // );
                         }),
                     const SizedBox(
                       height: 10,

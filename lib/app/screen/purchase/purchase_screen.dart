@@ -1,10 +1,9 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
@@ -21,11 +20,17 @@ import 'package:provider/provider.dart';
 
 class PurchaseScreen extends StatefulWidget {
   final OfferModel offerModel;
+  final String? programUuid;
+  final int? programId;
   final bool? isOffer;
+  final String? imageUrl;
   const PurchaseScreen({
     super.key,
     required this.offerModel,
     this.isOffer = true,
+    this.imageUrl,
+    this.programUuid,
+    this.programId,
   });
 
   @override
@@ -40,11 +45,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   @override
   void initState() {
     super.initState();
-    _selectedValue = PriceModel(
-      price: 50,
-      interval: "3 mois",
-      promoReductionRate: 10,
-    );
+    _selectedValue = widget.offerModel.prices!.isNotEmpty
+        ? widget.offerModel.prices![0]
+        : PriceModel(
+            price: 50,
+            interval: 3,
+            promoReductionRate: 10,
+          );
   }
 
   @override
@@ -118,17 +125,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                 [
                                   PriceModel(
                                     price: 50,
-                                    interval: "3 mois",
+                                    interval: 3,
                                     promoReductionRate: 10,
-                                  ),
-                                  PriceModel(
-                                    price: 22,
-                                    interval: "3 mois",
-                                    promoReductionRate: 2,
                                   ),
                                 ],
                             isOffer: widget.isOffer,
                             isPromo: isPromo,
+                            imageUrl: widget.imageUrl,
                             onCallback: (price) {
                               setState(() {
                                 _selectedValue = price;
@@ -167,42 +170,14 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                   ],
                                 ),
                                 onPressed: () async {
-                                  try {
-                                    await subscriptionProvider.initPaymentSheet(
-                                      currency: "eur",
-                                      amount: _selectedValue!.price,
-                                      description:
-                                          "Test Payment Mobile", //widget.offerModel.description,
-                                      email: profilProvider.profil.email,
-                                    );
-                                    await Stripe.instance.presentPaymentSheet();
-                                    successDialog(
-                                      word.paymentSucces,
-                                      onCallback: (ctx) {
-                                        subscriptionProvider.onLoading(false);
-                                      },
-                                    );
-                                  } on StripeException catch (e) {
-                                    if (e.error.code.name
-                                        .toLowerCase()
-                                        .contains("canceled")) {
-                                      subscriptionProvider.onLoading(false);
-                                    } else {
-                                      errorDialog(
-                                        word.paymentError,
-                                        onCallback: () {
-                                          subscriptionProvider.onLoading(false);
-                                        },
-                                      );
-                                    }
-                                  } catch (e) {
-                                    errorDialog(
-                                      word.paymentErrorOnInit,
-                                      onCallback: () {
-                                        subscriptionProvider.onLoading(false);
-                                      },
-                                    );
-                                  }
+                                  await stripeOperation(
+                                    word,
+                                    subscriptionProvider,
+                                    Provider.of<ProgramProvider>(
+                                      context,
+                                      listen: false,
+                                    ),
+                                  );
                                 },
                               ),
                               const SizedBox(
@@ -267,6 +242,85 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             ),
           ),
         ),
+      );
+    });
+  }
+
+  Future<void> stripeOperation(
+    AppLocalizations word,
+    SubscriptionProvider subscriptionProvider,
+    ProgramProvider programProvider,
+  ) async {
+    try {
+      await subscriptionProvider.initPaymentSheet(
+        currency: "eur",
+        amount: _selectedValue!.price,
+        description: widget.offerModel.title,
+        priceId: _selectedValue!.stripePriceId!,
+        customerID: widget.offerModel.customerID,
+      );
+      await Stripe.instance.presentPaymentSheet();
+      await subscriptionProvider.activateProgram(widget.programUuid!);
+      successDialog(
+        word.paymentSucces,
+        onCallback: (ctx) async {
+          await programProvider.getSubProgramDetails(widget.programId!);
+          subscriptionProvider.onLoading(false);
+        },
+      );
+    } on StripeException catch (e) {
+      if (e.error.code.name.toLowerCase().contains("canceled")) {
+        subscriptionProvider.onLoading(false);
+      } else {
+        errorDialog(
+          word.paymentError,
+          onCallback: () {
+            subscriptionProvider.onLoading(false);
+          },
+        );
+      }
+    } catch (e) {
+      if (e.toString().contains("Activate Error")) {
+        refetch(word, subscriptionProvider, programProvider);
+      } else {
+        errorDialog(
+          word.paymentErrorOnInit,
+          onCallback: () {
+            subscriptionProvider.onLoading(false);
+          },
+        );
+      }
+    }
+  }
+
+  Future<void> refetch(
+    AppLocalizations word,
+    SubscriptionProvider subscriptionProvider,
+    ProgramProvider programProvider,
+  ) async {
+    Future.delayed(const Duration(seconds: 2), () {
+      errorDialog(
+        word.errorOnActivateProgram,
+        textButton: word.reload,
+        onCallback: () async {
+          await subscriptionProvider
+              .activateProgram(
+            widget.programUuid!,
+          )
+              .then((value) {
+            Future.delayed(const Duration(milliseconds: 700), () {
+              successDialog(
+                word.paymentSucces,
+                onCallback: (ctx) async {
+                  await programProvider.getSubProgramDetails(widget.programId!);
+                  subscriptionProvider.onLoading(false);
+                },
+              );
+            });
+          }).onError((error, stackTrace) {
+            refetch(word, subscriptionProvider, programProvider);
+          });
+        },
       );
     });
   }

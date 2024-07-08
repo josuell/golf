@@ -20,4 +20,11 @@ class ProgramEndPoint {
   static completeVideoStep({required int videoUuid}) {
     return '/api/sub-program/complete-plan/video/completed/$videoUuid';
   }
+
+  static formSheet({required int stepPlanId}) {
+    return "/api/sub-step/$stepPlanId/fiche";
+  }
+
+  static acquiredStep({required String videoUuId}) =>
+      "/api/video/completed/$videoUuId";
 }

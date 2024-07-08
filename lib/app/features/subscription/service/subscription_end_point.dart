@@ -1,7 +1,4 @@
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
-
 class SubscriptionEndPoint {
-  static String stripeCustomers = "${ConstantValue.stripeBaseUrl}/customers";
-  static String stripePaymentIntent =
-      "${ConstantValue.stripeBaseUrl}/payment_intents";
+  static String stripePaymentIntent = "/api/create/payment/intent";
+  static String programPurchased = "/api/active/subscription/program";
 }

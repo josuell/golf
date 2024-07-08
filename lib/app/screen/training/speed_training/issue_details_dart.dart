@@ -6,13 +6,15 @@ import 'package:inside_golf_mobile/app/features/training/provider/speed_training
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solution_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class IssueDetailsScreen extends StatefulWidget {
@@ -27,6 +29,8 @@ class IssueDetailsScreen extends StatefulWidget {
 }
 
 class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
+  PodPlayerController? _videoMainController;
+
   @override
   void initState() {
     super.initState();
@@ -47,27 +51,30 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<SpeedTrainingProvider>(builder: (context, provider, child) {
-      SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-        if (provider.hasError) {
-          provider.resetError();
-          showDialog(
+      SchedulerBinding.instance.addPostFrameCallback(
+        (timeStamp) {
+          if (provider.hasError) {
+            provider.resetError();
+            showDialog(
               context: context,
               builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchIssueDetails(refetch: true);
-                    },
-                  ));
-        }
-      });
+                text: word.errorOnLoadingPrograms,
+                dialogType: DialogType.error,
+                primaryButtonText: word.yes,
+                primaryButtonColor: ColorsPallete.green60,
+                secondaryButtonText: word.no,
+                autoCloseOnPrimaryButtonClicked: true,
+                autoCloseOnSencondButtonClicked: true,
+                primaryButtonAction: () {
+                  fetchIssueDetails(refetch: true);
+                },
+              ),
+            );
+          }
+        },
+      );
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(
@@ -88,13 +95,16 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          VideoWidget(
+                          VideoDetailsPreview(
                             videoId: FormatStringUtils.parseVimeoUrlToID(
                                 widget.issue.details?.videoUrl ?? ""),
                             defaultImageUrl:
                                 widget.issue.details?.thumbnail ?? "",
                             canDisplayToFullScreen: false,
-                            videoUuid: widget.issue.details?.uuid ?? "",
+                            autoPlay: true,
+                            videoController: (controller) {
+                              _videoMainController = controller;
+                            },
                           ),
                           Padding(
                             padding: const EdgeInsets.all(16),
@@ -117,22 +127,31 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                 const SizedBox(
                                   height: 8,
                                 ),
-                                Column(
-                                  children: List.generate(
+                                Builder(builder: (context) {
+                                  if ((widget.issue.details == null ||
+                                          widget.issue.details!.solutions
+                                              .isEmpty) &&
+                                      !provider.isLoading) {
+                                    return const NoDataBloc();
+                                  }
+                                  return Column(
+                                    children: List.generate(
                                       widget.issue.details?.solutions.length ??
                                           0,
                                       (index) => Container(
-                                            margin: const EdgeInsets.symmetric(
-                                                vertical: 8),
-                                            child: correctionContainer(
-                                              context: context,
-                                              word: word,
-                                              textTheme: textTheme,
-                                              solution: widget.issue.details!
-                                                  .solutions[index],
-                                            ),
-                                          )),
-                                )
+                                        margin: const EdgeInsets.symmetric(
+                                            vertical: 8),
+                                        child: correctionContainer(
+                                          context: context,
+                                          word: word,
+                                          textTheme: textTheme,
+                                          solution: widget
+                                              .issue.details!.solutions[index],
+                                        ),
+                                      ),
+                                    ),
+                                  );
+                                })
                               ],
                             ),
                           )
@@ -167,18 +186,24 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
             children: [
               Center(
                 child: SizedBox(
-                    width: 104,
-                    height: 104,
-                    child: ClipRRect(
-                      borderRadius: BorderRadius.circular(8),
-                      child: VideoWidget(
-                        videoId: FormatStringUtils.parseVimeoUrlToID(
-                            solution.videoUrl),
-                        defaultImageUrl: solution.thumbnail,
-                        canDisplayToFullScreen: true,
-                        videoUuid: solution.uuid,
+                  width: 104,
+                  height: 104,
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(8),
+                    child: VideoDetailsPreview(
+                      videoId: FormatStringUtils.parseVimeoUrlToID(
+                        solution.videoUrl,
                       ),
-                    )),
+                      defaultImageUrl: solution.thumbnail,
+                      canDisplayToFullScreen: true,
+                      onThumbnailClicked: () {
+                        if (_videoMainController!.isInitialised) {
+                          _videoMainController!.pause();
+                        }
+                      },
+                    ),
+                  ),
+                ),
               ),
               const SizedBox(
                 width: 10,
@@ -196,13 +221,14 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: List.generate(
-                          solution.description.length,
-                          (index) => Text(
-                                "·\t\t${solution.description[index]}",
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displaySmall!
-                                    .copyWith(color: Colors.white),
-                              )),
+                        solution.description.length,
+                        (index) => Text(
+                          "·\t\t${solution.description[index]}",
+                          overflow: TextOverflow.clip,
+                          style: textTheme.displaySmall!
+                              .copyWith(color: Colors.white),
+                        ),
+                      ),
                     )
                   ],
                 ),

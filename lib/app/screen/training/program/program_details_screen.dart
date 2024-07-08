@@ -2,23 +2,25 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_widget.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -36,10 +38,12 @@ class ProgramDetailsScreen extends StatefulWidget {
 }
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
+  bool isPushed = false;
+  late PodPlayerController _controller;
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       Provider.of<HelperProvider>(context, listen: false).resetRedirection(
         isRedirected: false,
       );
@@ -47,9 +51,15 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     });
   }
 
-  fetchDetails({bool refetch = false}) async {
+  Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getSubProgramDetails(widget.subProgramID);
+  }
+
+  @override
+  void dispose() {
+    _controller.dispose();
+    super.dispose();
   }
 
   int? maxLines = 6;
@@ -113,29 +123,35 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       visible: programProvider
                                           .subProgramDetails!
                                           .video!
-                                          .videoUrl
+                                          .videoUrl!
                                           .isNotEmpty,
                                       child: Stack(
                                         alignment: Alignment.center,
                                         // fit: StackFit.expand,
                                         children: [
-                                          VideoWidget(
+                                          VideoDetailsPreview(
                                             videoId: FormatStringUtils
                                                 .parseVimeoUrlToID(
                                               programProvider.subProgramDetails!
-                                                  .video!.videoUrl,
+                                                  .video!.videoUrl!,
                                             ),
+                                            autoPlay: true,
                                             defaultImageUrl: programProvider
                                                 .subProgramDetails!
                                                 .video!
-                                                .thumbnail,
-                                            videoUuid: programProvider
-                                                .subProgramDetails!.video!.uuid,
+                                                .thumbnail!,
+                                            video: programProvider
+                                                .subProgramDetails!.video,
+                                            videoController: (controller) {
+                                              _controller = controller;
+                                              if (isPushed) {
+                                                _controller.pause();
+                                              }
+                                            },
                                           ),
                                           Positioned(
                                             top: 0,
                                             child: Container(
-                                              color: Colors.black,
                                               padding: const EdgeInsets.only(
                                                   top: 30),
                                               width: MediaQuery.of(context)
@@ -158,7 +174,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       visible: programProvider
                                           .subProgramDetails!
                                           .video!
-                                          .videoUrl
+                                          .videoUrl!
                                           .isEmpty,
                                       child: CustomAppBar(
                                         isWhite: false,
@@ -219,7 +235,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                       widget.subProgramTitle;
                                                   int id = widget.subProgramID;
                                                   String url =
-                                                      "https://spin360.madiapps.com/share?program_title=$title&&program_id=$id";
+                                                      "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
                                                   Uri uri = Uri.parse(url);
                                                   Share.shareUri(uri);
                                                 },
@@ -473,7 +489,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                   .imageUrl,
                                                             ),
                                                             Text(
-                                                              coach.fullname,
+                                                              coach.fullname!,
                                                               style: textTheme
                                                                   .displayMedium!
                                                                   .copyWith(
@@ -504,76 +520,74 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                         ),
                       ),
                     ),
-                    Container(
-                      height: 192,
-                      decoration: BoxDecoration(
-                        color: Colors.white,
-                        boxShadow: [
-                          BoxShadow(
-                              color: Colors.black.withOpacity(.18),
-                              spreadRadius: 5,
-                              blurRadius: 7,
-                              offset: const Offset(0, -8))
-                        ],
-                      ),
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CustomTextButton(
-                                text: word.viewFullProgram,
-                                onPressed: () {
-                                  Provider.of<HelperProvider>(context,
-                                          listen: false)
-                                      .resetRedirection();
-                                  pushWithNavBar(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) {
-                                        return CompleteProgram(
-                                          subProgramTitle:
-                                              widget.subProgramTitle,
-                                          subProgramDetails: programProvider
-                                              .subProgramDetails!,
-                                        );
-                                      },
-                                    ),
-                                  );
-                                }),
-                            const SizedBox(
-                              height: 16,
+                    ExpandedBottomBar(
+                      iconSize: 25,
+                      iconColor: ColorsPallete.blue70,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomTextButton(
+                            text: word.viewFullProgram,
+                            onPressed: () {
+                              setState(() {
+                                isPushed = true;
+                              });
+                              Provider.of<HelperProvider>(context,
+                                      listen: false)
+                                  .resetRedirection();
+                              pushWithNavBar(
+                                context,
+                                MaterialPageRoute(
+                                  maintainState: false,
+                                  builder: (_) {
+                                    return CompleteProgram(
+                                      subProgramTitle: widget.subProgramTitle,
+                                      subProgramDetails:
+                                          programProvider.subProgramDetails!,
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          Visibility(
+                            visible:
+                                !programProvider.subProgramDetails!.isEnabled!,
+                            child: Column(
+                              children: [
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                CustomTextButton(
+                                  text: word.buyProgram,
+                                  backgroundColor: ColorsPallete.blue80,
+                                  onPressed: () {
+                                    Provider.of<HelperProvider>(
+                                      context,
+                                      listen: false,
+                                    ).resetRedirection();
+                                    pushWithNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) {
+                                          return PurchaseScreen(
+                                            isOffer: false,
+                                            offerModel: programProvider
+                                                .subProgramDetails!.offer!,
+                                            imageUrl: programProvider
+                                                .subProgramDetails!.imageUrl!,
+                                            programUuid: programProvider
+                                                .subProgramDetails!.uuid!,
+                                          );
+                                        },
+                                      ),
+                                    );
+                                  },
+                                ),
+                              ],
                             ),
-                            CustomTextButton(
-                                text: word.buyProgram,
-                                backgroundColor: ColorsPallete.blue80,
-                                onPressed: () {
-                                  Provider.of<HelperProvider>(context,
-                                          listen: false)
-                                      .resetRedirection();
-                                  pushWithNavBar(
-                                    context,
-                                    MaterialPageRoute(
-                                      builder: (_) {
-                                        return PurchaseScreen(
-                                          isOffer: false,
-                                          offerModel: OfferModel(
-                                            title: widget.subProgramTitle[0]
-                                                    .toUpperCase() +
-                                                widget.subProgramTitle
-                                                    .substring(1)
-                                                    .toLowerCase(),
-                                            description: programProvider
-                                                .subProgramDetails!
-                                                .description!,
-                                          ),
-                                        );
-                                      },
-                                    ),
-                                  );
-                                }),
-                          ],
-                        ),
+                          ),
+                        ],
                       ),
                     )
                   ],
