@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan.dart';
 
 class PlanHomeScreen extends StatefulWidget {
   const PlanHomeScreen({super.key});
@@ -12,8 +13,8 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   Widget build(BuildContext context) {
     return const Scaffold(
       body: Center(
-        child: Text("Plan screen"),
-      ),
+        child: AddPlan(),
+      )
     );
   }
 }
