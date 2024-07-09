@@ -108,6 +108,14 @@ class AuthProvider with ChangeNotifier {
         SharedPreferenceKey.firebaseToken, firebaseToken);
   }
 
+  Future<void> deleteAuthToken() async {
+    final prefs = SharedPreferencesUtils.instance;
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.firebaseToken, "");
+    notifyListeners();
+  }
+
   Future<void> logOut() async {
     try {
       final prefs = SharedPreferencesUtils.instance;
@@ -116,9 +124,8 @@ class AuthProvider with ChangeNotifier {
       if (token.isNotEmpty) {
         await authService.deleteFirebaseToken(token);
       }
-      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
-      await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
-      await prefs.setStringValue(SharedPreferenceKey.firebaseToken, "");
+
+      await deleteAuthToken();
 
       switch (signinMethod) {
         case SigninMethod.google:

@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/screen/plan/my_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/percent_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
@@ -197,7 +198,14 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                   ),
                   CustomTextButton(
                     text: word.trainigPercent,
-                    onPressed: () {},
+                    onPressed: () {
+                      pushWithNavBar(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const PercentPlanScreen(),
+                        ),
+                      );
+                    },
                     backgroundColor: ColorsPallete.green60,
                     foregroundColor: Colors.white,
                   ),

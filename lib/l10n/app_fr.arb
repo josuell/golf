@@ -213,6 +213,14 @@
     "trainigPercent":"% de training",
     "days":"Lundi.Mardi.Mercredi.Jeudi.Vendredi.Samedi.Dimanche",
     "startTraining":"Démarrer l'entrainement",
-    "drill":"Drill"
-
+    "drill":"Drill",
+    "percentOfTraining":"% de vos entrainements",
+    "dayWord":"Jour",
+    "weekWord":"Semaine",
+    "mounthWord":"Mois",
+    "percentOfGoals":"{percent}% de mes objectifs",
+    "percentOfSector":"% de temps par rapport aux autres secteur de jeu",
+    "totalWeek":"Total semaine",
+    "averagePerDays":"Moyenne par jour",
+    "noGoal":"Pas d'objectif"
 }

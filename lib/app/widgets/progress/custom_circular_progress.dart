@@ -8,6 +8,13 @@ class CustomCircularProgress extends StatefulWidget {
   final Color? color;
   final String? title;
   final Color? backgroundColor;
+  final EdgeInsetsGeometry? textPadding;
+  final TextStyle? labelValueStyle;
+  final TextStyle? labelIndicatorStyle;
+  final TextStyle? titleStyle;
+  final double? radius;
+  final double? lineWidth;
+  final double? percent;
   const CustomCircularProgress({
     super.key,
     required this.labelValue,
@@ -15,6 +22,13 @@ class CustomCircularProgress extends StatefulWidget {
     this.color = ColorsPallete.blue60,
     this.title,
     this.backgroundColor = ColorsPallete.grey10,
+    this.textPadding,
+    this.labelValueStyle,
+    this.titleStyle,
+    this.labelIndicatorStyle,
+    this.radius = 70,
+    this.lineWidth = 17,
+    this.percent = 0.78,
   });
 
   @override
@@ -30,10 +44,10 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
       child: Column(
         children: [
           CircularPercentIndicator(
-            radius: 70,
-            lineWidth: 15,
+            radius: widget.radius!,
+            lineWidth: widget.lineWidth!,
             backgroundColor: widget.backgroundColor!,
-            percent: 0.78,
+            percent: widget.percent!,
             progressColor: widget.color,
             circularStrokeCap: CircularStrokeCap.round,
             center: Column(
@@ -41,31 +55,36 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
               children: [
                 Text(
                   widget.labelValue,
-                  style: textTheme.titleLarge!.copyWith(color: widget.color),
+                  style: widget.labelValueStyle ??
+                      textTheme.titleLarge!.copyWith(
+                        color: widget.color,
+                      ),
                 ),
                 Visibility(
                   visible: widget.labelIndicator!.isNotEmpty,
                   child: Text(
                     widget.labelIndicator!,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontWeight: FontWeight.normal,
-                      color: widget.color,
-                    ),
+                    style: widget.labelIndicatorStyle ??
+                        textTheme.titleSmall!.copyWith(
+                          fontWeight: FontWeight.normal,
+                          color: widget.color,
+                        ),
                   ),
                 )
               ],
             ),
           ),
-          const SizedBox(
-            height: 50,
-          ),
           Visibility(
             visible: widget.title!.isNotEmpty,
-            child: Text(
-              widget.title!,
-              style: textTheme.displayMedium!.copyWith(
-                fontWeight: FontWeight.bold,
-                color: widget.color,
+            child: Padding(
+              padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
+              child: Text(
+                widget.title!,
+                style: widget.titleStyle ??
+                    textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: widget.color,
+                    ),
               ),
             ),
           )

@@ -4,7 +4,7 @@ import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 
-class AddPlanProvider with ChangeNotifier {
+class PlanProvider with ChangeNotifier {
   bool isLoading = false;
   final PlanService _planService = PlanService();
   bool hasError = false;

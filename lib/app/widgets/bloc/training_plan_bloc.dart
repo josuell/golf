@@ -24,8 +24,10 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       decoration: BoxDecoration(
-          color: ColorsPallete.blue, borderRadius: BorderRadius.circular(8)),
-      padding: const EdgeInsets.all(16),
+        color: ColorsPallete.blue,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       child: CollapsibleBloc(
         heading: Row(
           children: [

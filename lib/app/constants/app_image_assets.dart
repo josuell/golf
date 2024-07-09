@@ -18,6 +18,10 @@ class AppImageAssets {
   static const String golf = "$imageBasePath/golf.png";
   static const String golfBall = "$imageBasePath/ball.png";
   static const String trainingFauteSilohette = "$imageBasePath/silouette.svg";
+  static const String putter1 = "$imageBasePath/putter.png";
+  static const String putter2 = "$imageBasePath/putter-1.png";
+  static const String putter3 = "$imageBasePath/putter-2.png";
+  static const String putter4 = "$imageBasePath/putter-3.png";
 
   //Avatar
   static const String avatar1 = "$imageBasePath/avatar1.png";

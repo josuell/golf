@@ -253,10 +253,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             .subProgramDetails!.description!;
                                         var textSpan = TextSpan(
                                           text: text,
-                                          style: textTheme.displaySmall!
-                                              .copyWith(
-                                                  color: ColorsPallete.blue80,
-                                                  fontWeight: FontWeight.bold),
+                                          style:
+                                              textTheme.displaySmall!.copyWith(
+                                            color: ColorsPallete.blue80,
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         );
                                         var textPainter = TextPainter(
                                           text: textSpan,
@@ -278,10 +279,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               text,
                                               style: textTheme.displaySmall!
                                                   .copyWith(
-                                                      color:
-                                                          ColorsPallete.blue80,
-                                                      fontWeight:
-                                                          FontWeight.bold),
+                                                color: ColorsPallete.blue80,
+                                                fontWeight: FontWeight.bold,
+                                              ),
                                               maxLines: maxLines,
                                               overflow: TextOverflow.clip,
                                             ),

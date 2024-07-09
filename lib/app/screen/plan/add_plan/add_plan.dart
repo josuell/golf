@@ -1,7 +1,6 @@
-import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/features/plan/provider/add_plan_provider.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/tab_nav.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
@@ -26,6 +25,10 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   List<String> sectorTitle = [];
   List<String> themeTitle = ["spin"];
 
+  List<String> days = ["Lundi", "Mardi"];
+  List<String> hours = ["9h30", "10h30"];
+  List<String> times = ["30min", "60min"];
+
   @override
   void initState() {
     super.initState();
@@ -44,13 +47,13 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   }
 
   getAddPlanHours() async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getPlanHours();
     planHoursData = provider.planHours.map((model) => model.duration).toList();
   }
 
   getSectornTheme() async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getSectornThemeData();
     sectorTitle =
         provider.sectornThemePlan.map((sector) => sector.title).toList();
@@ -58,35 +61,31 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   }
 
   getMenuImportList() async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getMenuImportList();
+  }
+
+  void handleDateChanged(DateTime? date) {
+    setState(() {
+      selectedDate = date;
+    });
+    print("Selected date: $selectedDate");
+  }
+
+  void handleTimeChanged(TimeOfDay? time) {
+    setState(() {
+      selectedTime = time;
+    });
+    print("Selected time: $selectedTime");
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    List<String> days = ["Lundi", "Mardi"];
-    List<String> hours = ["9h30", "10h30"];
-    List<String> times = ["30min", "60min"];
-
-    void handleDateChanged(DateTime? date) {
-      setState(() {
-        selectedDate = date;
-      });
-      print("Selected date: $selectedDate");
-    }
-
-    void handleTimeChanged(TimeOfDay? time) {
-      setState(() {
-        selectedTime = time;
-      });
-      print("Selected time: $selectedTime");
-    }
-
-    return Consumer<AddPlanProvider>(
-      builder: (context, addPlanProvider, child) {
+    return Consumer<PlanProvider>(
+      builder: (context, planProvider, child) {
         return LoaderWrapper(
-          isLoading: addPlanProvider.isLoading,
+          isLoading: planProvider.isLoading,
           child: Scaffold(
             body: SafeArea(
               child: Column(
@@ -127,24 +126,23 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
                               tabBarViewContent: [
                                 Column(
                                   children: [
-                                    addPlanProvider.sectornThemePlan.isNotEmpty
+                                    planProvider.sectornThemePlan.isNotEmpty
                                         ? LabelWithDropdown(
-                                            dropdownList: addPlanProvider
+                                            dropdownList: planProvider
                                                 .sectornThemePlan
                                                 .map((sector) => sector.title)
                                                 .toList(),
                                             labelText: "Secteur",
                                             direction: Axis.vertical,
                                             onChange: (index, labelIndex) {
-                                              addPlanProvider
-                                                  .updateThemes(index);
+                                              planProvider.updateThemes(index);
                                             },
                                           )
                                         : Container(),
                                     const SizedBox(height: 16),
-                                    addPlanProvider.themes.isNotEmpty
+                                    planProvider.themes.isNotEmpty
                                         ? LabelWithDropdown(
-                                            dropdownList: addPlanProvider.themes
+                                            dropdownList: planProvider.themes
                                                 .map((theme) => theme.title)
                                                 .toList(),
                                             labelText: "Thème",
@@ -157,7 +155,7 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
                                       onHandleUpload: (value) {
                                         print(value);
                                       },
-                                      menuImportData: addPlanProvider
+                                      menuImportData: planProvider
                                           .menuImportList
                                           .map((menu) => menu.title)
                                           .toList(),

@@ -909,5 +909,47 @@
     "drill":"Drill",
     "@drill":{
         "description":"Drill"
+    },
+    "percentOfTraining":"% de vos entrainements",
+    "@percentOfTraining":{
+        "description":"% de vos entrainements"
+    },
+    "dayWord":"Jour",
+    "@dayWord":{
+        "description":"Jour"
+    },
+    "weekWord":"Semaine",
+    "@weekWord":{
+        "description":"Semaine"
+    },
+    "mounthWord":"Mois",
+    "@mounthWord":{
+        "description":"Mois"
+    },
+    "percentOfGoals":"{percent}% de mes objectifs",
+    "@percentOfGoals": {
+        "description": "Pourcentage de mes objectifs",
+        "placeholders" : {
+            "percent" : {
+                "type" : "double",
+                "example" : "1.0"
+            }
+        }
+    },
+    "percentOfSector":"% de temps par rapport aux autres secteur de jeu",
+    "@percentOfSector": {
+        "description": "% de temps par rapport aux autres secteur de jeu"
+    },
+    "totalWeek":"Total semaine",
+    "@totalWeek": {
+        "description": "Total semaine"
+    },
+    "averagePerDays":"Moyenne par jour",
+    "@averagePerDays": {
+        "description": "Moyenne par jour"
+    },
+    "noGoal":"Pas d'objectif",
+    "@noGoal": {
+        "description": "Pas d'objectif"
     }
 }

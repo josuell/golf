@@ -88,6 +88,7 @@ class _SplashScreenState extends State<SplashScreen> {
           //   );
           // }
         }
+        authProvider.deleteAuthToken();
         throw Exception(e);
       }
     } else {

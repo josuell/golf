@@ -35,15 +35,15 @@ class CustomAppBar extends StatelessWidget {
             },
           ),
           Expanded(
-            child: Align(
-              alignment: Alignment.center,
+            child: Container(
+              margin: const EdgeInsets.only(left: 23),
               child: Text(
                 title,
                 style: textTheme.titleSmall!.copyWith(
                   color: isWhite == false ? ColorsPallete.blue80 : Colors.white,
+                  fontSize: 20,
                 ),
                 overflow: TextOverflow.clip,
-                textAlign: TextAlign.center,
               ),
             ),
           ),
