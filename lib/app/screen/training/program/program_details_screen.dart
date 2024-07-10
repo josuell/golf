@@ -27,10 +27,12 @@ import 'package:share_plus/share_plus.dart';
 class ProgramDetailsScreen extends StatefulWidget {
   final String subProgramTitle;
   final int subProgramID;
+  final String subProgramUuid;
   const ProgramDetailsScreen({
     super.key,
     required this.subProgramTitle,
     required this.subProgramID,
+    required this.subProgramUuid,
   });
 
   @override
@@ -53,7 +55,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    await provider.getSubProgramDetails(widget.subProgramID);
+    await provider.getSubProgramDetails(widget.subProgramUuid);
   }
 
   @override
@@ -454,6 +456,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                   .coachs!
                                                   .isNotEmpty,
                                               child: Column(
+                                                crossAxisAlignment:
+                                                    CrossAxisAlignment.start,
                                                 children: [
                                                   const SizedBox(
                                                     height: 32,
@@ -471,6 +475,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                   SizedBox(
                                                     height: 60,
                                                     child: ListView.builder(
+                                                      scrollDirection:
+                                                          Axis.horizontal,
                                                       itemCount: programProvider
                                                           .subProgramDetails!
                                                           .coachs!
@@ -481,6 +487,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                             .subProgramDetails!
                                                             .coachs![index];
                                                         return Column(
+                                                          crossAxisAlignment:
+                                                              CrossAxisAlignment
+                                                                  .start,
                                                           children: [
                                                             NetworkCircleAvatar(
                                                               borderColor: Colors

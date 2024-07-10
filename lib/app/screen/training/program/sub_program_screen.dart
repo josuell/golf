@@ -135,7 +135,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                                   itemCount: programProvider
                                       .subProgramsFromSearch.length,
                                   itemBuilder: ((context, index) {
-                                    var subProgram = programProvider
+                                    final subProgram = programProvider
                                             .subProgramsFromSearch.isNotEmpty
                                         ? programProvider
                                             .subProgramsFromSearch[index]
@@ -149,6 +149,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                                                 ProgramDetailsScreen(
                                               subProgramTitle: subProgram.name,
                                               subProgramID: subProgram.id,
+                                              subProgramUuid: subProgram.uuid,
                                             ),
                                           ),
                                         );
