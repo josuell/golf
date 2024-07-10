@@ -10,20 +10,32 @@ class CoachContainer extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return GridView.count(
-      crossAxisCount: 2,
-      shrinkWrap: true,
-      padding: EdgeInsets.zero,
-      childAspectRatio: .5,
-      children: List.generate(
-        coaches.length,
-        (index) => avatarWithBottomText(
-          imageUrl: coaches[index].imageUrl!,
-          name: coaches[index].fullname!,
+    return ListView.builder(
+      scrollDirection: Axis.horizontal,
+      itemCount: coaches.length,
+      itemBuilder: (context, index) {
+        final coach = coaches[index];
+        return avatarWithBottomText(
+          imageUrl: coach.imageUrl!,
+          name: coach.fullname!,
           textTheme: textTheme,
-        ),
-      ),
+        );
+      },
     );
+    // return GridView.count(
+    //   crossAxisCount: 2,
+    //   shrinkWrap: true,
+    //   padding: EdgeInsets.zero,
+    //   childAspectRatio: .5,
+    //   children: List.generate(
+    //     coaches.length,
+    //     (index) => avatarWithBottomText(
+    //       imageUrl: coaches[index].imageUrl!,
+    //       name: coaches[index].fullname!,
+    //       textTheme: textTheme,
+    //     ),
+    //   ),
+    // );
   }
 
   Widget avatarWithBottomText({

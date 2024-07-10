@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class PlanBloc extends StatefulWidget {
   final bool? canBeSelected;
@@ -127,7 +129,12 @@ class _PlanBlocState extends State<PlanBloc> {
                       color: Colors.white,
                       size: 23,
                     ),
-                    onPressed: () {},
+                    onPressed: () {
+                      pushScreenWithNavBar(
+                        context,
+                        const PlanDetailsScreen(),
+                      );
+                    },
                   ),
                 )
               ],

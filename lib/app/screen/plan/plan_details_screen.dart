@@ -28,32 +28,97 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
               videoId: "",
               defaultImageUrl: "",
             ),
-            Container(
-              color: ColorsPallete.blue80,
-              padding: const EdgeInsets.symmetric(
-                horizontal: 17,
-                vertical: 24,
-              ),
-              child: Column(
-                children: [
-                  Row(
-                    children: [
-                      Column(
-                        children: [
-                          Text(
-                            word.theme,
+            Expanded(
+              child: Container(
+                color: ColorsPallete.blue80,
+                padding: const EdgeInsets.symmetric(
+                  horizontal: 17,
+                  vertical: 24,
+                ),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Row(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              word.theme,
+                              style: textTheme.displayMedium!.copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                            ),
+                            Text(
+                              "Putting - Test",
+                              style: textTheme.displaySmall!.copyWith(
+                                color: Colors.white,
+                              ),
+                            )
+                          ],
+                        ),
+                        RichText(
+                          text: TextSpan(
+                            text: "${word.time}: ",
                             style: textTheme.displayMedium!.copyWith(
                               color: Colors.white,
-                              fontWeight: FontWeight.bold,
                             ),
+                            children: [
+                              TextSpan(
+                                text: "30 min",
+                                style: textTheme.displayMedium!.copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                            ],
                           ),
-                          Text("")
-                        ],
-                      )
-                    ],
-                  )
-                ],
+                        ),
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    Text(
+                      word.drill.toUpperCase(),
+                      style: textTheme.displayMedium!.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
+                      style: textTheme.displayMedium!.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 24,
+                    ),
+                    Text(
+                      word.goal.toUpperCase(),
+                      style: textTheme.displayMedium!.copyWith(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                    Text(
+                      "Jouer 30 balles avec des contacts optimisés. En fonction de votre niveau, débuter en 1/2 swing puis en plein swing",
+                      style: textTheme.displayMedium!.copyWith(
+                        color: Colors.white,
+                      ),
+                    ),
+                  ],
+                ),
               ),
+            ),
+            Container(
+              color: Colors.white,
+              height: 102,
+              child: Row(),
             )
           ],
         ),
