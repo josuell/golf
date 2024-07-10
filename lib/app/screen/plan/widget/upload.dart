@@ -1,13 +1,17 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/add_plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/choice_video_screen.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
 class Upload extends StatefulWidget {
-  final List<String> menuImportData;
+  final List<MenuImportListModel> menuImportData;
   final void Function(FilePickerResult?) onHandleUpload;
 
-  const Upload({super.key, required this.onHandleUpload, required this.menuImportData});
+  const Upload(
+      {super.key, required this.onHandleUpload, required this.menuImportData});
 
   @override
   State<Upload> createState() => _UploadState();
@@ -34,6 +38,15 @@ class _UploadState extends State<Upload> {
     } finally {
       widget.onHandleUpload(result);
     }
+  }
+
+  void navigateToChoiceVideoScreenCategory(BuildContext context, String uuid) {
+    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    Navigator.of(context).push(MaterialPageRoute(
+        builder: (_) => ChoiceVideoScreen(
+            videoCategoriesUuid: uuid,
+            getData: provider.getListVideoCategory)
+            ));
   }
 
   Future<void> _dialogBuilder(BuildContext context) {
@@ -64,9 +77,13 @@ class _UploadState extends State<Upload> {
                     itemCount: widget.menuImportData.length,
                     itemBuilder: (context, index) {
                       return ListTile(
+                        onTap: () {
+                          navigateToChoiceVideoScreenCategory(
+                              context, widget.menuImportData[index].uuid);
+                        },
                         title: Text(
                           textAlign: TextAlign.center,
-                         widget.menuImportData[index],
+                          widget.menuImportData[index].title,
                           style: const TextStyle(color: Colors.white),
                         ),
                       );

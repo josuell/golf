@@ -66,8 +66,6 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     List<String> days = ["Lundi", "Mardi"];
-    List<String> hours = ["9h30", "10h30"];
-    List<String> times = ["30min", "60min"];
 
     void handleDateChanged(DateTime? date) {
       setState(() {
@@ -159,7 +157,7 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
                                       },
                                       menuImportData: addPlanProvider
                                           .menuImportList
-                                          .map((menu) => menu.title)
+                                          .map((menu) => menu)
                                           .toList(),
                                     )
                                   ],
