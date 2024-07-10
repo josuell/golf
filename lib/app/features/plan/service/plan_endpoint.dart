@@ -11,4 +11,8 @@ class PlanEndpoint {
       {required String uuid, required String category}) {
     return "/api/plan/training/parameters/import/videos/sub-theme?uuid=$uuid&category=$category";
   }
+
+  static listStepPlan({required String uuid, required String category}) {
+    return "/api/plan/training/parameters/import/videos/under/sub-theme?uuid=$uuid&category=$category";
+  }
 }

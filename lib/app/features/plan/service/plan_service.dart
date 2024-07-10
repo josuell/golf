@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
@@ -83,7 +84,7 @@ class PlanService {
             data.map((value) => VideoCategoryModel.fromJson(value)).toList();
         return videoCategories;
       } else {
-        throw Exception('Failed to load video categories');
+        throw Exception('Failed to load getListVideoCategory');
       }
     } catch (e) {
       throw Exception(e);
@@ -93,16 +94,39 @@ class PlanService {
   Future<List<VideoCategoryModel>> getListSubThemeVideoCategory(
       String uuid, String category) async {
     try {
-      Response response = await _api.dio().then((value) => value.get(
-          PlanEndpoint.listSubThemeVideoCategory(
-              category: category, uuid: uuid))).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if(response.statusCode == 200){
+      Response response = await _api
+          .dio()
+          .then((value) => value.get(PlanEndpoint.listSubThemeVideoCategory(
+              category: category, uuid: uuid)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      if (response.statusCode == 200) {
         List<dynamic> data = response.data;
         List<VideoCategoryModel> videoCategories =
             data.map((value) => VideoCategoryModel.fromJson(value)).toList();
         return videoCategories;
-      }else{
-        throw Exception('Failed to load video categories');
+      } else {
+        throw Exception('Failed to load getListSubThemeVideoCategory');
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<List<StepPlanModel>> getStepPlanList(
+      String uuid, String category) async {
+    try {
+      Response response = await _api
+          .dio()
+          .then((value) => value
+              .get(PlanEndpoint.listStepPlan(uuid: uuid, category: category)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      if (response.statusCode == 200) {
+        List<dynamic> data = response.data;
+        List<StepPlanModel> stepPlanList =
+            data.map((value) => StepPlanModel.fromJson(value)).toList();
+        return stepPlanList;
+      } else {
+        throw Exception('Failed to load getStepPlanList');
       }
     } catch (e) {
       throw Exception(e);

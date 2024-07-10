@@ -23,16 +23,6 @@ class _UploadState extends State<Upload> {
   uploadHandler() async {
     try {
       await _dialogBuilder(context);
-
-      // result = (await FilePicker.platform.pickFiles(allowMultiple: true))!;
-      // if (result == FilePickerResult([])) {
-      //   print("No file selected");
-      // } else {
-      //   setState(() {});
-      //   for (var element in result.files) {
-      //     print(element.name);
-      //   }
-      // }
     } catch (e) {
       throw Exception(e);
     } finally {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 
@@ -15,6 +16,7 @@ class AddPlanProvider with ChangeNotifier {
   List<MenuImportListModel> menuImportList = [];
   List<VideoCategoryModel> videoCategoriesList = [];
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
+  List<StepPlanModel> stepPlanList = [];
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -82,6 +84,17 @@ class AddPlanProvider with ChangeNotifier {
       changeLoading(true);
       subthemeVideoCategoryList =
           await _planService.getListSubThemeVideoCategory(uuid, category);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getListStepPlan(String uuid, String category) async {
+    try {
+      changeLoading(true);
+      stepPlanList = await _planService.getStepPlanList(uuid, category);
     } catch (e) {
       hasError = true;
     } finally {
