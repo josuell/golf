@@ -264,7 +264,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
-          await programProvider.getSubProgramDetails(widget.programId!);
+          await programProvider.getSubProgramDetails(widget.programUuid!);
           subscriptionProvider.onLoading(false);
         },
       );
@@ -312,7 +312,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
               successDialog(
                 word.paymentSucces,
                 onCallback: (ctx) async {
-                  await programProvider.getSubProgramDetails(widget.programId!);
+                  await programProvider
+                      .getSubProgramDetails(widget.programUuid!);
                   subscriptionProvider.onLoading(false);
                 },
               );

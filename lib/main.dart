@@ -192,6 +192,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
               ProgramDetailsScreen(
                 subProgramTitle: query["program_title"]!,
                 subProgramID: int.tryParse(query["program_id"]!)!,
+                subProgramUuid: query["program_uuid"]!,
               ),
             );
             // ignore: use_build_context_synchronously

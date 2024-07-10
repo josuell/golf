@@ -10,6 +10,7 @@ import 'package:inside_golf_mobile/app/models/training/program/sub_program_detai
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/step_widget.dart';
@@ -19,7 +20,6 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -157,9 +157,12 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             CrossAxisAlignment.center,
                                         children: [
                                           Expanded(
-                                            child: CoachContainer(
-                                              coaches: widget
-                                                  .subProgramDetails.coachs!,
+                                            child: SizedBox(
+                                              height: 60,
+                                              child: CoachContainer(
+                                                coaches: widget
+                                                    .subProgramDetails.coachs!,
+                                              ),
                                             ),
                                           ),
                                           verticalDivider(),
@@ -189,15 +192,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           const SizedBox(
                                             width: 8,
                                           ),
-                                          Text(
-                                            FormatStringUtils.formatDuration(
-                                              widget.subProgramDetails
-                                                  .programDuration(),
-                                            ),
-                                            style: textTheme.displayLarge!
-                                                .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                            ),
+                                          DurationText(
+                                            duration: widget.subProgramDetails
+                                                .programDuration(),
                                           ),
                                         ],
                                       ),
