@@ -1,7 +1,7 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/features/plan/provider/add_plan_provider.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/tab_nav.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
@@ -44,13 +44,13 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   }
 
   getAddPlanHours() async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getPlanHours();
     planHoursData = provider.planHours.map((model) => model.duration).toList();
   }
 
   getSectornTheme() async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getSectornThemeData();
     sectorTitle =
         provider.sectornThemePlan.map((sector) => sector.title).toList();
@@ -58,7 +58,7 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
   }
 
   getMenuImportList() async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getMenuImportList();
   }
 
@@ -83,7 +83,7 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
       print("Selected time: $selectedTime");
     }
 
-    return Consumer<AddPlanProvider>(
+    return Consumer<PlanProvider>(
       builder: (context, addPlanProvider, child) {
         return LoaderWrapper(
           isLoading: addPlanProvider.isLoading,

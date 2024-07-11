@@ -159,6 +159,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                                       ),
                                       TrainingPlanBloc(
                                         canBeSelected: canBeSelected,
+                                        title: "Practice",
                                         content: PlanBloc(
                                           canBeSelected: canBeSelected,
                                         ),

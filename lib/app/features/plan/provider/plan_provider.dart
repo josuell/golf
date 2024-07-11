@@ -1,10 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 
-class AddPlanProvider with ChangeNotifier {
+class PlanProvider with ChangeNotifier {
   bool isLoading = false;
   final PlanService _planService = PlanService();
   bool hasError = false;
@@ -12,6 +13,7 @@ class AddPlanProvider with ChangeNotifier {
   List<SectorPlanModel> sectornThemePlan = [];
   List<ThemeModel> themes = [];
   List<MenuImportListModel> menuImportList = [];
+  List<PlanDayWeekModel> plans = [];
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -54,6 +56,20 @@ class AddPlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       menuImportList = await _planService.getMenuImportList();
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getPlans(
+      {required String startDate, required String endDate}) async {
+    try {
+      changeLoading(true);
+      final result = await _planService.getWeekPlans(
+          startDate: startDate, endDate: endDate);
+      plans = result;
     } catch (e) {
       hasError = true;
     } finally {
