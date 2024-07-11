@@ -5,12 +5,14 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 class TrainingPlanBloc extends StatefulWidget {
   final bool? canBeSelected;
   final Widget content;
+  final String title;
   final void Function(bool selected)? onSelected;
   const TrainingPlanBloc({
     super.key,
     required this.content,
     this.canBeSelected = false,
     this.onSelected,
+    required this.title,
   });
 
   @override
@@ -61,7 +63,7 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
               ),
             ),
             Text(
-              "Practice - Putting",
+              widget.title,
               style: textTheme.titleSmall!.copyWith(
                 fontSize: 16,
               ),

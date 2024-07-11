@@ -1,6 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/plan/provider/add_plan_provider.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/choice_video_screen.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -31,12 +31,15 @@ class _UploadState extends State<Upload> {
   }
 
   void navigateToChoiceVideoScreenCategory(BuildContext context, String uuid) {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
-    Navigator.of(context).push(MaterialPageRoute(
+    var provider = Provider.of<PlanProvider>(context, listen: false);
+    Navigator.of(context).push(
+      MaterialPageRoute(
         builder: (_) => ChoiceVideoScreen(
-            videoCategoriesUuid: uuid,
-            getData: provider.getListVideoCategory)
-            ));
+          videoCategoriesUuid: uuid,
+          getData: provider.getListVideoCategory,
+        ),
+      ),
+    );
   }
 
   Future<void> _dialogBuilder(BuildContext context) {

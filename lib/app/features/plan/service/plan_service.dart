@@ -1,14 +1,15 @@
-import 'dart:convert';
-
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_day_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
+import 'package:inside_golf_mobile/utils/group_list_extension.dart';
 
 class PlanService {
   final DioClient _api = DioClient();
@@ -68,6 +69,35 @@ class PlanService {
     } catch (e) {
       throw Exception();
     }
+  }
+
+  Future<List<PlanDayWeekModel>> getWeekPlans({
+    required String startDate,
+    required String endDate,
+  }) async {
+    Response response = await _api.dio().then(
+          (value) => value.get(
+            PlanEndpoint.weekPlans,
+            queryParameters: {
+              "weekStart": startDate,
+              "weekEnd": endDate,
+            },
+          ),
+        );
+    final groupedData = (response.data as List)
+        .map((json) => PlanDayModel.fromJson(json))
+        .toList()
+        .groupBy((plan) => plan.trainingDate);
+
+    final result = groupedData.keys.map((key) {
+      final date = DateTime.parse(key!);
+      final plans = groupedData[key]!;
+      return PlanDayWeekModel(
+        date: date,
+        planDays: plans,
+      );
+    }).toList();
+    return result;
   }
 
   Future<List<VideoCategoryModel>> getListVideoCategory(

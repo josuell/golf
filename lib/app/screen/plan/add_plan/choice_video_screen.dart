@@ -2,23 +2,20 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/features/plan/provider/add_plan_provider.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/step_plan_screen.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/header.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/import_layout.dart';
-import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:inside_golf_mobile/app/widgets/search_bar/custom_search_bar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
 
 class ChoiceVideoScreen extends StatefulWidget {
-  String videoCategoriesUuid;
-  Future<void> Function(String uuid) getData;
-  bool isSubTheme;
+  final String videoCategoriesUuid;
+  final Future<void> Function(String uuid) getData;
+  final bool? isSubTheme;
 
-  ChoiceVideoScreen({
+  const ChoiceVideoScreen({
     super.key,
     required this.videoCategoriesUuid,
     required this.getData,
@@ -30,9 +27,13 @@ class ChoiceVideoScreen extends StatefulWidget {
 }
 
 class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
+  bool isSubTheme = false;
+
   @override
   void initState() {
     super.initState();
+
+    isSubTheme = widget.isSubTheme!;
 
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       widget.getData(widget.videoCategoriesUuid);
@@ -40,18 +41,18 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
   }
 
   getListSubThemeVideoCategory(String uuid, String category) async {
-    var provider = Provider.of<AddPlanProvider>(context, listen: false);
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     await provider.getListSubThemeVideoCategory(uuid, category);
-    setState(() => widget.isSubTheme = true);
+    setState(() => isSubTheme = true);
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Consumer<AddPlanProvider>(
+    return Consumer<PlanProvider>(
       builder: (context, addPlan, child) {
-        List<VideoCategoryModel> listData = widget.isSubTheme
+        List<VideoCategoryModel> listData = isSubTheme
             ? addPlan.subthemeVideoCategoryList
             : addPlan.videoCategoriesList;
 
@@ -72,7 +73,7 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
                         border: Border.all(color: ColorsPallete.grey)),
                     child: ListTile(
                       onTap: () {
-                        if (widget.isSubTheme) {
+                        if (isSubTheme) {
                           Navigator.of(context).push(MaterialPageRoute(
                             builder: (context) => const StepPlanScreen(),
                           ));
