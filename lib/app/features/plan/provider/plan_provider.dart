@@ -2,7 +2,9 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 
 class PlanProvider with ChangeNotifier {
   bool isLoading = false;
@@ -12,6 +14,9 @@ class PlanProvider with ChangeNotifier {
   List<SectorPlanModel> sectornThemePlan = [];
   List<ThemeModel> themes = [];
   List<MenuImportListModel> menuImportList = [];
+  List<VideoCategoryModel> videoCategoriesList = [];
+  List<VideoCategoryModel> subthemeVideoCategoryList = [];
+  List<StepPlanModel> stepPlanList = [];
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -54,6 +59,42 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       menuImportList = await _planService.getMenuImportList();
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getListVideoCategory(String videoTypeUuid) async {
+    try {
+      changeLoading(true);
+      videoCategoriesList =
+          await _planService.getListVideoCategory(videoTypeUuid);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getListSubThemeVideoCategory(
+      String uuid, String category) async {
+    try {
+      changeLoading(true);
+      subthemeVideoCategoryList =
+          await _planService.getListSubThemeVideoCategory(uuid, category);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getListStepPlan(String uuid, String category) async {
+    try {
+      changeLoading(true);
+      stepPlanList = await _planService.getStepPlanList(uuid, category);
     } catch (e) {
       hasError = true;
     } finally {

@@ -34,4 +34,6 @@ class AppIconAssets {
   static String physicIcon = "$iconBasePath/physiqueIcon.svg";
   static String othersIcon = "$iconBasePath/othersIcon.svg";
   static String others = "$iconBasePath/others.png";
+  static String rightArrow = "$iconBasePath/right_arrow.svg";
+  
 }

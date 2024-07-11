@@ -65,23 +65,25 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
     await provider.getMenuImportList();
   }
 
-  void handleDateChanged(DateTime? date) {
-    setState(() {
-      selectedDate = date;
-    });
-    print("Selected date: $selectedDate");
-  }
-
-  void handleTimeChanged(TimeOfDay? time) {
-    setState(() {
-      selectedTime = time;
-    });
-    print("Selected time: $selectedTime");
-  }
-
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    List<String> days = ["Lundi", "Mardi"];
+
+    void handleDateChanged(DateTime? date) {
+      setState(() {
+        selectedDate = date;
+      });
+      print("Selected date: $selectedDate");
+    }
+
+    void handleTimeChanged(TimeOfDay? time) {
+      setState(() {
+        selectedTime = time;
+      });
+      print("Selected time: $selectedTime");
+    }
+
     return Consumer<PlanProvider>(
       builder: (context, planProvider, child) {
         return LoaderWrapper(
@@ -157,7 +159,7 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
                                       },
                                       menuImportData: planProvider
                                           .menuImportList
-                                          .map((menu) => menu.title)
+                                          .map((menu) => menu)
                                           .toList(),
                                     )
                                   ],
