@@ -11,6 +11,7 @@ class SpeedTrainingProvider with ChangeNotifier {
   List<SpeedTrainingModel> speedTrainings = [];
   SpeedTrainingModel defaultSpeedTrainings = SpeedTrainingModel(
     id: 0,
+    uuid: "",
     imageUrl: "",
     title: "Title",
     isActive: false,
@@ -43,7 +44,7 @@ class SpeedTrainingProvider with ChangeNotifier {
     try {
       changeLoader(true);
       speedTraining.subThemes =
-          await _service.getSubThemes(speedTrainingId: speedTraining.id);
+          await _service.getSubThemes(speedTrainingUuid: speedTraining.uuid);
     } catch (error) {
       hasError = true;
     } finally {
@@ -54,7 +55,7 @@ class SpeedTrainingProvider with ChangeNotifier {
   Future<void> getIssues({required SpeedTrainingSubThemeModel subTheme}) async {
     try {
       changeLoader(true);
-      subTheme.issues = await _service.getIssues(subThemeId: subTheme.id);
+      subTheme.issues = await _service.getIssues(subThemeUuid: subTheme.uuid);
     } catch (e) {
       hasError = true;
     } finally {
@@ -65,7 +66,7 @@ class SpeedTrainingProvider with ChangeNotifier {
   Future<void> getIssueDetails({required IssueModel issue}) async {
     try {
       changeLoader(true);
-      issue.details = await _service.getIssueDetails(issue: issue.id);
+      issue.details = await _service.getIssueDetails(issueUuid: issue.id);
     } catch (e) {
       hasError = true;
     } finally {

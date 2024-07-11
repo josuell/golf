@@ -39,11 +39,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
     });
   }
 
-  fetchIssueDetails({bool refetch = false}) async {
-    if (widget.issue.details == null || refetch) {
-      await Provider.of<SpeedTrainingProvider>(context, listen: false)
-          .getIssueDetails(issue: widget.issue);
-    }
+  Future<void> fetchIssueDetails({bool refetch = false}) async {
+    await Provider.of<SpeedTrainingProvider>(context, listen: false)
+        .getIssueDetails(issue: widget.issue);
   }
 
   @override

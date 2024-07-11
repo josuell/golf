@@ -47,7 +47,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
     });
   }
 
-  fetchPlan({bool refetchOnNull = false}) async {
+  Future<void> fetchPlan({bool refetchOnNull = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getCompletePlan(widget.subProgramDetails);
   }
@@ -95,6 +95,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                     displacement: 50,
                     edgeOffset: 10,
                     child: SingleChildScrollView(
+                      physics: const AlwaysScrollableScrollPhysics(
+                        parent: BouncingScrollPhysics(),
+                      ),
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.start,
                         crossAxisAlignment: CrossAxisAlignment.start,
@@ -156,13 +159,14 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          Expanded(
-                                            child: SizedBox(
-                                              height: 60,
-                                              child: CoachContainer(
-                                                coaches: widget
-                                                    .subProgramDetails.coachs!,
-                                              ),
+                                          Container(
+                                            height: 60,
+                                            padding: const EdgeInsets.symmetric(
+                                              horizontal: 16,
+                                            ),
+                                            child: CoachContainer(
+                                              coaches: widget
+                                                  .subProgramDetails.coachs!,
                                             ),
                                           ),
                                           verticalDivider(),
@@ -205,8 +209,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.end,
                                         children: [
-                                          Text(word.realize,
-                                              style: textTheme.displayMedium),
+                                          Text(
+                                            word.realize,
+                                            style: textTheme.displayMedium,
+                                          ),
                                           const SizedBox(
                                             width: 6,
                                           ),

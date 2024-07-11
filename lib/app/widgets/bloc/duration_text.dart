@@ -15,7 +15,7 @@ class DurationText extends StatelessWidget {
             ),
         children: [
           TextSpan(
-            text: "\tmins",
+            text: "\tmin",
             style: Theme.of(context).textTheme.displaySmall,
           )
         ],

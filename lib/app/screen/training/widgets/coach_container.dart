@@ -13,11 +13,12 @@ class CoachContainer extends StatelessWidget {
     return ListView.builder(
       scrollDirection: Axis.horizontal,
       itemCount: coaches.length,
+      shrinkWrap: true,
       itemBuilder: (context, index) {
         final coach = coaches[index];
         return avatarWithBottomText(
           imageUrl: coach.imageUrl!,
-          name: coach.fullname!,
+          name: coach.lastname!,
           textTheme: textTheme,
         );
       },

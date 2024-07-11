@@ -37,7 +37,9 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
   fetchSubThemes({bool refetch = false}) async {
     if (widget.speedTraining.subThemes == null || refetch) {
       await Provider.of<SpeedTrainingProvider>(context, listen: false)
-          .getSubThemes(speedTraining: widget.speedTraining);
+          .getSubThemes(
+        speedTraining: widget.speedTraining,
+      );
     }
   }
 
@@ -136,8 +138,8 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                                         child: Center(
                                           child: Text(
                                             subTheme.title,
-                                            style: textTheme.titleSmall!
-                                                .copyWith(
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
                                             ),

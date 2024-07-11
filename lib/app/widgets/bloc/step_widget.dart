@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_step_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -88,104 +89,112 @@ class StepWidget extends StatelessWidget {
                       height: 5,
                     ),
                     Expanded(
-                      child: LayoutBuilder(builder: (context, constraints) {
-                        return Wrap(
-                          alignment: WrapAlignment.start,
-                          children:
-                              List.generate(plan.improvements.length, (index) {
-                            return SizedBox(
-                              width: constraints.maxWidth / 2,
-                              child: Row(
-                                crossAxisAlignment: CrossAxisAlignment.center,
-                                children: [
-                                  checkIfAllViewed
-                                      ? Image.asset(
-                                          AppIconAssets.checkIcon,
-                                          width: 12,
-                                          height: 12,
-                                          fit: BoxFit.cover,
-                                        )
-                                      : const Icon(
-                                          FontAwesomeIcons.circleCheck,
-                                          size: 8,
-                                          color: ColorsPallete.grey60,
-                                        ),
-                                  const SizedBox(
-                                    width: 5,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      plan.improvements[index],
-                                      style: textTheme.displayMedium,
-                                      overflow: TextOverflow.ellipsis,
-                                    ),
-                                  )
-                                ],
-                              ),
-                            );
-                          }),
-                        );
-                      }),
-                    ),
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.center,
-                      children: [
-                        Expanded(
-                          child: Row(
-                            children: [
-                              SvgPicture.asset(
-                                AppIconAssets.browserIcon,
-                                height: 15,
-                                fit: BoxFit.cover,
-                              ),
-                              const SizedBox(
-                                width: 8,
-                              ),
-                              Expanded(
-                                child: Text(
-                                  "${FormatStringUtils.formatDuration(
-                                    plan.planDuration(),
-                                  )}",
-                                  style: textTheme.displayMedium!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                              )
-                            ],
-                          ),
-                        ),
-                        Expanded(
-                          child: GestureDetector(
-                            child: Row(
+                      child: LayoutBuilder(
+                        builder: (context, constraints) {
+                          return SizedBox(
+                            height: constraints.maxHeight,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                SvgPicture.asset(
-                                  AppIconAssets.starIcon2,
-                                  width: 12,
-                                  height: 12,
-                                  fit: BoxFit.cover,
+                                Wrap(
+                                  alignment: WrapAlignment.start,
+                                  direction: Axis.horizontal,
+                                  children: List.generate(
+                                      plan.improvements.length, (index) {
+                                    return SizedBox(
+                                      width: constraints.maxWidth / 2,
+                                      child: Row(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.center,
+                                        children: [
+                                          checkIfAllViewed
+                                              ? Image.asset(
+                                                  AppIconAssets.checkIcon,
+                                                  width: 12,
+                                                  height: 12,
+                                                  fit: BoxFit.cover,
+                                                )
+                                              : const Icon(
+                                                  FontAwesomeIcons.circleCheck,
+                                                  size: 8,
+                                                  color: ColorsPallete.grey60,
+                                                ),
+                                          const SizedBox(
+                                            width: 5,
+                                          ),
+                                          Expanded(
+                                            child: Text(
+                                              plan.improvements[index],
+                                              style: textTheme.displayMedium,
+                                              overflow: TextOverflow.ellipsis,
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    );
+                                  }),
                                 ),
-                                const SizedBox(
-                                  width: 8,
-                                ),
-                                Expanded(
-                                  child: Text(
-                                    word.addToFavorites,
-                                    overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!.copyWith(
-                                      color: ColorsPallete.grey60,
+                                Row(
+                                  crossAxisAlignment: CrossAxisAlignment.center,
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        children: [
+                                          SvgPicture.asset(
+                                            AppIconAssets.browserIcon,
+                                            height: 15,
+                                            fit: BoxFit.cover,
+                                          ),
+                                          const SizedBox(
+                                            width: 8,
+                                          ),
+                                          Expanded(
+                                            child: DurationText(
+                                              duration: plan.planDuration(),
+                                            ),
+                                          )
+                                        ],
+                                      ),
                                     ),
-                                  ),
-                                )
+                                    Expanded(
+                                      child: GestureDetector(
+                                        child: Row(
+                                          children: [
+                                            SvgPicture.asset(
+                                              AppIconAssets.starIcon2,
+                                              width: 12,
+                                              height: 12,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            const SizedBox(
+                                              width: 8,
+                                            ),
+                                            Expanded(
+                                              child: Text(
+                                                word.addToFavorites,
+                                                overflow: TextOverflow.clip,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey60,
+                                                ),
+                                              ),
+                                            )
+                                          ],
+                                        ),
+                                      ),
+                                    )
+                                  ],
+                                ),
                               ],
                             ),
-                          ),
-                        )
-                      ],
-                    )
+                          );
+                        },
+                      ),
+                    ),
                   ],
                 ),
               ),
-            )
+            ),
           ],
         ),
       ),

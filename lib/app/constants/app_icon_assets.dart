@@ -10,7 +10,7 @@ class AppIconAssets {
   static String questionIcon = "$iconBasePath/question_icon.png";
   static String calendarIcon = "$iconBasePath/calendar_icon.png";
   static String testingIcon = "$iconBasePath/testing_icon.png";
-  static String trainingIcon = "$iconBasePath/training_icon.png";
+  static String trainingIcon = "$iconBasePath/training_icon.svg";
   static String videoIcon = "$iconBasePath/video_icon.png";
   static String searchIcon = "$iconBasePath/search_icon.svg";
   static String lockIcon = "$iconBasePath/lock_icon.png";

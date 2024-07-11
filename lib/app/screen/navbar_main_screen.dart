@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -144,7 +145,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
               PersistentTabConfig(
                 screen: const TrainingHomeScreen(),
                 item: ItemConfig(
-                  icon: Image.asset(
+                  icon: SvgPicture.asset(
                     AppIconAssets.trainingIcon,
                     color: tabIndex == 2
                         ? ColorsPallete.green60
