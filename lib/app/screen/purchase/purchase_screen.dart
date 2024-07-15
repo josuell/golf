@@ -7,7 +7,9 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_card.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -16,12 +18,13 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class PurchaseScreen extends StatefulWidget {
   final OfferModel offerModel;
-  final String? programUuid;
-  final int? programId;
+  final SubProgramDetails? subProgramDetails;
+  final String? title;
   final bool? isOffer;
   final String? imageUrl;
   const PurchaseScreen({
@@ -29,8 +32,8 @@ class PurchaseScreen extends StatefulWidget {
     required this.offerModel,
     this.isOffer = true,
     this.imageUrl,
-    this.programUuid,
-    this.programId,
+    this.subProgramDetails,
+    this.title,
   });
 
   @override
@@ -246,6 +249,15 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     });
   }
 
+  void navigateTo(Widget screen) {
+    pushReplacementWithNavBar(
+      context,
+      MaterialPageRoute(
+        builder: (_) => screen,
+      ),
+    );
+  }
+
   Future<void> stripeOperation(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
@@ -260,12 +272,23 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         customerID: widget.offerModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider.activateProgram(widget.programUuid!);
+      await subscriptionProvider
+          .activateProgram(widget.subProgramDetails!.uuid!);
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
-          await programProvider.getSubProgramDetails(widget.programUuid!);
+          await programProvider.getSubProgramDetails(
+            widget.subProgramDetails!.uuid!,
+          );
           subscriptionProvider.onLoading(false);
+          navigateTo(
+            CompleteProgram(
+              subProgramTitle: widget.title!.isNotEmpty
+                  ? widget.title!
+                  : widget.offerModel.title,
+              subProgramDetails: widget.subProgramDetails!,
+            ),
+          );
         },
       );
     } on StripeException catch (e) {
@@ -305,7 +328,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         onCallback: () async {
           await subscriptionProvider
               .activateProgram(
-            widget.programUuid!,
+            widget.subProgramDetails!.uuid!,
           )
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {
@@ -313,8 +336,16 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                 word.paymentSucces,
                 onCallback: (ctx) async {
                   await programProvider
-                      .getSubProgramDetails(widget.programUuid!);
+                      .getSubProgramDetails(widget.subProgramDetails!.uuid!);
                   subscriptionProvider.onLoading(false);
+                  navigateTo(
+                    CompleteProgram(
+                      subProgramTitle: widget.title!.isNotEmpty
+                          ? widget.title!
+                          : widget.offerModel.title,
+                      subProgramDetails: widget.subProgramDetails!,
+                    ),
+                  );
                 },
               );
             });

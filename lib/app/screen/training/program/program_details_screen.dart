@@ -587,8 +587,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .subProgramDetails!.offer!,
                                             imageUrl: programProvider
                                                 .subProgramDetails!.imageUrl!,
-                                            programUuid: programProvider
-                                                .subProgramDetails!.uuid!,
+                                            subProgramDetails: programProvider
+                                                .subProgramDetails,
+                                            title: widget.subProgramTitle,
                                           );
                                         },
                                       ),

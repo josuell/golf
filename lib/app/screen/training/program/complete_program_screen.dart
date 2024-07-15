@@ -312,8 +312,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 return PurchaseScreen(
                                   isOffer: false,
                                   offerModel: widget.subProgramDetails.offer!,
+                                  title: widget.subProgramTitle,
                                   imageUrl: widget.subProgramDetails.imageUrl,
-                                  programUuid: widget.subProgramDetails.uuid!,
+                                  subProgramDetails: widget.subProgramDetails,
                                 );
                               },
                             ),

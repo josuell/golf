@@ -23,6 +23,7 @@ class StepWidget extends StatelessWidget {
       title: plan.name,
       checkList: plan.improvements,
       checkAll: checkIfAllViewed,
+      isEnabled: isEnabled,
       duration: plan.planDuration(),
       onTap: () {
         if (isEnabled) {
