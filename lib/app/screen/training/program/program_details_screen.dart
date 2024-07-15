@@ -60,7 +60,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void dispose() {
-    _controller.dispose();
+    if (_controller.isInitialised) {
+      _controller.dispose();
+    }
     super.dispose();
   }
 

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
@@ -10,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:intl/intl.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class MyPlanScreen extends StatefulWidget {
@@ -99,7 +101,14 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       textAlign: TextAlign.center,
                                     ),
                                     borderColor: Colors.transparent,
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      pushWithNavBar(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => const AddPlanScreen(),
+                                        ),
+                                      );
+                                    },
                                     backgroundColor: ColorsPallete.green60,
                                   ),
                                 ),

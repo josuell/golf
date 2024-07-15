@@ -8,16 +8,18 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
-class AddPlan extends StatefulWidget {
-  const AddPlan({super.key});
+class AddPlanScreen extends StatefulWidget {
+  const AddPlanScreen({super.key});
 
   @override
-  State<AddPlan> createState() => _AddPlanState();
+  State<AddPlanScreen> createState() => _AddPlanScreenState();
 }
 
-class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
+class _AddPlanScreenState extends State<AddPlanScreen>
+    with SingleTickerProviderStateMixin {
   TabController? tabController;
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
@@ -65,25 +67,24 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
     await provider.getMenuImportList();
   }
 
+  void handleDateChanged(DateTime? date) {
+    setState(() {
+      selectedDate = date;
+    });
+    print("Selected date: $selectedDate");
+  }
+
+  void handleTimeChanged(TimeOfDay? time) {
+    setState(() {
+      selectedTime = time;
+    });
+    print("Selected time: $selectedTime");
+  }
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    List<String> days = ["Lundi", "Mardi"];
-
-    void handleDateChanged(DateTime? date) {
-      setState(() {
-        selectedDate = date;
-      });
-      print("Selected date: $selectedDate");
-    }
-
-    void handleTimeChanged(TimeOfDay? time) {
-      setState(() {
-        selectedTime = time;
-      });
-      print("Selected time: $selectedTime");
-    }
-
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<PlanProvider>(
       builder: (context, planProvider, child) {
         return LoaderWrapper(
@@ -92,21 +93,19 @@ class _AddPlanState extends State<AddPlan> with SingleTickerProviderStateMixin {
             body: SafeArea(
               child: Column(
                 children: [
-                  const CustomAppBar(title: "Ajouter un entrainement"),
+                  CustomAppBar(title: word.addTraining),
                   const SizedBox(height: 32),
                   Expanded(
                     child: SingleChildScrollView(
                       child: Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            Align(
-                              alignment: Alignment.topLeft,
-                              child: Text(
-                                "Thèmes d'entrainements",
-                                style: textTheme.titleSmall!.copyWith(
-                                  color: ColorsPallete.blue80,
-                                ),
+                            Text(
+                              word.dayOfTraining,
+                              style: textTheme.titleSmall!.copyWith(
+                                color: ColorsPallete.blue80,
                               ),
                             ),
                             const SizedBox(height: 24),
