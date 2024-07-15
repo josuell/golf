@@ -222,5 +222,10 @@
     "percentOfSector":"% de temps par rapport aux autres secteur de jeu",
     "totalWeek":"Total semaine",
     "averagePerDays":"Moyenne par jour",
-    "noGoal":"Pas d'objectif"
+    "noGoal":"Pas d'objectif",
+    "deletePlansConfirmation":"Vous souhaitez supprimer vos plans d'entraînement ?",
+    "taskUnresolved":"Échec de l'exécution du processus. Veuillez réessayer!",
+    "ok":"Ok",
+    "successful":"Réussi",
+    "notSuccessful":"Non Réussi"
 }

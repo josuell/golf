@@ -5,8 +5,14 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
-
-  const TabNav({super.key, required this.tabBarViewContent});
+  final Color? backgroundColor;
+  final Color? selectedColor;
+  const TabNav({
+    super.key,
+    required this.tabBarViewContent,
+    this.backgroundColor = ColorsPallete.blue10,
+    this.selectedColor = ColorsPallete.white,
+  });
 
   @override
   State<TabNav> createState() => _TabNavState();
@@ -14,11 +20,18 @@ class TabNav extends StatefulWidget {
 
 class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
   late TabController tabController;
+  int index = 0;
 
   @override
   void initState() {
     tabController = TabController(length: 4, vsync: this);
     super.initState();
+
+    tabController.addListener(() {
+      setState(() {
+        index = tabController.index;
+      });
+    });
   }
 
   @override
@@ -34,23 +47,24 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
     return Column(
       children: [
         Container(
-          decoration: const BoxDecoration(
-            color: ColorsPallete.white,
-            borderRadius: BorderRadius.only(
+          decoration: BoxDecoration(
+            color: widget.backgroundColor,
+            borderRadius: const BorderRadius.only(
               topLeft: Radius.circular(10),
               topRight: Radius.circular(10),
             ),
           ),
           child: TabBar(
             controller: tabController,
-            indicator: const BoxDecoration(
-              borderRadius: BorderRadius.only(
+            indicator: BoxDecoration(
+              borderRadius: const BorderRadius.only(
                 topLeft: Radius.circular(10),
                 topRight: Radius.circular(10),
               ),
-              color: ColorsPallete.blue10,
+              color: widget.selectedColor,
             ),
             indicatorSize: TabBarIndicatorSize.tab,
+            dividerColor: Colors.transparent,
             tabs: [
               Tab(
                 height: 110,
@@ -155,22 +169,10 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
           ),
         ),
         Container(
-          color: ColorsPallete.blue10,
+          color: widget.backgroundColor,
           child: Column(
             children: [
-              const SizedBox(height: 16),
-              SizedBox(
-                height: 370,
-                child: TabBarView(
-                  controller: tabController,
-                  children: widget.tabBarViewContent.map((widget) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: widget,
-                    );
-                  }).toList(),
-                ),
-              ),
+              SizedBox(child: widget.tabBarViewContent[index]),
             ],
           ),
         ),

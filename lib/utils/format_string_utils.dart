@@ -17,6 +17,17 @@ class FormatStringUtils {
     return "";
   }
 
+  static Map<String, String> parseUrlToVimeoCredentials(String videoUrl) {
+    if (videoUrl.isNotEmpty) {
+      final splited = videoUrl.split("/").last.split("?").first;
+      return {
+        "id": FormatStringUtils.parseVimeoUrlToID(videoUrl),
+        "hash": splited,
+      };
+    }
+    return {};
+  }
+
   static formatDuration(int totalSeconds) {
     var minutes = totalSeconds ~/ 60;
     final seconds = totalSeconds % 60;

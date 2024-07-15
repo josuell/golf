@@ -3,6 +3,8 @@ class PlanEndpoint {
   static const sectornThemePlan = "/api/plan/training-sector/parameters";
   static const listImportVideo = "/api/plan/training/parameters/import/menu";
   static const weekPlans = "/api/training/plans/user/week";
+  static const dayPlan = "/api/training/plans/user/day";
+  static const deletePlans = "/api/training/plans/user/delete";
 
   static listVideoCategory({required String videoTypeUuid}) {
     return "/api/plan/training/parameters/import/videos/categories?uuid=$videoTypeUuid";

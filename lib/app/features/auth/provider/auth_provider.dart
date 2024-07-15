@@ -20,6 +20,7 @@ class AuthProvider with ChangeNotifier {
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
   bool isConnected = false;
+  String connectedEmail = "";
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -76,6 +77,7 @@ class AuthProvider with ChangeNotifier {
         refreshToken: response.refreshToken,
         firebaseToken: fcmToken,
       );
+      connectedEmail = user["email"];
       isConnected = true;
       onLoading(false);
     } on DioException catch (error) {
@@ -209,6 +211,7 @@ class AuthProvider with ChangeNotifier {
           refreshToken: response.refreshToken,
           firebaseToken: fcmToken,
         );
+        connectedEmail = userParams["email"];
         signinMethod = SigninMethod.google;
       } else {
         throw Exception("Dissmiss");
@@ -270,6 +273,7 @@ class AuthProvider with ChangeNotifier {
         refreshToken: response.refreshToken,
         firebaseToken: fcmToken,
       );
+      connectedEmail = credential.email!;
       signinMethod = SigninMethod.apple;
     } on DioException catch (e) {
       if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {

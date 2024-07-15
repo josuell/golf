@@ -951,5 +951,25 @@
     "noGoal":"Pas d'objectif",
     "@noGoal": {
         "description": "Pas d'objectif"
+    },
+    "deletePlansConfirmation":"Vous souhaitez supprimer vos plans d'entraînement ?",
+    "@deletePlansConfirmation":{
+        "description":"Vous souhaitez supprimer vos plans d'entraînement ?"
+    },
+    "taskUnresolved":"Échec de l'exécution du processus. Veuillez réessayer!",
+    "@taskUnresolved":{
+        "description":"Échec de l'exécution du processus. Veuillez réessayer!"
+    },
+    "ok":"Ok",
+    "@ok":{
+        "description":"Ok"
+    },
+    "successful":"Réussi",
+    "@successful":{
+        "description":"Réussi"
+    },
+    "notSuccessful":"Non Réussi",
+    "@notSuccessful":{
+        "description":"Non Réussi"
     }
 }

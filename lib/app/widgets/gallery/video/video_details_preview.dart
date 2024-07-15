@@ -11,7 +11,8 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
 
 class VideoDetailsPreview extends StatefulWidget {
-  final String videoId;
+  final String? videoId;
+  final String? vimeoUrl;
   final bool? canDisplayToFullScreen;
   final bool? isLocked;
   final double? playIconSize;
@@ -26,7 +27,7 @@ class VideoDetailsPreview extends StatefulWidget {
 
   const VideoDetailsPreview({
     super.key,
-    required this.videoId,
+    this.videoId,
     this.isLocked = false,
     this.playIconSize = 65,
     this.firstVisual,
@@ -38,6 +39,7 @@ class VideoDetailsPreview extends StatefulWidget {
     this.autoPlay = false,
     this.videoController,
     this.onThumbnailClicked,
+    this.vimeoUrl,
   });
 
   @override
@@ -59,6 +61,7 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview>
     } else if (!widget.isLocked! && !widget.canDisplayToFullScreen!) {
       return DefaultPodPlayler(
         videoId: widget.videoId,
+        vimeoUrl: widget.vimeoUrl,
         defaultImageUrl: widget.defaultImageUrl,
         controller: (controller) {
           if (widget.videoController != null) {
@@ -131,6 +134,7 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview>
         videoId: widget.videoId,
         defaultImageUrl: widget.defaultImageUrl,
         video: widget.video,
+        vimeoUrl: widget.vimeoUrl,
       ),
     );
   }
