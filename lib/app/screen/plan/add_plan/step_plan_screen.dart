@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/import_layout.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/step_card.dart';
 import 'package:provider/provider.dart';
 
 class StepPlanScreen extends StatefulWidget {
@@ -14,7 +15,13 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
   Widget build(BuildContext context) {
     return Consumer(
       builder: (context, value, child) {
-        return ImportLayout(content: Text(""));
+        return ImportLayout(
+            content: ListView.builder(
+          itemCount: 1,
+          itemBuilder: (context, index) {
+            return StepCard();
+          },
+        ));
       },
     );
   }
