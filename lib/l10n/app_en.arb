@@ -890,6 +890,22 @@
     "@time":{
         "description":"Temps"
     },
+    "dayOfTraining":"Jours d'entrainements",
+    "@dayOfTraining": {
+        "description": "Jours d'entrainements"
+    },
+    "themeWork":"Thème de travail",
+    "@themeWork": {
+        "description": "Thème de travail"
+    },
+    "deleteThemeWork":"Supprimer le thème de travail",
+    "@deleteThemeWork": {
+        "description": "Supprimer le thème de travail"
+    },
+    "validateTraining":"Valider mon entraînement",
+    "@validateTraining": {
+        "description": "Valider mon entraînement"
+    },
     "myTrainingPlan":"Mon plan d'entrainement",
     "@myTrainingPlan":{
         "description":"Mon plan d'entrainement"

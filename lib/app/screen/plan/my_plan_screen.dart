@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:intl/intl.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class MyPlanScreen extends StatefulWidget {
@@ -125,7 +126,14 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       textAlign: TextAlign.center,
                                     ),
                                     borderColor: Colors.transparent,
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      pushWithNavBar(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => const AddPlanScreen(),
+                                        ),
+                                      );
+                                    },
                                     backgroundColor: ColorsPallete.green60,
                                   ),
                                 ),

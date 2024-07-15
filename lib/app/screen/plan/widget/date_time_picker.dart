@@ -5,8 +5,11 @@ class DateTimePicker extends StatefulWidget {
   final void Function(DateTime?) onDateChanged;
   final void Function(TimeOfDay?) onTimeChanged;
 
-  const DateTimePicker(
-      {super.key, required this.onDateChanged, required this.onTimeChanged});
+  const DateTimePicker({
+    super.key,
+    required this.onDateChanged,
+    required this.onTimeChanged,
+  });
 
   @override
   State<DateTimePicker> createState() => _DateTimePickerState();
