@@ -9,7 +9,9 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class Videos extends StatefulWidget {
   final UnderSubThemeModel videoData;
-  const Videos({super.key, required this.videoData});
+  final void Function() onSelected;
+  
+  const Videos({super.key, required this.videoData, required this.onSelected});
 
   @override
   State<Videos> createState() => _VideosState();
@@ -36,34 +38,37 @@ class _VideosState extends State<Videos> {
         const SizedBox(
           width: 8,
         ),
-        Expanded(
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Text(
-                widget.videoData.title,
-                style: textTheme.titleSmall,
-              ),
-              const SizedBox(
-                height: 8.5,
-              ),
-              Row(
-                children: [
-                  SvgPicture.asset(
-                    AppIconAssets.videoSvgIcon,
-                    height: 40,
-                  ),
-                  const SizedBox(
-                    width: 8,
-                  ),
-                  Text(
-                      FormatStringUtils.formatDuration(
-                          widget.videoData.videoDuration),
-                      style: textTheme.labelLarge!
-                          .copyWith(color: ColorsPallete.blue80))
-                ],
-              )
-            ],
+        GestureDetector(
+          onTap: widget.onSelected,
+          child: Expanded(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                Text(
+                  widget.videoData.title,
+                  style: textTheme.titleSmall,
+                ),
+                const SizedBox(
+                  height: 8.5,
+                ),
+                Row(
+                  children: [
+                    SvgPicture.asset(
+                      AppIconAssets.videoSvgIcon,
+                      height: 40,
+                    ),
+                    const SizedBox(
+                      width: 8,
+                    ),
+                    Text(
+                        FormatStringUtils.formatDuration(
+                            widget.videoData.videoDuration),
+                        style: textTheme.labelLarge!
+                            .copyWith(color: ColorsPallete.blue80))
+                  ],
+                )
+              ],
+            ),
           ),
         )
       ],

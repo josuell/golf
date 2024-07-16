@@ -23,8 +23,13 @@ class _StepPlanVideosState extends State<StepPlanVideos> {
           children: [
             Videos(
               videoData: widget.videoData[index],
+              onSelected: () {
+                print("selected video: ${widget.videoData[index]}");
+              },
             ),
-            const SizedBox(height: 15,)
+            const SizedBox(
+              height: 15,
+            )
           ],
         );
       },
