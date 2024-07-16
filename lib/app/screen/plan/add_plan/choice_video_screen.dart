@@ -75,7 +75,9 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
                       onTap: () {
                         if (isSubTheme) {
                           Navigator.of(context).push(MaterialPageRoute(
-                            builder: (context) => const StepPlanScreen(),
+                            builder: (context) => StepPlanScreen(
+                                stepuuid: listData[index].uuid,
+                                stepCategory: listData[index].category),
                           ));
                         } else {
                           getListSubThemeVideoCategory(

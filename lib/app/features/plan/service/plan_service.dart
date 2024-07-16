@@ -151,7 +151,7 @@ class PlanService {
               .get(PlanEndpoint.listStepPlan(uuid: uuid, category: category)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       if (response.statusCode == 200) {
-        List<dynamic> data = response.data;
+        var data = response.data as List;
         List<StepPlanModel> stepPlanList =
             data.map((value) => StepPlanModel.fromJson(value)).toList();
         return stepPlanList;
