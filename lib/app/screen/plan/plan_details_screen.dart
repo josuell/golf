@@ -26,7 +26,8 @@ class PlanDetailsScreen extends StatefulWidget {
   State<PlanDetailsScreen> createState() => _PlanDetailsScreenState();
 }
 
-class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
+class _PlanDetailsScreenState extends State<PlanDetailsScreen>
+    with WidgetsBindingObserver {
   String durationString = "00 : 00";
   int duration = 0;
   late Timer _timer;
@@ -36,6 +37,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   @override
   void initState() {
     super.initState();
+    WidgetsBinding.instance.addObserver(this);
     provider = Provider.of<AuthProvider>(context, listen: false);
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       duration = await getLastTrackSaved();
@@ -47,8 +49,17 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
 
   @override
   void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
     saveLastTrack();
     super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.detached ||
+        state == AppLifecycleState.hidden) {
+      saveLastTrack();
+    }
   }
 
   Future<int> getLastTrackSaved() async {
@@ -108,7 +119,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
               height: 24,
             ),
             VideoDetailsPreview(
-              vimeoUrl: widget.plan.videoUrl,
+              videoId:
+                  FormatStringUtils.parseVimeoUrlToID(widget.plan.videoUrl!),
               autoPlay: false,
               defaultImageUrl: "",
               video: VideoModel(
