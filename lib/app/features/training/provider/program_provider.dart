@@ -30,7 +30,7 @@ class ProgramProvider with ChangeNotifier {
   List<SubProgramModel> subProgramsFromSearch = [];
 
   List<SubProgramModel> subPrograms = [];
-  SubProgramDetails? subProgramDetails;
+  SubProgramDetailsModel? subProgramDetails;
 
   Map<int, String> temporaryFiles = {};
   Map<String, dynamic> responseAcquiredVideo = {};
@@ -109,7 +109,7 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getCompletePlan(SubProgramDetails details) async {
+  Future<void> getCompletePlan(SubProgramDetailsModel details) async {
     try {
       changeLoading(true);
       details.plans =

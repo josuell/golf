@@ -41,7 +41,7 @@ class ProgramDetailsScreen extends StatefulWidget {
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
-  late PodPlayerController _controller;
+  PodPlayerController? _controller;
   @override
   void initState() {
     super.initState();
@@ -60,8 +60,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void dispose() {
-    if (_controller.isInitialised) {
-      _controller.dispose();
+    if (_controller != null && _controller!.isInitialised) {
+      _controller!.dispose();
     }
     super.dispose();
   }
@@ -91,9 +91,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               },
               secondaryButtonAction: () {
                 if (programProvider.subProgramDetails == null) {
-                  Future.delayed(const Duration(milliseconds: 700), () {
-                    Navigator.of(context).pop();
-                  });
+                  Navigator.of(context).pop();
                 }
               },
             ),
@@ -149,7 +147,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             videoController: (controller) {
                                               _controller = controller;
                                               if (isPushed) {
-                                                _controller.pause();
+                                                _controller!.pause();
                                               }
                                             },
                                           ),

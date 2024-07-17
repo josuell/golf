@@ -26,7 +26,7 @@ import 'package:provider/provider.dart';
 
 class CompleteProgram extends StatefulWidget {
   final String subProgramTitle;
-  final SubProgramDetails subProgramDetails;
+  final SubProgramDetailsModel subProgramDetails;
   const CompleteProgram({
     super.key,
     required this.subProgramTitle,

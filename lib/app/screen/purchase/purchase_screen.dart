@@ -23,7 +23,7 @@ import 'package:provider/provider.dart';
 
 class PurchaseScreen extends StatefulWidget {
   final OfferModel offerModel;
-  final SubProgramDetails? subProgramDetails;
+  final SubProgramDetailsModel? subProgramDetails;
   final String? title;
   final bool? isOffer;
   final String? imageUrl;
@@ -281,6 +281,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             widget.subProgramDetails!.uuid!,
           );
           subscriptionProvider.onLoading(false);
+          widget.subProgramDetails!.enabled();
           navigateTo(
             CompleteProgram(
               subProgramTitle: widget.title!.isNotEmpty
@@ -338,6 +339,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                   await programProvider
                       .getSubProgramDetails(widget.subProgramDetails!.uuid!);
                   subscriptionProvider.onLoading(false);
+                  widget.subProgramDetails!.enabled();
                   navigateTo(
                     CompleteProgram(
                       subProgramTitle: widget.title!.isNotEmpty

@@ -27,8 +27,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
   late Animation<double> expandAnimation;
   late AnimationController expandController;
 
-  bool _isVisible = false;
-  int _currIndex = 0;
+  bool _isVisible = true;
+  int _currIndex = 1;
 
   @override
   void initState() {
@@ -39,6 +39,7 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
     );
     animation = Tween<double>(begin: 0.0, end: 1.0).animate(controller);
     prepareAnimations();
+    _runExpandCheck();
   }
 
   void prepareAnimations() {

@@ -236,6 +236,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                 Visibility(
                   visible: widget.isPromo!,
                   child: ExpandedTextsBloc(
+                    height: 70,
                     leading: Expanded(
                       child: Text(
                         word.priceAfterPromo,

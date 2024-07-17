@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:pinch_zoom/pinch_zoom.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
@@ -102,19 +103,15 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        PodVideoPlayer(
-          controller: _controller,
-          matchVideoAspectRatioToFrame: false,
-          matchFrameAspectRatioToVideo: false,
-          alwaysShowProgressBar: false,
-          videoThumbnail: DecorationImage(
-            fit: BoxFit.cover,
-            image: CachedNetworkImageProvider(widget.defaultImageUrl),
-          ),
-        ),
-      ],
+    return PodVideoPlayer(
+      controller: _controller,
+      matchVideoAspectRatioToFrame: true,
+      matchFrameAspectRatioToVideo: true,
+      alwaysShowProgressBar: false,
+      videoThumbnail: DecorationImage(
+        fit: BoxFit.cover,
+        image: CachedNetworkImageProvider(widget.defaultImageUrl),
+      ),
     );
   }
 }

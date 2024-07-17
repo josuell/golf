@@ -45,7 +45,7 @@ class ProgramService {
     throw Exception();
   }
 
-  Future<SubProgramDetails> getSubProgramDetails(
+  Future<SubProgramDetailsModel> getSubProgramDetails(
       {required String subProgramUuid}) async {
     try {
       Response response = await _api
@@ -53,7 +53,7 @@ class ProgramService {
           .then((value) => value.get(ProgramEndPoint.subProgramDetails(
               subProgramUuid: subProgramUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return SubProgramDetails.fromJson(response.data);
+      return SubProgramDetailsModel.fromJson(response.data);
     } catch (e) {
       throw Exception();
     }
