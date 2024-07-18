@@ -344,75 +344,84 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 fontSize: 20,
                                               ),
                                             ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             ExpandedTextsBloc(
-                                                addDivider: false,
-                                                leading: Text(
-                                                  word.goal,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              addDivider: false,
+                                              leading: Text(
+                                                word.goal,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                                ending: Text(
-                                                  programProvider
-                                                          .subProgramDetails
-                                                          ?.objectif ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 14,
-                                                  ),
-                                                )),
+                                              ),
+                                              ending: Text(
+                                                programProvider
+                                                        .subProgramDetails
+                                                        ?.objectif ??
+                                                    "",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey10,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             ExpandedTextsBloc(
-                                                addDivider: false,
-                                                leading: Text(
-                                                  word.level,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              addDivider: false,
+                                              leading: Text(
+                                                word.level,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                                ending: Text(
-                                                  programProvider
-                                                          .subProgramDetails
-                                                          ?.playerLevel ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 14,
-                                                  ),
-                                                )),
+                                              ),
+                                              ending: Text(
+                                                programProvider
+                                                        .subProgramDetails
+                                                        ?.playerLevel ??
+                                                    "",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey10,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             ExpandedTextsBloc(
-                                                addDivider: false,
-                                                leading: Text(
-                                                  word.duration,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              addDivider: false,
+                                              leading: Text(
+                                                word.duration,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                                ending: Text(
-                                                  programProvider
-                                                          .subProgramDetails
-                                                          ?.duration ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 14,
-                                                  ),
-                                                )),
+                                              ),
+                                              ending: Text(
+                                                programProvider
+                                                        .subProgramDetails
+                                                        ?.duration ??
+                                                    "",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey10,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             Text(
                                               word.needs,
                                               style: textTheme.displayMedium!
@@ -435,10 +444,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                       .needsAndMaterials!
                                                       .length,
                                                   (index) => Text(
-                                                    programProvider
-                                                            .subProgramDetails!
-                                                            .needsAndMaterials![
-                                                        index],
+                                                    "• ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
                                                     style: textTheme
                                                         .displayMedium!
                                                         .copyWith(
@@ -498,7 +504,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                   .imageUrl,
                                                             ),
                                                             Text(
-                                                              coach.fullname!,
+                                                              coach.firstname!,
                                                               style: textTheme
                                                                   .displayMedium!
                                                                   .copyWith(

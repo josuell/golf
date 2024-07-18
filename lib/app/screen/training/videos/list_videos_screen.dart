@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/models/training/videos/custom_category_mo
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/free_category_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -246,14 +247,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                 const SizedBox(
                                                   width: 8,
                                                 ),
-                                                Text(
-                                                  "${FormatStringUtils.formatDuration(video.duration!)}",
-                                                  style: textTheme.titleSmall!
-                                                      .copyWith(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                )
+                                                DurationText(
+                                                    duration: video.duration!),
                                               ],
                                             )
                                           ],

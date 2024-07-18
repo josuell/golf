@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
-import 'package:pinch_zoom/pinch_zoom.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
@@ -11,6 +10,7 @@ class DefaultPodPlayler extends StatefulWidget {
   final String videoId;
   final void Function(int duration, int totalDuration)? durationChanged;
   final String defaultImageUrl;
+  final bool? autoPlay;
   final void Function(PodPlayerController controller)? controller;
   const DefaultPodPlayler({
     super.key,
@@ -18,6 +18,7 @@ class DefaultPodPlayler extends StatefulWidget {
     this.durationChanged,
     required this.defaultImageUrl,
     this.controller,
+    this.autoPlay = true,
   });
 
   @override
@@ -38,8 +39,8 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
         widget.videoId,
         httpHeaders: headers,
       ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
+      podPlayerConfig: PodPlayerConfig(
+        autoPlay: widget.autoPlay!,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),

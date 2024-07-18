@@ -190,9 +190,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
                       videoId: FormatStringUtils.parseVimeoUrlToID(
-                        solution.videoUrl,
+                        solution.video.videoUrl!,
                       ),
-                      defaultImageUrl: solution.thumbnail,
+                      defaultImageUrl: solution.video.thumbnail!,
                       canDisplayToFullScreen: true,
                       onThumbnailClicked: () {
                         if (_videoMainController!.isInitialised) {

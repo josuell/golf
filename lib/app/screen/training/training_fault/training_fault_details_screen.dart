@@ -10,7 +10,6 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class TrainingFaultDetailsScreen extends StatefulWidget {
@@ -25,9 +24,6 @@ class TrainingFaultDetailsScreen extends StatefulWidget {
 
 class _TrainingFaultDetailsScreenState
     extends State<TrainingFaultDetailsScreen> {
-  bool onError = false;
-  PodPlayerController? _videoMainController;
-
   @override
   void initState() {
     super.initState();
@@ -45,116 +41,105 @@ class _TrainingFaultDetailsScreenState
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<TrainingFaultProvider>(builder: (context, provider, child) {
-      SchedulerBinding.instance.addPostFrameCallback(
-        (timeStamp) {
-          if (provider.hasError) {
-            provider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                autoCloseOnPrimaryButtonClicked: true,
-                autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
-                  getFaultDetails();
-                },
-              ),
-            );
-          }
-        },
-      );
-      return LoaderWrapper(
-        isLoading: provider.isLoading,
-        child: Scaffold(
-          body: SafeArea(
-              child: Column(
-            children: [
-              CustomAppBar(title: provider.trainingFaultDetails.title!),
-              const SizedBox(
-                height: 24,
-              ),
-              VideoDetailsPreview(
-                videoId: FormatStringUtils.parseVimeoUrlToID(
-                    provider.trainingFaultDetails.videoUrl!),
-                defaultImageUrl: provider.trainingFaultDetails.thumbnail!,
-                canDisplayToFullScreen: false,
-                videoController: (controller) {
-                  _videoMainController = controller;
-                },
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16.0),
-                child: Column(
-                  children: [
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        provider.trainingFaultDetails.subTitle!,
-                        style: textTheme.displayLarge!.copyWith(
-                          fontWeight: FontWeight.bold,
-                          color: ColorsPallete.blue80,
-                        ),
-                      ),
-                    ),
-                    Align(
-                      alignment: Alignment.centerLeft,
-                      child: Text(
-                        provider.trainingFaultDetails.description!,
-                        style: textTheme.displayMedium,
-                      ),
-                    ),
-                  ],
+    return Consumer<TrainingFaultProvider>(
+      builder: (context, provider, child) {
+        SchedulerBinding.instance.addPostFrameCallback(
+          (_) {
+            if (provider.hasError) {
+              provider.resetError();
+              showDialog(
+                context: context,
+                builder: (_) => MessageDialog(
+                  text: word.errorOnLoadingPrograms,
+                  dialogType: DialogType.error,
+                  primaryButtonText: word.yes,
+                  primaryButtonColor: ColorsPallete.green60,
+                  secondaryButtonText: word.no,
+                  autoCloseOnPrimaryButtonClicked: true,
+                  autoCloseOnSencondButtonClicked: true,
+                  primaryButtonAction: () {
+                    getFaultDetails();
+                  },
                 ),
-              ),
-              const SizedBox(
-                height: 24,
-              ),
-              ListView.builder(
-                shrinkWrap: true,
-                itemCount: provider.trainingFaultDetails.solutions!.length,
-                itemBuilder: (context, index) {
-                  return Container(
-                    margin: const EdgeInsets.only(bottom: 16),
-                    child: Details(
-                      videoUrl: provider.trainingFaultDetails.videoUrl!,
-                      thumbnail: provider.trainingFaultDetails.thumbnail!,
-                      uuid: provider.trainingFaultDetails.uuid!,
-                      subTitle: provider.trainingFaultDetails.subTitle!,
-                      solutionsLength:
-                          provider.trainingFaultDetails.solutions!.length,
-                      solutionTitle:
-                          provider.trainingFaultDetails.solutions![index].title,
-                      solutionVideoUrl: provider
-                          .trainingFaultDetails.solutions![index].videoUrl,
-                      solutionThumbnailUrl: provider
-                          .trainingFaultDetails.solutions![index].thumbnail,
-                      solutionUuid:
-                          provider.trainingFaultDetails.solutions![index].uuid,
-                      solutionDescriptionLength: provider.trainingFaultDetails
-                          .solutions![index].description.length,
-                      solutionDescription: provider
-                          .trainingFaultDetails.solutions![index].description,
-                      onThumbnailClicked: () {
-                        if (_videoMainController!.isInitialised) {
-                          _videoMainController!.pause();
-                        }
-                      },
+              );
+            }
+          },
+        );
+        return LoaderWrapper(
+          isLoading: provider.isLoading,
+          child: Scaffold(
+            body: SafeArea(
+              child: Column(
+                children: [
+                  CustomAppBar(title: provider.trainingFaultDetails.title!),
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  VideoDetailsPreview(
+                    videoId: FormatStringUtils.parseVimeoUrlToID(
+                      provider.trainingFaultDetails.videoUrl ?? "",
                     ),
-                  );
-                },
-              )
-            ],
-          )),
-        ),
-      );
-    });
+                    defaultImageUrl:
+                        provider.trainingFaultDetails.thumbnail ?? "",
+                    canDisplayToFullScreen: false,
+                  ),
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(horizontal: 16.0),
+                    child: Column(
+                      children: [
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            provider.trainingFaultDetails.subTitle ?? "",
+                            style: textTheme.displayLarge!.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: ColorsPallete.blue80,
+                            ),
+                          ),
+                        ),
+                        Align(
+                          alignment: Alignment.centerLeft,
+                          child: Text(
+                            provider.trainingFaultDetails.description ?? "",
+                            style: textTheme.displayMedium,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  ListView.builder(
+                    shrinkWrap: true,
+                    itemCount:
+                        provider.trainingFaultDetails.solutions?.length ?? 0,
+                    itemBuilder: (context, index) {
+                      final solution =
+                          provider.trainingFaultDetails.solutions![index];
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 16),
+                        child: Details(
+                          video: solution.video,
+                          subTitle: provider.trainingFaultDetails.subTitle!,
+                          solutionsLength:
+                              provider.trainingFaultDetails.solutions!.length,
+                          solutionTitle: solution.title,
+                          solutionUuid: solution.uuid,
+                          solutionDescription: solution.description,
+                        ),
+                      );
+                    },
+                  )
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
   }
 }
