@@ -20,18 +20,20 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
   late DateTime selectedDate;
   late DateTime selectedMonth;
   late PageController pageController;
-  int pageIndex = 0;
+  int defaultPageIndex = 0;
 
   @override
   void initState() {
     super.initState();
     selectedDate = widget.selectedDate;
     selectedMonth = DateTime(selectedDate.year, selectedDate.month, 1);
-    pageController = PageController(initialPage: pageIndex);
+    pageController = PageController();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       final (start, end) = weekCorners();
 
       widget.onSelectedDate(selectedDate, start, end);
+
+      pageController.jumpToPage(defaultPageIndex);
     });
   }
 
@@ -68,7 +70,8 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     for (int i = 0; i < maxWeek; i++) {
       weeks.add(listDates.sublist(i * 7, (i * 7) + 7));
     }
-
+    final differenceDays = DateTime.now().difference(firstMonday).inDays.abs();
+    defaultPageIndex = differenceDays ~/ 7;
     return weeks;
   }
 
@@ -219,7 +222,6 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                 final String day =
                                     days[date.weekday - 1].substring(0, 3);
                                 if (isSelected) {
-                                  pageIndex = index;
                                   return Container(
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 7,
