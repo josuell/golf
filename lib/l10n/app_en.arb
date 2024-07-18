@@ -987,5 +987,9 @@
     "notSuccessful":"Non Réussi",
     "@notSuccessful":{
         "description":"Non Réussi"
+    },
+    "others":"Autres",
+    "@others":{
+        "description":"Autres"
     }
 }

@@ -5,7 +5,8 @@ import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/tab_nav.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
@@ -207,13 +208,17 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       }
                                     },
                                     title: day,
-                                    content: TabNav(
+                                    content: DynamicTabNav(
                                       backgroundColor: ColorsPallete.blue,
                                       tabBarViewContent: [
-                                        planListWidget(plan.practiceList),
-                                        planListWidget(plan.parcoursList),
-                                        planListWidget(plan.physicList),
-                                        planListWidget(plan.othersList),
+                                        planListWidget(
+                                            plan.practiceList, word.practice),
+                                        planListWidget(
+                                            plan.parcoursList, word.physical),
+                                        planListWidget(
+                                            plan.physicList, word.course),
+                                        planListWidget(
+                                            plan.othersList, word.others),
                                       ],
                                     ),
                                   ),
@@ -234,19 +239,26 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     );
   }
 
-  Widget planListWidget(List<PlanDetailsModel> list) {
-    return Column(
-      children: List.generate(
-        list.length,
-        (index) {
-          return Container(
-            margin: const EdgeInsets.only(bottom: 2),
-            child: PlanBloc(
-              details: list[index],
-            ),
-          );
-        },
+  TabbarViewContentModel planListWidget(
+    List<PlanDetailsModel> list,
+    String title,
+  ) {
+    return TabbarViewContentModel(
+      isVisible: list.isNotEmpty,
+      child: Column(
+        children: List.generate(
+          list.length,
+          (index) {
+            return Container(
+              margin: const EdgeInsets.only(bottom: 2),
+              child: PlanBloc(
+                details: list[index],
+              ),
+            );
+          },
+        ),
       ),
+      title: title,
     );
   }
 
