@@ -5,6 +5,7 @@ import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/helper/service/helper_service.dart';
 import 'package:inside_golf_mobile/app/models/helper/home_page_parameter.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -14,7 +15,11 @@ class HelperProvider with ChangeNotifier {
   String link = "";
   bool isLoading = false;
   bool isConnectedToInternet = true;
-  PersistentTabController? controller;
+  PersistentTabController? persistentTabController;
+  bool hideBottomNavbar = false;
+  GlobalKey<NavigatorState>? navigatorKey;
+  Widget? screenRedirection;
+  bool isRedirected = false;
   TabController? tabController;
   bool hasError = false;
   HomePageParameter onBoardingParameter = HomePageParameter(
@@ -24,6 +29,34 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+
+  void setBottomNavbarVisibility(bool hide) {
+    hideBottomNavbar = hide;
+    notifyListeners();
+  }
+
+  void setPersistenNavbarConfig(
+      {required PersistentTabController controller,
+      required GlobalKey<NavigatorState> key}) {
+    persistentTabController = controller;
+    navigatorKey = key;
+  }
+
+  void redirectionTo(Widget screen) {
+    screenRedirection = screen;
+    isRedirected = true;
+    notifyListeners();
+  }
+
+  void resetRedirection({bool? isRedirected, bool? resetScreen = false}) {
+    if (resetScreen!) {
+      screenRedirection = null;
+    }
+    if (isRedirected != null) {
+      this.isRedirected = isRedirected;
+    }
+    notifyListeners();
+  }
 
   onLoading(bool loading) {
     isLoading = loading;
@@ -142,15 +175,21 @@ class HelperProvider with ChangeNotifier {
     }
   }
 
-  Future<void> viewedVideo({required videoUuid}) async {
+  Future<void> viewedVideo({required VideoModel video}) async {
     try {
       await _service.viewVideo(
-        videoUuid: videoUuid,
+        videoUuid: video.uuid,
       );
-      print("viewed");
+      video.isViewed = true;
+      notifyListeners();
     } catch (error) {
       setError(false);
     }
+  }
+
+  void pauseVideo(VideoModel video) {
+    video.isPlaying = false;
+    notifyListeners();
   }
 
   jumpToTab(int index) {

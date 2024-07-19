@@ -3,26 +3,27 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class PurchaseCard extends StatefulWidget {
   final String title;
-  final bool? leadingIsImage;
   final List<PriceModel> priceList;
   final bool? isPromo;
   final bool? isOffer;
+  final String? imageUrl;
   final void Function(PriceModel price) onCallback;
 
   const PurchaseCard({
     super.key,
     required this.title,
-    this.leadingIsImage,
     this.isPromo = false,
     required this.priceList,
     this.isOffer = true,
     required this.onCallback,
+    this.imageUrl,
   });
 
   @override
@@ -66,7 +67,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
       width: MediaQuery.of(context).size.width,
       decoration: BoxDecoration(
           color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
-      padding: const EdgeInsets.all(16),
+      padding: const EdgeInsets.only(top: 16, left: 16, right: 16, bottom: 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
@@ -79,110 +80,131 @@ class _PurchaseCardState extends State<PurchaseCard> {
               color: Colors.white,
             ),
           ),
-          const SizedBox(
-            height: 10,
-          ),
           SizedBox(
-            height: 136,
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: [
-                widget.isOffer!
-                    ? Container(
-                        width: 136,
-                        padding: const EdgeInsets.all(16),
-                        decoration: BoxDecoration(
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(
-                            color: ColorsPallete.green60,
+            height: widget.imageUrl != null ? 36 : 10,
+          ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+            children: [
+              widget.imageUrl != null
+                  ? SizedBox(
+                      height: 70,
+                      child: CustomCachedImage(
+                        imageUrl: widget.imageUrl!,
+                        onErrorWidget: Image.asset(
+                          AppImageAssets.swing,
+                        ),
+                      ),
+                    )
+                  : Container(
+                      width: 136,
+                      height: 136,
+                      padding: const EdgeInsets.all(16),
+                      decoration: BoxDecoration(
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(
+                          color: ColorsPallete.green60,
+                        ),
+                        color: ColorsPallete.white,
+                      ),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Text(
+                            FormatStringUtils.formatCurrencyToEuro(
+                              _selectedValue.price,
+                            ),
+                            style: textTheme.titleSmall!.copyWith(
+                              fontSize: 20,
+                              color: ColorsPallete.blue80,
+                            ),
                           ),
-                          color: ColorsPallete.white,
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            Text(
-                              FormatStringUtils.formatCurrencyToEuro(
-                                _selectedValue.price,
-                              ),
-                              style: textTheme.titleSmall!.copyWith(
-                                fontSize: 20,
-                                color: ColorsPallete.blue80,
-                              ),
+                          Text(
+                            "(${_selectedValue.interval!})",
+                            style: textTheme.displaySmall!.copyWith(
+                              fontSize: 8,
+                              color: ColorsPallete.blue80,
                             ),
-                            Text(
-                              "(${_selectedValue.interval!})",
-                              style: textTheme.displaySmall!.copyWith(
-                                fontSize: 8,
-                                color: ColorsPallete.blue80,
+                          ),
+                        ],
+                      ),
+                    ),
+              Expanded(
+                child: Container(
+                  margin: const EdgeInsets.only(left: 24),
+                  child: SingleChildScrollView(
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: List.generate(
+                        widget.priceList.length,
+                        (index) {
+                          return Column(
+                            mainAxisAlignment: MainAxisAlignment.center,
+                            children: [
+                              Row(
+                                children: [
+                                  Radio<PriceModel>(
+                                    value: widget.priceList[index],
+                                    groupValue: _selectedValue,
+                                    onChanged: (value) {
+                                      setState(() {
+                                        _selectedValue = value!;
+                                      });
+                                      widget.onCallback(_selectedValue);
+                                    },
+                                    materialTapTargetSize:
+                                        MaterialTapTargetSize.shrinkWrap,
+                                    activeColor: ColorsPallete.green60,
+                                    autofocus: true,
+                                  ),
+                                  Expanded(
+                                    child: Text(
+                                      priceText(
+                                        price: widget.priceList[index].price,
+                                        index: index,
+                                        interval:
+                                            widget.priceList[index].interval!,
+                                      ),
+                                      style: textTheme.displaySmall!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: ColorsPallete.white,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                            ),
-                          ],
-                        ),
-                      )
-                    : Image.asset(AppImageAssets.swing),
-                Expanded(
-                  child: Container(
-                    margin: const EdgeInsets.only(left: 24),
-                    child: ListView(
-                      children: widget.priceList.map((element) {
-                        return Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Row(
-                              children: [
-                                Radio<PriceModel>(
-                                  value: element,
-                                  groupValue: _selectedValue,
-                                  onChanged: (value) {
-                                    setState(() {
-                                      _selectedValue = value!;
-                                    });
-                                    widget.onCallback(_selectedValue);
-                                  },
-                                  materialTapTargetSize:
-                                      MaterialTapTargetSize.shrinkWrap,
-                                  activeColor: ColorsPallete.green60,
-                                  autofocus: true,
-                                ),
-                                Text(
-                                  element.price.toString(),
-                                  style: textTheme.displaySmall!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: ColorsPallete.white,
+                              Visibility(
+                                visible: widget.priceList.length > 1,
+                                child: Container(
+                                  margin: const EdgeInsets.only(left: 10),
+                                  child: Text(
+                                    FormatStringUtils.formatCurrencyToEuro(
+                                      widget.priceList[index].price,
+                                    ),
+                                    style: textTheme.displaySmall!.copyWith(
+                                      color: ColorsPallete.white,
+                                    ),
                                   ),
                                 ),
-                              ],
-                            ),
-                            Visibility(
-                              visible: widget.isOffer!,
-                              child: Container(
-                                margin: const EdgeInsets.only(left: 10),
-                                child: Text(
-                                  element.interval!,
-                                  style: textTheme.displaySmall!.copyWith(
-                                    color: ColorsPallete.white,
-                                  ),
-                                ),
                               ),
-                            ),
-                            const SizedBox(
-                              height: 16,
-                            ),
-                          ],
-                        );
-                      }).toList(),
+                              const SizedBox(
+                                height: 16,
+                              ),
+                            ],
+                          );
+                        },
+                      ),
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
-          const SizedBox(
-            height: 10,
+          SizedBox(
+            height: widget.imageUrl != null ? 16 : 5,
           ),
           CollapsibleBloc(
-            iconSize: 27,
+            iconSize: 25,
             iconColor: Colors.white,
             content: Column(
               children: [
@@ -214,6 +236,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                 Visibility(
                   visible: widget.isPromo!,
                   child: ExpandedTextsBloc(
+                    height: 70,
                     leading: Expanded(
                       child: Text(
                         word.priceAfterPromo,
@@ -277,6 +300,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                 ),
                 ExpandedTextsBloc(
                   height: 50,
+                  addDivider: widget.isPromo,
                   leading: Text(
                     word.tva,
                     style: textTheme.titleSmall!.copyWith(
@@ -300,6 +324,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                 Visibility(
                   visible: widget.isPromo!,
                   child: ExpandedTextsBloc(
+                    addDivider: false,
                     height: 50,
                     leading: Text(
                       word.total,
@@ -325,5 +350,28 @@ class _PurchaseCardState extends State<PurchaseCard> {
         ],
       ),
     );
+  }
+
+  String priceText(
+      {required double price, required int index, required int interval}) {
+    if (widget.priceList.length <= 1) {
+      if (widget.isOffer!) {
+        return AppLocalizations.of(context)!.subscriptionPayFor(
+          interval,
+          FormatStringUtils.formatCurrencyToEuro(price),
+        );
+      } else {
+        return AppLocalizations.of(context)!.formationPayFor(
+          interval,
+          FormatStringUtils.formatCurrencyToEuro(price),
+        );
+      }
+    } else {
+      if (index == 0) {
+        return AppLocalizations.of(context)!.annualPayment;
+      } else {
+        return AppLocalizations.of(context)!.monthlyPayment;
+      }
+    }
   }
 }

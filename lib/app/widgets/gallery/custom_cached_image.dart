@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CustomCachedImage extends StatelessWidget {
   final String imageUrl;
@@ -18,6 +19,11 @@ class CustomCachedImage extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: imageUrl,
       fit: BoxFit.cover,
+      progressIndicatorBuilder: (context, url, progress) => Container(
+        height: double.maxFinite,
+        width: double.maxFinite,
+        color: ColorsPallete.grey,
+      ),
       errorWidget: (context, url, error) =>
           onErrorWidget ??
           Image.asset(

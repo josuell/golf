@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
@@ -23,20 +22,10 @@ class ExpandedTextsBloc extends StatelessWidget {
       height: height,
       child: Column(
         children: [
-          height == null
-              ? const SizedBox(
-                  height: 10,
-                )
-              : const Spacer(),
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [leading, ending],
           ),
-          height == null
-              ? const SizedBox(
-                  height: 10,
-                )
-              : const Spacer(),
           Visibility(
             visible: addDivider!,
             child: Divider(

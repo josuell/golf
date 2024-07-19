@@ -30,13 +30,15 @@ class SubscriptionModel {
         promotionalOfferDescription: "ou paiement en une fois de 310,80\$/mois",
         offers: [
           SubscriptionOfferModel(
-              title: "Paiement annuel",
-              description: "310,80 en une fois",
-              price: 310.80),
+            title: "Paiement annuel",
+            description: "310,80 en une fois",
+            price: 310.80,
+          ),
           SubscriptionOfferModel(
-              title: "Paiement mensuel",
-              description: "29.90 par mois pendant 1 an",
-              price: 29.90),
+            title: "Paiement mensuel",
+            description: "29.90 par mois pendant 1 an",
+            price: 29.90,
+          ),
         ],
         plans: [
           OfferDescriptionModel(list: [

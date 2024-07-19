@@ -1,22 +1,18 @@
-class StepVideoModel {
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+
+class StepVideoModel extends VideoModel {
   final int id;
-  final String title;
-  final int duration;
-  final bool isViewed;
-  final bool isCompleted;
-  final String thumbnail;
-  final String videoUrl;
-  final String uuid;
+  bool isCompleted;
 
   StepVideoModel({
     required this.id,
-    required this.title,
-    required this.duration,
-    required this.isViewed,
+    required super.title,
     required this.isCompleted,
-    required this.thumbnail,
-    required this.videoUrl,
-    required this.uuid,
+    required super.duration,
+    required super.isViewed,
+    required super.videoUrl,
+    required super.thumbnail,
+    required super.uuid,
   });
 
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {

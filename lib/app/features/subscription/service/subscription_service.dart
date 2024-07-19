@@ -1,0 +1,56 @@
+import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/features/subscription/service/subscription_end_point.dart';
+import 'package:inside_golf_mobile/core/api/dio_client.dart';
+
+class SubscriptionService {
+  DioClient api = DioClient();
+  Future<Map<String, dynamic>> createPaymentIntent({
+    String? customerId,
+    required double amount,
+    required String currency,
+    required String priceId,
+    required String description,
+  }) async {
+    try {
+      Map<String, dynamic> data = {
+        "amount": (amount * 100).toInt(),
+        "currency": currency,
+        "price_id": priceId,
+        "description": description,
+      };
+      if (customerId!.isNotEmpty) {
+        data.addAll({
+          "customer_id": customerId,
+        });
+      }
+      Response response = await api.dio().then(
+            (method) => method.post(
+              SubscriptionEndPoint.stripePaymentIntent,
+              data: data,
+            ),
+          );
+      return response.data!["data"];
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
+  Future<Map<String, dynamic>> activateProgram({
+    required String programUuid,
+  }) async {
+    try {
+      Response response = await api.dio().then(
+            (method) => method.post(
+              SubscriptionEndPoint.programPurchased,
+              data: {
+                "sub_program_uuid": programUuid,
+                "subscribed": true,
+              },
+            ),
+          );
+      return response.data;
+    } catch (e) {
+      throw Exception("Notify Error");
+    }
+  }
+}

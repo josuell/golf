@@ -75,8 +75,11 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
               matchFrameAspectRatioToVideo: true,
             ),
           ],
-          const SizedBox(
-            height: 22,
+          Visibility(
+            visible: widget.videoID!.isNotEmpty,
+            child: const SizedBox(
+              height: 16,
+            ),
           ),
           Text(
             widget.question,

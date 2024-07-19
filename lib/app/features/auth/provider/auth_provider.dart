@@ -19,6 +19,7 @@ class AuthProvider with ChangeNotifier {
   SigninMethod signinMethod = SigninMethod.usernamePassword;
   final GoogleSignIn googleAuth = GoogleSignIn();
   bool isLoading = false;
+  bool isConnected = false;
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -75,9 +76,10 @@ class AuthProvider with ChangeNotifier {
         refreshToken: response.refreshToken,
         firebaseToken: fcmToken,
       );
+      isConnected = true;
       onLoading(false);
     } on DioException catch (error) {
-      if (error.response?.data["code"] == 401) {
+      if (error.response?.statusCode == 401) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.badCredentialMessage;
       } else {
@@ -106,6 +108,14 @@ class AuthProvider with ChangeNotifier {
         SharedPreferenceKey.firebaseToken, firebaseToken);
   }
 
+  Future<void> deleteAuthToken() async {
+    final prefs = SharedPreferencesUtils.instance;
+    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+    await prefs.setStringValue(SharedPreferenceKey.firebaseToken, "");
+    notifyListeners();
+  }
+
   Future<void> logOut() async {
     try {
       final prefs = SharedPreferencesUtils.instance;
@@ -114,9 +124,8 @@ class AuthProvider with ChangeNotifier {
       if (token.isNotEmpty) {
         await authService.deleteFirebaseToken(token);
       }
-      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
-      await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
-      await prefs.setStringValue(SharedPreferenceKey.firebaseToken, "");
+
+      await deleteAuthToken();
 
       switch (signinMethod) {
         case SigninMethod.google:
@@ -125,6 +134,8 @@ class AuthProvider with ChangeNotifier {
         default:
           break;
       }
+      isConnected = false;
+      notifyListeners();
     } catch (e) {
       throw Exception();
     }

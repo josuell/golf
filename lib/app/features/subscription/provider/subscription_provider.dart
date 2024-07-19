@@ -2,11 +2,11 @@ import 'dart:async';
 
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
-import 'package:inside_golf_mobile/app/features/subscription/service/stripe_service.dart';
+import 'package:inside_golf_mobile/app/features/subscription/service/subscription_service.dart';
 
 class SubscriptionProvider with ChangeNotifier {
   bool isLoading = false;
-  final StripeService _stripeService = StripeService();
+  final SubscriptionService _subscriptionService = SubscriptionService();
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
@@ -14,28 +14,29 @@ class SubscriptionProvider with ChangeNotifier {
   }
 
   Future<void> initPaymentSheet({
+    String? customerID,
     required String currency,
     required double amount,
+    required String priceId,
     required String description,
-    required String email,
   }) async {
     try {
       onLoading(true);
-      final data = await _stripeService.createPaymentIntent(
+      final data = await _subscriptionService.createPaymentIntent(
         currency: currency,
         amount: amount,
+        priceId: priceId,
+        customerId: customerID,
         description: description,
-        email: email,
       );
 
       await Stripe.instance.initPaymentSheet(
         paymentSheetParameters: SetupPaymentSheetParameters(
           customFlow: false,
-          merchantDisplayName: 'Test Payment',
+          merchantDisplayName: description,
           paymentIntentClientSecret: data['client_secret'],
           customerEphemeralKeySecret: data['ephemeralKey'],
-          customerId: data['id'],
-          billingDetails: BillingDetails(email: email, name: "Fmap"),
+          customerId: data['customer_id'],
           // applePay: const PaymentSheetApplePay(
           //   merchantCountryCode: "FR",
           // ),
@@ -48,6 +49,15 @@ class SubscriptionProvider with ChangeNotifier {
       );
     } catch (e) {
       throw Exception();
+    }
+  }
+
+  Future<void> activateProgram(String programUuid) async {
+    try {
+      await _subscriptionService.activateProgram(programUuid: programUuid);
+      onLoading(false);
+    } catch (e) {
+      throw Exception("Activate Error");
     }
   }
 }

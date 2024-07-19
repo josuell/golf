@@ -15,7 +15,7 @@ class TrainingLayout extends StatefulWidget {
   final String title;
   final int? layoutIndex;
   final String? buttonText;
-  final TrainingLayoutGallery gallery;
+  final TrainingLayoutGallery? gallery;
   final Widget cardContent;
   final bool isBackgroundDark;
   final double? widthCard;
@@ -31,7 +31,7 @@ class TrainingLayout extends StatefulWidget {
     this.widthCard,
     this.heigthCard,
     this.onButtonPressed,
-    required this.gallery,
+    this.gallery,
     this.layoutIndex,
   });
 

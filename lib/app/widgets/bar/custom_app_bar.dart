@@ -5,7 +5,15 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 class CustomAppBar extends StatelessWidget {
   final String title;
   final bool? isWhite;
-  const CustomAppBar({super.key, required this.title, this.isWhite = false});
+  final void Function()? onPressed;
+  final bool? autoPop;
+  const CustomAppBar({
+    super.key,
+    required this.title,
+    this.isWhite = false,
+    this.onPressed,
+    this.autoPop = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -13,26 +21,33 @@ class CustomAppBar extends StatelessWidget {
     return Container(
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           CustomBackButton(
             isWhite: isWhite,
+            onPressed: () {
+              if (onPressed != null) {
+                onPressed!();
+              }
+              if (autoPop!) {
+                Navigator.pop(context);
+              }
+            },
           ),
           Expanded(
-            child: Align(
-              alignment: Alignment.center,
-              child: Text(
-                title,
-                style: textTheme.titleSmall!.copyWith(
-                  color: isWhite == false ? ColorsPallete.blue80 : Colors.white,
-                ),
-                overflow: TextOverflow.clip,
-                textAlign: TextAlign.center,
+            child: Text(
+              title,
+              style: textTheme.titleSmall!.copyWith(
+                color: isWhite == false ? ColorsPallete.blue80 : Colors.white,
+                fontSize: 20,
               ),
+              overflow: TextOverflow.clip,
+              textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(
-            width: 38,
-          )
+          // const SizedBox(
+          //   width: 38,
+          // )
         ],
       ),
     );

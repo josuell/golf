@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_pr
 import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -61,7 +62,7 @@ class _MorphotypesCategoriesScreenState
         }
       });
       return LoaderWrapper(
-        isLoading: provider.onLoading,
+        isLoading: provider.isLoading,
         child: Scaffold(
           body: SafeArea(
             child: Column(
@@ -81,6 +82,10 @@ class _MorphotypesCategoriesScreenState
                         const height = 214;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing) / 2) / height;
+                        if (provider.categories.isEmpty &&
+                            !provider.isLoading) {
+                          return const NoDataBloc();
+                        }
                         return GridView.builder(
                             itemCount: provider.categories.length,
                             gridDelegate:

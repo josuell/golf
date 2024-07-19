@@ -10,7 +10,7 @@ class AppIconAssets {
   static String questionIcon = "$iconBasePath/question_icon.png";
   static String calendarIcon = "$iconBasePath/calendar_icon.png";
   static String testingIcon = "$iconBasePath/testing_icon.png";
-  static String trainingIcon = "$iconBasePath/training_icon.png";
+  static String trainingIcon = "$iconBasePath/training_icon.svg";
   static String videoIcon = "$iconBasePath/video_icon.png";
   static String searchIcon = "$iconBasePath/search_icon.svg";
   static String lockIcon = "$iconBasePath/lock_icon.png";
@@ -29,4 +29,12 @@ class AppIconAssets {
   static String backButton = "$iconBasePath/back-button.svg";
   static String backButtonWhite = "$iconBasePath/back-button-white.svg";
   static String whiteCalendar = "$iconBasePath/cal.svg";
+  static String practiceIcon = "$iconBasePath/practiceIcon.svg";
+  static String parcourIcon = "$iconBasePath/parcourIcon.svg";
+  static String physicIcon = "$iconBasePath/physiqueIcon.svg";
+  static String othersIcon = "$iconBasePath/othersIcon.svg";
+  static String others = "$iconBasePath/others.png";
+  static String rightArrow = "$iconBasePath/right_arrow.svg";
+  static String videoSvgIcon = "$iconBasePath/videoIcon.svg";
+  
 }
