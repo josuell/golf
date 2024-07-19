@@ -3,10 +3,13 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+enum PlanType {practice,parcours,physique,autre}
+
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
-
-  const TabNav({super.key, required this.tabBarViewContent});
+  bool isAddingPlan;
+  TabNav(
+      {super.key, required this.tabBarViewContent, this.isAddingPlan = true});
 
   @override
   State<TabNav> createState() => _TabNavState();
@@ -14,17 +17,29 @@ class TabNav extends StatefulWidget {
 
 class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
   late TabController tabController;
+  PlanType? selectedTypePlan = PlanType.practice;
+  // PlanType parcoursType = PlanType.parcours;
+  // PlanType physiqueType = PlanType.physique;
+  // PlanType autreType = PlanType.autre;
 
   @override
   void initState() {
     tabController = TabController(length: 4, vsync: this);
+    tabController.addListener(handleTab);
     super.initState();
   }
 
   @override
   void dispose() {
     super.dispose();
+    tabController.removeListener(handleTab);
     tabController.dispose();
+  }
+
+  void handleTab(){
+    setState(() {
+      selectedTypePlan = PlanType.values[tabController.index];
+    });
   }
 
   @override
@@ -35,138 +50,195 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
       children: [
         Container(
           decoration: const BoxDecoration(
-            color: ColorsPallete.white,
+            color: ColorsPallete.blue10,
             borderRadius: BorderRadius.only(
               topLeft: Radius.circular(10),
               topRight: Radius.circular(10),
             ),
           ),
-          child: TabBar(
-            controller: tabController,
-            indicator: const BoxDecoration(
-              borderRadius: BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.only(left: 8.0, top: 16.0,bottom: 16.0),
+                child: Align(
+                    alignment: Alignment.centerLeft,
+                    child: Text("Choisir votre secteur de jeu",
+                        style: textTheme.bodyLarge?.copyWith(
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.w700))),
               ),
-              color: ColorsPallete.blue10,
-            ),
-            indicatorSize: TabBarIndicatorSize.tab,
-            tabs: [
-              Tab(
-                height: 110,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        height: 40,
-                        AppIconAssets.practiceIcon,
+              TabBar(
+                controller: tabController,
+                indicator: widget.isAddingPlan
+                    ? const BoxDecoration(
+                        borderRadius: BorderRadius.only(
+                          topLeft: Radius.circular(10),
+                          topRight: Radius.circular(10),
+                        ),
+                        color: ColorsPallete.blue10,
+                      )
+                    : const BoxDecoration(),
+                indicatorSize: TabBarIndicatorSize.tab,
+                tabs: [
+                  Tab(
+                    height: 110,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            height: 40,
+                            AppIconAssets.practiceIcon,
+                          ),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            "Practice",
+                            style: textTheme.labelSmall?.copyWith(
+                                fontWeight: FontWeight.w800, fontSize: 11),
+                          ),
+                          Expanded(
+                            child: Radio<PlanType>(value: PlanType.practice, groupValue: selectedTypePlan, onChanged: (value){
+                              setState(() {
+                                selectedTypePlan = value!;
+                                tabController.index = PlanType.values.indexOf(value);
+                              });
+                              print("value radio $selectedTypePlan");
+                            }),
+                          )
+                        ],
                       ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Text(
-                        "Practice",
-                        style: textTheme.labelSmall?.copyWith(
-                            fontWeight: FontWeight.w800, fontSize: 11),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-              Tab(
-                height: 110,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        height: 40,
-                        AppIconAssets.parcourIcon,
+                  Tab(
+                    height: 110,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            height: 40,
+                            AppIconAssets.parcourIcon,
+                          ),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            "Parcours",
+                            style: textTheme.labelLarge?.copyWith(
+                                overflow: TextOverflow.ellipsis,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 11),
+                          ),
+                          Expanded(
+                            child: Radio(value: PlanType.parcours, groupValue: selectedTypePlan, onChanged: (value){
+                             setState(() {
+                                selectedTypePlan = value!;
+                                  tabController.index = PlanType.values.indexOf(value);
+                              });
+                            }),
+                          )
+                        ],
                       ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Text(
-                        "Parcours",
-                        style: textTheme.labelLarge?.copyWith(
-                            overflow: TextOverflow.ellipsis,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 11),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-              Tab(
-                height: 110,
-                child: Padding(
-                  padding: const EdgeInsets.all(8.0),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SvgPicture.asset(
-                        height: 40,
-                        AppIconAssets.physicIcon,
+                  Tab(
+                    height: 110,
+                    child: Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          SvgPicture.asset(
+                            height: 40,
+                            AppIconAssets.physicIcon,
+                          ),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            "Physique",
+                            style: textTheme.labelLarge?.copyWith(
+                                overflow: TextOverflow.ellipsis,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 11),
+                          ),
+                          Expanded(
+                            child: Radio(value: PlanType.physique, groupValue: selectedTypePlan, onChanged: (value){
+                              setState(() {
+                                selectedTypePlan = value!;
+                                  tabController.index = PlanType.values.indexOf(value);
+                              });
+                              print("value radio $value");
+                            }),
+                          )
+                        ],
                       ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Text(
-                        "Physique",
-                        style: textTheme.labelLarge?.copyWith(
-                            overflow: TextOverflow.ellipsis,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 11),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
-              ),
-              Tab(
-                height: 110,
-                child: Padding(
-                  padding: const EdgeInsets.only(top: 11, bottom: 16),
-                  child: Column(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Image.asset(
-                        height: 40,
-                        AppIconAssets.others,
-                        fit: BoxFit.contain,
+                  Tab(
+                    height: 110,
+                    child: Padding(
+                      padding: const EdgeInsets.only(top: 11, bottom: 16),
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Image.asset(
+                            height: 40,
+                            AppIconAssets.others,
+                            fit: BoxFit.contain,
+                          ),
+                          const SizedBox(
+                            height: 4,
+                          ),
+                          Text(
+                            "Autres",
+                            style: textTheme.labelLarge?.copyWith(
+                                overflow: TextOverflow.ellipsis,
+                                fontWeight: FontWeight.w800,
+                                fontSize: 11),
+                          ),
+                          Expanded(
+                            child: Radio(value: PlanType.autre, groupValue: selectedTypePlan, onChanged: (value){
+                              setState(() {
+                                selectedTypePlan = value!;
+                                  tabController.index = PlanType.values.indexOf(value);
+                              });
+                              print("value radio $value");
+                            }),
+                          )
+                        ],
                       ),
-                      const SizedBox(
-                        height: 4,
-                      ),
-                      Text(
-                        "Autres",
-                        style: textTheme.labelLarge?.copyWith(
-                            overflow: TextOverflow.ellipsis,
-                            fontWeight: FontWeight.w800,
-                            fontSize: 11),
-                      ),
-                    ],
+                    ),
                   ),
-                ),
+                ],
               ),
             ],
           ),
         ),
         Container(
-          color: ColorsPallete.blue10,
+          decoration: const BoxDecoration(
+            color: ColorsPallete.blue10,
+            borderRadius: BorderRadius.only(
+              bottomLeft: Radius.circular(10),
+              bottomRight: Radius.circular(10)
+            )
+          ),
+          // color: ColorsPallete.blue10,
           child: Column(
             children: [
               const SizedBox(height: 16),
               SizedBox(
-                height: 370,
+                height: MediaQuery.of(context).size.height / 2,
                 child: TabBarView(
                   controller: tabController,
                   children: widget.tabBarViewContent.map((widget) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: widget,
+                      child: SingleChildScrollView(child: widget),
                     );
                   }).toList(),
                 ),
