@@ -95,17 +95,17 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                     child: ListView(
                       children: [
                         VideoDetailsPreview(
+                          video: widget.trajectory.details?.video,
                           videoId: FormatStringUtils.parseVimeoUrlToID(
-                            widget.trajectory.details!.videoUrl!,
+                            widget.trajectory.details?.video?.videoUrl ?? "",
                           ),
                           defaultImageUrl:
-                              widget.trajectory.details?.thumbnail ?? "",
+                              widget.trajectory.details?.video?.thumbnail ?? "",
                           autoPlay: true,
                         ),
                         Container(
                           color: ColorsPallete.blue80,
                           padding: const EdgeInsets.all(16),
-                          height: double.maxFinite,
                           child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
@@ -198,8 +198,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                         height: 5,
                                       ),
                                       Text(
-                                        widget.trajectory.details!
-                                            .professionalName!,
+                                        widget.trajectory.details
+                                                ?.professionalName ??
+                                            "",
                                         style:
                                             textTheme.displayMedium!.copyWith(
                                           color: Colors.white,
@@ -215,8 +216,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                               ),
                               Column(
                                 children: List.generate(
-                                    widget.trajectory.details!.metadata!.length,
-                                    (index) {
+                                    widget.trajectory.details?.metadata
+                                            ?.length ??
+                                        0, (index) {
                                   var metadata = widget
                                       .trajectory.details!.metadata![index];
                                   return Container(

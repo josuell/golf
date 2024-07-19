@@ -14,7 +14,6 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class IssueDetailsScreen extends StatefulWidget {
@@ -29,8 +28,6 @@ class IssueDetailsScreen extends StatefulWidget {
 }
 
 class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
-  PodPlayerController? _videoMainController;
-
   @override
   void initState() {
     super.initState();
@@ -100,9 +97,6 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                 widget.issue.details?.thumbnail ?? "",
                             canDisplayToFullScreen: false,
                             autoPlay: true,
-                            videoController: (controller) {
-                              _videoMainController = controller;
-                            },
                           ),
                           Padding(
                             padding: const EdgeInsets.all(16),
@@ -192,13 +186,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                       videoId: FormatStringUtils.parseVimeoUrlToID(
                         solution.video.videoUrl!,
                       ),
+                      video: solution.video,
                       defaultImageUrl: solution.video.thumbnail!,
                       canDisplayToFullScreen: true,
-                      onThumbnailClicked: () {
-                        if (_videoMainController!.isInitialised) {
-                          _videoMainController!.pause();
-                        }
-                      },
                     ),
                   ),
                 ),
