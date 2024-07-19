@@ -18,6 +18,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -41,9 +42,15 @@ class PurchaseScreen extends StatefulWidget {
 }
 
 class _PurchaseScreenState<T> extends State<PurchaseScreen> {
-  bool isPromo = false;
+  bool isPromo = true;
   TextEditingController promoCode = TextEditingController();
   PriceModel? _selectedValue;
+  String code = "";
+  double finalPrice = 0;
+
+  final _formKey = GlobalKey<FormState>();
+
+  bool wrongPromoCode = false;
 
   @override
   void initState() {
@@ -55,6 +62,10 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             interval: 3,
             promoReductionRate: 10,
           );
+  }
+
+  double currencyWithPromo(PriceModel price) {
+    return ((price.promoReductionRate ?? 1) * price.price) / 100;
   }
 
   @override
@@ -71,174 +82,226 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
               children: [
                 CustomAppBar(title: word.confirmOffer),
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.all(12),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Column(
-                            children: [
-                              CustomTextField(
-                                controller: promoCode,
-                                hintText: word.enterCodePlaceholder,
-                                labelText: word.reductionCode,
-                                tooltipMessage: "Misy tooltip",
-                                onChange: (value) {
-                                  setState(() {
-                                    promoCode.text = value;
-                                  });
-                                },
-                                validator: (validator) => null,
-                              ),
-                              Visibility(
-                                visible: promoCode.text.isNotEmpty,
+                  child: ListView(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.all(12),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            PurchaseCard(
+                              title: widget.isOffer!
+                                  ? "${word.subscription} ${widget.offerModel.title}"
+                                  : "${word.formation} ${widget.offerModel.title}",
+                              priceList: widget.offerModel.prices ??
+                                  [
+                                    PriceModel(
+                                      price: 0,
+                                      interval: 0,
+                                      promoReductionRate: 0,
+                                    ),
+                                  ],
+                              isOffer: widget.isOffer,
+                              isPromo: promoCode.text.isNotEmpty &&
+                                  (code == _selectedValue!.promoCode),
+                              imageUrl: widget.imageUrl,
+                              onCallback: (price) {
+                                setState(() {
+                                  _selectedValue = price;
+                                });
+                              },
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            Visibility(
+                              visible: _selectedValue!.promoCode!.isNotEmpty,
+                              child: Form(
+                                key: _formKey,
                                 child: Column(
                                   children: [
-                                    const SizedBox(
-                                      height: 16,
+                                    CustomTextField(
+                                      controller: promoCode,
+                                      hintText: word.enterCodePlaceholder,
+                                      labelText: word.reductionCode,
+                                      tooltipMessage: "Misy tooltip",
+                                      showInfoIcon: false,
+                                      enableInput:
+                                          !(code == _selectedValue!.promoCode),
+                                      onChange: (value) {
+                                        setState(() {
+                                          promoCode.text = value;
+                                        });
+                                      },
+                                      validator: (validator) {
+                                        // if (isPromo &&
+                                        //     (code ==
+                                        //         _selectedValue!.promoCode)) {
+                                        //   return {
+                                        //     InputFormType.success:
+                                        //         word.correctCodePromo,
+                                        //   };
+                                        // } else if (!isPromo) {
+                                        //   return {
+                                        //     InputFormType.error:
+                                        //         word.wrongPromoCode
+                                        //   };
+                                        // }
+
+                                        return {
+                                          InputFormType.normal: '',
+                                        };
+                                      },
+                                      fieldValidatorStatus: (hasError) {
+                                        setState(() {
+                                          wrongPromoCode = hasError;
+                                        });
+                                      },
                                     ),
-                                    IgnorePointer(
-                                      ignoring: isPromo,
-                                      child: CustomTextButton(
-                                        text: word.validate,
-                                        backgroundColor: isPromo
-                                            ? ColorsPallete.grey40
-                                            : ColorsPallete.green60,
-                                        onPressed: () {
-                                          setState(() {
-                                            isPromo = true;
-                                          });
-                                        },
+                                    Visibility(
+                                      visible: promoCode.text.isNotEmpty,
+                                      child: Column(
+                                        children: [
+                                          const SizedBox(
+                                            height: 16,
+                                          ),
+                                          IgnorePointer(
+                                            ignoring: (code ==
+                                                _selectedValue!.promoCode),
+                                            child: CustomTextButton(
+                                              text: word.validate,
+                                              backgroundColor: isPromo &&
+                                                      (code ==
+                                                          _selectedValue!
+                                                              .promoCode)
+                                                  ? ColorsPallete.grey40
+                                                  : ColorsPallete.green60,
+                                              onPressed: () {
+                                                code = promoCode.text;
+
+                                                bool isValidate = (code ==
+                                                    _selectedValue!.promoCode);
+
+                                                if (_formKey.currentState!
+                                                        .validate() &&
+                                                    isValidate) {
+                                                  setState(() {
+                                                    isPromo = true;
+                                                  });
+                                                } else {
+                                                  setState(() {
+                                                    isPromo = false;
+                                                  });
+                                                }
+                                              },
+                                            ),
+                                          ),
+                                        ],
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          PurchaseCard(
-                            title: widget.isOffer!
-                                ? "${word.subscription} ${widget.offerModel.title}"
-                                : "${word.formation} ${widget.offerModel.title}",
-                            priceList: widget.offerModel.prices ??
-                                [
-                                  PriceModel(
-                                    price: 50,
-                                    interval: 3,
-                                    promoReductionRate: 10,
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            Column(
+                              children: [
+                                Text(
+                                  word.paymentMethod,
+                                  style: textTheme.titleMedium,
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                                Text(
+                                  word.paymentMethodDescription,
+                                  style: textTheme.displayMedium!
+                                      .copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                const SizedBox(
+                                  height: 24,
+                                ),
+                                CustomButton(
+                                  text: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        word.payWith,
+                                        style: textTheme.displayMedium,
+                                      ),
+                                      SvgPicture.asset(AppIconAssets.stripe),
+                                    ],
                                   ),
-                                ],
-                            isOffer: widget.isOffer,
-                            isPromo: isPromo,
-                            imageUrl: widget.imageUrl,
-                            onCallback: (price) {
-                              setState(() {
-                                _selectedValue = price;
-                              });
-                            },
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          Column(
-                            children: [
-                              Text(
-                                word.paymentMethod,
-                                style: textTheme.titleMedium,
-                              ),
-                              const SizedBox(
-                                height: 4,
-                              ),
-                              Text(
-                                word.paymentMethodDescription,
-                                style: textTheme.displayMedium!
-                                    .copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              const SizedBox(
-                                height: 24,
-                              ),
-                              CustomButton(
-                                text: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      word.payWith,
-                                      style: textTheme.displayMedium,
-                                    ),
-                                    SvgPicture.asset(AppIconAssets.stripe),
-                                  ],
+                                  onPressed: () async {
+                                    await stripeOperation(
+                                      word,
+                                      subscriptionProvider,
+                                      Provider.of<ProgramProvider>(
+                                        context,
+                                        listen: false,
+                                      ),
+                                    );
+                                  },
                                 ),
-                                onPressed: () async {
-                                  await stripeOperation(
-                                    word,
-                                    subscriptionProvider,
-                                    Provider.of<ProgramProvider>(
-                                      context,
-                                      listen: false,
-                                    ),
-                                  );
-                                },
-                              ),
-                              const SizedBox(
-                                height: 16,
-                              ),
-                              CustomButton(
-                                text: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      word.payWith,
-                                      style: textTheme.displayMedium,
-                                    ),
-                                    SvgPicture.asset(AppIconAssets.paypal)
-                                  ],
+                                const SizedBox(
+                                  height: 16,
                                 ),
-                                onPressed: () {},
-                              ),
-                              const SizedBox(
-                                height: 16,
-                              ),
-                              CustomButton(
-                                text: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      word.payWith,
-                                      style: textTheme.displayMedium,
-                                    ),
-                                    SvgPicture.asset(AppIconAssets.googlePay)
-                                  ],
+                                CustomButton(
+                                  text: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        word.payWith,
+                                        style: textTheme.displayMedium,
+                                      ),
+                                      SvgPicture.asset(AppIconAssets.paypal)
+                                    ],
+                                  ),
+                                  onPressed: () {},
                                 ),
-                                onPressed: () {},
-                              ),
-                              const SizedBox(
-                                height: 16,
-                              ),
-                              CustomButton(
-                                text: Row(
-                                  mainAxisAlignment: MainAxisAlignment.center,
-                                  children: [
-                                    Text(
-                                      word.payWith,
-                                      style: textTheme.displayMedium,
-                                    ),
-                                    SvgPicture.asset(AppIconAssets.applePay)
-                                  ],
+                                const SizedBox(
+                                  height: 16,
                                 ),
-                                onPressed: () {},
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                        ],
+                                CustomButton(
+                                  text: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        word.payWith,
+                                        style: textTheme.displayMedium,
+                                      ),
+                                      SvgPicture.asset(AppIconAssets.googlePay)
+                                    ],
+                                  ),
+                                  onPressed: () {},
+                                ),
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                CustomButton(
+                                  text: Row(
+                                    mainAxisAlignment: MainAxisAlignment.center,
+                                    children: [
+                                      Text(
+                                        word.payWith,
+                                        style: textTheme.displayMedium,
+                                      ),
+                                      SvgPicture.asset(AppIconAssets.applePay)
+                                    ],
+                                  ),
+                                  onPressed: () {},
+                                ),
+                              ],
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                          ],
+                        ),
                       ),
-                    ),
+                    ],
                   ),
                 ),
               ],
@@ -264,9 +327,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     ProgramProvider programProvider,
   ) async {
     try {
+      double priceF =
+          (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
+              ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
+              : _selectedValue!.price;
       await subscriptionProvider.initPaymentSheet(
         currency: "eur",
-        amount: _selectedValue!.price,
+        amount: priceF,
         description: widget.offerModel.title,
         priceId: _selectedValue!.stripePriceId!,
         customerID: widget.offerModel.customerID,
@@ -281,13 +348,17 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             widget.subProgramDetails!.uuid!,
           );
           subscriptionProvider.onLoading(false);
-          widget.subProgramDetails!.enabled();
+          Provider.of<ProgramProvider>(context, listen: false)
+              .subProgramDetails!
+              .enabled();
           navigateTo(
             CompleteProgram(
               subProgramTitle: widget.title!.isNotEmpty
                   ? widget.title!
                   : widget.offerModel.title,
-              subProgramDetails: widget.subProgramDetails!,
+              subProgramDetails:
+                  Provider.of<ProgramProvider>(context, listen: false)
+                      .subProgramDetails!,
             ),
           );
         },
@@ -339,13 +410,17 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                   await programProvider
                       .getSubProgramDetails(widget.subProgramDetails!.uuid!);
                   subscriptionProvider.onLoading(false);
-                  widget.subProgramDetails!.enabled();
+                  Provider.of<ProgramProvider>(context, listen: false)
+                      .subProgramDetails!
+                      .enabled();
                   navigateTo(
                     CompleteProgram(
                       subProgramTitle: widget.title!.isNotEmpty
                           ? widget.title!
                           : widget.offerModel.title,
-                      subProgramDetails: widget.subProgramDetails!,
+                      subProgramDetails:
+                          Provider.of<ProgramProvider>(context, listen: false)
+                              .subProgramDetails!,
                     ),
                   );
                 },

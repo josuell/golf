@@ -260,10 +260,10 @@ class _PurchaseCardState extends State<PurchaseCard> {
                             ),
                           ),
                           Text(
-                            word.promoText(
+                            "·\t${word.promoText(
                               _selectedValue.promoReductionRate!,
                               currencyWithPromo(_selectedValue),
-                            ),
+                            )}",
                             textAlign: TextAlign.end,
                             overflow: TextOverflow.clip,
                             style: textTheme.displayMedium!.copyWith(
@@ -361,8 +361,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
           FormatStringUtils.formatCurrencyToEuro(price),
         );
       } else {
-        return AppLocalizations.of(context)!.formationPayFor(
-          interval,
+        return AppLocalizations.of(context)!.payFormationFor(
           FormatStringUtils.formatCurrencyToEuro(price),
         );
       }
