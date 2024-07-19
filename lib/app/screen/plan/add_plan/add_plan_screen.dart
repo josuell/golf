@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/tab_nav.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class AddPlanScreen extends StatefulWidget {
@@ -30,6 +33,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
   List<String> days = ["Lundi", "Mardi"];
   List<String> hours = ["9h30", "10h30"];
   List<String> times = ["30min", "60min"];
+
+  late List<PlanCreatedModel> plan;
 
   @override
   void initState() {
@@ -67,18 +72,11 @@ class _AddPlanScreenState extends State<AddPlanScreen>
     await provider.getMenuImportList();
   }
 
-  void handleDateChanged(DateTime? date) {
+  void handleDateChanged(DateTime? dateTime) {
+    // var formated = DateFormat('yyyy-dd-MM').format(date!);
     setState(() {
-      selectedDate = date;
+      selectedDate = dateTime;
     });
-    print("Selected date: $selectedDate");
-  }
-
-  void handleTimeChanged(TimeOfDay? time) {
-    setState(() {
-      selectedTime = time;
-    });
-    print("Selected time: $selectedTime");
   }
 
   @override
@@ -91,118 +89,139 @@ class _AddPlanScreenState extends State<AddPlanScreen>
           isLoading: planProvider.isLoading,
           child: Scaffold(
             body: SafeArea(
-              child: Column(
+              child: Stack(
                 children: [
-                  CustomAppBar(title: word.addTraining),
-                  const SizedBox(height: 32),
-                  Expanded(
-                    child: SingleChildScrollView(
-                      child: Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              word.dayOfTraining,
-                              style: textTheme.titleSmall!.copyWith(
-                                color: ColorsPallete.blue80,
+                  Column(
+                    children: [
+                      CustomAppBar(title: word.addTraining),
+                      Expanded(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              const SizedBox(height: 24),
+                              TabNav(
+                                tabBarViewContent: [
+                                  Column(
+                                    children: [
+                                      DateTimePicker(
+                                        onDateTimeChanged: handleDateChanged,
+                                      ),
+                                      const SizedBox(height: 15),
+                                      planHoursData.isNotEmpty
+                                          ? LabelWithDropdown(
+                                              dropdownList: planHoursData,
+                                              labelText: "Temps",
+                                              direction: Axis.vertical,
+                                              onChange: (index, labelIndex) {
+                                                print("index temps: $index");
+                                              },
+                                            )
+                                          : Container(),
+                                      const SizedBox(height: 14),
+                                      planProvider.sectornThemePlan.isNotEmpty
+                                          ? LabelWithDropdown(
+                                              dropdownList: planProvider
+                                                  .sectornThemePlan
+                                                  .map((sector) => sector.title)
+                                                  .toList(),
+                                              labelText: "Secteur",
+                                              direction: Axis.vertical,
+                                              onChange: (index, labelIndex) {
+                                                planProvider
+                                                    .updateThemes(index);
+                                                print("sector uuid: ${planProvider.sectornThemePlan[index].uuid}");
+                                              },
+                                            )
+                                          : Container(),
+                                      const SizedBox(height: 16),
+                                      planProvider.themes.isNotEmpty
+                                          ? LabelWithDropdown(
+                                              dropdownList: planProvider.themes
+                                                  .map((theme) => theme.title)
+                                                  .toList(),
+                                              labelText: "Thème",
+                                              direction: Axis.vertical,
+                                              onChange: (index, labelIndex) {
+                                                print("theme uuid: ${planProvider.themes[index].uuid}");
+                                              },
+                                            )
+                                          : Container(),
+                                      const SizedBox(height: 16),
+                                      Upload(
+                                        onHandleUpload: (value) {
+                                          print(value);
+                                        },
+                                        menuImportData: planProvider
+                                            .menuImportList
+                                            .map((menu) => menu)
+                                            .toList(),
+                                      )
+                                    ],
+                                  ),
+                                  Column(
+                                    children: [
+                                      LabelWithDropdown(
+                                        dropdownList: List.generate(
+                                            days.length, (i) => days[i]),
+                                        labelText: "Jour",
+                                        direction: Axis.vertical,
+                                        onChange: (index, labelIndex) {},
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    children: [
+                                      LabelWithDropdown(
+                                        dropdownList: List.generate(
+                                            days.length, (i) => days[i]),
+                                        labelText: "Jour",
+                                        direction: Axis.vertical,
+                                        onChange: (index, labelIndex) {},
+                                      ),
+                                    ],
+                                  ),
+                                  Column(
+                                    children: [
+                                      LabelWithDropdown(
+                                        dropdownList: List.generate(
+                                            days.length, (i) => days[i]),
+                                        labelText: "Jour",
+                                        direction: Axis.vertical,
+                                        onChange: (index, labelIndex) {},
+                                      ),
+                                    ],
+                                  ),
+                                ],
                               ),
-                            ),
-                            const SizedBox(height: 24),
-                            DateTimePicker(
-                              onDateChanged: handleDateChanged,
-                              onTimeChanged: handleTimeChanged,
-                            ),
-                            const SizedBox(height: 15),
-                            planHoursData.isNotEmpty
-                                ? LabelWithDropdown(
-                                    dropdownList: planHoursData,
-                                    labelText: "Temps",
-                                    direction: Axis.vertical,
-                                    onChange: (index, labelIndex) {},
-                                  )
-                                : Container(),
-                            const SizedBox(height: 24),
-                            TabNav(
-                              tabBarViewContent: [
-                                Column(
-                                  children: [
-                                    planProvider.sectornThemePlan.isNotEmpty
-                                        ? LabelWithDropdown(
-                                            dropdownList: planProvider
-                                                .sectornThemePlan
-                                                .map((sector) => sector.title)
-                                                .toList(),
-                                            labelText: "Secteur",
-                                            direction: Axis.vertical,
-                                            onChange: (index, labelIndex) {
-                                              planProvider.updateThemes(index);
-                                            },
-                                          )
-                                        : Container(),
-                                    const SizedBox(height: 16),
-                                    planProvider.themes.isNotEmpty
-                                        ? LabelWithDropdown(
-                                            dropdownList: planProvider.themes
-                                                .map((theme) => theme.title)
-                                                .toList(),
-                                            labelText: "Thème",
-                                            direction: Axis.vertical,
-                                            onChange: (index, labelIndex) {},
-                                          )
-                                        : Container(),
-                                    const SizedBox(height: 16),
-                                    Upload(
-                                      onHandleUpload: (value) {
-                                        print(value);
-                                      },
-                                      menuImportData: planProvider
-                                          .menuImportList
-                                          .map((menu) => menu)
-                                          .toList(),
-                                    )
-                                  ],
-                                ),
-                                Column(
-                                  children: [
-                                    LabelWithDropdown(
-                                      dropdownList: List.generate(
-                                          days.length, (i) => days[i]),
-                                      labelText: "Jour",
-                                      direction: Axis.vertical,
-                                      onChange: (index, labelIndex) {},
-                                    ),
-                                  ],
-                                ),
-                                Column(
-                                  children: [
-                                    LabelWithDropdown(
-                                      dropdownList: List.generate(
-                                          days.length, (i) => days[i]),
-                                      labelText: "Jour",
-                                      direction: Axis.vertical,
-                                      onChange: (index, labelIndex) {},
-                                    ),
-                                  ],
-                                ),
-                                Column(
-                                  children: [
-                                    LabelWithDropdown(
-                                      dropdownList: List.generate(
-                                          days.length, (i) => days[i]),
-                                      labelText: "Jour",
-                                      direction: Axis.vertical,
-                                      onChange: (index, labelIndex) {},
-                                    ),
-                                  ],
-                                ),
-                              ],
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
+                  Positioned(
+                      bottom: 6,
+                      left: 15,
+                      right: 15,
+                      child: Container(
+                        padding: const EdgeInsets.symmetric(
+                            vertical: 16, horizontal: 24),
+                        decoration: BoxDecoration(
+                            color: ColorsPallete.white,
+                            borderRadius: BorderRadius.circular(8)),
+                        child: CustomButton(
+                            backgroundColor: ColorsPallete.green60,
+                            borderColor: ColorsPallete.green60,
+                            text: Text(
+                              "VALIDER MON PLANNING",
+                              style: textTheme.labelLarge!.copyWith(
+                                  color: ColorsPallete.white,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            onPressed: () {}),
+                      ))
                 ],
               ),
             ),

@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/my_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/percent_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
@@ -85,7 +86,12 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                                       textAlign: TextAlign.center,
                                     ),
                                     borderColor: Colors.transparent,
-                                    onPressed: () {},
+                                    onPressed: () {
+                                      Navigator.of(context).push(
+                                          MaterialPageRoute(
+                                              builder: (context) =>
+                                                  const AddPlanScreen()));
+                                    },
                                     backgroundColor: ColorsPallete.green60,
                                   ),
                                 ),
