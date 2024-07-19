@@ -45,9 +45,9 @@ class CustomAppBar extends StatelessWidget {
               textAlign: TextAlign.center,
             ),
           ),
-          const SizedBox(
-            width: 38,
-          )
+          // const SizedBox(
+          //   width: 38,
+          // )
         ],
       ),
     );

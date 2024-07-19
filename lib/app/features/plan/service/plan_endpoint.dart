@@ -1,3 +1,5 @@
+import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
+
 class PlanEndpoint {
   static const planDuration = "/api/plan/training-time/parameters";
   static const sectornThemePlan = "/api/plan/training-sector/parameters";
@@ -15,5 +17,9 @@ class PlanEndpoint {
 
   static listStepPlan({required String uuid, required String category}) {
     return "/api/plan/training/parameters/import/videos/under/sub-theme?uuid=$uuid&category=$category";
+  }
+
+  static createPlan({required PlanCreatedModel plan}) {
+    return "/api/training/plan/create-plan";
   }
 }
