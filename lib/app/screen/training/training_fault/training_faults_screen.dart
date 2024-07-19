@@ -154,12 +154,48 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                       ? fromSearch!.length
                                       : provider
                                           .trainingFaultParams.sections?.length,
+                                  physics: const NeverScrollableScrollPhysics(),
                                   itemBuilder: (context, index) {
                                     var section = (fromSearch ??
                                         provider.trainingFaultParams
                                             .sections!)[index];
-                                    return foulSection(
-                                      section,
+                                    return Container(
+                                      margin: const EdgeInsets.symmetric(
+                                        vertical: 8,
+                                      ),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            section.title,
+                                            style: Theme.of(context)
+                                                .textTheme
+                                                .titleSmall!
+                                                .copyWith(
+                                                  fontSize: 20,
+                                                ),
+                                          ),
+                                          const SizedBox(
+                                            height: 16,
+                                          ),
+                                          SizedBox(
+                                            height: 141,
+                                            child: ListView.builder(
+                                              physics:
+                                                  const ClampingScrollPhysics(),
+                                              shrinkWrap: true,
+                                              itemCount: section.faults.length,
+                                              scrollDirection: Axis.horizontal,
+                                              itemBuilder: (context, index) {
+                                                return _trainingFaultWidget(
+                                                  section.faults[index],
+                                                );
+                                              },
+                                            ),
+                                          )
+                                        ],
+                                      ),
                                     );
                                   },
                                 ),
@@ -176,40 +212,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
           ),
         );
       },
-    );
-  }
-
-  foulSection(SectionTrainingFaultModel section) {
-    return Container(
-      margin: const EdgeInsets.symmetric(
-        vertical: 8,
-      ),
-      child: Column(
-        crossAxisAlignment: CrossAxisAlignment.start,
-        children: [
-          Text(
-            section.title,
-            style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                  fontSize: 20,
-                ),
-          ),
-          const SizedBox(
-            height: 16,
-          ),
-          SizedBox(
-            height: 141,
-            child: ListView.builder(
-              itemCount: section.faults.length,
-              scrollDirection: Axis.horizontal,
-              itemBuilder: (context, index) {
-                return _trainingFaultWidget(
-                  section.faults[index],
-                );
-              },
-            ),
-          )
-        ],
-      ),
     );
   }
 

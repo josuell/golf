@@ -69,77 +69,80 @@ class _TrainingFaultDetailsScreenState
           isLoading: provider.isLoading,
           child: Scaffold(
             body: SafeArea(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    CustomAppBar(
-                        title: provider.trainingFaultDetails.title ?? ""),
-                    const SizedBox(
-                      height: 24,
-                    ),
-                    VideoDetailsPreview(
-                      videoId: FormatStringUtils.parseVimeoUrlToID(
-                        provider.trainingFaultDetails.videoUrl ?? "",
-                      ),
-                      defaultImageUrl:
-                          provider.trainingFaultDetails.thumbnail ?? "",
-                      canDisplayToFullScreen: false,
-                    ),
-                    const SizedBox(
-                      height: 24,
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+              child: Column(
+                children: [
+                  CustomAppBar(
+                      title: provider.trainingFaultDetails.title ?? ""),
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  Expanded(
+                    child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              provider.trainingFaultDetails.subTitle ?? "",
-                              style: textTheme.displayLarge!.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: ColorsPallete.blue80,
-                              ),
+                          VideoDetailsPreview(
+                            videoId: FormatStringUtils.parseVimeoUrlToID(
+                              provider.trainingFaultDetails.videoUrl ?? "",
+                            ),
+                            defaultImageUrl:
+                                provider.trainingFaultDetails.thumbnail ?? "",
+                            canDisplayToFullScreen: false,
+                          ),
+                          const SizedBox(
+                            height: 24,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 16,
+                            ),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Text(
+                                  provider.trainingFaultDetails.subTitle ?? "",
+                                  style: textTheme.displayLarge!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: ColorsPallete.blue80,
+                                  ),
+                                ),
+                                Text(
+                                  provider.trainingFaultDetails.description ??
+                                      "",
+                                  style: textTheme.displayMedium,
+                                ),
+                              ],
                             ),
                           ),
-                          Align(
-                            alignment: Alignment.centerLeft,
-                            child: Text(
-                              provider.trainingFaultDetails.description ?? "",
-                              style: textTheme.displayMedium,
-                            ),
+                          const SizedBox(
+                            height: 16,
+                          ),
+                          ListView.builder(
+                            shrinkWrap: true,
+                            itemCount: provider
+                                    .trainingFaultDetails.solutions?.length ??
+                                0,
+                            itemBuilder: (context, index) {
+                              final solution = provider
+                                  .trainingFaultDetails.solutions![index];
+                              return Container(
+                                margin: const EdgeInsets.only(bottom: 16),
+                                child: Details(
+                                  video: solution.video,
+                                  subTitle:
+                                      provider.trainingFaultDetails.subTitle ??
+                                          "",
+                                  solutionTitle: solution.title,
+                                  solutionUuid: solution.uuid,
+                                  solutionDescription: solution.description,
+                                ),
+                              );
+                            },
                           ),
                         ],
                       ),
                     ),
-                    const SizedBox(
-                      height: 24,
-                    ),
-                    Expanded(
-                      child: ListView.builder(
-                        shrinkWrap: true,
-                        itemCount:
-                            provider.trainingFaultDetails.solutions?.length ??
-                                0,
-                        itemBuilder: (context, index) {
-                          final solution =
-                              provider.trainingFaultDetails.solutions![index];
-                          return Container(
-                            margin: const EdgeInsets.only(bottom: 16),
-                            child: Details(
-                              video: solution.video,
-                              subTitle:
-                                  provider.trainingFaultDetails.subTitle ?? "",
-                              solutionTitle: solution.title,
-                              solutionUuid: solution.uuid,
-                              solutionDescription: solution.description,
-                            ),
-                          );
-                        },
-                      ),
-                    )
-                  ],
-                ),
+                  )
+                ],
               ),
             ),
           ),
