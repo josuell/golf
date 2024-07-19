@@ -4,7 +4,7 @@ class PriceModel {
   final bool? isMonth;
   final double price;
   final String? promoCode;
-  final int? promoPrice;
+  final double? promoPercent;
   final int? promoReductionRate;
   final String? promoExpireAt;
   final String? stripePriceId;
@@ -15,7 +15,7 @@ class PriceModel {
     this.isMonth,
     required this.price,
     this.promoCode,
-    this.promoPrice,
+    this.promoPercent,
     this.promoReductionRate,
     this.promoExpireAt,
     this.stripePriceId,
@@ -28,7 +28,7 @@ class PriceModel {
       isMonth: json["isMonth"] ?? false,
       price: double.tryParse(json["price"].toString())!,
       promoCode: json["promoCode"] ?? "",
-      promoPrice: json["promoPrice"] ?? 0,
+      promoPercent: double.tryParse(json["promoPrice"].toString()) ?? 0.0,
       promoReductionRate: json["promoReductionRate"] ?? 1,
       promoExpireAt: json["promoExpireAt"] ?? "",
       stripePriceId: json["stripePriceId"] ?? "",

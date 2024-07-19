@@ -430,6 +430,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
+                                            const SizedBox(
+                                              height: 10,
+                                            ),
                                             Visibility(
                                               visible: programProvider
                                                       .subProgramDetails!
