@@ -11,7 +11,6 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 class Details extends StatelessWidget {
   final VideoModel video;
   final String subTitle;
-  final int solutionsLength;
   final String solutionTitle;
   final String solutionUuid;
   final List<String> solutionDescription;
@@ -20,7 +19,6 @@ class Details extends StatelessWidget {
     super.key,
     required this.video,
     required this.subTitle,
-    required this.solutionsLength,
     required this.solutionTitle,
     required this.solutionUuid,
     required this.solutionDescription,
