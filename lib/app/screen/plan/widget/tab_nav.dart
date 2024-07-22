@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
-enum PlanType {practice,parcours,physique,autre}
+enum PlanType { practice, parcours, physique, autre }
 
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
@@ -16,6 +18,7 @@ class TabNav extends StatefulWidget {
 }
 
 class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
+  String navigationType = "";
   late TabController tabController;
   PlanType? selectedTypePlan = PlanType.practice;
   // PlanType parcoursType = PlanType.parcours;
@@ -36,10 +39,27 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
     tabController.dispose();
   }
 
-  void handleTab(){
+  void handleTab() {
     setState(() {
       selectedTypePlan = PlanType.values[tabController.index];
     });
+    navigationHandler();
+  }
+
+  void navigationHandler() {
+    switch (selectedTypePlan) {
+      case PlanType.practice:
+        navigationType = "PRACTICE";
+        break;
+      case PlanType.parcours:
+        navigationType = "PARCOURS";
+        break;
+        //implement rest cases
+      default:
+        navigationType = "";
+    }
+    var provider = Provider.of<PlanProvider>(context, listen: false);
+    provider.updateSelectedNavigation(navigationType);
   }
 
   @override
@@ -59,7 +79,8 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
           child: Column(
             children: [
               Padding(
-                padding: const EdgeInsets.only(left: 8.0, top: 16.0,bottom: 16.0),
+                padding:
+                    const EdgeInsets.only(left: 8.0, top: 16.0, bottom: 16.0),
                 child: Align(
                     alignment: Alignment.centerLeft,
                     child: Text("Choisir votre secteur de jeu",
@@ -100,13 +121,17 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                 fontWeight: FontWeight.w800, fontSize: 11),
                           ),
                           Expanded(
-                            child: Radio<PlanType>(value: PlanType.practice, groupValue: selectedTypePlan, onChanged: (value){
-                              setState(() {
-                                selectedTypePlan = value!;
-                                tabController.index = PlanType.values.indexOf(value);
-                              });
-                              print("value radio $selectedTypePlan");
-                            }),
+                            child: Radio<PlanType>(
+                                value: PlanType.practice,
+                                groupValue: selectedTypePlan,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedTypePlan = value!;
+                                    tabController.index =
+                                        PlanType.values.indexOf(value);
+                                  });
+                                  print("value radio $selectedTypePlan");
+                                }),
                           )
                         ],
                       ),
@@ -134,12 +159,16 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                 fontSize: 11),
                           ),
                           Expanded(
-                            child: Radio(value: PlanType.parcours, groupValue: selectedTypePlan, onChanged: (value){
-                             setState(() {
-                                selectedTypePlan = value!;
-                                  tabController.index = PlanType.values.indexOf(value);
-                              });
-                            }),
+                            child: Radio(
+                                value: PlanType.parcours,
+                                groupValue: selectedTypePlan,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedTypePlan = value!;
+                                    tabController.index =
+                                        PlanType.values.indexOf(value);
+                                  });
+                                }),
                           )
                         ],
                       ),
@@ -167,13 +196,17 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                 fontSize: 11),
                           ),
                           Expanded(
-                            child: Radio(value: PlanType.physique, groupValue: selectedTypePlan, onChanged: (value){
-                              setState(() {
-                                selectedTypePlan = value!;
-                                  tabController.index = PlanType.values.indexOf(value);
-                              });
-                              print("value radio $value");
-                            }),
+                            child: Radio(
+                                value: PlanType.physique,
+                                groupValue: selectedTypePlan,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedTypePlan = value!;
+                                    tabController.index =
+                                        PlanType.values.indexOf(value);
+                                  });
+                                  print("value radio $value");
+                                }),
                           )
                         ],
                       ),
@@ -202,13 +235,17 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                 fontSize: 11),
                           ),
                           Expanded(
-                            child: Radio(value: PlanType.autre, groupValue: selectedTypePlan, onChanged: (value){
-                              setState(() {
-                                selectedTypePlan = value!;
-                                  tabController.index = PlanType.values.indexOf(value);
-                              });
-                              print("value radio $value");
-                            }),
+                            child: Radio(
+                                value: PlanType.autre,
+                                groupValue: selectedTypePlan,
+                                onChanged: (value) {
+                                  setState(() {
+                                    selectedTypePlan = value!;
+                                    tabController.index =
+                                        PlanType.values.indexOf(value);
+                                  });
+                                  print("value radio $value");
+                                }),
                           )
                         ],
                       ),
@@ -221,12 +258,10 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
         ),
         Container(
           decoration: const BoxDecoration(
-            color: ColorsPallete.blue10,
-            borderRadius: BorderRadius.only(
-              bottomLeft: Radius.circular(10),
-              bottomRight: Radius.circular(10)
-            )
-          ),
+              color: ColorsPallete.blue10,
+              borderRadius: BorderRadius.only(
+                  bottomLeft: Radius.circular(10),
+                  bottomRight: Radius.circular(10))),
           // color: ColorsPallete.blue10,
           child: Column(
             children: [

@@ -164,17 +164,13 @@ class PlanService {
     }
   }
 
-  Future<Response> createPlan(PlanCreatedModel plan) async {
+  Future createPlan(List<PlanCreatedModel> plan) async {
     try {
       Response response = await _api
           .dio()
-          .then((value) => value.post(PlanEndpoint.createPlan(plan: plan)))
+          .then((value) => value.post(PlanEndpoint.createPlan, data: plan))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if (response.statusCode == 200) {
-        return response.data;
-      } else {
-        throw Exception('Failed to create plan');
-      }
+  //  return response.data;
     } catch (e) {
       throw Exception(e);
     }

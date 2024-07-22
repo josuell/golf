@@ -77,6 +77,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
     setState(() {
       selectedDate = dateTime;
     });
+    var provider = Provider.of<PlanProvider>(context, listen: false);
+    provider.updateSelectedDate(selectedDate!);
   }
 
   @override
@@ -115,6 +117,10 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                               labelText: "Temps",
                                               direction: Axis.vertical,
                                               onChange: (index, labelIndex) {
+                                                index = index + 1;
+                                                planProvider
+                                                    .updateSelectedDuration(
+                                                        index);
                                                 print("index temps: $index");
                                               },
                                             )
@@ -131,7 +137,15 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                               onChange: (index, labelIndex) {
                                                 planProvider
                                                     .updateThemes(index);
-                                                print("sector uuid: ${planProvider.sectornThemePlan[index].uuid}");
+
+                                                planProvider
+                                                    .updateSelectedSector(
+                                                        planProvider
+                                                            .sectornThemePlan[
+                                                                index]
+                                                            .uuid);
+                                                print(
+                                                    "sector uuid: ${planProvider.sectornThemePlan[index].uuid}");
                                               },
                                             )
                                           : Container(),
@@ -144,7 +158,9 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                               labelText: "Thème",
                                               direction: Axis.vertical,
                                               onChange: (index, labelIndex) {
-                                                print("theme uuid: ${planProvider.themes[index].uuid}");
+                                                planProvider.updateSelectedTheme(planProvider.themes[index].uuid);
+                                                print(
+                                                    "theme uuid: ${planProvider.themes[index].uuid}");
                                               },
                                             )
                                           : Container(),
@@ -220,7 +236,13 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                   color: ColorsPallete.white,
                                   fontWeight: FontWeight.w700),
                             ),
-                            onPressed: () {}),
+                            onPressed: () {
+                              // planProvider.clearCreatedPlanData();
+                              // planProvider.savePlan();
+                              planProvider.createPlan();
+                              print(
+                                  "created plan params: ${planProvider.createPlanData}");
+                            }),
                       ))
                 ],
               ),
