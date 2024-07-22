@@ -29,6 +29,7 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+  int? defaultTabIndex;
 
   void setBottomNavbarVisibility(bool hide) {
     hideBottomNavbar = hide;
@@ -194,8 +195,11 @@ class HelperProvider with ChangeNotifier {
 
   jumpToTab(int index) {
     if (tabController != null) {
+      defaultTabIndex = null;
       tabController!.index = index;
-      notifyListeners();
+    } else {
+      defaultTabIndex = index;
     }
+    notifyListeners();
   }
 }

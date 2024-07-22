@@ -26,8 +26,11 @@ class _ProfilScreenState extends State<ProfilScreen>
   void initState() {
     super.initState();
     _controller = TabController(length: 3, vsync: this);
-    Provider.of<HelperProvider>(context, listen: false).tabController =
-        _controller;
+    final provider = Provider.of<HelperProvider>(context, listen: false);
+    provider.tabController = _controller;
+    if (provider.defaultTabIndex != null) {
+      provider.jumpToTab(provider.defaultTabIndex!);
+    }
   }
 
   @override
