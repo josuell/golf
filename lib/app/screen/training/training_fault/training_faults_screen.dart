@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/section_training_faults_model.dart';
@@ -9,7 +11,6 @@ import 'package:inside_golf_mobile/app/screen/training/training_fault/training_f
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -29,28 +30,45 @@ class TrainingFaultsScreen extends StatefulWidget {
 
 class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
-  PodPlayerController? _controller;
+  late final PodPlayerController _controller;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
-    super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      _fetchData();
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await _fetchData();
     });
+
+    super.initState();
   }
 
   @override
   void dispose() {
-    if (_controller != null && _controller!.isInitialised) {
-      _controller!.pause();
-      _controller!.dispose();
+    if (_controller.isInitialised) {
+      _controller.pause();
+      _controller.dispose();
     }
     super.dispose();
   }
 
-  _fetchData({bool refetch = false}) async {
+  Future<void> _fetchData({bool refetch = false}) async {
     var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     await provider.getTrainingFaults();
+    _controller = PodPlayerController(
+      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+        FormatStringUtils.parseVimeoUrlToID(
+          provider.trainingFaultParams.videoUrl!,
+        ),
+        httpHeaders: {
+          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
+        },
+      ),
+      podPlayerConfig: const PodPlayerConfig(
+        autoPlay: true,
+        isLooping: true,
+        videoQualityPriority: [1080, 720, 480, 360],
+      ),
+    )..initialise();
   }
 
   @override
@@ -78,6 +96,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
           }
         });
         return Scaffold(
+          key: _scaffoldKey,
           body: SafeArea(
             child: !provider.isLoading &&
                     provider.trainingFaultParams.videoUrl != null
@@ -128,17 +147,16 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                           edgeOffset: 10,
                           child: ListView(
                             children: [
-                              VideoDetailsPreview(
-                                videoId: FormatStringUtils.parseVimeoUrlToID(
-                                  provider.trainingFaultParams.videoUrl ?? "",
-                                ),
-                                defaultImageUrl:
+                              PodVideoPlayer(
+                                controller: _controller,
+                                matchVideoAspectRatioToFrame: true,
+                                matchFrameAspectRatioToVideo: true,
+                                videoThumbnail: DecorationImage(
+                                  image: CachedNetworkImageProvider(
                                     provider.trainingFaultParams.thumbnail ??
-                                        "",
-                                canDisplayToFullScreen: false,
-                                videoController: (controller) {
-                                  _controller = controller;
-                                },
+                                        "${ConstantValue.baseUrl}/image/image.png",
+                                  ),
+                                ),
                               ),
                               const SizedBox(
                                 height: 24,
@@ -234,12 +252,13 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
-      onTap: () {
-        if (_controller != null && _controller!.isInitialised) {
-          _controller!.pause();
+      onTap: () async {
+        bool isInitialised = _controller.isInitialised;
+        if (isInitialised) {
+          _controller.pause();
         }
         pushScreenWithNavBar(
-          context,
+          _scaffoldKey.currentContext!,
           TrainingFaultDetailsScreen(
             fault: fault,
           ),
