@@ -6,6 +6,8 @@ class VideoModel {
   final int? duration;
   bool isPlaying = false;
   bool? isViewed;
+  final String? drill;
+  final String? goal;
 
   VideoModel({
     this.title,
@@ -14,6 +16,8 @@ class VideoModel {
     required this.uuid,
     this.duration,
     this.isViewed,
+    this.drill,
+    this.goal,
   });
 
   factory VideoModel.fromJson(Map<String, dynamic>? json) {
@@ -24,6 +28,8 @@ class VideoModel {
         thumbnail: "",
         uuid: "",
         duration: 0,
+        goal: "",
+        drill: "",
       );
     }
     return VideoModel(
@@ -32,6 +38,8 @@ class VideoModel {
       thumbnail: json["thumbnail"] ?? "",
       uuid: json["uuid"] ?? "",
       duration: json["duration"] ?? 0,
+      drill: json["drill"] ?? "",
+      goal: json["objectif"] ?? "",
     );
   }
 }

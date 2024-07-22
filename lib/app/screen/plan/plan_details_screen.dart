@@ -240,12 +240,13 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                             }
                           },
                           style: IconButton.styleFrom(
-                              shape: RoundedRectangleBorder(
-                                  borderRadius: BorderRadius.circular(200)),
-                              side: const BorderSide(
-                                color: ColorsPallete.blue80,
-                                width: 3,
-                              )),
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(200)),
+                            side: const BorderSide(
+                              color: ColorsPallete.blue80,
+                              width: 3,
+                            ),
+                          ),
                           icon: Icon(
                             isPaused
                                 ? FontAwesomeIcons.play
@@ -289,10 +290,10 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                         ),
                       ],
                     ),
-                  )
+                  ),
                 ],
               ),
-            )
+            ),
           ],
         ),
       ),
