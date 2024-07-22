@@ -39,7 +39,6 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
     );
     animation = Tween<double>(begin: 0.0, end: 1.0).animate(controller);
     prepareAnimations();
-    _runExpandCheck();
   }
 
   void prepareAnimations() {
@@ -49,6 +48,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
       parent: expandController,
       curve: Curves.fastOutSlowIn,
     );
+
+    expandController.value = 1.0;
   }
 
   void _runExpandCheck() {

@@ -42,7 +42,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
   void initState() {
     super.initState();
 
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
       fetchPlan(refetchOnNull: true);
     });
   }
