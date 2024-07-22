@@ -42,6 +42,8 @@ class ProgramDetailsScreen extends StatefulWidget {
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
   PodPlayerController? _controller;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
     super.initState();
@@ -100,6 +102,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         }
       });
       return Scaffold(
+        key: _scaffoldKey,
         body: SafeArea(
           child: ((!programProvider.isLoading) &&
                   (programProvider.subProgramDetails != null))
@@ -548,11 +551,16 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               setState(() {
                                 isPushed = true;
                               });
+
+                              if (_controller != null &&
+                                  _controller!.isInitialised) {
+                                _controller!.pause();
+                              }
                               Provider.of<HelperProvider>(context,
                                       listen: false)
                                   .resetRedirection();
                               pushWithNavBar(
-                                context,
+                                _scaffoldKey.currentContext!,
                                 MaterialPageRoute(
                                   maintainState: false,
                                   builder: (_) {
@@ -578,12 +586,16 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   text: word.buyProgram,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
+                                    if (_controller != null &&
+                                        _controller!.isInitialised) {
+                                      _controller!.pause();
+                                    }
                                     Provider.of<HelperProvider>(
                                       context,
                                       listen: false,
                                     ).resetRedirection();
                                     pushWithNavBar(
-                                      context,
+                                      _scaffoldKey.currentContext!,
                                       MaterialPageRoute(
                                         builder: (_) {
                                           return PurchaseScreen(
