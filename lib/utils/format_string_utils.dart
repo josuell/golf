@@ -23,7 +23,7 @@ class FormatStringUtils {
 
     final minutesFormat = minutes.toString().padLeft(2, '0');
     final secondsFormat = seconds.toString().padLeft(2, '0');
-    return "$minutesFormat:$secondsFormat min";
+    return "$minutesFormat:$secondsFormat";
   }
 
   static String formatCurrencyToEuro(double amount) {

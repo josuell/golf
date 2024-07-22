@@ -61,6 +61,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   @override
   void dispose() {
     if (_controller != null && _controller!.isInitialised) {
+      _controller!.pause();
       _controller!.dispose();
     }
     super.dispose();
@@ -146,9 +147,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .subProgramDetails!.video,
                                             videoController: (controller) {
                                               _controller = controller;
-                                              if (isPushed) {
-                                                _controller!.pause();
-                                              }
                                             },
                                           ),
                                           Positioned(
