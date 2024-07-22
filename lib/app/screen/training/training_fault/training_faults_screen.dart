@@ -10,7 +10,7 @@ import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -29,7 +29,7 @@ class TrainingFaultsScreen extends StatefulWidget {
 
 class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
-  PodPlayerController? _videoMainController;
+  PodPlayerController? _controller;
 
   @override
   void initState() {
@@ -37,6 +37,15 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       _fetchData();
     });
+  }
+
+  @override
+  void dispose() {
+    if (_controller != null && _controller!.isInitialised) {
+      _controller!.pause();
+      _controller!.dispose();
+    }
+    super.dispose();
   }
 
   _fetchData({bool refetch = false}) async {
@@ -68,147 +77,155 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
             );
           }
         });
-        return LoaderWrapper(
-          isLoading: provider.isLoading,
-          child: Scaffold(
-            body: SafeArea(
-              child: Column(
-                children: [
-                  const CustomAppBar(
-                    title: "Training fautes",
-                  ),
-                  const SizedBox(
-                    height: 16,
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                    ),
-                    child: CustomTextField(
-                      hintText: "Recherche une faute",
-                      onChange: (value) {
-                        if (value.isNotEmpty) {
-                          // _searchFault(value);
-                        }
-                      },
-                      validator: (validator) => null,
-                      prefixIcon: Container(
-                        margin: const EdgeInsets.symmetric(
-                            horizontal: 16, vertical: 5),
-                        padding: const EdgeInsets.all(5),
-                        height: 38,
-                        width: 38,
-                        child: SvgPicture.asset(
-                          AppIconAssets.searchIcon,
-                          fit: BoxFit.contain,
+        return Scaffold(
+          body: SafeArea(
+            child: !provider.isLoading &&
+                    provider.trainingFaultParams.videoUrl != null
+                ? Column(
+                    children: [
+                      const CustomAppBar(
+                        title: "Training fautes",
+                      ),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                        ),
+                        child: CustomTextField(
+                          hintText: "Recherche une faute",
+                          onChange: (value) {
+                            if (value.isNotEmpty) {
+                              // _searchFault(value);
+                            }
+                          },
+                          validator: (validator) => null,
+                          prefixIcon: Container(
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 16, vertical: 5),
+                            padding: const EdgeInsets.all(5),
+                            height: 38,
+                            width: 38,
+                            child: SvgPicture.asset(
+                              AppIconAssets.searchIcon,
+                              fit: BoxFit.contain,
+                            ),
+                          ),
                         ),
                       ),
-                    ),
-                  ),
-                  const SizedBox(
-                    height: 24,
-                  ),
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        _fetchData(refetch: true);
-                      },
-                      color: Colors.white,
-                      backgroundColor: ColorsPallete.green60,
-                      displacement: 50,
-                      edgeOffset: 10,
-                      child: ListView(
-                        children: [
-                          VideoDetailsPreview(
-                            videoId: FormatStringUtils.parseVimeoUrlToID(
-                              provider.trainingFaultParams.videoUrl ?? "",
-                            ),
-                            defaultImageUrl:
-                                provider.trainingFaultParams.thumbnail ?? "",
-                            canDisplayToFullScreen: false,
-                            videoController: (controller) {
-                              _videoMainController = controller;
-                            },
-                          ),
-                          const SizedBox(
-                            height: 24,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                Text(
-                                  provider.trainingFaultParams.description ??
-                                      "",
-                                  style: textTheme.displayLarge!.copyWith(
-                                    color: ColorsPallete.blue80,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                                ),
-                                const SizedBox(
-                                  height: 24,
-                                ),
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: fromSearch != null
-                                      ? fromSearch!.length
-                                      : provider
-                                          .trainingFaultParams.sections?.length,
-                                  physics: const NeverScrollableScrollPhysics(),
-                                  itemBuilder: (context, index) {
-                                    var section = (fromSearch ??
-                                        provider.trainingFaultParams
-                                            .sections!)[index];
-                                    return Container(
-                                      margin: const EdgeInsets.symmetric(
-                                        vertical: 8,
-                                      ),
-                                      child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
-                                        children: [
-                                          Text(
-                                            section.title,
-                                            style: Theme.of(context)
-                                                .textTheme
-                                                .titleSmall!
-                                                .copyWith(
-                                                  fontSize: 20,
-                                                ),
-                                          ),
-                                          const SizedBox(
-                                            height: 16,
-                                          ),
-                                          SizedBox(
-                                            height: 141,
-                                            child: ListView.builder(
-                                              physics:
-                                                  const ClampingScrollPhysics(),
-                                              shrinkWrap: true,
-                                              itemCount: section.faults.length,
-                                              scrollDirection: Axis.horizontal,
-                                              itemBuilder: (context, index) {
-                                                return _trainingFaultWidget(
-                                                  section.faults[index],
-                                                );
-                                              },
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
-                            ),
-                          )
-                        ],
+                      const SizedBox(
+                        height: 24,
                       ),
-                    ),
+                      Expanded(
+                        child: RefreshIndicator(
+                          onRefresh: () async {
+                            _fetchData(refetch: true);
+                          },
+                          color: Colors.white,
+                          backgroundColor: ColorsPallete.green60,
+                          displacement: 50,
+                          edgeOffset: 10,
+                          child: ListView(
+                            children: [
+                              VideoDetailsPreview(
+                                videoId: FormatStringUtils.parseVimeoUrlToID(
+                                  provider.trainingFaultParams.videoUrl ?? "",
+                                ),
+                                defaultImageUrl:
+                                    provider.trainingFaultParams.thumbnail ??
+                                        "",
+                                canDisplayToFullScreen: false,
+                                videoController: (controller) {
+                                  _controller = controller;
+                                },
+                              ),
+                              const SizedBox(
+                                height: 24,
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  children: [
+                                    Text(
+                                      provider.trainingFaultParams
+                                              .description ??
+                                          "",
+                                      style: textTheme.displayLarge!.copyWith(
+                                        color: ColorsPallete.blue80,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 24,
+                                    ),
+                                    ListView.builder(
+                                      shrinkWrap: true,
+                                      itemCount: fromSearch != null
+                                          ? fromSearch!.length
+                                          : provider.trainingFaultParams
+                                              .sections?.length,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemBuilder: (context, index) {
+                                        var section = (fromSearch ??
+                                            provider.trainingFaultParams
+                                                .sections!)[index];
+                                        return Container(
+                                          margin: const EdgeInsets.symmetric(
+                                            vertical: 8,
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              Text(
+                                                section.title,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .titleSmall!
+                                                    .copyWith(
+                                                      fontSize: 20,
+                                                    ),
+                                              ),
+                                              const SizedBox(
+                                                height: 16,
+                                              ),
+                                              SizedBox(
+                                                height: 141,
+                                                child: ListView.builder(
+                                                  physics:
+                                                      const ClampingScrollPhysics(),
+                                                  shrinkWrap: true,
+                                                  itemCount:
+                                                      section.faults.length,
+                                                  scrollDirection:
+                                                      Axis.horizontal,
+                                                  itemBuilder:
+                                                      (context, index) {
+                                                    return _trainingFaultWidget(
+                                                      section.faults[index],
+                                                    );
+                                                  },
+                                                ),
+                                              )
+                                            ],
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
+                      )
+                    ],
                   )
-                ],
-              ),
-            ),
+                : const Center(
+                    child: Loader(),
+                  ),
           ),
         );
       },
@@ -218,9 +235,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
       onTap: () {
-        if (_videoMainController != null &&
-            _videoMainController!.isInitialised) {
-          _videoMainController!.pause();
+        if (_controller != null && _controller!.isInitialised) {
+          _controller!.pause();
         }
         pushScreenWithNavBar(
           context,

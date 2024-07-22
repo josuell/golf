@@ -34,6 +34,9 @@ class CustomAppBar extends StatelessWidget {
               }
             },
           ),
+          const SizedBox(
+            width: 7,
+          ),
           Expanded(
             child: Text(
               title,
@@ -46,7 +49,7 @@ class CustomAppBar extends StatelessWidget {
             ),
           ),
           const SizedBox(
-            width: 38,
+            width: 45,
           )
         ],
       ),

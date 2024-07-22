@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/default_pod_playler.dart';
@@ -103,6 +104,7 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview>
       children: [
         CustomCachedImage(
           imageUrl: widget.defaultImageUrl,
+          defaultImageErrorPath: AppImageAssets.golf,
         ),
         Positioned.fill(
             child: Center(

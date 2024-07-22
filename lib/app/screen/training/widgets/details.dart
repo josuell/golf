@@ -78,13 +78,8 @@ class Details extends StatelessWidget {
                     child: VideoDetailsPreview(
                       videoId:
                           FormatStringUtils.parseVimeoUrlToID(video.videoUrl!),
-                      defaultImageUrl: video.thumbnail!,
+                      defaultImageUrl: video.thumbnail ?? "",
                       canDisplayToFullScreen: true,
-                      // onThumbnailClicked: () {
-                      //   if (onThumbnailClicked != null) {
-                      //     onThumbnailClicked!();
-                      //   }
-                      // },
                     ),
                   ),
                 ),

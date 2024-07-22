@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:pod_player/pod_player.dart';
@@ -59,17 +60,6 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
     // WidgetsBinding.instance.removeObserver(this);
   }
 
-  // @override
-  // void didChangeMetrics() {
-  //   super.didChangeMetrics();
-  //   final orientation = MediaQuery.of(context).orientation;
-  //   if (orientation == Orientation.landscape) {
-  //     _controller.enableFullScreen();
-  //   } else {
-  //     _controller.disableFullScreen(context);
-  //   }
-  // }
-
   @override
   void dispose() {
     disposeController();
@@ -84,17 +74,6 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
       );
     }
     if (mounted) {
-      // if (_controller.isFullScreen) {
-      //   SystemChrome.setPreferredOrientations([
-      //     DeviceOrientation.landscapeLeft,
-      //     DeviceOrientation.landscapeRight,
-      //   ]);
-      // } else {
-      //   SystemChrome.setPreferredOrientations([
-      //     DeviceOrientation.portraitUp,
-      //     DeviceOrientation.portraitDown,
-      //   ]);
-      // }
       Provider.of<HelperProvider>(context, listen: false)
           .setBottomNavbarVisibility(
         _controller.isFullScreen,
@@ -109,10 +88,15 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
       matchVideoAspectRatioToFrame: true,
       matchFrameAspectRatioToVideo: true,
       alwaysShowProgressBar: false,
-      videoThumbnail: DecorationImage(
-        fit: BoxFit.cover,
-        image: CachedNetworkImageProvider(widget.defaultImageUrl),
-      ),
+      videoThumbnail: widget.defaultImageUrl.isEmpty
+          ? const DecorationImage(
+              fit: BoxFit.cover,
+              image: AssetImage(AppImageAssets.golf),
+            )
+          : DecorationImage(
+              fit: BoxFit.cover,
+              image: CachedNetworkImageProvider(widget.defaultImageUrl),
+            ),
     );
   }
 }
