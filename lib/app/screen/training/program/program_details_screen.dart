@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -47,7 +48,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void initState() {
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
       Provider.of<HelperProvider>(context, listen: false).resetRedirection(
         isRedirected: false,
       );
@@ -75,6 +76,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       ),
     );
     await controller.initialise().then((value) {
+      controller.play();
       setState(() {
         isInitialised = true;
       });
@@ -83,9 +85,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void dispose() {
-    controller.pause();
     controller.dispose();
-
     super.dispose();
   }
 
@@ -179,11 +179,24 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                   )
                                                 : Container(
                                                     color: Colors.black,
-                                                    child: const Center(
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                        color: Colors.white,
-                                                      ),
+                                                    child: Stack(
+                                                      alignment:
+                                                          Alignment.center,
+                                                      children: [
+                                                        Positioned.fill(
+                                                          child:
+                                                              CustomCachedImage(
+                                                            imageUrl: programProvider
+                                                                    .subProgramDetails!
+                                                                    .video!
+                                                                    .thumbnail ??
+                                                                "${ConstantValue.baseUrl}/image/image.png",
+                                                          ),
+                                                        ),
+                                                        const CircularProgressIndicator(
+                                                          color: Colors.white,
+                                                        ),
+                                                      ],
                                                     ),
                                                   ),
                                           ),

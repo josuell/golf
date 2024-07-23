@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/screen/training/training_fault/training_f
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -45,9 +46,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   @override
   void dispose() {
-    controller.pause();
     controller.dispose();
-
     super.dispose();
   }
 
@@ -70,6 +69,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       ),
     );
     await controller.initialise().then((onValue) {
+      controller.play();
       setState(() {
         isInitialised = true;
       });
@@ -157,9 +157,18 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                 child: !isInitialised
                                     ? Container(
                                         color: Colors.black,
-                                        child: const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Colors.white,
+                                        child: Center(
+                                          child: Stack(
+                                            children: [
+                                              CustomCachedImage(
+                                                imageUrl: provider
+                                                    .trainingFaultParams
+                                                    .thumbnail!,
+                                              ),
+                                              const CircularProgressIndicator(
+                                                color: Colors.white,
+                                              ),
+                                            ],
                                           ),
                                         ),
                                       )

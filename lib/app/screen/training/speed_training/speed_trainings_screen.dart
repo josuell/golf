@@ -24,12 +24,12 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
       fetchSpeedTrainings(refetch: true);
     });
   }
 
-  fetchSpeedTrainings({bool refetch = false}) async {
+  Future<void> fetchSpeedTrainings({bool refetch = false}) async {
     if (refetch) {
       await Provider.of<SpeedTrainingProvider>(context, listen: false)
           .getSpeedTrainings();
