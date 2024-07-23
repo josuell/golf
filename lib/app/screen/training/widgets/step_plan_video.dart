@@ -130,49 +130,53 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
-                            SizedBox(
-                              width: 70,
-                              child: IconTextButton(
-                                backgroundColor: Colors.transparent,
-                                foregroundColor: ColorsPallete.grey60,
-                                iconHeight: 15,
-                                icon: Image.asset(
-                                  AppIconAssets.eyeIcon,
-                                  fit: BoxFit.cover,
+                            Visibility(
+                              visible: widget.stepPlan.form != null,
+                              child: SizedBox(
+                                width: 70,
+                                child: IconTextButton(
+                                  backgroundColor: Colors.transparent,
+                                  foregroundColor: ColorsPallete.grey60,
+                                  iconHeight: 15,
+                                  icon: Image.asset(
+                                    AppIconAssets.eyeIcon,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  isUpperCase: false,
+                                  isExpanded: false,
+                                  textAlign: TextAlign.start,
+                                  alignment: MainAxisAlignment.start,
+                                  text: word.form,
+                                  overflow: TextOverflow.clip,
+                                  style: textTheme.displaySmall!.copyWith(
+                                      fontSize:
+                                          MediaQuery.sizeOf(context).width /
+                                              35),
+                                  onPressed: () {
+                                    showDialog(
+                                      context: context,
+                                      builder: (context) {
+                                        return AlertDialog(
+                                          backgroundColor: Colors.white,
+                                          shape: RoundedRectangleBorder(
+                                            borderRadius:
+                                                BorderRadius.circular(15),
+                                          ),
+                                          contentPadding: EdgeInsets.zero,
+                                          insetPadding:
+                                              const EdgeInsets.symmetric(
+                                            horizontal: 0,
+                                            vertical: 10,
+                                          ),
+                                          content: TrainingSheet(
+                                            stepPlanId: widget.stepPlan.id,
+                                          ),
+                                        );
+                                      },
+                                    );
+                                  },
+                                  padding: EdgeInsets.zero,
                                 ),
-                                isUpperCase: false,
-                                isExpanded: false,
-                                textAlign: TextAlign.start,
-                                alignment: MainAxisAlignment.start,
-                                text: word.form,
-                                overflow: TextOverflow.clip,
-                                style: textTheme.displaySmall!.copyWith(
-                                    fontSize:
-                                        MediaQuery.sizeOf(context).width / 35),
-                                onPressed: () {
-                                  showDialog(
-                                    context: context,
-                                    builder: (context) {
-                                      return AlertDialog(
-                                        backgroundColor: Colors.white,
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(15),
-                                        ),
-                                        contentPadding: EdgeInsets.zero,
-                                        insetPadding:
-                                            const EdgeInsets.symmetric(
-                                          horizontal: 0,
-                                          vertical: 10,
-                                        ),
-                                        content: TrainingSheet(
-                                          stepPlanId: widget.stepPlan.id,
-                                        ),
-                                      );
-                                    },
-                                  );
-                                },
-                                padding: EdgeInsets.zero,
                               ),
                             ),
                           ],

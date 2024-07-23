@@ -6,6 +6,7 @@ class StepPlanModel {
   final String description;
   final StepVideoModel video;
   final String name;
+  final String? form;
 
   StepPlanModel({
     required this.id,
@@ -13,14 +14,17 @@ class StepPlanModel {
     required this.description,
     required this.video,
     required this.name,
+    this.form,
   });
 
   factory StepPlanModel.fromJson(Map<String, dynamic> json) {
     return StepPlanModel(
-        id: json["id"] ?? 0,
-        uuid: json["uuid"] ?? "",
-        description: json["description"] ?? "",
-        video: StepVideoModel.fromJson(json["video"]),
-        name: json["name"] ?? "");
+      id: json["id"] ?? 0,
+      uuid: json["uuid"] ?? "",
+      description: json["description"] ?? "",
+      video: StepVideoModel.fromJson(json["video"]),
+      name: json["name"] ?? "",
+      form: json["fiche"],
+    );
   }
 }
