@@ -42,7 +42,7 @@ class ProgramDetailsScreen extends StatefulWidget {
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
-  late final PodPlayerController controller;
+  late final PodPlayerController videoController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
 
@@ -60,7 +60,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getSubProgramDetails(widget.subProgramUuid);
-    controller = PodPlayerController(
+    videoController = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         FormatStringUtils.parseVimeoUrlToID(
           provider.subProgramDetails!.video!.videoUrl!,
@@ -70,13 +70,12 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         },
       ),
       podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
     );
-    await controller.initialise().then((value) {
-      controller.play();
+    await videoController.initialise().then((value) {
+      videoController.play();
       setState(() {
         isInitialised = true;
       });
@@ -85,7 +84,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void dispose() {
-    controller.dispose();
+    videoController.pause();
+    videoController.dispose();
     super.dispose();
   }
 
@@ -125,7 +125,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         key: _scaffoldKey,
         body: SafeArea(
           child: ((!programProvider.isLoading) &&
-                  (programProvider.subProgramDetails != null))
+                  (programProvider.subProgramDetails != null) &&
+                  isInitialised)
               ? Column(
                   children: [
                     Visibility(
@@ -157,27 +158,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         children: [
                                           AspectRatio(
                                             aspectRatio: 16 / 9,
-                                            child: isInitialised
-                                                ? PodVideoPlayer(
-                                                    controller: controller,
-                                                    matchVideoAspectRatioToFrame:
-                                                        true,
-                                                    matchFrameAspectRatioToVideo:
-                                                        true,
-                                                    videoThumbnail:
-                                                        DecorationImage(
-                                                      fit: BoxFit.cover,
-                                                      image:
-                                                          CachedNetworkImageProvider(
-                                                        programProvider
-                                                                .subProgramDetails!
-                                                                .video!
-                                                                .thumbnail ??
-                                                            "${ConstantValue.baseUrl}/image/image.png",
-                                                      ),
-                                                    ),
-                                                  )
-                                                : Container(
+                                            child: !isInitialised
+                                                ? Container(
                                                     color: Colors.black,
                                                     child: Stack(
                                                       alignment:
@@ -197,6 +179,25 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                           color: Colors.white,
                                                         ),
                                                       ],
+                                                    ),
+                                                  )
+                                                : PodVideoPlayer(
+                                                    controller: videoController,
+                                                    matchVideoAspectRatioToFrame:
+                                                        true,
+                                                    matchFrameAspectRatioToVideo:
+                                                        true,
+                                                    videoThumbnail:
+                                                        DecorationImage(
+                                                      fit: BoxFit.cover,
+                                                      image:
+                                                          CachedNetworkImageProvider(
+                                                        programProvider
+                                                                .subProgramDetails!
+                                                                .video!
+                                                                .thumbnail ??
+                                                            "${ConstantValue.baseUrl}/image/image.png",
+                                                      ),
                                                     ),
                                                   ),
                                           ),
@@ -596,17 +597,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           CustomTextButton(
                             text: word.viewFullProgram,
                             onPressed: () {
-                              setState(() {
-                                isPushed = true;
-                              });
+                              videoController.pause();
 
-                              if (isInitialised) {
-                                controller.pause();
-                                controller.dispose();
-                              }
-                              Provider.of<HelperProvider>(context,
-                                      listen: false)
-                                  .resetRedirection();
                               pushWithNavBar(
                                 context,
                                 MaterialPageRoute(
@@ -634,14 +626,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   text: word.buyProgram,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
-                                    if (isInitialised) {
-                                      controller.pause();
-                                      controller.dispose();
-                                    }
-                                    Provider.of<HelperProvider>(
-                                      context,
-                                      listen: false,
-                                    ).resetRedirection();
+                                    videoController.pause();
+
                                     pushWithNavBar(
                                       context,
                                       MaterialPageRoute(
