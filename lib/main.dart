@@ -59,7 +59,6 @@ void main() async {
   await Stripe.instance.applySettings();
 
   PodVideoPlayer.enableLogs = true;
-  PodVideoPlayer.enableGetxLogs = true;
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );

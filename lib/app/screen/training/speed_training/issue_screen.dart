@@ -108,8 +108,10 @@ class _IssueScreenState extends State<IssueScreen> {
                               var issue = widget.subThemeModel.issues![index];
                               return GestureDetector(
                                 onTap: () {
-                                  pushScreenWithNavBar(context,
-                                      IssueDetailsScreen(issue: issue));
+                                  pushScreenWithNavBar(
+                                    context,
+                                    IssueDetailsScreen(issue: issue),
+                                  );
                                 },
                                 child: SizedBox(
                                   height: 214,

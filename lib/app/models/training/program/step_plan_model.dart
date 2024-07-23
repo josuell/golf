@@ -24,7 +24,7 @@ class StepPlanModel {
       description: json["description"] ?? "",
       video: StepVideoModel.fromJson(json["video"]),
       name: json["name"] ?? "",
-      form: json["fiche"],
+      form: json["fiche"] ?? "",
     );
   }
 }

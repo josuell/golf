@@ -23,7 +23,7 @@ class MorphotypesProvider with ChangeNotifier {
   }
 
   changeLoading(bool onLoading) {
-    this.isLoading = onLoading;
+    isLoading = onLoading;
     notifyListeners();
   }
 

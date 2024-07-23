@@ -9,7 +9,7 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -32,12 +32,12 @@ class _MorphotypesTrajectoriesScreenState
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
       fetchTrajectories();
     });
   }
 
-  fetchTrajectories() async {
+  Future<void> fetchTrajectories() async {
     var provider = Provider.of<MorphotypesProvider>(context, listen: false);
     await provider.getTrajectories(morphotype: widget.morphotype);
   }
@@ -65,44 +65,43 @@ class _MorphotypesTrajectoriesScreenState
           );
         }
       });
-      return LoaderWrapper(
-        isLoading: provider.isLoading,
-        child: Scaffold(
-          body: SafeArea(
-            child: Column(
-              children: [
-                CustomAppBar(title: word.trajectory),
-                Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: () async => fetchTrajectories(),
-                    color: Colors.white,
-                    backgroundColor: ColorsPallete.green60,
-                    displacement: 0,
-                    edgeOffset: 10,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Builder(builder: (context) {
-                        final width = MediaQuery.of(context).size.width;
-                        const height = 162;
-                        const double spacing = 16;
-                        final aspectRatio = ((width - spacing)) / height;
-                        if (!provider.isLoading &&
-                            (widget.morphotype.trajectories!.isEmpty ||
-                                widget.morphotype.trajectories == null)) {
-                          return const NoDataBloc();
-                        }
-                        return GridView.builder(
-                            itemCount:
-                                widget.morphotype.trajectories?.length ?? 0,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 1,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspectRatio),
-                            itemBuilder: (context, index) {
-                              var trajectory =
-                                  widget.morphotype.trajectories![index];
-                              return InsertWidget(
+      return Scaffold(
+        body: SafeArea(
+          child: !provider.isLoading && widget.morphotype.trajectories != null
+              ? Column(
+                  children: [
+                    CustomAppBar(title: word.trajectory),
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () async => fetchTrajectories(),
+                        color: Colors.white,
+                        backgroundColor: ColorsPallete.green60,
+                        displacement: 0,
+                        edgeOffset: 10,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Builder(builder: (context) {
+                            final width = MediaQuery.of(context).size.width;
+                            const height = 162;
+                            const double spacing = 16;
+                            final aspectRatio = ((width - spacing)) / height;
+                            if (!provider.isLoading &&
+                                (widget.morphotype.trajectories!.isEmpty ||
+                                    widget.morphotype.trajectories == null)) {
+                              return const NoDataBloc();
+                            }
+                            return GridView.builder(
+                              itemCount:
+                                  widget.morphotype.trajectories?.length ?? 0,
+                              gridDelegate:
+                                  SliverGridDelegateWithFixedCrossAxisCount(
+                                      crossAxisCount: 1,
+                                      mainAxisSpacing: spacing,
+                                      childAspectRatio: aspectRatio),
+                              itemBuilder: (context, index) {
+                                var trajectory =
+                                    widget.morphotype.trajectories![index];
+                                return InsertWidget(
                                   background: CustomCachedImage(
                                     imageUrl: trajectory.imageUrl,
                                     onErrorWidget: Image.asset(
@@ -130,15 +129,19 @@ class _MorphotypesTrajectoriesScreenState
                                         trajectory: trajectory,
                                         title: widget.morphotype.title,
                                       )),
-                                  value: null);
-                            });
-                      }),
-                    ),
-                  ),
+                                  value: null,
+                                );
+                              },
+                            );
+                          }),
+                        ),
+                      ),
+                    )
+                  ],
                 )
-              ],
-            ),
-          ),
+              : const Center(
+                  child: Loader(),
+                ),
         ),
       );
     });

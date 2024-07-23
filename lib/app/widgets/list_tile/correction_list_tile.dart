@@ -1,62 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
-class Details extends StatelessWidget {
-  final VideoModel video;
-  final String subTitle;
-  final String solutionTitle;
-  final String solutionUuid;
-  final List<String> solutionDescription;
+class CorrectionListTile extends StatelessWidget {
+  final String title;
+  final String videoUrl;
+  final String thumbnail;
+  final List<String> description;
+  final void Function()? onThumbnailClicked;
 
-  const Details({
+  const CorrectionListTile({
     super.key,
-    required this.video,
-    required this.subTitle,
-    required this.solutionTitle,
-    required this.solutionUuid,
-    required this.solutionDescription,
+    required this.title,
+    required this.videoUrl,
+    required this.thumbnail,
+    required this.description,
+    this.onThumbnailClicked,
   });
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            child: correctionContainer(
-              context: context,
-              word: word,
-              textTheme: textTheme,
-              video: video,
-              title: solutionTitle,
-              description: solutionDescription,
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget correctionContainer({
-    required AppLocalizations word,
-    required TextTheme textTheme,
-    required BuildContext context,
-    required VideoModel video,
-    required String title,
-    required List<String> description,
-  }) {
     return Container(
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -76,10 +46,10 @@ class Details extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      videoId:
-                          FormatStringUtils.parseVimeoUrlToID(video.videoUrl!),
-                      defaultImageUrl: video.thumbnail ?? "",
+                      videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
+                      defaultImageUrl: thumbnail,
                       canDisplayToFullScreen: true,
+                      onThumbnailClicked: onThumbnailClicked,
                     ),
                   ),
                 ),

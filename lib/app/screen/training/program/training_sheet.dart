@@ -22,7 +22,6 @@ class _TrainingSheetState extends State<TrainingSheet> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _getPath();

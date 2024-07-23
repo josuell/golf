@@ -32,6 +32,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
   late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isInitialised = false;
 
   @override
   void initState() {
@@ -67,7 +68,12 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
-    )..initialise();
+    );
+    await controller.initialise().then((onValue) {
+      setState(() {
+        isInitialised = true;
+      });
+    });
   }
 
   @override
@@ -148,7 +154,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                             children: [
                               AspectRatio(
                                 aspectRatio: 16 / 9,
-                                child: !controller.isInitialised
+                                child: !isInitialised
                                     ? Container(
                                         color: Colors.black,
                                         child: const Center(
@@ -162,6 +168,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                         matchVideoAspectRatioToFrame: true,
                                         matchFrameAspectRatioToVideo: true,
                                         videoThumbnail: DecorationImage(
+                                          fit: BoxFit.cover,
                                           image: CachedNetworkImageProvider(
                                             provider.trainingFaultParams
                                                     .thumbnail ??
@@ -171,7 +178,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                       ),
                               ),
                               const SizedBox(
-                                height: 24,
+                                height: 10,
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(16),
@@ -263,43 +270,46 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   }
 
   _trainingFaultWidget(TrainingFaultModel fault) {
-    return GestureDetector(
-      onTap: () async {
-        bool isInitialised = controller.isInitialised;
-        if (isInitialised) {
-          controller.pause();
-        }
-        pushScreenWithNavBar(
-          context,
-          TrainingFaultDetailsScreen(
-            fault: fault,
+    return Container(
+      margin: const EdgeInsets.only(right: 16),
+      child: GestureDetector(
+        onTap: () async {
+          bool isInitialised = controller.isInitialised;
+          if (isInitialised) {
+            controller.pause();
+          }
+          pushScreenWithNavBar(
+            context,
+            TrainingFaultDetailsScreen(
+              fault: fault,
+            ),
+          );
+        },
+        child: Container(
+          margin: const EdgeInsets.symmetric(vertical: 8),
+          child: Column(
+            children: [
+              Expanded(
+                child: LayoutBuilder(builder: (context, constraints) {
+                  var height = constraints.maxHeight;
+                  return NetworkCircleAvatar(
+                    size: height,
+                    borderColor: Colors.transparent,
+                    imageUrl: fault.poster,
+                  );
+                }),
+              ),
+              const SizedBox(
+                height: 7,
+              ),
+              Text(
+                fault.title!,
+                style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                      fontSize: 14,
+                    ),
+              )
+            ],
           ),
-        );
-      },
-      child: Container(
-        margin: const EdgeInsets.symmetric(vertical: 8),
-        child: Column(
-          children: [
-            Expanded(
-              child: LayoutBuilder(builder: (context, constraints) {
-                var height = constraints.maxHeight;
-                return NetworkCircleAvatar(
-                  size: height,
-                  borderColor: Colors.transparent,
-                  imageUrl: fault.poster,
-                );
-              }),
-            ),
-            const SizedBox(
-              height: 7,
-            ),
-            Text(
-              fault.title!,
-              style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                    fontSize: 14,
-                  ),
-            )
-          ],
         ),
       ),
     );

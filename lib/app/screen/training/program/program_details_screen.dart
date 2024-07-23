@@ -43,6 +43,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
   late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isInitialised = false;
 
   @override
   void initState() {
@@ -50,7 +51,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       Provider.of<HelperProvider>(context, listen: false).resetRedirection(
         isRedirected: false,
       );
-      fetchDetails();
+      await fetchDetails();
     });
     super.initState();
   }
@@ -72,15 +73,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
-    )..initialise();
+    );
+    await controller.initialise().then((value) {
+      setState(() {
+        isInitialised = true;
+      });
+    });
   }
 
   @override
   void dispose() {
-    if (controller.isInitialised) {
-      controller.pause();
-      controller.dispose();
-    }
+    controller.pause();
+    controller.dispose();
+
     super.dispose();
   }
 
@@ -152,7 +157,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         children: [
                                           AspectRatio(
                                             aspectRatio: 16 / 9,
-                                            child: controller.isInitialised
+                                            child: isInitialised
                                                 ? PodVideoPlayer(
                                                     controller: controller,
                                                     matchVideoAspectRatioToFrame:
@@ -161,6 +166,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                         true,
                                                     videoThumbnail:
                                                         DecorationImage(
+                                                      fit: BoxFit.cover,
                                                       image:
                                                           CachedNetworkImageProvider(
                                                         programProvider
@@ -581,7 +587,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 isPushed = true;
                               });
 
-                              if (controller.isInitialised) {
+                              if (isInitialised) {
                                 controller.pause();
                                 controller.dispose();
                               }
@@ -615,7 +621,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   text: word.buyProgram,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
-                                    if (controller.isInitialised) {
+                                    if (isInitialised) {
                                       controller.pause();
                                       controller.dispose();
                                     }

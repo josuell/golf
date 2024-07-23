@@ -4,9 +4,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
-import 'package:inside_golf_mobile/app/screen/training/widgets/details.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/list_tile/correction_list_tile.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
@@ -28,6 +28,7 @@ class _TrainingFaultDetailsScreenState
     extends State<TrainingFaultDetailsScreen> {
   late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isInitialised = false;
   @override
   void initState() {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -53,15 +54,19 @@ class _TrainingFaultDetailsScreenState
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
-    )..initialise();
+    );
+    await controller.initialise().then((onValue) {
+      setState(() {
+        isInitialised = true;
+      });
+    });
   }
 
   @override
   void dispose() {
-    if (controller.isInitialised) {
-      controller.pause();
-      controller.dispose();
-    }
+    controller.pause();
+    controller.dispose();
+
     super.dispose();
   }
 
@@ -109,19 +114,33 @@ class _TrainingFaultDetailsScreenState
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
-                              PodVideoPlayer(
-                                controller: controller,
-                                matchVideoAspectRatioToFrame: true,
-                                matchFrameAspectRatioToVideo: true,
-                                videoThumbnail: DecorationImage(
-                                  image: CachedNetworkImageProvider(
-                                    provider.trainingFaultDetails.thumbnail ??
-                                        "${ConstantValue.baseUrl}/image/image.png",
-                                  ),
-                                ),
+                              AspectRatio(
+                                aspectRatio: 16 / 9,
+                                child: !isInitialised
+                                    ? Container(
+                                        color: Colors.black,
+                                        child: const Center(
+                                          child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      )
+                                    : PodVideoPlayer(
+                                        controller: controller,
+                                        matchVideoAspectRatioToFrame: true,
+                                        matchFrameAspectRatioToVideo: true,
+                                        videoThumbnail: DecorationImage(
+                                          fit: BoxFit.cover,
+                                          image: CachedNetworkImageProvider(
+                                            provider.trainingFaultDetails
+                                                    .thumbnail ??
+                                                "${ConstantValue.baseUrl}/image/image.png",
+                                          ),
+                                        ),
+                                      ),
                               ),
                               const SizedBox(
-                                height: 24,
+                                height: 16,
                               ),
                               Padding(
                                 padding: const EdgeInsets.symmetric(
@@ -131,18 +150,27 @@ class _TrainingFaultDetailsScreenState
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text(
-                                      provider.trainingFaultDetails.subTitle ??
-                                          "",
+                                      provider.trainingFaultDetails.subTitle!,
                                       style: textTheme.displayLarge!.copyWith(
                                         fontWeight: FontWeight.bold,
                                         color: ColorsPallete.blue80,
                                       ),
                                     ),
-                                    Text(
-                                      provider.trainingFaultDetails
-                                              .description ??
-                                          "",
-                                      style: textTheme.displayMedium,
+                                    Visibility(
+                                      visible: provider.trainingFaultDetails
+                                          .description!.isNotEmpty,
+                                      child: Column(
+                                        children: [
+                                          const SizedBox(
+                                            height: 5,
+                                          ),
+                                          Text(
+                                            provider.trainingFaultDetails
+                                                .description!,
+                                            style: textTheme.displayMedium,
+                                          ),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),
@@ -159,15 +187,20 @@ class _TrainingFaultDetailsScreenState
                                   final solution = provider
                                       .trainingFaultDetails.solutions![index];
                                   return Container(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
                                     margin: const EdgeInsets.only(bottom: 16),
-                                    child: Details(
-                                      video: solution.video,
-                                      subTitle: provider
-                                              .trainingFaultDetails.subTitle ??
-                                          "",
-                                      solutionTitle: solution.title,
-                                      solutionUuid: solution.uuid,
-                                      solutionDescription: solution.description,
+                                    child: CorrectionListTile(
+                                      title: solution.title,
+                                      videoUrl: solution.video.videoUrl!,
+                                      thumbnail: solution.video.thumbnail!,
+                                      description: solution.description,
+                                      onThumbnailClicked: () {
+                                        if (isInitialised) {
+                                          controller.pause();
+                                        }
+                                      },
                                     ),
                                   );
                                 },

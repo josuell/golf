@@ -134,6 +134,9 @@ class StepListTile extends StatelessWidget {
                                     );
                                   }),
                                 ),
+                                SizedBox(
+                                  height: checkList.length <= 6 ? 10 : 5,
+                                ),
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.center,
                                   children: [

@@ -77,61 +77,62 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                     Row(
                       children: [
                         Expanded(
-                            child: Row(
-                          children: [
-                            Row(
-                              children: [
-                                IgnorePointer(
-                                  child: SizedBox(
+                          child: Row(
+                            children: [
+                              Row(
+                                children: [
+                                  IgnorePointer(
+                                    child: SizedBox(
+                                      width: 30,
+                                      child: Checkbox(
+                                        value: widget.stepPlan.video.isViewed,
+                                        onChanged: (bool? value) async {},
+                                        activeColor: ColorsPallete.green60,
+                                      ),
+                                    ),
+                                  ),
+                                  Text(
+                                    word.view,
+                                    style: textTheme.displaySmall,
+                                  ),
+                                ],
+                              ),
+                              const SizedBox(
+                                width: 20,
+                              ),
+                              Row(
+                                children: [
+                                  SizedBox(
                                     width: 30,
                                     child: Checkbox(
-                                      value: widget.stepPlan.video.isViewed,
-                                      onChanged: (bool? value) async {},
+                                      value: widget.stepPlan.video.isCompleted,
+                                      onChanged: (value) async {
+                                        widget.stepPlan.video.isCompleted =
+                                            !widget.stepPlan.video.isCompleted;
+                                        await Provider.of<ProgramProvider>(
+                                                context,
+                                                listen: false)
+                                            .changeVideAcquiredValue(
+                                          video: widget.stepPlan.video,
+                                        );
+                                      },
                                       activeColor: ColorsPallete.green60,
                                     ),
                                   ),
-                                ),
-                                Text(
-                                  word.view,
-                                  style: textTheme.displaySmall,
-                                ),
-                              ],
-                            ),
-                            const SizedBox(
-                              width: 20,
-                            ),
-                            Row(
-                              children: [
-                                SizedBox(
-                                  width: 30,
-                                  child: Checkbox(
-                                    value: widget.stepPlan.video.isCompleted,
-                                    onChanged: (value) async {
-                                      widget.stepPlan.video.isCompleted =
-                                          !widget.stepPlan.video.isCompleted;
-                                      await Provider.of<ProgramProvider>(
-                                              context,
-                                              listen: false)
-                                          .changeVideAcquiredValue(
-                                        video: widget.stepPlan.video,
-                                      );
-                                    },
-                                    activeColor: ColorsPallete.green60,
+                                  Text(
+                                    word.acquired,
+                                    style: textTheme.displaySmall,
                                   ),
-                                ),
-                                Text(
-                                  word.acquired,
-                                  style: textTheme.displaySmall,
-                                ),
-                              ],
-                            ),
-                          ],
-                        )),
+                                ],
+                              ),
+                            ],
+                          ),
+                        ),
                         Row(
                           mainAxisAlignment: MainAxisAlignment.end,
                           children: [
                             Visibility(
-                              visible: widget.stepPlan.form != null,
+                              visible: widget.stepPlan.form!.isNotEmpty,
                               child: SizedBox(
                                 width: 70,
                                 child: IconTextButton(

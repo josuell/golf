@@ -2,6 +2,7 @@ import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solu
 
 class IssueDetailsModel {
   final String subTitle;
+  final String? description;
   final List<IssueSolution> solutions;
   final String videoUrl;
   final String thumbnail;
@@ -9,6 +10,7 @@ class IssueDetailsModel {
 
   IssueDetailsModel({
     required this.subTitle,
+    this.description = "",
     required this.solutions,
     required this.videoUrl,
     required this.thumbnail,
@@ -18,6 +20,7 @@ class IssueDetailsModel {
   factory IssueDetailsModel.fromJson(Map<String, dynamic> json) {
     return IssueDetailsModel(
       subTitle: json["subTitle"] ?? "",
+      description: json["description"] ?? "",
       videoUrl: json["videoUrl"] ?? "",
       thumbnail: json["imageUrl"] ?? "",
       solutions: (json["solutions"] as List)
