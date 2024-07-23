@@ -22,10 +22,11 @@ class PlanProvider with ChangeNotifier {
   List<PlanDayWeekModel> plans = [];
   List<PlanCreatedModel> createPlanData = [];
   List<PlanCreatedModel> get getCreatePlanData => createPlanData;
+  List<PlanCreatedModel> listPlan = [];
 
   //plan
   late DateTime selectedDate;
-  int selectedDuration = 0;
+  int selectedDuration = 1;
   String selectedNavigation = '';
   String selectedSector = '';
   String selectedTheme = '';
@@ -187,6 +188,9 @@ class PlanProvider with ChangeNotifier {
       changeLoading(true);
       savePlan();
       await _planService.createPlan(createPlanData);
+
+      listPlan.addAll(createPlanData);
+
     } catch (e) {
       hasError = true;
     } finally {
