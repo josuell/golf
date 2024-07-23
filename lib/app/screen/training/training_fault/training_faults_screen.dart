@@ -30,7 +30,7 @@ class TrainingFaultsScreen extends StatefulWidget {
 
 class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
-  late final PodPlayerController _controller;
+  late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -44,9 +44,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   @override
   void dispose() {
-    if (_controller.isInitialised) {
-      _controller.pause();
-      _controller.dispose();
+    if (controller.isInitialised) {
+      controller.pause();
+      controller.dispose();
     }
     super.dispose();
   }
@@ -54,7 +54,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   Future<void> _fetchData({bool refetch = false}) async {
     var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     await provider.getTrainingFaults();
-    _controller = PodPlayerController(
+    controller = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         FormatStringUtils.parseVimeoUrlToID(
           provider.trainingFaultParams.videoUrl!,
@@ -148,7 +148,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                           child: ListView(
                             children: [
                               PodVideoPlayer(
-                                controller: _controller,
+                                controller: controller,
                                 matchVideoAspectRatioToFrame: true,
                                 matchFrameAspectRatioToVideo: true,
                                 videoThumbnail: DecorationImage(
@@ -253,9 +253,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
       onTap: () async {
-        bool isInitialised = _controller.isInitialised;
+        bool isInitialised = controller.isInitialised;
         if (isInitialised) {
-          _controller.pause();
+          controller.pause();
         }
         pushScreenWithNavBar(
           _scaffoldKey.currentContext!,

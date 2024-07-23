@@ -26,7 +26,7 @@ class TrainingFaultDetailsScreen extends StatefulWidget {
 
 class _TrainingFaultDetailsScreenState
     extends State<TrainingFaultDetailsScreen> {
-  late final PodPlayerController _controller;
+  late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   @override
   void initState() {
@@ -39,7 +39,7 @@ class _TrainingFaultDetailsScreenState
   getFaultDetails() async {
     var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     await provider.getTrainingFaultDetails(faultId: widget.fault);
-    _controller = PodPlayerController(
+    controller = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         FormatStringUtils.parseVimeoUrlToID(
           provider.trainingFaultDetails.videoUrl!,
@@ -58,9 +58,9 @@ class _TrainingFaultDetailsScreenState
 
   @override
   void dispose() {
-    if (_controller.isInitialised) {
-      _controller.pause();
-      _controller.dispose();
+    if (controller.isInitialised) {
+      controller.pause();
+      controller.dispose();
     }
     super.dispose();
   }
@@ -110,7 +110,7 @@ class _TrainingFaultDetailsScreenState
                           child: Column(
                             children: [
                               PodVideoPlayer(
-                                controller: _controller,
+                                controller: controller,
                                 matchVideoAspectRatioToFrame: true,
                                 matchFrameAspectRatioToVideo: true,
                                 videoThumbnail: DecorationImage(
