@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_previ
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -119,15 +120,21 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
               height: 24,
             ),
             VideoDetailsPreview(
-              videoId:
-                  FormatStringUtils.parseVimeoUrlToID(widget.plan.videoUrl!),
-              autoPlay: false,
-              defaultImageUrl: "",
-              video: VideoModel(
-                uuid: widget.plan.videoUuid!,
-                thumbnail: widget.plan.videoThumbnail,
-                videoUrl: widget.plan.videoUrl,
-              ),
+              defaultImageUrl: widget.plan.videoThumbnail!,
+              onThumbnailClicked: () {
+                VideoUtils.displayVideo(
+                  context: context,
+                  videoId: FormatStringUtils.parseVimeoUrlToID(
+                    widget.plan.videoUrl!,
+                  ),
+                  defaultImageUrl: widget.plan.videoThumbnail!,
+                  videoModel: VideoModel(
+                    uuid: widget.plan.videoUuid!,
+                    thumbnail: widget.plan.videoThumbnail,
+                    videoUrl: widget.plan.videoUrl,
+                  ),
+                );
+              },
             ),
             Expanded(
               child: SingleChildScrollView(

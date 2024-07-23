@@ -21,6 +21,7 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 
 class ListVideosScreen extends StatefulWidget {
@@ -203,13 +204,19 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                             borderRadius:
                                                 BorderRadius.circular(16),
                                             child: VideoDetailsPreview(
-                                              videoId: FormatStringUtils
-                                                  .parseVimeoUrlToID(
-                                                video.videoUrl!,
-                                              ),
                                               defaultImageUrl: video.thumbnail!,
-                                              canDisplayToFullScreen: true,
-                                              video: video,
+                                              onThumbnailClicked: () {
+                                                VideoUtils.displayVideo(
+                                                  context: context,
+                                                  videoId: FormatStringUtils
+                                                      .parseVimeoUrlToID(
+                                                    video.videoUrl!,
+                                                  ),
+                                                  defaultImageUrl:
+                                                      video.thumbnail!,
+                                                  videoModel: video,
+                                                );
+                                              },
                                             ),
                                           ),
                                         ),

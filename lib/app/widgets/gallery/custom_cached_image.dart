@@ -19,6 +19,7 @@ class CustomCachedImage extends StatelessWidget {
     return CachedNetworkImage(
       imageUrl: imageUrl,
       fit: BoxFit.cover,
+      // color: Colors.transparent,
       progressIndicatorBuilder: (context, url, progress) => Container(
         height: double.maxFinite,
         width: double.maxFinite,

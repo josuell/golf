@@ -5,14 +5,13 @@ import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class CorrectionListTile extends StatelessWidget {
   final String title;
   final String videoUrl;
   final String thumbnail;
   final List<String> description;
-  final void Function()? onThumbnailClicked;
+  final void Function() onThumbnailClicked;
 
   const CorrectionListTile({
     super.key,
@@ -20,7 +19,7 @@ class CorrectionListTile extends StatelessWidget {
     required this.videoUrl,
     required this.thumbnail,
     required this.description,
-    this.onThumbnailClicked,
+    required this.onThumbnailClicked,
   });
 
   @override
@@ -46,10 +45,10 @@ class CorrectionListTile extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
                       defaultImageUrl: thumbnail,
-                      canDisplayToFullScreen: true,
-                      onThumbnailClicked: onThumbnailClicked,
+                      onThumbnailClicked: () {
+                        onThumbnailClicked();
+                      },
                     ),
                   ),
                 ),

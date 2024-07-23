@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
@@ -227,6 +228,29 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                                 if (isInitialised) {
                                                   controller.pause();
                                                 }
+                                                VideoUtils.displayVideo(
+                                                  context: context,
+                                                  videoId: FormatStringUtils
+                                                      .parseVimeoUrlToID(
+                                                    widget
+                                                        .issue
+                                                        .details!
+                                                        .solutions[index]
+                                                        .video
+                                                        .videoUrl!,
+                                                  ),
+                                                  defaultImageUrl: widget
+                                                      .issue
+                                                      .details!
+                                                      .solutions[index]
+                                                      .video
+                                                      .thumbnail!,
+                                                  videoModel: widget
+                                                      .issue
+                                                      .details!
+                                                      .solutions[index]
+                                                      .video,
+                                                );
                                               },
                                             ),
                                           );
