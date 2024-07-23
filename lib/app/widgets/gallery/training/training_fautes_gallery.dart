@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -45,11 +46,15 @@ class TrainingFautesGallery extends StatelessWidget {
                   color: backgroundColor,
                 ),
                 padding: const EdgeInsets.all(15),
-                child: SvgPicture.network(
-                  imageUrl,
-                  placeholderBuilder: (context) => SvgPicture.asset(
-                    AppImageAssets.trainingFauteSilohette,
-                  ),
+                // child: SvgPicture.network(
+                //   imageUrl,
+                //   placeholderBuilder: (context) => SvgPicture.asset(
+                //     AppImageAssets.trainingFauteSilohette,
+                //   ),
+                // ),
+                child: CustomCachedImage(
+                  imageUrl: imageUrl,
+                  defaultImageErrorPath: AppImageAssets.trainingFauteSilohette,
                 ),
               ),
             ),
