@@ -3,7 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_model.dart';
-import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_solution_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/morphotypes/morphotypes_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/insert_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';

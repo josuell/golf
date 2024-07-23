@@ -125,50 +125,49 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
-                            child: Builder(builder: (context) {
-                              if (!programProvider.isLoading &&
-                                  programProvider
-                                      .subProgramsFromSearch.isEmpty) {
-                                return const NoDataBloc();
-                              }
-                              return ListView.builder(
-                                  itemCount: programProvider
-                                      .subProgramsFromSearch.length,
-                                  itemBuilder: ((context, index) {
-                                    final subProgram = programProvider
-                                            .subProgramsFromSearch.isNotEmpty
-                                        ? programProvider
-                                            .subProgramsFromSearch[index]
-                                        : programProvider.subPrograms[index];
-                                    return GestureDetector(
-                                      onTap: () {
-                                        pushWithNavBar(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (_) =>
-                                                ProgramDetailsScreen(
-                                              subProgramTitle: subProgram.name,
-                                              subProgramID: subProgram.id,
-                                              subProgramUuid: subProgram.uuid,
+                            child: (!programProvider.isLoading &&
+                                    programProvider
+                                        .subProgramsFromSearch.isEmpty)
+                                ? const NoDataBloc()
+                                : ListView.builder(
+                                    itemCount: programProvider
+                                        .subProgramsFromSearch.length,
+                                    itemBuilder: ((context, index) {
+                                      final subProgram = programProvider
+                                              .subProgramsFromSearch.isNotEmpty
+                                          ? programProvider
+                                              .subProgramsFromSearch[index]
+                                          : programProvider.subPrograms[index];
+                                      return GestureDetector(
+                                        onTap: () {
+                                          pushWithNavBar(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) =>
+                                                  ProgramDetailsScreen(
+                                                subProgramTitle:
+                                                    subProgram.name,
+                                                subProgramID: subProgram.id,
+                                                subProgramUuid: subProgram.uuid,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        child: Container(
+                                          margin: const EdgeInsets.symmetric(
+                                              vertical: 8),
+                                          height: 162,
+                                          child: ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(16),
+                                            child: CustomCachedImage(
+                                              imageUrl: subProgram.imageUrl,
                                             ),
                                           ),
-                                        );
-                                      },
-                                      child: Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        height: 162,
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(16),
-                                          child: CustomCachedImage(
-                                            imageUrl: subProgram.imageUrl,
-                                          ),
                                         ),
-                                      ),
-                                    );
-                                  }));
-                            }),
+                                      );
+                                    }),
+                                  ),
                           ),
                         )
                       ],

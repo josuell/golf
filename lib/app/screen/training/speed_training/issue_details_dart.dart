@@ -1,7 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solution_model.dart';
@@ -29,25 +31,42 @@ class IssueDetailsScreen extends StatefulWidget {
 }
 
 class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
-  PodPlayerController? _controller;
+  late final PodPlayerController controller;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
-    super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchIssueDetails();
     });
+    super.initState();
   }
 
   Future<void> fetchIssueDetails({bool refetch = false}) async {
     await Provider.of<SpeedTrainingProvider>(context, listen: false)
         .getIssueDetails(issue: widget.issue);
+    controller = PodPlayerController(
+      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+        FormatStringUtils.parseVimeoUrlToID(
+          widget.issue.details?.videoUrl ?? "",
+        ),
+        httpHeaders: {
+          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
+        },
+      ),
+      podPlayerConfig: const PodPlayerConfig(
+        autoPlay: true,
+        isLooping: true,
+        videoQualityPriority: [1080, 720, 480, 360],
+      ),
+    )..initialise();
   }
 
   @override
   void dispose() {
-    if (_controller != null && _controller!.isInitialised) {
-      _controller!.pause();
-      _controller!.dispose();
+    if (controller.isInitialised) {
+      controller.pause();
+      controller.dispose();
     }
     super.dispose();
   }
@@ -85,6 +104,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         },
       );
       return Scaffold(
+        key: _scaffoldKey,
         body: SafeArea(
           child: !provider.isLoading && widget.issue.details != null
               ? Column(
@@ -105,16 +125,16 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
-                              VideoDetailsPreview(
-                                videoId: FormatStringUtils.parseVimeoUrlToID(
-                                    widget.issue.details?.videoUrl ?? ""),
-                                defaultImageUrl:
-                                    widget.issue.details?.thumbnail ?? "",
-                                canDisplayToFullScreen: false,
-                                autoPlay: true,
-                                videoController: (controller) {
-                                  _controller = controller;
-                                },
+                              PodVideoPlayer(
+                                controller: controller,
+                                matchVideoAspectRatioToFrame: true,
+                                matchFrameAspectRatioToVideo: true,
+                                videoThumbnail: DecorationImage(
+                                  image: CachedNetworkImageProvider(
+                                    widget.issue.details?.thumbnail ??
+                                        "${ConstantValue.baseUrl}/image/image.png",
+                                  ),
+                                ),
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(16),

@@ -34,12 +34,15 @@ class CustomTextButton extends StatelessWidget {
             borderRadius: BorderRadius.circular(25),
           ),
         ),
-        child: Text(
-          isUpperCase! ? text.toUpperCase() : text,
-          style:
-              (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
-            fontWeight: FontWeight.bold,
-            color: foregroundColor,
+        child: Center(
+          child: Text(
+            isUpperCase! ? text.toUpperCase() : text,
+            textAlign: TextAlign.center,
+            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!)
+                .copyWith(
+              fontWeight: FontWeight.bold,
+              color: foregroundColor,
+            ),
           ),
         ),
       ),

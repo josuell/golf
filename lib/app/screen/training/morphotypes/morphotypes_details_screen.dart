@@ -1,9 +1,11 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_rating_stars/flutter_rating_stars.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_metadata_model.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/trajectory_model.dart';
@@ -12,11 +14,11 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
@@ -34,18 +36,44 @@ class MorphotypesDetailsScreen extends StatefulWidget {
 }
 
 class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
+  late final PodPlayerController controller;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
-    // TODO: implement initState
-    super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchDetails();
     });
+    super.initState();
   }
 
   Future<void> fetchDetails() async {
     var provider = Provider.of<MorphotypesProvider>(context, listen: false);
     await provider.getDetails(trajectory: widget.trajectory);
+    controller = PodPlayerController(
+      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+        FormatStringUtils.parseVimeoUrlToID(
+          widget.trajectory.details?.video?.videoUrl ?? "",
+        ),
+        httpHeaders: {
+          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
+        },
+      ),
+      podPlayerConfig: const PodPlayerConfig(
+        autoPlay: true,
+        isLooping: true,
+        videoQualityPriority: [1080, 720, 480, 360],
+      ),
+    )..initialise();
+  }
+
+  @override
+  void dispose() {
+    if (controller.isInitialised) {
+      controller.pause();
+      controller.dispose();
+    }
+    super.dispose();
   }
 
   @override
@@ -74,6 +102,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       return LoaderWrapper(
         isLoading: provider.isLoading,
         child: Scaffold(
+          key: _scaffoldKey,
           body: SafeArea(
             child: Column(
               children: [
@@ -94,14 +123,16 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                     edgeOffset: 10,
                     child: ListView(
                       children: [
-                        VideoDetailsPreview(
-                          video: widget.trajectory.details?.video,
-                          videoId: FormatStringUtils.parseVimeoUrlToID(
-                            widget.trajectory.details?.video?.videoUrl ?? "",
+                        PodVideoPlayer(
+                          controller: controller,
+                          matchVideoAspectRatioToFrame: true,
+                          matchFrameAspectRatioToVideo: true,
+                          videoThumbnail: DecorationImage(
+                            image: CachedNetworkImageProvider(
+                              widget.trajectory.details?.video?.thumbnail ??
+                                  "${ConstantValue.baseUrl}/image/image.png",
+                            ),
                           ),
-                          defaultImageUrl:
-                              widget.trajectory.details?.video?.thumbnail ?? "",
-                          autoPlay: true,
                         ),
                         Container(
                           color: ColorsPallete.blue80,

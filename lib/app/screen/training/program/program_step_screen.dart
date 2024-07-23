@@ -69,163 +69,163 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
         return LoaderWrapper(
           isLoading: programProvider.isLoading,
           child: Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.only(bottom: 70),
-              child: ListView(
+            body: SingleChildScrollView(
+              child: Column(
                 children: [
-                  Column(
-                    children: [
-                      SizedBox(
-                        height: 177,
-                        child: Stack(
-                          fit: StackFit.expand,
-                          children: [
-                            CustomCachedImage(
-                              imageUrl: widget.completeProgramNstep.imageUrl!,
-                            ),
-                            Positioned.fill(
-                              child: Center(
-                                child: CustomAppBar(
-                                  title: widget.completeProgramNstep.name,
-                                  isWhite: true,
-                                ),
-                              ),
-                            ),
-                          ],
+                  SizedBox(
+                    height: 177,
+                    child: Stack(
+                      fit: StackFit.expand,
+                      children: [
+                        CustomCachedImage(
+                          imageUrl: widget.completeProgramNstep.imageUrl!,
                         ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              widget.completeProgramNstep.stepPlanDescription,
-                              overflow: TextOverflow.clip,
-                              style: textTheme.displayMedium!
-                                  .copyWith(fontWeight: FontWeight.bold),
+                        Positioned.fill(
+                          child: Center(
+                            child: CustomAppBar(
+                              title: widget.completeProgramNstep.name,
+                              isWhite: true,
                             ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            Container(
-                              padding: const EdgeInsets.all(8),
-                              decoration: BoxDecoration(
-                                  borderRadius: BorderRadius.circular(16),
-                                  color: ColorsPallete.blue),
-                              child: Column(
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          widget.completeProgramNstep.stepPlanDescription,
+                          overflow: TextOverflow.clip,
+                          style: textTheme.displayMedium!
+                              .copyWith(fontWeight: FontWeight.bold),
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        Container(
+                          padding: const EdgeInsets.all(8),
+                          decoration: BoxDecoration(
+                              borderRadius: BorderRadius.circular(16),
+                              color: ColorsPallete.blue),
+                          child: Column(
+                            children: [
+                              Row(
                                 children: [
-                                  Row(
-                                    children: [
-                                      Expanded(
-                                          child: CoachContainer(
-                                        coaches: widget
-                                            .completeProgramNstep.coaches!,
-                                      )),
-                                      verticalDivider(),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      Text(
-                                        "Leçons : ${widget.completeProgramNstep.stepPlanList.length}",
-                                        style: textTheme.displayLarge!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      verticalDivider(),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      SvgPicture.asset(
-                                        AppIconAssets.browserIcon,
-                                        height: 15,
-                                        width: 17,
-                                        fit: BoxFit.cover,
-                                      ),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      Text(
-                                        FormatStringUtils.formatDuration(
-                                          widget.completeProgramNstep
-                                              .planDuration(),
-                                        ),
-                                        style: textTheme.displayLarge!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                        ),
-                                      ),
-                                    ],
+                                  Container(
+                                    height: 60,
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                    child: CoachContainer(
+                                      coaches:
+                                          widget.completeProgramNstep.coaches!,
+                                    ),
+                                  ),
+                                  verticalDivider(),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  Text(
+                                    "Leçons : ${widget.completeProgramNstep.stepPlanList.length}",
+                                    style: textTheme.displayLarge!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
                                   ),
                                   const SizedBox(
-                                    height: 8,
+                                    width: 8,
                                   ),
-                                  Row(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: [
-                                      Text(word.realize,
-                                          style: textTheme.displayLarge),
-                                      Expanded(
-                                          child: Column(
-                                        mainAxisAlignment:
-                                            MainAxisAlignment.end,
-                                        children: [
-                                          Text(
-                                            "${widget.completeProgramNstep.stepCompletedInPercent()}%",
-                                            style: textTheme.displayMedium!
-                                                .copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: ColorsPallete.orange60,
-                                            ),
-                                          ),
-                                          LinearPercentIndicator(
-                                            lineHeight: 15,
-                                            backgroundColor: Colors.white,
-                                            percent: widget.completeProgramNstep
-                                                    .stepCompletedInPercent() /
-                                                100,
-                                            barRadius: const Radius.circular(8),
-                                            progressColor:
-                                                ColorsPallete.orange60,
-                                          )
-                                        ],
-                                      )),
-                                      Text(word.realize2,
-                                          style: textTheme.displayLarge),
-                                    ],
-                                  )
+                                  verticalDivider(),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  SvgPicture.asset(
+                                    AppIconAssets.browserIcon,
+                                    height: 15,
+                                    width: 17,
+                                    fit: BoxFit.cover,
+                                  ),
+                                  const SizedBox(
+                                    width: 8,
+                                  ),
+                                  Text(
+                                    FormatStringUtils.formatDuration(
+                                      widget.completeProgramNstep
+                                          .planDuration(),
+                                    ),
+                                    style: textTheme.displayLarge!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
                                 ],
                               ),
-                            ),
-                            ListView.builder(
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemCount: widget
-                                    .completeProgramNstep.stepPlanList.length,
-                                itemBuilder: (context, index) {
-                                  if (widget.completeProgramNstep.stepPlanList
-                                          .isEmpty &&
-                                      !programProvider.isLoading) {
-                                    return const NoDataBloc();
-                                  }
-                                  return Container(
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 8),
-                                    child: StepPlanVideo(
-                                      stepPlan: widget.completeProgramNstep
-                                          .stepPlanList[index],
-                                      isEnabled: widget.isEnabled,
-                                    ),
-                                  );
-                                })
-                          ],
+                              const SizedBox(
+                                height: 8,
+                              ),
+                              Row(
+                                crossAxisAlignment: CrossAxisAlignment.end,
+                                children: [
+                                  Text(word.realize,
+                                      style: textTheme.displayLarge),
+                                  Expanded(
+                                      child: Column(
+                                    mainAxisAlignment: MainAxisAlignment.end,
+                                    children: [
+                                      Text(
+                                        "${widget.completeProgramNstep.stepCompletedInPercent()}%",
+                                        style:
+                                            textTheme.displayMedium!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: ColorsPallete.orange60,
+                                        ),
+                                      ),
+                                      LinearPercentIndicator(
+                                        lineHeight: 15,
+                                        backgroundColor: Colors.white,
+                                        percent: widget.completeProgramNstep
+                                                .stepCompletedInPercent() /
+                                            100,
+                                        barRadius: const Radius.circular(8),
+                                        progressColor: ColorsPallete.orange60,
+                                      )
+                                    ],
+                                  )),
+                                  Text(word.realize2,
+                                      style: textTheme.displayLarge),
+                                ],
+                              )
+                            ],
+                          ),
                         ),
-                      )
-                    ],
-                  ),
+                        ListView.builder(
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemCount:
+                                widget.completeProgramNstep.stepPlanList.length,
+                            itemBuilder: (context, index) {
+                              if (widget.completeProgramNstep.stepPlanList
+                                      .isEmpty &&
+                                  !programProvider.isLoading) {
+                                return const NoDataBloc();
+                              }
+                              return Container(
+                                margin: const EdgeInsets.symmetric(vertical: 8),
+                                child: StepPlanVideo(
+                                  stepPlan: widget
+                                      .completeProgramNstep.stepPlanList[index],
+                                  isEnabled: widget.isEnabled,
+                                ),
+                              );
+                            }),
+                        const SizedBox(
+                          height: 100,
+                        ),
+                      ],
+                    ),
+                  )
                 ],
               ),
             ),

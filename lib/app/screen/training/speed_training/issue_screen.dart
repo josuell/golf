@@ -29,16 +29,14 @@ class _IssueScreenState extends State<IssueScreen> {
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((_) {
       fetchIssues();
     });
   }
 
-  fetchIssues({bool refetch = false}) async {
-    if (widget.subThemeModel.issues == null || refetch) {
-      await Provider.of<SpeedTrainingProvider>(context, listen: false)
-          .getIssues(subTheme: widget.subThemeModel);
-    }
+  Future<void> fetchIssues({bool refetch = false}) async {
+    await Provider.of<SpeedTrainingProvider>(context, listen: false)
+        .getIssues(subTheme: widget.subThemeModel);
   }
 
   @override
@@ -50,19 +48,20 @@ class _IssueScreenState extends State<IssueScreen> {
         if (provider.hasError) {
           provider.resetError();
           showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchIssues(refetch: true);
-                    },
-                  ));
+            context: context,
+            builder: (_) => MessageDialog(
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchIssues(refetch: true);
+              },
+            ),
+          );
         }
       });
       return LoaderWrapper(

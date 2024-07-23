@@ -30,7 +30,7 @@ class TrainingFaultsScreen extends StatefulWidget {
 
 class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
-  late final PodPlayerController _controller;
+  late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
 
   @override
@@ -44,17 +44,16 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   @override
   void dispose() {
-    if (_controller.isInitialised) {
-      _controller.pause();
-      _controller.dispose();
-    }
+    controller.pause();
+    controller.dispose();
+
     super.dispose();
   }
 
   Future<void> _fetchData({bool refetch = false}) async {
     var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     await provider.getTrainingFaults();
-    _controller = PodPlayerController(
+    controller = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         FormatStringUtils.parseVimeoUrlToID(
           provider.trainingFaultParams.videoUrl!,
@@ -147,16 +146,29 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                           edgeOffset: 10,
                           child: ListView(
                             children: [
-                              PodVideoPlayer(
-                                controller: _controller,
-                                matchVideoAspectRatioToFrame: true,
-                                matchFrameAspectRatioToVideo: true,
-                                videoThumbnail: DecorationImage(
-                                  image: CachedNetworkImageProvider(
-                                    provider.trainingFaultParams.thumbnail ??
-                                        "${ConstantValue.baseUrl}/image/image.png",
-                                  ),
-                                ),
+                              AspectRatio(
+                                aspectRatio: 16 / 9,
+                                child: !controller.isInitialised
+                                    ? Container(
+                                        color: Colors.black,
+                                        child: const Center(
+                                          child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      )
+                                    : PodVideoPlayer(
+                                        controller: controller,
+                                        matchVideoAspectRatioToFrame: true,
+                                        matchFrameAspectRatioToVideo: true,
+                                        videoThumbnail: DecorationImage(
+                                          image: CachedNetworkImageProvider(
+                                            provider.trainingFaultParams
+                                                    .thumbnail ??
+                                                "${ConstantValue.baseUrl}/image/image.png",
+                                          ),
+                                        ),
+                                      ),
                               ),
                               const SizedBox(
                                 height: 24,
@@ -253,12 +265,12 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   _trainingFaultWidget(TrainingFaultModel fault) {
     return GestureDetector(
       onTap: () async {
-        bool isInitialised = _controller.isInitialised;
+        bool isInitialised = controller.isInitialised;
         if (isInitialised) {
-          _controller.pause();
+          controller.pause();
         }
         pushScreenWithNavBar(
-          _scaffoldKey.currentContext!,
+          context,
           TrainingFaultDetailsScreen(
             fault: fault,
           ),
