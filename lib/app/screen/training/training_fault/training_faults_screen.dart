@@ -44,10 +44,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   @override
   void dispose() {
-    if (controller.isInitialised) {
-      controller.pause();
-      controller.dispose();
-    }
+    controller.pause();
+    controller.dispose();
+
     super.dispose();
   }
 
@@ -147,16 +146,29 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                           edgeOffset: 10,
                           child: ListView(
                             children: [
-                              PodVideoPlayer(
-                                controller: controller,
-                                matchVideoAspectRatioToFrame: true,
-                                matchFrameAspectRatioToVideo: true,
-                                videoThumbnail: DecorationImage(
-                                  image: CachedNetworkImageProvider(
-                                    provider.trainingFaultParams.thumbnail ??
-                                        "${ConstantValue.baseUrl}/image/image.png",
-                                  ),
-                                ),
+                              AspectRatio(
+                                aspectRatio: 16 / 9,
+                                child: !controller.isInitialised
+                                    ? Container(
+                                        color: Colors.black,
+                                        child: const Center(
+                                          child: CircularProgressIndicator(
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                      )
+                                    : PodVideoPlayer(
+                                        controller: controller,
+                                        matchVideoAspectRatioToFrame: true,
+                                        matchFrameAspectRatioToVideo: true,
+                                        videoThumbnail: DecorationImage(
+                                          image: CachedNetworkImageProvider(
+                                            provider.trainingFaultParams
+                                                    .thumbnail ??
+                                                "${ConstantValue.baseUrl}/image/image.png",
+                                          ),
+                                        ),
+                                      ),
                               ),
                               const SizedBox(
                                 height: 24,
@@ -258,7 +270,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
           controller.pause();
         }
         pushScreenWithNavBar(
-          _scaffoldKey.currentContext!,
+          context,
           TrainingFaultDetailsScreen(
             fault: fault,
           ),
