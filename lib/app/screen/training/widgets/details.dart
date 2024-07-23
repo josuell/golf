@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -8,33 +9,19 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class Details extends StatelessWidget {
-  final String videoUrl;
-  final String thumbnail;
-  final String uuid;
+  final VideoModel video;
   final String subTitle;
-  final int solutionsLength;
   final String solutionTitle;
-  final String solutionVideoUrl;
-  final String solutionThumbnailUrl;
   final String solutionUuid;
-  final int solutionDescriptionLength;
   final List<String> solutionDescription;
-  final void Function()? onThumbnailClicked;
 
   const Details({
     super.key,
-    required this.videoUrl,
-    required this.thumbnail,
-    required this.uuid,
+    required this.video,
     required this.subTitle,
-    required this.solutionsLength,
     required this.solutionTitle,
-    required this.solutionVideoUrl,
-    required this.solutionThumbnailUrl,
     required this.solutionUuid,
-    required this.solutionDescriptionLength,
     required this.solutionDescription,
-    this.onThumbnailClicked,
   });
 
   @override
@@ -52,11 +39,8 @@ class Details extends StatelessWidget {
               context: context,
               word: word,
               textTheme: textTheme,
-              videoUrl: solutionVideoUrl,
-              thumbnail: solutionThumbnailUrl,
-              uuid: solutionUuid,
+              video: video,
               title: solutionTitle,
-              descriptionLength: solutionDescriptionLength,
               description: solutionDescription,
             ),
           )
@@ -68,13 +52,9 @@ class Details extends StatelessWidget {
   Widget correctionContainer({
     required AppLocalizations word,
     required TextTheme textTheme,
-    bool canPlay = true,
     required BuildContext context,
-    required String videoUrl,
-    required String thumbnail,
-    required String uuid,
+    required VideoModel video,
     required String title,
-    required int descriptionLength,
     required List<String> description,
   }) {
     return Container(
@@ -96,14 +76,10 @@ class Details extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
-                      defaultImageUrl: thumbnail,
+                      videoId:
+                          FormatStringUtils.parseVimeoUrlToID(video.videoUrl!),
+                      defaultImageUrl: video.thumbnail ?? "",
                       canDisplayToFullScreen: true,
-                      onThumbnailClicked: () {
-                        if (onThumbnailClicked != null) {
-                          onThumbnailClicked!();
-                        }
-                      },
                     ),
                   ),
                 ),
@@ -124,7 +100,7 @@ class Details extends StatelessWidget {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: List.generate(
-                        descriptionLength,
+                        description.length,
                         (index) => Text(
                           "·\t\t${description[index]}",
                           overflow: TextOverflow.clip,

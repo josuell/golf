@@ -26,9 +26,7 @@ class FreeCategoryModel {
       description: json["description"] ?? "",
       categoryType: CategoryType.free,
       videos: json["video"] != null
-          ? (json["video"] as List)
-              .map((e) => VideoModel.fromJson(json))
-              .toList()
+          ? (json["video"] as List).map((e) => VideoModel.fromJson(e)).toList()
           : [],
     );
   }

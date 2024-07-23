@@ -99,10 +99,11 @@ class _IssueScreenState extends State<IssueScreen> {
                             itemCount: widget.subThemeModel.issues?.length ?? 0,
                             gridDelegate:
                                 SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: spacing,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspecRatio),
+                              crossAxisCount: 2,
+                              crossAxisSpacing: spacing,
+                              mainAxisSpacing: spacing,
+                              childAspectRatio: aspecRatio,
+                            ),
                             shrinkWrap: true,
                             itemBuilder: (context, index) {
                               var issue = widget.subThemeModel.issues![index];
@@ -130,8 +131,8 @@ class _IssueScreenState extends State<IssueScreen> {
                                         child: Center(
                                           child: Text(
                                             issue.title,
-                                            style: textTheme.titleSmall!
-                                                .copyWith(
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
                                               fontWeight: FontWeight.bold,
                                               color: Colors.white,
                                             ),

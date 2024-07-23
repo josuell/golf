@@ -24,10 +24,10 @@ class FaultService {
   }
 
   Future<TrainingFaultDetailsModel> getTrainingFaultDetails(
-      {required int faultId}) async {
+      {required String faultUuid}) async {
     Response response = await _api
         .dio()
-        .then((value) => value.get(FaultEndpoint.details(faultId: faultId)))
+        .then((value) => value.get(FaultEndpoint.details(faultUuid: faultUuid)))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     return TrainingFaultDetailsModel.fromJson(response.data);
   }

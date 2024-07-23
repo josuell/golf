@@ -64,7 +64,7 @@ class TrainingFaultProvider with ChangeNotifier {
     try {
       changeLoading(true);
       trainingFaultDetails =
-          await _service.getTrainingFaultDetails(faultId: faultId.id!);
+          await _service.getTrainingFaultDetails(faultUuid: faultId.uuid!);
     } catch (error) {
       setErrorValue(hasError: true);
       throw Exception(error);

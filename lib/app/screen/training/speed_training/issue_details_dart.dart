@@ -10,7 +10,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
@@ -29,8 +29,7 @@ class IssueDetailsScreen extends StatefulWidget {
 }
 
 class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
-  PodPlayerController? _videoMainController;
-
+  PodPlayerController? _controller;
   @override
   void initState() {
     super.initState();
@@ -42,6 +41,15 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   Future<void> fetchIssueDetails({bool refetch = false}) async {
     await Provider.of<SpeedTrainingProvider>(context, listen: false)
         .getIssueDetails(issue: widget.issue);
+  }
+
+  @override
+  void dispose() {
+    if (_controller != null && _controller!.isInitialised) {
+      _controller!.pause();
+      _controller!.dispose();
+    }
+    super.dispose();
   }
 
   @override
@@ -66,101 +74,108 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                 primaryButtonAction: () {
                   fetchIssueDetails(refetch: true);
                 },
+                secondaryButtonAction: () {
+                  if (widget.issue.details == null) {
+                    Navigator.of(context).pop();
+                  }
+                },
               ),
             );
           }
         },
       );
-      return LoaderWrapper(
-        isLoading: provider.isLoading,
-        child: Scaffold(
-          body: SafeArea(
-            child: Column(
-              children: [
-                CustomAppBar(title: widget.issue.title),
-                const SizedBox(
-                  height: 24,
-                ),
-                Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      fetchIssueDetails(refetch: true);
-                    },
-                    color: Colors.white,
-                    backgroundColor: ColorsPallete.green60,
-                    displacement: 0,
-                    edgeOffset: 10,
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          VideoDetailsPreview(
-                            videoId: FormatStringUtils.parseVimeoUrlToID(
-                                widget.issue.details?.videoUrl ?? ""),
-                            defaultImageUrl:
-                                widget.issue.details?.thumbnail ?? "",
-                            canDisplayToFullScreen: false,
-                            autoPlay: true,
-                            videoController: (controller) {
-                              _videoMainController = controller;
-                            },
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Text(
-                                  widget.issue.details?.subTitle ?? "",
-                                  style: textTheme.displayLarge!.copyWith(
-                                      fontWeight: FontWeight.bold,
-                                      color: ColorsPallete.blue80),
-                                ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                Text(
-                                  "",
-                                  style: textTheme.displayMedium,
-                                ),
-                                const SizedBox(
-                                  height: 8,
-                                ),
-                                Builder(builder: (context) {
-                                  if ((widget.issue.details == null ||
-                                          widget.issue.details!.solutions
-                                              .isEmpty) &&
-                                      !provider.isLoading) {
-                                    return const NoDataBloc();
-                                  }
-                                  return Column(
-                                    children: List.generate(
-                                      widget.issue.details?.solutions.length ??
-                                          0,
-                                      (index) => Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        child: correctionContainer(
-                                          context: context,
-                                          word: word,
-                                          textTheme: textTheme,
-                                          solution: widget
-                                              .issue.details!.solutions[index],
-                                        ),
-                                      ),
+      return Scaffold(
+        body: SafeArea(
+          child: !provider.isLoading && widget.issue.details != null
+              ? Column(
+                  children: [
+                    CustomAppBar(title: widget.issue.title),
+                    const SizedBox(
+                      height: 24,
+                    ),
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          fetchIssueDetails(refetch: true);
+                        },
+                        color: Colors.white,
+                        backgroundColor: ColorsPallete.green60,
+                        displacement: 0,
+                        edgeOffset: 10,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              VideoDetailsPreview(
+                                videoId: FormatStringUtils.parseVimeoUrlToID(
+                                    widget.issue.details?.videoUrl ?? ""),
+                                defaultImageUrl:
+                                    widget.issue.details?.thumbnail ?? "",
+                                canDisplayToFullScreen: false,
+                                autoPlay: true,
+                                videoController: (controller) {
+                                  _controller = controller;
+                                },
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      widget.issue.details?.subTitle ?? "",
+                                      style: textTheme.displayLarge!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: ColorsPallete.blue80),
                                     ),
-                                  );
-                                })
-                              ],
-                            ),
-                          )
-                        ],
+                                    const SizedBox(
+                                      height: 5,
+                                    ),
+                                    Text(
+                                      "",
+                                      style: textTheme.displayMedium,
+                                    ),
+                                    const SizedBox(
+                                      height: 8,
+                                    ),
+                                    Builder(builder: (context) {
+                                      if ((widget.issue.details == null ||
+                                              widget.issue.details!.solutions
+                                                  .isEmpty) &&
+                                          !provider.isLoading) {
+                                        return const NoDataBloc();
+                                      }
+                                      return Column(
+                                        children: List.generate(
+                                          widget.issue.details?.solutions
+                                                  .length ??
+                                              0,
+                                          (index) => Container(
+                                            margin: const EdgeInsets.symmetric(
+                                                vertical: 8),
+                                            child: correctionContainer(
+                                              context: context,
+                                              word: word,
+                                              textTheme: textTheme,
+                                              solution: widget.issue.details!
+                                                  .solutions[index],
+                                            ),
+                                          ),
+                                        ),
+                                      );
+                                    })
+                                  ],
+                                ),
+                              )
+                            ],
+                          ),
+                        ),
                       ),
                     ),
-                  ),
+                  ],
+                )
+              : const Center(
+                  child: Loader(),
                 ),
-              ],
-            ),
-          ),
         ),
       );
     });
@@ -190,15 +205,11 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
                       videoId: FormatStringUtils.parseVimeoUrlToID(
-                        solution.videoUrl,
+                        solution.video.videoUrl!,
                       ),
-                      defaultImageUrl: solution.thumbnail,
+                      video: solution.video,
+                      defaultImageUrl: solution.video.thumbnail!,
                       canDisplayToFullScreen: true,
-                      onThumbnailClicked: () {
-                        if (_videoMainController!.isInitialised) {
-                          _videoMainController!.pause();
-                        }
-                      },
                     ),
                   ),
                 ),

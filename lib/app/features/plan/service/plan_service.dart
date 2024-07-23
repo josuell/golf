@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_day_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
@@ -174,12 +175,28 @@ class PlanService {
               .get(PlanEndpoint.listStepPlan(uuid: uuid, category: category)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       if (response.statusCode == 200) {
-        List<dynamic> data = response.data;
+        var data = response.data as List;
         List<StepPlanModel> stepPlanList =
             data.map((value) => StepPlanModel.fromJson(value)).toList();
         return stepPlanList;
       } else {
         throw Exception('Failed to load getStepPlanList');
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<Response> createPlan(PlanCreatedModel plan) async {
+    try {
+      Response response = await _api
+          .dio()
+          .then((value) => value.post(PlanEndpoint.createPlan(plan: plan)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      if (response.statusCode == 200) {
+        return response.data;
+      } else {
+        throw Exception('Failed to create plan');
       }
     } catch (e) {
       throw Exception(e);

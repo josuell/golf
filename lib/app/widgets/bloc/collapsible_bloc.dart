@@ -27,8 +27,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
   late Animation<double> expandAnimation;
   late AnimationController expandController;
 
-  bool _isVisible = false;
-  int _currIndex = 0;
+  bool _isVisible = true;
+  int _currIndex = 1;
 
   @override
   void initState() {
@@ -48,6 +48,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
       parent: expandController,
       curve: Curves.fastOutSlowIn,
     );
+
+    expandController.value = 1.0;
   }
 
   void _runExpandCheck() {

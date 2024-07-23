@@ -81,7 +81,7 @@ class AuthProvider with ChangeNotifier {
       isConnected = true;
       onLoading(false);
     } on DioException catch (error) {
-      if (error.response?.data["code"] == 401) {
+      if (error.response?.statusCode == 401) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.badCredentialMessage;
       } else {

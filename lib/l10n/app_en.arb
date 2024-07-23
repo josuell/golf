@@ -790,13 +790,13 @@
     "@formation": {
         "description": "Formation"
     },
-    "paymentErrorOnInit" : "Une erreur c'est produite lors de l'initialization du payments",
+    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du payments",
     "@paymentErrorOnInit": {
-        "description": "Une erreur c'est produite lors de l'initialization du payments"
+        "description": "Une erreur s'est produite lors de l'initialization du payments"
     },
-    "paymentError" : "Une erreur c'est produite lors de la procédure de payment",
+    "paymentError" : "Une erreur s'est produite lors de la procédure de payment",
     "@paymentError": {
-        "description": "Une erreur c'est produite lors de la procédure de payment"
+        "description": "Une erreur s'est produite lors de la procédure de payment"
     },
     "paymentSucces" : "Votre payment est effectué avec succès",
     "@paymentSucces": {
@@ -840,14 +840,10 @@
             }
         }
     },
-    "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
-    "@formationPayFor": {
+    "payFormationFor":"Prix de la formation : {price}",
+    "@payFormationFor": {
         "description": "Paiement",
         "placeholders" : {
-            "interval" : {
-                "type" : "int",
-                "example" : "1"
-            },
             "price" : {
                 "type" : "String",
                 "example" : "Bonjour"
@@ -858,9 +854,9 @@
     "@noData":{
         "description":"Aucune donnée disponible pour le moment"
     },
-    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
+    "errorOnActivateProgram":"Une erreur s'est produite lors de l'activation du programme",
     "@errorOnActivateProgram":{
-        "description":"Une erreur c'est produite lors de l'activation du programme"
+        "description":"Une erreur s'est produite lors de l'activation du programme"
     },
     "noDescription":"Aucune description",
     "@noDescription":{
@@ -967,6 +963,14 @@
     "noGoal":"Pas d'objectif",
     "@noGoal": {
         "description": "Pas d'objectif"
+    },
+    "wrongPromoCode":"Code éronné",
+    "@wrongPromoCode": {
+        "description": "Code éronné"
+    },
+    "correctCodePromo":"Code valide",
+    "@correctCodePromo": {
+        "description": "Code valide"
     },
     "deletePlansConfirmation":"Vous souhaitez supprimer vos plans d'entraînement ?",
     "@deletePlansConfirmation":{

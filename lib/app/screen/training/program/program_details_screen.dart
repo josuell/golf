@@ -41,7 +41,9 @@ class ProgramDetailsScreen extends StatefulWidget {
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
-  late PodPlayerController _controller;
+  PodPlayerController? _controller;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+
   @override
   void initState() {
     super.initState();
@@ -60,8 +62,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void dispose() {
-    if (_controller.isInitialised) {
-      _controller.dispose();
+    if (_controller != null && _controller!.isInitialised) {
+      _controller!.pause();
+      _controller!.dispose();
     }
     super.dispose();
   }
@@ -91,9 +94,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
               },
               secondaryButtonAction: () {
                 if (programProvider.subProgramDetails == null) {
-                  Future.delayed(const Duration(milliseconds: 700), () {
-                    Navigator.of(context).pop();
-                  });
+                  Navigator.of(context).pop();
                 }
               },
             ),
@@ -101,6 +102,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         }
       });
       return Scaffold(
+        key: _scaffoldKey,
         body: SafeArea(
           child: ((!programProvider.isLoading) &&
                   (programProvider.subProgramDetails != null))
@@ -148,9 +150,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .subProgramDetails!.video,
                                             videoController: (controller) {
                                               _controller = controller;
-                                              if (isPushed) {
-                                                _controller.pause();
-                                              }
                                             },
                                           ),
                                           Positioned(
@@ -346,75 +345,84 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 fontSize: 20,
                                               ),
                                             ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             ExpandedTextsBloc(
-                                                addDivider: false,
-                                                leading: Text(
-                                                  word.goal,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              addDivider: false,
+                                              leading: Text(
+                                                word.goal,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                                ending: Text(
-                                                  programProvider
-                                                          .subProgramDetails
-                                                          ?.objectif ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 14,
-                                                  ),
-                                                )),
+                                              ),
+                                              ending: Text(
+                                                programProvider
+                                                        .subProgramDetails
+                                                        ?.objectif ??
+                                                    "",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey10,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             ExpandedTextsBloc(
-                                                addDivider: false,
-                                                leading: Text(
-                                                  word.level,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              addDivider: false,
+                                              leading: Text(
+                                                word.level,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                                ending: Text(
-                                                  programProvider
-                                                          .subProgramDetails
-                                                          ?.playerLevel ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 14,
-                                                  ),
-                                                )),
+                                              ),
+                                              ending: Text(
+                                                programProvider
+                                                        .subProgramDetails
+                                                        ?.playerLevel ??
+                                                    "",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey10,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             ExpandedTextsBloc(
-                                                addDivider: false,
-                                                leading: Text(
-                                                  word.duration,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
+                                              addDivider: false,
+                                              leading: Text(
+                                                word.duration,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: Colors.white,
+                                                  fontWeight: FontWeight.bold,
                                                 ),
-                                                ending: Text(
-                                                  programProvider
-                                                          .subProgramDetails
-                                                          ?.duration ??
-                                                      "",
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey10,
-                                                    fontSize: 14,
-                                                  ),
-                                                )),
+                                              ),
+                                              ending: Text(
+                                                programProvider
+                                                        .subProgramDetails
+                                                        ?.duration ??
+                                                    "",
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.grey10,
+                                                  fontSize: 14,
+                                                ),
+                                              ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
                                             Text(
                                               word.needs,
                                               style: textTheme.displayMedium!
@@ -422,6 +430,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
                                               ),
+                                            ),
+                                            const SizedBox(
+                                              height: 10,
                                             ),
                                             Visibility(
                                               visible: programProvider
@@ -437,10 +448,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                       .needsAndMaterials!
                                                       .length,
                                                   (index) => Text(
-                                                    programProvider
-                                                            .subProgramDetails!
-                                                            .needsAndMaterials![
-                                                        index],
+                                                    "• ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
                                                     style: textTheme
                                                         .displayMedium!
                                                         .copyWith(
@@ -500,7 +508,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                   .imageUrl,
                                                             ),
                                                             Text(
-                                                              coach.fullname!,
+                                                              coach.firstname!,
                                                               style: textTheme
                                                                   .displayMedium!
                                                                   .copyWith(
@@ -543,11 +551,16 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               setState(() {
                                 isPushed = true;
                               });
+
+                              if (_controller != null &&
+                                  _controller!.isInitialised) {
+                                _controller!.pause();
+                              }
                               Provider.of<HelperProvider>(context,
                                       listen: false)
                                   .resetRedirection();
                               pushWithNavBar(
-                                context,
+                                _scaffoldKey.currentContext!,
                                 MaterialPageRoute(
                                   maintainState: false,
                                   builder: (_) {
@@ -573,12 +586,16 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   text: word.buyProgram,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
+                                    if (_controller != null &&
+                                        _controller!.isInitialised) {
+                                      _controller!.pause();
+                                    }
                                     Provider.of<HelperProvider>(
                                       context,
                                       listen: false,
                                     ).resetRedirection();
                                     pushWithNavBar(
-                                      context,
+                                      _scaffoldKey.currentContext!,
                                       MaterialPageRoute(
                                         builder: (_) {
                                           return PurchaseScreen(
@@ -587,8 +604,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 .subProgramDetails!.offer!,
                                             imageUrl: programProvider
                                                 .subProgramDetails!.imageUrl!,
-                                            programUuid: programProvider
-                                                .subProgramDetails!.uuid!,
+                                            subProgramDetails: programProvider
+                                                .subProgramDetails,
+                                            title: widget.subProgramTitle,
                                           );
                                         },
                                       ),

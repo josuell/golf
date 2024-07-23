@@ -1,6 +1,7 @@
 import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/widgets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:pod_player/pod_player.dart';
@@ -11,6 +12,7 @@ class DefaultPodPlayler extends StatefulWidget {
   final String? vimeoUrl;
   final void Function(int duration, int totalDuration)? durationChanged;
   final String defaultImageUrl;
+  final bool? autoPlay;
   final void Function(PodPlayerController controller)? controller;
   const DefaultPodPlayler({
     super.key,
@@ -19,6 +21,7 @@ class DefaultPodPlayler extends StatefulWidget {
     required this.defaultImageUrl,
     this.controller,
     this.vimeoUrl,
+    this.autoPlay = true,
   });
 
   @override
@@ -39,8 +42,8 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
         widget.videoId!,
         httpHeaders: headers,
       ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
+      podPlayerConfig: PodPlayerConfig(
+        autoPlay: widget.autoPlay!,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
@@ -59,17 +62,6 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
     // WidgetsBinding.instance.removeObserver(this);
   }
 
-  // @override
-  // void didChangeMetrics() {
-  //   super.didChangeMetrics();
-  //   final orientation = MediaQuery.of(context).orientation;
-  //   if (orientation == Orientation.landscape) {
-  //     _controller.enableFullScreen();
-  //   } else {
-  //     _controller.disableFullScreen(context);
-  //   }
-  // }
-
   @override
   void dispose() {
     disposeController();
@@ -84,17 +76,6 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
       );
     }
     if (mounted) {
-      // if (_controller.isFullScreen) {
-      //   SystemChrome.setPreferredOrientations([
-      //     DeviceOrientation.landscapeLeft,
-      //     DeviceOrientation.landscapeRight,
-      //   ]);
-      // } else {
-      //   SystemChrome.setPreferredOrientations([
-      //     DeviceOrientation.portraitUp,
-      //     DeviceOrientation.portraitDown,
-      //   ]);
-      // }
       Provider.of<HelperProvider>(context, listen: false)
           .setBottomNavbarVisibility(
         _controller.isFullScreen,
@@ -104,19 +85,20 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      children: [
-        PodVideoPlayer(
-          controller: _controller,
-          matchVideoAspectRatioToFrame: false,
-          matchFrameAspectRatioToVideo: false,
-          alwaysShowProgressBar: false,
-          videoThumbnail: DecorationImage(
-            fit: BoxFit.cover,
-            image: CachedNetworkImageProvider(widget.defaultImageUrl),
-          ),
-        ),
-      ],
+    return PodVideoPlayer(
+      controller: _controller,
+      matchVideoAspectRatioToFrame: true,
+      matchFrameAspectRatioToVideo: true,
+      alwaysShowProgressBar: false,
+      videoThumbnail: widget.defaultImageUrl.isEmpty
+          ? const DecorationImage(
+              fit: BoxFit.cover,
+              image: AssetImage(AppImageAssets.golf),
+            )
+          : DecorationImage(
+              fit: BoxFit.cover,
+              image: CachedNetworkImageProvider(widget.defaultImageUrl),
+            ),
     );
   }
 }

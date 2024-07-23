@@ -23,7 +23,6 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
   late AnimationController expandController;
 
   bool _isVisible = true;
-  int _currIndex = 0;
 
   @override
   void initState() {
@@ -34,6 +33,7 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
   void prepareAnimations() {
     expandController = AnimationController(
       vsync: this,
+      animationBehavior: AnimationBehavior.preserve,
       duration: const Duration(
         milliseconds: 200,
       ),
@@ -42,7 +42,7 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
       parent: expandController,
       curve: Curves.fastOutSlowIn,
     );
-    expandController.forward();
+    expandController.value = 1.0;
   }
 
   void _runExpandCheck() {
@@ -88,7 +88,7 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
                         : Tween<double>(begin: 0, end: 1).animate(anim),
                     child: FadeTransition(opacity: anim, child: child),
                   ),
-                  child: _currIndex == 0
+                  child: !_isVisible
                       ? Icon(
                           FontAwesomeIcons.chevronUp,
                           key: const ValueKey('icon2'),
@@ -104,7 +104,6 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
                 ),
                 onPressed: () {
                   setState(() {
-                    _currIndex = _currIndex == 0 ? 1 : 0;
                     _isVisible = !_isVisible;
                     _runExpandCheck();
                   });
@@ -112,7 +111,7 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
               ),
             ),
             SizeTransition(
-              axisAlignment: 1.0,
+              axisAlignment: 5.0,
               sizeFactor: expandAnimation,
               child: widget.child,
             ),

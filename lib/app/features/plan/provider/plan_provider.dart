@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
@@ -160,6 +161,17 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       stepPlanList = await _planService.getStepPlanList(uuid, category);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> createPlan(PlanCreatedModel plan) async {
+    try {
+      changeLoading(true);
+      await _planService.createPlan(plan);
     } catch (e) {
       hasError = true;
     } finally {

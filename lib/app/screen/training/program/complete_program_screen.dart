@@ -26,7 +26,7 @@ import 'package:provider/provider.dart';
 
 class CompleteProgram extends StatefulWidget {
   final String subProgramTitle;
-  final SubProgramDetails subProgramDetails;
+  final SubProgramDetailsModel subProgramDetails;
   const CompleteProgram({
     super.key,
     required this.subProgramTitle,
@@ -42,7 +42,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
   void initState() {
     super.initState();
 
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
       fetchPlan(refetchOnNull: true);
     });
   }
@@ -312,8 +312,9 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 return PurchaseScreen(
                                   isOffer: false,
                                   offerModel: widget.subProgramDetails.offer!,
+                                  title: widget.subProgramTitle,
                                   imageUrl: widget.subProgramDetails.imageUrl,
-                                  programUuid: widget.subProgramDetails.uuid!,
+                                  subProgramDetails: widget.subProgramDetails,
                                 );
                               },
                             ),
