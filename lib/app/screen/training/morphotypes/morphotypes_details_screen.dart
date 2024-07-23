@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -68,6 +69,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
     );
 
     await controller.initialise().then((onValue) {
+      controller.play();
       setState(() {
         isInitialised = true;
       });
@@ -76,7 +78,6 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
 
   @override
   void dispose() {
-    controller.pause();
     controller.dispose();
     super.dispose();
   }
@@ -134,10 +135,23 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                 child: !isInitialised
                                     ? Container(
                                         color: Colors.black,
-                                        child: const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Colors.white,
-                                          ),
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Positioned.fill(
+                                              child: CustomCachedImage(
+                                                imageUrl: widget
+                                                        .trajectory
+                                                        .details
+                                                        ?.video
+                                                        ?.thumbnail ??
+                                                    "${ConstantValue.baseUrl}/image/image.png",
+                                              ),
+                                            ),
+                                            const CircularProgressIndicator(
+                                              color: Colors.white,
+                                            ),
+                                          ],
                                         ),
                                       )
                                     : PodVideoPlayer(

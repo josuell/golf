@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/training_fault
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/list_tile/correction_list_tile.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -56,6 +57,7 @@ class _TrainingFaultDetailsScreenState
       ),
     );
     await controller.initialise().then((onValue) {
+      controller.play();
       setState(() {
         isInitialised = true;
       });
@@ -64,9 +66,7 @@ class _TrainingFaultDetailsScreenState
 
   @override
   void dispose() {
-    controller.pause();
     controller.dispose();
-
     super.dispose();
   }
 
@@ -119,10 +119,21 @@ class _TrainingFaultDetailsScreenState
                                 child: !isInitialised
                                     ? Container(
                                         color: Colors.black,
-                                        child: const Center(
-                                          child: CircularProgressIndicator(
-                                            color: Colors.white,
-                                          ),
+                                        child: Stack(
+                                          alignment: Alignment.center,
+                                          children: [
+                                            Positioned.fill(
+                                              child: CustomCachedImage(
+                                                imageUrl: provider
+                                                        .trainingFaultDetails
+                                                        .thumbnail ??
+                                                    "${ConstantValue.baseUrl}/image/image.png",
+                                              ),
+                                            ),
+                                            const CircularProgressIndicator(
+                                              color: Colors.white,
+                                            ),
+                                          ],
                                         ),
                                       )
                                     : PodVideoPlayer(

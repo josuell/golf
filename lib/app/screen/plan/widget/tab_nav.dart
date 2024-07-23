@@ -1,21 +1,30 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
 enum PlanType { practice, parcours, physique, autre }
 
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
   bool isAddingPlan;
+  final void Function() onDeletePlan;
+  
   TabNav(
-      {super.key, required this.tabBarViewContent, this.isAddingPlan = true});
+      {super.key,
+      required this.tabBarViewContent,
+      this.isAddingPlan = true,
+      required this.onDeletePlan});
 
   @override
   State<TabNav> createState() => _TabNavState();
 }
 
 class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
+  String navigationType = "";
   late TabController tabController;
   PlanType? selectedTypePlan = PlanType.practice;
   int index = 0;
@@ -47,6 +56,23 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
     setState(() {
       selectedTypePlan = PlanType.values[tabController.index];
     });
+    navigationHandler();
+  }
+
+  void navigationHandler() {
+    switch (selectedTypePlan) {
+      case PlanType.practice:
+        navigationType = "PRACTICE";
+        break;
+      //implement rest cases
+      // case PlanType.parcours:
+      //   navigationType = "PARCOURS";
+      //   break;
+      default:
+        navigationType = "PRACTICE";
+    }
+    var provider = Provider.of<PlanProvider>(context, listen: false);
+    provider.updateSelectedNavigation(navigationType);
   }
 
   @override
@@ -260,7 +286,42 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                   children: widget.tabBarViewContent.map((widget) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: SingleChildScrollView(child: widget),
+                      child: SingleChildScrollView(
+                          child: Column(
+                        children: [
+                          widget,
+                          const SizedBox(
+                            height: 16,
+                          ),
+                          CustomButton(
+                              backgroundColor: ColorsPallete.green60,
+                              borderColor: ColorsPallete.green60,
+                              text: Text(
+                                "VALIDER MON ENTRAINEMENT",
+                                style: textTheme.labelLarge!.copyWith(
+                                    color: ColorsPallete.white,
+                                    fontWeight: FontWeight.w700),
+                              ),
+                              onPressed: () {
+                                // planProvider.createPlan();
+                              }),
+                          const SizedBox(
+                            height: 24,
+                          ),
+                          GestureDetector(
+                            onTap: () {},
+                            child: Text(
+                              "Supprimer le thème de travail",
+                              style: textTheme.bodyMedium!.copyWith(
+                                color: ColorsPallete.red70,
+                                fontWeight: FontWeight.w700,
+                                decoration: TextDecoration.underline,
+                                decorationColor: ColorsPallete.red70,
+                              ),
+                            ),
+                          ),
+                        ],
+                      )),
                     );
                   }).toList(),
                 ),

@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -41,13 +42,13 @@ class ProgramDetailsScreen extends StatefulWidget {
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
-  late final PodPlayerController controller;
+  late final PodPlayerController videoController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
 
   @override
   void initState() {
-    SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
       Provider.of<HelperProvider>(context, listen: false).resetRedirection(
         isRedirected: false,
       );
@@ -59,7 +60,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getSubProgramDetails(widget.subProgramUuid);
-    controller = PodPlayerController(
+    videoController = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
         FormatStringUtils.parseVimeoUrlToID(
           provider.subProgramDetails!.video!.videoUrl!,
@@ -69,12 +70,12 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         },
       ),
       podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
     );
-    await controller.initialise().then((value) {
+    await videoController.initialise().then((value) {
+      videoController.play();
       setState(() {
         isInitialised = true;
       });
@@ -83,9 +84,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   @override
   void dispose() {
-    controller.pause();
-    controller.dispose();
-
+    videoController.pause();
+    videoController.dispose();
     super.dispose();
   }
 
@@ -125,7 +125,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         key: _scaffoldKey,
         body: SafeArea(
           child: ((!programProvider.isLoading) &&
-                  (programProvider.subProgramDetails != null))
+                  (programProvider.subProgramDetails != null) &&
+                  isInitialised)
               ? Column(
                   children: [
                     Visibility(
@@ -157,9 +158,31 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         children: [
                                           AspectRatio(
                                             aspectRatio: 16 / 9,
-                                            child: isInitialised
-                                                ? PodVideoPlayer(
-                                                    controller: controller,
+                                            child: !isInitialised
+                                                ? Container(
+                                                    color: Colors.black,
+                                                    child: Stack(
+                                                      alignment:
+                                                          Alignment.center,
+                                                      children: [
+                                                        Positioned.fill(
+                                                          child:
+                                                              CustomCachedImage(
+                                                            imageUrl: programProvider
+                                                                    .subProgramDetails!
+                                                                    .video!
+                                                                    .thumbnail ??
+                                                                "${ConstantValue.baseUrl}/image/image.png",
+                                                          ),
+                                                        ),
+                                                        const CircularProgressIndicator(
+                                                          color: Colors.white,
+                                                        ),
+                                                      ],
+                                                    ),
+                                                  )
+                                                : PodVideoPlayer(
+                                                    controller: videoController,
                                                     matchVideoAspectRatioToFrame:
                                                         true,
                                                     matchFrameAspectRatioToVideo:
@@ -174,15 +197,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                 .video!
                                                                 .thumbnail ??
                                                             "${ConstantValue.baseUrl}/image/image.png",
-                                                      ),
-                                                    ),
-                                                  )
-                                                : Container(
-                                                    color: Colors.black,
-                                                    child: const Center(
-                                                      child:
-                                                          CircularProgressIndicator(
-                                                        color: Colors.white,
                                                       ),
                                                     ),
                                                   ),
@@ -583,17 +597,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           CustomTextButton(
                             text: word.viewFullProgram,
                             onPressed: () {
-                              setState(() {
-                                isPushed = true;
-                              });
+                              videoController.pause();
 
-                              if (isInitialised) {
-                                controller.pause();
-                                controller.dispose();
-                              }
-                              Provider.of<HelperProvider>(context,
-                                      listen: false)
-                                  .resetRedirection();
                               pushWithNavBar(
                                 context,
                                 MaterialPageRoute(
@@ -621,14 +626,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   text: word.buyProgram,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
-                                    if (isInitialised) {
-                                      controller.pause();
-                                      controller.dispose();
-                                    }
-                                    Provider.of<HelperProvider>(
-                                      context,
-                                      listen: false,
-                                    ).resetRedirection();
+                                    videoController.pause();
+
                                     pushWithNavBar(
                                       context,
                                       MaterialPageRoute(
