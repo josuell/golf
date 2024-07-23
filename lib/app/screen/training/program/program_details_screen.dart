@@ -477,7 +477,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                       .needsAndMaterials!
                                                       .length,
                                                   (index) => Text(
-                                                    "• ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
+                                                    "•\t\t ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
                                                     style: textTheme
                                                         .displayMedium!
                                                         .copyWith(

@@ -305,6 +305,10 @@
     "@trainingFault": {
         "description": "Training fautes"
     },
+    "searchFault": "Rechercher une faute",
+    "@searchFault": {
+        "description": "Rechercher une faute"
+    },
     "morphotypes": "Morphotypes",
     "@morphotypes": {
         "description": "Morphotypes"

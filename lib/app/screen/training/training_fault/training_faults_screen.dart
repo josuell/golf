@@ -101,8 +101,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                     provider.trainingFaultParams.videoUrl != null
                 ? Column(
                     children: [
-                      const CustomAppBar(
-                        title: "Training fautes",
+                      CustomAppBar(
+                        title: AppLocalizations.of(context)!.trainingFault,
                       ),
                       const SizedBox(
                         height: 16,
@@ -112,7 +112,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                           horizontal: 16,
                         ),
                         child: CustomTextField(
-                          hintText: "Recherche une faute",
+                          hintText: AppLocalizations.of(context)!.searchFault,
                           onChange: (value) {
                             if (value.isNotEmpty) {
                               // _searchFault(value);
