@@ -19,7 +19,5 @@ class PlanEndpoint {
     return "/api/plan/training/parameters/import/videos/under/sub-theme?uuid=$uuid&category=$category";
   }
 
-  static createPlan({required PlanCreatedModel plan}) {
-    return "/api/training/plan/create-plan";
-  }
+  static const createPlan = "/api/training/plan/create-plan";
 }

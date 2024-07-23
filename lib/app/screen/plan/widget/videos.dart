@@ -10,7 +10,7 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 class Videos extends StatefulWidget {
   final UnderSubThemeModel videoData;
   final void Function() onSelected;
-  
+
   const Videos({super.key, required this.videoData, required this.onSelected});
 
   @override

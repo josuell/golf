@@ -20,6 +20,17 @@ class PlanProvider with ChangeNotifier {
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
   List<StepPlanModel> stepPlanList = [];
   List<PlanDayWeekModel> plans = [];
+  List<PlanCreatedModel> createPlanData = [];
+  List<PlanCreatedModel> get getCreatePlanData => createPlanData;
+  List<PlanCreatedModel> listPlan = [];
+
+  //plan
+  late DateTime selectedDate;
+  int selectedDuration = 1;
+  String selectedNavigation = '';
+  String selectedSector = '';
+  String selectedTheme = '';
+  String selectedVideo = '';
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -28,6 +39,59 @@ class PlanProvider with ChangeNotifier {
 
   void resetError() {
     hasError = false;
+    notifyListeners();
+  }
+
+  void updateSelectedNavigation(String navigation) {
+    selectedNavigation = navigation;
+    notifyListeners();
+  }
+
+  void updateSelectedDate(DateTime date) {
+    selectedDate = date;
+    notifyListeners();
+  }
+
+  void updateSelectedDuration(int duration) {
+    selectedDuration = duration;
+    notifyListeners();
+  }
+
+  void updateSelectedSector(String sector) {
+    selectedSector = sector;
+    notifyListeners();
+  }
+
+  void updateSelectedTheme(String theme) {
+    selectedTheme = theme;
+    notifyListeners();
+  }
+
+  void updateSelectedVideo(String video) {
+    selectedVideo = video;
+    notifyListeners();
+  }
+
+  void savePlan() {
+    final plan = PlanCreatedModel(
+        date: selectedDate.toIso8601String(),
+        duration: selectedDuration,
+        navigation: selectedNavigation,
+        sector: selectedSector,
+        theme: selectedTheme,
+        video: selectedVideo);
+
+    addCreatePlanData(plan);
+    print("plan create: ${plan}");
+  }
+
+  void addCreatePlanData(PlanCreatedModel data) {
+    createPlanData.add(data);
+    notifyListeners();
+  }
+
+  void clearCreatedPlanData() {
+    createPlanData.clear();
     notifyListeners();
   }
 
@@ -119,14 +183,19 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> createPlan(PlanCreatedModel plan) async {
+  Future<void> createPlan() async {
     try {
       changeLoading(true);
-      await _planService.createPlan(plan);
+      savePlan();
+      await _planService.createPlan(createPlanData);
+
+      listPlan.addAll(createPlanData);
+
     } catch (e) {
       hasError = true;
     } finally {
       changeLoading(false);
+      clearCreatedPlanData();
     }
   }
 }
