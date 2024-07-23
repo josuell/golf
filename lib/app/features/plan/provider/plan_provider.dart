@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
@@ -20,6 +21,7 @@ class PlanProvider with ChangeNotifier {
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
   List<StepPlanModel> stepPlanList = [];
   List<PlanDayWeekModel> plans = [];
+  List<PlanDetailsModel> trainingOfTheDay = [];
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -38,6 +40,53 @@ class PlanProvider with ChangeNotifier {
       final result = await _planService.getWeekPlans(
           startDate: startDate, endDate: endDate);
       plans = result;
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getTrainingsOfTheDay({required String date}) async {
+    try {
+      changeLoading(true);
+      final result = await _planService.getTrainingOfTheDay(date: date);
+      trainingOfTheDay = result;
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> deletePlans({required List<PlanDetailsModel> plans}) async {
+    try {
+      changeLoading(true);
+      await _planService.deleteTrainingPlans(
+        plansUuid: plans.map((plan) => plan.uuid!).toList(),
+      );
+      for (final plan in plans) {
+        trainingOfTheDay.remove(plan);
+      }
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> deletePlansByWeekDay(
+      {required List<PlanDayWeekModel> plansDays}) async {
+    try {
+      changeLoading(true);
+      final plansToDelete =
+          plansDays.expand<PlanDetailsModel>((plan) => plan.allPlans).toList();
+      await _planService.deleteTrainingPlans(
+        plansUuid: plansToDelete.map((plan) => plan.uuid!).toList(),
+      );
+      for (final plan in plansDays) {
+        plans.remove(plan);
+      }
     } catch (e) {
       hasError = true;
     } finally {

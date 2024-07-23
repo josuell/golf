@@ -6,7 +6,8 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/default_pod_playler
 import 'package:provider/provider.dart';
 
 class VideoPreview extends StatefulWidget {
-  final String videoId;
+  final String? videoId;
+  final String? vimeoUrl;
   final String defaultImageUrl;
   final VideoModel? video;
   const VideoPreview({
@@ -14,6 +15,7 @@ class VideoPreview extends StatefulWidget {
     required this.videoId,
     required this.defaultImageUrl,
     this.video,
+    this.vimeoUrl,
   });
 
   @override
@@ -39,6 +41,7 @@ class _VideoPreviewState extends State<VideoPreview> {
           ),
           DefaultPodPlayler(
             videoId: widget.videoId,
+            vimeoUrl: widget.vimeoUrl,
             defaultImageUrl: widget.defaultImageUrl,
             durationChanged: (current, length) async {
               if (widget.video != null) {

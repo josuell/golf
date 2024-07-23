@@ -8,7 +8,8 @@ import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class DefaultPodPlayler extends StatefulWidget {
-  final String videoId;
+  final String? videoId;
+  final String? vimeoUrl;
   final void Function(int duration, int totalDuration)? durationChanged;
   final String defaultImageUrl;
   final bool? autoPlay;
@@ -19,6 +20,7 @@ class DefaultPodPlayler extends StatefulWidget {
     this.durationChanged,
     required this.defaultImageUrl,
     this.controller,
+    this.vimeoUrl,
     this.autoPlay = true,
   });
 
@@ -37,7 +39,7 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
     };
     _controller = PodPlayerController(
       playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        widget.videoId,
+        widget.videoId!,
         httpHeaders: headers,
       ),
       podPlayerConfig: PodPlayerConfig(

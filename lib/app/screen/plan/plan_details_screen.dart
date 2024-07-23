@@ -1,17 +1,111 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:provider/provider.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 
 class PlanDetailsScreen extends StatefulWidget {
-  const PlanDetailsScreen({super.key});
+  final PlanDetailsModel plan;
+  const PlanDetailsScreen({
+    super.key,
+    required this.plan,
+  });
 
   @override
   State<PlanDetailsScreen> createState() => _PlanDetailsScreenState();
 }
 
-class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
+class _PlanDetailsScreenState extends State<PlanDetailsScreen>
+    with WidgetsBindingObserver {
+  String durationString = "00 : 00";
+  int duration = 0;
+  late Timer _timer;
+  bool isPaused = true;
+  late AuthProvider provider;
+
+  @override
+  void initState() {
+    super.initState();
+    WidgetsBinding.instance.addObserver(this);
+    provider = Provider.of<AuthProvider>(context, listen: false);
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      duration = await getLastTrackSaved();
+      setState(() {
+        durationString = FormatStringUtils.formatDuration(duration);
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    WidgetsBinding.instance.removeObserver(this);
+    saveLastTrack();
+    super.dispose();
+  }
+
+  @override
+  void didChangeAppLifecycleState(AppLifecycleState state) {
+    if (state == AppLifecycleState.detached ||
+        state == AppLifecycleState.hidden) {
+      saveLastTrack();
+    }
+  }
+
+  Future<int> getLastTrackSaved() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    final lastTrack = sharedPreferences.getInt(_lastTrakey);
+    if (lastTrack == null) {
+      return widget.plan.duration!;
+    }
+    return lastTrack;
+  }
+
+  Future<void> saveLastTrack() async {
+    final sharedPreferences = await SharedPreferences.getInstance();
+    await sharedPreferences.setInt(_lastTrakey, duration);
+  }
+
+  String get _lastTrakey {
+    return "track_${provider.connectedEmail}_${widget.plan.id}";
+  }
+
+  void startTimer() {
+    isPaused = false;
+    _timer = Timer.periodic(
+      const Duration(seconds: 1),
+      (timer) {
+        setState(
+          () {
+            durationString = FormatStringUtils.formatDuration(duration);
+            if (duration > 0) {
+              duration--;
+            } else {
+              _timer.cancel();
+            }
+          },
+        );
+      },
+    );
+  }
+
+  void pauseTimer() {
+    setState(() {
+      isPaused = true;
+    });
+    _timer.cancel();
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -25,101 +119,181 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
               height: 24,
             ),
             VideoDetailsPreview(
-              videoId: "",
+              videoId:
+                  FormatStringUtils.parseVimeoUrlToID(widget.plan.videoUrl!),
+              autoPlay: false,
               defaultImageUrl: "",
+              video: VideoModel(
+                uuid: widget.plan.videoUuid!,
+                thumbnail: widget.plan.videoThumbnail,
+                videoUrl: widget.plan.videoUrl,
+              ),
             ),
             Expanded(
-              child: Container(
-                color: ColorsPallete.blue80,
-                padding: const EdgeInsets.symmetric(
-                  horizontal: 17,
-                  vertical: 24,
-                ),
-                child: Column(
-                  crossAxisAlignment: CrossAxisAlignment.start,
-                  children: [
-                    Row(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                      children: [
-                        Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              word.theme,
-                              style: textTheme.displayMedium!.copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
-                            ),
-                            Text(
-                              "Putting - Test",
-                              style: textTheme.displaySmall!.copyWith(
-                                color: Colors.white,
-                              ),
-                            )
-                          ],
-                        ),
-                        RichText(
-                          text: TextSpan(
-                            text: "${word.time}: ",
-                            style: textTheme.displayMedium!.copyWith(
-                              color: Colors.white,
-                            ),
+              child: SingleChildScrollView(
+                child: Container(
+                  color: ColorsPallete.blue80,
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 17,
+                    vertical: 24,
+                  ),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    children: [
+                      Row(
+                        crossAxisAlignment: CrossAxisAlignment.start,
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              TextSpan(
-                                text: "30 min",
+                              Text(
+                                word.theme,
                                 style: textTheme.displayMedium!.copyWith(
                                   color: Colors.white,
                                   fontWeight: FontWeight.bold,
                                 ),
                               ),
+                              Text(
+                                "Putting - Test",
+                                style: textTheme.displaySmall!.copyWith(
+                                  color: Colors.white,
+                                ),
+                              )
                             ],
                           ),
+                          RichText(
+                            text: TextSpan(
+                              text: "${word.time}: ",
+                              style: textTheme.displayMedium!.copyWith(
+                                color: Colors.white,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: "30 min",
+                                  style: textTheme.displayMedium!.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                      const SizedBox(
+                        height: 30,
+                      ),
+                      Text(
+                        word.drill.toUpperCase(),
+                        style: textTheme.displayMedium!.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
                         ),
-                      ],
-                    ),
-                    const SizedBox(
-                      height: 30,
-                    ),
-                    Text(
-                      word.drill.toUpperCase(),
-                      style: textTheme.displayMedium!.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
                       ),
-                    ),
-                    Text(
-                      "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
-                      style: textTheme.displayMedium!.copyWith(
-                        color: Colors.white,
+                      Text(
+                        "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
+                        style: textTheme.displayMedium!.copyWith(
+                          color: Colors.white,
+                        ),
                       ),
-                    ),
-                    const SizedBox(
-                      height: 24,
-                    ),
-                    Text(
-                      word.goal.toUpperCase(),
-                      style: textTheme.displayMedium!.copyWith(
-                        color: Colors.white,
-                        fontWeight: FontWeight.bold,
+                      const SizedBox(
+                        height: 24,
                       ),
-                    ),
-                    Text(
-                      "Jouer 30 balles avec des contacts optimisés. En fonction de votre niveau, débuter en 1/2 swing puis en plein swing",
-                      style: textTheme.displayMedium!.copyWith(
-                        color: Colors.white,
+                      Text(
+                        word.goal.toUpperCase(),
+                        style: textTheme.displayMedium!.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
-                    ),
-                  ],
+                      Text(
+                        "Jouer 30 balles avec des contacts optimisés. En fonction de votre niveau, débuter en 1/2 swing puis en plein swing",
+                        style: textTheme.displayMedium!.copyWith(
+                          color: Colors.white,
+                        ),
+                      ),
+                    ],
+                  ),
                 ),
               ),
             ),
             Container(
               color: Colors.white,
-              height: 102,
-              child: Row(),
-            )
+              child: Column(
+                children: [
+                  const SizedBox(
+                    height: 24,
+                  ),
+                  Row(
+                    mainAxisAlignment: MainAxisAlignment.center,
+                    children: [
+                      SizedBox(
+                        width: 56,
+                        height: 56,
+                        child: IconButton(
+                          onPressed: () {
+                            if (isPaused) {
+                              startTimer();
+                            } else {
+                              pauseTimer();
+                            }
+                          },
+                          style: IconButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                                borderRadius: BorderRadius.circular(200)),
+                            side: const BorderSide(
+                              color: ColorsPallete.blue80,
+                              width: 3,
+                            ),
+                          ),
+                          icon: Icon(
+                            isPaused
+                                ? FontAwesomeIcons.play
+                                : FontAwesomeIcons.pause,
+                            size: 24,
+                            color: ColorsPallete.blue80,
+                          ),
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 18,
+                      ),
+                      Text(
+                        durationString,
+                        style: textTheme.titleMedium,
+                      )
+                    ],
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 16,
+                      vertical: 24,
+                    ),
+                    child: Row(
+                      children: [
+                        Expanded(
+                          child: CustomTextButton(
+                            text: word.successful,
+                            onPressed: () {},
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 4,
+                        ),
+                        Expanded(
+                          child: CustomTextButton(
+                            text: word.notSuccessful,
+                            backgroundColor: ColorsPallete.red70,
+                            onPressed: () {},
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
           ],
         ),
       ),

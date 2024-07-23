@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -10,11 +11,15 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class PlanBloc extends StatefulWidget {
   final bool? canBeSelected;
+  final PlanDetailsModel details;
+  final bool? selected;
   final void Function(bool selected)? onSelected;
   const PlanBloc({
     super.key,
     this.onSelected,
     this.canBeSelected = false,
+    required this.details,
+    this.selected = false,
   });
 
   @override
@@ -22,7 +27,14 @@ class PlanBloc extends StatefulWidget {
 }
 
 class _PlanBlocState extends State<PlanBloc> {
-  bool isSelected = false;
+  bool? isSelected;
+
+  @override
+  void initState() {
+    // TODO: implement initState
+    super.initState();
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -39,7 +51,7 @@ class _PlanBlocState extends State<PlanBloc> {
           Visibility(
             visible: widget.canBeSelected!,
             child: Checkbox(
-              value: isSelected,
+              value: isSelected ?? widget.selected ?? false,
               shape: RoundedRectangleBorder(
                 borderRadius: BorderRadius.circular(20),
               ),
@@ -57,10 +69,14 @@ class _PlanBlocState extends State<PlanBloc> {
               activeColor: ColorsPallete.green60,
               onChanged: (selected) {
                 setState(() {
-                  isSelected = !isSelected;
+                  if (isSelected == null) {
+                    isSelected = true;
+                  } else {
+                    isSelected = !isSelected!;
+                  }
                 });
                 if (widget.onSelected != null) {
-                  widget.onSelected!(isSelected);
+                  widget.onSelected!(isSelected!);
                 }
               },
             ),
@@ -76,7 +92,7 @@ class _PlanBlocState extends State<PlanBloc> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: CustomCachedImage(
-                    imageUrl: "",
+                    imageUrl: widget.details.videoThumbnail!,
                     defaultImageErrorPath: AppImageAssets.golf,
                   ),
                 );
@@ -95,25 +111,25 @@ class _PlanBlocState extends State<PlanBloc> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "${word.schedule}: 9h30",
+                      "${word.schedule}: ${widget.details.trainingHourly!}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
                     ),
                     Text(
-                      "${word.sector}: Drive",
+                      "${word.sector}: ${widget.details.sector!}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
                     ),
                     Text(
-                      "${word.theme}: Contact",
+                      "${word.theme}: ${widget.details.theme}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
                     ),
                     Text(
-                      "${word.time}: 45 min",
+                      "${word.time}: ${widget.details.durationString!}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
@@ -132,7 +148,9 @@ class _PlanBlocState extends State<PlanBloc> {
                     onPressed: () {
                       pushScreenWithNavBar(
                         context,
-                        const PlanDetailsScreen(),
+                        PlanDetailsScreen(
+                          plan: widget.details,
+                        ),
                       );
                     },
                   ),

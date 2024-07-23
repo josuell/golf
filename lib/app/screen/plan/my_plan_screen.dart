@@ -2,11 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -15,7 +20,15 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class MyPlanScreen extends StatefulWidget {
-  const MyPlanScreen({super.key});
+  final DateTime start;
+  final DateTime end;
+  final void Function()? onDeletePlans;
+  const MyPlanScreen({
+    super.key,
+    required this.start,
+    required this.end,
+    this.onDeletePlans,
+  });
 
   @override
   State<MyPlanScreen> createState() => _MyPlanScreenState();
@@ -23,19 +36,16 @@ class MyPlanScreen extends StatefulWidget {
 
 class _MyPlanScreenState extends State<MyPlanScreen> {
   bool canBeSelected = false;
+  Set<PlanDayWeekModel> plansToDelete = {};
 
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      final now = DateTime.now();
-      final afterWeek = now.add(
-        const Duration(days: 7),
-      );
       final format = DateFormat("yyyy-MM-dd");
       Provider.of<PlanProvider>(context, listen: false).getPlans(
-        startDate: format.format(now),
-        endDate: format.format(afterWeek),
+        startDate: format.format(widget.start),
+        endDate: format.format(widget.end),
       );
     });
   }
@@ -47,6 +57,23 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     final List<String> days = word.days.split(".");
     return Consumer<PlanProvider>(
       builder: (context, planProvider, _) {
+        SchedulerBinding.instance.addPostFrameCallback(
+          (_) {
+            if (planProvider.hasError) {
+              planProvider.resetError();
+              showDialog(
+                context: context,
+                builder: (_) => MessageDialog(
+                  text: word.taskUnresolved,
+                  dialogType: DialogType.error,
+                  primaryButtonText: word.ok,
+                  primaryButtonColor: ColorsPallete.green60,
+                  autoCloseOnPrimaryButtonClicked: true,
+                ),
+              );
+            }
+          },
+        );
         return LoaderWrapper(
           isLoading: planProvider.isLoading,
           child: Scaffold(
@@ -140,7 +167,9 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                   width: 16,
                                 ),
                                 IconButton(
-                                  onPressed: () {},
+                                  onPressed: () {
+                                    deletePlansDialog(word);
+                                  },
                                   icon: const Icon(
                                     FontAwesomeIcons.trashCan,
                                     color: Colors.white,
@@ -171,8 +200,27 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                   ),
                                   child: TrainingPlanBloc(
                                     canBeSelected: canBeSelected,
+                                    onSelected: (selected) {
+                                      if (selected) {
+                                        plansToDelete.add(plan);
+                                      } else {
+                                        plansToDelete.remove(plan);
+                                      }
+                                    },
                                     title: day,
-                                    content: const PlanBloc(),
+                                    content: DynamicTabNav(
+                                      backgroundColor: ColorsPallete.blue,
+                                      tabBarViewContent: [
+                                        planListWidget(
+                                            plan.practiceList, word.practice),
+                                        planListWidget(
+                                            plan.parcoursList, word.physical),
+                                        planListWidget(
+                                            plan.physicList, word.course),
+                                        planListWidget(
+                                            plan.othersList, word.others),
+                                      ],
+                                    ),
                                   ),
                                 );
                               },
@@ -185,6 +233,58 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                 ],
               ),
             ),
+          ),
+        );
+      },
+    );
+  }
+
+  TabbarViewContentModel planListWidget(
+    List<PlanDetailsModel> list,
+    String title,
+  ) {
+    return TabbarViewContentModel(
+      isVisible: list.isNotEmpty,
+      child: Column(
+        children: List.generate(
+          list.length,
+          (index) {
+            return Container(
+              margin: const EdgeInsets.only(bottom: 2),
+              child: PlanBloc(
+                details: list[index],
+              ),
+            );
+          },
+        ),
+      ),
+      title: title,
+    );
+  }
+
+  void deletePlansDialog(AppLocalizations word) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          child: MessageDialog(
+            text: word.deletePlansConfirmation,
+            dialogType: DialogType.info,
+            primaryButtonText: word.no,
+            secondaryButtonText: word.yes,
+            autoCloseOnSencondButtonClicked: true,
+            autoCloseOnPrimaryButtonClicked: true,
+            secondaryButtonAction: () async {
+              await Provider.of<PlanProvider>(context, listen: false)
+                  .deletePlansByWeekDay(
+                plansDays: plansToDelete.toList(),
+              );
+
+              if (widget.onDeletePlans != null) {
+                widget.onDeletePlans!();
+              }
+            },
           ),
         );
       },

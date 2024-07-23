@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:intl/intl.dart';
 
 class DateTimePicker extends StatefulWidget {
   final void Function(DateTime?) onDateTimeChanged;
@@ -25,7 +24,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
       firstDate: DateTime.now(),
       lastDate: DateTime(2101),
     );
-    
+
     if (picked != null) {
       setState(() {
         selectedDate = picked;

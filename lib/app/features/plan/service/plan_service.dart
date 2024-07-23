@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_day_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
@@ -99,6 +100,28 @@ class PlanService {
       );
     }).toList();
     return result;
+  }
+
+  Future<List<PlanDetailsModel>> getTrainingOfTheDay(
+      {required String date}) async {
+    Response response = await _api.dio().then(
+          (value) => value.get(
+            PlanEndpoint.dayPlan,
+            queryParameters: {"date": date},
+          ),
+        );
+    return (response.data as List)
+        .map((json) => PlanDetailsModel.fromJson(json))
+        .toList();
+  }
+
+  Future<void> deleteTrainingPlans({required List<String> plansUuid}) async {
+    await _api.dio().then(
+          (value) => value.post(
+            PlanEndpoint.deletePlans,
+            data: plansUuid.map((uuid) => {"uuid": uuid}).toList(),
+          ),
+        );
   }
 
   Future<List<VideoCategoryModel>> getListVideoCategory(
