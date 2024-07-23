@@ -18,6 +18,7 @@ class TabNav extends StatefulWidget {
 class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
   late TabController tabController;
   PlanType? selectedTypePlan = PlanType.practice;
+  int index = 0;
   // PlanType parcoursType = PlanType.parcours;
   // PlanType physiqueType = PlanType.physique;
   // PlanType autreType = PlanType.autre;
