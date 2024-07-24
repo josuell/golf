@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
@@ -123,24 +124,42 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
           Positioned.fill(
             child: AspectRatio(
               aspectRatio: 16 / 9,
-              child: PodVideoPlayer(
-                controller: controller,
-                matchVideoAspectRatioToFrame: true,
-                matchFrameAspectRatioToVideo: true,
-                alwaysShowProgressBar: false,
-                videoThumbnail: widget.defaultImageUrl!.isEmpty
-                    ? const DecorationImage(
-                        fit: BoxFit.cover,
-                        image: AssetImage(AppImageAssets.golf),
-                      )
-                    : DecorationImage(
-                        fit: BoxFit.cover,
-                        image: CachedNetworkImageProvider(
-                          widget.defaultImageUrl ??
-                              "${ConstantValue.baseUrl}/image/image.png",
+              child: !isInitialised
+                  ? Center(
+                      child: SizedBox(
+                        height: MediaQuery.of(context).size.height / 2,
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            CustomCachedImage(
+                              imageUrl: widget.defaultImageUrl ??
+                                  "${ConstantValue.baseUrl}/image/image.png",
+                            ),
+                            const CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          ],
                         ),
                       ),
-              ),
+                    )
+                  : PodVideoPlayer(
+                      controller: controller,
+                      matchVideoAspectRatioToFrame: true,
+                      matchFrameAspectRatioToVideo: true,
+                      alwaysShowProgressBar: false,
+                      videoThumbnail: widget.defaultImageUrl!.isEmpty
+                          ? const DecorationImage(
+                              fit: BoxFit.cover,
+                              image: AssetImage(AppImageAssets.golf),
+                            )
+                          : DecorationImage(
+                              fit: BoxFit.cover,
+                              image: CachedNetworkImageProvider(
+                                widget.defaultImageUrl ??
+                                    "${ConstantValue.baseUrl}/image/image.png",
+                              ),
+                            ),
+                    ),
             ),
           ),
         ],
