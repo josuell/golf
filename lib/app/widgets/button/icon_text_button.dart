@@ -51,9 +51,9 @@ class IconTextButton extends StatelessWidget {
     return SizedBox(
       height: height ?? 48,
       width: width ?? (isWidthExpanded == true ? double.maxFinite : null),
-      child: ElevatedButton(
+      child: TextButton(
           onPressed: () => onPressed(),
-          style: ElevatedButton.styleFrom(
+          style: TextButton.styleFrom(
             elevation: 0,
             backgroundColor: backgroundColor,
             padding: padding ?? const EdgeInsets.symmetric(horizontal: 16),

@@ -120,9 +120,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                         child: CustomTextField(
                           hintText: AppLocalizations.of(context)!.searchFault,
                           onChange: (value) {
-                            if (value.isNotEmpty) {
-                              // _searchFault(value);
-                            }
+                            Provider.of<TrainingFaultProvider>(context,
+                                    listen: false)
+                                .searchTrainingFault(value);
                           },
                           validator: (validator) => null,
                           prefixIcon: Container(
@@ -159,11 +159,15 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                         color: Colors.black,
                                         child: Center(
                                           child: Stack(
+                                            alignment: Alignment.center,
                                             children: [
-                                              CustomCachedImage(
-                                                imageUrl: provider
-                                                    .trainingFaultParams
-                                                    .thumbnail!,
+                                              Positioned.fill(
+                                                child: CustomCachedImage(
+                                                  imageUrl: provider
+                                                          .trainingFaultParams
+                                                          .thumbnail ??
+                                                      "${ConstantValue.baseUrl}/image/image.png",
+                                                ),
                                               ),
                                               const CircularProgressIndicator(
                                                 color: Colors.white,
@@ -207,16 +211,13 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                     ),
                                     ListView.builder(
                                       shrinkWrap: true,
-                                      itemCount: fromSearch != null
-                                          ? fromSearch!.length
-                                          : provider.trainingFaultParams
-                                              .sections?.length,
+                                      itemCount:
+                                          provider.trainingFromSearch.length,
                                       physics:
                                           const NeverScrollableScrollPhysics(),
                                       itemBuilder: (context, index) {
-                                        var section = (fromSearch ??
-                                            provider.trainingFaultParams
-                                                .sections!)[index];
+                                        var section =
+                                            provider.trainingFromSearch[index];
                                         return Container(
                                           margin: const EdgeInsets.symmetric(
                                             vertical: 8,

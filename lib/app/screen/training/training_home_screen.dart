@@ -255,7 +255,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         ),
                         Visibility(
                           visible: trainingFaultProvider
-                                  .trainingFaultParams.sections!.isNotEmpty ||
+                                  .trainingFaultParams.sections.isNotEmpty ||
                               trainingFaultProvider.isLoading,
                           child: TrainingLayout(
                             layoutIndex:

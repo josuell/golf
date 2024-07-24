@@ -52,17 +52,17 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
         ),
       );
 
-      controller.changeVideo(
-        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-          widget.videoId!,
-          httpHeaders: headers,
-        ),
-        playerConfig: const PodPlayerConfig(
-          autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
-        ),
-      );
+      // controller.changeVideo(
+      //   playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+      //     widget.videoId!,
+      //     httpHeaders: headers,
+      //   ),
+      //   playerConfig: const PodPlayerConfig(
+      //     autoPlay: true,
+      //     isLooping: true,
+      //     videoQualityPriority: [1080, 720, 480, 360],
+      //   ),
+      // );
 
       await controller.initialise().then((onValue) {
         controller.play();
@@ -127,7 +127,6 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
               child: !isInitialised
                   ? Center(
                       child: SizedBox(
-                        height: MediaQuery.of(context).size.height / 2,
                         child: Stack(
                           alignment: Alignment.center,
                           children: [

@@ -22,7 +22,7 @@ class IssueDetailsModel {
       subTitle: json["subTitle"] ?? "",
       description: json["description"] ?? "",
       videoUrl: json["videoUrl"] ?? "",
-      thumbnail: json["imageUrl"] ?? "",
+      thumbnail: json["thumbnail"] ?? "",
       solutions: (json["solutions"] as List)
           .map((e) => IssueSolution.fromJson(e))
           .toList(),

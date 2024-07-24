@@ -203,6 +203,8 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                 color: ColorsPallete.green60,
                                 size: 16,
                               ),
+                              isRounded: false,
+                              isWidthExpanded: false,
                               isUpperCase: false,
                               isExpanded: false,
                               textAlign: TextAlign.start,
@@ -221,6 +223,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                             backgroundColor: Colors.transparent,
                             foregroundColor: ColorsPallete.grey60,
                             iconHeight: 12,
+                            isRounded: false,
                             icon: SvgPicture.asset(
                               AppIconAssets.starIcon2,
                               fit: BoxFit.cover,

@@ -6,7 +6,7 @@ class TrainingFaultParamsModel {
   final String? videoUrl;
   final String? thumbnail;
   final String? description;
-  List<SectionTrainingFaultModel>? sections = [];
+  List<SectionTrainingFaultModel> sections = [];
 
   TrainingFaultParamsModel({
     this.id,
@@ -14,7 +14,7 @@ class TrainingFaultParamsModel {
     this.videoUrl,
     this.thumbnail,
     this.description,
-    this.sections,
+    required this.sections,
   });
 
   factory TrainingFaultParamsModel.fromJson(Map<String, dynamic> json) {
