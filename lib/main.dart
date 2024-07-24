@@ -43,6 +43,8 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
 }
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
 
@@ -137,7 +139,6 @@ class InsideGolfApp extends StatefulWidget {
 }
 
 class _InsideGolfAppState extends State<InsideGolfApp> {
-  final navigatorKey = GlobalKey<NavigatorState>();
   String word = "";
   String defaultLocale = "";
 

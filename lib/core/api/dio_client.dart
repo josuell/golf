@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
+import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/main.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class DioClient {
@@ -105,6 +108,10 @@ class DioClient {
     } catch (e) {
       _token = null;
       await deleteToken();
+      navigatorKey.currentState!.pushAndRemoveUntil(
+        MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+        (route) => false,
+      );
       throw Exception();
     }
   }
