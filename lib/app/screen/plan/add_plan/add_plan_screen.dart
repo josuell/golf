@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/plan_added_list.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_added_card.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/tab_nav.dart';
@@ -107,6 +108,13 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                               children: [
                                 const SizedBox(height: 24),
                                 TabNav(
+                                  onAddPlan: () {
+                                    planProvider.savePlan();
+                                    Navigator.of(context).pushReplacement(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                PlanAddedList()));
+                                  },
                                   onDeletePlan: () {},
                                   tabBarViewContent: [
                                     Column(
@@ -246,7 +254,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                   fontWeight: FontWeight.w700),
                             ),
                             onPressed: () {
-                              planProvider.createPlan();
+                              // planProvider.createPlan();
                             }),
                       ))
                 ],

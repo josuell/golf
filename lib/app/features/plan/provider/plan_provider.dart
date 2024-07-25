@@ -20,8 +20,8 @@ class PlanProvider with ChangeNotifier {
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
   List<StepPlanModel> stepPlanList = [];
   List<PlanDayWeekModel> plans = [];
-  List<PlanCreatedModel> createPlanData = [];
-  List<PlanCreatedModel> get getCreatePlanData => createPlanData;
+  List<PlanCreatedModel> createdPlanData = [];
+  List<PlanCreatedModel> get getCreatePlanData => createdPlanData;
   List<PlanCreatedModel> listPlan = [];
 
   //plan
@@ -69,7 +69,7 @@ class PlanProvider with ChangeNotifier {
 
   void updateSelectedVideo(String video) {
     selectedVideo = video;
-    notifyListeners();
+    // notifyListeners();
   }
 
   void savePlan() {
@@ -86,12 +86,12 @@ class PlanProvider with ChangeNotifier {
   }
 
   void addCreatePlanData(PlanCreatedModel data) {
-    createPlanData.add(data);
+    createdPlanData.add(data);
     notifyListeners();
   }
 
   void clearCreatedPlanData() {
-    createPlanData.clear();
+    createdPlanData.clear();
     notifyListeners();
   }
 
@@ -187,9 +187,9 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       savePlan();
-      await _planService.createPlan(createPlanData);
+      await _planService.createPlan(createdPlanData);
 
-      listPlan.addAll(createPlanData);
+      // listPlan.addAll(createPlanData);
 
     } catch (e) {
       hasError = true;

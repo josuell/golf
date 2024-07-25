@@ -11,13 +11,15 @@ enum PlanType { practice, parcours, physique, autre }
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
   bool isAddingPlan;
+  final void Function() onAddPlan;
   final void Function() onDeletePlan;
-  
+
   TabNav(
       {super.key,
       required this.tabBarViewContent,
       this.isAddingPlan = true,
-      required this.onDeletePlan});
+      required this.onDeletePlan,
+      required this.onAddPlan});
 
   @override
   State<TabNav> createState() => _TabNavState();
@@ -66,6 +68,10 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
     }
     var provider = Provider.of<PlanProvider>(context, listen: false);
     provider.updateSelectedNavigation(navigationType);
+  }
+
+  onAddHanlder() {
+    widget.onAddPlan();
   }
 
   @override
@@ -295,9 +301,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     color: ColorsPallete.white,
                                     fontWeight: FontWeight.w700),
                               ),
-                              onPressed: () {
-                                // planProvider.createPlan();
-                              }),
+                              onPressed: onAddHanlder),
                           const SizedBox(
                             height: 24,
                           ),
