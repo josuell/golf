@@ -10,6 +10,7 @@ import 'package:inside_golf_mobile/app/models/training/training_faults/section_t
 import 'package:inside_golf_mobile/app/screen/training/training_fault/training_fault_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/training_fault_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
@@ -29,7 +30,8 @@ class TrainingFaultsScreen extends StatefulWidget {
   State<TrainingFaultsScreen> createState() => _TrainingFaultsScreenState();
 }
 
-class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
+class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
+    with AutomaticKeepAliveClientMixin {
   List<SectionTrainingFaultModel>? fromSearch;
   late final PodPlayerController controller;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -78,6 +80,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   @override
   Widget build(BuildContext context) {
+    super.build(context);
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<TrainingFaultProvider>(
@@ -250,8 +253,24 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                                       Axis.horizontal,
                                                   itemBuilder:
                                                       (context, index) {
-                                                    return _trainingFaultWidget(
-                                                      section.faults[index],
+                                                    final fault =
+                                                        section.faults[index];
+                                                    return TrainingFaultWidget(
+                                                      fault: fault,
+                                                      onFaultPressed: () {
+                                                        bool isInitialised =
+                                                            controller
+                                                                .isInitialised;
+                                                        if (isInitialised) {
+                                                          controller.pause();
+                                                        }
+                                                        pushScreenWithNavBar(
+                                                          context,
+                                                          TrainingFaultDetailsScreen(
+                                                            fault: fault,
+                                                          ),
+                                                        );
+                                                      },
                                                     );
                                                   },
                                                 ),
@@ -279,49 +298,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
     );
   }
 
-  _trainingFaultWidget(TrainingFaultModel fault) {
-    return Container(
-      margin: const EdgeInsets.only(right: 16),
-      child: GestureDetector(
-        onTap: () async {
-          bool isInitialised = controller.isInitialised;
-          if (isInitialised) {
-            controller.pause();
-          }
-          pushScreenWithNavBar(
-            context,
-            TrainingFaultDetailsScreen(
-              fault: fault,
-            ),
-          );
-        },
-        child: Container(
-          margin: const EdgeInsets.symmetric(vertical: 8),
-          child: Column(
-            children: [
-              Expanded(
-                child: LayoutBuilder(builder: (context, constraints) {
-                  var height = constraints.maxHeight;
-                  return NetworkCircleAvatar(
-                    size: height,
-                    borderColor: Colors.transparent,
-                    imageUrl: fault.poster,
-                  );
-                }),
-              ),
-              const SizedBox(
-                height: 7,
-              ),
-              Text(
-                fault.title!,
-                style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                      fontSize: 14,
-                    ),
-              )
-            ],
-          ),
-        ),
-      ),
-    );
-  }
+  @override
+  // TODO: implement wantKeepAlive
+  bool get wantKeepAlive => true;
 }
