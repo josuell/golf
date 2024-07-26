@@ -162,7 +162,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                 ),
                               ),
                               Text(
-                                "Putting - Test",
+                                "${widget.plan.theme!}-${widget.plan.sector!}",
                                 style: textTheme.displaySmall!.copyWith(
                                   color: Colors.white,
                                 ),
@@ -177,7 +177,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                               ),
                               children: [
                                 TextSpan(
-                                  text: "30 min",
+                                  text: widget.plan.durationString!,
                                   style: textTheme.displayMedium!.copyWith(
                                     color: Colors.white,
                                     fontWeight: FontWeight.bold,
@@ -199,7 +199,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                         ),
                       ),
                       Text(
-                        "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
+                        widget.plan.,
                         style: textTheme.displayMedium!.copyWith(
                           color: Colors.white,
                         ),
