@@ -13,13 +13,16 @@ class TabNav extends StatefulWidget {
   bool isAddingPlan;
   final void Function() onAddPlan;
   final void Function() onDeletePlan;
+  final void Function() onSaveChanges; // Add this callback
 
-  TabNav(
-      {super.key,
-      required this.tabBarViewContent,
-      this.isAddingPlan = true,
-      required this.onDeletePlan,
-      required this.onAddPlan});
+  TabNav({
+    super.key,
+    required this.tabBarViewContent,
+    this.isAddingPlan = true,
+    required this.onDeletePlan,
+    required this.onAddPlan,
+    required this.onSaveChanges, // Add this parameter
+  });
 
   @override
   State<TabNav> createState() => _TabNavState();
@@ -29,22 +32,20 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
   String navigationType = "";
   late TabController tabController;
   PlanType? selectedTypePlan = PlanType.practice;
-  // PlanType parcoursType = PlanType.parcours;
-  // PlanType physiqueType = PlanType.physique;
-  // PlanType autreType = PlanType.autre;
 
   @override
   void initState() {
     tabController = TabController(length: 4, vsync: this);
     tabController.addListener(handleTab);
     super.initState();
+    navigationHandler();
   }
 
   @override
   void dispose() {
-    super.dispose();
     tabController.removeListener(handleTab);
     tabController.dispose();
+    super.dispose();
   }
 
   void handleTab() {
@@ -59,10 +60,15 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
       case PlanType.practice:
         navigationType = "PRACTICE";
         break;
-      //implement rest cases
-      // case PlanType.parcours:
-      //   navigationType = "PARCOURS";
-      //   break;
+      case PlanType.parcours:
+        navigationType = "PARCOURS";
+        break;
+      case PlanType.physique:
+        navigationType = "PHYSIQUE";
+        break;
+      case PlanType.autre:
+        navigationType = "AUTRE";
+        break;
       default:
         navigationType = "PRACTICE";
     }
@@ -70,8 +76,12 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
     provider.updateSelectedNavigation(navigationType);
   }
 
-  onAddHanlder() {
-    widget.onAddPlan();
+  void onAddHandler() {
+    if (widget.isAddingPlan) {
+      widget.onAddPlan();
+    } else {
+      widget.onSaveChanges();
+    }
   }
 
   @override
@@ -142,7 +152,6 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                                  print("value radio $selectedTypePlan");
                                 }),
                           )
                         ],
@@ -180,7 +189,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                                }),
+                               }),
                           )
                         ],
                       ),
@@ -217,8 +226,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                                  print("value radio $value");
-                                }),
+                               }),
                           )
                         ],
                       ),
@@ -256,8 +264,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                                  print("value radio $value");
-                                }),
+                               }),
                           )
                         ],
                       ),
@@ -274,7 +281,6 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
               borderRadius: BorderRadius.only(
                   bottomLeft: Radius.circular(10),
                   bottomRight: Radius.circular(10))),
-          // color: ColorsPallete.blue10,
           child: Column(
             children: [
               const SizedBox(height: 16),
@@ -282,31 +288,34 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                 height: MediaQuery.of(context).size.height / 2,
                 child: TabBarView(
                   controller: tabController,
-                  children: widget.tabBarViewContent.map((widget) {
+                  children: widget.tabBarViewContent.map((content) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
                       child: SingleChildScrollView(
                           child: Column(
                         children: [
-                          widget,
+                          content,
                           const SizedBox(
                             height: 16,
                           ),
                           CustomButton(
-                              backgroundColor: ColorsPallete.green60,
-                              borderColor: ColorsPallete.green60,
-                              text: Text(
-                                "VALIDER MON ENTRAINEMENT",
-                                style: textTheme.labelLarge!.copyWith(
-                                    color: ColorsPallete.white,
-                                    fontWeight: FontWeight.w700),
-                              ),
-                              onPressed: onAddHanlder),
+                            backgroundColor: ColorsPallete.green60,
+                            borderColor: ColorsPallete.green60,
+                            text: Text(
+                              widget.isAddingPlan
+                                  ? "VALIDER MON ENTRAINEMENT"
+                                  : "ENREGISTRER LES MODIFICATIONS",
+                              style: textTheme.labelLarge!.copyWith(
+                                  color: ColorsPallete.white,
+                                  fontWeight: FontWeight.w700),
+                            ),
+                            onPressed: onAddHandler,
+                          ),
                           const SizedBox(
                             height: 24,
                           ),
                           GestureDetector(
-                            onTap: () {},
+                            onTap: widget.onDeletePlan,
                             child: Text(
                               "Supprimer le thème de travail",
                               style: textTheme.bodyMedium!.copyWith(

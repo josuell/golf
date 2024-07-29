@@ -1,6 +1,6 @@
 class PlanCreatedModel {
   final String date;
-  final int duration;
+  final dynamic duration;
   final String navigation;
   final String sector;
   final String theme;

@@ -33,4 +33,19 @@ class FormatStringUtils {
     );
     return euroFormat.format(amount);
   }
+
+  static String formatDate(String dateTimeString) {
+    // Parse the date string to a DateTime object
+    DateTime dateTime = DateTime.parse(dateTimeString);
+
+    // Define the desired date formats
+    DateFormat dayFormat = DateFormat('EEEE');
+    DateFormat timeFormat =
+        DateFormat('HH\'h\' mm'); // Time in 24-hour format with 'h' separator
+
+    String day = dayFormat.format(dateTime);
+    String time = timeFormat.format(dateTime);
+
+    return '$day: $time';
+  }
 }

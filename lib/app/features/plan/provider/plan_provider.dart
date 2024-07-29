@@ -20,17 +20,23 @@ class PlanProvider with ChangeNotifier {
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
   List<StepPlanModel> stepPlanList = [];
   List<PlanDayWeekModel> plans = [];
-  List<PlanCreatedModel> createdPlanData = [];
-  List<PlanCreatedModel> get getCreatePlanData => createdPlanData;
+  List<PlanCreatedModel> preCreatedPlanData = [];
+
+  List<PlanCreatedModel> get getCreatePlanData => preCreatedPlanData;
   List<PlanCreatedModel> listPlan = [];
 
   //plan
   late DateTime selectedDate;
   int selectedDuration = 1;
+  String selectedDurationTitle = '';
   String selectedNavigation = '';
   String selectedSector = '';
+  String selectedSectorTitle = '';
   String selectedTheme = '';
+  String selectedThemeTitle = '';
   String selectedVideo = '';
+
+  int? editingPlanIndex;
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -52,18 +58,21 @@ class PlanProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void updateSelectedDuration(int duration) {
+  void updateSelectedDuration(int duration, String title) {
     selectedDuration = duration;
+    selectedDurationTitle = title;
     notifyListeners();
   }
 
-  void updateSelectedSector(String sector) {
-    selectedSector = sector;
+  void updateSelectedSector(String sectorUuid, String title) {
+    selectedSector = sectorUuid;
+    selectedSectorTitle = title;
     notifyListeners();
   }
 
-  void updateSelectedTheme(String theme) {
-    selectedTheme = theme;
+  void updateSelectedTheme(String themeUuid, String title) {
+    selectedTheme = themeUuid;
+    selectedThemeTitle = title;
     notifyListeners();
   }
 
@@ -72,26 +81,56 @@ class PlanProvider with ChangeNotifier {
     // notifyListeners();
   }
 
-  void savePlan() {
-    final plan = PlanCreatedModel(
-        date: selectedDate.toIso8601String(),
-        duration: selectedDuration,
-        navigation: selectedNavigation,
-        sector: selectedSector,
-        theme: selectedTheme,
-        video: selectedVideo);
-
-    addCreatePlanData(plan);
-    print("plan create: ${plan}");
-  }
-
-  void addCreatePlanData(PlanCreatedModel data) {
-    createdPlanData.add(data);
+  void deletePresavedPlan(int index) {
+    preCreatedPlanData.removeAt(index);
     notifyListeners();
   }
 
-  void clearCreatedPlanData() {
-    createdPlanData.clear();
+  void editingPresavedPlan(PlanCreatedModel updatedPlan) {
+    if (editingPlanIndex != null) {
+      preCreatedPlanData[editingPlanIndex!] = updatedPlan;
+      notifyListeners();
+    }
+  }
+
+  void setEditingPlan(int index) {
+    editingPlanIndex = index;
+    final plan = preCreatedPlanData[index];
+    
+    selectedDate = DateTime.parse(plan.date);
+    selectedDurationTitle = plan.duration;
+    selectedNavigation = plan.navigation;
+    selectedSectorTitle = plan.sector;
+    selectedThemeTitle = plan.theme;
+    selectedVideo = plan.video;
+    notifyListeners();
+  }
+
+  void savePlan() {
+    final plan = PlanCreatedModel(
+        date: selectedDate.toIso8601String(),
+        duration: selectedDurationTitle,
+        navigation: selectedNavigation,
+        sector: selectedSectorTitle,
+        theme: selectedThemeTitle,
+        video: selectedVideo);
+
+    if (editingPlanIndex != null) {
+      preCreatedPlanData[editingPlanIndex!] = plan;
+      editingPlanIndex = null;
+    } else {
+      addPreCreatePlanData(plan);
+    }
+    notifyListeners();
+  }
+
+  void addPreCreatePlanData(PlanCreatedModel data) {
+    preCreatedPlanData.add(data);
+    notifyListeners();
+  }
+
+  void clearPreCreatedPlanData() {
+    preCreatedPlanData.clear();
     notifyListeners();
   }
 
@@ -184,18 +223,24 @@ class PlanProvider with ChangeNotifier {
   }
 
   Future<void> createPlan() async {
+    final createdPlan = PlanCreatedModel(
+        date: selectedDate.toIso8601String(),
+        duration: selectedDuration,
+        navigation: selectedNavigation,
+        sector: selectedSector,
+        theme: selectedTheme,
+        video: selectedVideo);
+
+    listPlan.add(createdPlan);
+
     try {
       changeLoading(true);
-      savePlan();
-      await _planService.createPlan(createdPlanData);
-
-      // listPlan.addAll(createPlanData);
-
+      await _planService.createPlan(listPlan);
     } catch (e) {
       hasError = true;
     } finally {
       changeLoading(false);
-      clearCreatedPlanData();
+      // clearCreatedPlanData();
     }
   }
 }

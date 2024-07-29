@@ -17,7 +17,15 @@ import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 
 class AddPlanScreen extends StatefulWidget {
-  const AddPlanScreen({super.key});
+  final String navigationType;
+  final bool isEditing;
+  final int? editingIndex;
+
+  const AddPlanScreen(
+      {super.key,
+      this.navigationType = '',
+      this.isEditing = false,
+      this.editingIndex});
 
   @override
   State<AddPlanScreen> createState() => _AddPlanScreenState();
@@ -41,8 +49,14 @@ class _AddPlanScreenState extends State<AddPlanScreen>
   @override
   void initState() {
     super.initState();
+
+    final provider = Provider.of<PlanProvider>(context, listen: false);
     tabController = TabController(length: 3, vsync: this);
+
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      if (widget.isEditing) {
+        provider.setEditingPlan(widget.editingIndex!);
+      }
       getAddPlanHours();
       getSectornTheme();
       getMenuImportList();
@@ -74,10 +88,10 @@ class _AddPlanScreenState extends State<AddPlanScreen>
   }
 
   void handleDateChanged(DateTime? dateTime) {
+    var provider = Provider.of<PlanProvider>(context, listen: false);
     setState(() {
       selectedDate = dateTime;
     });
-    var provider = Provider.of<PlanProvider>(context, listen: false);
     provider.updateSelectedDate(selectedDate!);
   }
 
@@ -85,9 +99,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    var provider = Provider.of<PlanProvider>(context, listen: false);
 
-    print("list plan:  ${provider.listPlan}");
+    print("isediting? ${widget.isEditing}");
 
     return Consumer<PlanProvider>(
       builder: (context, planProvider, child) {
@@ -108,6 +121,14 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                               children: [
                                 const SizedBox(height: 24),
                                 TabNav(
+                                  isAddingPlan: !widget.isEditing,
+                                  onSaveChanges: () {
+                                    planProvider.savePlan();
+                                    Navigator.of(context).pushReplacement(
+                                        MaterialPageRoute(
+                                            builder: (context) =>
+                                                PlanAddedList()));
+                                  },
                                   onAddPlan: () {
                                     planProvider.savePlan();
                                     Navigator.of(context).pushReplacement(
@@ -129,10 +150,13 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                 labelText: "Temps",
                                                 direction: Axis.vertical,
                                                 onChange: (index, labelIndex) {
+                                                  print(
+                                                      'label temps: ${planHoursData[index]}');
                                                   index = index + 1;
                                                   planProvider
                                                       .updateSelectedDuration(
-                                                          index);
+                                                          index,
+                                                          planHoursData[index]);
                                                   print("index temps: $index");
                                                 },
                                               )
@@ -156,9 +180,13 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           planProvider
                                                               .sectornThemePlan[
                                                                   index]
-                                                              .uuid);
+                                                              .uuid,
+                                                          planProvider
+                                                              .sectornThemePlan[
+                                                                  index]
+                                                              .title);
                                                   print(
-                                                      "sector uuid: ${planProvider.sectornThemePlan[index].uuid}");
+                                                      "sector title: ${planProvider.sectornThemePlan[index].title}");
                                                 },
                                               )
                                             : Container(),
@@ -176,9 +204,12 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                       .updateSelectedTheme(
                                                           planProvider
                                                               .themes[index]
-                                                              .uuid);
+                                                              .uuid,
+                                                          planProvider
+                                                              .themes[index]
+                                                              .title);
                                                   print(
-                                                      "theme uuid: ${planProvider.themes[index].uuid}");
+                                                      "theme uuid: ${planProvider.themes[index].title}");
                                                 },
                                               )
                                             : Container(),
@@ -254,7 +285,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                   fontWeight: FontWeight.w700),
                             ),
                             onPressed: () {
-                              // planProvider.createPlan();
+                              planProvider.createPlan();
                             }),
                       ))
                 ],
