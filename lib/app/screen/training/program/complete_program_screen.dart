@@ -106,19 +106,20 @@ class _CompleteProgramState extends State<CompleteProgram> {
                             width: double.maxFinite,
                             height: 200,
                             child: Stack(
-                              fit: StackFit.expand,
                               children: [
-                                CustomCachedImage(
-                                  imageUrl: widget.subProgramDetails.imageUrl!,
-                                  onErrorWidget: Image.asset(
-                                    AppImageAssets.photo2,
-                                    fit: BoxFit.cover,
+                                Positioned.fill(
+                                  child: CustomCachedImage(
+                                    imageUrl:
+                                        widget.subProgramDetails.imageUrl!,
+                                    onErrorWidget: Image.asset(
+                                      AppImageAssets.photo2,
+                                      fit: BoxFit.cover,
+                                    ),
                                   ),
                                 ),
-                                Positioned.fill(
-                                    child: Center(
-                                  child: Container(
-                                    padding: const EdgeInsets.only(top: 30),
+                                Positioned(
+                                  top: 50,
+                                  child: SizedBox(
                                     width: MediaQuery.of(context).size.width,
                                     child: CustomAppBar(
                                       title: widget.subProgramTitle[0]
@@ -129,7 +130,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                       isWhite: true,
                                     ),
                                   ),
-                                ))
+                                )
                               ],
                             ),
                           ),
@@ -148,7 +149,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   height: 20,
                                 ),
                                 Container(
-                                  padding: const EdgeInsets.all(8),
+                                  padding: const EdgeInsets.all(16),
                                   decoration: BoxDecoration(
                                     borderRadius: BorderRadius.circular(16),
                                     color: ColorsPallete.blue,
@@ -159,11 +160,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                         crossAxisAlignment:
                                             CrossAxisAlignment.center,
                                         children: [
-                                          Container(
+                                          SizedBox(
                                             height: 60,
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16,
-                                            ),
                                             child: CoachContainer(
                                               coaches: widget
                                                   .subProgramDetails.coachs!,

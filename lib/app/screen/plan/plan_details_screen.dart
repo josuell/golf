@@ -199,7 +199,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                         ),
                       ),
                       Text(
-                        widget.plan.,
+                        "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
                         style: textTheme.displayMedium!.copyWith(
                           color: Colors.white,
                         ),

@@ -75,13 +75,16 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                   SizedBox(
                     height: 177,
                     child: Stack(
-                      fit: StackFit.expand,
                       children: [
-                        CustomCachedImage(
-                          imageUrl: widget.completeProgramNstep.imageUrl!,
-                        ),
                         Positioned.fill(
-                          child: Center(
+                          child: CustomCachedImage(
+                            imageUrl: widget.completeProgramNstep.imageUrl!,
+                          ),
+                        ),
+                        Positioned(
+                          top: 50,
+                          child: SizedBox(
+                            width: MediaQuery.of(context).size.width,
                             child: CustomAppBar(
                               title: widget.completeProgramNstep.name,
                               isWhite: true,
@@ -107,7 +110,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                           height: 20,
                         ),
                         Container(
-                          padding: const EdgeInsets.all(8),
+                          padding: const EdgeInsets.all(16),
                           decoration: BoxDecoration(
                               borderRadius: BorderRadius.circular(16),
                               color: ColorsPallete.blue),
@@ -115,11 +118,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             children: [
                               Row(
                                 children: [
-                                  Container(
+                                  SizedBox(
                                     height: 60,
-                                    padding: const EdgeInsets.symmetric(
-                                      horizontal: 16,
-                                    ),
                                     child: CoachContainer(
                                       coaches:
                                           widget.completeProgramNstep.coaches!,

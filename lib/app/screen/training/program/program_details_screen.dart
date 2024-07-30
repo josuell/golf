@@ -45,6 +45,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   late final PodPlayerController videoController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
+  int? maxLines = 6;
 
   @override
   void initState() {
@@ -89,7 +90,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     super.dispose();
   }
 
-  int? maxLines = 6;
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -123,429 +123,416 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       });
       return Scaffold(
         key: _scaffoldKey,
-        body: SafeArea(
-          child: ((!programProvider.isLoading) &&
-                  (programProvider.subProgramDetails != null) &&
-                  isInitialised)
-              ? Column(
-                  children: [
-                    Visibility(
-                      visible: programProvider.subProgramDetails != null,
-                      child: Expanded(
-                        child: RefreshIndicator(
-                          onRefresh: () async {
-                            fetchDetails(refetch: true);
-                          },
-                          color: Colors.white,
-                          backgroundColor: ColorsPallete.green60,
-                          displacement: 50,
-                          edgeOffset: 10,
-                          child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    Visibility(
-                                      visible: programProvider
-                                          .subProgramDetails!
-                                          .video!
-                                          .videoUrl!
-                                          .isNotEmpty,
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        // fit: StackFit.expand,
-                                        children: [
-                                          AspectRatio(
-                                            aspectRatio: 16 / 9,
-                                            child: !isInitialised
-                                                ? Container(
-                                                    color: Colors.black,
-                                                    child: Stack(
-                                                      alignment:
-                                                          Alignment.center,
-                                                      children: [
-                                                        Positioned.fill(
-                                                          child:
-                                                              CustomCachedImage(
-                                                            imageUrl: programProvider
-                                                                    .subProgramDetails!
-                                                                    .video!
-                                                                    .thumbnail ??
-                                                                "${ConstantValue.baseUrl}/image/image.png",
-                                                          ),
+        body: ((!programProvider.isLoading) &&
+                (programProvider.subProgramDetails != null) &&
+                isInitialised)
+            ? Column(
+                children: [
+                  Visibility(
+                    visible: programProvider.subProgramDetails != null,
+                    child: Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          fetchDetails(refetch: true);
+                        },
+                        color: Colors.white,
+                        backgroundColor: ColorsPallete.green60,
+                        displacement: 50,
+                        edgeOffset: 10,
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Visibility(
+                                    visible: programProvider.subProgramDetails!
+                                        .video!.videoUrl!.isNotEmpty,
+                                    child: Stack(
+                                      alignment: Alignment.center,
+                                      // fit: StackFit.expand,
+                                      children: [
+                                        AspectRatio(
+                                          aspectRatio: 16 / 9,
+                                          child: !isInitialised
+                                              ? Container(
+                                                  color: Colors.black,
+                                                  child: Stack(
+                                                    alignment: Alignment.center,
+                                                    children: [
+                                                      Positioned.fill(
+                                                        child:
+                                                            CustomCachedImage(
+                                                          imageUrl: programProvider
+                                                                  .subProgramDetails!
+                                                                  .video!
+                                                                  .thumbnail ??
+                                                              "${ConstantValue.baseUrl}/image/image.png",
                                                         ),
-                                                        const CircularProgressIndicator(
-                                                          color: Colors.white,
-                                                        ),
-                                                      ],
-                                                    ),
-                                                  )
-                                                : PodVideoPlayer(
-                                                    controller: videoController,
-                                                    matchVideoAspectRatioToFrame:
-                                                        true,
-                                                    matchFrameAspectRatioToVideo:
-                                                        true,
-                                                    videoThumbnail:
-                                                        DecorationImage(
-                                                      fit: BoxFit.cover,
-                                                      image:
-                                                          CachedNetworkImageProvider(
-                                                        programProvider
-                                                                .subProgramDetails!
-                                                                .video!
-                                                                .thumbnail ??
-                                                            "${ConstantValue.baseUrl}/image/image.png",
                                                       ),
+                                                      const CircularProgressIndicator(
+                                                        color: Colors.white,
+                                                      ),
+                                                    ],
+                                                  ),
+                                                )
+                                              : PodVideoPlayer(
+                                                  controller: videoController,
+                                                  matchVideoAspectRatioToFrame:
+                                                      true,
+                                                  matchFrameAspectRatioToVideo:
+                                                      true,
+                                                  videoThumbnail:
+                                                      DecorationImage(
+                                                    fit: BoxFit.cover,
+                                                    image:
+                                                        CachedNetworkImageProvider(
+                                                      programProvider
+                                                              .subProgramDetails!
+                                                              .video!
+                                                              .thumbnail ??
+                                                          "${ConstantValue.baseUrl}/image/image.png",
                                                     ),
                                                   ),
+                                                ),
+                                        ),
+                                        Positioned(
+                                          top: 50,
+                                          child: SizedBox(
+                                            width: MediaQuery.of(context)
+                                                .size
+                                                .width,
+                                            child: CustomAppBar(
+                                              isWhite: true,
+                                              title: widget.subProgramTitle[0]
+                                                      .toUpperCase() +
+                                                  widget.subProgramTitle
+                                                      .substring(1)
+                                                      .toLowerCase(),
+                                            ),
                                           ),
-                                          Positioned(
-                                            top: 0,
-                                            child: Container(
-                                              padding: const EdgeInsets.only(
-                                                  top: 30),
-                                              width: MediaQuery.of(context)
-                                                  .size
-                                                  .width,
-                                              child: CustomAppBar(
-                                                isWhite: true,
-                                                title: widget.subProgramTitle[0]
-                                                        .toUpperCase() +
-                                                    widget.subProgramTitle
-                                                        .substring(1)
-                                                        .toLowerCase(),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: programProvider.subProgramDetails!
+                                        .video!.videoUrl!.isEmpty,
+                                    child: CustomAppBar(
+                                      isWhite: false,
+                                      title: widget.subProgramTitle[0]
+                                              .toUpperCase() +
+                                          widget.subProgramTitle
+                                              .substring(1)
+                                              .toLowerCase(),
+                                    ),
+                                  ),
+                                ],
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        Expanded(
+                                          child: Text(
+                                            "${word.welcome2} ${widget.subProgramTitle}",
+                                            overflow: TextOverflow.clip,
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
+                                              fontSize: 24,
+                                              overflow: TextOverflow.clip,
+                                            ),
+                                          ),
+                                        ),
+                                        const SizedBox(
+                                          width: 20,
+                                        ),
+                                        Row(
+                                          mainAxisAlignment:
+                                              MainAxisAlignment.spaceBetween,
+                                          children: [
+                                            CustomColumnButton(
+                                              leading: SvgPicture.asset(
+                                                AppIconAssets.shareIcon,
+                                                height: 35,
+                                                width: 35,
+                                                fit: BoxFit.cover,
+                                              ),
+                                              text: Text(
+                                                word.share,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  color: ColorsPallete.blue80,
+                                                  fontSize: 10,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              onPressed: () {
+                                                String title =
+                                                    widget.subProgramTitle;
+                                                int id = widget.subProgramID;
+                                                String url =
+                                                    "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
+                                                Uri uri = Uri.parse(url);
+                                                Share.shareUri(uri);
+                                              },
+                                            ),
+                                          ],
+                                        )
+                                      ],
+                                    ),
+                                    const SizedBox(
+                                      height: 10,
+                                    ),
+                                    LayoutBuilder(
+                                        builder: (context, constaints) {
+                                      var text = programProvider
+                                          .subProgramDetails!.description!;
+                                      var textSpan = TextSpan(
+                                        text: text,
+                                        style: textTheme.displaySmall!.copyWith(
+                                          color: ColorsPallete.blue80,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      );
+                                      var textPainter = TextPainter(
+                                        text: textSpan,
+                                        textDirection: TextDirection.ltr,
+                                      );
+
+                                      textPainter.layout(
+                                        maxWidth: constaints.maxWidth,
+                                      );
+
+                                      var lineMetrics =
+                                          textPainter.computeLineMetrics();
+                                      int lineCount = lineMetrics.length;
+                                      return Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
+                                          Text(
+                                            text,
+                                            style: textTheme.displaySmall!
+                                                .copyWith(
+                                              color: ColorsPallete.blue80,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                            maxLines: maxLines,
+                                            overflow: TextOverflow.clip,
+                                          ),
+                                          const SizedBox(
+                                            height: 20,
+                                          ),
+                                          Visibility(
+                                            visible: lineCount > 6,
+                                            child: GestureDetector(
+                                              onTap: () {
+                                                if (maxLines == null) {
+                                                  setState(() {
+                                                    maxLines = 6;
+                                                  });
+                                                } else {
+                                                  setState(() {
+                                                    maxLines = null;
+                                                  });
+                                                }
+                                              },
+                                              child: Text(
+                                                maxLines == null
+                                                    ? word.seeLess
+                                                    : word.seeMore,
+                                                style: textTheme.displayMedium!
+                                                    .copyWith(
+                                                  decoration:
+                                                      TextDecoration.underline,
+                                                  fontWeight: FontWeight.bold,
+                                                ),
                                               ),
                                             ),
                                           ),
                                         ],
-                                      ),
+                                      );
+                                    }),
+                                    const SizedBox(
+                                      height: 15,
                                     ),
-                                    Visibility(
-                                      visible: programProvider
-                                          .subProgramDetails!
-                                          .video!
-                                          .videoUrl!
-                                          .isEmpty,
-                                      child: CustomAppBar(
-                                        isWhite: false,
-                                        title: widget.subProgramTitle[0]
-                                                .toUpperCase() +
-                                            widget.subProgramTitle
-                                                .substring(1)
-                                                .toLowerCase(),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.all(16),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
+                                    Container(
+                                      width: MediaQuery.of(context).size.width,
+                                      decoration: BoxDecoration(
+                                          color: ColorsPallete.blue80,
+                                          borderRadius:
+                                              BorderRadius.circular(16)),
+                                      padding: const EdgeInsets.all(20),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
                                         children: [
-                                          Expanded(
-                                            child: Text(
-                                              "${word.welcome2} ${widget.subProgramTitle}",
-                                              overflow: TextOverflow.clip,
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                fontSize: 24,
-                                                overflow: TextOverflow.clip,
-                                              ),
+                                          Text(
+                                            word.informations.toUpperCase(),
+                                            style:
+                                                textTheme.titleSmall!.copyWith(
+                                              color: Colors.white,
+                                              fontSize: 20,
                                             ),
                                           ),
                                           const SizedBox(
-                                            width: 20,
+                                            height: 16,
                                           ),
-                                          Row(
-                                            mainAxisAlignment:
-                                                MainAxisAlignment.spaceBetween,
-                                            children: [
-                                              CustomColumnButton(
-                                                leading: SvgPicture.asset(
-                                                  AppIconAssets.shareIcon,
-                                                  height: 35,
-                                                  width: 35,
-                                                  fit: BoxFit.cover,
-                                                ),
-                                                text: Text(
-                                                  word.share,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.blue80,
-                                                    fontSize: 10,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                                onPressed: () {
-                                                  String title =
-                                                      widget.subProgramTitle;
-                                                  int id = widget.subProgramID;
-                                                  String url =
-                                                      "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
-                                                  Uri uri = Uri.parse(url);
-                                                  Share.shareUri(uri);
-                                                },
-                                              ),
-                                            ],
-                                          )
-                                        ],
-                                      ),
-                                      const SizedBox(
-                                        height: 10,
-                                      ),
-                                      LayoutBuilder(
-                                          builder: (context, constaints) {
-                                        var text = programProvider
-                                            .subProgramDetails!.description!;
-                                        var textSpan = TextSpan(
-                                          text: text,
-                                          style:
-                                              textTheme.displaySmall!.copyWith(
-                                            color: ColorsPallete.blue80,
-                                            fontWeight: FontWeight.bold,
-                                          ),
-                                        );
-                                        var textPainter = TextPainter(
-                                          text: textSpan,
-                                          textDirection: TextDirection.ltr,
-                                        );
-
-                                        textPainter.layout(
-                                          maxWidth: constaints.maxWidth,
-                                        );
-
-                                        var lineMetrics =
-                                            textPainter.computeLineMetrics();
-                                        int lineCount = lineMetrics.length;
-                                        return Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              text,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                color: ColorsPallete.blue80,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                              maxLines: maxLines,
-                                              overflow: TextOverflow.clip,
-                                            ),
-                                            const SizedBox(
-                                              height: 20,
-                                            ),
-                                            Visibility(
-                                              visible: lineCount > 6,
-                                              child: GestureDetector(
-                                                onTap: () {
-                                                  if (maxLines == null) {
-                                                    setState(() {
-                                                      maxLines = 6;
-                                                    });
-                                                  } else {
-                                                    setState(() {
-                                                      maxLines = null;
-                                                    });
-                                                  }
-                                                },
-                                                child: Text(
-                                                  maxLines == null
-                                                      ? word.seeLess
-                                                      : word.seeMore,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    decoration: TextDecoration
-                                                        .underline,
-                                                    fontWeight: FontWeight.bold,
-                                                  ),
-                                                ),
-                                              ),
-                                            ),
-                                          ],
-                                        );
-                                      }),
-                                      const SizedBox(
-                                        height: 15,
-                                      ),
-                                      Container(
-                                        width:
-                                            MediaQuery.of(context).size.width,
-                                        decoration: BoxDecoration(
-                                            color: ColorsPallete.blue80,
-                                            borderRadius:
-                                                BorderRadius.circular(16)),
-                                        padding: const EdgeInsets.all(20),
-                                        child: Column(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
-                                          children: [
-                                            Text(
-                                              word.informations.toUpperCase(),
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                color: Colors.white,
-                                                fontSize: 20,
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              height: 16,
-                                            ),
-                                            ExpandedTextsBloc(
-                                              addDivider: false,
-                                              leading: Text(
-                                                word.goal,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              ending: Text(
-                                                programProvider
-                                                        .subProgramDetails
-                                                        ?.objectif ??
-                                                    "",
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: ColorsPallete.grey10,
-                                                  fontSize: 14,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              height: 16,
-                                            ),
-                                            ExpandedTextsBloc(
-                                              addDivider: false,
-                                              leading: Text(
-                                                word.level,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              ending: Text(
-                                                programProvider
-                                                        .subProgramDetails
-                                                        ?.playerLevel ??
-                                                    "",
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: ColorsPallete.grey10,
-                                                  fontSize: 14,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              height: 16,
-                                            ),
-                                            ExpandedTextsBloc(
-                                              addDivider: false,
-                                              leading: Text(
-                                                word.duration,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                              ending: Text(
-                                                programProvider
-                                                        .subProgramDetails
-                                                        ?.duration ??
-                                                    "",
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
-                                                  color: ColorsPallete.grey10,
-                                                  fontSize: 14,
-                                                ),
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              height: 16,
-                                            ),
-                                            Text(
-                                              word.needs,
+                                          ExpandedTextsBloc(
+                                            addDivider: false,
+                                            leading: Text(
+                                              word.goal,
                                               style: textTheme.displayMedium!
                                                   .copyWith(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
-                                            const SizedBox(
-                                              height: 10,
+                                            ending: Text(
+                                              programProvider.subProgramDetails
+                                                      ?.objectif ??
+                                                  "",
+                                              style: textTheme.displayMedium!
+                                                  .copyWith(
+                                                color: ColorsPallete.grey10,
+                                                fontSize: 14,
+                                              ),
                                             ),
-                                            Visibility(
-                                              visible: programProvider
-                                                      .subProgramDetails!
-                                                      .needsAndMaterials !=
-                                                  null,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: List.generate(
-                                                  programProvider
-                                                      .subProgramDetails!
-                                                      .needsAndMaterials!
-                                                      .length,
-                                                  (index) => Text(
-                                                    "•\t\t ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
-                                                    style: textTheme
-                                                        .displayMedium!
-                                                        .copyWith(
-                                                      color:
-                                                          ColorsPallete.grey10,
-                                                      fontSize: 12,
-                                                    ),
+                                          ),
+                                          const SizedBox(
+                                            height: 16,
+                                          ),
+                                          ExpandedTextsBloc(
+                                            addDivider: false,
+                                            leading: Text(
+                                              word.level,
+                                              style: textTheme.displayMedium!
+                                                  .copyWith(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            ending: Text(
+                                              programProvider.subProgramDetails
+                                                      ?.playerLevel ??
+                                                  "",
+                                              style: textTheme.displayMedium!
+                                                  .copyWith(
+                                                color: ColorsPallete.grey10,
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 16,
+                                          ),
+                                          ExpandedTextsBloc(
+                                            addDivider: false,
+                                            leading: Text(
+                                              word.duration,
+                                              style: textTheme.displayMedium!
+                                                  .copyWith(
+                                                color: Colors.white,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                            ending: Text(
+                                              programProvider.subProgramDetails
+                                                      ?.duration ??
+                                                  "",
+                                              style: textTheme.displayMedium!
+                                                  .copyWith(
+                                                color: ColorsPallete.grey10,
+                                                fontSize: 14,
+                                              ),
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 16,
+                                          ),
+                                          Text(
+                                            word.needs,
+                                            style: textTheme.displayMedium!
+                                                .copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 10,
+                                          ),
+                                          Visibility(
+                                            visible: programProvider
+                                                    .subProgramDetails!
+                                                    .needsAndMaterials !=
+                                                null,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: List.generate(
+                                                programProvider
+                                                    .subProgramDetails!
+                                                    .needsAndMaterials!
+                                                    .length,
+                                                (index) => Text(
+                                                  "•\t\t ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
+                                                  style: textTheme
+                                                      .displayMedium!
+                                                      .copyWith(
+                                                    color: ColorsPallete.grey10,
+                                                    fontSize: 12,
                                                   ),
                                                 ),
                                               ),
                                             ),
-                                            Visibility(
-                                              visible: programProvider
-                                                  .subProgramDetails!
-                                                  .coachs!
-                                                  .isNotEmpty,
-                                              child: Column(
-                                                crossAxisAlignment:
-                                                    CrossAxisAlignment.start,
-                                                children: [
-                                                  const SizedBox(
-                                                    height: 32,
+                                          ),
+                                          Visibility(
+                                            visible: programProvider
+                                                .subProgramDetails!
+                                                .coachs!
+                                                .isNotEmpty,
+                                            child: Column(
+                                              crossAxisAlignment:
+                                                  CrossAxisAlignment.start,
+                                              children: [
+                                                const SizedBox(
+                                                  height: 32,
+                                                ),
+                                                Text(
+                                                  word.coachs.toUpperCase(),
+                                                  style: textTheme.titleSmall!
+                                                      .copyWith(
+                                                    color: Colors.white,
+                                                    fontSize: 20,
                                                   ),
-                                                  Text(
-                                                    word.coachs.toUpperCase(),
-                                                    style: textTheme.titleSmall!
-                                                        .copyWith(
-                                                            color:
-                                                                Colors.white),
-                                                  ),
-                                                  const SizedBox(
-                                                    height: 16,
-                                                  ),
-                                                  SizedBox(
-                                                    height: 60,
-                                                    child: ListView.builder(
-                                                      scrollDirection:
-                                                          Axis.horizontal,
-                                                      itemCount: programProvider
+                                                ),
+                                                const SizedBox(
+                                                  height: 16,
+                                                ),
+                                                SizedBox(
+                                                  height: 60,
+                                                  child: ListView.builder(
+                                                    scrollDirection:
+                                                        Axis.horizontal,
+                                                    itemCount: programProvider
+                                                        .subProgramDetails!
+                                                        .coachs!
+                                                        .length,
+                                                    itemBuilder:
+                                                        (context, index) {
+                                                      var coach = programProvider
                                                           .subProgramDetails!
-                                                          .coachs!
-                                                          .length,
-                                                      itemBuilder:
-                                                          (context, index) {
-                                                        var coach = programProvider
-                                                            .subProgramDetails!
-                                                            .coachs![index];
-                                                        return Column(
+                                                          .coachs![index];
+                                                      return Container(
+                                                        margin: const EdgeInsets
+                                                            .only(
+                                                          right: 15,
+                                                        ),
+                                                        child: Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
                                                                   .start,
@@ -558,6 +545,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                             ),
                                                             Text(
                                                               coach.firstname!,
+                                                              textAlign:
+                                                                  TextAlign
+                                                                      .center,
                                                               style: textTheme
                                                                   .displayMedium!
                                                                   .copyWith(
@@ -569,26 +559,28 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                               ),
                                                             )
                                                           ],
-                                                        );
-                                                      },
-                                                    ),
+                                                        ),
+                                                      );
+                                                    },
                                                   ),
-                                                ],
-                                              ),
+                                                ),
+                                              ],
                                             ),
-                                          ],
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                )
-                              ],
-                            ),
+                                          ),
+                                        ],
+                                      ),
+                                    )
+                                  ],
+                                ),
+                              )
+                            ],
                           ),
                         ),
                       ),
                     ),
-                    ExpandedBottomBar(
+                  ),
+                  SafeArea(
+                    child: ExpandedBottomBar(
                       iconSize: 25,
                       iconColor: ColorsPallete.blue70,
                       child: Column(
@@ -652,13 +644,13 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           ),
                         ],
                       ),
-                    )
-                  ],
-                )
-              : const Center(
-                  child: Loader(),
-                ),
-        ),
+                    ),
+                  )
+                ],
+              )
+            : const Center(
+                child: Loader(),
+              ),
       );
     });
   }
