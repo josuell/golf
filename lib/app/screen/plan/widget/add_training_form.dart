@@ -148,7 +148,6 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                       themePlanModel
                           .addAll(planProvider.sectornThemePlan[index].theme);
                     });
-                    print("sector:${planModel!.sectorPlanModel.theme}");
                   },
                 )
               : Container(),
