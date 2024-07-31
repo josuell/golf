@@ -1,27 +1,25 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:provider/provider.dart';
 
 enum PlanType { practice, parcours, physique, autre }
 
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
-  bool isAddingPlan;
-  final void Function() onAddPlan;
-  final void Function() onDeletePlan;
-  final void Function() onSaveChanges; // Add this callback
+  final bool? isAddingPlan;
+  final void Function()? onAddPlan;
+  final void Function()? onDeletePlan;
+  final void Function()? onSaveChanges;
 
-  TabNav({
+  const TabNav({
     super.key,
     required this.tabBarViewContent,
     this.isAddingPlan = true,
-    required this.onDeletePlan,
-    required this.onAddPlan,
-    required this.onSaveChanges, // Add this parameter
+    this.onDeletePlan,
+    this.onAddPlan,
+    this.onSaveChanges, // Add this parameter
   });
 
   @override
@@ -56,31 +54,35 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
   }
 
   void navigationHandler() {
-    switch (selectedTypePlan) {
-      case PlanType.practice:
-        navigationType = "PRACTICE";
-        break;
-      case PlanType.parcours:
-        navigationType = "PARCOURS";
-        break;
-      case PlanType.physique:
-        navigationType = "PHYSIQUE";
-        break;
-      case PlanType.autre:
-        navigationType = "AUTRE";
-        break;
-      default:
-        navigationType = "PRACTICE";
-    }
-    var provider = Provider.of<PlanProvider>(context, listen: false);
-    provider.updateSelectedNavigation(navigationType);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      switch (selectedTypePlan) {
+        case PlanType.practice:
+          navigationType = "PRACTICE";
+          break;
+        case PlanType.parcours:
+          navigationType = "PARCOURS";
+          break;
+        case PlanType.physique:
+          navigationType = "PHYSIQUE";
+          break;
+        case PlanType.autre:
+          navigationType = "AUTRE";
+          break;
+        default:
+          navigationType = "PRACTICE";
+      }
+    });
   }
 
   void onAddHandler() {
-    if (widget.isAddingPlan) {
-      widget.onAddPlan();
+    if (widget.isAddingPlan!) {
+      if (widget.onAddPlan != null) {
+        widget.onAddPlan!();
+      }
     } else {
-      widget.onSaveChanges();
+      if (widget.onAddPlan != null) {
+        widget.onSaveChanges!();
+      }
     }
   }
 
@@ -112,7 +114,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
               ),
               TabBar(
                 controller: tabController,
-                indicator: widget.isAddingPlan
+                indicator: widget.isAddingPlan!
                     ? const BoxDecoration(
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(10),
@@ -189,7 +191,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                               }),
+                                }),
                           )
                         ],
                       ),
@@ -226,7 +228,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                               }),
+                                }),
                           )
                         ],
                       ),
@@ -264,7 +266,7 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                                     tabController.index =
                                         PlanType.values.indexOf(value);
                                   });
-                               }),
+                                }),
                           )
                         ],
                       ),
@@ -285,49 +287,13 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
             children: [
               const SizedBox(height: 16),
               SizedBox(
-                height: MediaQuery.of(context).size.height / 2,
+                height: MediaQuery.of(context).size.height / 2 + 150,
                 child: TabBarView(
                   controller: tabController,
                   children: widget.tabBarViewContent.map((content) {
                     return Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: SingleChildScrollView(
-                          child: Column(
-                        children: [
-                          content,
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          CustomButton(
-                            backgroundColor: ColorsPallete.green60,
-                            borderColor: ColorsPallete.green60,
-                            text: Text(
-                              widget.isAddingPlan
-                                  ? "VALIDER MON ENTRAINEMENT"
-                                  : "ENREGISTRER LES MODIFICATIONS",
-                              style: textTheme.labelLarge!.copyWith(
-                                  color: ColorsPallete.white,
-                                  fontWeight: FontWeight.w700),
-                            ),
-                            onPressed: onAddHandler,
-                          ),
-                          const SizedBox(
-                            height: 24,
-                          ),
-                          GestureDetector(
-                            onTap: widget.onDeletePlan,
-                            child: Text(
-                              "Supprimer le thème de travail",
-                              style: textTheme.bodyMedium!.copyWith(
-                                color: ColorsPallete.red70,
-                                fontWeight: FontWeight.w700,
-                                decoration: TextDecoration.underline,
-                                decorationColor: ColorsPallete.red70,
-                              ),
-                            ),
-                          ),
-                        ],
-                      )),
+                      child: content,
                     );
                   }).toList(),
                 ),

@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 
@@ -14,7 +15,7 @@ class PlanProvider with ChangeNotifier {
   bool hasError = false;
   List<TrainingTimePlanModel> planHours = [];
   List<SectorPlanModel> sectornThemePlan = [];
-  List<ThemeModel> themes = [];
+  List<ThemePlanModel> themes = [];
   List<MenuImportListModel> menuImportList = [];
   List<VideoCategoryModel> videoCategoriesList = [];
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
@@ -25,8 +26,11 @@ class PlanProvider with ChangeNotifier {
   List<PlanCreatedModel> get getCreatePlanData => preCreatedPlanData;
   List<PlanCreatedModel> listPlan = [];
 
+  PlanCreatedModel? selectedPlan;
+  bool onEditingPlan = false;
+
   //plan
-  late DateTime selectedDate;
+  DateTime? selectedDate;
   int selectedDuration = 1;
   String selectedDurationTitle = '';
   String selectedNavigation = '';
@@ -48,73 +52,19 @@ class PlanProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void updateSelectedNavigation(String navigation) {
-    selectedNavigation = navigation;
-    notifyListeners();
-  }
-
-  void updateSelectedDate(DateTime date) {
-    selectedDate = date;
-    notifyListeners();
-  }
-
-  void updateSelectedDuration(int duration, String title) {
-    selectedDuration = duration;
-    selectedDurationTitle = title;
-    notifyListeners();
-  }
-
-  void updateSelectedSector(String sectorUuid, String title) {
-    selectedSector = sectorUuid;
-    selectedSectorTitle = title;
-    notifyListeners();
-  }
-
-  void updateSelectedTheme(String themeUuid, String title) {
-    selectedTheme = themeUuid;
-    selectedThemeTitle = title;
-    notifyListeners();
-  }
-
-  void updateSelectedVideo(String video) {
-    selectedVideo = video;
-    // notifyListeners();
-  }
-
   void deletePresavedPlan(int index) {
     preCreatedPlanData.removeAt(index);
     notifyListeners();
   }
 
-  void editingPresavedPlan(PlanCreatedModel updatedPlan) {
-    if (editingPlanIndex != null) {
-      preCreatedPlanData[editingPlanIndex!] = updatedPlan;
-      notifyListeners();
-    }
-  }
-
-  void setEditingPlan(int index) {
+  void setEditingPlan(int index, PlanCreatedModel plan) {
     editingPlanIndex = index;
-    final plan = preCreatedPlanData[index];
-    
-    selectedDate = DateTime.parse(plan.date);
-    selectedDurationTitle = plan.duration;
-    selectedNavigation = plan.navigation;
-    selectedSectorTitle = plan.sector;
-    selectedThemeTitle = plan.theme;
-    selectedVideo = plan.video;
+    selectedPlan = plan;
+    onEditingPlan = true;
     notifyListeners();
   }
 
-  void savePlan() {
-    final plan = PlanCreatedModel(
-        date: selectedDate.toIso8601String(),
-        duration: selectedDurationTitle,
-        navigation: selectedNavigation,
-        sector: selectedSectorTitle,
-        theme: selectedThemeTitle,
-        video: selectedVideo);
-
+  void savePracticePlan(PlanCreatedModel plan) {
     if (editingPlanIndex != null) {
       preCreatedPlanData[editingPlanIndex!] = plan;
       editingPlanIndex = null;
@@ -126,6 +76,7 @@ class PlanProvider with ChangeNotifier {
 
   void addPreCreatePlanData(PlanCreatedModel data) {
     preCreatedPlanData.add(data);
+    onEditingPlan = false;
     notifyListeners();
   }
 
@@ -222,20 +173,23 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> createPlan() async {
-    final createdPlan = PlanCreatedModel(
-        date: selectedDate.toIso8601String(),
-        duration: selectedDuration,
-        navigation: selectedNavigation,
-        sector: selectedSector,
-        theme: selectedTheme,
-        video: selectedVideo);
+  Future<void> createPlan(List<PlanCreatedModel> plans) async {
+    // final createdPlan = PlanCreatedModel(
+    //     date: selectedDate!,
+    //     duration: selectedDuration,
+    //     navigation: selectedNavigation,
+    //     sector: selectedSector,
+    //     theme: selectedTheme,
+    //     video: selectedVideo);
+    List<Map<String, dynamic>> list = [];
 
-    listPlan.add(createdPlan);
+    for (var element in plans) {
+      list.add(element.toJson());
+    }
 
     try {
       changeLoading(true);
-      await _planService.createPlan(listPlan);
+      await _planService.createPlan(list);
     } catch (e) {
       hasError = true;
     } finally {

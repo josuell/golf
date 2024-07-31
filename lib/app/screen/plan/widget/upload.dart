@@ -1,8 +1,9 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/choice_video_screen.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
@@ -10,9 +11,14 @@ import 'package:provider/provider.dart';
 class Upload extends StatefulWidget {
   final List<MenuImportListModel> menuImportData;
   final void Function(FilePickerResult?) onHandleUpload;
+  final void Function(UnderSubThemeModel video) onCallback;
 
-  const Upload(
-      {super.key, required this.onHandleUpload, required this.menuImportData});
+  const Upload({
+    super.key,
+    required this.onHandleUpload,
+    required this.menuImportData,
+    required this.onCallback,
+  });
 
   @override
   State<Upload> createState() => _UploadState();
@@ -20,6 +26,7 @@ class Upload extends StatefulWidget {
 
 class _UploadState extends State<Upload> {
   FilePickerResult result = const FilePickerResult([]);
+  UnderSubThemeModel? video;
 
   uploadHandler() async {
     try {
@@ -33,14 +40,30 @@ class _UploadState extends State<Upload> {
 
   void navigateToChoiceVideoScreenCategory(BuildContext context, String uuid) {
     var provider = Provider.of<PlanProvider>(context, listen: false);
-    Navigator.of(context).push(
-      MaterialPageRoute(
-        builder: (_) => ChoiceVideoScreen(
+    showGeneralDialog(
+      context: context,
+      pageBuilder: (context, animation, secondaryAnimation) {
+        return ChoiceVideoScreen(
           videoCategoriesUuid: uuid,
           getData: provider.getListVideoCategory,
-        ),
-      ),
+          onCallback: (video) {
+            widget.onCallback(video);
+            setState(() {
+              this.video = video;
+            });
+            Navigator.of(context).pop();
+          },
+        );
+      },
     );
+    // Navigator.of(context).push(
+    //   MaterialPageRoute(
+    //     builder: (_) => ChoiceVideoScreen(
+    //       videoCategoriesUuid: uuid,
+    //       getData: provider.getListVideoCategory,
+    //     ),
+    //   ),
+    // );
   }
 
   Future<void> _dialogBuilder(BuildContext context) {
@@ -74,6 +97,7 @@ class _UploadState extends State<Upload> {
                         onTap: () {
                           navigateToChoiceVideoScreenCategory(
                               context, widget.menuImportData[index].uuid);
+                          Navigator.of(context).pop();
                         },
                         title: Text(
                           textAlign: TextAlign.center,
@@ -112,7 +136,13 @@ class _UploadState extends State<Upload> {
 
     return Container(
       decoration: BoxDecoration(
-        color: ColorsPallete.blue80,
+        color: video != null ? null : ColorsPallete.blue80,
+        image: video != null
+            ? DecorationImage(
+                fit: BoxFit.cover,
+                image: CachedNetworkImageProvider(video!.videoUrl),
+              )
+            : null,
         borderRadius: BorderRadius.circular(16),
       ),
       child: Padding(

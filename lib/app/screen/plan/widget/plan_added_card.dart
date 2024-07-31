@@ -3,7 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
-import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
 
@@ -13,15 +13,19 @@ class PlanAddedCard extends StatelessWidget {
   final String sectorTitle;
   final String themeTitle;
   final String duration;
+  final PlanCreatedModel planCreatedModel;
   final int index;
 
-  const PlanAddedCard(
-      {super.key,
-      required this.navigationType,
-      required this.daytime,
-      required this.sectorTitle,
-      required this.themeTitle,
-      required this.index, required this.duration});
+  const PlanAddedCard({
+    super.key,
+    required this.navigationType,
+    required this.daytime,
+    required this.sectorTitle,
+    required this.themeTitle,
+    required this.index,
+    required this.duration,
+    required this.planCreatedModel,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -116,14 +120,10 @@ class PlanAddedCard extends StatelessWidget {
                   children: [
                     GestureDetector(
                       onTap: () {
-                        provider.setEditingPlan(index);
-                        Navigator.pushReplacement(
-                            context,
-                            MaterialPageRoute(
-                                builder: (context) => AddPlanScreen(
-                                    editingIndex: index,
-                                    navigationType: navigationType,
-                                    isEditing: true)));
+                        provider.setEditingPlan(
+                          index,
+                          planCreatedModel,
+                        );
                       },
                       child: SvgPicture.asset(
                         height: 40,
