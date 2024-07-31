@@ -16,27 +16,16 @@ class CoachContainer extends StatelessWidget {
       shrinkWrap: true,
       itemBuilder: (context, index) {
         final coach = coaches[index];
-        return avatarWithBottomText(
-          imageUrl: coach.imageUrl!,
-          name: coach.lastname!,
-          textTheme: textTheme,
+        return Container(
+          margin: const EdgeInsets.only(right: 15),
+          child: avatarWithBottomText(
+            imageUrl: coach.imageUrl!,
+            name: coach.firstname!,
+            textTheme: textTheme,
+          ),
         );
       },
     );
-    // return GridView.count(
-    //   crossAxisCount: 2,
-    //   shrinkWrap: true,
-    //   padding: EdgeInsets.zero,
-    //   childAspectRatio: .5,
-    //   children: List.generate(
-    //     coaches.length,
-    //     (index) => avatarWithBottomText(
-    //       imageUrl: coaches[index].imageUrl!,
-    //       name: coaches[index].fullname!,
-    //       textTheme: textTheme,
-    //     ),
-    //   ),
-    // );
   }
 
   Widget avatarWithBottomText({
