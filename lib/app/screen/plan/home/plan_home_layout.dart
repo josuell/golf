@@ -116,7 +116,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           backgroundColor: ColorsPallete.red70,
                           radius: 50,
                           text: Text(
-                            word.select.toUpperCase(),
+                            word.deleteTraining.toUpperCase(),
                             style: textTheme.displaySmall!.copyWith(
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
@@ -138,7 +138,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           backgroundColor: ColorsPallete.red70,
                           radius: 50,
                           text: Text(
-                            word.select.toUpperCase(),
+                            word.deleteTraining.toUpperCase(),
                             style: textTheme.displaySmall!.copyWith(
                               fontWeight: FontWeight.bold,
                               color: Colors.white,
