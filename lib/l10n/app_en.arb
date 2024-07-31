@@ -866,9 +866,9 @@
     "@noDescription":{
         "description":"Aucune description"
     },
-    "select":"Sélectionner",
-    "@select":{
-        "description":"Sélectionner"
+    "deleteTrainings":"Supprimer des entrainement",
+    "@deleteTrainings":{
+        "description":"Supprimer des entrainement"
     },
     "addTraining":"Ajouter un entrainement",
     "@addTraining":{
@@ -1003,5 +1003,5 @@
     "deleteTraining":"Supprimer des entrainements",
     "@deleteTraining":{
         "description":"Supprimer des entrainements"
-    },
+    }
 }

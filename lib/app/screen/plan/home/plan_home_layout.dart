@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
@@ -10,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class PlanHomeLayout extends StatefulWidget {
@@ -62,7 +64,6 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                     children: [
                       Expanded(
                         child: CustomButton(
-                          radius: 50,
                           text: Text(
                             word.addTraining.toUpperCase(),
                             style: textTheme.displaySmall!.copyWith(
@@ -72,8 +73,60 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             textAlign: TextAlign.center,
                           ),
                           borderColor: Colors.transparent,
-                          onPressed: () {},
+                          onPressed: () {
+                            pushWithNavBar(
+                              context,
+                              MaterialPageRoute(
+                                builder: (_) => const AddPlanScreen(),
+                              ),
+                            );
+                          },
                           backgroundColor: ColorsPallete.green60,
+                          radius: 25,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 16,
+                      ),
+                      Expanded(
+                        child: CustomButton(
+                          radius: 50,
+                          text: Text(
+                            word.deleteTrainings.toUpperCase(),
+                            style: textTheme.displaySmall!.copyWith(
+                              color: Colors.white,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              canBeSelected = !canBeSelected;
+                            });
+                          },
+                          borderColor: Colors.transparent,
+                          backgroundColor: ColorsPallete.red70,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 16,
+                      ),
+                      Expanded(
+                        child: CustomButton(
+                          borderColor: ColorsPallete.red70,
+                          backgroundColor: ColorsPallete.red70,
+                          radius: 50,
+                          text: Text(
+                            word.select.toUpperCase(),
+                            style: textTheme.displaySmall!.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              canBeSelected = !canBeSelected;
+                            });
+                          },
                         ),
                       ),
                       const SizedBox(

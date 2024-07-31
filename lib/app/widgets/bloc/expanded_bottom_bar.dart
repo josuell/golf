@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class ExpandedBottomBar extends StatefulWidget {
@@ -81,27 +83,40 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
             Center(
               child: IconButton(
                 icon: AnimatedSwitcher(
-                  duration: const Duration(milliseconds: 300),
-                  transitionBuilder: (child, anim) => RotationTransition(
-                    turns: child.key == const ValueKey('icon1')
-                        ? Tween<double>(begin: 1, end: 0).animate(anim)
-                        : Tween<double>(begin: 0, end: 1).animate(anim),
-                    child: FadeTransition(opacity: anim, child: child),
-                  ),
-                  child: !_isVisible
-                      ? Icon(
-                          FontAwesomeIcons.chevronUp,
-                          key: const ValueKey('icon2'),
-                          size: widget.iconSize ?? 14,
-                          color: widget.iconColor ?? ColorsPallete.blue80,
-                        )
-                      : Icon(
-                          FontAwesomeIcons.chevronDown,
-                          key: const ValueKey('icon1'),
-                          size: widget.iconSize ?? 14,
-                          color: widget.iconColor ?? ColorsPallete.blue80,
+                    duration: const Duration(milliseconds: 300),
+                    transitionBuilder: (child, anim) => RotationTransition(
+                          turns: child.key == const ValueKey('icon1')
+                              ? Tween<double>(begin: 1, end: 0).animate(anim)
+                              : Tween<double>(begin: 0, end: 1).animate(anim),
+                          child: FadeTransition(opacity: anim, child: child),
                         ),
-                ),
+                    child: !_isVisible
+                        // ? Icon(
+                        //     FontAwesomeIcons.chevronUp,
+                        //     key: const ValueKey('icon2'),
+                        //     size: widget.iconSize ?? 14,
+                        //     color: widget.iconColor ?? ColorsPallete.blue80,
+                        //   )
+                        ? SvgPicture.asset(
+                            key: const ValueKey('icon2'),
+                            AppIconAssets.chevronUp,
+                            width: widget.iconSize ?? 14,
+                            height: widget.iconSize ?? 14,
+                            fit: BoxFit.cover,
+                          )
+                        // : Icon(
+                        //     FontAwesomeIcons.chevronDown,
+                        //     key: const ValueKey('icon1'),
+                        //     size: widget.iconSize ?? 14,
+                        //     color: widget.iconColor ?? ColorsPallete.blue80,
+                        //   ),
+                        : SvgPicture.asset(
+                            key: const ValueKey('icon1'),
+                            AppIconAssets.chevronDown,
+                            width: widget.iconSize ?? 14,
+                            height: widget.iconSize ?? 14,
+                            fit: BoxFit.cover,
+                          )),
                 onPressed: () {
                   setState(() {
                     _isVisible = !_isVisible;

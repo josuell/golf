@@ -242,6 +242,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                           style:
                                               textTheme.displaySmall!.copyWith(
                                             color: Colors.white,
+                                            fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         ),
@@ -253,6 +254,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                           style:
                                               textTheme.displaySmall!.copyWith(
                                             color: Colors.white,
+                                            fontSize: 20,
                                             fontWeight: FontWeight.bold,
                                           ),
                                         )
@@ -278,6 +280,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                             day,
                                             style: textTheme.displaySmall!
                                                 .copyWith(
+                                              fontSize: 14,
                                               color: ColorsPallete.grey60,
                                             ),
                                           ),
@@ -288,6 +291,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                             "${date.day}",
                                             style: textTheme.displaySmall!
                                                 .copyWith(
+                                              fontSize: 20,
                                               color: ColorsPallete.grey60,
                                               fontWeight: FontWeight.bold,
                                             ),

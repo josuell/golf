@@ -204,7 +204,7 @@
     "noData":"Aucune donnée disponible pour le moment",
     "errorOnActivateProgram":"Une erreur s'est produite lors de l'activation du programme",
     "noDescription":"Aucune description",
-    "select":"Sélectionner",
+    "deleteTrainings":"Supprimer des entrainement",
     "addTraining":"Ajouter un entrainement",
     "schedule":"Horaire",
     "sector":"Secteur",

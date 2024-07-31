@@ -1,18 +1,22 @@
 import 'dart:async';
 
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
+import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -34,6 +38,9 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   late Timer _timer;
   bool isPaused = true;
   late AuthProvider provider;
+  late final PodPlayerController controller;
+  final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isInitialised = false;
 
   @override
   void initState() {
@@ -41,6 +48,27 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
     WidgetsBinding.instance.addObserver(this);
     provider = Provider.of<AuthProvider>(context, listen: false);
     SchedulerBinding.instance.addPostFrameCallback((_) async {
+      controller = PodPlayerController(
+        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
+          FormatStringUtils.parseVimeoUrlToID(
+            widget.plan.videoUrl!,
+          ),
+          httpHeaders: {
+            'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
+          },
+        ),
+        podPlayerConfig: const PodPlayerConfig(
+          autoPlay: true,
+          isLooping: true,
+          videoQualityPriority: [1080, 720, 480, 360],
+        ),
+      );
+      await controller.initialise().then((onValue) {
+        controller.play();
+        setState(() {
+          isInitialised = true;
+        });
+      });
       duration = await getLastTrackSaved();
       setState(() {
         durationString = FormatStringUtils.formatDuration(duration);
@@ -50,6 +78,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
 
   @override
   void dispose() {
+    controller.dispose();
     WidgetsBinding.instance.removeObserver(this);
     saveLastTrack();
     super.dispose();
@@ -119,22 +148,40 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
             const SizedBox(
               height: 24,
             ),
-            VideoDetailsPreview(
-              defaultImageUrl: widget.plan.videoThumbnail!,
-              onThumbnailClicked: () {
-                VideoUtils.displayVideo(
-                  context: context,
-                  videoId: FormatStringUtils.parseVimeoUrlToID(
-                    widget.plan.videoUrl!,
-                  ),
-                  defaultImageUrl: widget.plan.videoThumbnail!,
-                  videoModel: VideoModel(
-                    uuid: widget.plan.videoUuid!,
-                    thumbnail: widget.plan.videoThumbnail,
-                    videoUrl: widget.plan.videoUrl,
-                  ),
-                );
-              },
+            AspectRatio(
+              aspectRatio: 16 / 9,
+              child: !isInitialised
+                  ? Container(
+                      color: Colors.black,
+                      child: Center(
+                        child: Stack(
+                          alignment: Alignment.center,
+                          children: [
+                            Positioned.fill(
+                              child: CustomCachedImage(
+                                imageUrl: widget.plan.videoThumbnail ??
+                                    "${ConstantValue.baseUrl}/image/image.png",
+                              ),
+                            ),
+                            const CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  : PodVideoPlayer(
+                      controller: controller,
+                      matchVideoAspectRatioToFrame: true,
+                      matchFrameAspectRatioToVideo: true,
+                      videoThumbnail: DecorationImage(
+                        fit: BoxFit.cover,
+                        image: CachedNetworkImageProvider(
+                          widget.plan.videoThumbnail ??
+                              "${ConstantValue.baseUrl}/image/image.png",
+                        ),
+                      ),
+                    ),
             ),
             Expanded(
               child: SingleChildScrollView(
