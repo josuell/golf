@@ -3,10 +3,12 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class DateTimePicker extends StatefulWidget {
   final void Function(DateTime?) onDateTimeChanged;
+  final DateTime? selectedDateTime;
 
   const DateTimePicker({
     super.key,
     required this.onDateTimeChanged,
+    required this.selectedDateTime,
   });
 
   @override
@@ -14,52 +16,64 @@ class DateTimePicker extends StatefulWidget {
 }
 
 class _DateTimePickerState extends State<DateTimePicker> {
-  DateTime? selectedDate;
-  TimeOfDay? selectedTime;
+  DateTime? selectedDateTime;
+
+  @override
+  void initState() {
+    super.initState();
+    selectedDateTime = widget.selectedDateTime;
+  }
 
   Future<void> datePickerHandler() async {
-    final DateTime? picked = await showDatePicker(
+    DateTime? picked = await showDatePicker(
       context: context,
-      initialDate: selectedDate ?? DateTime.now(),
+      initialDate: selectedDateTime ?? DateTime.now(),
       firstDate: DateTime.now(),
       lastDate: DateTime(2101),
     );
 
     if (picked != null) {
       setState(() {
-        selectedDate = picked;
+        selectedDateTime = DateTime(
+          picked.year,
+          picked.month,
+          picked.day,
+          selectedDateTime?.hour ?? 0,
+          selectedDateTime?.minute ?? 0,
+        );
       });
     }
   }
 
   Future<void> timePickerHandler() async {
-    final TimeOfDay? picked = await showTimePicker(
+    TimeOfDay? picked = await showTimePicker(
       context: context,
-      initialTime: selectedTime ?? TimeOfDay.now(),
+      initialTime: selectedDateTime != null
+          ? TimeOfDay(
+              hour: selectedDateTime!.hour, minute: selectedDateTime!.minute)
+          : TimeOfDay.now(),
     );
 
     if (picked != null) {
       setState(() {
-        selectedTime = picked;
-        // print("Selected time: ${selectedTime!.hour}:${selectedTime!.minute}");
+        selectedDateTime = DateTime(
+          selectedDateTime?.year ?? DateTime.now().year,
+          selectedDateTime?.month ?? DateTime.now().month,
+          selectedDateTime?.day ?? DateTime.now().day,
+          picked.hour,
+          picked.minute,
+        );
       });
     }
   }
 
   Future<void> pickDateTime() async {
     await datePickerHandler();
-    if (selectedDate != null) {
+    if (selectedDateTime != null) {
       await timePickerHandler();
-      if (selectedTime != null) {
-        final DateTime finalDateTime = DateTime(
-          selectedDate!.year,
-          selectedDate!.month,
-          selectedDate!.day,
-          selectedTime!.hour,
-          selectedTime!.minute,
-        );
-        widget.onDateTimeChanged(finalDateTime);
-        print("final date time: ${finalDateTime}");
+      if (selectedDateTime != null) {
+        widget.onDateTimeChanged(selectedDateTime);
+        print("final date time: $selectedDateTime");
       }
     }
   }
@@ -87,10 +101,12 @@ class _DateTimePickerState extends State<DateTimePicker> {
             ),
           ),
           child: ListTile(
-            onTap: () => pickDateTime(),
+            onTap: () async {
+              await pickDateTime();
+            },
             title: Text(
-              selectedDate != null
-                  ? "${selectedDate!.day}/${selectedDate!.month}/${selectedDate!.year} ${selectedTime != null ? 'à ${selectedTime!.hour}:${selectedTime!.minute}' : ''}"
+              selectedDateTime != null
+                  ? "${selectedDateTime!.day}/${selectedDateTime!.month}/${selectedDateTime!.year} à ${selectedDateTime!.hour}:${selectedDateTime!.minute}"
                   : "Choisir une date et une heure",
             ),
           ),

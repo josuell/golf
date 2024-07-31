@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/step_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/import_layout.dart';
@@ -14,12 +15,14 @@ class ChoiceVideoScreen extends StatefulWidget {
   final String videoCategoriesUuid;
   final Future<void> Function(String uuid) getData;
   final bool? isSubTheme;
+  final void Function(UnderSubThemeModel video) onCallback;
 
   const ChoiceVideoScreen({
     super.key,
     required this.videoCategoriesUuid,
     required this.getData,
     this.isSubTheme = false,
+    required this.onCallback,
   });
 
   @override
@@ -33,9 +36,8 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
   void initState() {
     super.initState();
 
-    isSubTheme = widget.isSubTheme!;
-
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+      isSubTheme = widget.isSubTheme!;
       widget.getData(widget.videoCategoriesUuid);
     });
   }
@@ -76,8 +78,10 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
                         if (isSubTheme) {
                           Navigator.of(context).push(MaterialPageRoute(
                             builder: (context) => StepPlanScreen(
-                                stepuuid: listData[index].uuid,
-                                stepCategory: listData[index].category),
+                              stepuuid: listData[index].uuid,
+                              stepCategory: listData[index].category,
+                              onCallback: widget.onCallback,
+                            ),
                           ));
                         } else {
                           getListSubThemeVideoCategory(

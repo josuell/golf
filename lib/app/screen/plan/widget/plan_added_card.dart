@@ -2,15 +2,35 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
 class PlanAddedCard extends StatelessWidget {
   final String navigationType;
+  final String daytime;
+  final String sectorTitle;
+  final String themeTitle;
+  final String duration;
+  final PlanCreatedModel planCreatedModel;
+  final int index;
 
-  const PlanAddedCard({super.key, required this.navigationType});
+  const PlanAddedCard({
+    super.key,
+    required this.navigationType,
+    required this.daytime,
+    required this.sectorTitle,
+    required this.themeTitle,
+    required this.index,
+    required this.duration,
+    required this.planCreatedModel,
+  });
 
   @override
   Widget build(BuildContext context) {
+    var provider = Provider.of<PlanProvider>(context, listen: false);
+    String title = "";
     TextTheme textTheme = Theme.of(context).textTheme;
     TextStyle textStyle = Theme.of(context)
         .textTheme
@@ -20,6 +40,7 @@ class PlanAddedCard extends StatelessWidget {
     String getNavigationIcon() {
       switch (navigationType) {
         case 'PRACTICE':
+          title = "PRACTICE";
           return AppIconAssets.practiceIcon;
         // case 'game':
         //   return AppIconAssets.gameIcon;
@@ -50,8 +71,8 @@ class PlanAddedCard extends StatelessWidget {
                     fit: BoxFit.cover,
                   ),
                   Text(
-                    "Practice",
-                    style: textTheme.bodyLarge!.copyWith(
+                    title,
+                    style: textTheme.labelLarge!.copyWith(
                         color: ColorsPallete.blue80,
                         fontWeight: FontWeight.w700),
                   )
@@ -60,11 +81,14 @@ class PlanAddedCard extends StatelessWidget {
               const SizedBox(
                 width: 15.42,
               ),
-              ClipRRect(
-                borderRadius: BorderRadius.circular(16),
-                child: Image.asset(
-                  AppImageAssets.step,
-                  fit: BoxFit.cover,
+              SizedBox(
+                height: 75,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: Image.asset(
+                    AppImageAssets.step,
+                    fit: BoxFit.cover,
+                  ),
                 ),
               ),
               const SizedBox(
@@ -73,10 +97,19 @@ class PlanAddedCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text("Lundi : 9h 30", style: textStyle),
-                  Text('Secteur : Putting', style: textStyle),
-                  Text('Thème : Contact', style: textStyle),
-                  Text('Temps : 30 min', style: textStyle)
+                  Text(daytime, style: textStyle),
+                  const SizedBox(
+                    height: 4,
+                  ),
+                  Text('Secteur : $sectorTitle', style: textStyle),
+                  const SizedBox(
+                    height: 4,
+                  ),
+                  Text('Thème : $themeTitle', style: textStyle),
+                  const SizedBox(
+                    height: 4,
+                  ),
+                  Text('Temps : $duration', style: textStyle)
                 ],
               ),
               const SizedBox(
@@ -85,18 +118,31 @@ class PlanAddedCard extends StatelessWidget {
               Expanded(
                 child: Column(
                   children: [
-                    SvgPicture.asset(
-                      height: 40,
-                      AppIconAssets.editIcon,
-                      fit: BoxFit.contain,
+                    GestureDetector(
+                      onTap: () {
+                        provider.setEditingPlan(
+                          index,
+                          planCreatedModel,
+                        );
+                      },
+                      child: SvgPicture.asset(
+                        height: 40,
+                        AppIconAssets.editIcon,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                     const SizedBox(
                       height: 10,
                     ),
-                    SvgPicture.asset(
-                      height: 40,
-                      AppIconAssets.deleteIcon,
-                      fit: BoxFit.contain,
+                    GestureDetector(
+                      onTap: () {
+                        provider.deletePresavedPlan(index);
+                      },
+                      child: SvgPicture.asset(
+                        height: 40,
+                        AppIconAssets.deleteIcon,
+                        fit: BoxFit.contain,
+                      ),
                     ),
                   ],
                 ),
