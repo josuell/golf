@@ -111,25 +111,34 @@ class _PlanBlocState extends State<PlanBloc> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      "${word.schedule}: ${widget.details.trainingHourly!}",
+                      "${word.schedule} : ${widget.details.trainingHourly!}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
                     ),
+                    const SizedBox(
+                      height: 5,
+                    ),
                     Text(
-                      "${word.sector}: ${widget.details.sector!}",
+                      "${word.sector} : ${widget.details.sector!}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
                     ),
+                    const SizedBox(
+                      height: 5,
+                    ),
                     Text(
-                      "${word.theme}: ${widget.details.theme}",
+                      "${word.theme} : ${widget.details.theme}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
                     ),
+                    const SizedBox(
+                      height: 5,
+                    ),
                     Text(
-                      "${word.time}: ${widget.details.durationString!}",
+                      "${word.time} : ${widget.details.durationString!}",
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 16,
                       ),
@@ -140,6 +149,7 @@ class _PlanBlocState extends State<PlanBloc> {
                   width: 132,
                   child: CustomButton(
                     backgroundColor: ColorsPallete.blue80,
+                    radius: 25,
                     text: const Icon(
                       FontAwesomeIcons.play,
                       color: Colors.white,

@@ -100,26 +100,6 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                 Expanded(
                                   child: CustomButton(
                                     text: Text(
-                                      word.select.toUpperCase(),
-                                      style: textTheme.displaySmall!.copyWith(
-                                        color: ColorsPallete.blue80,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        canBeSelected = !canBeSelected;
-                                      });
-                                    },
-                                    backgroundColor: Colors.white,
-                                  ),
-                                ),
-                                const SizedBox(
-                                  width: 16,
-                                ),
-                                Expanded(
-                                  child: CustomButton(
-                                    text: Text(
                                       word.addTraining.toUpperCase(),
                                       style: textTheme.displaySmall!.copyWith(
                                         color: Colors.white,
@@ -137,6 +117,29 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       );
                                     },
                                     backgroundColor: ColorsPallete.green60,
+                                    radius: 25,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                Expanded(
+                                  child: CustomButton(
+                                    text: Text(
+                                      word.deleteTrainings.toUpperCase(),
+                                      style: textTheme.displaySmall!.copyWith(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        canBeSelected = !canBeSelected;
+                                      });
+                                    },
+                                    backgroundColor: ColorsPallete.red70,
+                                    radius: 25,
+                                    borderColor: Colors.transparent,
                                   ),
                                 ),
                               ],

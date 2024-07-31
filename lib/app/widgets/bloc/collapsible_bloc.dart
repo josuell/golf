@@ -109,10 +109,10 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
                   ),
                 )
               : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     widget.heading!,
+                    const Spacer(),
                     IconButton(
                       icon: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
@@ -126,13 +126,13 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
                             ? Icon(
                                 FontAwesomeIcons.chevronDown,
                                 key: const ValueKey('icon1'),
-                                size: widget.iconSize ?? 14,
+                                size: widget.iconSize ?? 16,
                                 color: widget.iconColor ?? ColorsPallete.blue80,
                               )
                             : Icon(
                                 FontAwesomeIcons.chevronUp,
                                 key: const ValueKey('icon2'),
-                                size: widget.iconSize ?? 14,
+                                size: widget.iconSize ?? 16,
                                 color: widget.iconColor ?? ColorsPallete.blue80,
                               ),
                       ),
