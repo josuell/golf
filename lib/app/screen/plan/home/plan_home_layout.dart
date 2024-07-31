@@ -22,6 +22,7 @@ class PlanHomeLayout extends StatefulWidget {
 class _PlanHomeLayoutState extends State<PlanHomeLayout> {
   bool canBeSelected = false;
   Set<PlanDetailsModel> plansToDelete = {};
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -61,26 +62,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                     children: [
                       Expanded(
                         child: CustomButton(
-                          text: Text(
-                            word.select.toUpperCase(),
-                            style: textTheme.displaySmall!.copyWith(
-                              color: ColorsPallete.blue80,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              canBeSelected = !canBeSelected;
-                            });
-                          },
-                          backgroundColor: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      Expanded(
-                        child: CustomButton(
+                          radius: 50,
                           text: Text(
                             word.addTraining.toUpperCase(),
                             style: textTheme.displaySmall!.copyWith(
@@ -92,6 +74,28 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           borderColor: Colors.transparent,
                           onPressed: () {},
                           backgroundColor: ColorsPallete.green60,
+                        ),
+                      ),
+                      const SizedBox(
+                        width: 16,
+                      ),
+                      Expanded(
+                        child: CustomButton(
+                          borderColor: ColorsPallete.red70,
+                          backgroundColor: ColorsPallete.red70,
+                          radius: 50,
+                          text: Text(
+                            word.select.toUpperCase(),
+                            style: textTheme.displaySmall!.copyWith(
+                              fontWeight: FontWeight.bold,
+                              color: Colors.white,
+                            ),
+                          ),
+                          onPressed: () {
+                            setState(() {
+                              canBeSelected = !canBeSelected;
+                            });
+                          },
                         ),
                       ),
                     ],
@@ -146,6 +150,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                 Expanded(
                   child: ListView.builder(
                     itemCount: planProvider.trainingOfTheDay.length,
+                    reverse: true,
                     itemBuilder: (context, index) {
                       final plan = planProvider.trainingOfTheDay[index];
                       return Container(

@@ -235,5 +235,6 @@
     "ok":"Ok",
     "successful":"Réussi",
     "notSuccessful":"Non Réussi",
-    "others":"Autres"
+    "others":"Autres",
+    "deleteTraining":"Supprimer des entrainements"
 }

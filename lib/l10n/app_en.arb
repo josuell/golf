@@ -999,5 +999,9 @@
     "others":"Autres",
     "@others":{
         "description":"Autres"
-    }
+    },
+    "deleteTraining":"Supprimer des entrainements",
+    "@deleteTraining":{
+        "description":"Supprimer des entrainements"
+    },
 }

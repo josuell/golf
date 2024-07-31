@@ -7,6 +7,7 @@ class CustomButton extends StatelessWidget {
   final Color? borderColor;
   final void Function() onPressed;
   final double? height;
+  final double? radius;
   const CustomButton({
     super.key,
     required this.text,
@@ -14,6 +15,7 @@ class CustomButton extends StatelessWidget {
     this.borderColor = ColorsPallete.grey20,
     required this.onPressed,
     this.height = 48,
+    this.radius = 16,
   });
 
   @override
@@ -22,15 +24,16 @@ class CustomButton extends StatelessWidget {
       height: height,
       width: double.maxFinite,
       child: TextButton(
-          onPressed: onPressed,
-          style: TextButton.styleFrom(
-            backgroundColor: backgroundColor,
-            side: BorderSide(color: borderColor!, width: 1),
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
+        onPressed: onPressed,
+        style: TextButton.styleFrom(
+          backgroundColor: backgroundColor,
+          side: BorderSide(color: borderColor!, width: 1),
+          shape: RoundedRectangleBorder(
+            borderRadius: BorderRadius.circular(radius!),
           ),
-          child: text),
+        ),
+        child: text,
+      ),
     );
   }
 }
