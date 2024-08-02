@@ -7,7 +7,7 @@ class VideoUtils {
     required BuildContext context,
     required String videoId,
     required String defaultImageUrl,
-    required VideoModel videoModel,
+    VideoModel? videoModel,
   }) {
     showGeneralDialog(
       context: context,

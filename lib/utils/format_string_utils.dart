@@ -1,3 +1,4 @@
+import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
 class FormatStringUtils {
@@ -28,7 +29,7 @@ class FormatStringUtils {
     return {};
   }
 
-  static formatDuration(int totalSeconds) {
+  static String formatDuration(int totalSeconds) {
     var minutes = totalSeconds ~/ 60;
     final seconds = totalSeconds % 60;
 
@@ -45,18 +46,31 @@ class FormatStringUtils {
     return euroFormat.format(amount);
   }
 
-  static String formatDate(String dateTimeString) {
-    // Parse the date string to a DateTime object
-    DateTime dateTime = DateTime.parse(dateTimeString);
+  static String toPascalCase(String input) {
+    return input.split(' ').map((word) {
+      if (word.isEmpty) return word;
+      return word[0].toUpperCase() + word.substring(1).toLowerCase();
+    }).join(' ');
+  }
 
-    // Define the desired date formats
-    DateFormat dayFormat = DateFormat('EEEE');
-    DateFormat timeFormat =
-        DateFormat('HH\'h\' mm'); // Time in 24-hour format with 'h' separator
+  static String formatDateToLong(DateTime dateTime, Locale local) {
+    final DateFormat formatter = DateFormat(
+      'EEEE dd MMMM - HH:mm',
+      local.languageCode,
+    );
+    String formattedString = formatter.format(dateTime);
+    return toPascalCase(formattedString);
+  }
 
-    String day = dayFormat.format(dateTime);
-    String time = timeFormat.format(dateTime);
+  static String formatTime(DateTime dateTime) {
+    final DateFormat formatter = DateFormat('H:m');
+    String formattedString = formatter.format(dateTime);
 
-    return '$day: $time';
+    List<String> parts = formattedString.split(':');
+    if (parts[1] == '0') {
+      return '${parts[0]}h';
+    } else {
+      return '${parts[0]}h${parts[1]}';
+    }
   }
 }

@@ -21,22 +21,24 @@ class PlanService {
           .dio()
           .then((value) => value.get(PlanEndpoint.planDuration))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if (response.statusCode == 200) {
-        Map<String, dynamic> data = Map<String, dynamic>.from(response.data);
-        List<TrainingTimePlanModel> durations = data.entries
-            .map((entry) => TrainingTimePlanModel.fromJson(
-                {"id": entry.key, "duration": entry.value}))
-            .toList();
-        return durations;
-      } else {
-        return [];
-      }
+      Map<String, dynamic> data = Map<String, dynamic>.from(response.data);
+      List<TrainingTimePlanModel> durations = data.entries
+          .map(
+            (entry) => TrainingTimePlanModel.fromJson(
+              {
+                "id": entry.key,
+                "duration": entry.value,
+              },
+            ),
+          )
+          .toList();
+      return durations;
     } catch (e) {
       throw Exception();
     }
   }
 
-  Future<List<SectorPlanModel>> getSectornThemePlan() async {
+  Future<List<SectorPlanModel>> getSectorThemePlan() async {
     try {
       Response response = await _api
           .dio()
@@ -131,14 +133,10 @@ class PlanService {
           .then((value) => value.get(
               PlanEndpoint.listVideoCategory(videoTypeUuid: videoTypeUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if (response.statusCode == 200) {
-        List<dynamic> data = response.data;
-        List<VideoCategoryModel> videoCategories =
-            data.map((value) => VideoCategoryModel.fromJson(value)).toList();
-        return videoCategories;
-      } else {
-        throw Exception('Failed to load getListVideoCategory');
-      }
+      List<dynamic> data = response.data;
+      List<VideoCategoryModel> videoCategories =
+          data.map((value) => VideoCategoryModel.fromJson(value)).toList();
+      return videoCategories;
     } catch (e) {
       throw Exception(e);
     }
@@ -152,14 +150,10 @@ class PlanService {
           .then((value) => value.get(PlanEndpoint.listSubThemeVideoCategory(
               category: category, uuid: uuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if (response.statusCode == 200) {
-        List<dynamic> data = response.data;
-        List<VideoCategoryModel> videoCategories =
-            data.map((value) => VideoCategoryModel.fromJson(value)).toList();
-        return videoCategories;
-      } else {
-        throw Exception('Failed to load getListSubThemeVideoCategory');
-      }
+      List<dynamic> data = response.data;
+      List<VideoCategoryModel> videoCategories =
+          data.map((value) => VideoCategoryModel.fromJson(value)).toList();
+      return videoCategories;
     } catch (e) {
       throw Exception(e);
     }
@@ -173,14 +167,10 @@ class PlanService {
           .then((value) => value
               .get(PlanEndpoint.listStepPlan(uuid: uuid, category: category)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if (response.statusCode == 200) {
-        var data = response.data as List;
-        List<StepPlanModel> stepPlanList =
-            data.map((value) => StepPlanModel.fromJson(value)).toList();
-        return stepPlanList;
-      } else {
-        throw Exception('Failed to load getStepPlanList');
-      }
+      var data = response.data as List;
+      List<StepPlanModel> stepPlanList =
+          data.map((value) => StepPlanModel.fromJson(value)).toList();
+      return stepPlanList;
     } catch (e) {
       throw Exception(e);
     }

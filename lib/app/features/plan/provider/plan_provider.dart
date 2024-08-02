@@ -15,7 +15,7 @@ class PlanProvider with ChangeNotifier {
   final PlanService _planService = PlanService();
   bool hasError = false;
   List<TrainingTimePlanModel> planHours = [];
-  List<SectorPlanModel> sectornThemePlan = [];
+  List<SectorPlanModel> sectorThemePlan = [];
   List<ThemePlanModel> themes = [];
   List<MenuImportListModel> menuImportList = [];
   List<VideoCategoryModel> videoCategoriesList = [];
@@ -26,7 +26,7 @@ class PlanProvider with ChangeNotifier {
   List<PlanCreatedModel> preCreatedPlanData = [];
 
   List<PlanCreatedModel> get getCreatePlanData => preCreatedPlanData;
-  List<PlanCreatedModel> listPlan = [];
+  List<PlanCreatedModel> listPreSavedPlan = [];
 
   PlanCreatedModel? selectedPlan;
   bool onEditingPlan = false;
@@ -92,7 +92,9 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       final result = await _planService.getWeekPlans(
-          startDate: startDate, endDate: endDate);
+        startDate: startDate,
+        endDate: endDate,
+      );
       plans = result;
     } catch (e) {
       hasError = true;
@@ -159,10 +161,10 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getSectornThemeData() async {
+  Future<void> getSectorThemeData() async {
     try {
       changeLoading(true);
-      sectornThemePlan = await _planService.getSectornThemePlan();
+      sectorThemePlan = await _planService.getSectorThemePlan();
     } catch (e) {
       hasError = true;
     } finally {
@@ -171,7 +173,7 @@ class PlanProvider with ChangeNotifier {
   }
 
   void updateThemes(int sectorIndex) {
-    themes = sectornThemePlan[sectorIndex].theme;
+    themes = sectorThemePlan[sectorIndex].theme!;
     notifyListeners();
   }
 
@@ -223,13 +225,6 @@ class PlanProvider with ChangeNotifier {
   }
 
   Future<void> createPlan(List<PlanCreatedModel> plans) async {
-    // final createdPlan = PlanCreatedModel(
-    //     date: selectedDate!,
-    //     duration: selectedDuration,
-    //     navigation: selectedNavigation,
-    //     sector: selectedSector,
-    //     theme: selectedTheme,
-    //     video: selectedVideo);
     List<Map<String, dynamic>> list = [];
 
     for (var element in plans) {
@@ -243,7 +238,6 @@ class PlanProvider with ChangeNotifier {
       hasError = true;
     } finally {
       changeLoading(false);
-      // clearCreatedPlanData();
     }
   }
 }

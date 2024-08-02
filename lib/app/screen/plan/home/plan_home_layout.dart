@@ -90,55 +90,12 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                       ),
                       Expanded(
                         child: CustomButton(
-                          radius: 50,
-                          text: Text(
-                            word.deleteTrainings.toUpperCase(),
-                            style: textTheme.displaySmall!.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              canBeSelected = !canBeSelected;
-                            });
-                          },
-                          borderColor: Colors.transparent,
-                          backgroundColor: ColorsPallete.red70,
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      Expanded(
-                        child: CustomButton(
                           borderColor: ColorsPallete.red70,
                           backgroundColor: ColorsPallete.red70,
                           radius: 50,
                           text: Text(
                             word.deleteTraining.toUpperCase(),
-                            style: textTheme.displaySmall!.copyWith(
-                              fontWeight: FontWeight.bold,
-                              color: Colors.white,
-                            ),
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              canBeSelected = !canBeSelected;
-                            });
-                          },
-                        ),
-                      ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      Expanded(
-                        child: CustomButton(
-                          borderColor: ColorsPallete.red70,
-                          backgroundColor: ColorsPallete.red70,
-                          radius: 50,
-                          text: Text(
-                            word.deleteTraining.toUpperCase(),
+                            textAlign: TextAlign.center,
                             style: textTheme.displaySmall!.copyWith(
                               fontWeight: FontWeight.bold,
                               color: Colors.white,

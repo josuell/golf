@@ -8,11 +8,7 @@ class HeaderPlan extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return const Column(
-        children: [
-           CustomAppBar(title: "Choisissez une vidéo"),
-           CustomSearchBar(),
-        ],
-      );
-    
+      children: [],
+    );
   }
 }

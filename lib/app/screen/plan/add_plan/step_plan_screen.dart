@@ -2,22 +2,21 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/screen/plan/add_plan/step_plan_videos.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/import_layout.dart';
 import 'package:inside_golf_mobile/app/widgets/list_tile/step_list_tile.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/search_bar/custom_search_bar.dart';
 import 'package:provider/provider.dart';
 
 class StepPlanScreen extends StatefulWidget {
   final String stepuuid;
   final String stepCategory;
-  final void Function(UnderSubThemeModel video) onCallback;
+  final void Function(List<UnderSubThemeModel> videoData) onTap;
 
   const StepPlanScreen({
     super.key,
     required this.stepuuid,
     required this.stepCategory,
-    required this.onCallback,
+    required this.onTap,
   });
 
   @override
@@ -42,32 +41,43 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
   Widget build(BuildContext context) {
     return Consumer<PlanProvider>(
       builder: (context, addPlan, child) {
-        return LoaderWrapper(
-          isLoading: addPlan.isLoading,
-          child: ImportLayout(
-              content: ListView.builder(
-            itemCount: addPlan.stepPlanList.length,
-            itemBuilder: (context, index) {
-              final stepPlan = addPlan.stepPlanList[index];
-              return StepListTile(
-                onTap: () {
-                  Navigator.of(context).push(MaterialPageRoute(
-                    builder: (context) => StepPlanVideos(
-                      videoData: stepPlan.underSubTheme,
-                      onCallback: widget.onCallback,
+        return Scaffold(
+          body: SafeArea(
+            child: LoaderWrapper(
+              isLoading: addPlan.isLoading,
+              child: Column(
+                children: [
+                  const CustomSearchBar(),
+                  const SizedBox(
+                    height: 16,
+                  ),
+                  Expanded(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16),
+                      child: ListView.builder(
+                        itemCount: addPlan.stepPlanList.length,
+                        itemBuilder: (context, index) {
+                          final stepPlan = addPlan.stepPlanList[index];
+                          return StepListTile(
+                            onTap: () {
+                              widget.onTap(stepPlan.underSubTheme);
+                            },
+                            imageUrl: stepPlan.thumbnail,
+                            title: stepPlan.title,
+                            checkList: stepPlan.informations,
+                            checkAll: true,
+                            showFavorite: false,
+                            duration: stepPlan.totalVideoDuration,
+                            isEnabled: true,
+                          );
+                        },
+                      ),
                     ),
-                  ));
-                },
-                imageUrl: stepPlan.thumbnail,
-                title: stepPlan.title,
-                checkList: stepPlan.informations,
-                checkAll: true,
-                showFavorite: false,
-                duration: stepPlan.totalVideoDuration,
-                isEnabled: true,
-              );
-            },
-          )),
+                  ),
+                ],
+              ),
+            ),
+          ),
         );
       },
     );

@@ -9,6 +9,7 @@ enum PlanType { practice, parcours, physique, autre }
 class TabNav extends StatefulWidget {
   final List<Widget> tabBarViewContent;
   final bool? isAddingPlan;
+  final double? height;
   final void Function()? onAddPlan;
   final void Function()? onDeletePlan;
   final void Function()? onSaveChanges;
@@ -19,7 +20,8 @@ class TabNav extends StatefulWidget {
     this.isAddingPlan = true,
     this.onDeletePlan,
     this.onAddPlan,
-    this.onSaveChanges, // Add this parameter
+    this.onSaveChanges,
+    this.height = 650,
   });
 
   @override
@@ -89,17 +91,14 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Column(
-      children: [
-        Container(
-          decoration: const BoxDecoration(
-            color: ColorsPallete.blue10,
-            borderRadius: BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
-            ),
-          ),
-          child: Column(
+    return Container(
+      decoration: BoxDecoration(
+        color: ColorsPallete.blue10,
+        borderRadius: BorderRadius.circular(10),
+      ),
+      child: Column(
+        children: [
+          Column(
             children: [
               Padding(
                 padding:
@@ -141,7 +140,10 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                           Text(
                             "Practice",
                             style: textTheme.labelSmall?.copyWith(
-                                fontWeight: FontWeight.w800, fontSize: 11),
+                              overflow: TextOverflow.ellipsis,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 11,
+                            ),
                           ),
                           Expanded(
                             child: Radio<PlanType>(
@@ -176,9 +178,10 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
                           Text(
                             "Parcours",
                             style: textTheme.labelLarge?.copyWith(
-                                overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w800,
-                                fontSize: 11),
+                              overflow: TextOverflow.ellipsis,
+                              fontWeight: FontWeight.w800,
+                              fontSize: 11,
+                            ),
                           ),
                           Expanded(
                             child: Radio(
@@ -275,32 +278,21 @@ class _TabNavState extends State<TabNav> with SingleTickerProviderStateMixin {
               ),
             ],
           ),
-        ),
-        Container(
-          decoration: const BoxDecoration(
-              color: ColorsPallete.blue10,
-              borderRadius: BorderRadius.only(
-                  bottomLeft: Radius.circular(10),
-                  bottomRight: Radius.circular(10))),
-          child: Column(
-            children: [
-              const SizedBox(height: 16),
-              SizedBox(
-                height: MediaQuery.of(context).size.height / 2 + 150,
-                child: TabBarView(
-                  controller: tabController,
-                  children: widget.tabBarViewContent.map((content) {
-                    return Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 8),
-                      child: content,
-                    );
-                  }).toList(),
-                ),
-              ),
-            ],
+          const SizedBox(height: 16),
+          SizedBox(
+            height: widget.height,
+            child: TabBarView(
+              controller: tabController,
+              children: widget.tabBarViewContent.map((content) {
+                return Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  child: content,
+                );
+              }).toList(),
+            ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

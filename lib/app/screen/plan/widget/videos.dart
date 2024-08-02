@@ -1,17 +1,19 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/utils/video_utils.dart';
 
 class Videos extends StatefulWidget {
   final UnderSubThemeModel videoData;
-  final void Function() onSelected;
 
-  const Videos({super.key, required this.videoData, required this.onSelected});
+  const Videos({
+    super.key,
+    required this.videoData,
+  });
 
   @override
   State<Videos> createState() => _VideosState();
@@ -24,47 +26,66 @@ class _VideosState extends State<Videos> {
 
     return Row(
       children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: SizedBox(
-            width: 104,
-            height: 104,
-            child: CustomCachedImage(
-              imageUrl: widget.videoData.videoThumbnail,
-              onErrorWidget: Image.asset(AppImageAssets.step),
-            ),
+        SizedBox(
+          width: 104,
+          height: 104,
+          child: VideoDetailsPreview(
+            defaultImageUrl: widget.videoData.videoThumbnail,
+            onThumbnailClicked: () {
+              VideoUtils.displayVideo(
+                context: context,
+                videoId: FormatStringUtils.parseVimeoUrlToID(
+                  widget.videoData.videoUrl,
+                ),
+                defaultImageUrl: widget.videoData.videoThumbnail,
+              );
+            },
           ),
         ),
-        const SizedBox(
-          width: 8,
-        ),
-        GestureDetector(
-          onTap: widget.onSelected,
-          child: Expanded(
+        Expanded(
+          child: SizedBox(
+            height: double.maxFinite,
+            width: double.maxFinite,
             child: Column(
               crossAxisAlignment: CrossAxisAlignment.start,
+              mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
                   widget.videoData.title,
-                  style: textTheme.titleSmall,
+                  style: textTheme.displayLarge!.copyWith(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
                 const SizedBox(
-                  height: 8.5,
+                  height: 8,
                 ),
                 Row(
                   children: [
                     SvgPicture.asset(
                       AppIconAssets.videoSvgIcon,
-                      height: 40,
+                      height: 20,
                     ),
                     const SizedBox(
                       width: 8,
                     ),
                     Text(
-                        FormatStringUtils.formatDuration(
-                            widget.videoData.videoDuration),
-                        style: textTheme.labelLarge!
-                            .copyWith(color: ColorsPallete.blue80))
+                      FormatStringUtils.formatDuration(
+                        widget.videoData.videoDuration,
+                      ),
+                      style: textTheme.labelLarge!.copyWith(
+                        color: ColorsPallete.blue80,
+                      ),
+                    ),
+                    const SizedBox(
+                      width: 5,
+                    ),
+                    Text(
+                      "min",
+                      style: textTheme.displaySmall!.copyWith(
+                        color: ColorsPallete.blue80,
+                      ),
+                    )
                   ],
                 )
               ],

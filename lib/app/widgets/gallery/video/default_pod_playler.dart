@@ -15,14 +15,14 @@ class DefaultPodPlayler extends StatefulWidget {
   final String? vimeoUrl;
   final String? defaultImageUrl;
   final bool? autoPlay;
-  final VideoModel video;
+  final VideoModel? video;
   const DefaultPodPlayler({
     super.key,
     required this.videoId,
     this.defaultImageUrl,
     this.vimeoUrl,
     this.autoPlay = true,
-    required this.video,
+    this.video,
   });
 
   @override
@@ -71,13 +71,17 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
         });
       });
 
-      controller.addListener(_durationChanged);
+      if (widget.video != null) {
+        controller.addListener(_durationChanged);
+      }
     });
     super.initState();
   }
 
   void disposeController() {
-    controller.removeListener(_durationChanged);
+    if (widget.video != null) {
+      controller.removeListener(_durationChanged);
+    }
     controller.dispose();
   }
 
@@ -90,9 +94,9 @@ class _DefaultPodPlaylerState extends State<DefaultPodPlayler> {
   _durationChanged() async {
     if (controller.currentVideoPosition.inSeconds ==
             controller.totalVideoLength.inSeconds - 6 &&
-        !widget.video.isViewed!) {
+        !widget.video!.isViewed!) {
       await Provider.of<HelperProvider>(context, listen: false).viewedVideo(
-        video: widget.video,
+        video: widget.video!,
       );
     }
 

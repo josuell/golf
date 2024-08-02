@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class DateTimePicker extends StatefulWidget {
   final void Function(DateTime?) onDateTimeChanged;
@@ -33,19 +35,11 @@ class _DateTimePickerState extends State<DateTimePicker> {
     );
 
     if (picked != null) {
-      setState(() {
-        selectedDateTime = DateTime(
-          picked.year,
-          picked.month,
-          picked.day,
-          selectedDateTime?.hour ?? 0,
-          selectedDateTime?.minute ?? 0,
-        );
-      });
+      timePickerHandler(picked);
     }
   }
 
-  Future<void> timePickerHandler() async {
+  Future<void> timePickerHandler(DateTime date) async {
     TimeOfDay? picked = await showTimePicker(
       context: context,
       initialTime: selectedDateTime != null
@@ -57,9 +51,9 @@ class _DateTimePickerState extends State<DateTimePicker> {
     if (picked != null) {
       setState(() {
         selectedDateTime = DateTime(
-          selectedDateTime?.year ?? DateTime.now().year,
-          selectedDateTime?.month ?? DateTime.now().month,
-          selectedDateTime?.day ?? DateTime.now().day,
+          date.year,
+          date.month,
+          date.day,
           picked.hour,
           picked.minute,
         );
@@ -70,11 +64,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
   Future<void> pickDateTime() async {
     await datePickerHandler();
     if (selectedDateTime != null) {
-      await timePickerHandler();
-      if (selectedDateTime != null) {
-        widget.onDateTimeChanged(selectedDateTime);
-        print("final date time: $selectedDateTime");
-      }
+      widget.onDateTimeChanged(selectedDateTime);
     }
   }
 
@@ -85,29 +75,61 @@ class _DateTimePickerState extends State<DateTimePicker> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Text("Date et Heure",
-            style: textTheme.displayMedium!.copyWith(
-              fontWeight: FontWeight.bold,
-              color: ColorsPallete.blue80,
-            )),
-        const SizedBox(height: 8),
-        Container(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          decoration: BoxDecoration(
-            color: ColorsPallete.white,
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(
-              color: ColorsPallete.grey,
-            ),
+        Text(
+          "Date et Heure",
+          style: textTheme.displayMedium!.copyWith(
+            fontWeight: FontWeight.bold,
+            color: ColorsPallete.blue80,
           ),
-          child: ListTile(
-            onTap: () async {
-              await pickDateTime();
-            },
-            title: Text(
-              selectedDateTime != null
-                  ? "${selectedDateTime!.day}/${selectedDateTime!.month}/${selectedDateTime!.year} à ${selectedDateTime!.hour}:${selectedDateTime!.minute}"
-                  : "Choisir une date et une heure",
+        ),
+        const SizedBox(height: 8),
+        InkWell(
+          onTap: () async {
+            await pickDateTime();
+          },
+          child: Container(
+            height: 48,
+            width: double.maxFinite,
+            padding: const EdgeInsets.symmetric(
+              horizontal: 16,
+            ),
+            decoration: BoxDecoration(
+              color: ColorsPallete.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: ColorsPallete.grey,
+              ),
+            ),
+            child: Row(
+              crossAxisAlignment: CrossAxisAlignment.center,
+              mainAxisAlignment: MainAxisAlignment.start,
+              children: [
+                Expanded(
+                  child: Text(
+                    selectedDateTime != null
+                        ? FormatStringUtils.formatDateToLong(
+                            selectedDateTime!,
+                            Localizations.localeOf(context),
+                          )
+                        : "Choisissez votre Jour et heure",
+                    style: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                      color: selectedDateTime != null
+                          ? ColorsPallete.blue80
+                          : ColorsPallete.grey60,
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: double.maxFinite,
+                  width: 16,
+                  child: Icon(
+                    FontAwesomeIcons.chevronDown,
+                    size: 16,
+                    color: ColorsPallete.blue80,
+                  ),
+                )
+              ],
             ),
           ),
         ),

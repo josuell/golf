@@ -78,9 +78,12 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
     return Stack(
       fit: StackFit.expand,
       children: [
-        CustomCachedImage(
-          imageUrl: widget.defaultImageUrl,
-          defaultImageErrorPath: AppImageAssets.golf,
+        ClipRRect(
+          borderRadius: BorderRadius.circular(16),
+          child: CustomCachedImage(
+            imageUrl: widget.defaultImageUrl,
+            defaultImageErrorPath: AppImageAssets.golf,
+          ),
         ),
         Positioned.fill(
             child: Center(

@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
@@ -34,9 +35,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
 
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
-  List<String> planHoursData = [];
-  List<String> sectorTitle = [];
-  List<String> themeTitle = ["spin"];
+  List<TrainingTimePlanModel> planHoursData = [];
 
   List<String> days = ["Lundi", "Mardi"];
   List<String> hours = ["9h30", "10h30"];
@@ -46,49 +45,29 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
   void initState() {
     super.initState();
     planModel = PlanCreatedModel(
-      date: DateTime.now(),
-      duration: 1,
       navigation: widget.navigationType,
-      sectorPlanModel: SectorPlanModel(
+      sectorPlanModel: const SectorPlanModel(
         id: 0,
         uuid: "shih",
         title: "Aucun",
         theme: [],
       ),
+      theme: const ThemePlanModel(
+        id: 0,
+        uuid: "uuid",
+        title: "title",
+      ),
     );
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      final provider = Provider.of<PlanProvider>(context, listen: false);
-      getAddPlanHours();
-      getSectornTheme();
-      getMenuImportList();
-      setState(() {
-        planModel = PlanCreatedModel(
-          date: DateTime.now(),
-          duration: 1,
-          navigation: widget.navigationType,
-          sectorPlanModel: provider.sectornThemePlan.first,
-          video: null,
-        );
-      });
-    });
-  }
-
-  getAddPlanHours() async {
-    var provider = Provider.of<PlanProvider>(context, listen: false);
-    await provider.getPlanHours();
-    planHoursData = provider.planHours.map((model) => model.duration).toList();
-  }
-
-  getSectornTheme() async {
-    var provider = Provider.of<PlanProvider>(context, listen: false);
-    await provider.getSectornThemeData();
-    sectorTitle =
-        provider.sectornThemePlan.map((sector) => sector.title).toList();
-  }
-
-  getMenuImportList() async {
-    var provider = Provider.of<PlanProvider>(context, listen: false);
-    await provider.getMenuImportList();
+    final provider = Provider.of<PlanProvider>(context, listen: false);
+    planHoursData = provider.planHours;
+    // SectorPlanModel sectorPlanModel = provider.sectorThemePlan.first;
+    // planModel = PlanCreatedModel(
+    //   date: DateTime.now(),
+    //   duration: 1,
+    //   navigation: widget.navigationType,
+    //   sectorPlanModel: sectorPlanModel,
+    //   video: null,
+    // );
   }
 
   void handleDateChanged(DateTime? dateTime) {
@@ -116,67 +95,71 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             selectedDateTime: planModel?.date,
           ),
           const SizedBox(height: 15),
-          planHoursData.isNotEmpty
-              ? LabelWithDropdown(
-                  dropdownList: planHoursData,
-                  labelText: "Temps",
-                  direction: Axis.vertical,
-                  onChange: (index, labelIndex) {
-                    print('label temps: ${planHoursData[index]}');
-                    index = index + 1;
-                    setState(() {
-                      planModel!.setDuration(planHoursData[index]);
-                    });
-                    print("index temps: $index");
-                  },
-                )
-              : Container(),
-          const SizedBox(height: 14),
-          planProvider.sectornThemePlan.isNotEmpty
-              ? LabelWithDropdown(
-                  dropdownList: planProvider.sectornThemePlan
-                      .map((sector) => sector.title)
-                      .toList(),
-                  labelText: "Secteur",
-                  direction: Axis.vertical,
-                  onChange: (index, labelIndex) {
-                    setState(() {
-                      planModel!.setSector(
-                        planProvider.sectornThemePlan[index],
-                      );
-                      themePlanModel.clear();
-                      themePlanModel
-                          .addAll(planProvider.sectornThemePlan[index].theme);
-                    });
-                  },
-                )
-              : Container(),
+          LabelWithDropdown(
+            isExpanded: false,
+            dropdownList: planHoursData.map((model) => model.duration).toList(),
+            hintText: "Choisissez le temps d'entrainement",
+            labelText: "Temps",
+            direction: Axis.vertical,
+            autoSelectLastIndex: false,
+            onChange: (index, labelIndex) {
+              index = index + 1;
+              setState(() {
+                planModel!.setDuration(planHoursData[index]);
+              });
+            },
+          ),
+          const SizedBox(height: 16),
+          Visibility(
+            visible: planProvider.sectorThemePlan.isNotEmpty,
+            child: LabelWithDropdown(
+              isExpanded: false,
+              dropdownList: planProvider.sectorThemePlan
+                  .map((sector) => sector.title!)
+                  .toList(),
+              labelText: "Secteur",
+              autoSelectLastIndex: false,
+              direction: Axis.vertical,
+              hintText: "Choisissez le secteur",
+              onChange: (index, labelIndex) {
+                setState(() {
+                  planModel!.setSector(
+                    planProvider.sectorThemePlan[index],
+                  );
+                  themePlanModel.clear();
+                  themePlanModel.addAll(
+                    planProvider.sectorThemePlan[index].theme!,
+                  );
+                });
+              },
+            ),
+          ),
           const SizedBox(height: 16),
           Visibility(
             visible: themePlanModel.isNotEmpty,
             child: LabelWithDropdown(
+              isExpanded: false,
               dropdownList: themePlanModel.map((theme) => theme.title).toList(),
               labelText: "Thème",
               direction: Axis.vertical,
+              // hintText: "Choisissez le thème",
               onChange: (index, labelIndex) {
                 setState(() {
                   planModel!.setTheme(
                     themePlanModel[index],
                   );
                 });
-                print("theme uuid: ${themePlanModel[index].title}");
               },
             ),
           ),
           const SizedBox(height: 16),
           Upload(
-            onHandleUpload: (value) {
-              print(value);
-            },
             menuImportData:
                 planProvider.menuImportList.map((menu) => menu).toList(),
             onCallback: (video) {
-              print(video);
+              setState(() {
+                planModel!.setVideo(video);
+              });
             },
           ),
           Column(
@@ -198,22 +181,22 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                   planProvider.savePracticePlan(planModel!);
                 },
               ),
-              const SizedBox(
-                height: 24,
-              ),
-              // GestureDetector(
-              //   onTap: () {},
-              //   child: Text(
-              //     "Supprimer le thème de travail",
-              //     style: textTheme.bodyMedium!.copyWith(
-              //       color: ColorsPallete.red70,
-              //       fontWeight: FontWeight.w700,
-              //       decoration: TextDecoration.underline,
-              //       decorationColor: ColorsPallete.red70,
-              //     ),
-              //   ),
-              // ),
             ],
+          ),
+          const SizedBox(
+            height: 16,
+          ),
+          TextButton(
+            child: Text(
+              "Supprimer le thème de travail",
+              style: textTheme.bodyMedium!.copyWith(
+                color: ColorsPallete.red70,
+                fontWeight: FontWeight.w700,
+                decoration: TextDecoration.underline,
+                decorationColor: ColorsPallete.red70,
+              ),
+            ),
+            onPressed: () {},
           )
         ],
       );

@@ -1,33 +1,30 @@
-import 'package:equatable/equatable.dart';
 import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 
-class PlanCreatedModel extends Equatable {
-  late DateTime date;
-  late dynamic duration;
+class PlanCreatedModel {
+  DateTime? date;
+  TrainingTimePlanModel? duration;
   late String navigation;
   late SectorPlanModel sectorPlanModel;
   ThemePlanModel? theme;
-  String? video;
+  UnderSubThemeModel? video;
 
   PlanCreatedModel({
-    required this.date,
-    required this.duration,
+    this.date,
+    this.duration,
     required this.navigation,
     required this.sectorPlanModel,
     this.theme,
     this.video,
   });
 
-  @override
-  List<Object> get props =>
-      [date, duration, navigation, sectorPlanModel, theme!, video!];
-
   void setDate(DateTime date) {
     this.date = date;
   }
 
-  void setDuration(dynamic duration) {
+  void setDuration(TrainingTimePlanModel duration) {
     this.duration = duration;
   }
 
@@ -43,18 +40,18 @@ class PlanCreatedModel extends Equatable {
     this.theme = theme;
   }
 
-  void setVideo(String video) {
+  void setVideo(UnderSubThemeModel video) {
     this.video = video;
   }
 
   Map<String, dynamic> toJson() {
     return {
       'date': date.toString(),
-      'duration': duration,
+      'duration': duration!.id,
       'navigation': navigation,
       'sector': sectorPlanModel.uuid,
       'theme': theme!.uuid,
-      'video': video,
+      'video': video!.uuid,
     };
   }
 }

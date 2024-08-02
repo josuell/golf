@@ -5,25 +5,16 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:provider/provider.dart';
 
 class PlanAddedCard extends StatelessWidget {
-  final String navigationType;
-  final String daytime;
-  final String sectorTitle;
-  final String themeTitle;
-  final String duration;
   final PlanCreatedModel planCreatedModel;
   final int index;
 
   const PlanAddedCard({
     super.key,
-    required this.navigationType,
-    required this.daytime,
-    required this.sectorTitle,
-    required this.themeTitle,
     required this.index,
-    required this.duration,
     required this.planCreatedModel,
   });
 
@@ -38,7 +29,7 @@ class PlanAddedCard extends StatelessWidget {
         .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold);
 
     String getNavigationIcon() {
-      switch (navigationType) {
+      switch (planCreatedModel.navigation) {
         case 'PRACTICE':
           title = "PRACTICE";
           return AppIconAssets.practiceIcon;
@@ -97,19 +88,34 @@ class PlanAddedCard extends StatelessWidget {
               Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  Text(daytime, style: textStyle),
+                  Text(
+                    FormatStringUtils.formatDateToLong(
+                      planCreatedModel.date!,
+                      Localizations.localeOf(context),
+                    ),
+                    style: textStyle,
+                  ),
                   const SizedBox(
                     height: 4,
                   ),
-                  Text('Secteur : $sectorTitle', style: textStyle),
+                  Text(
+                    'Secteur : ${planCreatedModel.sectorPlanModel.title}',
+                    style: textStyle,
+                  ),
                   const SizedBox(
                     height: 4,
                   ),
-                  Text('Thème : $themeTitle', style: textStyle),
+                  Text(
+                    'Thème : ${planCreatedModel.theme!.title}',
+                    style: textStyle,
+                  ),
                   const SizedBox(
                     height: 4,
                   ),
-                  Text('Temps : $duration', style: textStyle)
+                  Text(
+                    'Temps : ${planCreatedModel.duration!.duration}',
+                    style: textStyle,
+                  ),
                 ],
               ),
               const SizedBox(

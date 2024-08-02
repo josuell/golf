@@ -15,7 +15,7 @@ class CustomButton extends StatelessWidget {
     this.borderColor = ColorsPallete.grey20,
     required this.onPressed,
     this.height = 48,
-    this.radius = 16,
+    this.radius = 50,
   });
 
   @override
