@@ -80,8 +80,9 @@ class _AddPlanScreenState extends State<AddPlanScreen>
 
     return Consumer<PlanProvider>(
       builder: (context, planProvider, child) {
-        SchedulerBinding.instance.addPostFrameCallback(
-          (_) {
+        Future.delayed(
+          (const Duration(seconds: 2)),
+          () {
             if (planProvider.hasError) {
               planProvider.resetError();
               showDialog(

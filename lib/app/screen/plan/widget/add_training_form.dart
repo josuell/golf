@@ -60,21 +60,13 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
     );
     final provider = Provider.of<PlanProvider>(context, listen: false);
     planHoursData = provider.planHours;
-    // SectorPlanModel sectorPlanModel = provider.sectorThemePlan.first;
-    // planModel = PlanCreatedModel(
-    //   date: DateTime.now(),
-    //   duration: 1,
-    //   navigation: widget.navigationType,
-    //   sectorPlanModel: sectorPlanModel,
-    //   video: null,
-    // );
   }
 
   void handleDateChanged(DateTime? dateTime) {
     setState(() {
       selectedDate = dateTime;
+      planModel!.setDate(selectedDate!);
     });
-    planModel!.setDate(selectedDate!);
   }
 
   @override
@@ -156,11 +148,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
           Upload(
             menuImportData:
                 planProvider.menuImportList.map((menu) => menu).toList(),
-            onCallback: (video) {
-              setState(() {
-                planModel!.setVideo(video);
-              });
-            },
+            onCallback: (video) {},
           ),
           Column(
             children: [
@@ -178,6 +166,9 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                       color: ColorsPallete.white, fontWeight: FontWeight.w700),
                 ),
                 onPressed: () {
+                  setState(() {
+                    planModel!.setVideo(planProvider.videoUnderSubThemeModel!);
+                  });
                   planProvider.savePracticePlan(planModel!);
                 },
               ),

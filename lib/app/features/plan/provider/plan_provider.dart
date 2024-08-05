@@ -29,6 +29,7 @@ class PlanProvider with ChangeNotifier {
   List<PlanCreatedModel> listPreSavedPlan = [];
 
   PlanCreatedModel? selectedPlan;
+  UnderSubThemeModel? videoUnderSubThemeModel;
   bool onEditingPlan = false;
 
   //plan
@@ -46,6 +47,15 @@ class PlanProvider with ChangeNotifier {
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
+    notifyListeners();
+  }
+
+  void setVideoOnCreateTraining({UnderSubThemeModel? video}) {
+    if (video != null) {
+      videoUnderSubThemeModel = video;
+    } else {
+      videoUnderSubThemeModel = null;
+    }
     notifyListeners();
   }
 
@@ -73,7 +83,7 @@ class PlanProvider with ChangeNotifier {
     } else {
       addPreCreatePlanData(plan);
     }
-    notifyListeners();
+    setVideoOnCreateTraining(video: null);
   }
 
   void addPreCreatePlanData(PlanCreatedModel data) {

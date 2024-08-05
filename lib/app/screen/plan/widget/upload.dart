@@ -33,7 +33,7 @@ class _UploadState extends State<Upload> {
 
   uploadHandler() async {
     try {
-      await _dialogBuilder(context);
+      await _dialogBuilder();
     } catch (e) {
       throw Exception(e);
     } finally {
@@ -43,36 +43,28 @@ class _UploadState extends State<Upload> {
     }
   }
 
-  void openVideoLibraryDialog(BuildContext context, String uuid) {
-    var provider = Provider.of<PlanProvider>(context, listen: false);
+  void openVideoLibraryDialog(String uuid) {
     showGeneralDialog(
       context: context,
       pageBuilder: (context, animation, secondaryAnimation) {
         return ChoiceVideoScreen(
           videoCategoriesUuid: uuid,
-          getData: provider.getListVideoCategory,
-          onCallback: (video) {
-            widget.onCallback(video);
-            setState(() {
-              this.video = video;
-            });
-            Navigator.of(context).pop();
-          },
+          onCallback: (video) {},
         );
       },
     );
   }
 
-  Future<void> _dialogBuilder(BuildContext context) {
+  Future<void> _dialogBuilder() {
     return showDialog<void>(
       context: context,
-      builder: (ctx) {
+      builder: (context) {
         return LibraryDialog(
           title: 'Importer une vidéo de',
           libraryList:
               widget.menuImportData.map((element) => element.title).toList(),
           onTap: (index, value) {
-            openVideoLibraryDialog(context, widget.menuImportData[index].uuid);
+            openVideoLibraryDialog(widget.menuImportData[index].uuid);
           },
         );
       },
@@ -83,44 +75,50 @@ class _UploadState extends State<Upload> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return InkWell(
-      onTap: () => uploadHandler(),
-      child: Container(
-        width: double.maxFinite,
-        height: 160,
-        decoration: BoxDecoration(
-          color: video != null ? null : ColorsPallete.blue80,
-          image: video != null
-              ? DecorationImage(
-                  fit: BoxFit.cover,
-                  image: CachedNetworkImageProvider(video!.videoThumbnail),
-                )
-              : null,
-          borderRadius: BorderRadius.circular(16),
+    return Consumer<PlanProvider>(builder: (context, planProvider, _) {
+      return InkWell(
+        onTap: () => uploadHandler(),
+        child: Container(
+          width: double.maxFinite,
+          height: 160,
+          decoration: BoxDecoration(
+            color: planProvider.videoUnderSubThemeModel != null
+                ? null
+                : ColorsPallete.blue80,
+            image: planProvider.videoUnderSubThemeModel != null
+                ? DecorationImage(
+                    fit: BoxFit.cover,
+                    image: CachedNetworkImageProvider(
+                      planProvider.videoUnderSubThemeModel!.videoThumbnail,
+                    ),
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(16),
+          ),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Container(
+                padding: const EdgeInsets.all(8),
+                decoration: const BoxDecoration(
+                  color: Colors.green,
+                  shape: BoxShape.circle,
+                ),
+                child: const Icon(
+                  Icons.add,
+                  color: Colors.black,
+                ),
+              ),
+              Text(
+                "Importer une vidéo",
+                style: textTheme.labelLarge?.copyWith(
+                  color: ColorsPallete.white,
+                ),
+              ),
+            ],
+          ),
         ),
-        child: Column(
-          mainAxisAlignment: MainAxisAlignment.center,
-          children: [
-            Container(
-              padding: const EdgeInsets.all(8),
-              decoration: const BoxDecoration(
-                color: Colors.green,
-                shape: BoxShape.circle,
-              ),
-              child: const Icon(
-                Icons.add,
-                color: Colors.black,
-              ),
-            ),
-            Text(
-              "Importer une vidéo",
-              style: textTheme.labelLarge?.copyWith(
-                color: ColorsPallete.white,
-              ),
-            ),
-          ],
-        ),
-      ),
-    );
+      );
+    });
   }
 }

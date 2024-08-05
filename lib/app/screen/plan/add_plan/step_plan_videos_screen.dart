@@ -19,41 +19,37 @@ class StepPlanVideos extends StatefulWidget {
 class _StepPlanVideosState extends State<StepPlanVideos> {
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            const CustomSearchBar(),
-            const SizedBox(
-              height: 16,
-            ),
-            Expanded(
-              child: Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: ListView.builder(
-                  itemCount: widget.videoData.length,
-                  itemBuilder: (context, index) {
-                    return InkWell(
-                      onTap: () {
-                        widget.onTap(
-                          widget.videoData[index],
-                        );
-                      },
-                      child: Container(
-                        height: 104,
-                        margin: const EdgeInsets.only(bottom: 16),
-                        child: Videos(
-                          videoData: widget.videoData[index],
-                        ),
-                      ),
+    return Column(
+      children: [
+        const CustomSearchBar(),
+        const SizedBox(
+          height: 16,
+        ),
+        Expanded(
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: ListView.builder(
+              itemCount: widget.videoData.length,
+              itemBuilder: (context, index) {
+                return InkWell(
+                  onTap: () {
+                    widget.onTap(
+                      widget.videoData[index],
                     );
                   },
-                ),
-              ),
+                  child: Container(
+                    height: 104,
+                    margin: const EdgeInsets.only(bottom: 16),
+                    child: Videos(
+                      videoData: widget.videoData[index],
+                    ),
+                  ),
+                );
+              },
             ),
-          ],
+          ),
         ),
-      ),
+      ],
     );
   }
 }
