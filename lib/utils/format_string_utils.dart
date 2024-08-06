@@ -53,13 +53,24 @@ class FormatStringUtils {
     }).join(' ');
   }
 
-  static String formatDateToLong(DateTime dateTime, Locale local) {
-    final DateFormat formatter = DateFormat(
-      'EEEE dd MMMM - HH:mm',
+  static String formatDateTimeToLong(DateTime dateTime, Locale local) {
+    final DateFormat dateFormatter = DateFormat(
+      'EEEE dd MMMM',
       local.languageCode,
     );
-    String formattedString = formatter.format(dateTime);
-    return toPascalCase(formattedString);
+    String dateFormatterString = dateFormatter.format(dateTime);
+    final String timeFormatter = formatTime(dateTime);
+    final String formatter = "$dateFormatterString - $timeFormatter";
+    return toPascalCase(formatter);
+  }
+
+  static String formatDateToLong(DateTime dateTime, Locale local) {
+    final DateFormat dateFormatter = DateFormat(
+      'EEEE dd MMMM',
+      local.languageCode,
+    );
+    String dateFormatterString = dateFormatter.format(dateTime);
+    return toPascalCase(dateFormatterString);
   }
 
   static String formatTime(DateTime dateTime) {

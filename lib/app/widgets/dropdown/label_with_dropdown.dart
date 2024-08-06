@@ -96,8 +96,9 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                   key: UniqueKey(),
                   isExpanded: widget.isExpanded!,
                   decoration: const InputDecoration(
-                      border: InputBorder.none,
-                      contentPadding: EdgeInsets.all(0)),
+                    border: InputBorder.none,
+                    contentPadding: EdgeInsets.all(0),
+                  ),
                   hint: Text(
                     widget.hintText!,
                     style: textTheme.displayMedium!.copyWith(

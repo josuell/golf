@@ -236,5 +236,14 @@
     "successful":"Réussi",
     "notSuccessful":"Non Réussi",
     "others":"Autres",
-    "deleteTraining":"Supprimer des entrainements"
+    "deleteTraining":"Supprimer des entrainements",
+    "at":"à",
+    "chooseSectorGame":"Choisir votre secteur de jeu",
+    "chooseDateTime":"Choisissez votre Jour et heure",
+    "makeTrainingToWeekly":"Rendre l’entrainement hebdomadaire",
+    "chooseTrainingTime":"Choisissez le temps d’entrainement",
+    "chooseSector":"Choisissez le secteur",
+    "chooseTheme":"Choisissez le thème",
+    "validatePlanning":"Valider mon planning",
+    "saveChanges":"Enregistrer les modification"
 }

@@ -29,19 +29,10 @@ class PlanProvider with ChangeNotifier {
   List<PlanCreatedModel> listPreSavedPlan = [];
 
   PlanCreatedModel? selectedPlan;
+  PlanCreatedModel? preSavedPlan;
   UnderSubThemeModel? videoUnderSubThemeModel;
-  bool onEditingPlan = false;
 
-  //plan
-  DateTime? selectedDate;
-  int selectedDuration = 1;
-  String selectedDurationTitle = '';
-  String selectedNavigation = '';
-  String selectedSector = '';
-  String selectedSectorTitle = '';
-  String selectedTheme = '';
-  String selectedThemeTitle = '';
-  String selectedVideo = '';
+  bool isEditingPlan = false;
 
   int? editingPlanIndex;
 
@@ -66,29 +57,37 @@ class PlanProvider with ChangeNotifier {
 
   void deletePresavedPlan(int index) {
     preCreatedPlanData.removeAt(index);
+    resetEditingPlanState();
+  }
+
+  void setPlanCreatedModel(PlanCreatedModel plan) {
+    selectedPlan = plan;
     notifyListeners();
   }
 
   void setEditingPlan(int index, PlanCreatedModel plan) {
     editingPlanIndex = index;
-    selectedPlan = plan;
-    onEditingPlan = true;
+    isEditingPlan = true;
+    setPlanCreatedModel(plan);
+  }
+
+  void resetEditingPlanState() {
+    selectedPlan = null;
+    isEditingPlan = false;
+    editingPlanIndex = null;
     notifyListeners();
   }
 
   void savePracticePlan(PlanCreatedModel plan) {
-    if (editingPlanIndex != null) {
-      preCreatedPlanData[editingPlanIndex!] = plan;
-      editingPlanIndex = null;
-    } else {
-      addPreCreatePlanData(plan);
-    }
+    addPreCreatePlanData(plan);
+
+    resetEditingPlanState();
     setVideoOnCreateTraining(video: null);
   }
 
   void addPreCreatePlanData(PlanCreatedModel data) {
     preCreatedPlanData.add(data);
-    onEditingPlan = false;
+    isEditingPlan = false;
     notifyListeners();
   }
 
@@ -160,6 +159,11 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
+  void updateThemes(int sectorIndex) {
+    themes = sectorThemePlan[sectorIndex].theme!;
+    notifyListeners();
+  }
+
   Future<void> getPlanHours() async {
     try {
       changeLoading(true);
@@ -175,22 +179,6 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       sectorThemePlan = await _planService.getSectorThemePlan();
-    } catch (e) {
-      hasError = true;
-    } finally {
-      changeLoading(false);
-    }
-  }
-
-  void updateThemes(int sectorIndex) {
-    themes = sectorThemePlan[sectorIndex].theme!;
-    notifyListeners();
-  }
-
-  Future<void> getMenuImportList() async {
-    try {
-      changeLoading(true);
-      menuImportList = await _planService.getMenuImportList();
     } catch (e) {
       hasError = true;
     } finally {
@@ -227,6 +215,17 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       stepPlanList = await _planService.getStepPlanList(uuid, category);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getMenuImportList() async {
+    try {
+      changeLoading(true);
+      menuImportList = await _planService.getMenuImportList();
     } catch (e) {
       hasError = true;
     } finally {

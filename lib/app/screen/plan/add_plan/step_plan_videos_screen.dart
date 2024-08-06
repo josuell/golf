@@ -3,7 +3,7 @@ import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/videos.dart';
 import 'package:inside_golf_mobile/app/widgets/search_bar/custom_search_bar.dart';
 
-class StepPlanVideos extends StatefulWidget {
+class StepPlanVideos extends StatelessWidget {
   final List<UnderSubThemeModel> videoData;
   final void Function(UnderSubThemeModel video) onTap;
   const StepPlanVideos({
@@ -12,11 +12,6 @@ class StepPlanVideos extends StatefulWidget {
     required this.onTap,
   });
 
-  @override
-  State<StepPlanVideos> createState() => _StepPlanVideosState();
-}
-
-class _StepPlanVideosState extends State<StepPlanVideos> {
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -29,19 +24,19 @@ class _StepPlanVideosState extends State<StepPlanVideos> {
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
             child: ListView.builder(
-              itemCount: widget.videoData.length,
+              itemCount: videoData.length,
               itemBuilder: (context, index) {
                 return InkWell(
                   onTap: () {
-                    widget.onTap(
-                      widget.videoData[index],
+                    onTap(
+                      videoData[index],
                     );
                   },
                   child: Container(
                     height: 104,
                     margin: const EdgeInsets.only(bottom: 16),
                     child: Videos(
-                      videoData: widget.videoData[index],
+                      videoData: videoData[index],
                     ),
                   ),
                 );

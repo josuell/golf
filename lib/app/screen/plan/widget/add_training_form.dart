@@ -1,21 +1,21 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class AddTrainingForm extends StatefulWidget {
   final bool? isAddingPlan;
   final bool? hasSector;
-  final String navigationType;
+  final PlanCreatedModel? planCreatedModel;
+  final TrainingType navigationType;
   final void Function() onCallback;
   const AddTrainingForm({
     super.key,
@@ -23,6 +23,7 @@ class AddTrainingForm extends StatefulWidget {
     this.hasSector = true,
     required this.navigationType,
     required this.onCallback,
+    this.planCreatedModel,
   });
 
   @override
@@ -31,33 +32,21 @@ class AddTrainingForm extends StatefulWidget {
 
 class _AddTrainingFormState extends State<AddTrainingForm> {
   PlanCreatedModel? planModel;
-  List<ThemePlanModel> themePlanModel = [];
 
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
   List<TrainingTimePlanModel> planHoursData = [];
-
-  List<String> days = ["Lundi", "Mardi"];
-  List<String> hours = ["9h30", "10h30"];
-  List<String> times = ["30min", "60min"];
+  bool isEditing = false;
+  final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
 
   @override
   void initState() {
     super.initState();
-    planModel = PlanCreatedModel(
-      navigation: widget.navigationType,
-      sectorPlanModel: const SectorPlanModel(
-        id: 0,
-        uuid: "shih",
-        title: "Aucun",
-        theme: [],
-      ),
-      theme: const ThemePlanModel(
-        id: 0,
-        uuid: "uuid",
-        title: "title",
-      ),
-    );
+    if (widget.planCreatedModel != null) {
+      planModel = widget.planCreatedModel;
+    } else {
+      planModel = PlanCreatedModel(navigation: widget.navigationType);
+    }
     final provider = Provider.of<PlanProvider>(context, listen: false);
     planHoursData = provider.planHours;
   }
@@ -65,131 +54,164 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
   void handleDateChanged(DateTime? dateTime) {
     setState(() {
       selectedDate = dateTime;
-      planModel!.setDate(selectedDate!);
+      planModel!.setDate = selectedDate!;
     });
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<PlanProvider>(builder: (context, planProvider, _) {
-      SchedulerBinding.instance.addPostFrameCallback((_) {
-        if (planProvider.onEditingPlan && planProvider.selectedPlan != null) {
-          setState(() {
-            planModel = planProvider.selectedPlan;
-          });
-        }
-      });
-      return Column(
-        children: [
-          DateTimePicker(
-            onDateTimeChanged: handleDateChanged,
-            selectedDateTime: planModel?.date,
-          ),
-          const SizedBox(height: 15),
-          LabelWithDropdown(
-            isExpanded: false,
-            dropdownList: planHoursData.map((model) => model.duration).toList(),
-            hintText: "Choisissez le temps d'entrainement",
-            labelText: "Temps",
-            direction: Axis.vertical,
-            autoSelectLastIndex: false,
-            onChange: (index, labelIndex) {
-              index = index + 1;
-              setState(() {
-                planModel!.setDuration(planHoursData[index]);
-              });
-            },
-          ),
-          const SizedBox(height: 16),
-          Visibility(
-            visible: planProvider.sectorThemePlan.isNotEmpty,
-            child: LabelWithDropdown(
+      return Scaffold(
+        backgroundColor: Colors.transparent,
+        key: _key,
+        body: Column(
+          children: [
+            DateTimePicker(
+              onDateTimeChanged: handleDateChanged,
+              selectedDateTime: planModel!.date,
+            ),
+            const SizedBox(height: 15),
+            LabelWithDropdown(
               isExpanded: false,
-              dropdownList: planProvider.sectorThemePlan
-                  .map((sector) => sector.title!)
-                  .toList(),
-              labelText: "Secteur",
+              dropdownList:
+                  planHoursData.map((model) => model.duration).toList(),
+              hintText: word.chooseTrainingTime,
+              labelText: word.time,
+              direction: Axis.vertical,
+              selectedValue: planModel?.duration == null
+                  ? null
+                  : planModel!.duration!.duration,
               autoSelectLastIndex: false,
-              direction: Axis.vertical,
-              hintText: "Choisissez le secteur",
               onChange: (index, labelIndex) {
+                index = index + 1;
                 setState(() {
-                  planModel!.setSector(
-                    planProvider.sectorThemePlan[index],
-                  );
-                  themePlanModel.clear();
-                  themePlanModel.addAll(
-                    planProvider.sectorThemePlan[index].theme!,
-                  );
+                  planModel!.setDuration = planHoursData[index];
                 });
               },
             ),
-          ),
-          const SizedBox(height: 16),
-          Visibility(
-            visible: themePlanModel.isNotEmpty,
-            child: LabelWithDropdown(
-              isExpanded: false,
-              dropdownList: themePlanModel.map((theme) => theme.title).toList(),
-              labelText: "Thème",
-              direction: Axis.vertical,
-              // hintText: "Choisissez le thème",
-              onChange: (index, labelIndex) {
-                setState(() {
-                  planModel!.setTheme(
-                    themePlanModel[index],
-                  );
-                });
-              },
-            ),
-          ),
-          const SizedBox(height: 16),
-          Upload(
-            menuImportData:
-                planProvider.menuImportList.map((menu) => menu).toList(),
-            onCallback: (video) {},
-          ),
-          Column(
-            children: [
-              const SizedBox(
-                height: 16,
-              ),
-              CustomButton(
-                backgroundColor: ColorsPallete.green60,
-                borderColor: ColorsPallete.green60,
-                text: Text(
-                  widget.isAddingPlan!
-                      ? "VALIDER MON ENTRAINEMENT"
-                      : "ENREGISTRER LES MODIFICATIONS",
-                  style: textTheme.labelLarge!.copyWith(
-                      color: ColorsPallete.white, fontWeight: FontWeight.w700),
-                ),
-                onPressed: () {
+            const SizedBox(height: 16),
+            Visibility(
+              visible: planProvider.sectorThemePlan.isNotEmpty,
+              child: LabelWithDropdown(
+                isExpanded: false,
+                dropdownList: planProvider.sectorThemePlan
+                    .map((sector) => sector.title!)
+                    .toList(),
+                labelText: word.sector,
+                autoSelectLastIndex: false,
+                selectedValue: planModel?.sectorPlanModel == null
+                    ? null
+                    : planModel!.sectorPlanModel!.title,
+                direction: Axis.vertical,
+                hintText: word.chooseSector,
+                onChange: (index, labelIndex) {
                   setState(() {
-                    planModel!.setVideo(planProvider.videoUnderSubThemeModel!);
+                    planModel!.setSector = planProvider.sectorThemePlan[index];
                   });
-                  planProvider.savePracticePlan(planModel!);
                 },
               ),
-            ],
-          ),
-          const SizedBox(
-            height: 16,
-          ),
-          TextButton(
-            child: Text(
-              "Supprimer le thème de travail",
-              style: textTheme.bodyMedium!.copyWith(
-                color: ColorsPallete.red70,
-                fontWeight: FontWeight.w700,
-                decoration: TextDecoration.underline,
-                decorationColor: ColorsPallete.red70,
+            ),
+            const SizedBox(height: 16),
+            Visibility(
+              visible: planModel!.sectorPlanModel != null &&
+                  planModel!.sectorPlanModel!.theme!.isNotEmpty,
+              child: LabelWithDropdown(
+                isExpanded: false,
+                dropdownList: planModel!.sectorPlanModel != null
+                    ? planModel!.sectorPlanModel!.theme!
+                        .map((theme) => theme.title)
+                        .toList()
+                    : [],
+                labelText: word.theme,
+                direction: Axis.vertical,
+                selectedValue:
+                    planModel?.theme == null ? null : planModel!.theme!.title,
+                hintText: word.chooseTheme,
+                onChange: (index, labelIndex) {
+                  setState(() {
+                    planModel!.setTheme =
+                        planModel!.sectorPlanModel!.theme![index];
+                  });
+                },
               ),
             ),
-            onPressed: () {},
-          )
-        ],
+            const SizedBox(height: 16),
+            Upload(
+              menuImportData:
+                  planProvider.menuImportList.map((menu) => menu).toList(),
+              video: planModel!.video,
+              onCallback: (video) {
+                setState(() {
+                  planModel!.setVideo = video;
+                });
+              },
+            ),
+            Column(
+              children: [
+                const SizedBox(
+                  height: 16,
+                ),
+                Visibility(
+                  visible: (planModel!.date != null) &&
+                      (planModel!.duration != null) &&
+                      (planModel!.sectorPlanModel != null) &&
+                      (planModel!.theme != null) &&
+                      (planModel!.video != null),
+                  child: CustomButton(
+                    backgroundColor: ColorsPallete.green60,
+                    borderColor: ColorsPallete.green60,
+                    text: Text(
+                      widget.planCreatedModel == null
+                          ? word.validateTraining.toUpperCase()
+                          : word.saveChanges.toUpperCase(),
+                      style: textTheme.labelLarge!.copyWith(
+                          color: ColorsPallete.white,
+                          fontWeight: FontWeight.w700),
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        planModel!.setNavigation = widget.navigationType;
+                      });
+                      if (widget.planCreatedModel != null) {
+                        planProvider.setEditingPlan(
+                          planProvider.editingPlanIndex!,
+                          planModel!,
+                        );
+                      } else {
+                        planProvider.savePracticePlan(planModel!);
+                      }
+                      widget.onCallback();
+                    },
+                  ),
+                ),
+              ],
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            TextButton(
+              child: Text(
+                word.deleteThemeWork,
+                style: textTheme.bodyMedium!.copyWith(
+                  color: ColorsPallete.red70,
+                  fontWeight: FontWeight.w700,
+                  decoration: TextDecoration.underline,
+                  decorationColor: ColorsPallete.red70,
+                ),
+              ),
+              onPressed: () {
+                if (widget.planCreatedModel != null) {
+                  planProvider.deletePresavedPlan(
+                    planProvider.editingPlanIndex!,
+                  );
+                }
+                widget.onCallback();
+              },
+            )
+          ],
+        ),
       );
     });
   }
