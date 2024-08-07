@@ -240,5 +240,14 @@
     "congratulationMessage":"Bravo vous avez réussi votre exercice !",
     "deceptionMessage":"Dommage, vous n'avez pas réussi votre exercice !",
     "nextExercice":"Exercice suivant",
-    "finishTraining":"Terminer l'entrainement"
+    "finishTraining":"Terminer l'entrainement",
+    "at":"à",
+    "chooseSectorGame":"Choisir votre secteur de jeu",
+    "chooseDateTime":"Choisissez votre Jour et heure",
+    "makeTrainingToWeekly":"Rendre l’entrainement hebdomadaire",
+    "chooseTrainingTime":"Choisissez le temps d’entrainement",
+    "chooseSector":"Choisissez le secteur",
+    "chooseTheme":"Choisissez le thème",
+    "validatePlanning":"Valider mon planning",
+    "saveChanges":"Enregistrer les modification"
 }

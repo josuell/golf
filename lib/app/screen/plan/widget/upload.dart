@@ -11,8 +11,10 @@ import 'package:provider/provider.dart';
 
 class Upload extends StatefulWidget {
   final List<MenuImportListModel> menuImportData;
+  final UnderSubThemeModel? video;
   final void Function(FilePickerResult?)? onHandleUpload;
   final void Function(UnderSubThemeModel video) onCallback;
+  final void Function()? onTap;
   final double? height;
 
   const Upload({
@@ -21,6 +23,8 @@ class Upload extends StatefulWidget {
     required this.menuImportData,
     required this.onCallback,
     this.height = 160,
+    this.onTap,
+    this.video,
   });
 
   @override
@@ -28,47 +32,14 @@ class Upload extends StatefulWidget {
 }
 
 class _UploadState extends State<Upload> {
-  FilePickerResult result = const FilePickerResult([]);
   UnderSubThemeModel? video;
 
-  uploadHandler() async {
-    try {
-      await _dialogBuilder();
-    } catch (e) {
-      throw Exception(e);
-    } finally {
-      if (widget.onHandleUpload != null) {
-        widget.onHandleUpload!(result);
-      }
+  @override
+  void initState() {
+    super.initState();
+    if (widget.video != null) {
+      video = widget.video;
     }
-  }
-
-  void openVideoLibraryDialog(String uuid) {
-    showGeneralDialog(
-      context: context,
-      pageBuilder: (context, animation, secondaryAnimation) {
-        return ChoiceVideoScreen(
-          videoCategoriesUuid: uuid,
-          onCallback: (video) {},
-        );
-      },
-    );
-  }
-
-  Future<void> _dialogBuilder() {
-    return showDialog<void>(
-      context: context,
-      builder: (context) {
-        return LibraryDialog(
-          title: 'Importer une vidéo de',
-          libraryList:
-              widget.menuImportData.map((element) => element.title).toList(),
-          onTap: (index, value) {
-            openVideoLibraryDialog(widget.menuImportData[index].uuid);
-          },
-        );
-      },
-    );
   }
 
   @override
@@ -77,19 +48,19 @@ class _UploadState extends State<Upload> {
 
     return Consumer<PlanProvider>(builder: (context, planProvider, _) {
       return InkWell(
-        onTap: () => uploadHandler(),
+        onTap: () {
+          _dialogBuilder(widget.menuImportData);
+        },
         child: Container(
           width: double.maxFinite,
           height: 160,
           decoration: BoxDecoration(
-            color: planProvider.videoUnderSubThemeModel != null
-                ? null
-                : ColorsPallete.blue80,
-            image: planProvider.videoUnderSubThemeModel != null
+            color: video != null ? null : ColorsPallete.blue80,
+            image: video != null
                 ? DecorationImage(
                     fit: BoxFit.cover,
                     image: CachedNetworkImageProvider(
-                      planProvider.videoUnderSubThemeModel!.videoThumbnail,
+                      video!.videoThumbnail,
                     ),
                   )
                 : null,
@@ -120,5 +91,40 @@ class _UploadState extends State<Upload> {
         ),
       );
     });
+  }
+
+  void _openVideoLibraryDialog(String uuid) async {
+    showGeneralDialog(
+      context: context,
+      useRootNavigator: false,
+      pageBuilder: (BuildContext ctx, animation, secondaryAnimation) {
+        return ChoiceVideoScreen(
+          videoCategoriesUuid: uuid,
+          onCallback: (video) {
+            setState(() {
+              this.video = video;
+            });
+            widget.onCallback(video);
+            Navigator.of(ctx).pop();
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _dialogBuilder(List<MenuImportListModel> menuImportData) async {
+    showDialog(
+      context: context,
+      builder: (BuildContext ctx) {
+        return LibraryDialog(
+          title: 'Importer une vidéo de',
+          libraryList: menuImportData.map((element) => element.title).toList(),
+          onTap: (index, value) async {
+            Navigator.of(ctx).pop();
+            _openVideoLibraryDialog(menuImportData[index].uuid);
+          },
+        );
+      },
+    );
   }
 }

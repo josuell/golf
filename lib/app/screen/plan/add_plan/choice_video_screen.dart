@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/sub_theme_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/video_category_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/step_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/step_plan_videos_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:provider/provider.dart';
 
 class ChoiceVideoScreen extends StatefulWidget {
   final String videoCategoriesUuid;
@@ -37,34 +34,29 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<PlanProvider>(
-      builder: (context, addPlan, _) {
-        return Scaffold(
-          body: SafeArea(
-            child: LoaderWrapper(
-              isLoading: addPlan.isLoading,
-              child: Column(
-                children: [
-                  CustomAppBar(
-                    title: "Choisissez une vidéo",
-                    autoPop: false,
-                    onPressed: () {
-                      if (pageIndex > 1) {
-                        setState(() {
-                          pageIndex--;
-                        });
-                      }
-                    },
-                  ),
-                  Expanded(
-                    child: _currentPage(),
-                  ),
-                ],
-              ),
+    return Scaffold(
+      body: SafeArea(
+        child: Column(
+          children: [
+            CustomAppBar(
+              title: "Choisissez une vidéo",
+              autoPop: false,
+              onPressed: () {
+                if (pageIndex > 1) {
+                  setState(() {
+                    pageIndex--;
+                  });
+                } else {
+                  Navigator.of(context).pop();
+                }
+              },
             ),
-          ),
-        );
-      },
+            Expanded(
+              child: _currentPage(),
+            ),
+          ],
+        ),
+      ),
     );
   }
 
@@ -73,7 +65,7 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
       case 1:
         return VideoCategoryPlanScreen(
           importUuid: widget.videoCategoriesUuid,
-          onTap: (stepUuid, stepCategory) async {
+          onTap: (stepUuid, stepCategory) {
             setState(() {
               subThemeUuid = stepUuid;
               subThemeCategory = stepCategory;
@@ -109,9 +101,7 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
         return StepPlanVideos(
           videoData: videoData,
           onTap: (video) {
-            Provider.of<PlanProvider>(context, listen: false)
-                .setVideoOnCreateTraining(video: video);
-            Navigator.of(context).pop();
+            widget.onCallback(video);
           },
         );
 

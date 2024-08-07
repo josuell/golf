@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class DateTimePicker extends StatefulWidget {
@@ -58,6 +59,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
           picked.minute,
         );
       });
+      widget.onDateTimeChanged(selectedDateTime);
     }
   }
 
@@ -71,12 +73,13 @@ class _DateTimePickerState extends State<DateTimePicker> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
 
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Date et Heure",
+          word.dayOfTraining,
           style: textTheme.displayMedium!.copyWith(
             fontWeight: FontWeight.bold,
             color: ColorsPallete.blue80,
@@ -107,11 +110,11 @@ class _DateTimePickerState extends State<DateTimePicker> {
                 Expanded(
                   child: Text(
                     selectedDateTime != null
-                        ? FormatStringUtils.formatDateToLong(
+                        ? FormatStringUtils.formatDateTimeToLong(
                             selectedDateTime!,
                             Localizations.localeOf(context),
                           )
-                        : "Choisissez votre Jour et heure",
+                        : word.chooseDateTime,
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
                       color: selectedDateTime != null

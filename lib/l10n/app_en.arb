@@ -1004,6 +1004,42 @@
     "@deleteTraining":{
         "description":"Supprimer des entrainements"
     },
+    "at":"at",
+    "@at":{
+        "description":"à"
+    },
+    "chooseSectorGame":"Choisir votre secteur de jeu",
+    "@chooseSectorGame":{
+        "description":"Choisir votre secteur de jeu "
+    },
+    "chooseDateTime":"Choisissez votre Jour et heure",
+    "@chooseDateTime":{
+        "description":"Choisissez votre Jour et heure"
+    },
+    "makeTrainingToWeekly":"Rendre l’entrainement hebdomadaire",
+    "@makeTrainingToWeekly":{
+        "description":"Rendre l’entrainement hebdomadaire"
+    },
+    "chooseTrainingTime":"Choisissez le temps d’entrainement",
+    "@chooseTrainingTime":{
+        "description":"Choisissez le temps d’entrainement"
+    },
+    "chooseSector":"Choisissez le secteur",
+    "@chooseSector":{
+        "description":"Choisissez le secteur"
+    },
+    "chooseTheme":"Choisissez le thème",
+    "@chooseTheme":{
+        "description":"Choisissez le thème"
+    },
+    "validatePlanning":"Valider mon planning",
+    "@validatePlanning":{
+        "description":"Valider mon planning"
+    },
+    "saveChanges":"Enregistrer les modification",
+    "@saveChanges":{
+        "description":"Enregistrer les modification"
+    },
     "congratulationMessage":"Bravo vous avez réussi votre exercice !",
     "@congratulationMessage":{
         "description":"Bravo vous avez réussi votre exercice !"

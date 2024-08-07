@@ -1,11 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/add_training_form.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_added_card.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/tab_nav.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/plan_tab_nav.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
@@ -32,7 +33,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
     with SingleTickerProviderStateMixin {
   TabController? tabController;
   late List<PlanCreatedModel> planList;
-  bool showForm = true;
+  bool showForm = false;
   bool isGetInfoLoading = true;
 
   @override
@@ -113,7 +114,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                             children: [
                               CustomAppBar(title: word.addTraining),
                               const SizedBox(
-                                height: 16,
+                                height: 24,
                               ),
                               Expanded(
                                 child: SingleChildScrollView(
@@ -129,57 +130,110 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                           itemCount: planProvider
                                               .preCreatedPlanData.length,
                                           itemBuilder: (context, index) {
-                                            return PlanAddedCard(
-                                              index: index,
-                                              planCreatedModel: planProvider
-                                                  .preCreatedPlanData[index],
+                                            return Container(
+                                              margin: const EdgeInsets.only(
+                                                bottom: 24,
+                                              ),
+                                              child: PlanAddedCard(
+                                                planCreatedModel: planProvider
+                                                    .preCreatedPlanData[index],
+                                                onEdit: () {
+                                                  planProvider.setEditingPlan(
+                                                    index,
+                                                    planProvider
+                                                            .preCreatedPlanData[
+                                                        index],
+                                                  );
+                                                },
+                                                onDelete: () {
+                                                  planProvider
+                                                      .deletePresavedPlan(
+                                                    index,
+                                                  );
+                                                },
+                                              ),
                                             );
                                           },
                                         ),
                                       ),
                                       Visibility(
-                                        visible: showForm ||
-                                            planProvider.onEditingPlan,
+                                        visible: showForm,
                                         child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16,
-                                            ),
-                                            child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
-                                              children: [
-                                                const SizedBox(height: 24),
-                                                TabNav(
-                                                  tabBarViewContent: [
-                                                    AddTrainingForm(
-                                                      navigationType:
-                                                          "Practice",
-                                                      onCallback: () {
-                                                        setState(() {
-                                                          showForm = false;
-                                                        });
-                                                      },
-                                                    ),
-                                                    Container(),
-                                                    Container(),
-                                                    Container(),
-                                                  ],
-                                                ),
-                                              ],
-                                            )),
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                          ),
+                                          child: Column(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.start,
+                                            children: [
+                                              const SizedBox(height: 24),
+                                              PlanTabNav(
+                                                onInitialized: (controller) {
+                                                  if (planProvider
+                                                          .selectedPlan !=
+                                                      null) {
+                                                    controller.animateTo(
+                                                        (planProvider
+                                                                .selectedPlan!
+                                                                .navigation
+                                                                .trainingIndex) -
+                                                            1);
+                                                  }
+                                                },
+                                                tabBarViewContent: [
+                                                  AddTrainingForm(
+                                                    navigationType:
+                                                        TrainingType.practice,
+                                                    onCallback: () {
+                                                      setState(() {
+                                                        showForm = false;
+                                                      });
+                                                    },
+                                                  ),
+                                                  AddTrainingForm(
+                                                    navigationType:
+                                                        TrainingType.parcours,
+                                                    onCallback: () {
+                                                      setState(() {
+                                                        showForm = false;
+                                                      });
+                                                    },
+                                                  ),
+                                                  AddTrainingForm(
+                                                    navigationType:
+                                                        TrainingType.physics,
+                                                    onCallback: () {
+                                                      setState(() {
+                                                        showForm = false;
+                                                      });
+                                                    },
+                                                  ),
+                                                  AddTrainingForm(
+                                                    navigationType:
+                                                        TrainingType.other,
+                                                    onCallback: () {
+                                                      setState(() {
+                                                        showForm = false;
+                                                      });
+                                                    },
+                                                  ),
+                                                ],
+                                              ),
+                                            ],
+                                          ),
+                                        ),
                                       ),
                                       const SizedBox(
                                         height: 24,
                                       ),
                                       Visibility(
-                                        visible: !showForm &&
-                                            !planProvider.onEditingPlan,
+                                        visible: !showForm,
                                         child: Padding(
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 16,
                                           ),
                                           child: IconTextButton(
-                                            text: "AJOUTER UN ENTRAINEMENT",
+                                            text: word.addTraining,
                                             backgroundColor:
                                                 ColorsPallete.blue60,
                                             isExpanded: false,
@@ -213,24 +267,34 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                             visible: planProvider.listPreSavedPlan.isNotEmpty,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
-                                  vertical: 16, horizontal: 24),
+                                vertical: 16,
+                                horizontal: 24,
+                              ),
                               decoration: BoxDecoration(
-                                  color: ColorsPallete.white,
-                                  borderRadius: BorderRadius.circular(8)),
+                                color: ColorsPallete.white,
+                                borderRadius: BorderRadius.circular(8),
+                              ),
                               child: CustomButton(
-                                  backgroundColor: ColorsPallete.green60,
-                                  borderColor: ColorsPallete.green60,
-                                  text: Text(
-                                    "VALIDER MON PLANNING",
-                                    style: textTheme.labelLarge!.copyWith(
-                                        color: ColorsPallete.white,
-                                        fontWeight: FontWeight.w700),
+                                backgroundColor: ColorsPallete.green60,
+                                borderColor: ColorsPallete.green60,
+                                text: Text(
+                                  word.validatePlanning,
+                                  style: textTheme.labelLarge!.copyWith(
+                                    color: ColorsPallete.white,
+                                    fontWeight: FontWeight.w700,
                                   ),
-                                  onPressed: () async {
-                                    await planProvider.createPlan(
-                                      planProvider.preCreatedPlanData,
-                                    );
-                                  }),
+                                ),
+                                onPressed: () async {
+                                  await planProvider
+                                      .createPlan(
+                                    planProvider.preCreatedPlanData,
+                                  )
+                                      .then((value) {
+                                    planProvider.clearPreCreatedPlanData();
+                                    Navigator.of(context).pop();
+                                  });
+                                },
+                              ),
                             ),
                           ),
                         )

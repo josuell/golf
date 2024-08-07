@@ -43,7 +43,8 @@ class _VideosState extends State<Videos> {
           ),
         ),
         Expanded(
-          child: SizedBox(
+          child: Container(
+            margin: const EdgeInsets.only(left: 16),
             height: double.maxFinite,
             width: double.maxFinite,
             child: Column(
