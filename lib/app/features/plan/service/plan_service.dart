@@ -187,4 +187,19 @@ class PlanService {
       throw Exception(e);
     }
   }
+
+  Future<void> updateSuccessFull(
+      {required String uuid, required bool isSuccessFul}) async {
+    await _api
+        .dio()
+        .then(
+          (value) => value.post(
+            PlanEndpoint.isSuccessFul,
+            data: {
+              "isSuccessful": isSuccessFul,
+            },
+          ),
+        )
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+  }
 }

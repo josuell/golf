@@ -236,5 +236,9 @@
     "successful":"Réussi",
     "notSuccessful":"Non Réussi",
     "others":"Autres",
-    "deleteTraining":"Supprimer des entrainements"
+    "deleteTraining":"Supprimer des entrainements",
+    "congratulationMessage":"Bravo vous avez réussi votre exercice !",
+    "deceptionMessage":"Dommage, vous n'avez pas réussi votre exercice !",
+    "nextExercice":"Exercice suivant",
+    "finishTraining":"Terminer l'entrainement"
 }

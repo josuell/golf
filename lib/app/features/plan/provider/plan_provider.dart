@@ -23,6 +23,8 @@ class PlanProvider with ChangeNotifier {
   List<StepPlanModel> stepPlanList = [];
   List<PlanDayWeekModel> plans = [];
   List<PlanDetailsModel> trainingOfTheDay = [];
+  List<PlanDetailsModel> trainingToDo = [];
+  PlanDetailsModel? currentTraining;
   List<PlanCreatedModel> preCreatedPlanData = [];
 
   List<PlanCreatedModel> get getCreatePlanData => preCreatedPlanData;
@@ -249,5 +251,24 @@ class PlanProvider with ChangeNotifier {
     } finally {
       changeLoading(false);
     }
+  }
+
+  Future<void> updatSuccessPlan(
+      {required PlanDetailsModel plan, required bool isSuccessful}) async {
+    try {
+      changeLoading(true);
+      await _planService.updateSuccessFull(
+          uuid: plan.uuid!, isSuccessFul: isSuccessful);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  void nextTraining() {
+    trainingToDo = trainingToDo.sublist(1, trainingToDo.length);
+    currentTraining = trainingToDo.first;
+    notifyListeners();
   }
 }

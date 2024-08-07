@@ -6,9 +6,10 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
-import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -18,10 +19,8 @@ import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
 class PlanDetailsScreen extends StatefulWidget {
-  final PlanDetailsModel plan;
   const PlanDetailsScreen({
     super.key,
-    required this.plan,
   });
 
   @override
@@ -34,7 +33,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   int duration = 0;
   late Timer _timer;
   bool isPaused = true;
-  late AuthProvider provider;
+  late AuthProvider authProvider;
+  late PlanProvider planProvider;
   late final PodPlayerController controller;
   bool isInitialised = false;
 
@@ -42,34 +42,41 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   void initState() {
     super.initState();
     WidgetsBinding.instance.addObserver(this);
-    provider = Provider.of<AuthProvider>(context, listen: false);
+    authProvider = Provider.of<AuthProvider>(context, listen: false);
+    planProvider = Provider.of<PlanProvider>(context, listen: false);
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-          FormatStringUtils.parseVimeoUrlToID(
-            widget.plan.videoUrl!,
-          ),
-          httpHeaders: {
-            'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
-          },
-        ),
-        podPlayerConfig: const PodPlayerConfig(
-          autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
-        ),
-      );
-      await controller.initialise().then((onValue) {
-        controller.play();
-        setState(() {
-          isInitialised = true;
-        });
-      });
-      duration = await getLastTrackSaved();
+      await initParameter();
+    });
+  }
+
+  Future<void> initParameter() async {
+    controller = PodPlayerController(
+      playVideoFrom: initVideo(),
+      podPlayerConfig: const PodPlayerConfig(
+        autoPlay: true,
+        isLooping: true,
+        videoQualityPriority: [1080, 720, 480, 360],
+      ),
+    );
+    await controller.initialise().then((onValue) {
+      controller.play();
       setState(() {
-        durationString = FormatStringUtils.formatDuration(duration);
+        isInitialised = true;
       });
     });
+    duration = await getLastTrackSaved();
+    setState(() {
+      durationString = FormatStringUtils.formatDuration(duration);
+    });
+  }
+
+  PlayVideoFrom initVideo() {
+    return PlayVideoFrom.vimeoPrivateVideos(
+      FormatStringUtils.parseVimeoUrlToID(
+        planProvider.currentTraining!.videoUrl!,
+      ),
+      httpHeaders: {'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'},
+    );
   }
 
   @override
@@ -92,7 +99,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
     final sharedPreferences = await SharedPreferences.getInstance();
     final lastTrack = sharedPreferences.getInt(_lastTrakey);
     if (lastTrack == null) {
-      return widget.plan.duration!;
+      return planProvider.currentTraining!.duration!;
     }
     return lastTrack;
   }
@@ -103,7 +110,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   }
 
   String get _lastTrakey {
-    return "track_${provider.connectedEmail}_${widget.plan.id}";
+    return "track_${authProvider.connectedEmail}_${planProvider.currentTraining!.id}";
   }
 
   void startTimer() {
@@ -136,217 +143,285 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            CustomAppBar(title: word.startTraining),
-            const SizedBox(
-              height: 24,
-            ),
-            AspectRatio(
-              aspectRatio: 16 / 9,
-              child: !isInitialised
-                  ? Container(
-                      color: Colors.black,
-                      child: Center(
-                        child: Stack(
-                          alignment: Alignment.center,
-                          children: [
-                            Positioned.fill(
-                              child: CustomCachedImage(
-                                imageUrl: widget.plan.videoThumbnail ??
-                                    "${ConstantValue.baseUrl}/image/image.png",
-                              ),
-                            ),
-                            const CircularProgressIndicator(
-                              color: Colors.white,
-                            ),
-                          ],
-                        ),
-                      ),
-                    )
-                  : PodVideoPlayer(
-                      controller: controller,
-                      matchVideoAspectRatioToFrame: true,
-                      matchFrameAspectRatioToVideo: true,
-                      videoThumbnail: DecorationImage(
-                        fit: BoxFit.cover,
-                        image: CachedNetworkImageProvider(
-                          widget.plan.videoThumbnail ??
-                              "${ConstantValue.baseUrl}/image/image.png",
-                        ),
-                      ),
-                    ),
-            ),
-            Expanded(
-              child: SingleChildScrollView(
-                child: Container(
-                  color: ColorsPallete.blue80,
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 17,
-                    vertical: 24,
-                  ),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    children: [
-                      Row(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                        children: [
-                          Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
+    return Consumer<PlanProvider>(builder: (context, provider, child) {
+      return Scaffold(
+        body: SafeArea(
+          child: Column(
+            children: [
+              CustomAppBar(title: word.startTraining),
+              const SizedBox(
+                height: 24,
+              ),
+              AspectRatio(
+                aspectRatio: 16 / 9,
+                child: !isInitialised
+                    ? Container(
+                        color: Colors.black,
+                        child: Center(
+                          child: Stack(
+                            alignment: Alignment.center,
                             children: [
-                              Text(
-                                word.theme,
-                                style: textTheme.displayMedium!.copyWith(
-                                  color: Colors.white,
-                                  fontWeight: FontWeight.bold,
+                              Positioned.fill(
+                                child: CustomCachedImage(
+                                  imageUrl: provider
+                                          .currentTraining!.videoThumbnail ??
+                                      "${ConstantValue.baseUrl}/image/image.png",
                                 ),
                               ),
-                              Text(
-                                "${widget.plan.theme!}-${widget.plan.sector!}",
-                                style: textTheme.displaySmall!.copyWith(
-                                  color: Colors.white,
-                                ),
-                              )
-                            ],
-                          ),
-                          RichText(
-                            text: TextSpan(
-                              text: "${word.time}: ",
-                              style: textTheme.displayMedium!.copyWith(
+                              const CircularProgressIndicator(
                                 color: Colors.white,
                               ),
+                            ],
+                          ),
+                        ),
+                      )
+                    : PodVideoPlayer(
+                        controller: controller,
+                        matchVideoAspectRatioToFrame: true,
+                        matchFrameAspectRatioToVideo: true,
+                        videoThumbnail: DecorationImage(
+                          fit: BoxFit.cover,
+                          image: CachedNetworkImageProvider(
+                            provider.currentTraining!.videoThumbnail ??
+                                "${ConstantValue.baseUrl}/image/image.png",
+                          ),
+                        ),
+                      ),
+              ),
+              Expanded(
+                child: SingleChildScrollView(
+                  child: Container(
+                    color: ColorsPallete.blue80,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 17,
+                      vertical: 24,
+                    ),
+                    child: Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Row(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                          children: [
+                            Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
-                                TextSpan(
-                                  text: widget.plan.durationString!,
+                                Text(
+                                  word.theme,
                                   style: textTheme.displayMedium!.copyWith(
                                     color: Colors.white,
                                     fontWeight: FontWeight.bold,
                                   ),
                                 ),
+                                Text(
+                                  "${provider.currentTraining!.theme!}-${provider.currentTraining!.sector!}",
+                                  style: textTheme.displaySmall!.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                )
                               ],
                             ),
-                          ),
-                        ],
-                      ),
-                      const SizedBox(
-                        height: 30,
-                      ),
-                      Text(
-                        word.drill.toUpperCase(),
-                        style: textTheme.displayMedium!.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
-                        style: textTheme.displayMedium!.copyWith(
-                          color: Colors.white,
-                        ),
-                      ),
-                      const SizedBox(
-                        height: 24,
-                      ),
-                      Text(
-                        word.goal.toUpperCase(),
-                        style: textTheme.displayMedium!.copyWith(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      Text(
-                        "Jouer 30 balles avec des contacts optimisés. En fonction de votre niveau, débuter en 1/2 swing puis en plein swing",
-                        style: textTheme.displayMedium!.copyWith(
-                          color: Colors.white,
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-              ),
-            ),
-            Container(
-              color: Colors.white,
-              child: Column(
-                children: [
-                  const SizedBox(
-                    height: 24,
-                  ),
-                  Row(
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      SizedBox(
-                        width: 56,
-                        height: 56,
-                        child: IconButton(
-                          onPressed: () {
-                            if (isPaused) {
-                              startTimer();
-                            } else {
-                              pauseTimer();
-                            }
-                          },
-                          style: IconButton.styleFrom(
-                            shape: RoundedRectangleBorder(
-                                borderRadius: BorderRadius.circular(200)),
-                            side: const BorderSide(
-                              color: ColorsPallete.blue80,
-                              width: 3,
+                            RichText(
+                              text: TextSpan(
+                                text: "${word.time}: ",
+                                style: textTheme.displayMedium!.copyWith(
+                                  color: Colors.white,
+                                ),
+                                children: [
+                                  TextSpan(
+                                    text: provider
+                                        .currentTraining!.durationString!,
+                                    style: textTheme.displayMedium!.copyWith(
+                                      color: Colors.white,
+                                      fontWeight: FontWeight.bold,
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
-                          ),
-                          icon: Icon(
-                            isPaused
-                                ? FontAwesomeIcons.play
-                                : FontAwesomeIcons.pause,
-                            size: 24,
-                            color: ColorsPallete.blue80,
+                          ],
+                        ),
+                        const SizedBox(
+                          height: 30,
+                        ),
+                        Text(
+                          word.drill.toUpperCase(),
+                          style: textTheme.displayMedium!.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
                           ),
                         ),
-                      ),
-                      const SizedBox(
-                        width: 18,
-                      ),
-                      Text(
-                        durationString,
-                        style: textTheme.titleMedium,
-                      )
-                    ],
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 16,
-                      vertical: 24,
-                    ),
-                    child: Row(
-                      children: [
-                        Expanded(
-                          child: CustomTextButton(
-                            text: word.successful,
-                            onPressed: () {},
+                        Text(
+                          "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
+                          style: textTheme.displayMedium!.copyWith(
+                            color: Colors.white,
                           ),
                         ),
                         const SizedBox(
-                          width: 4,
+                          height: 24,
                         ),
-                        Expanded(
-                          child: CustomTextButton(
-                            text: word.notSuccessful,
-                            backgroundColor: ColorsPallete.red70,
-                            onPressed: () {},
+                        Text(
+                          word.goal.toUpperCase(),
+                          style: textTheme.displayMedium!.copyWith(
+                            color: Colors.white,
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                        Text(
+                          "Jouer 30 balles avec des contacts optimisés. En fonction de votre niveau, débuter en 1/2 swing puis en plein swing",
+                          style: textTheme.displayMedium!.copyWith(
+                            color: Colors.white,
                           ),
                         ),
                       ],
                     ),
                   ),
-                ],
+                ),
               ),
-            ),
-          ],
+              Container(
+                color: Colors.white,
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 24,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        SizedBox(
+                          width: 56,
+                          height: 56,
+                          child: IconButton(
+                            onPressed: () {
+                              if (isPaused) {
+                                startTimer();
+                              } else {
+                                pauseTimer();
+                              }
+                            },
+                            style: IconButton.styleFrom(
+                              shape: RoundedRectangleBorder(
+                                  borderRadius: BorderRadius.circular(200)),
+                              side: const BorderSide(
+                                color: ColorsPallete.blue80,
+                                width: 3,
+                              ),
+                            ),
+                            icon: Icon(
+                              isPaused
+                                  ? FontAwesomeIcons.play
+                                  : FontAwesomeIcons.pause,
+                              size: 24,
+                              color: ColorsPallete.blue80,
+                            ),
+                          ),
+                        ),
+                        const SizedBox(
+                          width: 18,
+                        ),
+                        Text(
+                          durationString,
+                          style: textTheme.titleMedium,
+                        )
+                      ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 16,
+                        vertical: 24,
+                      ),
+                      child: Row(
+                        children: [
+                          Expanded(
+                            child: CustomTextButton(
+                              text: word.successful,
+                              onPressed: () async {
+                                await Provider.of<PlanProvider>(context,
+                                        listen: false)
+                                    .updatSuccessPlan(
+                                        plan: provider.currentTraining!,
+                                        isSuccessful: true);
+                                showDialog(
+                                  context: context,
+                                  barrierDismissible: true,
+                                  builder: (_) {
+                                    return MessageDialog(
+                                      text: word.congratulationMessage,
+                                      dialogType: DialogType.success,
+                                      primaryButtonText: word.nextExercice,
+                                      primaryButtonColor: ColorsPallete.blue80,
+                                      secondaryButtonText: word.finishTraining,
+                                      secondaryButtonColor:
+                                          ColorsPallete.green60,
+                                      primaryButtonAction: () {
+                                        provider.nextTraining();
+                                        controller.changeVideo(
+                                          playVideoFrom: initVideo(),
+                                        );
+                                      },
+                                      secondaryButtonAction: () {
+                                        Navigator.pop(context);
+                                      },
+                                      autoCloseOnPrimaryButtonClicked: true,
+                                      autoCloseOnSencondButtonClicked: true,
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                          const SizedBox(
+                            width: 4,
+                          ),
+                          Expanded(
+                            child: CustomTextButton(
+                              text: word.notSuccessful,
+                              backgroundColor: ColorsPallete.red70,
+                              onPressed: () async {
+                                await Provider.of<PlanProvider>(context,
+                                        listen: false)
+                                    .updatSuccessPlan(
+                                        plan: provider.currentTraining!,
+                                        isSuccessful: false);
+                                showDialog(
+                                  context: context,
+                                  barrierDismissible: true,
+                                  builder: (_) {
+                                    return MessageDialog(
+                                      text: word.deceptionMessage,
+                                      dialogType: DialogType.error,
+                                      primaryButtonText: word.nextExercice,
+                                      primaryButtonColor: ColorsPallete.blue80,
+                                      secondaryButtonText: word.finishTraining,
+                                      secondaryButtonColor:
+                                          ColorsPallete.green60,
+                                      primaryButtonAction: () {
+                                        provider.nextTraining();
+                                        controller.changeVideo(
+                                          playVideoFrom: initVideo(),
+                                        );
+                                      },
+                                      secondaryButtonAction: () {
+                                        Navigator.pop(context);
+                                      },
+                                      autoCloseOnPrimaryButtonClicked: true,
+                                      autoCloseOnSencondButtonClicked: true,
+                                    );
+                                  },
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
         ),
-      ),
-    );
+      );
+    });
   }
 }
