@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
@@ -193,6 +194,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               },
                               content: PlanBloc(
                                 details: plan,
+                                onPlanPlayed: () {
+                                  planProvider.selectTrainingToDo(
+                                      fromDay: true, planToPlay: plan);
+                                  pushScreenWithNavBar(
+                                    context,
+                                    const PlanDetailsScreen(),
+                                  );
+                                },
                               ),
                             ),
                           ],

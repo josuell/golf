@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 import 'package:inside_golf_mobile/utils/group_list_extension.dart';
+import 'package:intl/intl.dart';
 
 class PlanService {
   final DioClient _api = DioClient();
@@ -75,15 +76,16 @@ class PlanService {
   }
 
   Future<List<PlanDayWeekModel>> getWeekPlans({
-    required String startDate,
-    required String endDate,
+    required DateTime startDate,
+    required DateTime endDate,
   }) async {
+    final f = DateFormat("yyyy-MM-dd");
     Response response = await _api.dio().then(
           (value) => value.get(
             PlanEndpoint.weekPlans,
             queryParameters: {
-              "weekStart": startDate,
-              "weekEnd": endDate,
+              "weekStart": f.format(startDate),
+              "weekEnd": f.format(endDate),
             },
           ),
         );
@@ -104,12 +106,13 @@ class PlanService {
   }
 
   Future<List<PlanDetailsModel>> getTrainingOfTheDay(
-      {required String date}) async {
+      {required DateTime date}) async {
     try {
+      final String dateFormatted = DateFormat("yyyy-MM-dd").format(date);
       Response response = await _api.dio().then(
             (value) => value.get(
               PlanEndpoint.dayPlan,
-              queryParameters: {"date": date},
+              queryParameters: {"date": dateFormatted},
             ),
           );
       return (response.data as List)

@@ -377,6 +377,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                         text: word.congratulationMessage,
                                         dialogType: DialogType.success,
                                         primaryButtonText: word.nextExercice,
+                                        primaryButtonIsVisible:
+                                            provider.hasNextTraining,
                                         primaryButtonColor:
                                             ColorsPallete.blue80,
                                         secondaryButtonText:
@@ -390,6 +392,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                           );
                                         },
                                         secondaryButtonAction: () {
+                                          provider.trainingToDo = [];
                                           Navigator.pop(context);
                                         },
                                         autoCloseOnPrimaryButtonClicked: true,
@@ -421,6 +424,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                         text: word.deceptionMessage,
                                         dialogType: DialogType.error,
                                         primaryButtonText: word.nextExercice,
+                                        primaryButtonIsVisible:
+                                            provider.hasNextTraining,
                                         primaryButtonColor:
                                             ColorsPallete.blue80,
                                         secondaryButtonText:
@@ -434,6 +439,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                           );
                                         },
                                         secondaryButtonAction: () {
+                                          provider.trainingToDo = [];
                                           Navigator.pop(context);
                                         },
                                         autoCloseOnPrimaryButtonClicked: true,

@@ -38,6 +38,10 @@ class PlanProvider with ChangeNotifier {
 
   int? editingPlanIndex;
 
+  bool get hasNextTraining {
+    return trainingToDo.isNotEmpty;
+  }
+
   changeLoading(bool onLoading) {
     isLoading = onLoading;
     notifyListeners();
@@ -99,7 +103,7 @@ class PlanProvider with ChangeNotifier {
   }
 
   Future<void> getPlans(
-      {required String startDate, required String endDate}) async {
+      {required DateTime startDate, required DateTime endDate}) async {
     try {
       changeLoading(true);
       final result = await _planService.getWeekPlans(
@@ -114,7 +118,7 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getTrainingsOfTheDay({required String date}) async {
+  Future<void> getTrainingsOfTheDay({required DateTime date}) async {
     try {
       changeLoading(true);
       final result = await _planService.getTrainingOfTheDay(date: date);
