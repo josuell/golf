@@ -196,7 +196,24 @@ class PlanService {
           (value) => value.post(
             PlanEndpoint.isSuccessFul,
             data: {
+              "uuid": uuid,
               "isSuccessful": isSuccessFul,
+            },
+          ),
+        )
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+  }
+
+  Future<void> updateProgress(
+      {required String uuid, required int countDown}) async {
+    await _api
+        .dio()
+        .then(
+          (value) => value.post(
+            PlanEndpoint.updateProgress,
+            data: {
+              "uuid": uuid,
+              "countdown": countDown,
             },
           ),
         )

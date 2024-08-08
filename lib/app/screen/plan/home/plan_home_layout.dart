@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -163,6 +164,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                     reverse: true,
                     itemBuilder: (context, index) {
                       final plan = planProvider.trainingOfTheDay[index];
+                      final DateFormat dateFormat = DateFormat("HH'h'mm");
                       return Container(
                         margin: const EdgeInsets.symmetric(
                           vertical: 12,
@@ -171,7 +173,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              plan.trainingHourly!,
+                              dateFormat.format(plan.trainingHourly!),
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),

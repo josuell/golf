@@ -21,4 +21,5 @@ class PlanEndpoint {
 
   static const createPlan = "/api/training/plan/create-plan";
   static const isSuccessFul = "/api/training/plan/is-successful";
+  static const updateProgress = "/api/training/plan/update-progress";
 }

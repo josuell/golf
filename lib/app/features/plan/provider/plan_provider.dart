@@ -1,3 +1,5 @@
+import 'dart:ffi';
+
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
@@ -262,6 +264,40 @@ class PlanProvider with ChangeNotifier {
       hasError = true;
     } finally {
       changeLoading(false);
+    }
+  }
+
+  Future<void> updateProgress(
+      {required PlanDetailsModel plan, required int countDown}) async {
+    try {
+      changeLoading(true);
+      await _planService.updateProgress(uuid: plan.uuid!, countDown: countDown);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  void selectTrainingToDo({required bool fromDay, required DateTime datetime}) {
+    final DateTime now = DateTime.now();
+    if (fromDay) {
+      trainingToDo = trainingOfTheDay.where((training) {
+        final date = training.trainingHourly!;
+        return (date.year == now.year &&
+            date.month == now.month &&
+            date.day == now.day);
+      }).toList();
+    } else {
+      trainingToDo = plans
+          .where((plan) {
+            final date = plan.date!;
+            return (date.year == now.year &&
+                date.month == now.month &&
+                date.day == now.day);
+          })
+          .expand((plan) => plan.allPlans)
+          .toList();
     }
   }
 
