@@ -105,15 +105,19 @@ class PlanService {
 
   Future<List<PlanDetailsModel>> getTrainingOfTheDay(
       {required String date}) async {
-    Response response = await _api.dio().then(
-          (value) => value.get(
-            PlanEndpoint.dayPlan,
-            queryParameters: {"date": date},
-          ),
-        );
-    return (response.data as List)
-        .map((json) => PlanDetailsModel.fromJson(json))
-        .toList();
+    try {
+      Response response = await _api.dio().then(
+            (value) => value.get(
+              PlanEndpoint.dayPlan,
+              queryParameters: {"date": date},
+            ),
+          );
+      return (response.data as List)
+          .map((json) => PlanDetailsModel.fromJson(json))
+          .toList();
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<void> deleteTrainingPlans({required List<String> plansUuid}) async {

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
@@ -36,6 +37,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
   List<TrainingTimePlanModel> planHoursData = [];
+  List<ThemePlanModel> themeList = [];
   bool isEditing = false;
   final GlobalKey<ScaffoldState> _key = GlobalKey<ScaffoldState>();
 
@@ -72,7 +74,29 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
               onDateTimeChanged: handleDateChanged,
               selectedDateTime: planModel!.date,
             ),
-            const SizedBox(height: 15),
+            Row(
+              children: [
+                Checkbox(
+                  value: planModel!.isWeekly,
+                  shape: RoundedRectangleBorder(
+                    borderRadius: BorderRadius.circular(5),
+                  ),
+                  side: const BorderSide(
+                    color: ColorsPallete.grey60,
+                    width: 1.5,
+                  ),
+                  onChanged: (value) {
+                    setState(() {
+                      planModel!.setWeekly = value!;
+                    });
+                  },
+                ),
+                Text(
+                  word.makeTrainingToWeekly,
+                  style: textTheme.displayMedium,
+                ),
+              ],
+            ),
             LabelWithDropdown(
               isExpanded: false,
               dropdownList:
@@ -85,7 +109,6 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                   : planModel!.duration!.duration,
               autoSelectLastIndex: false,
               onChange: (index, labelIndex) {
-                index = index + 1;
                 setState(() {
                   planModel!.setDuration = planHoursData[index];
                 });
@@ -108,35 +131,40 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                 hintText: word.chooseSector,
                 onChange: (index, labelIndex) {
                   setState(() {
-                    planModel!.setSector = planProvider.sectorThemePlan[index];
+                    themeList = [];
+                    planModel!.setTheme = null;
+                  });
+                  Future.delayed(const Duration(milliseconds: 100), () {
+                    setState(() {
+                      planModel!.setSector =
+                          planProvider.sectorThemePlan[index];
+                      themeList = planModel!.sectorPlanModel!.theme!;
+                    });
                   });
                 },
               ),
             ),
             const SizedBox(height: 16),
-            Visibility(
-              visible: planModel!.sectorPlanModel != null &&
-                  planModel!.sectorPlanModel!.theme!.isNotEmpty,
-              child: LabelWithDropdown(
-                isExpanded: false,
-                dropdownList: planModel!.sectorPlanModel != null
-                    ? planModel!.sectorPlanModel!.theme!
-                        .map((theme) => theme.title)
-                        .toList()
-                    : [],
-                labelText: word.theme,
-                direction: Axis.vertical,
-                selectedValue:
-                    planModel?.theme == null ? null : planModel!.theme!.title,
-                hintText: word.chooseTheme,
-                onChange: (index, labelIndex) {
-                  setState(() {
-                    planModel!.setTheme =
-                        planModel!.sectorPlanModel!.theme![index];
-                  });
-                },
-              ),
-            ),
+            themeList.isNotEmpty
+                ? LabelWithDropdown(
+                    isExpanded: false,
+                    dropdownList: themeList.isNotEmpty
+                        ? themeList.map((theme) => theme.title).toList()
+                        : [],
+                    labelText: word.theme,
+                    direction: Axis.vertical,
+                    selectedValue: planModel?.theme == null
+                        ? null
+                        : planModel!.theme!.title,
+                    hintText: word.chooseTheme,
+                    onChange: (index, labelIndex) {
+                      setState(() {
+                        planModel!.setTheme =
+                            planModel!.sectorPlanModel!.theme![index];
+                      });
+                    },
+                  )
+                : Container(),
             const SizedBox(height: 16),
             Upload(
               menuImportData:
@@ -151,7 +179,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             Column(
               children: [
                 const SizedBox(
-                  height: 16,
+                  height: 10,
                 ),
                 Visibility(
                   visible: (planModel!.date != null) &&
@@ -189,7 +217,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
               ],
             ),
             const SizedBox(
-              height: 16,
+              height: 10,
             ),
             TextButton(
               child: Text(
