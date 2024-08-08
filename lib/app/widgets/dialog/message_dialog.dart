@@ -10,6 +10,7 @@ class MessageDialog extends StatefulWidget {
   final String? secondaryButtonText;
   final void Function()? primaryButtonAction;
   final void Function()? secondaryButtonAction;
+  final bool? primaryButtonIsVisible;
   final bool? addCancelButton;
   final bool? autoCloseOnPrimaryButtonClicked;
   final bool? autoCloseOnSencondButtonClicked;
@@ -31,6 +32,7 @@ class MessageDialog extends StatefulWidget {
     this.secondaryButtonColor = ColorsPallete.red70,
     this.dialogType = DialogType.success,
     this.customIcon,
+    this.primaryButtonIsVisible = true,
   });
 
   @override
@@ -97,22 +99,25 @@ class _MessageDialogState extends State<MessageDialog>
           ),
           contentPadding: const EdgeInsets.symmetric(horizontal: 30),
           actions: [
-            SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: CustomTextButton(
-                text: widget.primaryButtonText ?? "OK",
-                backgroundColor: widget.primaryButtonColor ?? dialogColor(),
-                onPressed: () {
-                  _controller.reverse();
-                  if (widget.primaryButtonAction != null) {
-                    widget.primaryButtonAction!();
-                  }
-                  if (widget.autoCloseOnPrimaryButtonClicked!) {
-                    Future.delayed(const Duration(milliseconds: 700), () {
-                      Navigator.of(context).pop();
-                    });
-                  }
-                },
+            Visibility(
+              visible: widget.primaryButtonIsVisible!,
+              child: SizedBox(
+                width: MediaQuery.of(context).size.width,
+                child: CustomTextButton(
+                  text: widget.primaryButtonText ?? "OK",
+                  backgroundColor: widget.primaryButtonColor ?? dialogColor(),
+                  onPressed: () {
+                    _controller.reverse();
+                    if (widget.primaryButtonAction != null) {
+                      widget.primaryButtonAction!();
+                    }
+                    if (widget.autoCloseOnPrimaryButtonClicked!) {
+                      Future.delayed(const Duration(milliseconds: 700), () {
+                        Navigator.of(context).pop();
+                      });
+                    }
+                  },
+                ),
               ),
             ),
             const SizedBox(

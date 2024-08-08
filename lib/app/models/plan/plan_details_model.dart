@@ -1,3 +1,5 @@
+import 'package:intl/intl.dart';
+
 class PlanDetailsModel {
   final int? id;
   final String? uuid;
@@ -10,7 +12,7 @@ class PlanDetailsModel {
   final String? videoTitle;
   final String? videoThumbnail;
   final int? videoDuration;
-  final String? trainingHourly;
+  final DateTime? trainingHourly;
   final String? videoUrl;
   final int? duration;
   PlanDetailsModel({
@@ -43,9 +45,21 @@ class PlanDetailsModel {
       videoTitle: json["videoTitle"],
       videoThumbnail: json["videoThumbnail"],
       videoDuration: json["videoDuration"],
-      trainingHourly: json["trainingHourly"],
+      trainingHourly: _parseDateHourly(json["trainingHourly"]),
       videoUrl: json["videoUrl"],
       duration: json["trainingDurationSecond"],
     );
+  }
+
+  static DateTime _parseDateHourly(Map<String, dynamic> json) {
+    final String dateString = json["date"];
+    final int zone = json["timezone_type"];
+
+    final DateFormat dateFormat = DateFormat("yyyy-MM-dd HH:mm:ss.SSSSSS");
+    DateTime apiDate = dateFormat.parse(dateString).toLocal();
+    final int timezoneOffset = apiDate.timeZoneOffset.inHours;
+    apiDate = apiDate.subtract(Duration(hours: timezoneOffset));
+    apiDate = apiDate.add(Duration(hours: zone));
+    return apiDate;
   }
 }

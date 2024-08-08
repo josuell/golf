@@ -23,6 +23,8 @@ class PlanProvider with ChangeNotifier {
   List<StepPlanModel> stepPlanList = [];
   List<PlanDayWeekModel> plans = [];
   List<PlanDetailsModel> trainingOfTheDay = [];
+  List<PlanDetailsModel> trainingToDo = [];
+  PlanDetailsModel? currentTraining;
   List<PlanCreatedModel> preCreatedPlanData = [];
 
   List<PlanCreatedModel> get getCreatePlanData => preCreatedPlanData;
@@ -35,6 +37,10 @@ class PlanProvider with ChangeNotifier {
   bool isEditingPlan = false;
 
   int? editingPlanIndex;
+
+  bool get hasNextTraining {
+    return trainingToDo.isNotEmpty;
+  }
 
   changeLoading(bool onLoading) {
     isLoading = onLoading;
@@ -97,7 +103,7 @@ class PlanProvider with ChangeNotifier {
   }
 
   Future<void> getPlans(
-      {required String startDate, required String endDate}) async {
+      {required DateTime startDate, required DateTime endDate}) async {
     try {
       changeLoading(true);
       final result = await _planService.getWeekPlans(
@@ -112,7 +118,7 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getTrainingsOfTheDay({required String date}) async {
+  Future<void> getTrainingsOfTheDay({required DateTime date}) async {
     try {
       changeLoading(true);
       final result = await _planService.getTrainingOfTheDay(date: date);
@@ -248,5 +254,60 @@ class PlanProvider with ChangeNotifier {
     } finally {
       changeLoading(false);
     }
+  }
+
+  Future<void> updatSuccessPlan(
+      {required PlanDetailsModel plan, required bool isSuccessful}) async {
+    try {
+      changeLoading(true);
+      await _planService.updateSuccessFull(
+          uuid: plan.uuid!, isSuccessFul: isSuccessful);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> updateProgress(
+      {required PlanDetailsModel plan, required int countDown}) async {
+    try {
+      changeLoading(true);
+      await _planService.updateProgress(uuid: plan.uuid!, countDown: countDown);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  void selectTrainingToDo(
+      {required bool fromDay, required PlanDetailsModel planToPlay}) {
+    final DateTime now = DateTime.now();
+    if (fromDay) {
+      trainingToDo = trainingOfTheDay.where((training) {
+        final date = training.trainingHourly!;
+        return (date.year == now.year &&
+            date.month == now.month &&
+            date.day == now.day);
+      }).toList();
+    } else {
+      trainingToDo = plans
+          .where((plan) {
+            final date = plan.date;
+            return (date.year == now.year &&
+                date.month == now.month &&
+                date.day == now.day);
+          })
+          .expand((plan) => plan.allPlans)
+          .toList();
+    }
+    currentTraining = trainingToDo.where((plan) => plan == planToPlay).first;
+  }
+
+  void nextTraining() {
+    trainingToDo.remove(currentTraining);
+    currentTraining = trainingToDo.first;
+    notifyListeners();
   }
 }
