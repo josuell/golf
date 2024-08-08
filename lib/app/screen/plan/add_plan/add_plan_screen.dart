@@ -264,7 +264,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                           left: 0,
                           right: 0,
                           child: Visibility(
-                            visible: planProvider.listPreSavedPlan.isNotEmpty,
+                            visible: planProvider.preCreatedPlanData.isNotEmpty,
                             child: Container(
                               padding: const EdgeInsets.symmetric(
                                 vertical: 16,

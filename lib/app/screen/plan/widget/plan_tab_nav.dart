@@ -10,6 +10,8 @@ class PlanTabNav extends StatefulWidget {
   final bool? isAddingPlan;
   final double? height;
   final TrainingType? selectedType;
+  final bool? showSectorTitle;
+  final EdgeInsetsGeometry? contentPadding;
   final void Function(TabController controller)? onInitialized;
 
   const PlanTabNav({
@@ -19,6 +21,8 @@ class PlanTabNav extends StatefulWidget {
     this.onInitialized,
     this.height = 650,
     this.selectedType,
+    this.showSectorTitle = true,
+    this.contentPadding = const EdgeInsets.symmetric(horizontal: 8),
   });
 
   @override
@@ -59,15 +63,19 @@ class _PlanTabNavState extends State<PlanTabNav>
       child: Column(
         children: [
           Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              Padding(
-                padding:
-                    const EdgeInsets.only(left: 8.0, top: 16.0, bottom: 16.0),
-                child: Text(
-                  word.chooseSectorGame,
-                  style: textTheme.bodyLarge?.copyWith(
-                    color: ColorsPallete.blue80,
-                    fontWeight: FontWeight.w700,
+              Visibility(
+                visible: widget.showSectorTitle!,
+                child: Padding(
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  child: Text(
+                    word.chooseSectorGame,
+                    style: textTheme.bodyLarge?.copyWith(
+                      color: ColorsPallete.blue80,
+                      fontWeight: FontWeight.w700,
+                    ),
                   ),
                 ),
               ),
@@ -264,7 +272,7 @@ class _PlanTabNavState extends State<PlanTabNav>
               controller: tabController,
               children: widget.tabBarViewContent.map((content) {
                 return Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 8),
+                  padding: widget.contentPadding!,
                   child: content,
                 );
               }).toList(),

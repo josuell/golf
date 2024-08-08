@@ -11,6 +11,7 @@ class PlanCreatedModel {
   late SectorPlanModel? sectorPlanModel;
   late ThemePlanModel? theme;
   late UnderSubThemeModel? video;
+  late bool? isWeekly;
 
   PlanCreatedModel({
     this.date,
@@ -19,6 +20,7 @@ class PlanCreatedModel {
     this.sectorPlanModel,
     this.theme,
     this.video,
+    this.isWeekly = false,
   });
 
   set setDate(DateTime date) {
@@ -33,11 +35,12 @@ class PlanCreatedModel {
     this.navigation = navigation;
   }
 
-  set setSector(SectorPlanModel sectorPlanModel) {
+  set setSector(SectorPlanModel? sectorPlanModel) {
     this.sectorPlanModel = sectorPlanModel;
+    this.sectorPlanModel!.setThemeList = sectorPlanModel!.theme!;
   }
 
-  set setTheme(ThemePlanModel theme) {
+  set setTheme(ThemePlanModel? theme) {
     this.theme = theme;
   }
 
@@ -45,14 +48,19 @@ class PlanCreatedModel {
     this.video = video;
   }
 
+  set setWeekly(bool isWeekly) {
+    this.isWeekly = isWeekly;
+  }
+
   Map<String, dynamic> toJson() {
     return {
       'date': date.toString(),
       'duration': duration!.id,
-      'navigation': navigation,
+      'navigation': navigation.trainingIndex,
       'sector': sectorPlanModel!.uuid,
       'theme': theme!.uuid,
       'video': video!.uuid,
+      'isWeekly': isWeekly
     };
   }
 }

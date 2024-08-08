@@ -1,18 +1,21 @@
-import 'package:equatable/equatable.dart';
 import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
 
-class SectorPlanModel extends Equatable {
-  final int? id;
-  final String? uuid;
-  final String? title;
-  final List<ThemePlanModel>? theme;
+class SectorPlanModel {
+  late int? id;
+  late String? uuid;
+  late String? title;
+  List<ThemePlanModel>? theme = [];
 
-  const SectorPlanModel({
+  SectorPlanModel({
     this.id = 0,
     this.uuid = "",
     this.title = "",
     this.theme,
   });
+
+  set setThemeList(List<ThemePlanModel> list) {
+    theme = list;
+  }
 
   factory SectorPlanModel.fromJson(Map<String, dynamic> json) {
     var themeList = json['theme'] as List;
@@ -36,7 +39,4 @@ class SectorPlanModel extends Equatable {
       'theme': theme!.map((themeModel) => themeModel.toJson()).toList(),
     };
   }
-
-  @override
-  List<Object> get props => [id!, uuid!, title!, theme!];
 }
