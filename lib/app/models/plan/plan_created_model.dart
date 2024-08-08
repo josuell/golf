@@ -59,7 +59,7 @@ class PlanCreatedModel {
       'navigation': navigation.trainingIndex,
       'sector': sectorPlanModel!.uuid,
       'theme': theme!.uuid,
-      'video': video!.uuid,
+      'video': video!.videoUuid,
       'isWeekly': isWeekly
     };
   }

@@ -278,18 +278,22 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                 backgroundColor: ColorsPallete.green60,
                                 borderColor: ColorsPallete.green60,
                                 text: Text(
-                                  word.validatePlanning,
+                                  word.validatePlanning.toUpperCase(),
                                   style: textTheme.labelLarge!.copyWith(
                                     color: ColorsPallete.white,
                                     fontWeight: FontWeight.w700,
                                   ),
                                 ),
                                 onPressed: () async {
-                                  await planProvider
-                                      .createPlan(
+                                  await planProvider.createPlan(
                                     planProvider.preCreatedPlanData,
+                                  );
+                                  await planProvider
+                                      .getTrainingsOfTheDay(
+                                    date:
+                                        "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}",
                                   )
-                                      .then((value) {
+                                      .then((onValue) {
                                     planProvider.clearPreCreatedPlanData();
                                     Navigator.of(context).pop();
                                   });
