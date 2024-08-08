@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -15,7 +16,6 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -42,10 +42,9 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      final format = DateFormat("yyyy-MM-dd");
       Provider.of<PlanProvider>(context, listen: false).getPlans(
-        startDate: format.format(widget.start),
-        endDate: format.format(widget.end),
+        startDate: widget.start,
+        endDate: widget.end,
       );
     });
   }
@@ -215,13 +214,25 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       backgroundColor: ColorsPallete.blue,
                                       tabBarViewContent: [
                                         planListWidget(
-                                            plan.practiceList, word.practice),
+                                          plan.practiceList,
+                                          word.practice,
+                                          planProvider,
+                                        ),
                                         planListWidget(
-                                            plan.parcoursList, word.physical),
+                                          plan.parcoursList,
+                                          word.physical,
+                                          planProvider,
+                                        ),
                                         planListWidget(
-                                            plan.physicList, word.course),
+                                          plan.physicList,
+                                          word.course,
+                                          planProvider,
+                                        ),
                                         planListWidget(
-                                            plan.othersList, word.others),
+                                          plan.othersList,
+                                          word.others,
+                                          planProvider,
+                                        ),
                                       ],
                                     ),
                                   ),
@@ -245,6 +256,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   TabbarViewContentModel planListWidget(
     List<PlanDetailsModel> list,
     String title,
+    PlanProvider planProvider,
   ) {
     return TabbarViewContentModel(
       isVisible: list.isNotEmpty,
@@ -252,10 +264,19 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
         children: List.generate(
           list.length,
           (index) {
+            final plan = list[index];
             return Container(
               margin: const EdgeInsets.only(bottom: 2),
               child: PlanBloc(
-                details: list[index],
+                details: plan,
+                onPlanPlayed: () {
+                  planProvider.selectTrainingToDo(
+                      fromDay: false, planToPlay: plan);
+                  pushScreenWithNavBar(
+                    context,
+                    const PlanDetailsScreen(),
+                  );
+                },
               ),
             );
           },

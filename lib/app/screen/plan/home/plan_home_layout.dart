@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
@@ -11,6 +12,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -163,6 +165,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                     reverse: true,
                     itemBuilder: (context, index) {
                       final plan = planProvider.trainingOfTheDay[index];
+                      final DateFormat dateFormat = DateFormat("HH'h'mm");
                       return Container(
                         margin: const EdgeInsets.symmetric(
                           vertical: 12,
@@ -171,7 +174,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              plan.trainingHourly!,
+                              dateFormat.format(plan.trainingHourly!),
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),
@@ -191,6 +194,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               },
                               content: PlanBloc(
                                 details: plan,
+                                onPlanPlayed: () {
+                                  planProvider.selectTrainingToDo(
+                                      fromDay: true, planToPlay: plan);
+                                  pushScreenWithNavBar(
+                                    context,
+                                    const PlanDetailsScreen(),
+                                  );
+                                },
                               ),
                             ),
                           ],

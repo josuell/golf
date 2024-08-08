@@ -1039,5 +1039,21 @@
     "saveChanges":"Enregistrer les modification",
     "@saveChanges":{
         "description":"Enregistrer les modification"
+    },
+    "congratulationMessage":"Bravo vous avez réussi votre exercice !",
+    "@congratulationMessage":{
+        "description":"Bravo vous avez réussi votre exercice !"
+    },
+    "deceptionMessage":"Dommage, vous n'avez pas réussi votre exercice !",
+    "@deceptionMessage":{
+        "description":"Dommage, vous n'avez pas réussi votre exercice !"
+    },
+    "nextExercice":"Exercice suivant",
+    "@nextExercice":{
+        "description":"Exercice suivant"
+    },
+    "finishTraining":"Terminer l'entrainement",
+    "@finishTraining":{
+        "description":"Terminer l'entrainement"
     }
 }

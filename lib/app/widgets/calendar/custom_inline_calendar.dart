@@ -276,12 +276,16 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                       },
                                       child: Column(
                                         children: [
-                                          Text(
-                                            day,
-                                            style: textTheme.displaySmall!
-                                                .copyWith(
-                                              fontSize: 14,
-                                              color: ColorsPallete.grey60,
+                                          SizedBox(
+                                            width: double.maxFinite,
+                                            child: Text(
+                                              day,
+                                              style: textTheme.displaySmall!
+                                                  .copyWith(
+                                                fontSize: 14,
+                                                color: ColorsPallete.grey60,
+                                              ),
+                                              overflow: TextOverflow.ellipsis,
                                             ),
                                           ),
                                           const SizedBox(

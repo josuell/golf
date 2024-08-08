@@ -9,7 +9,6 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/calendar/custom_inline_calendar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:intl/intl.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -36,10 +35,8 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   }
 
   _getTrainingOfTheDay() {
-    final f = DateFormat("yyyy-MM-dd");
-    String date = f.format(selectedDate);
     Provider.of<PlanProvider>(context, listen: false)
-        .getTrainingsOfTheDay(date: date);
+        .getTrainingsOfTheDay(date: selectedDate);
   }
 
   @override
