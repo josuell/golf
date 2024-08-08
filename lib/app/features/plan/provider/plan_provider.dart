@@ -1,5 +1,3 @@
-import 'dart:ffi';
-
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
@@ -279,7 +277,8 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  void selectTrainingToDo({required bool fromDay, required DateTime datetime}) {
+  void selectTrainingToDo(
+      {required bool fromDay, required PlanDetailsModel planToPlay}) {
     final DateTime now = DateTime.now();
     if (fromDay) {
       trainingToDo = trainingOfTheDay.where((training) {
@@ -291,7 +290,7 @@ class PlanProvider with ChangeNotifier {
     } else {
       trainingToDo = plans
           .where((plan) {
-            final date = plan.date!;
+            final date = plan.date;
             return (date.year == now.year &&
                 date.month == now.month &&
                 date.day == now.day);
@@ -299,10 +298,11 @@ class PlanProvider with ChangeNotifier {
           .expand((plan) => plan.allPlans)
           .toList();
     }
+    currentTraining = trainingToDo.where((plan) => plan == planToPlay).first;
   }
 
   void nextTraining() {
-    trainingToDo = trainingToDo.sublist(1, trainingToDo.length);
+    trainingToDo.remove(currentTraining);
     currentTraining = trainingToDo.first;
     notifyListeners();
   }
