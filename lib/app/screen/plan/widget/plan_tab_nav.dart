@@ -19,7 +19,7 @@ class PlanTabNav extends StatefulWidget {
     required this.tabBarViewContent,
     this.isAddingPlan = true,
     this.onInitialized,
-    this.height = 650,
+    this.height = 680,
     this.selectedType,
     this.showSectorTitle = true,
     this.contentPadding = const EdgeInsets.symmetric(horizontal: 8),
@@ -57,7 +57,7 @@ class _PlanTabNavState extends State<PlanTabNav>
 
     return Container(
       decoration: BoxDecoration(
-        color: ColorsPallete.blue10,
+        color: ColorsPallete.blue,
         borderRadius: BorderRadius.circular(10),
       ),
       child: Column(
@@ -81,16 +81,19 @@ class _PlanTabNavState extends State<PlanTabNav>
               ),
               TabBar(
                 controller: tabController,
+                padding: EdgeInsets.zero,
+                labelPadding: EdgeInsets.zero,
                 indicator: widget.isAddingPlan!
                     ? const BoxDecoration(
                         borderRadius: BorderRadius.only(
                           topLeft: Radius.circular(10),
                           topRight: Radius.circular(10),
                         ),
-                        color: ColorsPallete.blue10,
+                        color: ColorsPallete.blue,
                       )
                     : const BoxDecoration(),
-                indicatorSize: TabBarIndicatorSize.tab,
+                indicatorSize: TabBarIndicatorSize.label,
+                dividerColor: Colors.transparent,
                 tabs: [
                   Tab(
                     height: 110,
@@ -116,9 +119,12 @@ class _PlanTabNavState extends State<PlanTabNav>
                             ),
                             Text(
                               word.practice,
-                              style: textTheme.labelSmall?.copyWith(
+                              style: textTheme.displaySmall?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w800,
+                                fontWeight:
+                                    (selectedTypePlan == TrainingType.practice)
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -126,6 +132,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               child: Radio<TrainingType>(
                                 value: TrainingType.practice,
                                 groupValue: selectedTypePlan,
+                                activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {},
                               ),
                             )
@@ -160,7 +167,10 @@ class _PlanTabNavState extends State<PlanTabNav>
                               word.course,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w800,
+                                fontWeight:
+                                    (selectedTypePlan == TrainingType.parcours)
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -168,6 +178,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               child: Radio<TrainingType>(
                                 value: TrainingType.parcours,
                                 groupValue: selectedTypePlan,
+                                activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {},
                               ),
                             )
@@ -202,7 +213,10 @@ class _PlanTabNavState extends State<PlanTabNav>
                               word.physical,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w800,
+                                fontWeight:
+                                    (selectedTypePlan == TrainingType.physics)
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -210,6 +224,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               child: Radio<TrainingType>(
                                 value: TrainingType.physics,
                                 groupValue: selectedTypePlan,
+                                activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {},
                               ),
                             )
@@ -245,7 +260,10 @@ class _PlanTabNavState extends State<PlanTabNav>
                               word.others,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: FontWeight.w800,
+                                fontWeight:
+                                    (selectedTypePlan == TrainingType.other)
+                                        ? FontWeight.bold
+                                        : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -253,6 +271,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               child: Radio<TrainingType>(
                                 value: TrainingType.other,
                                 groupValue: selectedTypePlan,
+                                activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {},
                               ),
                             )

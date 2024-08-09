@@ -27,8 +27,8 @@ class _VideosState extends State<Videos> {
     return Row(
       children: [
         SizedBox(
-          width: 104,
-          height: 104,
+          width: 120,
+          height: 120,
           child: VideoDetailsPreview(
             defaultImageUrl: widget.videoData.videoThumbnail,
             onThumbnailClicked: () {
@@ -76,10 +76,11 @@ class _VideosState extends State<Videos> {
                       ),
                       style: textTheme.labelLarge!.copyWith(
                         color: ColorsPallete.blue80,
+                        fontWeight: FontWeight.w600,
                       ),
                     ),
                     const SizedBox(
-                      width: 5,
+                      width: 2,
                     ),
                     Text(
                       "min",

@@ -5,8 +5,9 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:inside_golf_mobile/app/widgets/search_bar/custom_search_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class VideoCategoryPlanScreen extends StatefulWidget {
   final String importUuid;
@@ -26,7 +27,9 @@ class VideoCategoryPlanScreen extends StatefulWidget {
 class _VideoCategoryPlanScreenState extends State<VideoCategoryPlanScreen> {
   final PlanService _planService = PlanService();
   List<VideoCategoryModel> videoCategoriesList = [];
+  List<VideoCategoryModel> videoCategoriesSearchList = [];
   bool isLoading = false;
+  TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
@@ -48,62 +51,100 @@ class _VideoCategoryPlanScreenState extends State<VideoCategoryPlanScreen> {
     final list = await _planService.getListVideoCategory(uuid);
     setState(() {
       videoCategoriesList = list;
+      videoCategoriesSearchList = list;
+    });
+  }
+
+  void search(String text) {
+    setState(() {
+      videoCategoriesSearchList = videoCategoriesList
+          .where(
+            (element) =>
+                element.title.toLowerCase().contains(text.toLowerCase()),
+          )
+          .toList();
     });
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
     return LoaderWrapper(
       isLoading: isLoading,
-      child: Column(
-        children: [
-          const CustomSearchBar(),
-          const SizedBox(
-            height: 16,
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: [
+            const SizedBox(
+              height: 16,
+            ),
+            CustomTextField(
+              controller: searchController,
+              hintText: word.programsHint,
+              onChange: (value) {
+                search(searchController.text);
+              },
+              validator: (validator) => null,
+              prefixIcon: Container(
+                margin: const EdgeInsets.only(left: 16, right: 5),
+                child: SvgPicture.asset(
+                  AppIconAssets.searchIcon,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            Expanded(
               child: ListView.builder(
                 shrinkWrap: true,
-                itemCount: videoCategoriesList.length,
+                itemCount: videoCategoriesSearchList.length,
                 itemBuilder: (context, index) {
                   return Container(
-                    margin: const EdgeInsets.symmetric(vertical: 8.0),
-                    padding:
-                        const EdgeInsets.only(top: 23, bottom: 23, left: 24),
+                    height: 72,
+                    margin: const EdgeInsets.only(bottom: 8),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(
                         Radius.circular(16),
                       ),
                       border: Border.all(color: ColorsPallete.grey),
                     ),
-                    child: ListTile(
-                      onTap: () async {
+                    child: InkWell(
+                      onTap: () {
                         widget.onTap(
-                          videoCategoriesList[index].uuid,
-                          videoCategoriesList[index].category,
+                          videoCategoriesSearchList[index].uuid,
+                          videoCategoriesSearchList[index].category,
                         );
                       },
-                      title: Text(
-                        videoCategoriesList[index].title,
-                        style: textTheme.headlineSmall?.copyWith(
-                          color: ColorsPallete.blue90,
-                          fontWeight: FontWeight.w700,
-                        ),
-                      ),
-                      trailing: SvgPicture.asset(
-                        height: 40,
-                        AppIconAssets.rightArrow,
+                      child: Row(
+                        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                        children: [
+                          Expanded(
+                            child: Text(
+                              videoCategoriesSearchList[index].title,
+                              style: textTheme.titleSmall?.copyWith(
+                                color: ColorsPallete.blue90,
+                                fontWeight: FontWeight.bold,
+                                fontSize: 24,
+                              ),
+                            ),
+                          ),
+                          SvgPicture.asset(
+                            height: 30,
+                            AppIconAssets.rightArrow,
+                          ),
+                        ],
                       ),
                     ),
                   );
                 },
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }

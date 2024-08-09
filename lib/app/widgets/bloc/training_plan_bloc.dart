@@ -50,7 +50,7 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
               ),
             ),
             Text(
-              widget.title,
+              widget.title.toUpperCase(),
               style: textTheme.titleSmall!.copyWith(
                 fontSize: 16,
               ),

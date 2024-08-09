@@ -1,10 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/list_tile/step_list_tile.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:inside_golf_mobile/app/widgets/search_bar/custom_search_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class StepPlanScreen extends StatefulWidget {
   final String stepuuid;
@@ -25,7 +28,9 @@ class StepPlanScreen extends StatefulWidget {
 class _StepPlanScreenState extends State<StepPlanScreen> {
   final PlanService _planService = PlanService();
   List<StepPlanModel> stepPlanList = [];
+  List<StepPlanModel> stepPlanSearchList = [];
   bool isLoading = false;
+  TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
@@ -49,43 +54,76 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
     );
     setState(() {
       stepPlanList = list;
+      stepPlanSearchList = list;
+    });
+  }
+
+  void search(String text) {
+    setState(() {
+      stepPlanSearchList = stepPlanList
+          .where(
+            (element) =>
+                element.title.toLowerCase().contains(text.toLowerCase()),
+          )
+          .toList();
     });
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return LoaderWrapper(
       isLoading: isLoading,
-      child: Column(
-        children: [
-          const CustomSearchBar(),
-          const SizedBox(
-            height: 16,
-          ),
-          Expanded(
-            child: Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Padding(
+        padding: const EdgeInsets.symmetric(horizontal: 16),
+        child: Column(
+          children: [
+            const SizedBox(
+              height: 16,
+            ),
+            CustomTextField(
+              controller: searchController,
+              hintText: word.programsHint,
+              onChange: (value) {
+                search(searchController.text);
+              },
+              validator: (validator) => null,
+              prefixIcon: Container(
+                margin: const EdgeInsets.only(left: 16, right: 5),
+                child: SvgPicture.asset(
+                  AppIconAssets.searchIcon,
+                  fit: BoxFit.contain,
+                ),
+              ),
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            Expanded(
               child: ListView.builder(
-                itemCount: stepPlanList.length,
+                itemCount: stepPlanSearchList.length,
                 itemBuilder: (context, index) {
-                  final stepPlan = stepPlanList[index];
-                  return StepListTile(
-                    onTap: () {
-                      widget.onTap(stepPlan.underSubTheme);
-                    },
-                    imageUrl: stepPlan.thumbnail,
-                    title: stepPlan.title,
-                    checkList: stepPlan.informations,
-                    checkAll: true,
-                    showFavorite: false,
-                    duration: stepPlan.totalVideoDuration,
-                    isEnabled: true,
+                  final stepPlan = stepPlanSearchList[index];
+                  return Container(
+                    margin: const EdgeInsets.only(bottom: 16),
+                    child: StepListTile(
+                      onTap: () {
+                        widget.onTap(stepPlan.underSubTheme);
+                      },
+                      imageUrl: stepPlan.thumbnail,
+                      title: stepPlan.title,
+                      checkList: stepPlan.informations,
+                      checkAll: true,
+                      showFavorite: false,
+                      duration: stepPlan.totalVideoDuration,
+                      isEnabled: true,
+                    ),
                   );
                 },
               ),
             ),
-          ),
-        ],
+          ],
+        ),
       ),
     );
   }
