@@ -123,13 +123,18 @@ class PlanService {
     }
   }
 
-  Future<void> deleteTrainingPlans({required List<String> plansUuid}) async {
-    await _api.dio().then(
-          (value) => value.post(
-            PlanEndpoint.deletePlans,
-            data: plansUuid.map((uuid) => {"uuid": uuid}).toList(),
-          ),
-        );
+  Future<void> deleteTrainingPlans(
+      {required List<Map<String, dynamic>> plans}) async {
+    try {
+      await _api.dio().then(
+            (value) => value.post(
+              PlanEndpoint.deletePlans,
+              data: {plans},
+            ),
+          );
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<List<VideoCategoryModel>> getListVideoCategory(

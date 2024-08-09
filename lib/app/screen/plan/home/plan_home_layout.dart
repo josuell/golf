@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
@@ -17,15 +16,22 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class PlanHomeLayout extends StatefulWidget {
-  const PlanHomeLayout({super.key});
+  const PlanHomeLayout({
+    super.key,
+  });
 
   @override
   State<PlanHomeLayout> createState() => _PlanHomeLayoutState();
 }
 
 class _PlanHomeLayoutState extends State<PlanHomeLayout> {
-  bool canBeSelected = false;
+  bool showDeleting = false;
   Set<PlanDetailsModel> plansToDelete = {};
+
+  @override
+  void initState() {
+    super.initState();
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -61,7 +67,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
             child: Column(
               children: [
                 Visibility(
-                  visible: !canBeSelected,
+                  visible: !showDeleting,
                   child: Row(
                     children: [
                       Expanded(
@@ -105,7 +111,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           ),
                           onPressed: () {
                             setState(() {
-                              canBeSelected = !canBeSelected;
+                              showDeleting = true;
                             });
                           },
                         ),
@@ -114,46 +120,21 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                   ),
                 ),
                 Visibility(
-                  visible: canBeSelected,
-                  child: Row(
-                    children: [
-                      Expanded(
-                        child: CustomButton(
-                          text: Text(
-                            word.cancel.toUpperCase(),
-                            style: textTheme.displaySmall!.copyWith(
-                              color: ColorsPallete.blue80,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          onPressed: () {
-                            setState(() {
-                              canBeSelected = !canBeSelected;
-                            });
-                          },
-                          backgroundColor: ColorsPallete.grey20,
-                        ),
+                  visible: showDeleting,
+                  child: CustomButton(
+                    text: Text(
+                      word.cancel.toUpperCase(),
+                      style: textTheme.displaySmall!.copyWith(
+                        color: ColorsPallete.blue80,
+                        fontWeight: FontWeight.bold,
                       ),
-                      const SizedBox(
-                        width: 16,
-                      ),
-                      IconButton(
-                        onPressed: () {
-                          deletePlansDialog(word);
-                        },
-                        icon: const Icon(
-                          FontAwesomeIcons.trashCan,
-                          color: Colors.white,
-                          size: 14,
-                        ),
-                        style: IconButton.styleFrom(
-                          backgroundColor: ColorsPallete.red70,
-                          shape: RoundedRectangleBorder(
-                            borderRadius: BorderRadius.circular(20),
-                          ),
-                        ),
-                      )
-                    ],
+                    ),
+                    onPressed: () {
+                      setState(() {
+                        showDeleting = false;
+                      });
+                    },
+                    backgroundColor: ColorsPallete.grey20,
                   ),
                 ),
                 const SizedBox(
@@ -162,7 +143,6 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                 Expanded(
                   child: ListView.builder(
                     itemCount: planProvider.trainingOfTheDay.length,
-                    reverse: true,
                     itemBuilder: (context, index) {
                       final plan = planProvider.trainingOfTheDay[index];
                       final DateFormat dateFormat = DateFormat("HH'h'mm");
@@ -177,23 +157,24 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               dateFormat.format(plan.trainingHourly!),
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
+                                fontWeight: FontWeight.bold,
                               ),
                             ),
                             const SizedBox(
                               height: 8,
                             ),
                             TrainingPlanBloc(
-                              canBeSelected: canBeSelected,
+                              showDeleteing: showDeleting,
                               title: "${plan.theme} - ${plan.sector}",
-                              onSelected: (selected) {
-                                if (selected) {
-                                  plansToDelete.add(plan);
-                                } else {
-                                  plansToDelete.remove(plan);
-                                }
+                              onDeleted: () {
+                                deletePlanDialog(word, plan);
                               },
                               content: PlanBloc(
+                                showOnDeleting: showDeleting,
                                 details: plan,
+                                onDeleted: () {
+                                  deletePlanDialog(word, plan);
+                                },
                                 onPlanPlayed: () {
                                   planProvider.selectTrainingToDo(
                                       fromDay: true, planToPlay: plan);
@@ -218,7 +199,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
     );
   }
 
-  void deletePlansDialog(AppLocalizations word) {
+  void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -233,7 +214,31 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
             autoCloseOnPrimaryButtonClicked: true,
             secondaryButtonAction: () async {
               Provider.of<PlanProvider>(context, listen: false).deletePlans(
-                plans: plansToDelete.toList(),
+                plans: [plan],
+              );
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  void deletePlansDialog(AppLocalizations word, List<PlanDetailsModel> plan) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          child: MessageDialog(
+            text: word.deletePlansConfirmation,
+            dialogType: DialogType.info,
+            primaryButtonText: word.no,
+            secondaryButtonText: word.yes,
+            autoCloseOnSencondButtonClicked: true,
+            autoCloseOnPrimaryButtonClicked: true,
+            secondaryButtonAction: () async {
+              Provider.of<PlanProvider>(context, listen: false).deletePlans(
+                plans: plan,
               );
             },
           ),

@@ -133,11 +133,16 @@ class PlanProvider with ChangeNotifier {
   Future<void> deletePlans({required List<PlanDetailsModel> plans}) async {
     try {
       changeLoading(true);
-      await _planService.deleteTrainingPlans(
-        plansUuid: plans.map((plan) => plan.uuid!).toList(),
-      );
-      for (final plan in plans) {
-        trainingOfTheDay.remove(plan);
+      List<Map<String, dynamic>> planList = [];
+
+      for (var element in plans) {
+        planList.add(element.toJson());
+      }
+
+      await _planService.deleteTrainingPlans(plans: planList);
+
+      for (final element in plans) {
+        trainingOfTheDay.remove(element);
       }
     } catch (e) {
       hasError = true;
@@ -152,9 +157,15 @@ class PlanProvider with ChangeNotifier {
       changeLoading(true);
       final plansToDelete =
           plansDays.expand<PlanDetailsModel>((plan) => plan.allPlans).toList();
-      await _planService.deleteTrainingPlans(
-        plansUuid: plansToDelete.map((plan) => plan.uuid!).toList(),
-      );
+
+      List<Map<String, dynamic>> planList = [];
+
+      for (var element in plansToDelete) {
+        planList.add(element.toJson());
+      }
+
+      await _planService.deleteTrainingPlans(plans: planList);
+
       for (final plan in plansDays) {
         plans.remove(plan);
       }

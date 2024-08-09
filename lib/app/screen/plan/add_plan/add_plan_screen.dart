@@ -290,8 +290,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                   );
                                   await planProvider
                                       .getTrainingsOfTheDay(
-                                    date:
-                                        "${DateTime.now().year}-${DateTime.now().month}-${DateTime.now().day}",
+                                    date: DateTime.now(),
                                   )
                                       .then((onValue) {
                                     planProvider.clearPreCreatedPlanData();

@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
@@ -35,7 +34,7 @@ class MyPlanScreen extends StatefulWidget {
 }
 
 class _MyPlanScreenState extends State<MyPlanScreen> {
-  bool canBeSelected = false;
+  bool showDeleting = false;
   Set<PlanDayWeekModel> plansToDelete = {};
 
   @override
@@ -93,7 +92,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                       child: Column(
                         children: [
                           Visibility(
-                            visible: !canBeSelected,
+                            visible: !showDeleting,
                             child: Row(
                               children: [
                                 Expanded(
@@ -126,6 +125,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                   child: CustomButton(
                                     text: Text(
                                       word.deleteTrainings.toUpperCase(),
+                                      textAlign: TextAlign.center,
                                       style: textTheme.displaySmall!.copyWith(
                                         color: Colors.white,
                                         fontWeight: FontWeight.bold,
@@ -133,7 +133,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                     ),
                                     onPressed: () {
                                       setState(() {
-                                        canBeSelected = !canBeSelected;
+                                        showDeleting = true;
                                       });
                                     },
                                     backgroundColor: ColorsPallete.red70,
@@ -145,46 +145,21 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                             ),
                           ),
                           Visibility(
-                            visible: canBeSelected,
-                            child: Row(
-                              children: [
-                                Expanded(
-                                  child: CustomButton(
-                                    text: Text(
-                                      word.cancel.toUpperCase(),
-                                      style: textTheme.displaySmall!.copyWith(
-                                        color: ColorsPallete.blue80,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                    onPressed: () {
-                                      setState(() {
-                                        canBeSelected = !canBeSelected;
-                                      });
-                                    },
-                                    backgroundColor: ColorsPallete.grey20,
-                                  ),
+                            visible: showDeleting,
+                            child: CustomButton(
+                              text: Text(
+                                word.cancel.toUpperCase(),
+                                style: textTheme.displaySmall!.copyWith(
+                                  color: ColorsPallete.blue80,
+                                  fontWeight: FontWeight.bold,
                                 ),
-                                const SizedBox(
-                                  width: 16,
-                                ),
-                                IconButton(
-                                  onPressed: () {
-                                    deletePlansDialog(word);
-                                  },
-                                  icon: const Icon(
-                                    FontAwesomeIcons.trashCan,
-                                    color: Colors.white,
-                                    size: 14,
-                                  ),
-                                  style: IconButton.styleFrom(
-                                    backgroundColor: ColorsPallete.red70,
-                                    shape: RoundedRectangleBorder(
-                                      borderRadius: BorderRadius.circular(20),
-                                    ),
-                                  ),
-                                )
-                              ],
+                              ),
+                              onPressed: () {
+                                setState(() {
+                                  showDeleting = false;
+                                });
+                              },
+                              backgroundColor: ColorsPallete.grey20,
                             ),
                           ),
                           const SizedBox(
@@ -201,14 +176,8 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                     vertical: 12,
                                   ),
                                   child: TrainingPlanBloc(
-                                    canBeSelected: canBeSelected,
-                                    onSelected: (selected) {
-                                      if (selected) {
-                                        plansToDelete.add(plan);
-                                      } else {
-                                        plansToDelete.remove(plan);
-                                      }
-                                    },
+                                    showDeleteing: showDeleting,
+                                    onDeleted: () {},
                                     title: day,
                                     content: DynamicTabNav(
                                       backgroundColor: ColorsPallete.blue,
@@ -269,9 +238,13 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
               margin: const EdgeInsets.only(bottom: 2),
               child: PlanBloc(
                 details: plan,
+                showOnDeleting: showDeleting,
+                onDeleted: () {},
                 onPlanPlayed: () {
                   planProvider.selectTrainingToDo(
-                      fromDay: false, planToPlay: plan);
+                    fromDay: false,
+                    planToPlay: plan,
+                  );
                   pushScreenWithNavBar(
                     context,
                     const PlanDetailsScreen(),
@@ -286,7 +259,37 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     );
   }
 
-  void deletePlansDialog(AppLocalizations word) {
+  void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
+    showDialog(
+      context: context,
+      barrierDismissible: true,
+      builder: (_) {
+        return PopScope(
+          child: MessageDialog(
+            text: word.deletePlansConfirmation,
+            dialogType: DialogType.info,
+            primaryButtonText: word.no,
+            secondaryButtonText: word.yes,
+            autoCloseOnSencondButtonClicked: true,
+            autoCloseOnPrimaryButtonClicked: true,
+            secondaryButtonAction: () async {
+              await Provider.of<PlanProvider>(context, listen: false)
+                  .deletePlans(
+                plans: [plan],
+              );
+
+              if (widget.onDeletePlans != null) {
+                widget.onDeletePlans!();
+              }
+            },
+          ),
+        );
+      },
+    );
+  }
+
+  void deletePlansWeekDialog(
+      AppLocalizations word, List<PlanDayWeekModel> weekPlan) {
     showDialog(
       context: context,
       barrierDismissible: true,
@@ -302,7 +305,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
             secondaryButtonAction: () async {
               await Provider.of<PlanProvider>(context, listen: false)
                   .deletePlansByWeekDay(
-                plansDays: plansToDelete.toList(),
+                plansDays: weekPlan,
               );
 
               if (widget.onDeletePlans != null) {
