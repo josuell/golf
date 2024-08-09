@@ -172,9 +172,6 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               content: PlanBloc(
                                 showOnDeleting: showDeleting,
                                 details: plan,
-                                onDeleted: () {
-                                  deletePlanDialog(word, plan);
-                                },
                                 onPlanPlayed: () {
                                   planProvider.selectTrainingToDo(
                                       fromDay: true, planToPlay: plan);
@@ -246,4 +243,28 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       },
     );
   }
+
+  // void deletePlansDialog(AppLocalizations word, List<PlanDetailsModel> plans) {
+  //   showDialog(
+  //     context: context,
+  //     barrierDismissible: true,
+  //     builder: (_) {
+  //       return PopScope(
+  //         child: MessageDialog(
+  //           text: word.deletePlansConfirmation,
+  //           dialogType: DialogType.info,
+  //           primaryButtonText: word.no,
+  //           secondaryButtonText: word.yes,
+  //           autoCloseOnSencondButtonClicked: true,
+  //           autoCloseOnPrimaryButtonClicked: true,
+  //           secondaryButtonAction: () async {
+  //             Provider.of<PlanProvider>(context, listen: false).deletePlans(
+  //               plans: plans,
+  //             );
+  //           },
+  //         ),
+  //       );
+  //     },
+  //   );
+  // }
 }

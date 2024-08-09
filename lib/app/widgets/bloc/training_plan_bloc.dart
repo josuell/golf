@@ -35,7 +35,7 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
         heading: Row(
           children: [
             Visibility(
-              visible: !widget.showDeleteing!,
+              visible: widget.showDeleteing!,
               child: IconButton(
                 onPressed: () {
                   if (widget.onDeleted != null) {
@@ -54,6 +54,7 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
               style: textTheme.titleSmall!.copyWith(
                 fontSize: 16,
               ),
+              overflow: TextOverflow.clip,
             ),
           ],
         ),

@@ -111,8 +111,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
               : Row(
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    widget.heading!,
-                    const Spacer(),
+                    Expanded(child: widget.heading!),
+                    // const Spacer(),
                     IconButton(
                       icon: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),

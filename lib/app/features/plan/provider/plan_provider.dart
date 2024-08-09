@@ -130,13 +130,14 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> deletePlans({required List<PlanDetailsModel> plans}) async {
+  Future<void> deletePlans(
+      {required List<PlanDetailsModel> plans, bool? isWeekly = false}) async {
     try {
       changeLoading(true);
       List<Map<String, dynamic>> planList = [];
 
       for (var element in plans) {
-        planList.add(element.toJson());
+        planList.add(element.toJson(isWeekly!));
       }
 
       await _planService.deleteTrainingPlans(plans: planList);
@@ -152,23 +153,20 @@ class PlanProvider with ChangeNotifier {
   }
 
   Future<void> deletePlansByWeekDay(
-      {required List<PlanDayWeekModel> plansDays}) async {
+      {required PlanDayWeekModel weekPlan, bool? isWeekly = false}) async {
     try {
       changeLoading(true);
-      final plansToDelete =
-          plansDays.expand<PlanDetailsModel>((plan) => plan.allPlans).toList();
+      final plansToDelete = weekPlan.allPlans;
 
       List<Map<String, dynamic>> planList = [];
 
       for (var element in plansToDelete) {
-        planList.add(element.toJson());
+        planList.add(element.toJson(isWeekly!));
       }
 
       await _planService.deleteTrainingPlans(plans: planList);
 
-      for (final plan in plansDays) {
-        plans.remove(plan);
-      }
+      plans.remove(weekPlan);
     } catch (e) {
       hasError = true;
     } finally {
