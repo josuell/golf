@@ -79,7 +79,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          word.dayOfTraining,
+          word.dayAndHour,
           style: textTheme.displayMedium!.copyWith(
             fontWeight: FontWeight.bold,
             color: ColorsPallete.blue80,

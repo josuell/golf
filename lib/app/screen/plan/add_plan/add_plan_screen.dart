@@ -112,7 +112,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                         Positioned.fill(
                           child: Column(
                             children: [
-                              CustomAppBar(title: word.addTraining),
+                              CustomAppBar(title: word.addTrainingPlural),
                               const SizedBox(
                                 height: 24,
                               ),
@@ -242,9 +242,13 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                 showForm = true;
                                               });
                                             },
-                                            icon: const Icon(
-                                              FontAwesomeIcons.plus,
-                                              color: Colors.white,
+                                            iconHeight: 30,
+                                            icon: const Center(
+                                              child: Icon(
+                                                FontAwesomeIcons.plus,
+                                                size: 30,
+                                                color: Colors.white,
+                                              ),
                                             ),
                                           ),
                                         ),

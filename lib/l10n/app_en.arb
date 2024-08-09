@@ -874,6 +874,10 @@
     "@addTraining":{
         "description":"Ajouter un entrainement"
     },
+    "addTrainingPlural":"Ajouter entrainement(s)",
+    "@addTrainingPlural":{
+        "description":"Ajouter entrainement(s)"
+    },
     "schedule":"Horaire",
     "@schedule":{
         "description":"Horaire"
@@ -1036,9 +1040,9 @@
     "@validatePlanning":{
         "description":"Valider mon planning"
     },
-    "saveChanges":"Enregistrer les modification",
+    "saveChanges":"Enregistrer les modifications",
     "@saveChanges":{
-        "description":"Enregistrer les modification"
+        "description":"Enregistrer les modifications"
     },
     "congratulationMessage":"Bravo vous avez réussi votre exercice !",
     "@congratulationMessage":{
@@ -1055,5 +1059,9 @@
     "finishTraining":"Terminer l'entrainement",
     "@finishTraining":{
         "description":"Terminer l'entrainement"
+    },
+    "dayAndHour":"Jour et Heure",
+    "@dayAndHour":{
+        "description":"Jour et Heure"
     }
 }

@@ -55,7 +55,7 @@ class _PlanBlocState extends State<PlanBloc> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Visibility(
-            visible: !widget.showOnDeleting!,
+            visible: widget.showOnDeleting!,
             child: Row(
               children: [
                 IconButton(

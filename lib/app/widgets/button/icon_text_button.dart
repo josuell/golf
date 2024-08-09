@@ -78,7 +78,6 @@ class IconTextButton extends StatelessWidget {
           padding: padding ?? const EdgeInsets.symmetric(horizontal: 8),
           child: SizedBox(
             height: iconHeight ?? 24,
-            width: iconHeight ?? 24,
             child: icon,
           ),
         ),
@@ -106,7 +105,6 @@ class IconTextButton extends StatelessWidget {
       children: [
         SizedBox(
           height: iconHeight ?? 24,
-          width: iconHeight ?? 24,
           child: icon,
         ),
         const SizedBox(
@@ -114,9 +112,9 @@ class IconTextButton extends StatelessWidget {
         ),
         Expanded(
           child: Text(
+            isUpperCase! ? text.toUpperCase() : text,
             overflow: overflow,
             softWrap: softWrap,
-            isUpperCase! ? text.toUpperCase() : text,
             textAlign: TextAlign.center,
             style:
                 (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(

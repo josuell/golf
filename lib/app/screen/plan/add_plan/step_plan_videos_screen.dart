@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/videos.dart';
-import 'package:inside_golf_mobile/app/widgets/search_bar/custom_search_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
-class StepPlanVideos extends StatelessWidget {
+class StepPlanVideos extends StatefulWidget {
   final List<UnderSubThemeModel> videoData;
   final void Function(UnderSubThemeModel video) onTap;
   const StepPlanVideos({
@@ -13,38 +16,78 @@ class StepPlanVideos extends StatelessWidget {
   });
 
   @override
+  State<StepPlanVideos> createState() => _StepPlanVideosState();
+}
+
+class _StepPlanVideosState extends State<StepPlanVideos> {
+  List<UnderSubThemeModel> videoDataSearch = [];
+  TextEditingController searchController = TextEditingController();
+
+  void search(String text) {
+    setState(() {
+      videoDataSearch = widget.videoData
+          .where(
+            (element) =>
+                element.title.toLowerCase().contains(text.toLowerCase()),
+          )
+          .toList();
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        const CustomSearchBar(),
-        const SizedBox(
-          height: 16,
-        ),
-        Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return Padding(
+      padding: const EdgeInsets.symmetric(horizontal: 16),
+      child: Column(
+        children: [
+          const SizedBox(
+            height: 16,
+          ),
+          CustomTextField(
+            controller: searchController,
+            hintText: word.programsHint,
+            onChange: (value) {
+              search(searchController.text);
+            },
+            validator: (validator) => null,
+            prefixIcon: Container(
+              margin: const EdgeInsets.only(left: 16, right: 5),
+              child: SvgPicture.asset(
+                AppIconAssets.searchIcon,
+                fit: BoxFit.contain,
+              ),
+            ),
+          ),
+          const SizedBox(
+            height: 16,
+          ),
+          Expanded(
             child: ListView.builder(
-              itemCount: videoData.length,
+              itemCount: widget.videoData.length,
               itemBuilder: (context, index) {
-                return InkWell(
-                  onTap: () {
-                    onTap(
-                      videoData[index],
-                    );
-                  },
-                  child: Container(
-                    height: 104,
-                    margin: const EdgeInsets.only(bottom: 16),
-                    child: Videos(
-                      videoData: videoData[index],
+                return Container(
+                  margin: const EdgeInsets.only(bottom: 16),
+                  child: InkWell(
+                    onTap: () {
+                      widget.onTap(
+                        widget.videoData[index],
+                      );
+                    },
+                    child: Container(
+                      height: 120,
+                      margin: const EdgeInsets.only(bottom: 16),
+                      child: Videos(
+                        videoData: widget.videoData[index],
+                      ),
                     ),
                   ),
                 );
               },
             ),
           ),
-        ),
-      ],
+        ],
+      ),
     );
   }
 }

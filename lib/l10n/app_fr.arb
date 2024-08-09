@@ -206,6 +206,7 @@
     "noDescription":"Aucune description",
     "deleteTrainings":"Supprimer des entrainement",
     "addTraining":"Ajouter un entrainement",
+    "addTrainingPlural":"Ajouter entrainement(s)",
     "schedule":"Horaire",
     "sector":"Secteur",
     "theme":"Thème",
@@ -249,5 +250,6 @@
     "chooseSector":"Choisissez le secteur",
     "chooseTheme":"Choisissez le thème",
     "validatePlanning":"Valider mon planning",
-    "saveChanges":"Enregistrer les modification"
+    "saveChanges":"Enregistrer les modifications",
+    "dayAndHour":"Jour et Heure"
 }
