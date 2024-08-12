@@ -5,7 +5,6 @@ import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_tab_view_content.dart';
@@ -45,6 +44,35 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
         endDate: widget.end,
       );
     });
+  }
+
+  List<Widget> tabContentList(PlanDayWeekModel plan) {
+    List<Widget> list = [];
+    if (plan.practiceList.isNotEmpty) {
+      list.add(TrainingTabViewContent(
+        list: plan.practiceList,
+        showDeleting: showDeleting,
+      ));
+    }
+    if (plan.parcoursList.isNotEmpty) {
+      list.add(TrainingTabViewContent(
+        list: plan.parcoursList,
+        showDeleting: showDeleting,
+      ));
+    }
+    if (plan.physicList.isNotEmpty) {
+      list.add(TrainingTabViewContent(
+        list: plan.physicList,
+        showDeleting: showDeleting,
+      ));
+    }
+    if (plan.othersList.isNotEmpty) {
+      list.add(TrainingTabViewContent(
+        list: plan.othersList,
+        showDeleting: showDeleting,
+      ));
+    }
+    return list;
   }
 
   @override
@@ -184,42 +212,11 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       backgroundColor: ColorsPallete.blue,
                                       showPractice:
                                           plan.practiceList.isNotEmpty,
-                                      tabBarViewContent: [
-                                        TabbarViewContent(
-                                          isVisible:
-                                              plan.practiceList.isNotEmpty,
-                                          title: word.practice,
-                                          child: TrainingTabViewContent(
-                                            list: plan.practiceList,
-                                            showDeleting: showDeleting,
-                                          ),
-                                        ),
-                                        TabbarViewContent(
-                                          isVisible:
-                                              plan.parcoursList.isNotEmpty,
-                                          title: word.physical,
-                                          child: TrainingTabViewContent(
-                                            list: plan.parcoursList,
-                                            showDeleting: showDeleting,
-                                          ),
-                                        ),
-                                        TabbarViewContent(
-                                          isVisible: plan.physicList.isNotEmpty,
-                                          title: word.course,
-                                          child: TrainingTabViewContent(
-                                            list: plan.physicList,
-                                            showDeleting: showDeleting,
-                                          ),
-                                        ),
-                                        TabbarViewContent(
-                                          isVisible: plan.othersList.isNotEmpty,
-                                          title: word.others,
-                                          child: TrainingTabViewContent(
-                                            list: plan.othersList,
-                                            showDeleting: showDeleting,
-                                          ),
-                                        ),
-                                      ],
+                                      showParcours:
+                                          plan.parcoursList.isNotEmpty,
+                                      showPhysic: plan.physicList.isNotEmpty,
+                                      showOthers: plan.othersList.isNotEmpty,
+                                      tabBarViewContent: tabContentList(plan),
                                     ),
                                   ),
                                 );
