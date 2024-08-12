@@ -1,18 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class DynamicTabNav extends StatefulWidget {
-  final List<TabbarViewContentModel> tabBarViewContent;
+  final List<TabbarViewContent> tabBarViewContent;
   final Color? backgroundColor;
   final Color? selectedColor;
+  final bool? showPractice;
+  final bool? showParcours;
+  final bool? showPhysic;
+  final bool? showOthers;
+
   const DynamicTabNav({
     super.key,
     required this.tabBarViewContent,
     this.backgroundColor = ColorsPallete.blue10,
     this.selectedColor = ColorsPallete.white,
+    this.showPractice = true,
+    this.showParcours = true,
+    this.showPhysic = true,
+    this.showOthers = true,
   });
 
   @override
@@ -23,11 +32,11 @@ class _DynamicTabNavState extends State<DynamicTabNav>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
   int index = 0;
-  late List<TabbarViewContentModel> views;
+  late List<TabbarViewContent> views;
 
   @override
   void initState() {
-    views = widget.tabBarViewContent.where((view) => view.isVisible).toList();
+    views = widget.tabBarViewContent.where((view) => view.isVisible!).toList();
     tabController = TabController(length: views.length, vsync: this);
     super.initState();
 
@@ -40,8 +49,8 @@ class _DynamicTabNavState extends State<DynamicTabNav>
 
   @override
   void dispose() {
-    super.dispose();
     tabController.dispose();
+    super.dispose();
   }
 
   @override
@@ -102,7 +111,7 @@ class _DynamicTabNavState extends State<DynamicTabNav>
         ),
         Container(
           color: widget.backgroundColor,
-          child: views[index].child,
+          child: views[index],
         ),
       ],
     );

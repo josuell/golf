@@ -4,11 +4,9 @@ import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
-import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_tab_view_content.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
@@ -184,8 +182,10 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                     title: day,
                                     content: DynamicTabNav(
                                       backgroundColor: ColorsPallete.blue,
+                                      showPractice:
+                                          plan.practiceList.isNotEmpty,
                                       tabBarViewContent: [
-                                        TabbarViewContentModel(
+                                        TabbarViewContent(
                                           isVisible:
                                               plan.practiceList.isNotEmpty,
                                           title: word.practice,
@@ -194,7 +194,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                             showDeleting: showDeleting,
                                           ),
                                         ),
-                                        TabbarViewContentModel(
+                                        TabbarViewContent(
                                           isVisible:
                                               plan.parcoursList.isNotEmpty,
                                           title: word.physical,
@@ -203,7 +203,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                             showDeleting: showDeleting,
                                           ),
                                         ),
-                                        TabbarViewContentModel(
+                                        TabbarViewContent(
                                           isVisible: plan.physicList.isNotEmpty,
                                           title: word.course,
                                           child: TrainingTabViewContent(
@@ -211,12 +211,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                             showDeleting: showDeleting,
                                           ),
                                         ),
-                                        planListWidget(
-                                          plan.othersList,
-                                          word.others,
-                                          planProvider,
-                                        ),
-                                        TabbarViewContentModel(
+                                        TabbarViewContent(
                                           isVisible: plan.othersList.isNotEmpty,
                                           title: word.others,
                                           child: TrainingTabViewContent(
@@ -244,43 +239,6 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     );
   }
 
-  TabbarViewContentModel planListWidget(
-    List<PlanDetailsModel> list,
-    String title,
-    PlanProvider planProvider,
-  ) {
-    return TabbarViewContentModel(
-      isVisible: list.isNotEmpty,
-      child: Column(
-        children: List.generate(
-          list.length,
-          (index) {
-            final plan = list[index];
-            return Container(
-              margin: const EdgeInsets.only(bottom: 2),
-              child: PlanBloc(
-                details: plan,
-                showOnDeleting: showDeleting,
-                onDeleted: () {},
-                onPlanPlayed: () {
-                  planProvider.selectTrainingToDo(
-                    fromDay: false,
-                    planToPlay: plan,
-                  );
-                  pushScreenWithNavBar(
-                    context,
-                    const PlanDetailsScreen(),
-                  );
-                },
-              ),
-            );
-          },
-        ),
-      ),
-      title: title,
-    );
-  }
-
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
     showDialog(
       context: context,
@@ -290,15 +248,22 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
           child: MessageDialog(
             text: word.deletePlansConfirmation,
             dialogType: DialogType.info,
-            primaryButtonText: word.no,
-            secondaryButtonText: word.yes,
-            autoCloseOnSencondButtonClicked: true,
+            primaryButtonText: word.thisEvent,
+            tertiaryButtonText: word.thisEventSeries,
+            addCancelButton: true,
             autoCloseOnPrimaryButtonClicked: true,
-            secondaryButtonAction: () async {
+            autoCloseOnTertiaryButtonClicked: true,
+            primaryButtonAction: () async {
               await Provider.of<PlanProvider>(context, listen: false)
-                  .deletePlans(
-                plans: [plan],
-              );
+                  .deletePlans(plans: [plan], isWeekly: false);
+
+              if (widget.onDeletePlans != null) {
+                widget.onDeletePlans!();
+              }
+            },
+            tertiaryButtonAction: () async {
+              await Provider.of<PlanProvider>(context, listen: false)
+                  .deletePlans(plans: [plan], isWeekly: true);
 
               if (widget.onDeletePlans != null) {
                 widget.onDeletePlans!();
@@ -319,15 +284,22 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
           child: MessageDialog(
             text: word.deletePlansConfirmation,
             dialogType: DialogType.info,
-            primaryButtonText: word.no,
-            secondaryButtonText: word.yes,
-            autoCloseOnSencondButtonClicked: true,
+            primaryButtonText: word.thisEvent,
+            tertiaryButtonText: word.thisEventSeries,
+            addCancelButton: true,
             autoCloseOnPrimaryButtonClicked: true,
-            secondaryButtonAction: () async {
+            autoCloseOnTertiaryButtonClicked: true,
+            primaryButtonAction: () async {
               await Provider.of<PlanProvider>(context, listen: false)
-                  .deletePlansByWeekDay(
-                weekPlan: weekPlan,
-              );
+                  .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false);
+
+              if (widget.onDeletePlans != null) {
+                widget.onDeletePlans!();
+              }
+            },
+            tertiaryButtonAction: () async {
+              await Provider.of<PlanProvider>(context, listen: false)
+                  .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true);
 
               if (widget.onDeletePlans != null) {
                 widget.onDeletePlans!();

@@ -8,14 +8,18 @@ class MessageDialog extends StatefulWidget {
   final String text;
   final String? primaryButtonText;
   final String? secondaryButtonText;
+  final String? tertiaryButtonText;
   final void Function()? primaryButtonAction;
   final void Function()? secondaryButtonAction;
+  final void Function()? tertiaryButtonAction;
   final bool? primaryButtonIsVisible;
   final bool? addCancelButton;
   final bool? autoCloseOnPrimaryButtonClicked;
   final bool? autoCloseOnSencondButtonClicked;
+  final bool? autoCloseOnTertiaryButtonClicked;
   final Color? primaryButtonColor;
   final Color? secondaryButtonColor;
+  final Color? tertiaryButtonColor;
   final DialogType? dialogType;
   final Widget? customIcon;
   const MessageDialog({
@@ -33,6 +37,10 @@ class MessageDialog extends StatefulWidget {
     this.dialogType = DialogType.success,
     this.customIcon,
     this.primaryButtonIsVisible = true,
+    this.tertiaryButtonText = "",
+    this.tertiaryButtonAction,
+    this.autoCloseOnTertiaryButtonClicked = true,
+    this.tertiaryButtonColor = ColorsPallete.blue80,
   });
 
   @override
@@ -74,7 +82,6 @@ class _MessageDialogState extends State<MessageDialog>
       child: ScaleTransition(
         scale: _scaleAnimation,
         child: AlertDialog(
-          scrollable: true,
           icon: SizedBox(
             height: 120,
             width: 120,
@@ -99,50 +106,77 @@ class _MessageDialogState extends State<MessageDialog>
           ),
           contentPadding: const EdgeInsets.symmetric(horizontal: 30),
           actions: [
-            Visibility(
-              visible: widget.primaryButtonIsVisible!,
-              child: SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: CustomTextButton(
-                  text: widget.primaryButtonText ?? "OK",
-                  backgroundColor: widget.primaryButtonColor ?? dialogColor(),
-                  onPressed: () {
-                    _controller.reverse();
-                    if (widget.primaryButtonAction != null) {
-                      widget.primaryButtonAction!();
-                    }
-                    if (widget.autoCloseOnPrimaryButtonClicked!) {
-                      Future.delayed(const Duration(milliseconds: 700), () {
-                        Navigator.of(context).pop();
-                      });
-                    }
-                  },
+            Column(
+              children: [
+                Visibility(
+                  visible: widget.primaryButtonIsVisible!,
+                  child: SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: CustomTextButton(
+                      text: widget.primaryButtonText ?? "OK",
+                      backgroundColor:
+                          widget.primaryButtonColor ?? dialogColor(),
+                      onPressed: () {
+                        _controller.reverse();
+                        if (widget.primaryButtonAction != null) {
+                          widget.primaryButtonAction!();
+                        }
+                        if (widget.autoCloseOnPrimaryButtonClicked!) {
+                          Future.delayed(const Duration(milliseconds: 700), () {
+                            Navigator.of(context).pop();
+                          });
+                        }
+                      },
+                    ),
+                  ),
                 ),
-              ),
-            ),
-            const SizedBox(
-              height: 15,
-            ),
-            Visibility(
-              visible: widget.secondaryButtonText!.isNotEmpty ||
-                  widget.addCancelButton!,
-              child: CustomTextButton(
-                text: widget.secondaryButtonText ??
-                    AppLocalizations.of(context)!.cancel,
-                backgroundColor: widget.secondaryButtonColor,
-                onPressed: () {
-                  _controller.reverse();
-                  if (widget.secondaryButtonAction != null) {
-                    widget.secondaryButtonAction!();
-                  }
-                  if (widget.autoCloseOnSencondButtonClicked!) {
-                    Future.delayed(const Duration(milliseconds: 700), () {
-                      Navigator.of(context).pop();
-                    });
-                  }
-                },
-              ),
-            ),
+                Visibility(
+                  visible: widget.tertiaryButtonText!.isNotEmpty,
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 15),
+                    child: CustomTextButton(
+                      text: widget.tertiaryButtonText ?? "",
+                      backgroundColor: widget.tertiaryButtonColor,
+                      onPressed: () {
+                        _controller.reverse();
+                        if (widget.tertiaryButtonAction != null) {
+                          widget.tertiaryButtonAction!();
+                        }
+                        if (widget.autoCloseOnTertiaryButtonClicked!) {
+                          Future.delayed(const Duration(milliseconds: 700), () {
+                            Navigator.of(context).pop();
+                          });
+                        }
+                      },
+                    ),
+                  ),
+                ),
+                const SizedBox(
+                  height: 15,
+                ),
+                Visibility(
+                  visible: widget.secondaryButtonText!.isNotEmpty ||
+                      widget.addCancelButton!,
+                  child: CustomTextButton(
+                    text: widget.addCancelButton!
+                        ? AppLocalizations.of(context)!.cancel
+                        : widget.secondaryButtonText ?? "",
+                    backgroundColor: widget.secondaryButtonColor,
+                    onPressed: () {
+                      _controller.reverse();
+                      if (widget.secondaryButtonAction != null) {
+                        widget.secondaryButtonAction!();
+                      }
+                      if (widget.autoCloseOnSencondButtonClicked!) {
+                        Future.delayed(const Duration(milliseconds: 700), () {
+                          Navigator.of(context).pop();
+                        });
+                      }
+                    },
+                  ),
+                ),
+              ],
+            )
           ],
         ),
       ),

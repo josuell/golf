@@ -1063,5 +1063,23 @@
     "dayAndHour":"Jour et Heure",
     "@dayAndHour":{
         "description":"Jour et Heure"
+    },
+    "deleteEvent":"Supprimer l'événement {event}",
+    "@deleteEvent":{
+        "description":"Supprimer l'événement",
+        "placeholders":{
+            "event":{
+                "type":"String",
+                "example":"Practice"
+            }
+        }
+    },
+    "thisEvent":"Cet événement",
+    "@thisEvent":{
+        "description":"Cet événement"
+    },
+    "thisEventSeries":"Tous les événement de la série",
+    "@thisEventSeries":{
+        "description":"Tous les événement de la série"
     }
 }

@@ -6,25 +6,33 @@ import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class TrainingTabViewContent extends StatelessWidget {
+class TrainingTabViewContent extends StatefulWidget {
   final List<PlanDetailsModel> list;
-  final bool showDeleting;
-  const TrainingTabViewContent(
-      {super.key, required this.list, required this.showDeleting});
+  final bool? showDeleting;
+  const TrainingTabViewContent({
+    super.key,
+    required this.list,
+    this.showDeleting = false,
+  });
 
+  @override
+  State<TrainingTabViewContent> createState() => _TrainingTabViewContentState();
+}
+
+class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
   @override
   Widget build(BuildContext context) {
     final planProvider = Provider.of<PlanProvider>(context, listen: false);
     return Column(
       children: List.generate(
-        list.length,
+        widget.list.length,
         (index) {
-          final plan = list[index];
+          final plan = widget.list[index];
           return Container(
             margin: const EdgeInsets.only(bottom: 2),
             child: PlanBloc(
               details: plan,
-              showOnDeleting: showDeleting,
+              showOnDeleting: widget.showDeleting,
               onDeleted: () {},
               onPlanPlayed: () {
                 planProvider.selectTrainingToDo(

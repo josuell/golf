@@ -251,5 +251,8 @@
     "chooseTheme":"Choisissez le thème",
     "validatePlanning":"Valider mon planning",
     "saveChanges":"Enregistrer les modifications",
-    "dayAndHour":"Jour et Heure"
+    "dayAndHour":"Jour et Heure",
+    "deleteEvent":"Supprimer l'événement {event}",
+    "thisEvent":"Cet événement",
+    "thisEventSeries":"Tous les événement de la série"
 }
