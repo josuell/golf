@@ -109,7 +109,13 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             },
             tabs: [
               PersistentTabConfig(
-                screen: const PlanHomeScreen(),
+                screen: const Scaffold(
+                  body: SafeArea(
+                    child: Center(
+                      child: Text("Plan home"),
+                    ),
+                  ),
+                ), // const PlanHomeScreen(),
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.calendarIcon,
