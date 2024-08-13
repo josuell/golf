@@ -167,9 +167,6 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               content: PlanBloc(
                                 showOnDeleting: showDeleting,
                                 details: plan,
-                                onDeleted: () {
-                                  deletePlanDialog(word, plan);
-                                },
                                 onPlanPlayed: () {
                                   planProvider.selectTrainingToDo(
                                       fromDay: true, planToPlay: plan);
@@ -203,38 +200,18 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
           child: MessageDialog(
             text: word.deletePlansConfirmation,
             dialogType: DialogType.info,
-            primaryButtonText: word.no,
-            secondaryButtonText: word.yes,
-            autoCloseOnSencondButtonClicked: true,
+            primaryButtonText: word.thisEvent,
+            tertiaryButtonText: word.thisEventSeries,
+            addCancelButton: true,
             autoCloseOnPrimaryButtonClicked: true,
-            secondaryButtonAction: () async {
-              Provider.of<PlanProvider>(context, listen: false).deletePlans(
-                plans: [plan],
-              );
+            autoCloseOnTertiaryButtonClicked: true,
+            primaryButtonAction: () async {
+              await Provider.of<PlanProvider>(context, listen: false)
+                  .deletePlans(plans: [plan], isWeekly: false);
             },
-          ),
-        );
-      },
-    );
-  }
-
-  void deletePlansDialog(AppLocalizations word, List<PlanDetailsModel> plan) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          child: MessageDialog(
-            text: word.deletePlansConfirmation,
-            dialogType: DialogType.info,
-            primaryButtonText: word.no,
-            secondaryButtonText: word.yes,
-            autoCloseOnSencondButtonClicked: true,
-            autoCloseOnPrimaryButtonClicked: true,
-            secondaryButtonAction: () async {
-              Provider.of<PlanProvider>(context, listen: false).deletePlans(
-                plans: plan,
-              );
+            tertiaryButtonAction: () async {
+              await Provider.of<PlanProvider>(context, listen: false)
+                  .deletePlans(plans: [plan], isWeekly: true);
             },
           ),
         );

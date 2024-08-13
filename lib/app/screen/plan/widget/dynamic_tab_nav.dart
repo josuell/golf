@@ -1,18 +1,27 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/tabbar_view_content_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class DynamicTabNav extends StatefulWidget {
-  final List<TabbarViewContentModel> tabBarViewContent;
+  final List<Widget> tabBarViewContent;
   final Color? backgroundColor;
   final Color? selectedColor;
+  final bool? showPractice;
+  final bool? showParcours;
+  final bool? showPhysic;
+  final bool? showOthers;
+
   const DynamicTabNav({
     super.key,
     required this.tabBarViewContent,
     this.backgroundColor = ColorsPallete.blue10,
     this.selectedColor = ColorsPallete.white,
+    this.showPractice = true,
+    this.showParcours = true,
+    this.showPhysic = true,
+    this.showOthers = true,
   });
 
   @override
@@ -22,31 +31,101 @@ class DynamicTabNav extends StatefulWidget {
 class _DynamicTabNavState extends State<DynamicTabNav>
     with SingleTickerProviderStateMixin {
   late TabController tabController;
-  int index = 0;
-  late List<TabbarViewContentModel> views;
+  List<Widget> tabs = [];
 
   @override
   void initState() {
-    views = widget.tabBarViewContent.where((view) => view.isVisible).toList();
-    tabController = TabController(length: views.length, vsync: this);
+    tabController = TabController(length: tabLength(), vsync: this);
     super.initState();
+  }
 
-    tabController.addListener(() {
-      setState(() {
-        index = tabController.index;
-      });
-    });
+  int tabLength() {
+    int length = 0;
+    if (widget.showPractice!) {
+      length++;
+    }
+    if (widget.showParcours!) {
+      length++;
+    }
+    if (widget.showPhysic!) {
+      length++;
+    }
+    if (widget.showOthers!) {
+      length++;
+    }
+    return length;
+  }
+
+  void tabVisible(AppLocalizations word) {
+    tabs = [];
+    if (widget.showPractice!) {
+      tabs.add(tabWidget(
+        imageUrl: AppIconAssets.practiceIcon,
+        title: word.practice,
+      ));
+    }
+    if (widget.showParcours!) {
+      tabs.add(tabWidget(
+        imageUrl: AppIconAssets.parcourIcon,
+        title: word.course,
+      ));
+    }
+    if (widget.showPhysic!) {
+      tabs.add(tabWidget(
+        imageUrl: AppIconAssets.physicIcon,
+        title: word.physical,
+      ));
+    }
+    if (widget.showOthers!) {
+      tabs.add(tabWidget(
+        imageUrl: AppIconAssets.othersIcon,
+        title: word.others,
+      ));
+    }
+  }
+
+  Widget tabWidget({
+    required String imageUrl,
+    required String title,
+  }) {
+    return Tab(
+      height: 75,
+      child: Padding(
+        padding: const EdgeInsets.all(8.0),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            SvgPicture.asset(
+              height: 32,
+              imageUrl,
+            ),
+            const SizedBox(
+              height: 4,
+            ),
+            Text(
+              title,
+              style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                    fontWeight: FontWeight.w800,
+                    fontSize: 11,
+                  ),
+            ),
+          ],
+        ),
+      ),
+    );
   }
 
   @override
   void dispose() {
-    super.dispose();
     tabController.dispose();
+    super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
+
+    tabVisible(word);
 
     return Column(
       children: [
@@ -69,40 +148,14 @@ class _DynamicTabNavState extends State<DynamicTabNav>
             ),
             indicatorSize: TabBarIndicatorSize.tab,
             dividerColor: Colors.transparent,
-            tabs: List.generate(
-              views.length,
-              (index) {
-                final view = views[index];
-                return Tab(
-                  height: 75,
-                  child: Padding(
-                    padding: const EdgeInsets.all(8.0),
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        SvgPicture.asset(
-                          height: 32,
-                          AppIconAssets.practiceIcon,
-                        ),
-                        const SizedBox(
-                          height: 4,
-                        ),
-                        Text(
-                          view.title,
-                          style: textTheme.displaySmall?.copyWith(
-                              fontWeight: FontWeight.w800, fontSize: 11),
-                        ),
-                      ],
-                    ),
-                  ),
-                );
-              },
-            ),
+            tabs: tabs,
           ),
         ),
         Container(
           color: widget.backgroundColor,
-          child: views[index].child,
+          child: Column(
+            children: widget.tabBarViewContent,
+          ),
         ),
       ],
     );

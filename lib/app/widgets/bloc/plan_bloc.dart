@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:intl/intl.dart';
 
-class PlanBloc extends StatefulWidget {
+class PlanBloc extends StatelessWidget {
   final bool? showOnDeleting;
   final PlanDetailsModel details;
   final void Function()? onPlanPlayed;
@@ -22,26 +22,12 @@ class PlanBloc extends StatefulWidget {
   });
 
   @override
-  State<PlanBloc> createState() => _PlanBlocState();
-}
-
-class _PlanBlocState extends State<PlanBloc> {
-  bool? isSelected;
-
-  @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     DateTime now = DateTime.now();
-    int differenceInDay = DateTime(
-            widget.details.trainingHourly!.year,
-            widget.details.trainingHourly!.month,
-            widget.details.trainingHourly!.day)
+    int differenceInDay = DateTime(details.trainingHourly!.year,
+            details.trainingHourly!.month, details.trainingHourly!.day)
         .difference(DateTime(now.year, now.month, now.day))
         .inDays;
     return Container(
@@ -55,13 +41,13 @@ class _PlanBlocState extends State<PlanBloc> {
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
           Visibility(
-            visible: widget.showOnDeleting!,
+            visible: showOnDeleting!,
             child: Row(
               children: [
                 IconButton(
                   onPressed: () {
-                    if (widget.onDeleted != null) {
-                      widget.onDeleted!();
+                    if (onDeleted != null) {
+                      onDeleted!();
                     }
                   },
                   iconSize: 30,
@@ -87,7 +73,7 @@ class _PlanBlocState extends State<PlanBloc> {
                     borderRadius: BorderRadius.circular(10),
                   ),
                   child: CustomCachedImage(
-                    imageUrl: widget.details.videoThumbnail!,
+                    imageUrl: details.videoThumbnail!,
                     defaultImageErrorPath: AppImageAssets.golf,
                   ),
                 );
@@ -107,7 +93,7 @@ class _PlanBlocState extends State<PlanBloc> {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "${word.schedule} : ${DateFormat("HH'h'mm").format(widget.details.trainingHourly!)}",
+                        "${word.schedule} : ${DateFormat("HH'h'mm").format(details.trainingHourly!)}",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.titleSmall!.copyWith(
@@ -118,7 +104,7 @@ class _PlanBlocState extends State<PlanBloc> {
                         height: 5,
                       ),
                       Text(
-                        "${word.sector} : ${widget.details.sector!}",
+                        "${word.sector} : ${details.sector!}",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.titleSmall!.copyWith(
@@ -129,7 +115,7 @@ class _PlanBlocState extends State<PlanBloc> {
                         height: 5,
                       ),
                       Text(
-                        "${word.theme} : ${widget.details.theme}",
+                        "${word.theme} : ${details.theme}",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.titleSmall!.copyWith(
@@ -140,7 +126,7 @@ class _PlanBlocState extends State<PlanBloc> {
                         height: 5,
                       ),
                       Text(
-                        "${word.time} : ${widget.details.durationString!}",
+                        "${word.time} : ${details.durationString!}",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.titleSmall!.copyWith(
@@ -162,8 +148,8 @@ class _PlanBlocState extends State<PlanBloc> {
                           size: 23,
                         ),
                         onPressed: () {
-                          if (widget.onPlanPlayed != null) {
-                            widget.onPlanPlayed!();
+                          if (onPlanPlayed != null) {
+                            onPlanPlayed!();
                           }
                         },
                       ),

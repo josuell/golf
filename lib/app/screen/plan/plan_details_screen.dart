@@ -184,6 +184,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                           child: Center(
                             child: Stack(
                               alignment: Alignment.center,
+                              fit: StackFit.expand,
                               children: [
                                 Positioned.fill(
                                   child: CustomCachedImage(
@@ -213,13 +214,13 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                         ),
                 ),
                 Expanded(
-                  child: SingleChildScrollView(
-                    child: Container(
-                      color: ColorsPallete.blue80,
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 17,
-                        vertical: 24,
-                      ),
+                  child: Container(
+                    color: ColorsPallete.blue80,
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 17,
+                      vertical: 24,
+                    ),
+                    child: SingleChildScrollView(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
@@ -245,25 +246,25 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                   )
                                 ],
                               ),
-                              RichText(
-                                text: TextSpan(
-                                  text: "${word.time}: ",
+                            ],
+                          ),
+                          RichText(
+                            text: TextSpan(
+                              text:
+                                  "${provider.currentTraining!.navigation}/${provider.currentTraining!.theme}/",
+                              style: textTheme.displayMedium!.copyWith(
+                                color: Colors.white,
+                              ),
+                              children: [
+                                TextSpan(
+                                  text: provider.currentTraining!.sector,
                                   style: textTheme.displayMedium!.copyWith(
                                     color: Colors.white,
+                                    fontWeight: FontWeight.bold,
                                   ),
-                                  children: [
-                                    TextSpan(
-                                      text: provider
-                                          .currentTraining!.durationString!,
-                                      style: textTheme.displayMedium!.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
                                 ),
-                              ),
-                            ],
+                              ],
+                            ),
                           ),
                           const SizedBox(
                             height: 30,
@@ -335,12 +336,14 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                   width: 3,
                                 ),
                               ),
-                              icon: Icon(
-                                isPaused
-                                    ? FontAwesomeIcons.play
-                                    : FontAwesomeIcons.pause,
-                                size: 24,
-                                color: ColorsPallete.blue80,
+                              icon: Center(
+                                child: Icon(
+                                  isPaused
+                                      ? FontAwesomeIcons.play
+                                      : FontAwesomeIcons.pause,
+                                  size: 24,
+                                  color: ColorsPallete.blue80,
+                                ),
                               ),
                             ),
                           ),

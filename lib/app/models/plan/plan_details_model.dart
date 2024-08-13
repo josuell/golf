@@ -14,6 +14,7 @@ class PlanDetailsModel {
   final String? videoUrl;
   final int? duration;
   final bool? isWeekly;
+  final String? navigation;
 
   PlanDetailsModel({
     this.id,
@@ -31,6 +32,7 @@ class PlanDetailsModel {
     this.duration,
     this.videoUrl,
     this.isWeekly = false,
+    this.navigation,
   });
 
   factory PlanDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -50,10 +52,14 @@ class PlanDetailsModel {
       videoUrl: json["videoUrl"],
       duration: json["trainingDurationSecond"],
       isWeekly: json["isWeekly"],
+      navigation: json["navigation"],
     );
   }
 
-  Map<String, dynamic> toJson() {
+  Map<String, dynamic> toJson(bool isWeekly) {
+    if (!this.isWeekly! && isWeekly) {
+      isWeekly = false;
+    }
     return {
       'uuid': uuid,
       'isWeekly': isWeekly,

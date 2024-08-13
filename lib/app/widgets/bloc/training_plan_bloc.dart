@@ -54,6 +54,7 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
               style: textTheme.titleSmall!.copyWith(
                 fontSize: 16,
               ),
+              overflow: TextOverflow.clip,
             ),
           ],
         ),

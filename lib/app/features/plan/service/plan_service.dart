@@ -129,9 +129,9 @@ class PlanService {
       {required List<Map<String, dynamic>> plans}) async {
     try {
       await _api.dio().then(
-            (value) => value.post(
+            (value) => value.delete(
               PlanEndpoint.deletePlans,
-              data: {plans},
+              data: plans,
             ),
           );
     } catch (e) {

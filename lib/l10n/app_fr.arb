@@ -255,5 +255,8 @@
     "putting":"Putting",
     "autGreen":"Aut du Green",
     "attGreen":"Att du green",
-    "faceOff":"Mise en jeu"
+    "faceOff":"Mise en jeu",
+    "deleteEvent":"Supprimer l'événement {event}",
+    "thisEvent":"Cet événement",
+    "thisEventSeries":"Tous les événement de la série"
 }

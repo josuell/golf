@@ -383,9 +383,13 @@ class _ProfilTabState extends State<ProfilTab> {
                                       autoCloseOnSencondButtonClicked: true,
                                       secondaryButtonAction: () async {
                                         profilProvider.onLoading(true);
-                                        var authProvider =
+                                        final authProvider =
                                             Provider.of<AuthProvider>(context,
                                                 listen: false);
+                                        final helperProvider =
+                                            Provider.of<HelperProvider>(context,
+                                                listen: false);
+                                        helperProvider.tabController = null;
                                         await authProvider
                                             .logOut()
                                             .then((value) {
