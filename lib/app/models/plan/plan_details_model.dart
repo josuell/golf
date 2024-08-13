@@ -57,6 +57,9 @@ class PlanDetailsModel {
   }
 
   Map<String, dynamic> toJson(bool isWeekly) {
+    if (!this.isWeekly! && isWeekly) {
+      isWeekly = false;
+    }
     return {
       'uuid': uuid,
       'isWeekly': isWeekly,
