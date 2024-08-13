@@ -104,7 +104,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         children: [
                           SizedBox(
                             width: double.maxFinite,
-                            height: 200,
+                            height: 177,
                             child: Stack(
                               children: [
                                 Positioned.fill(
