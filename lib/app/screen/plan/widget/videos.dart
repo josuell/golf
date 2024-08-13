@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';

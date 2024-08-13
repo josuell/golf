@@ -251,5 +251,9 @@
     "chooseTheme":"Choisissez le thème",
     "validatePlanning":"Valider mon planning",
     "saveChanges":"Enregistrer les modifications",
-    "dayAndHour":"Jour et Heure"
+    "dayAndHour":"Jour et Heure",
+    "putting":"Putting",
+    "autGreen":"Aut du Green",
+    "attGreen":"Att du green",
+    "faceOff":"Mise en jeu"
 }

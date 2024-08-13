@@ -1,14 +1,16 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_endpoint.dart';
-import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/percent/percent_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_day_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/video_category_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 import 'package:inside_golf_mobile/utils/group_list_extension.dart';
 import 'package:intl/intl.dart';
@@ -230,5 +232,31 @@ class PlanService {
           ),
         )
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+  }
+
+  Future<PercentPlanModel> userProgress({
+    required DateTime weekStart,
+    required DateTime weekEnd,
+    required GameSector gameSector,
+  }) async {
+    try {
+      Map<String, dynamic> queryParameters = {
+        "weekStart": weekStart,
+        "weekEnd": weekEnd,
+        "gameSector": gameSector.gameSectorIndex,
+      };
+      Response response = await _api
+          .dio()
+          .then(
+            (value) => value.get(
+              PlanEndpoint.userProgress,
+              queryParameters: queryParameters,
+            ),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return PercentPlanModel.fromJson(response.data!["data"]);
+    } catch (e) {
+      throw Exception(e);
+    }
   }
 }

@@ -33,3 +33,23 @@ extension TrainingTypeExtenstion on TrainingType {
     }
   }
 }
+
+// Putting, Aut du Green, Attaque du Green, Mise en jeu
+enum GameSector { putting, autGreen, attGreen, faceoff }
+
+extension GameSectorExtenstion on GameSector {
+  int get gameSectorIndex {
+    switch (this) {
+      case GameSector.putting:
+        return 1;
+      case GameSector.autGreen:
+        return 2;
+      case GameSector.attGreen:
+        return 3;
+      case GameSector.faceoff:
+        return 4;
+      default:
+        return 1;
+    }
+  }
+}

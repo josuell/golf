@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/sub_theme_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/video_category_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/step_plan_screen.dart';

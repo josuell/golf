@@ -94,7 +94,10 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                       pushWithNavBar(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => const PercentPlanScreen(),
+                          builder: (_) => PercentPlanScreen(
+                            startWeek: startWeek,
+                            endWeek: endWeek,
+                          ),
                         ),
                       );
                     },

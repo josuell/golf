@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 
 class YAxisProgressChart extends StatefulWidget {
   final List<String> yAxisValue;
-  final List<double> progressValue;
+  final List<double?> progressValue;
 
   const YAxisProgressChart({
     super.key,
@@ -28,8 +28,23 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
         children: [
           Column(
             children: List.generate(
-              widget.yAxisValue.length,
+              widget.yAxisValue.length + 1,
               (index) {
+                if (index == widget.yAxisValue.length) {
+                  return Row(
+                    children: [
+                      const SizedBox(
+                        width: 60,
+                      ),
+                      Expanded(
+                        child: Container(
+                          height: 2,
+                          color: ColorsPallete.grey,
+                        ),
+                      ),
+                    ],
+                  );
+                }
                 return SizedBox(
                   height: 50,
                   child: Row(
@@ -62,13 +77,13 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                       Expanded(
                         child: CustomLinearProgress(
                           lineHeight: 18,
-                          value: widget.progressValue[index],
-                          textColor: widget.progressValue[index] == 0
+                          value: widget.progressValue[index] ?? 0,
+                          textColor: widget.progressValue[index] == null
                               ? ColorsPallete.grey20
                               : ColorsPallete.orange60,
-                          text: widget.progressValue[index] != 0
+                          text: widget.progressValue[index] != null
                               ? word.percentOfGoals(
-                                  widget.progressValue[index],
+                                  widget.progressValue[index]!,
                                 )
                               : word.noGoal,
                         ),
@@ -77,14 +92,6 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                   ),
                 );
               },
-            ),
-          ),
-          Padding(
-            padding: const EdgeInsets.only(left: 80),
-            child: Container(
-              height: 2,
-              width: double.maxFinite,
-              color: ColorsPallete.grey,
             ),
           ),
         ],

@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 
 class SectorPlanModel {
   late int? id;

@@ -126,9 +126,15 @@ class _CustomTabViewState extends State<CustomTabView> {
         tabAlignment: TabAlignment.fill,
         tabs: widget.items
             .map(
-              (item) => Text(
-                item.text.toUpperCase(),
-                textAlign: TextAlign.center,
+              (item) => SizedBox(
+                width: double.maxFinite,
+                height: double.maxFinite,
+                child: Center(
+                  child: Text(
+                    item.text.toUpperCase(),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
             )
             .toList(),

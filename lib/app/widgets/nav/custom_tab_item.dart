@@ -18,9 +18,10 @@ class CustomTab extends StatelessWidget {
         child: Text(
           item.text,
           style: const TextStyle(
-              color: ColorsPallete.grey60,
-              fontWeight: FontWeight.bold,
-              fontSize: 12.8),
+            color: ColorsPallete.grey60,
+            fontWeight: FontWeight.bold,
+            fontSize: 12.8,
+          ),
         ),
       ),
     );
