@@ -160,8 +160,10 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                     days.length,
                                     (index) {
                                       double? percentValue;
-                                      if (planProvider
-                                          .percentPlan.daily!.isNotEmpty) {
+                                      if (planProvider.percentPlan.daily !=
+                                              null &&
+                                          planProvider
+                                              .percentPlan.daily!.isNotEmpty) {
                                         for (var element in planProvider
                                             .percentPlan.daily!) {
                                           if (index ==

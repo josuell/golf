@@ -1,20 +1,23 @@
+import 'package:inside_golf_mobile/app/constants/enum.dart';
+
 class PlanDetailsModel {
-  final int? id;
-  final String? uuid;
-  final String? durationString;
-  final String? sectorUuid;
-  final String? themeUuid;
-  final String? sector;
-  final String? theme;
-  final String? videoUuid;
-  final String? videoTitle;
-  final String? videoThumbnail;
-  final int? videoDuration;
-  final DateTime? trainingHourly;
-  final String? videoUrl;
-  final int? duration;
-  final bool? isWeekly;
-  final String? navigation;
+  int? id;
+  String? uuid;
+  String? durationString;
+  String? sectorUuid;
+  String? themeUuid;
+  String? sector;
+  String? theme;
+  String? videoUuid;
+  String? videoTitle;
+  String? videoThumbnail;
+  int? videoDuration;
+  DateTime? trainingHourly;
+  String? videoUrl;
+  int? duration;
+  bool? isWeekly;
+  String? navigation;
+  TrainingType? trainingType;
 
   PlanDetailsModel({
     this.id,
@@ -22,7 +25,7 @@ class PlanDetailsModel {
     this.durationString,
     this.sectorUuid,
     this.themeUuid,
-    this.sector,
+    this.sector = "",
     this.theme,
     this.videoUuid,
     this.videoTitle,
@@ -33,27 +36,42 @@ class PlanDetailsModel {
     this.videoUrl,
     this.isWeekly = false,
     this.navigation,
+    this.trainingType,
   });
 
-  factory PlanDetailsModel.fromJson(Map<String, dynamic> json) {
-    return PlanDetailsModel(
-      id: json["trainingId"],
-      uuid: json["trainingUuid"],
-      durationString: json["trainingDuration"],
-      sectorUuid: json["sectorUuid"],
-      themeUuid: json["themeUuid"],
-      sector: json["sector"],
-      theme: json["theme"],
-      videoUuid: json["videoUuid"],
-      videoTitle: json["videoTitle"],
-      videoThumbnail: json["videoThumbnail"],
-      videoDuration: json["videoDuration"],
-      trainingHourly: DateTime.tryParse(json["trainingHourly"]),
-      videoUrl: json["videoUrl"],
-      duration: json["trainingDurationSecond"],
-      isWeekly: json["isWeekly"],
-      navigation: json["navigation"],
-    );
+  PlanDetailsModel.fromJson(Map<String, dynamic> json) {
+    id = json["trainingId"];
+    uuid = json["trainingUuid"];
+    durationString = json["trainingDuration"];
+    sectorUuid = json["sectorUuid"];
+    themeUuid = json["themeUuid"];
+    sector = json["sector"] ?? "";
+    theme = json["theme"] ?? "";
+    videoUuid = json["videoUuid"];
+    videoTitle = json["videoTitle"];
+    videoThumbnail = json["videoThumbnail"];
+    videoDuration = json["videoDuration"];
+    trainingHourly = DateTime.tryParse(json["trainingHourly"]);
+    videoUrl = json["videoUrl"];
+    duration = json["trainingDurationSecond"];
+    isWeekly = json["isWeekly"];
+    navigation = json["navigation"];
+    trainingType = navigationType(json["navigationId"]);
+  }
+
+  TrainingType navigationType(int navigationIndex) {
+    switch (navigationIndex) {
+      case 1:
+        return TrainingType.practice;
+      case 2:
+        return TrainingType.parcours;
+      case 3:
+        return TrainingType.physics;
+      case 4:
+        return TrainingType.other;
+      default:
+        return TrainingType.practice;
+    }
   }
 
   Map<String, dynamic> toJson(bool isWeekly) {

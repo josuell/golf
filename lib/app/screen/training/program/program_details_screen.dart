@@ -399,6 +399,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               style: textTheme.displayMedium!
                                                   .copyWith(
                                                 color: ColorsPallete.grey10,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold,
                                               ),
                                             ),
                                           ),
@@ -412,6 +414,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               style: textTheme.displayLarge!
                                                   .copyWith(
                                                 color: Colors.white,
+                                                fontSize: 16,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -422,6 +425,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               style: textTheme.displayMedium!
                                                   .copyWith(
                                                 color: ColorsPallete.grey10,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold,
                                               ),
                                             ),
                                           ),
@@ -435,6 +440,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               style: textTheme.displayLarge!
                                                   .copyWith(
                                                 color: Colors.white,
+                                                fontSize: 16,
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -445,6 +451,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                               style: textTheme.displayMedium!
                                                   .copyWith(
                                                 color: ColorsPallete.grey10,
+                                                fontSize: 14,
+                                                fontWeight: FontWeight.bold,
                                               ),
                                             ),
                                           ),
@@ -456,6 +464,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             style: textTheme.displayLarge!
                                                 .copyWith(
                                               color: Colors.white,
+                                              fontSize: 16,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           ),
