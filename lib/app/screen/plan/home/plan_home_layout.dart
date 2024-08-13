@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
@@ -160,7 +161,8 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             ),
                             TrainingPlanBloc(
                               showDeleteing: showDeleting,
-                              title: "${plan.theme} - ${plan.sector}",
+                              title:
+                                  "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
                               onDeleted: () {
                                 deletePlanDialog(word, plan);
                               },
@@ -189,6 +191,21 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
         );
       },
     );
+  }
+
+  String trainingType(AppLocalizations word, TrainingType trainingType) {
+    switch (trainingType) {
+      case TrainingType.practice:
+        return word.practice;
+      case TrainingType.parcours:
+        return word.course;
+      case TrainingType.physics:
+        return word.practice;
+      case TrainingType.other:
+        return word.others;
+      default:
+        return word.practice;
+    }
   }
 
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
