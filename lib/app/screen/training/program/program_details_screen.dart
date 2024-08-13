@@ -587,7 +587,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                   ),
                   SafeArea(
                     child: ExpandedBottomBar(
-                      iconSize: 25,
+                      iconSize: 18,
                       iconColor: ColorsPallete.blue70,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
