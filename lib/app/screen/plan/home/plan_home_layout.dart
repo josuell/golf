@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
@@ -29,18 +28,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
   Set<PlanDetailsModel> plansToDelete = {};
 
   @override
-  void initState() {
-    super.initState();
-  }
-
-  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<PlanProvider>(
       builder: (context, planProvider, _) {
-        SchedulerBinding.instance.addPostFrameCallback(
-          (_) {
+        Future.delayed(
+          const Duration(seconds: 2),
+          () {
             if (planProvider.hasError) {
               planProvider.resetError();
               showDialog(

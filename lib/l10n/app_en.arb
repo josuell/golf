@@ -1064,6 +1064,22 @@
     "@dayAndHour":{
         "description":"Jour et Heure"
     },
+    "putting":"Putting",
+    "@putting":{
+        "description":"Putting"
+    },
+    "autGreen":"Aut du Green",
+    "@autGreen":{
+        "description":"Aut du Green"
+    },
+    "attGreen":"Att du green",
+    "@attGreen":{
+        "description":"Att du green"
+    },
+    "faceOff":"Mise en jeu",
+    "@faceOff":{
+        "description":"Mise en jeu"
+    },
     "deleteEvent":"Supprimer l'événement {event}",
     "@deleteEvent":{
         "description":"Supprimer l'événement",

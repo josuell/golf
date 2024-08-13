@@ -3,7 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
-import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/add_training_form.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_added_card.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_tab_nav.dart';

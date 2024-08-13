@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
 import 'package:inside_golf_mobile/app/widgets/chart/y_axis_progress_chart.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
@@ -13,7 +16,13 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class PercentPlanScreen extends StatefulWidget {
-  const PercentPlanScreen({super.key});
+  final DateTime startWeek;
+  final DateTime endWeek;
+  const PercentPlanScreen({
+    super.key,
+    required this.startWeek,
+    required this.endWeek,
+  });
 
   @override
   State<PercentPlanScreen> createState() => _PercentPlanScreenState();
@@ -23,11 +32,13 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
     with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int currentTagIndex = 0;
-  List<String> tagList = [
-    "Putting",
-    "Aut du Green",
-    "Att de green",
-    "Mise en jeu",
+  GameSector gameSectorSelected = GameSector.putting;
+
+  List<GameSector> tagList = [
+    GameSector.putting,
+    GameSector.autGreen,
+    GameSector.attGreen,
+    GameSector.faceoff,
   ];
   List<String> tagImageList = [
     AppImageAssets.putter1,
@@ -40,6 +51,33 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   void initState() {
     _tabController = TabController(length: 3, vsync: this);
     super.initState();
+
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await getStats(gameSectorSelected);
+    });
+  }
+
+  Future<void> getStats(GameSector gameSector) async {
+    Provider.of<PlanProvider>(context, listen: false).userProgress(
+      weekStart: widget.startWeek,
+      weekEnd: widget.endWeek,
+      gameSector: gameSector,
+    );
+  }
+
+  String gameSectorName(GameSector gameSector, AppLocalizations word) {
+    switch (gameSector) {
+      case GameSector.putting:
+        return word.putting;
+      case GameSector.autGreen:
+        return word.autGreen;
+      case GameSector.attGreen:
+        return word.attGreen;
+      case GameSector.faceoff:
+        return word.faceOff;
+      default:
+        return word.putting;
+    }
   }
 
   @override
@@ -50,6 +88,28 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
     final days = word.days.split(".").toList();
     return Consumer<PlanProvider>(
       builder: (context, planProvider, _) {
+        Future.delayed(
+          const Duration(seconds: 2),
+          () {
+            if (planProvider.hasError) {
+              planProvider.resetError();
+              showDialog(
+                context: context,
+                builder: (_) => MessageDialog(
+                  text: word.taskUnresolved,
+                  dialogType: DialogType.error,
+                  primaryButtonText: word.ok,
+                  primaryButtonColor: ColorsPallete.green60,
+                  autoCloseOnPrimaryButtonClicked: true,
+                  addCancelButton: true,
+                  primaryButtonAction: () {
+                    getStats(gameSectorSelected);
+                  },
+                ),
+              );
+            }
+          },
+        );
         return LoaderWrapper(
           isLoading: planProvider.isLoading,
           child: Scaffold(
@@ -73,13 +133,15 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                             return Container(
                               margin: const EdgeInsets.only(left: 8, right: 4),
                               child: SquareImageButton(
-                                text: tagList[index],
+                                text: gameSectorName(tagList[index], word),
                                 isSelected: currentTagIndex == index,
                                 image: tagImageList[index],
                                 onPressed: () {
                                   setState(() {
                                     currentTagIndex = index;
+                                    gameSectorSelected = tagList[index];
                                   });
+                                  getStats(tagList[index]);
                                 },
                               ),
                             );
@@ -94,15 +156,26 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                               children: [
                                 YAxisProgressChart(
                                   yAxisValue: days,
-                                  progressValue: const [
-                                    50,
-                                    20,
-                                    30,
-                                    0,
-                                    26,
-                                    40,
-                                    15
-                                  ],
+                                  progressValue: List.generate(
+                                    days.length,
+                                    (index) {
+                                      double? percentValue;
+                                      if (planProvider
+                                          .percentPlan.daily!.isNotEmpty) {
+                                        for (var element in planProvider
+                                            .percentPlan.daily!) {
+                                          if (index ==
+                                              (element.dayIndex! - 1)) {
+                                            percentValue = element
+                                                .data!.totalProgressPercentage!;
+                                          } else {
+                                            percentValue = null;
+                                          }
+                                        }
+                                      }
+                                      return percentValue;
+                                    },
+                                  ),
                                 ),
                                 totalStatisticsValue(word, textTheme),
                               ],
@@ -114,9 +187,23 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                           widget: SingleChildScrollView(
                             child: Column(
                               children: [
-                                const YAxisProgressChart(
-                                  yAxisValue: ["S1", "S2", "S3", "S4"],
-                                  progressValue: [50, 20, 30, 0, 26, 40, 15],
+                                YAxisProgressChart(
+                                  yAxisValue: const ["S1", "S2", "S3", "S4"],
+                                  progressValue: List.generate(
+                                    4,
+                                    (index) {
+                                      if (planProvider
+                                          .percentPlan.weekly!.isNotEmpty) {
+                                        return planProvider
+                                            .percentPlan
+                                            .weekly![index]
+                                            .data!
+                                            .totalProgressPercentage;
+                                      } else {
+                                        return null;
+                                      }
+                                    },
+                                  ),
                                 ),
                                 totalStatisticsValue(word, textTheme),
                               ],
@@ -130,20 +217,26 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                               children: [
                                 YAxisProgressChart(
                                   yAxisValue: months,
-                                  progressValue: const [
-                                    50,
-                                    20,
-                                    30,
-                                    0,
-                                    26,
-                                    40,
-                                    15,
-                                    29,
-                                    0,
-                                    39,
-                                    80,
-                                    95
-                                  ],
+                                  progressValue: List.generate(
+                                    months.length,
+                                    (index) {
+                                      double? percentValue;
+                                      if (planProvider
+                                          .percentPlan.month!.isNotEmpty) {
+                                        for (var element in planProvider
+                                            .percentPlan.month!) {
+                                          if (index ==
+                                              (element.monthIndex! - 1)) {
+                                            percentValue = element
+                                                .data!.totalProgressPercentage!;
+                                          } else {
+                                            percentValue = null;
+                                          }
+                                        }
+                                      }
+                                      return percentValue;
+                                    },
+                                  ),
                                 ),
                                 totalStatisticsValue(word, textTheme),
                               ],

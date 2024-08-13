@@ -80,6 +80,7 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
               padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
               child: Text(
                 widget.title!,
+                textAlign: TextAlign.center,
                 style: widget.titleStyle ??
                     textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,

@@ -1,7 +1,7 @@
 import 'package:inside_golf_mobile/app/constants/enum.dart';
-import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 
 class PlanCreatedModel {

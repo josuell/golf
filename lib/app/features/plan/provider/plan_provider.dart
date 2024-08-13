@@ -1,14 +1,16 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
-import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/percent/percent_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/sector_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/theme_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/video_category_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/video_category_model.dart';
 
 class PlanProvider with ChangeNotifier {
   bool isLoading = false;
@@ -33,6 +35,8 @@ class PlanProvider with ChangeNotifier {
   PlanCreatedModel? selectedPlan;
   PlanCreatedModel? preSavedPlan;
   UnderSubThemeModel? videoUnderSubThemeModel;
+
+  PercentPlanModel percentPlan = PercentPlanModel();
 
   bool isEditingPlan = false;
 
@@ -125,6 +129,7 @@ class PlanProvider with ChangeNotifier {
       trainingOfTheDay = result;
     } catch (e) {
       hasError = true;
+      trainingOfTheDay = [];
     } finally {
       changeLoading(false);
     }
@@ -283,6 +288,26 @@ class PlanProvider with ChangeNotifier {
     try {
       changeLoading(true);
       await _planService.updateProgress(uuid: plan.uuid!, countDown: countDown);
+    } catch (e) {
+      hasError = true;
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> userProgress({
+    required DateTime weekStart,
+    required DateTime weekEnd,
+    required GameSector gameSector,
+  }) async {
+    try {
+      changeLoading(true);
+      PercentPlanModel percentPlan = await _planService.userProgress(
+        weekStart: weekStart,
+        weekEnd: weekEnd,
+        gameSector: gameSector,
+      );
+      this.percentPlan = percentPlan;
     } catch (e) {
       hasError = true;
     } finally {

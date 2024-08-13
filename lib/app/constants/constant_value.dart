@@ -4,8 +4,6 @@ class ConstantValue {
   static int questionNumber = 5;
   static int emailExistStatusCode = 409;
 
-  static ProductionMode productionMode = ProductionMode.dev;
-
   static const int timeoutDuration = 30;
 
   static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
@@ -24,5 +22,3 @@ class ConstantValue {
   static const int proVideoTrainingLayoutIndex = 6;
   static const int customSectionLayoutIndex = 7;
 }
-
-enum ProductionMode { dev, preprod, prod }
