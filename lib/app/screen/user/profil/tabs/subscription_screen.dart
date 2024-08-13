@@ -52,14 +52,22 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
     });
     offers = SubscriptionModel.defaultSubscriptions[0].offers!;
     _tabController = TabController(length: 2, vsync: this);
-    _tabController.addListener(() {
-      if (_tabController.indexIsChanging) {
-        setState(() {
-          _index = _tabController.index;
-          offers = lastOffersSelected![_tabController.index];
-        });
-      }
-    });
+    _tabController.addListener(_tabIndexChanged);
+  }
+
+  @override
+  void dispose() {
+    _tabController.removeListener(_tabIndexChanged);
+    super.dispose();
+  }
+
+  _tabIndexChanged() {
+    if (_tabController.indexIsChanging) {
+      setState(() {
+        _index = _tabController.index;
+        offers = lastOffersSelected![_tabController.index];
+      });
+    }
   }
 
   @override

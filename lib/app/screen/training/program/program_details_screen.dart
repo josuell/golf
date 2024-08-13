@@ -386,7 +386,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             addDivider: false,
                                             leading: Text(
                                               word.goal,
-                                              style: textTheme.displayMedium!
+                                              style: textTheme.displayLarge!
                                                   .copyWith(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
@@ -411,7 +411,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             addDivider: false,
                                             leading: Text(
                                               word.level,
-                                              style: textTheme.displayMedium!
+                                              style: textTheme.displayLarge!
                                                   .copyWith(
                                                 color: Colors.white,
                                                 fontSize: 16,
@@ -437,7 +437,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             addDivider: false,
                                             leading: Text(
                                               word.duration,
-                                              style: textTheme.displayMedium!
+                                              style: textTheme.displayLarge!
                                                   .copyWith(
                                                 color: Colors.white,
                                                 fontSize: 16,
@@ -461,7 +461,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           ),
                                           Text(
                                             word.needs,
-                                            style: textTheme.displayMedium!
+                                            style: textTheme.displayLarge!
                                                 .copyWith(
                                               color: Colors.white,
                                               fontSize: 16,
