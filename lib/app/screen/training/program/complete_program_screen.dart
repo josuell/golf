@@ -20,6 +20,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:percent_indicator/percent_indicator.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -61,20 +62,18 @@ class _CompleteProgramState extends State<CompleteProgram> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
-          showDialog(
-            context: context,
-            builder: (_) => MessageDialog(
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnPrimaryButtonClicked: true,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
-                fetchPlan(refetchOnNull: true);
-              },
-            ),
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonText: word.yes,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            autoCloseOnPrimaryButtonClicked: true,
+            autoCloseOnSencondButtonClicked: true,
+            primaryButtonAction: () {
+              fetchPlan(refetchOnNull: true);
+            },
           );
         }
       });
@@ -249,8 +248,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           const SizedBox(
                                             width: 6,
                                           ),
-                                          Text(word.realize2,
-                                              style: textTheme.displayMedium),
+                                          Text(
+                                            word.realize2,
+                                            style: textTheme.displayMedium,
+                                          ),
                                         ],
                                       )
                                     ],
@@ -296,7 +297,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                 Visibility(
                   visible: !widget.subProgramDetails.isEnabled!,
                   child: ExpandedBottomBar(
-                    iconSize: 25,
+                    iconSize: 23,
                     iconColor: ColorsPallete.blue70,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,

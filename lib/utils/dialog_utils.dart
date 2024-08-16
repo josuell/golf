@@ -1,0 +1,162 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+
+class DialogUtils {
+  static String dialogIconPath(DialogType dialogType) {
+    switch (dialogType) {
+      case DialogType.error:
+        return AppIconAssets.errorIcon;
+      case DialogType.success:
+        return AppIconAssets.checkIcon;
+      case DialogType.info:
+        return AppIconAssets.questionIcon;
+
+      default:
+        return AppIconAssets.questionIcon;
+    }
+  }
+
+  static Color dialogColor(DialogType dialogType) {
+    switch (dialogType) {
+      case DialogType.error:
+        return ColorsPallete.red70;
+      case DialogType.success:
+        return ColorsPallete.green60;
+      case DialogType.info:
+        return ColorsPallete.blue80;
+
+      default:
+        return ColorsPallete.green60;
+    }
+  }
+
+  static void showMessageDialog(
+    BuildContext context, {
+    required String text,
+    final String? primaryButtonText,
+    final String? secondaryButtonText = "",
+    final String? tertiaryButtonText = "",
+    final void Function()? primaryButtonAction,
+    final void Function()? secondaryButtonAction,
+    final void Function()? tertiaryButtonAction,
+    final bool? primaryButtonIsVisible = true,
+    final bool? addCancelButton = false,
+    final bool? autoCloseOnPrimaryButtonClicked = true,
+    final bool? autoCloseOnSencondButtonClicked = true,
+    final bool? autoCloseOnTertiaryButtonClicked = true,
+    final Color? primaryButtonColor,
+    final Color? secondaryButtonColor = ColorsPallete.red70,
+    final Color? tertiaryButtonColor = ColorsPallete.blue80,
+    final DialogType? dialogType = DialogType.success,
+    final Widget? customIcon,
+  }) {
+    showGeneralDialog(
+      context: context,
+      transitionDuration: const Duration(milliseconds: 700),
+      barrierDismissible: false,
+      transitionBuilder: (ctx, animation, secondaryAnimation, child) {
+        return ScaleTransition(
+          scale: Tween<double>(begin: 0.0, end: 1.0).animate(
+            CurvedAnimation(
+              parent: animation,
+              curve: Curves.elasticOut,
+            ),
+          ),
+          child: AlertDialog(
+            icon: SizedBox(
+              height: 120,
+              width: 120,
+              child: (dialogType! == DialogType.custom && customIcon != null)
+                  ? customIcon
+                  : Image.asset(dialogIconPath(dialogType)),
+            ),
+            insetPadding: const EdgeInsets.symmetric(horizontal: 16),
+            content: SizedBox(
+              height: 100,
+              child: Center(
+                child: Text(
+                  text,
+                  textAlign: TextAlign.center,
+                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
+                        fontSize: 20,
+                        color: ColorsPallete.blue80,
+                      ),
+                ),
+              ),
+            ),
+            contentPadding: const EdgeInsets.symmetric(horizontal: 30),
+            actions: [
+              Column(
+                children: [
+                  Visibility(
+                    visible: primaryButtonIsVisible!,
+                    child: SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      child: CustomTextButton(
+                        text: primaryButtonText ?? "OK",
+                        backgroundColor:
+                            primaryButtonColor ?? dialogColor(dialogType),
+                        onPressed: () {
+                          if (primaryButtonAction != null) {
+                            primaryButtonAction();
+                          }
+                          if (autoCloseOnPrimaryButtonClicked!) {
+                            Navigator.of(ctx).pop();
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                  Visibility(
+                    visible: tertiaryButtonText!.isNotEmpty,
+                    child: Container(
+                      margin: const EdgeInsets.only(top: 15),
+                      child: CustomTextButton(
+                        text: tertiaryButtonText,
+                        backgroundColor: tertiaryButtonColor,
+                        onPressed: () {
+                          if (tertiaryButtonAction != null) {
+                            tertiaryButtonAction();
+                          }
+                          if (autoCloseOnTertiaryButtonClicked!) {
+                            Navigator.of(ctx).pop();
+                          }
+                        },
+                      ),
+                    ),
+                  ),
+                  const SizedBox(
+                    height: 15,
+                  ),
+                  Visibility(
+                    visible:
+                        secondaryButtonText!.isNotEmpty || addCancelButton!,
+                    child: CustomTextButton(
+                      text: addCancelButton!
+                          ? AppLocalizations.of(context)!.cancel
+                          : secondaryButtonText,
+                      backgroundColor: secondaryButtonColor,
+                      onPressed: () {
+                        if (secondaryButtonAction != null) {
+                          secondaryButtonAction();
+                        }
+                        if (autoCloseOnSencondButtonClicked!) {
+                          Navigator.of(ctx).pop();
+                        }
+                      },
+                    ),
+                  ),
+                ],
+              )
+            ],
+          ),
+        );
+      },
+      pageBuilder: (context, animation, secondaryAnimation) => Container(),
+    );
+  }
+}

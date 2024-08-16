@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -51,20 +52,19 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.resetError();
-          showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchSubThemes(refetch: true);
-                    },
-                  ));
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonText: word.yes,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            autoCloseOnPrimaryButtonClicked: true,
+            autoCloseOnSencondButtonClicked: true,
+            primaryButtonAction: () {
+              fetchSubThemes(refetch: true);
+            },
+          );
         }
       });
       return LoaderWrapper(

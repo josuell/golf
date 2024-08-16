@@ -20,6 +20,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
@@ -118,19 +119,17 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (videoProvider.hasError) {
             videoProvider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
-                  fetchData();
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchData();
+              },
             );
           }
         });

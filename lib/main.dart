@@ -34,6 +34,7 @@ import 'package:inside_golf_mobile/services/notification/notification_service.da
 import 'package:inside_golf_mobile/services/notification/notification_template.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
@@ -150,7 +151,8 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   bool isAlertSet = false;
   void changeStatusBarColor() {
     // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
-    FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
+    FlutterStatusbarcolor.setNavigationBarColor(Colors.red);
+
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [
       SystemUiOverlay.top,
     ]);
@@ -209,30 +211,21 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
 
   isNotConnectedDialog() {
     final context = navigatorKey.currentState!.overlay!.context;
-    showDialog(
-      barrierDismissible: false,
-      context: context,
-      builder: (ctx) => MessageDialog(
-        text: AppLocalizations.of(context)!.noInternet,
-        dialogType: DialogType.error,
-        autoCloseOnPrimaryButtonClicked: false,
-        primaryButtonAction: () async {
+    DialogUtils.showMessageDialog(
+      context,
+      text: AppLocalizations.of(context)!.noInternet,
+      dialogType: DialogType.error,
+      autoCloseOnPrimaryButtonClicked: true,
+      primaryButtonAction: () async {
+        setState(() => isAlertSet = false);
+        isDeviceConnected = await InternetConnectionChecker().hasConnection;
+        if (!isDeviceConnected) {
+          isNotConnectedDialog();
+          setState(() => isAlertSet = true);
+        } else {
           setState(() => isAlertSet = false);
-          isDeviceConnected = await InternetConnectionChecker().hasConnection;
-          if (!isDeviceConnected) {
-            Future.delayed(const Duration(milliseconds: 700), () {
-              Navigator.of(context).pop();
-              isNotConnectedDialog();
-              setState(() => isAlertSet = true);
-            });
-          } else {
-            Future.delayed(const Duration(milliseconds: 700), () {
-              Navigator.of(context).pop();
-              setState(() => isAlertSet = false);
-            });
-          }
-        },
-      ),
+        }
+      },
     );
   }
 

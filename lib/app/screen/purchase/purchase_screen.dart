@@ -18,6 +18,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -441,21 +442,12 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     bool autoClosed = true,
     String? buttonText,
   }) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (ctx) {
-        return PopScope(
-          canPop: canPop,
-          child: MessageDialog(
-            text: message,
-            autoCloseOnPrimaryButtonClicked: autoClosed,
-            primaryButtonText: buttonText ?? "OK",
-            dialogType: DialogType.success,
-            primaryButtonAction: () => onCallback!(ctx),
-          ),
-        );
-      },
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      primaryButtonText: buttonText ?? "OK",
+      dialogType: DialogType.success,
+      primaryButtonAction: () => onCallback!(context),
     );
   }
 
@@ -464,23 +456,15 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     void Function()? onCallback,
     String? textButton,
   }) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: false,
-          child: MessageDialog(
-            text: message,
-            primaryButtonText: textButton,
-            dialogType: DialogType.error,
-            primaryButtonAction: () {
-              if (onCallback != null) {
-                onCallback();
-              }
-            },
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      primaryButtonText: textButton,
+      dialogType: DialogType.error,
+      primaryButtonAction: () {
+        if (onCallback != null) {
+          onCallback();
+        }
       },
     );
   }

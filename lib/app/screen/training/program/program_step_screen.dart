@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
 import 'package:pod_player/pod_player.dart';
@@ -52,17 +53,15 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (programProvider.hasError) {
             programProvider.setErrorValue(hasError: false);
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.cancel,
-                primaryButtonColor: ColorsPallete.green60,
-                primaryButtonAction: () {
-                  programProvider.setErrorValue(hasError: false);
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.cancel,
+              primaryButtonColor: ColorsPallete.green60,
+              primaryButtonAction: () {
+                programProvider.setErrorValue(hasError: false);
+              },
             );
           }
         });

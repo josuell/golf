@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_form/second
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/third_question_form.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
 class QuestionScreen extends StatefulWidget {
@@ -109,12 +110,10 @@ class _QuestionScreenState extends State<QuestionScreen>
                             Navigator.of(context).pop();
                             widget.onCallback();
                           }).onError((error, stackTrace) {
-                            showDialog(
-                              context: context,
-                              builder: (_) => MessageDialog(
-                                text: word.unexpectedError,
-                                dialogType: DialogType.error,
-                              ),
+                            DialogUtils.showMessageDialog(
+                              context,
+                              text: word.unexpectedError,
+                              dialogType: DialogType.error,
                             );
                           });
                         }

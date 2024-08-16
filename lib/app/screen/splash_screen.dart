@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
 
@@ -92,17 +93,14 @@ class _SplashScreenState extends State<SplashScreen> {
         throw Exception(e);
       }
     } else {
-      showDialog(
-          context: context,
-          builder: (_) {
-            return MessageDialog(
-              text: AppLocalizations.of(context)!.permissionsSettingsMessage,
-              primaryButtonAction: () {
-                openAppSettings();
-                loadAsync();
-              },
-            );
-          });
+      DialogUtils.showMessageDialog(
+        context,
+        text: AppLocalizations.of(context)!.permissionsSettingsMessage,
+        primaryButtonAction: () {
+          openAppSettings();
+          loadAsync();
+        },
+      );
     }
   }
 
@@ -114,28 +112,25 @@ class _SplashScreenState extends State<SplashScreen> {
           hasError = false;
           isLoading = false;
         });
-        showDialog(
-            context: context,
-            builder: (_) {
-              return MessageDialog(
-                text: AppLocalizations.of(context)!.unexpectedError,
-                dialogType: DialogType.error,
-                primaryButtonText: AppLocalizations.of(context)!.reload,
-                primaryButtonColor: ColorsPallete.blue80,
-                autoCloseOnPrimaryButtonClicked: false,
-                primaryButtonAction: () {
-                  setState(() {
-                    isLoading = true;
-                  });
-                  loadAsync();
-                  Navigator.of(context).pop();
-                },
-                secondaryButtonText: AppLocalizations.of(context)!.exit,
-                secondaryButtonAction: () {
-                  exit(0);
-                },
-              );
+        DialogUtils.showMessageDialog(
+          context,
+          text: AppLocalizations.of(context)!.unexpectedError,
+          dialogType: DialogType.error,
+          primaryButtonText: AppLocalizations.of(context)!.reload,
+          primaryButtonColor: ColorsPallete.blue80,
+          autoCloseOnPrimaryButtonClicked: false,
+          primaryButtonAction: () {
+            setState(() {
+              isLoading = true;
             });
+            loadAsync();
+            Navigator.of(context).pop();
+          },
+          secondaryButtonText: AppLocalizations.of(context)!.exit,
+          secondaryButtonAction: () {
+            exit(0);
+          },
+        );
       });
     }
     return Scaffold(

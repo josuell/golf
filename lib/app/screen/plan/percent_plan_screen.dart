@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
 class PercentPlanScreen extends StatefulWidget {
@@ -88,24 +89,21 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
     final days = word.days.split(".").toList();
     return Consumer<PlanProvider>(
       builder: (context, planProvider, _) {
-        Future.delayed(
-          const Duration(seconds: 2),
-          () {
+        SchedulerBinding.instance.addPostFrameCallback(
+          (_) {
             if (planProvider.hasError) {
               planProvider.resetError();
-              showDialog(
-                context: context,
-                builder: (_) => MessageDialog(
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  primaryButtonColor: ColorsPallete.green60,
-                  autoCloseOnPrimaryButtonClicked: true,
-                  addCancelButton: true,
-                  primaryButtonAction: () {
-                    getStats(gameSectorSelected);
-                  },
-                ),
+              DialogUtils.showMessageDialog(
+                context,
+                text: word.taskUnresolved,
+                dialogType: DialogType.error,
+                primaryButtonText: word.ok,
+                primaryButtonColor: ColorsPallete.green60,
+                autoCloseOnPrimaryButtonClicked: true,
+                addCancelButton: true,
+                primaryButtonAction: () {
+                  getStats(gameSectorSelected);
+                },
               );
             }
           },

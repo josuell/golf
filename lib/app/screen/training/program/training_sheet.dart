@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
 class TrainingSheet extends StatefulWidget {
@@ -47,19 +48,17 @@ class _TrainingSheetState extends State<TrainingSheet> {
               onError = false;
             });
             programProvider.setErrorValue(hasError: false);
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                primaryButtonAction: () {
-                  programProvider.setErrorValue(hasError: false);
-                  _getPath();
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              primaryButtonAction: () {
+                programProvider.setErrorValue(hasError: false);
+                _getPath();
+              },
             );
           }
         });

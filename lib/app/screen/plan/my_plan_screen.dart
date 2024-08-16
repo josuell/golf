@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -86,15 +87,13 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
           (_) {
             if (planProvider.hasError) {
               planProvider.resetError();
-              showDialog(
-                context: context,
-                builder: (_) => MessageDialog(
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  primaryButtonColor: ColorsPallete.green60,
-                  autoCloseOnPrimaryButtonClicked: true,
-                ),
+              DialogUtils.showMessageDialog(
+                context,
+                text: word.taskUnresolved,
+                dialogType: DialogType.error,
+                primaryButtonText: word.ok,
+                primaryButtonColor: ColorsPallete.green60,
+                autoCloseOnPrimaryButtonClicked: true,
               );
             }
           },
@@ -237,73 +236,59 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   }
 
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          child: MessageDialog(
-            text: word.deletePlansConfirmation,
-            dialogType: DialogType.info,
-            primaryButtonText: word.thisEvent,
-            tertiaryButtonText: word.thisEventSeries,
-            addCancelButton: true,
-            autoCloseOnPrimaryButtonClicked: true,
-            autoCloseOnTertiaryButtonClicked: true,
-            primaryButtonAction: () async {
-              await Provider.of<PlanProvider>(context, listen: false)
-                  .deletePlans(plans: [plan], isWeekly: false);
+    DialogUtils.showMessageDialog(
+      context,
+      text: word.deletePlansConfirmation,
+      dialogType: DialogType.info,
+      primaryButtonText: word.thisEvent,
+      tertiaryButtonText: word.thisEventSeries,
+      addCancelButton: true,
+      autoCloseOnPrimaryButtonClicked: true,
+      autoCloseOnTertiaryButtonClicked: true,
+      primaryButtonAction: () async {
+        await Provider.of<PlanProvider>(context, listen: false)
+            .deletePlans(plans: [plan], isWeekly: false);
 
-              if (widget.onDeletePlans != null) {
-                widget.onDeletePlans!();
-              }
-            },
-            tertiaryButtonAction: () async {
-              await Provider.of<PlanProvider>(context, listen: false)
-                  .deletePlans(plans: [plan], isWeekly: true);
+        if (widget.onDeletePlans != null) {
+          widget.onDeletePlans!();
+        }
+      },
+      tertiaryButtonAction: () async {
+        await Provider.of<PlanProvider>(context, listen: false)
+            .deletePlans(plans: [plan], isWeekly: true);
 
-              if (widget.onDeletePlans != null) {
-                widget.onDeletePlans!();
-              }
-            },
-          ),
-        );
+        if (widget.onDeletePlans != null) {
+          widget.onDeletePlans!();
+        }
       },
     );
   }
 
   void deletePlansWeekDialog(AppLocalizations word, PlanDayWeekModel weekPlan) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          child: MessageDialog(
-            text: word.deletePlansConfirmation,
-            dialogType: DialogType.info,
-            primaryButtonText: word.thisEvent,
-            tertiaryButtonText: word.thisEventSeries,
-            addCancelButton: true,
-            autoCloseOnPrimaryButtonClicked: true,
-            autoCloseOnTertiaryButtonClicked: true,
-            primaryButtonAction: () async {
-              await Provider.of<PlanProvider>(context, listen: false)
-                  .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false);
+    DialogUtils.showMessageDialog(
+      context,
+      text: word.deletePlansConfirmation,
+      dialogType: DialogType.info,
+      primaryButtonText: word.thisEvent,
+      tertiaryButtonText: word.thisEventSeries,
+      addCancelButton: true,
+      autoCloseOnPrimaryButtonClicked: true,
+      autoCloseOnTertiaryButtonClicked: true,
+      primaryButtonAction: () async {
+        await Provider.of<PlanProvider>(context, listen: false)
+            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false);
 
-              if (widget.onDeletePlans != null) {
-                widget.onDeletePlans!();
-              }
-            },
-            tertiaryButtonAction: () async {
-              await Provider.of<PlanProvider>(context, listen: false)
-                  .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true);
+        if (widget.onDeletePlans != null) {
+          widget.onDeletePlans!();
+        }
+      },
+      tertiaryButtonAction: () async {
+        await Provider.of<PlanProvider>(context, listen: false)
+            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true);
 
-              if (widget.onDeletePlans != null) {
-                widget.onDeletePlans!();
-              }
-            },
-          ),
-        );
+        if (widget.onDeletePlans != null) {
+          widget.onDeletePlans!();
+        }
       },
     );
   }

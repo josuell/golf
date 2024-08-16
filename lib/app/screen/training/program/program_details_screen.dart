@@ -19,6 +19,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
@@ -99,25 +100,22 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
-          showDialog(
-            context: context,
-            builder: (_) => MessageDialog(
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnPrimaryButtonClicked: true,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
-                fetchDetails(refetch: true);
-              },
-              secondaryButtonAction: () {
-                if (programProvider.subProgramDetails == null) {
-                  Navigator.of(context).pop();
-                }
-              },
-            ),
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            autoCloseOnPrimaryButtonClicked: true,
+            autoCloseOnSencondButtonClicked: true,
+            primaryButtonAction: () {
+              fetchDetails(refetch: true);
+            },
+            secondaryButtonAction: () {
+              if (programProvider.subProgramDetails == null) {
+                Navigator.of(context).pop();
+              }
+            },
           );
         }
       });
@@ -230,7 +228,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 ],
                               ),
                               Padding(
-                                padding: const EdgeInsets.all(16),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -586,8 +585,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                     ),
                   ),
                   SafeArea(
+                    top: false,
                     child: ExpandedBottomBar(
-                      iconSize: 18,
+                      iconSize: 25,
                       iconColor: ColorsPallete.blue70,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,

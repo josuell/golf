@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/app/widgets/list_tile/correction_list_tile.da
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:pod_player/pod_player.dart';
@@ -82,25 +83,23 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         (timeStamp) {
           if (provider.hasError) {
             provider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                autoCloseOnPrimaryButtonClicked: true,
-                autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
-                  fetchIssueDetails(refetch: true);
-                },
-                secondaryButtonAction: () {
-                  if (widget.issue.details == null) {
-                    Navigator.of(context).pop();
-                  }
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnPrimaryButtonClicked: true,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: () {
+                fetchIssueDetails(refetch: true);
+              },
+              secondaryButtonAction: () {
+                if (widget.issue.details == null) {
+                  Navigator.of(context).pop();
+                }
+              },
             );
           }
         },

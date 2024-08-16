@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -61,12 +62,6 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
   }
 
   @override
-  void dispose() {
-    controller.dispose();
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -75,20 +70,18 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
         builder: (context, profilProvider, helperProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onProfilError) {
-          showDialog(
-            context: context,
-            barrierDismissible: true,
-            builder: (_) {
-              return MessageDialog(
-                text: word.errorOnLoadingProfile,
-                dialogType: DialogType.error,
-                primaryButtonAction: () {
-                  setState(() {
-                    onProfilError = false;
-                  });
-                  fetchProfile();
-                },
-              );
+          setState(() {
+            onProfilError = false;
+          });
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingProfile,
+            dialogType: DialogType.error,
+            primaryButtonAction: () {
+              setState(() {
+                onProfilError = false;
+              });
+              fetchProfile();
             },
           );
         }
@@ -109,13 +102,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             },
             tabs: [
               PersistentTabConfig(
-                screen: const Scaffold(
-                  body: SafeArea(
-                    child: Center(
-                      child: Text("Plan home"),
-                    ),
-                  ),
-                ), // const PlanHomeScreen(),
+                screen: const PlanHomeScreen(),
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.calendarIcon,

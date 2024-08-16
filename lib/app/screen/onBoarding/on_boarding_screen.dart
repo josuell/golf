@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 
@@ -432,46 +433,30 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   }
 
   void successDialog(String message, {void Function()? onCallback}) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: true,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.success,
-            primaryButtonAction: () {
-              if (onCallback != null) {
-                onCallback();
-              }
-              setState(() {
-                isLoading = false;
-              });
-            },
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      dialogType: DialogType.success,
+      primaryButtonAction: () {
+        if (onCallback != null) {
+          onCallback();
+        }
+        setState(() {
+          isLoading = false;
+        });
       },
     );
   }
 
   void errorDialog(String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: true,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.error,
-            primaryButtonAction: () {
-              setState(() {
-                isLoading = false;
-              });
-            },
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      dialogType: DialogType.error,
+      primaryButtonAction: () {
+        setState(() {
+          isLoading = false;
+        });
       },
     );
   }

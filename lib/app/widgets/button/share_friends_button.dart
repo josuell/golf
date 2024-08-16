@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -30,18 +31,10 @@ class ShareWithFriendsButton extends StatelessWidget {
           await Share.share(link);
         } catch (error) {
           if (context.mounted) {
-            showDialog(
-              context: context,
-              barrierDismissible: true,
-              builder: (_) {
-                return PopScope(
-                  canPop: true,
-                  child: MessageDialog(
-                    text: word.shareLinkError,
-                    dialogType: DialogType.error,
-                  ),
-                );
-              },
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.shareLinkError,
+              dialogType: DialogType.error,
             );
           }
         }

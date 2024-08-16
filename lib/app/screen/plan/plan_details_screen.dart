@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
@@ -153,15 +154,13 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
         (_) {
           if (planProvider.hasError) {
             planProvider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.taskUnresolved,
-                dialogType: DialogType.error,
-                primaryButtonText: word.ok,
-                primaryButtonColor: ColorsPallete.green60,
-                autoCloseOnPrimaryButtonClicked: true,
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.taskUnresolved,
+              dialogType: DialogType.error,
+              primaryButtonText: word.ok,
+              primaryButtonColor: ColorsPallete.green60,
+              autoCloseOnPrimaryButtonClicked: true,
             );
           }
         },
@@ -372,36 +371,28 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                       .updatSuccessPlan(
                                           plan: provider.currentTraining!,
                                           isSuccessful: true);
-                                  showDialog(
-                                    context: context,
-                                    barrierDismissible: true,
-                                    builder: (_) {
-                                      return MessageDialog(
-                                        text: word.congratulationMessage,
-                                        dialogType: DialogType.success,
-                                        primaryButtonText: word.nextExercice,
-                                        primaryButtonIsVisible:
-                                            provider.hasNextTraining,
-                                        primaryButtonColor:
-                                            ColorsPallete.blue80,
-                                        secondaryButtonText:
-                                            word.finishTraining,
-                                        secondaryButtonColor:
-                                            ColorsPallete.green60,
-                                        primaryButtonAction: () {
-                                          provider.nextTraining();
-                                          controller.changeVideo(
-                                            playVideoFrom: initVideo(),
-                                          );
-                                        },
-                                        secondaryButtonAction: () {
-                                          provider.trainingToDo = [];
-                                          Navigator.pop(context);
-                                        },
-                                        autoCloseOnPrimaryButtonClicked: true,
-                                        autoCloseOnSencondButtonClicked: true,
+                                  DialogUtils.showMessageDialog(
+                                    context,
+                                    text: word.congratulationMessage,
+                                    dialogType: DialogType.success,
+                                    primaryButtonText: word.nextExercice,
+                                    primaryButtonIsVisible:
+                                        provider.hasNextTraining,
+                                    primaryButtonColor: ColorsPallete.blue80,
+                                    secondaryButtonText: word.finishTraining,
+                                    secondaryButtonColor: ColorsPallete.green60,
+                                    primaryButtonAction: () {
+                                      provider.nextTraining();
+                                      controller.changeVideo(
+                                        playVideoFrom: initVideo(),
                                       );
                                     },
+                                    secondaryButtonAction: () {
+                                      provider.trainingToDo = [];
+                                      Navigator.pop(context);
+                                    },
+                                    autoCloseOnPrimaryButtonClicked: true,
+                                    autoCloseOnSencondButtonClicked: true,
                                   );
                                 },
                               ),
@@ -419,36 +410,28 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                       .updatSuccessPlan(
                                           plan: provider.currentTraining!,
                                           isSuccessful: false);
-                                  showDialog(
-                                    context: context,
-                                    barrierDismissible: true,
-                                    builder: (_) {
-                                      return MessageDialog(
-                                        text: word.deceptionMessage,
-                                        dialogType: DialogType.error,
-                                        primaryButtonText: word.nextExercice,
-                                        primaryButtonIsVisible:
-                                            provider.hasNextTraining,
-                                        primaryButtonColor:
-                                            ColorsPallete.blue80,
-                                        secondaryButtonText:
-                                            word.finishTraining,
-                                        secondaryButtonColor:
-                                            ColorsPallete.green60,
-                                        primaryButtonAction: () {
-                                          provider.nextTraining();
-                                          controller.changeVideo(
-                                            playVideoFrom: initVideo(),
-                                          );
-                                        },
-                                        secondaryButtonAction: () {
-                                          provider.trainingToDo = [];
-                                          Navigator.pop(context);
-                                        },
-                                        autoCloseOnPrimaryButtonClicked: true,
-                                        autoCloseOnSencondButtonClicked: true,
+                                  DialogUtils.showMessageDialog(
+                                    context,
+                                    text: word.deceptionMessage,
+                                    dialogType: DialogType.error,
+                                    primaryButtonText: word.nextExercice,
+                                    primaryButtonIsVisible:
+                                        provider.hasNextTraining,
+                                    primaryButtonColor: ColorsPallete.blue80,
+                                    secondaryButtonText: word.finishTraining,
+                                    secondaryButtonColor: ColorsPallete.green60,
+                                    primaryButtonAction: () {
+                                      provider.nextTraining();
+                                      controller.changeVideo(
+                                        playVideoFrom: initVideo(),
                                       );
                                     },
+                                    secondaryButtonAction: () {
+                                      provider.trainingToDo = [];
+                                      Navigator.pop(context);
+                                    },
+                                    autoCloseOnPrimaryButtonClicked: true,
+                                    autoCloseOnSencondButtonClicked: true,
                                   );
                                 },
                               ),

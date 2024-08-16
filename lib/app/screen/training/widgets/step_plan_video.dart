@@ -227,8 +227,6 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                             icon: SvgPicture.asset(
                               AppIconAssets.starIcon2,
                               fit: BoxFit.cover,
-                              width: 5,
-                              height: 5,
                             ),
                             isUpperCase: false,
                             isExpanded: false,

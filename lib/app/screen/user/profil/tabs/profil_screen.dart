@@ -20,6 +20,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -49,22 +50,20 @@ class _ProfilTabState extends State<ProfilTab> {
         builder: (context, profilProvider, utilsProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onEditError) {
-          showDialog(
-            context: context,
-            barrierDismissible: true,
-            builder: (_) {
-              return MessageDialog(
-                text: word.editProfileImageError,
-                dialogType: DialogType.error,
-                primaryButtonAction: () {
-                  setState(() {
-                    onEditError = false;
-                  });
-                  if (pickedImage != null) {
-                    profilProvider.editProfilImage(pickedImage!.path);
-                  }
-                },
-              );
+          setState(() {
+            onEditError = false;
+          });
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.editProfileImageError,
+            dialogType: DialogType.error,
+            primaryButtonAction: () {
+              setState(() {
+                onEditError = false;
+              });
+              if (pickedImage != null) {
+                profilProvider.editProfilImage(pickedImage!.path);
+              }
             },
           );
         }
@@ -82,12 +81,11 @@ class _ProfilTabState extends State<ProfilTab> {
                 await profilProvider.getProfil(context);
               } catch (error) {
                 if (context.mounted) {
-                  showDialog(
-                      context: context,
-                      builder: (_) => MessageDialog(
-                            text: word.errorOnLoadingProfile,
-                            dialogType: DialogType.error,
-                          ));
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.errorOnLoadingProfile,
+                    dialogType: DialogType.error,
+                  );
                 }
               }
             },
@@ -162,35 +160,31 @@ class _ProfilTabState extends State<ProfilTab> {
                             right: 5,
                             child: GestureDetector(
                               onTap: () {
-                                showDialog(
+                                DialogUtils.showMessageDialog(
+                                  context,
+                                  text: word.choosePhoto,
+                                  dialogType: DialogType.custom,
+                                  customIcon: const Icon(
+                                    FontAwesomeIcons.camera,
+                                    size: 100,
+                                    color: ColorsPallete.green60,
+                                  ),
+                                  primaryButtonText: word.fromGallery,
+                                  primaryButtonColor: ColorsPallete.blue80,
+                                  secondaryButtonText: word.fromCamera,
+                                  secondaryButtonColor: ColorsPallete.blue80,
+                                  primaryButtonAction: () => editImage(
+                                      source: ImageSource.gallery,
+                                      profilProvider: profilProvider,
+                                      word: word,
+                                      context: context),
+                                  secondaryButtonAction: () => editImage(
+                                    source: ImageSource.camera,
+                                    profilProvider: profilProvider,
+                                    word: word,
                                     context: context,
-                                    builder: (_) {
-                                      return MessageDialog(
-                                        text: word.choosePhoto,
-                                        dialogType: DialogType.custom,
-                                        customIcon: const Icon(
-                                          FontAwesomeIcons.camera,
-                                          size: 100,
-                                          color: ColorsPallete.green60,
-                                        ),
-                                        primaryButtonText: word.fromGallery,
-                                        primaryButtonColor:
-                                            ColorsPallete.blue80,
-                                        secondaryButtonText: word.fromCamera,
-                                        secondaryButtonColor:
-                                            ColorsPallete.blue80,
-                                        primaryButtonAction: () => editImage(
-                                            source: ImageSource.gallery,
-                                            profilProvider: profilProvider,
-                                            word: word,
-                                            context: context),
-                                        secondaryButtonAction: () => editImage(
-                                            source: ImageSource.camera,
-                                            profilProvider: profilProvider,
-                                            word: word,
-                                            context: context),
-                                      );
-                                    });
+                                  ),
+                                );
                               },
                               child: Container(
                                 width: 50,
@@ -306,8 +300,9 @@ class _ProfilTabState extends State<ProfilTab> {
                                   style: textTheme.displayMedium,
                                 ),
                                 ending: Text(
-                                    "${profilProvider.profil.age!} ${word.years}",
-                                    style: textTheme.displayMedium),
+                                  "${profilProvider.profil.age!} ${word.years}",
+                                  style: textTheme.displayMedium,
+                                ),
                                 height: 56,
                               ),
                               ExpandedTextsBloc(
@@ -315,8 +310,10 @@ class _ProfilTabState extends State<ProfilTab> {
                                   word.city,
                                   style: textTheme.displayMedium,
                                 ),
-                                ending: Text(profilProvider.profil.city!,
-                                    style: textTheme.displayMedium),
+                                ending: Text(
+                                  profilProvider.profil.city!,
+                                  style: textTheme.displayMedium,
+                                ),
                                 height: 56,
                               ),
                               ExpandedTextsBloc(
@@ -324,8 +321,10 @@ class _ProfilTabState extends State<ProfilTab> {
                                   word.phone,
                                   style: textTheme.displayMedium,
                                 ),
-                                ending: Text(profilProvider.profil.phone!,
-                                    style: textTheme.displayMedium),
+                                ending: Text(
+                                  profilProvider.profil.phone!,
+                                  style: textTheme.displayMedium,
+                                ),
                                 height: 56,
                               ),
                               ExpandedTextsBloc(
@@ -334,8 +333,9 @@ class _ProfilTabState extends State<ProfilTab> {
                                   style: textTheme.displayMedium,
                                 ),
                                 ending: Text(
-                                    profilProvider.profil.getCountryName(),
-                                    style: textTheme.displayMedium),
+                                  profilProvider.profil.getCountryName(),
+                                  style: textTheme.displayMedium,
+                                ),
                                 height: 56,
                               ),
                               ExpandedTextsBloc(
@@ -343,8 +343,10 @@ class _ProfilTabState extends State<ProfilTab> {
                                   word.email,
                                   style: textTheme.displayMedium,
                                 ),
-                                ending: Text(profilProvider.profil.email,
-                                    style: textTheme.displayMedium),
+                                ending: Text(
+                                  profilProvider.profil.email,
+                                  style: textTheme.displayMedium,
+                                ),
                                 height: 56,
                               ),
                               ExpandedTextsBloc(
@@ -353,8 +355,9 @@ class _ProfilTabState extends State<ProfilTab> {
                                   style: textTheme.displayMedium,
                                 ),
                                 ending: Text(
-                                    profilProvider.profil.subscription!,
-                                    style: textTheme.displayMedium),
+                                  profilProvider.profil.subscription!,
+                                  style: textTheme.displayMedium,
+                                ),
                                 height: 56,
                               ),
                             ],
@@ -363,56 +366,49 @@ class _ProfilTabState extends State<ProfilTab> {
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8.0),
                           child: CustomTextButton(
-                              text: word.updateInfo, onPressed: () {}),
+                            text: word.updateInfo,
+                            onPressed: () {},
+                          ),
                         ),
                         Padding(
                           padding: const EdgeInsets.symmetric(vertical: 8.0),
                           child: CustomTextButton(
                             text: word.logout,
                             onPressed: () async {
-                              showDialog(
-                                  context: context,
-                                  barrierDismissible: true,
-                                  builder: (_) {
-                                    return PopScope(
-                                        child: MessageDialog(
-                                      text: word.logoutMessage,
-                                      dialogType: DialogType.info,
-                                      primaryButtonText: word.no,
-                                      secondaryButtonText: word.yes,
-                                      autoCloseOnSencondButtonClicked: true,
-                                      secondaryButtonAction: () async {
-                                        profilProvider.onLoading(true);
-                                        final authProvider =
-                                            Provider.of<AuthProvider>(context,
-                                                listen: false);
-                                        final helperProvider =
-                                            Provider.of<HelperProvider>(context,
-                                                listen: false);
-                                        helperProvider.tabController = null;
-                                        await authProvider
-                                            .logOut()
-                                            .then((value) {
-                                          Future.delayed(
-                                              const Duration(milliseconds: 600),
-                                              () async {
-                                            profilProvider.resetProfil();
-                                            profilProvider.onLoading(false);
-                                            pushReplacementWithoutNavBar(
-                                              context,
-                                              MaterialPageRoute(
-                                                builder: (_) =>
-                                                    const OnBoardingScreen(),
-                                              ),
-                                            );
-                                          });
-                                        }).onError((error, stackTrace) {
-                                          profilProvider.onLoading(false);
-                                          errorDialog(word.unexpectedError);
-                                        });
-                                      },
-                                    ));
-                                  });
+                              DialogUtils.showMessageDialog(
+                                context,
+                                text: word.logoutMessage,
+                                dialogType: DialogType.info,
+                                primaryButtonText: word.no,
+                                secondaryButtonText: word.yes,
+                                autoCloseOnSencondButtonClicked: true,
+                                secondaryButtonAction: () async {
+                                  profilProvider.onLoading(true);
+                                  final authProvider =
+                                      Provider.of<AuthProvider>(context,
+                                          listen: false);
+                                  final helperProvider =
+                                      Provider.of<HelperProvider>(context,
+                                          listen: false);
+                                  helperProvider.tabController = null;
+                                  await authProvider.logOut().then((value) {
+                                    // profilProvider.resetProfil();
+                                    // profilProvider.onLoading(false);
+                                    pushReplacementWithoutNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                        builder: (_) =>
+                                            const OnBoardingScreen(),
+                                      ),
+                                    );
+                                  }).onError(
+                                    (error, stackTrace) {
+                                      profilProvider.onLoading(false);
+                                      errorDialog(word.unexpectedError);
+                                    },
+                                  );
+                                },
+                              );
                             },
                             backgroundColor: ColorsPallete.blue80,
                           ),
@@ -434,22 +430,14 @@ class _ProfilTabState extends State<ProfilTab> {
   }
 
   void errorDialog(String message, {void Function()? onCallback}) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: false,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.error,
-            primaryButtonAction: () {
-              if (onCallback != null) {
-                onCallback();
-              }
-            },
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      dialogType: DialogType.error,
+      primaryButtonAction: () {
+        if (onCallback != null) {
+          onCallback();
+        }
       },
     );
   }
@@ -466,12 +454,11 @@ class _ProfilTabState extends State<ProfilTab> {
       double sizeInMb = sizeInBytes / (1024 * 1024);
       if (sizeInMb > 10) {
         if (context.mounted) {
-          showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.fileTooLarge,
-                    dialogType: DialogType.error,
-                  ));
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.fileTooLarge,
+            dialogType: DialogType.error,
+          );
         }
         return;
       }
