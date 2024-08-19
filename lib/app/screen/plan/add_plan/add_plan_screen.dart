@@ -82,9 +82,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
 
     return Consumer<PlanProvider>(
       builder: (context, planProvider, child) {
-        Future.delayed(
-          (const Duration(seconds: 2)),
-          () {
+        SchedulerBinding.instance.addPostFrameCallback(
+          (_) {
             if (planProvider.hasError) {
               planProvider.resetError();
               DialogUtils.showMessageDialog(
@@ -288,14 +287,15 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                   ),
                                 ),
                                 onPressed: () async {
-                                  await planProvider.createPlan(
-                                    planProvider.preCreatedPlanData,
-                                  );
                                   await planProvider
-                                      .getTrainingsOfTheDay(
-                                    date: DateTime.now(),
+                                      .createPlan(
+                                    planProvider.preCreatedPlanData,
                                   )
-                                      .then((onValue) {
+                                      .then((value) async {
+                                    await planProvider.getTrainingsOfTheDay(
+                                      date: DateTime.now(),
+                                    );
+
                                     planProvider.clearPreCreatedPlanData();
                                     Navigator.of(context).pop();
                                   });

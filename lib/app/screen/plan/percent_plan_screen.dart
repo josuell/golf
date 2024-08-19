@@ -166,8 +166,9 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                             .percentPlan.daily!) {
                                           if (index ==
                                               (element.dayIndex! - 1)) {
-                                            percentValue = element
-                                                .data!.totalProgressPercentage!;
+                                            percentValue = (element.data!
+                                                    .totalProgressPercentage! /
+                                                100);
                                           } else {
                                             percentValue = null;
                                           }
@@ -192,16 +193,24 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                   progressValue: List.generate(
                                     4,
                                     (index) {
-                                      if (planProvider
-                                          .percentPlan.weekly!.isNotEmpty) {
-                                        return planProvider
-                                            .percentPlan
-                                            .weekly![index]
-                                            .data!
-                                            .totalProgressPercentage;
-                                      } else {
-                                        return null;
+                                      double? percentValue;
+                                      if (planProvider.percentPlan.weekly !=
+                                              null &&
+                                          planProvider
+                                              .percentPlan.weekly!.isNotEmpty) {
+                                        for (var element in planProvider
+                                            .percentPlan.weekly!) {
+                                          if (index ==
+                                              (element.weekIndex! - 1)) {
+                                            percentValue = (element.data!
+                                                    .totalProgressPercentage! /
+                                                100);
+                                          } else {
+                                            percentValue = null;
+                                          }
+                                        }
                                       }
+                                      return percentValue;
                                     },
                                   ),
                                 ),
@@ -221,14 +230,17 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                     months.length,
                                     (index) {
                                       double? percentValue;
-                                      if (planProvider
-                                          .percentPlan.month!.isNotEmpty) {
+                                      if (planProvider.percentPlan.month !=
+                                              null &&
+                                          planProvider
+                                              .percentPlan.month!.isNotEmpty) {
                                         for (var element in planProvider
                                             .percentPlan.month!) {
                                           if (index ==
                                               (element.monthIndex! - 1)) {
-                                            percentValue = element
-                                                .data!.totalProgressPercentage!;
+                                            percentValue = (element.data!
+                                                    .totalProgressPercentage! /
+                                                100);
                                           } else {
                                             percentValue = null;
                                           }

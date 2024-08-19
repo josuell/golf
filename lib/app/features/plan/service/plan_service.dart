@@ -47,12 +47,8 @@ class PlanService {
           .dio()
           .then((value) => value.get(PlanEndpoint.sectornThemePlan))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      if (response.statusCode == 200) {
-        var jsonData = response.data as List;
-        return jsonData.map((json) => SectorPlanModel.fromJson(json)).toList();
-      } else {
-        return [];
-      }
+      var jsonData = response.data as List;
+      return jsonData.map((json) => SectorPlanModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception();
     }

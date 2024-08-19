@@ -265,6 +265,7 @@ class PlanProvider with ChangeNotifier {
       await _planService.createPlan(list);
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }

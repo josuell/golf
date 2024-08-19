@@ -35,7 +35,7 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar>
       vsync: this,
       animationBehavior: AnimationBehavior.preserve,
       duration: const Duration(
-        milliseconds: 200,
+        milliseconds: 300,
       ),
     );
     expandAnimation = CurvedAnimation(
