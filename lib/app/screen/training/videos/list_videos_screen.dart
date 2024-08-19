@@ -230,6 +230,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               child: Text(
                                                 video.title!,
                                                 overflow: TextOverflow.clip,
+                                                maxLines: 2,
                                                 style: textTheme.displayMedium!
                                                     .copyWith(
                                                   color: ColorsPallete.blue80,
@@ -254,7 +255,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                   width: 8,
                                                 ),
                                                 DurationText(
-                                                    duration: video.duration!),
+                                                  duration: video.duration!,
+                                                ),
                                               ],
                                             )
                                           ],
@@ -286,13 +288,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               alignment:
                                                   MainAxisAlignment.start,
                                               text: word.addToMyPlan,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                      fontSize:
-                                                          MediaQuery.sizeOf(
-                                                                      context)
-                                                                  .width /
-                                                              25),
+                                              textStyle:
+                                                  textTheme.displaySmall!,
                                               onPressed: () {},
                                               padding: EdgeInsets.zero,
                                               fontWeight: FontWeight.normal,
@@ -315,13 +312,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               foregroundColor:
                                                   ColorsPallete.grey70,
                                               fontWeight: FontWeight.normal,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                      fontSize:
-                                                          MediaQuery.sizeOf(
-                                                                      context)
-                                                                  .width /
-                                                              25),
+                                              textStyle:
+                                                  textTheme.displaySmall!,
                                               backgroundColor:
                                                   Colors.transparent,
                                               onPressed: () {},

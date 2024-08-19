@@ -69,7 +69,7 @@ class _ProfilTabState extends State<ProfilTab> {
         }
       });
       return LoaderWrapper(
-        isLoading: profilProvider.isLoading || utilsProvider.isLoading,
+        isLoading: profilProvider.isLoading,
         child: Scaffold(
           body: RefreshIndicator(
             color: Colors.white,
@@ -280,7 +280,7 @@ class _ProfilTabState extends State<ProfilTab> {
                         Padding(
                           padding: const EdgeInsets.all(8.0),
                           child: IconTextButton(
-                            text: word.favorites,
+                            text: word.myFavorites,
                             isExpanded: false,
                             onPressed: () {},
                             icon: const Icon(

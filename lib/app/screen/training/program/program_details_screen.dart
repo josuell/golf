@@ -588,7 +588,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                     top: false,
                     child: ExpandedBottomBar(
                       iconSize: 25,
-                      iconColor: ColorsPallete.blue70,
+                      iconColor: ColorsPallete.blue80,
                       child: Column(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [

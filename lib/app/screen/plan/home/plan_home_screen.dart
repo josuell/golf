@@ -65,7 +65,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
               ),
             ),
             ExpandedBottomBar(
-              iconColor: ColorsPallete.blue70,
+              iconColor: ColorsPallete.blue80,
               iconSize: 23,
               child: Column(
                 children: [

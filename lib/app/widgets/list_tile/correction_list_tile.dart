@@ -96,10 +96,11 @@ class CorrectionListTile extends StatelessWidget {
                 isWidthExpanded: false,
                 backgroundColor: Colors.transparent,
                 icon: SvgPicture.asset(
-                  AppIconAssets.whiteCalendar,
+                  AppIconAssets.calendarIcon2,
                   fit: BoxFit.cover,
                   width: 12,
                   height: 12,
+                  color: Colors.white,
                 ),
                 isUpperCase: false,
                 isExpanded: false,
@@ -107,7 +108,7 @@ class CorrectionListTile extends StatelessWidget {
                 alignment: MainAxisAlignment.start,
                 text: word.addToMyPlan,
                 fontWeight: FontWeight.normal,
-                style: textTheme.displaySmall!
+                textStyle: textTheme.displaySmall!
                     .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 onPressed: () {},
                 padding: const EdgeInsets.symmetric(horizontal: 4),
@@ -130,7 +131,7 @@ class CorrectionListTile extends StatelessWidget {
                 textAlign: TextAlign.start,
                 alignment: MainAxisAlignment.end,
                 text: word.addToFavorites,
-                style: textTheme.displaySmall!
+                textStyle: textTheme.displaySmall!
                     .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 backgroundColor: Colors.transparent,
                 onPressed: () {},

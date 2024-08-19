@@ -183,22 +183,16 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           isRounded: false,
                                           backgroundColor: Colors.transparent,
                                           icon: SvgPicture.asset(
-                                            AppIconAssets.whiteCalendar,
+                                            AppIconAssets.calendarIcon2,
                                             fit: BoxFit.cover,
-                                            width: 12,
-                                            height: 12,
+                                            color: Colors.white,
                                           ),
                                           isUpperCase: false,
                                           isExpanded: false,
                                           textAlign: TextAlign.start,
                                           alignment: MainAxisAlignment.start,
                                           text: word.addToMyPlan,
-                                          style: textTheme.displaySmall!
-                                              .copyWith(
-                                                  fontSize:
-                                                      MediaQuery.sizeOf(context)
-                                                              .width /
-                                                          35),
+                                          textStyle: textTheme.displaySmall!,
                                           onPressed: () {},
                                           padding: const EdgeInsets.symmetric(
                                               horizontal: 5),
@@ -222,12 +216,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           alignment: MainAxisAlignment.end,
                                           text: word.addToFavorites,
                                           fontWeight: FontWeight.normal,
-                                          style: textTheme.displaySmall!
-                                              .copyWith(
-                                                  fontSize:
-                                                      MediaQuery.sizeOf(context)
-                                                              .width /
-                                                          35),
+                                          textStyle: textTheme.displaySmall!,
                                           backgroundColor: Colors.transparent,
                                           onPressed: () {},
                                         )

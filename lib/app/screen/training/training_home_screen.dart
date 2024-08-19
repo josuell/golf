@@ -803,7 +803,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   buttonText: word.iExplore,
                   onCallback: (ctx) {
                     if (userProvider.welcomeVideoUrl.isNotEmpty) {
-                      Navigator.of(ctx).pop();
                       welcomeVideoDialog(userProvider);
                     }
                   },

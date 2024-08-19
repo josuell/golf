@@ -14,7 +14,7 @@ class IconTextButton extends StatelessWidget {
   final double? iconHeight;
   final bool? isUpperCase;
   final TextAlign? textAlign;
-  final TextStyle? style;
+  final TextStyle? textStyle;
   final TextOverflow? overflow;
   final EdgeInsets? padding;
   final MainAxisAlignment? alignment;
@@ -34,7 +34,7 @@ class IconTextButton extends StatelessWidget {
     this.iconHeight = 24,
     this.isUpperCase = true,
     this.textAlign = TextAlign.center,
-    this.style,
+    this.textStyle,
     this.overflow,
     this.padding,
     this.alignment,
@@ -56,7 +56,8 @@ class IconTextButton extends StatelessWidget {
           style: TextButton.styleFrom(
             elevation: 0,
             backgroundColor: backgroundColor,
-            padding: padding ?? const EdgeInsets.symmetric(horizontal: 16),
+            padding: padding ??
+                const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 isRounded == true ? 25 : 0,
@@ -89,7 +90,8 @@ class IconTextButton extends StatelessWidget {
           softWrap: softWrap,
           isUpperCase! ? text.toUpperCase() : text,
           textAlign: textAlign,
-          style: (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+          style:
+              (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
             fontWeight: fontWeight ?? FontWeight.bold,
             color: foregroundColor,
           ),
@@ -116,8 +118,8 @@ class IconTextButton extends StatelessWidget {
             overflow: overflow,
             softWrap: softWrap,
             textAlign: TextAlign.center,
-            style:
-                (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!)
+                .copyWith(
               fontWeight: fontWeight ?? FontWeight.bold,
               color: foregroundColor,
             ),

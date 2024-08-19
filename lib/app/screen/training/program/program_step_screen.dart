@@ -129,7 +129,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                     width: 8,
                                   ),
                                   Text(
-                                    "Leçons : ${widget.completeProgramNstep.stepPlanList.length}",
+                                    "${word.lesson} : ${widget.completeProgramNstep.stepPlanList.length}",
                                     style: textTheme.displayLarge!.copyWith(
                                       fontWeight: FontWeight.bold,
                                     ),

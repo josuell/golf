@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
+import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -125,7 +126,7 @@ class StepListTile extends StatelessWidget {
                                           Expanded(
                                             child: Text(
                                               checkList[index],
-                                              style: textTheme.displayMedium,
+                                              style: textTheme.displaySmall,
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           )
@@ -139,6 +140,8 @@ class StepListTile extends StatelessWidget {
                                 ),
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment:
+                                      MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                       child: Row(
@@ -159,37 +162,30 @@ class StepListTile extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    Visibility(
-                                      visible: showFavorite!,
-                                      child: Expanded(
-                                        child: GestureDetector(
-                                          child: Row(
-                                            children: [
-                                              SvgPicture.asset(
-                                                AppIconAssets.starIcon2,
-                                                width: 12,
-                                                height: 12,
-                                                fit: BoxFit.cover,
-                                              ),
-                                              const SizedBox(
-                                                width: 8,
-                                              ),
-                                              Expanded(
-                                                child: Text(
-                                                  word.addToFavorites,
-                                                  overflow: TextOverflow.clip,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey60,
-                                                  ),
-                                                ),
-                                              )
-                                            ],
-                                          ),
-                                        ),
+                                    IconTextButton(
+                                      width: 60,
+                                      height: 20,
+                                      backgroundColor: Colors.transparent,
+                                      foregroundColor: ColorsPallete.grey60,
+                                      iconHeight: 12,
+                                      isRounded: false,
+                                      icon: SvgPicture.asset(
+                                        AppIconAssets.starIcon2,
+                                        fit: BoxFit.cover,
                                       ),
-                                    )
+                                      isUpperCase: false,
+                                      isExpanded: false,
+                                      textAlign: TextAlign.start,
+                                      alignment: MainAxisAlignment.start,
+                                      text: word.favorite,
+                                      fontWeight: FontWeight.normal,
+                                      textStyle:
+                                          textTheme.displaySmall!.copyWith(
+                                        fontSize: 12.8,
+                                      ),
+                                      onPressed: () {},
+                                      padding: EdgeInsets.zero,
+                                    ),
                                   ],
                                 ),
                               ],

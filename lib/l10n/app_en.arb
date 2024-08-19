@@ -387,9 +387,17 @@
     "@membership": {
         "description": "Membre depuis"
     },
-    "favorites": "Mes favoris",
-    "@favorites": {
+    "myFavorites": "Mes favoris",
+    "@myFavorites": {
         "description": "Mes favoris"
+    },
+    "favorite": "Favoris",
+    "@favorite": {
+        "description": "Favoris"
+    },
+    "lesson": "Leçons",
+    "@lesson": {
+        "description": "Leçons"
     },
     "age": "Age",
     "@age": {

@@ -298,7 +298,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                   visible: !widget.subProgramDetails.isEnabled!,
                   child: ExpandedBottomBar(
                     iconSize: 23,
-                    iconColor: ColorsPallete.blue70,
+                    iconColor: ColorsPallete.blue80,
                     child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
