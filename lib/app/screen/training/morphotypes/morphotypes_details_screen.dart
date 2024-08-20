@@ -208,8 +208,6 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           icon: SvgPicture.asset(
                                             AppIconAssets.starIcon2,
                                             fit: BoxFit.cover,
-                                            width: 10,
-                                            height: 10,
                                           ),
                                           padding: EdgeInsets.zero,
                                           isUpperCase: false,

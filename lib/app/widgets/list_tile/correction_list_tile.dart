@@ -91,7 +91,7 @@ class CorrectionListTile extends StatelessWidget {
             children: [
               IconTextButton(
                 height: 26,
-                iconHeight: 14,
+                iconHeight: 18,
                 isRounded: false,
                 isWidthExpanded: false,
                 backgroundColor: Colors.transparent,
@@ -121,7 +121,7 @@ class CorrectionListTile extends StatelessWidget {
                   AppIconAssets.starIcon2,
                   fit: BoxFit.cover,
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 5),
                 fontWeight: FontWeight.normal,
                 isUpperCase: false,
                 isExpanded: false,
