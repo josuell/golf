@@ -22,6 +22,7 @@ class IconTextButton extends StatelessWidget {
   final FontWeight? fontWeight;
   final bool? isRounded;
   final bool? isWidthExpanded;
+  final double? iconSpacer;
   const IconTextButton({
     super.key,
     required this.text,
@@ -33,6 +34,7 @@ class IconTextButton extends StatelessWidget {
     this.height = 48,
     this.iconHeight = 24,
     this.isUpperCase = true,
+    this.iconSpacer = 5,
     this.textAlign = TextAlign.center,
     this.textStyle,
     this.overflow,
@@ -57,7 +59,7 @@ class IconTextButton extends StatelessWidget {
             elevation: 0,
             backgroundColor: backgroundColor,
             padding: padding ??
-                const EdgeInsets.symmetric(horizontal: 16, vertical: 0),
+                const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 isRounded == true ? 25 : 0,
@@ -82,8 +84,8 @@ class IconTextButton extends StatelessWidget {
             child: icon,
           ),
         ),
-        const SizedBox(
-          width: 5,
+        SizedBox(
+          width: iconSpacer,
         ),
         Text(
           overflow: overflow,
@@ -109,8 +111,8 @@ class IconTextButton extends StatelessWidget {
           height: iconHeight ?? 24,
           child: icon,
         ),
-        const SizedBox(
-          width: 5,
+        SizedBox(
+          width: iconSpacer,
         ),
         Expanded(
           child: Text(

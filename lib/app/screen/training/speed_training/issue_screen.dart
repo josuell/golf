@@ -57,7 +57,7 @@ class _IssueScreenState extends State<IssueScreen> {
             secondaryButtonText: word.no,
             autoCloseOnPrimaryButtonClicked: true,
             autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchIssues(refetch: true);
             },
           );

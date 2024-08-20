@@ -14,28 +14,16 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 
-class StepPlanVideo extends StatefulWidget {
+class StepPlanVideo extends StatelessWidget {
   final StepPlanModel stepPlan;
   final bool? isEnabled;
+  final void Function()? onCompleted;
   const StepPlanVideo({
     super.key,
     required this.stepPlan,
     this.isEnabled = false,
+    this.onCompleted,
   });
-
-  @override
-  State<StepPlanVideo> createState() => _StepPlanVideoState();
-}
-
-class _StepPlanVideoState extends State<StepPlanVideo> {
-  bool checkboxValue = false;
-  bool isCompleted = false;
-
-  @override
-  void initState() {
-    super.initState();
-    isCompleted = widget.stepPlan.video.isCompleted;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -54,17 +42,17 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: VideoDetailsPreview(
-                  defaultImageUrl: widget.stepPlan.video.thumbnail!,
-                  isLocked: !widget.isEnabled!,
+                  defaultImageUrl: stepPlan.video.thumbnail!,
+                  isLocked: !isEnabled!,
                   lockIconSize: 25,
                   onThumbnailClicked: () {
                     VideoUtils.displayVideo(
                       context: context,
                       videoId: FormatStringUtils.parseVimeoUrlToID(
-                        widget.stepPlan.video.videoUrl!,
+                        stepPlan.video.videoUrl!,
                       ),
-                      defaultImageUrl: widget.stepPlan.video.thumbnail!,
-                      videoModel: widget.stepPlan.video,
+                      defaultImageUrl: stepPlan.video.thumbnail!,
+                      videoModel: stepPlan.video,
                     );
                   },
                 ),
@@ -78,7 +66,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                   mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
-                      widget.stepPlan.name,
+                      stepPlan.name,
                       style: textTheme.displayMedium!
                           .copyWith(fontWeight: FontWeight.bold),
                       overflow: TextOverflow.clip,
@@ -102,8 +90,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                           child: Transform.scale(
                                             scale: 0.9,
                                             child: Checkbox(
-                                              value: widget
-                                                  .stepPlan.video.isViewed,
+                                              value: stepPlan.video.isViewed,
                                               activeColor:
                                                   ColorsPallete.green60,
                                               shape: RoundedRectangleBorder(
@@ -132,19 +119,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                     width: 30,
                                   ),
                                   InkWell(
-                                    onTap: () async {
-                                      await Provider.of<ProgramProvider>(
-                                              context,
-                                              listen: false)
-                                          .changeVideAcquiredValue(
-                                        video: widget.stepPlan.video,
-                                      )
-                                          .then((value) {
-                                        setState(() {
-                                          isCompleted = !isCompleted;
-                                        });
-                                      });
-                                    },
+                                    onTap: onCompleted,
                                     child: Row(
                                       children: [
                                         SizedBox(
@@ -153,7 +128,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                           child: Transform.scale(
                                             scale: 0.9,
                                             child: Checkbox(
-                                              value: isCompleted,
+                                              value: stepPlan.video.isCompleted,
                                               activeColor:
                                                   ColorsPallete.green60,
                                               shape: RoundedRectangleBorder(
@@ -195,7 +170,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                   ),
                                   Expanded(
                                     child: DurationText(
-                                      duration: widget.stepPlan.video.duration!,
+                                      duration: stepPlan.video.duration!,
                                     ),
                                   )
                                 ],
@@ -204,7 +179,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                           ),
                         ),
                         Visibility(
-                          visible: widget.stepPlan.form!.isNotEmpty,
+                          visible: stepPlan.form!.isNotEmpty,
                           child: SizedBox(
                             width: 65,
                             child: IconTextButton(
@@ -240,7 +215,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                                         vertical: 10,
                                       ),
                                       content: TrainingSheet(
-                                        stepPlanId: widget.stepPlan.id,
+                                        stepPlanId: stepPlan.id,
                                       ),
                                     );
                                   },
@@ -263,6 +238,7 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                             child: IconTextButton(
                               backgroundColor: Colors.transparent,
                               foregroundColor: ColorsPallete.blue80,
+                              iconSpacer: 5,
                               icon: SvgPicture.asset(
                                 AppIconAssets.calendarIcon2,
                                 height: 30,

@@ -91,7 +91,7 @@ class _TrainingFaultDetailsScreenState
                 secondaryButtonText: word.no,
                 autoCloseOnPrimaryButtonClicked: true,
                 autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
+                primaryButtonAction: (ctx) {
                   getFaultDetails();
                 },
               );

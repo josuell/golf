@@ -53,7 +53,7 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
             primaryButtonText: word.yes,
             primaryButtonColor: ColorsPallete.green60,
             secondaryButtonText: word.no,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchMorphotypes();
             },
           );

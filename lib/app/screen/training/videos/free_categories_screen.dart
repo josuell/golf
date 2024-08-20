@@ -57,7 +57,7 @@ class _FreeCategoriesScreenState extends State<FreeCategoriesScreen> {
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
               autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 videoProvider.getFreeCategories();
               },
             );

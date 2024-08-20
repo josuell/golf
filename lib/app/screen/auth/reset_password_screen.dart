@@ -341,7 +341,11 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
       context,
       text: message,
       dialogType: DialogType.success,
-      primaryButtonAction: onCallback,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
+      },
     );
   }
 

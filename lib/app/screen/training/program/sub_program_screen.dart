@@ -61,7 +61,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
             primaryButtonColor: ColorsPallete.green60,
             secondaryButtonText: word.no,
             autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchSubPrograms();
             },
           );

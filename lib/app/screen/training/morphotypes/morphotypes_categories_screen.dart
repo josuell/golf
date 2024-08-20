@@ -53,7 +53,7 @@ class _MorphotypesCategoriesScreenState
             primaryButtonText: word.yes,
             primaryButtonColor: ColorsPallete.green60,
             secondaryButtonText: word.no,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchCategories();
             },
           );

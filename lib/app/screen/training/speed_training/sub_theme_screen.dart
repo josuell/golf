@@ -61,7 +61,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
             secondaryButtonText: word.no,
             autoCloseOnPrimaryButtonClicked: true,
             autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchSubThemes(refetch: true);
             },
           );

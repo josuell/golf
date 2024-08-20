@@ -59,7 +59,7 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
               autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 videoProvider.getCustomVideoCategories(
                     sectionId: widget.sectionID!);
               },

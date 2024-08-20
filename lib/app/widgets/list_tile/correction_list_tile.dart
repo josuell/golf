@@ -98,8 +98,7 @@ class CorrectionListTile extends StatelessWidget {
                 icon: SvgPicture.asset(
                   AppIconAssets.calendarIcon2,
                   fit: BoxFit.cover,
-                  width: 12,
-                  height: 12,
+                  height: 30,
                   color: Colors.white,
                 ),
                 isUpperCase: false,
@@ -120,8 +119,6 @@ class CorrectionListTile extends StatelessWidget {
                 isWidthExpanded: false,
                 icon: SvgPicture.asset(
                   AppIconAssets.starIcon2,
-                  width: 12,
-                  height: 12,
                   fit: BoxFit.cover,
                 ),
                 padding: const EdgeInsets.symmetric(horizontal: 4),

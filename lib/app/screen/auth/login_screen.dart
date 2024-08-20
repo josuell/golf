@@ -349,7 +349,11 @@ class _LoginScreenState extends State<LoginScreen> {
       context,
       text: message,
       dialogType: DialogType.success,
-      primaryButtonAction: onCallback,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
+      },
     );
   }
 

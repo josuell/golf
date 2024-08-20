@@ -357,7 +357,11 @@ class _SignupScreenState extends State<SignupScreen> {
       context,
       text: message,
       dialogType: DialogType.success,
-      primaryButtonAction: onCallback,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
+      },
     );
   }
 

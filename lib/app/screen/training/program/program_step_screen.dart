@@ -59,7 +59,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
               dialogType: DialogType.error,
               primaryButtonText: word.cancel,
               primaryButtonColor: ColorsPallete.green60,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 programProvider.setErrorValue(hasError: false);
               },
             );
@@ -216,6 +216,33 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                   stepPlan: widget
                                       .completeProgramNstep.stepPlanList[index],
                                   isEnabled: widget.isEnabled,
+                                  onCompleted: () async {
+                                    await Provider.of<ProgramProvider>(context,
+                                            listen: false)
+                                        .changeVideAcquiredValue(
+                                      video: widget.completeProgramNstep
+                                          .stepPlanList[index].video,
+                                      isAcquired: !widget
+                                          .completeProgramNstep
+                                          .stepPlanList[index]
+                                          .video
+                                          .isCompleted,
+                                    )
+                                        .then((value) {
+                                      setState(() {
+                                        widget
+                                                .completeProgramNstep
+                                                .stepPlanList[index]
+                                                .video
+                                                .setComplete =
+                                            !widget
+                                                .completeProgramNstep
+                                                .stepPlanList[index]
+                                                .video
+                                                .isCompleted;
+                                      });
+                                    });
+                                  },
                                 ),
                               );
                             }),

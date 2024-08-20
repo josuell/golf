@@ -781,11 +781,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(
       QuestionProvider userProvider, AppLocalizations word) {
-    SchedulerBinding.instance.addPostFrameCallback((_) {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (userProvider.questionModel != null &&
           !isQuestionOnScreen &&
           !userProvider.questionModel!.isAnsweredQuestion!) {
         isQuestionOnScreen = true;
+
         showDialog(
           context: context,
           barrierDismissible: false,
@@ -803,7 +804,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   buttonText: word.iExplore,
                   onCallback: (ctx) {
                     if (userProvider.welcomeVideoUrl.isNotEmpty) {
-                      welcomeVideoDialog(userProvider);
+                      welcomeVideoDialog(ctx, userProvider);
                     }
                   },
                 );
@@ -815,9 +816,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  void welcomeVideoDialog(QuestionProvider questionProvider) async {
+  void welcomeVideoDialog(
+      BuildContext ctx, QuestionProvider questionProvider) async {
     showDialog(
-        context: context,
+        context: ctx,
         builder: (_) {
           return WelcomeVideoScreen(
             videoID: questionProvider.welcomeVideoUrl,
@@ -837,7 +839,11 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       text: message,
       primaryButtonText: buttonText ?? "OK",
       dialogType: DialogType.success,
-      primaryButtonAction: () => onCallback!(context),
+      autoCloseOnPrimaryButtonClicked: false,
+      primaryButtonAction: (ctx) {
+        Navigator.of(ctx).pop();
+        onCallback!(ctx);
+      },
     );
   }
 
@@ -853,7 +859,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       secondaryButtonText: AppLocalizations.of(context)!.close,
       primaryButtonColor: ColorsPallete.blue80,
       dialogType: DialogType.error,
-      primaryButtonAction: () {
+      primaryButtonAction: (ctx) {
         if (onCallback != null) {
           onCallback();
         }

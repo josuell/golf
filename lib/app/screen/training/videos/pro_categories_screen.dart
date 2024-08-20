@@ -56,7 +56,7 @@ class _ProCategoriesScreenState extends State<ProCategoriesScreen> {
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
               autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 coachProvider.getAllCoaches();
               },
             );

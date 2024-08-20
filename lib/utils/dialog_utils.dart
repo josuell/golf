@@ -40,7 +40,7 @@ class DialogUtils {
     final String? primaryButtonText,
     final String? secondaryButtonText = "",
     final String? tertiaryButtonText = "",
-    final void Function()? primaryButtonAction,
+    final void Function(BuildContext context)? primaryButtonAction,
     final void Function()? secondaryButtonAction,
     final void Function()? tertiaryButtonAction,
     final bool? primaryButtonIsVisible = true,
@@ -102,7 +102,7 @@ class DialogUtils {
                             primaryButtonColor ?? dialogColor(dialogType),
                         onPressed: () {
                           if (primaryButtonAction != null) {
-                            primaryButtonAction();
+                            primaryButtonAction(ctx);
                           }
                           if (autoCloseOnPrimaryButtonClicked!) {
                             Navigator.of(ctx).pop();

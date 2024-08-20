@@ -447,7 +447,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
       text: message,
       primaryButtonText: buttonText ?? "OK",
       dialogType: DialogType.success,
-      primaryButtonAction: () => onCallback!(context),
+      primaryButtonAction: (ctx) => onCallback!(ctx),
     );
   }
 
@@ -461,7 +461,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
       text: message,
       primaryButtonText: textButton,
       dialogType: DialogType.error,
-      primaryButtonAction: () {
+      primaryButtonAction: (ctx) {
         if (onCallback != null) {
           onCallback();
         }

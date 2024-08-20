@@ -54,7 +54,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
             secondaryButtonText: word.no,
             autoCloseOnPrimaryButtonClicked: true,
             autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchSpeedTrainings(refetch: true);
             },
           );

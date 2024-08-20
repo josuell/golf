@@ -92,7 +92,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               secondaryButtonText: word.no,
               autoCloseOnPrimaryButtonClicked: true,
               autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 fetchIssueDetails(refetch: true);
               },
               secondaryButtonAction: () {
@@ -168,8 +168,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                     Text(
                                       widget.issue.details?.subTitle ?? "",
                                       style: textTheme.displayLarge!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: ColorsPallete.blue80),
+                                        fontWeight: FontWeight.bold,
+                                        color: ColorsPallete.blue80,
+                                      ),
                                     ),
                                     Visibility(
                                       visible: widget.issue.details!

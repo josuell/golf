@@ -381,7 +381,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                     primaryButtonColor: ColorsPallete.blue80,
                                     secondaryButtonText: word.finishTraining,
                                     secondaryButtonColor: ColorsPallete.green60,
-                                    primaryButtonAction: () {
+                                    primaryButtonAction: (ctx) {
                                       provider.nextTraining();
                                       controller.changeVideo(
                                         playVideoFrom: initVideo(),
@@ -420,7 +420,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                     primaryButtonColor: ColorsPallete.blue80,
                                     secondaryButtonText: word.finishTraining,
                                     secondaryButtonColor: ColorsPallete.green60,
-                                    primaryButtonAction: () {
+                                    primaryButtonAction: (ctx) {
                                       provider.nextTraining();
                                       controller.changeVideo(
                                         playVideoFrom: initVideo(),

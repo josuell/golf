@@ -30,10 +30,12 @@ class _TrainingSheetState extends State<TrainingSheet> {
     });
   }
 
-  _getPath() {
+  Future<void> _getPath() async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    setState(() async {
-      path = await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
+    String? path =
+        await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
+    setState(() {
+      this.path = path;
     });
   }
 
@@ -56,7 +58,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
               primaryButtonText: word.yes,
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 programProvider.setErrorValue(hasError: false);
                 _getPath();
               },
@@ -66,8 +68,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
         return LoaderWrapper(
           isLoading: programProvider.isLoading,
           child: Container(
-            padding:
-                const EdgeInsets.only(top: 61, left: 16, right: 16, bottom: 31),
+            padding: const EdgeInsets.only(left: 16, right: 16, bottom: 33),
             width: MediaQuery.of(context).size.width - 32,
             height: MediaQuery.of(context).size.height - 60,
             child: Column(
@@ -75,18 +76,19 @@ class _TrainingSheetState extends State<TrainingSheet> {
                 Row(
                   children: [
                     const Spacer(),
-                    IconButton(
-                      onPressed: () {
-                        Navigator.of(context).pop();
-                      },
-                      icon: const Icon(
-                        FontAwesomeIcons.xmark,
+                    SizedBox(
+                      width: 25,
+                      child: IconButton(
+                        onPressed: () {
+                          Navigator.of(context).pop();
+                        },
+                        icon: const Icon(
+                          FontAwesomeIcons.xmark,
+                          color: ColorsPallete.blue80,
+                        ),
                       ),
                     ),
                   ],
-                ),
-                const SizedBox(
-                  height: 10,
                 ),
                 Text(
                   word.trainingSheet,

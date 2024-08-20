@@ -245,7 +245,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       addCancelButton: true,
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
-      primaryButtonAction: () async {
+      primaryButtonAction: (ctx) async {
         await Provider.of<PlanProvider>(context, listen: false)
             .deletePlans(plans: [plan], isWeekly: false);
 
@@ -274,7 +274,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       addCancelButton: true,
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
-      primaryButtonAction: () async {
+      primaryButtonAction: (ctx) async {
         await Provider.of<PlanProvider>(context, listen: false)
             .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false);
 

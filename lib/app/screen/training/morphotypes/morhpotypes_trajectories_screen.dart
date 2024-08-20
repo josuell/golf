@@ -58,7 +58,7 @@ class _MorphotypesTrajectoriesScreenState
             primaryButtonText: word.yes,
             primaryButtonColor: ColorsPallete.green60,
             secondaryButtonText: word.no,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchTrajectories();
             },
           );

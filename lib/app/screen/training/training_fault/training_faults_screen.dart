@@ -94,7 +94,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
               primaryButtonText: word.yes,
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 _fetchData();
               },
             );

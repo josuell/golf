@@ -98,7 +98,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
             primaryButtonText: word.yes,
             primaryButtonColor: ColorsPallete.green60,
             secondaryButtonText: word.no,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchDetails();
             },
           );
@@ -180,6 +180,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           height: 26,
                                           isWidthExpanded: false,
                                           iconHeight: 20,
+                                          iconSpacer: 0,
                                           isRounded: false,
                                           backgroundColor: Colors.transparent,
                                           icon: SvgPicture.asset(
@@ -195,7 +196,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           textStyle: textTheme.displaySmall!,
                                           onPressed: () {},
                                           padding: const EdgeInsets.symmetric(
-                                              horizontal: 5),
+                                            horizontal: 5,
+                                          ),
                                           fontWeight: FontWeight.normal,
                                         ),
                                         IconTextButton(

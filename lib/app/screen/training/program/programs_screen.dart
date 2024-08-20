@@ -47,7 +47,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
             primaryButtonText: word.yes,
             primaryButtonColor: ColorsPallete.green60,
             secondaryButtonText: word.no,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               programProvider.setErrorValue(hasError: false);
               programProvider.getAllPrograms();
             },

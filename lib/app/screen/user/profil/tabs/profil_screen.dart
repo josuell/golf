@@ -57,7 +57,7 @@ class _ProfilTabState extends State<ProfilTab> {
             context,
             text: word.editProfileImageError,
             dialogType: DialogType.error,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               setState(() {
                 onEditError = false;
               });
@@ -173,7 +173,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                   primaryButtonColor: ColorsPallete.blue80,
                                   secondaryButtonText: word.fromCamera,
                                   secondaryButtonColor: ColorsPallete.blue80,
-                                  primaryButtonAction: () => editImage(
+                                  primaryButtonAction: (ctx) => editImage(
                                       source: ImageSource.gallery,
                                       profilProvider: profilProvider,
                                       word: word,
@@ -434,7 +434,7 @@ class _ProfilTabState extends State<ProfilTab> {
       context,
       text: message,
       dialogType: DialogType.error,
-      primaryButtonAction: () {
+      primaryButtonAction: (ctx) {
         if (onCallback != null) {
           onCallback();
         }

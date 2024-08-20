@@ -71,7 +71,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
             secondaryButtonText: word.no,
             autoCloseOnPrimaryButtonClicked: true,
             autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchPlan(refetchOnNull: true);
             },
           );

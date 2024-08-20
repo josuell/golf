@@ -108,7 +108,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
             secondaryButtonText: word.no,
             autoCloseOnPrimaryButtonClicked: true,
             autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               fetchDetails(refetch: true);
             },
             secondaryButtonAction: () {

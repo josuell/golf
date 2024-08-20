@@ -216,7 +216,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
       text: AppLocalizations.of(context)!.noInternet,
       dialogType: DialogType.error,
       autoCloseOnPrimaryButtonClicked: true,
-      primaryButtonAction: () async {
+      primaryButtonAction: (ctx) async {
         setState(() => isAlertSet = false);
         isDeviceConnected = await InternetConnectionChecker().hasConnection;
         if (!isDeviceConnected) {

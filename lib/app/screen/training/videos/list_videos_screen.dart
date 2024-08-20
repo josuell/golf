@@ -127,7 +127,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
               autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
+              primaryButtonAction: (ctx) {
                 fetchData();
               },
             );
@@ -298,7 +298,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               height: 26,
                                               isRounded: false,
                                               isWidthExpanded: false,
-                                              iconHeight: 16,
+                                              iconHeight: 13,
                                               icon: SvgPicture.asset(
                                                 AppIconAssets.starIcon2,
                                                 fit: BoxFit.cover,

@@ -77,7 +77,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             context,
             text: word.errorOnLoadingProfile,
             dialogType: DialogType.error,
-            primaryButtonAction: () {
+            primaryButtonAction: (ctx) {
               setState(() {
                 onProfilError = false;
               });

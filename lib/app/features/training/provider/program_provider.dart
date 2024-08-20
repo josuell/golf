@@ -163,11 +163,14 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> changeVideAcquiredValue({required StepVideoModel video}) async {
+  Future<void> changeVideAcquiredValue(
+      {required StepVideoModel video, bool? isAcquired = false}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(
-          videoUuId: video.uuid, isAcquired: video.isCompleted);
+        videoUuId: video.uuid,
+        isAcquired: isAcquired!,
+      );
     } catch (e) {
       setErrorValue(hasError: true);
     } finally {

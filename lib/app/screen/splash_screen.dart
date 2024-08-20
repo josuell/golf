@@ -96,7 +96,7 @@ class _SplashScreenState extends State<SplashScreen> {
       DialogUtils.showMessageDialog(
         context,
         text: AppLocalizations.of(context)!.permissionsSettingsMessage,
-        primaryButtonAction: () {
+        primaryButtonAction: (ctx) {
           openAppSettings();
           loadAsync();
         },
@@ -119,7 +119,7 @@ class _SplashScreenState extends State<SplashScreen> {
           primaryButtonText: AppLocalizations.of(context)!.reload,
           primaryButtonColor: ColorsPallete.blue80,
           autoCloseOnPrimaryButtonClicked: false,
-          primaryButtonAction: () {
+          primaryButtonAction: (ctx) {
             setState(() {
               isLoading = true;
             });

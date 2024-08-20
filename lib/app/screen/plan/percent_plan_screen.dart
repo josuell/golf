@@ -101,7 +101,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                 primaryButtonColor: ColorsPallete.green60,
                 autoCloseOnPrimaryButtonClicked: true,
                 addCancelButton: true,
-                primaryButtonAction: () {
+                primaryButtonAction: (ctx) {
                   getStats(gameSectorSelected);
                 },
               );

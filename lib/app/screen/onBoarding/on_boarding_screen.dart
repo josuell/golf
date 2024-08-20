@@ -437,7 +437,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       context,
       text: message,
       dialogType: DialogType.success,
-      primaryButtonAction: () {
+      primaryButtonAction: (ctx) {
         if (onCallback != null) {
           onCallback();
         }
@@ -453,7 +453,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       context,
       text: message,
       dialogType: DialogType.error,
-      primaryButtonAction: () {
+      primaryButtonAction: (ctx) {
         setState(() {
           isLoading = false;
         });

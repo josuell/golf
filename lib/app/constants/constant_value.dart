@@ -13,6 +13,8 @@ class ConstantValue {
 
   static String baseUrl = dotenv.env['APP_BASE_URL']!;
 
+  static bool isTestMode = true;
+
   static const int programTrainingLayoutIndex = 0;
   static const int topTrainingLayoutIndex = 1;
   static const int speedTrainingLayoutIndex = 2;
