@@ -84,22 +84,22 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<TrainingFaultProvider>(
       builder: (context, provider, child) {
-        SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-          if (provider.hasError) {
-            provider.resetError();
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              primaryButtonAction: (ctx) {
-                _fetchData();
-              },
-            );
-          }
-        });
+        // SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
+        //   if (provider.hasError) {
+        //     provider.resetError();
+        //     DialogUtils.showMessageDialog(
+        //       context,
+        //       text: word.errorOnLoadingPrograms,
+        //       dialogType: DialogType.error,
+        //       primaryButtonText: word.yes,
+        //       primaryButtonColor: ColorsPallete.green60,
+        //       secondaryButtonText: word.no,
+        //       primaryButtonAction: (ctx) {
+        //         _fetchData();
+        //       },
+        //     );
+        //   }
+        // });
         return Scaffold(
           key: _scaffoldKey,
           body: SafeArea(

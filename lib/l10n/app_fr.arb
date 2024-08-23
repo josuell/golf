@@ -233,7 +233,7 @@
     "noGoal":"Pas d'objectif",
     "wrongPromoCode":"Code éronné",
     "correctCodePromo":"Code valide",
-    "deletePlansConfirmation":"Vous souhaitez supprimer vos plans d'entraînement ?",
+    "deletePlansConfirmation":"Supprimer l'événement ",
     "taskUnresolved":"Échec de l'exécution du processus. Veuillez réessayer!",
     "ok":"Ok",
     "successful":"Réussi",
@@ -253,12 +253,12 @@
     "chooseTheme":"Choisissez le thème",
     "validatePlanning":"Valider mon planning",
     "saveChanges":"Enregistrer les modifications",
-    "dayAndHour":"Jour et Heure",
+    "dayAndHour":"Jour et eure",
     "putting":"Putting",
     "autGreen":"Aut du Green",
     "attGreen":"Att du green",
     "faceOff":"Mise en jeu",
     "deleteEvent":"Supprimer l'événement {event}",
     "thisEvent":"Cet événement",
-    "thisEventSeries":"Tous les événement de la série"
+    "thisEventSeries":"Tous les événements de la série"
 }

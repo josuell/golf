@@ -988,9 +988,9 @@
     "@correctCodePromo": {
         "description": "Code valide"
     },
-    "deletePlansConfirmation":"Vous souhaitez supprimer vos plans d'entraînement ?",
+    "deletePlansConfirmation":"Supprimer l'événement ",
     "@deletePlansConfirmation":{
-        "description":"Vous souhaitez supprimer vos plans d'entraînement ?"
+        "description":"Supprimer l'événement "
     },
     "taskUnresolved":"Échec de l'exécution du processus. Veuillez réessayer!",
     "@taskUnresolved":{
@@ -1068,7 +1068,7 @@
     "@finishTraining":{
         "description":"Terminer l'entrainement"
     },
-    "dayAndHour":"Jour et Heure",
+    "dayAndHour":"Jour et heure",
     "@dayAndHour":{
         "description":"Jour et Heure"
     },
@@ -1102,7 +1102,7 @@
     "@thisEvent":{
         "description":"Cet événement"
     },
-    "thisEventSeries":"Tous les événement de la série",
+    "thisEventSeries":"Tous les événements de la série",
     "@thisEventSeries":{
         "description":"Tous les événement de la série"
     }

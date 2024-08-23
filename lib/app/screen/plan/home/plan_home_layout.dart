@@ -210,10 +210,10 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
     DialogUtils.showMessageDialog(
       context,
-      text: word.deletePlansConfirmation,
+      text: word.deletePlansConfirmation + plan.navigation.toString(),
       dialogType: DialogType.info,
       primaryButtonText: word.thisEvent,
-      tertiaryButtonText: word.thisEventSeries,
+      tertiaryButtonText: plan.isWeekly == false ? '' : word.thisEventSeries,
       addCancelButton: true,
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,

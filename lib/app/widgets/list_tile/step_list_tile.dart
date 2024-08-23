@@ -17,7 +17,7 @@ class StepListTile extends StatelessWidget {
   final List<String> checkList;
   final void Function()? onTap;
   final int? duration;
-  final bool? showFavorite;
+  final bool showFavorite;
 
   const StepListTile({
     super.key,
@@ -162,30 +162,33 @@ class StepListTile extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    IconTextButton(
-                                      width: 60,
-                                      height: 20,
-                                      backgroundColor: Colors.transparent,
-                                      foregroundColor: ColorsPallete.grey60,
-                                      iconHeight: 12,
-                                      isRounded: false,
-                                      icon: SvgPicture.asset(
-                                        AppIconAssets.starIcon2,
-                                        fit: BoxFit.cover,
-                                      ),
-                                      isUpperCase: false,
-                                      isExpanded: false,
-                                      textAlign: TextAlign.start,
-                                      alignment: MainAxisAlignment.start,
-                                      text: word.favorite,
-                                      fontWeight: FontWeight.normal,
-                                      textStyle:
-                                          textTheme.displaySmall!.copyWith(
-                                        fontSize: 12.8,
-                                      ),
-                                      onPressed: () {},
-                                      padding: EdgeInsets.zero,
-                                    ),
+                                    showFavorite
+                                        ? IconTextButton(
+                                            width: 60,
+                                            height: 20,
+                                            backgroundColor: Colors.transparent,
+                                            foregroundColor:
+                                                ColorsPallete.grey60,
+                                            iconHeight: 12,
+                                            isRounded: false,
+                                            icon: SvgPicture.asset(
+                                              AppIconAssets.starIcon2,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            isUpperCase: false,
+                                            isExpanded: false,
+                                            textAlign: TextAlign.start,
+                                            alignment: MainAxisAlignment.start,
+                                            text: word.favorite,
+                                            fontWeight: FontWeight.normal,
+                                            textStyle: textTheme.displaySmall!
+                                                .copyWith(
+                                              fontSize: 12.8,
+                                            ),
+                                            onPressed: () {},
+                                            padding: EdgeInsets.zero,
+                                          )
+                                        : Container()
                                   ],
                                 ),
                               ],

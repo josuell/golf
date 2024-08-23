@@ -73,18 +73,18 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                         color: ColorsPallete.blue80,
                       ),
                     ),
-                    const Tooltip(
-                      message: "test test",
-                      triggerMode: TooltipTriggerMode.tap,
-                      child: SizedBox(
-                        width: 20,
-                        child: Icon(
-                          FontAwesomeIcons.circleQuestion,
-                          size: 12.8,
-                          color: ColorsPallete.blue80,
-                        ),
-                      ),
-                    ),
+                    // const Tooltip(
+                    //   message: "test test",
+                    //   triggerMode: TooltipTriggerMode.tap,
+                    //   child: SizedBox(
+                    //     width: 20,
+                    //     child: Icon(
+                    //       FontAwesomeIcons.circleQuestion,
+                    //       size: 12.8,
+                    //       color: ColorsPallete.blue80,
+                    //     ),
+                    //   ),
+                    // ),
                   ],
                 ),
               ),

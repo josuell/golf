@@ -180,23 +180,20 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                   child: !isInitialised
                       ? Container(
                           color: Colors.black,
-                          child: Center(
-                            child: Stack(
-                              alignment: Alignment.center,
-                              fit: StackFit.expand,
-                              children: [
-                                Positioned.fill(
-                                  child: CustomCachedImage(
-                                    imageUrl: provider
-                                            .currentTraining!.videoThumbnail ??
-                                        "${ConstantValue.baseUrl}/image/image.png",
-                                  ),
+                          child: Stack(
+                            alignment: Alignment.center,                              
+                            children: [
+                              Positioned.fill(
+                                child: CustomCachedImage(
+                                  imageUrl: provider
+                                          .currentTraining!.videoThumbnail ??
+                                      "${ConstantValue.baseUrl}/image/image.png",
                                 ),
-                                const CircularProgressIndicator(
-                                  color: Colors.white,
-                                ),
-                              ],
-                            ),
+                              ),
+                              const CircularProgressIndicator(
+                                color: Colors.white,
+                              ),
+                            ],
                           ),
                         )
                       : PodVideoPlayer(
@@ -250,13 +247,13 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                           RichText(
                             text: TextSpan(
                               text:
-                                  "${provider.currentTraining!.navigation}/${provider.currentTraining!.theme}/",
+                                  "${provider.currentTraining!.navigation}/${provider.currentTraining!.sector}/",
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),
                               children: [
                                 TextSpan(
-                                  text: provider.currentTraining!.sector,
+                                  text: provider.currentTraining!.theme,
                                   style: textTheme.displayMedium!.copyWith(
                                     color: Colors.white,
                                     fontWeight: FontWeight.bold,

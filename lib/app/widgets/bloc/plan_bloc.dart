@@ -40,28 +40,6 @@ class PlanBloc extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
-          Visibility(
-            visible: showOnDeleting!,
-            child: Row(
-              children: [
-                IconButton(
-                  onPressed: () {
-                    if (onDeleted != null) {
-                      onDeleted!();
-                    }
-                  },
-                  iconSize: 30,
-                  icon: const Icon(
-                    FontAwesomeIcons.circleMinus,
-                    color: ColorsPallete.red70,
-                  ),
-                ),
-                const SizedBox(
-                  width: 5,
-                ),
-              ],
-            ),
-          ),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {

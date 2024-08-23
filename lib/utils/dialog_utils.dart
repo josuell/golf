@@ -67,13 +67,13 @@ class DialogUtils {
             ),
           ),
           child: AlertDialog(
-            icon: SizedBox(
-              height: 120,
-              width: 120,
-              child: (dialogType! == DialogType.custom && customIcon != null)
-                  ? customIcon
-                  : Image.asset(dialogIconPath(dialogType)),
-            ),
+            // icon: SizedBox(
+            //   height: 120,
+            //   width: 120,
+            //   child: (dialogType! == DialogType.custom && customIcon != null)
+            //       ? customIcon
+            //       : Image.asset(dialogIconPath(dialogType)),
+            // ),
             insetPadding: const EdgeInsets.symmetric(horizontal: 16),
             content: SizedBox(
               height: 100,
@@ -99,7 +99,7 @@ class DialogUtils {
                       child: CustomTextButton(
                         text: primaryButtonText ?? "OK",
                         backgroundColor:
-                            primaryButtonColor ?? dialogColor(dialogType),
+                            primaryButtonColor ?? dialogColor(dialogType!),
                         onPressed: () {
                           if (primaryButtonAction != null) {
                             primaryButtonAction(ctx);

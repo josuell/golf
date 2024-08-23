@@ -204,6 +204,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                   child: TrainingPlanBloc(
                                     showDeleteing: showDeleting,
                                     onDeleted: () {
+                                      // print("plan on deleted: $plan");
                                       deletePlansWeekDialog(word, plan);
                                     },
                                     title: day,
