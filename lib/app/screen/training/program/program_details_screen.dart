@@ -229,7 +229,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               ),
                               Padding(
                                 padding:
-                                    const EdgeInsets.symmetric(horizontal: 16),
+                                    const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -243,6 +243,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 textTheme.titleSmall!.copyWith(
                                               fontSize: 24,
                                               overflow: TextOverflow.clip,
+                                              height: 1.3
                                             ),
                                           ),
                                         ),
@@ -544,7 +545,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                           children: [
                                                             NetworkCircleAvatar(
                                                               borderColor: Colors
-                                                                  .transparent,
+                                                                  .white  ,
                                                               imageUrl: coach
                                                                   .imageUrl,
                                                             ),

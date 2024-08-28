@@ -61,9 +61,6 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
             child: Column(
               children: [
                 CustomAppBar(title: word.programs),
-                const SizedBox(
-                  height: 16,
-                ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(16),

@@ -332,14 +332,12 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                                   width: 3,
                                 ),
                               ),
-                              icon: Center(
-                                child: Icon(
-                                  isPaused
-                                      ? FontAwesomeIcons.play
-                                      : FontAwesomeIcons.pause,
-                                  size: 24,
-                                  color: ColorsPallete.blue80,
-                                ),
+                              icon: Icon(
+                                isPaused
+                                    ? FontAwesomeIcons.play
+                                    : FontAwesomeIcons.pause,
+                                // size: 24,
+                                color: ColorsPallete.blue80,
                               ),
                             ),
                           ),

@@ -11,13 +11,13 @@ class DurationText extends StatelessWidget {
       text: TextSpan(
         text: FormatStringUtils.formatDuration(duration),
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontWeight: FontWeight.w500,
+              fontWeight: FontWeight.w600,
             ),
         children: [
           TextSpan(
             text: "\tmin",
             style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                  fontWeight: FontWeight.w500,
+                  fontWeight: FontWeight.w600,
                 ),
           ),
         ],

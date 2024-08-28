@@ -114,9 +114,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
             ],
           ),
         ),
-        const SizedBox(
-          height: 5,
-        ),
         TextFormField(
           controller: widget.controller,
           maxLines: widget.maxLines,

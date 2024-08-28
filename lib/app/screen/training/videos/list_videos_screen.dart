@@ -275,11 +275,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               backgroundColor:
                                                   Colors.transparent,
                                               iconHeight: 16,
-                                              icon: const Icon(
-                                                FontAwesomeIcons.plus,
-                                                color: ColorsPallete.green60,
-                                                size: 16,
-                                              ),
+                                              icon: SvgPicture.asset(AppIconAssets.calendarIcon2,height: 30.0,fit: BoxFit.cover,),
                                               isUpperCase: false,
                                               isExpanded: false,
                                               textAlign: TextAlign.start,
@@ -293,6 +289,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               onPressed: () {},
                                               padding: EdgeInsets.zero,
                                               fontWeight: FontWeight.normal,
+                                              iconSpacer: 4,
                                             ),
                                             IconTextButton(
                                               height: 26,

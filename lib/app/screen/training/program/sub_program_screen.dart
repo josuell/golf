@@ -77,9 +77,6 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                   title: widget.program.name[0].toUpperCase() +
                       widget.program.name.substring(1).toLowerCase(),
                 ),
-                const SizedBox(
-                  height: 16,
-                ),
                 Expanded(
                   child: Padding(
                     padding: const EdgeInsets.all(16),
