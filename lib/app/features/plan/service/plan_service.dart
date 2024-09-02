@@ -77,30 +77,34 @@ class PlanService {
     required DateTime startDate,
     required DateTime endDate,
   }) async {
-    final f = DateFormat("yyyy-MM-dd");
-    Response response = await _api.dio().then(
-          (value) => value.get(
-            PlanEndpoint.weekPlans,
-            queryParameters: {
-              "weekStart": f.format(startDate),
-              "weekEnd": f.format(endDate),
-            },
-          ),
-        );
-    final groupedData = (response.data as List)
-        .map((json) => PlanDayModel.fromJson(json))
-        .toList()
-        .groupBy((plan) => plan.trainingDate);
+    try {
+      final f = DateFormat("yyyy-MM-dd");
+      Response response = await _api.dio().then(
+            (value) => value.get(
+              PlanEndpoint.weekPlans,
+              queryParameters: {
+                "weekStart": f.format(startDate),
+                "weekEnd": f.format(endDate),
+              },
+            ),
+          );
+      final groupedData = (response.data as List)
+          .map((json) => PlanDayModel.fromJson(json))
+          .toList()
+          .groupBy((plan) => plan.trainingDate);
 
-    final result = groupedData.keys.map((key) {
-      final date = DateTime.parse(key!);
-      final plans = groupedData[key]!;
-      return PlanDayWeekModel(
-        date: date,
-        planDays: plans,
-      );
-    }).toList();
-    return result;
+      final result = groupedData.keys.map((key) {
+        final date = DateTime.parse(key!);
+        final plans = groupedData[key]!;
+        return PlanDayWeekModel(
+          date: date,
+          planDays: plans,
+        );
+      }).toList();
+      return result;
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<List<PlanDetailsModel>> getTrainingOfTheDay(

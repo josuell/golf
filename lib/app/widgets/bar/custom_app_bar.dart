@@ -24,7 +24,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
-      margin: const EdgeInsets.only(top: 15),
+      // margin: const EdgeInsets.only(top: 15),
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -45,6 +45,7 @@ class _CustomAppBarState extends State<CustomAppBar> {
           ),
           Expanded(
             child: Text(
+              
               widget.title,
               style: textTheme.titleSmall!.copyWith(
                 color: widget.isWhite == false

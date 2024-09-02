@@ -4,12 +4,14 @@ class PlanDayModel {
   final String? trainingDate;
   final String? navigationUuid;
   final String? navigation;
+  final int? navigationId;
   final List<PlanDetailsModel>? details;
 
   PlanDayModel({
     this.trainingDate,
     this.navigationUuid,
     this.navigation,
+    this.navigationId,
     this.details,
   });
 
@@ -18,6 +20,7 @@ class PlanDayModel {
       trainingDate: json["trainingDate"],
       navigationUuid: json["navigationUuid"],
       navigation: json["navigation"],
+      navigationId: json["navigationId"],
       details: (json["details"] as List)
           .map((detail) => PlanDetailsModel.fromJson(detail))
           .toList(),

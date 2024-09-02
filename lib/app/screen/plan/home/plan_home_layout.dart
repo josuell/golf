@@ -213,7 +213,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       text: word.deletePlansConfirmation + plan.navigation.toString(),
       dialogType: DialogType.info,
       primaryButtonText: word.thisEvent,
-      tertiaryButtonText: plan.isWeekly == false ? '' : word.thisEventSeries,
+      tertiaryButtonText: !plan.isWeekly! ? "" : word.thisEventSeries,
       addCancelButton: true,
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,

@@ -92,7 +92,6 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                 text: word.taskUnresolved,
                 dialogType: DialogType.error,
                 primaryButtonText: word.ok,
-                primaryButtonColor: ColorsPallete.green60,
                 autoCloseOnPrimaryButtonClicked: true,
               );
             }

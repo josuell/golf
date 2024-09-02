@@ -148,7 +148,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         .video!.videoUrl!.isNotEmpty,
                                     child: Stack(
                                       alignment: Alignment.center,
-                                      // fit: StackFit.expand,
                                       children: [
                                         AspectRatio(
                                           aspectRatio: 16 / 9,
@@ -197,6 +196,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         Positioned(
                                           top: 50,
                                           child: SizedBox(
+                                            
                                             width: MediaQuery.of(context)
                                                 .size
                                                 .width,
