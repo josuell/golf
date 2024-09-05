@@ -127,7 +127,7 @@ class _SplashScreenState extends State<SplashScreen> {
             Navigator.of(context).pop();
           },
           secondaryButtonText: AppLocalizations.of(context)!.exit,
-          secondaryButtonAction: () {
+          secondaryButtonAction: (ctx) {
             exit(0);
           },
         );

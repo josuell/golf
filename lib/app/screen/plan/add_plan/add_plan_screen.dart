@@ -188,33 +188,36 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                       });
                                                     },
                                                   ),
-                                                  AddTrainingForm(
-                                                    navigationType:
-                                                        TrainingType.parcours,
-                                                    onCallback: () {
-                                                      setState(() {
-                                                        showForm = false;
-                                                      });
-                                                    },
-                                                  ),
-                                                  AddTrainingForm(
-                                                    navigationType:
-                                                        TrainingType.physics,
-                                                    onCallback: () {
-                                                      setState(() {
-                                                        showForm = false;
-                                                      });
-                                                    },
-                                                  ),
-                                                  AddTrainingForm(
-                                                    navigationType:
-                                                        TrainingType.other,
-                                                    onCallback: () {
-                                                      setState(() {
-                                                        showForm = false;
-                                                      });
-                                                    },
-                                                  ),
+                                                  Container(),
+                                                  Container(),
+                                                  Container(),
+                                                  // AddTrainingForm(
+                                                  //   navigationType:
+                                                  //       TrainingType.parcours,
+                                                  //   onCallback: () {
+                                                  //     setState(() {
+                                                  //       showForm = false;
+                                                  //     });
+                                                  //   },
+                                                  // ),
+                                                  // AddTrainingForm(
+                                                  //   navigationType:
+                                                  //       TrainingType.physics,
+                                                  //   onCallback: () {
+                                                  //     setState(() {
+                                                  //       showForm = false;
+                                                  //     });
+                                                  //   },
+                                                  // ),
+                                                  // AddTrainingForm(
+                                                  //   navigationType:
+                                                  //       TrainingType.other,
+                                                  //   onCallback: () {
+                                                  //     setState(() {
+                                                  //       showForm = false;
+                                                  //     });
+                                                  //   },
+                                                  // ),
                                                 ],
                                               ),
                                             ],

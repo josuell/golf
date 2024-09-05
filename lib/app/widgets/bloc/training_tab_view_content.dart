@@ -9,10 +9,16 @@ import 'package:provider/provider.dart';
 class TrainingTabViewContent extends StatefulWidget {
   final List<PlanDetailsModel> list;
   final bool? showDeleting;
+  final void Function(PlanDetailsModel plan)? onCallback;
+  final DateTime start;
+  final DateTime end;
   const TrainingTabViewContent({
     super.key,
     required this.list,
     this.showDeleting = false,
+    this.onCallback,
+    required this.start,
+    required this.end,
   });
 
   @override
@@ -33,11 +39,16 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
             child: PlanBloc(
               details: plan,
               showOnDeleting: widget.showDeleting,
-              onDeleted: () {},
+              onDeleted: () {
+                if (widget.onCallback != null) {
+                  widget.onCallback!(plan);
+                }
+              },
               onPlanPlayed: () {
                 planProvider.selectTrainingToDo(
                   fromDay: false,
                   planToPlay: plan,
+                  planIndex: index,
                 );
                 pushScreenWithNavBar(
                   context,

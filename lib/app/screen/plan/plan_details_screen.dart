@@ -29,8 +29,7 @@ class PlanDetailsScreen extends StatefulWidget {
   State<PlanDetailsScreen> createState() => _PlanDetailsScreenState();
 }
 
-class _PlanDetailsScreenState extends State<PlanDetailsScreen>
-    with WidgetsBindingObserver {
+class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   String durationString = "00 : 00";
   int duration = 0;
   late Timer _timer;
@@ -43,7 +42,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   @override
   void initState() {
     super.initState();
-    WidgetsBinding.instance.addObserver(this);
     authProvider = Provider.of<AuthProvider>(context, listen: false);
     planProvider = Provider.of<PlanProvider>(context, listen: false);
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -52,23 +50,21 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
   }
 
   Future<void> initParameter() async {
+    duration = await getLastTrackSaved();
+    setState(() {
+      durationString = FormatStringUtils.formatDuration(duration);
+    });
     controller = PodPlayerController(
       playVideoFrom: initVideo(),
       podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
+        autoPlay: false,
         isLooping: true,
         videoQualityPriority: [1080, 720, 480, 360],
       ),
     );
-    await controller.initialise().then((onValue) {
-      controller.play();
-      setState(() {
-        isInitialised = true;
-      });
-    });
-    duration = await getLastTrackSaved();
+    await controller.initialise();
     setState(() {
-      durationString = FormatStringUtils.formatDuration(duration);
+      isInitialised = true;
     });
   }
 
@@ -83,28 +79,14 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
 
   @override
   void dispose() {
-    planProvider.updateProgress(
-      plan: planProvider.currentTraining!,
-      countDown: duration,
-    );
     controller.dispose();
-    WidgetsBinding.instance.removeObserver(this);
-    saveLastTrack();
     super.dispose();
-  }
-
-  @override
-  void didChangeAppLifecycleState(AppLifecycleState state) {
-    if (state == AppLifecycleState.detached ||
-        state == AppLifecycleState.hidden) {
-      saveLastTrack();
-    }
   }
 
   Future<int> getLastTrackSaved() async {
     final sharedPreferences = await SharedPreferences.getInstance();
     final lastTrack = sharedPreferences.getInt(_lastTrakey);
-    if (lastTrack == null) {
+    if (lastTrack == null || lastTrack == 0) {
       return planProvider.currentTraining!.duration!;
     }
     return lastTrack;
@@ -129,6 +111,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
             durationString = FormatStringUtils.formatDuration(duration);
             if (duration > 0) {
               duration--;
+              saveLastTrack();
             } else {
               _timer.cancel();
             }
@@ -159,7 +142,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
               text: word.taskUnresolved,
               dialogType: DialogType.error,
               primaryButtonText: word.ok,
-              primaryButtonColor: ColorsPallete.green60,
               autoCloseOnPrimaryButtonClicked: true,
             );
           }
@@ -171,7 +153,34 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: word.startTraining),
+                CustomAppBar(
+                  title: word.startTraining,
+                  autoPop: isPaused ? true : false,
+                  onPressed: () {
+                    if (!isPaused) {
+                      DialogUtils.showMessageDialog(
+                        context,
+                        text: word.taskUnresolved,
+                        dialogType: DialogType.info,
+                        primaryButtonText: word.ok,
+                        autoCloseOnPrimaryButtonClicked: true,
+                        primaryButtonAction: (ctx) {
+                          planProvider
+                              .updateProgress(
+                            plan: planProvider.currentTraining!,
+                            countDown: duration,
+                          )
+                              .then((value) {
+                            Future.delayed(const Duration(milliseconds: 500),
+                                () {
+                              Navigator.of(context).pop();
+                            });
+                          });
+                        },
+                      );
+                    }
+                  },
+                ),
                 const SizedBox(
                   height: 24,
                 ),
@@ -181,7 +190,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                       ? Container(
                           color: Colors.black,
                           child: Stack(
-                            alignment: Alignment.center,                              
+                            alignment: Alignment.center,
                             children: [
                               Positioned.fill(
                                 child: CustomCachedImage(
@@ -220,30 +229,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Row(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                            children: [
-                              Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    word.theme,
-                                    style: textTheme.displayMedium!.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
-                                    ),
-                                  ),
-                                  Text(
-                                    "${provider.currentTraining!.theme!}-${provider.currentTraining!.sector!}",
-                                    style: textTheme.displaySmall!.copyWith(
-                                      color: Colors.white,
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ],
-                          ),
                           RichText(
                             text: TextSpan(
                               text:
@@ -262,36 +247,54 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                               ],
                             ),
                           ),
-                          const SizedBox(
-                            height: 30,
-                          ),
-                          Text(
-                            word.drill.toUpperCase(),
-                            style: textTheme.displayMedium!.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
+                          Visibility(
+                            visible:
+                                provider.currentTraining!.drill!.isNotEmpty,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(
+                                  height: 30,
+                                ),
+                                Text(
+                                  "${word.drill.toUpperCase()} :",
+                                  style: textTheme.displayMedium!.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Text(
+                                  provider.currentTraining!.drill!,
+                                  style: textTheme.displayMedium!.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
-                          Text(
-                            "Au practice, placer une serviette sous les deux bras et tourner pour améliorer votre connexion et votre contact de balle. ",
-                            style: textTheme.displayMedium!.copyWith(
-                              color: Colors.white,
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 24,
-                          ),
-                          Text(
-                            word.goal.toUpperCase(),
-                            style: textTheme.displayMedium!.copyWith(
-                              color: Colors.white,
-                              fontWeight: FontWeight.bold,
-                            ),
-                          ),
-                          Text(
-                            "Jouer 30 balles avec des contacts optimisés. En fonction de votre niveau, débuter en 1/2 swing puis en plein swing",
-                            style: textTheme.displayMedium!.copyWith(
-                              color: Colors.white,
+                          Visibility(
+                            visible:
+                                provider.currentTraining!.objectif!.isNotEmpty,
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                const SizedBox(
+                                  height: 24,
+                                ),
+                                Text(
+                                  "${word.goal.toUpperCase()} :",
+                                  style: textTheme.displayMedium!.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                ),
+                                Text(
+                                  provider.currentTraining!.objectif!,
+                                  style: textTheme.displayMedium!.copyWith(
+                                    color: Colors.white,
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
@@ -309,129 +312,173 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen>
                       Row(
                         mainAxisAlignment: MainAxisAlignment.center,
                         children: [
-                          SizedBox(
-                            width: 56,
-                            height: 56,
-                            child: IconButton(
-                              onPressed: () async {
-                                if (isPaused) {
-                                  startTimer();
-                                } else {
-                                  pauseTimer();
-                                  await provider.updateProgress(
-                                    plan: provider.currentTraining!,
-                                    countDown: duration,
-                                  );
-                                }
-                              },
-                              style: IconButton.styleFrom(
-                                shape: RoundedRectangleBorder(
-                                    borderRadius: BorderRadius.circular(200)),
-                                side: const BorderSide(
-                                  color: ColorsPallete.blue80,
-                                  width: 3,
+                          Expanded(
+                            child: Row(
+                              children: [
+                                const Expanded(
+                                    child: SizedBox(
+                                  width: 1,
+                                )),
+                                SizedBox(
+                                  width: 56,
+                                  height: 56,
+                                  child: IconButton(
+                                    onPressed: () async {
+                                      if (duration != 0) {
+                                        if (isPaused) {
+                                          startTimer();
+                                        } else {
+                                          pauseTimer();
+                                          await provider.updateProgress(
+                                            plan: provider.currentTraining!,
+                                            countDown: duration,
+                                          );
+                                        }
+                                      }
+                                    },
+                                    style: IconButton.styleFrom(
+                                      shape: RoundedRectangleBorder(
+                                        borderRadius:
+                                            BorderRadius.circular(200),
+                                      ),
+                                      side: const BorderSide(
+                                        color: ColorsPallete.blue80,
+                                        width: 3,
+                                      ),
+                                    ),
+                                    icon: Icon(
+                                      isPaused
+                                          ? FontAwesomeIcons.play
+                                          : FontAwesomeIcons.pause,
+                                      // size: 24,
+                                      color: ColorsPallete.blue80,
+                                    ),
+                                  ),
                                 ),
-                              ),
-                              icon: Icon(
-                                isPaused
-                                    ? FontAwesomeIcons.play
-                                    : FontAwesomeIcons.pause,
-                                // size: 24,
-                                color: ColorsPallete.blue80,
-                              ),
+                              ],
                             ),
                           ),
                           const SizedBox(
                             width: 18,
                           ),
-                          Text(
-                            durationString,
-                            style: textTheme.titleMedium,
+                          Expanded(
+                            child: Text(
+                              durationString,
+                              style: textTheme.titleMedium,
+                            ),
                           )
                         ],
                       ),
-                      Padding(
-                        padding: const EdgeInsets.symmetric(
-                          horizontal: 16,
-                          vertical: 24,
-                        ),
-                        child: Row(
-                          children: [
-                            Expanded(
-                              child: CustomTextButton(
-                                text: word.successful,
-                                onPressed: () async {
-                                  await Provider.of<PlanProvider>(context,
-                                          listen: false)
-                                      .updatSuccessPlan(
-                                          plan: provider.currentTraining!,
-                                          isSuccessful: true);
-                                  DialogUtils.showMessageDialog(
-                                    context,
-                                    text: word.congratulationMessage,
-                                    dialogType: DialogType.success,
-                                    primaryButtonText: word.nextExercice,
-                                    primaryButtonIsVisible:
-                                        provider.hasNextTraining,
-                                    primaryButtonColor: ColorsPallete.blue80,
-                                    secondaryButtonText: word.finishTraining,
-                                    secondaryButtonColor: ColorsPallete.green60,
-                                    primaryButtonAction: (ctx) {
-                                      provider.nextTraining();
-                                      controller.changeVideo(
-                                        playVideoFrom: initVideo(),
+                      const SizedBox(
+                        height: 24,
+                      ),
+                      Visibility(
+                        child: Padding(
+                          padding: const EdgeInsets.symmetric(
+                            horizontal: 16,
+                          ),
+                          child: Row(
+                            children: [
+                              Expanded(
+                                child: CustomTextButton(
+                                  text: word.successful,
+                                  onPressed: () async {
+                                    await Provider.of<PlanProvider>(context,
+                                            listen: false)
+                                        .updateSuccessPlan(
+                                      plan: provider.currentTraining!,
+                                      isSuccessful: true,
+                                    )
+                                        .then((onValue) {
+                                      DialogUtils.showMessageDialog(
+                                        context,
+                                        text: word.congratulationMessage,
+                                        dialogType: DialogType.success,
+                                        primaryButtonText: word.nextExercice,
+                                        primaryButtonIsVisible:
+                                            (provider.trainingToDo.length > 1),
+                                        primaryButtonColor:
+                                            ColorsPallete.blue80,
+                                        secondaryButtonText:
+                                            word.finishTraining,
+                                        secondaryButtonColor:
+                                            ColorsPallete.green60,
+                                        primaryButtonAction: (ctx) async {
+                                          provider.nextTraining();
+
+                                          duration = await getLastTrackSaved();
+                                          setState(() {
+                                            durationString = FormatStringUtils
+                                                .formatDuration(duration);
+                                          });
+                                          controller.changeVideo(
+                                            playVideoFrom: initVideo(),
+                                          );
+                                        },
+                                        secondaryButtonAction: (ctx) {
+                                          provider.trainingToDo = [];
+                                          Navigator.pop(context);
+                                        },
+                                        autoCloseOnPrimaryButtonClicked: true,
+                                        autoCloseOnSencondButtonClicked: true,
                                       );
-                                    },
-                                    secondaryButtonAction: () {
-                                      provider.trainingToDo = [];
-                                      Navigator.pop(context);
-                                    },
-                                    autoCloseOnPrimaryButtonClicked: true,
-                                    autoCloseOnSencondButtonClicked: true,
-                                  );
-                                },
+                                    });
+                                  },
+                                ),
                               ),
-                            ),
-                            const SizedBox(
-                              width: 4,
-                            ),
-                            Expanded(
-                              child: CustomTextButton(
-                                text: word.notSuccessful,
-                                backgroundColor: ColorsPallete.red70,
-                                onPressed: () async {
-                                  await Provider.of<PlanProvider>(context,
-                                          listen: false)
-                                      .updatSuccessPlan(
-                                          plan: provider.currentTraining!,
-                                          isSuccessful: false);
-                                  DialogUtils.showMessageDialog(
-                                    context,
-                                    text: word.deceptionMessage,
-                                    dialogType: DialogType.error,
-                                    primaryButtonText: word.nextExercice,
-                                    primaryButtonIsVisible:
-                                        provider.hasNextTraining,
-                                    primaryButtonColor: ColorsPallete.blue80,
-                                    secondaryButtonText: word.finishTraining,
-                                    secondaryButtonColor: ColorsPallete.green60,
-                                    primaryButtonAction: (ctx) {
-                                      provider.nextTraining();
-                                      controller.changeVideo(
-                                        playVideoFrom: initVideo(),
+                              const SizedBox(
+                                width: 4,
+                              ),
+                              Expanded(
+                                child: CustomTextButton(
+                                  text: word.notSuccessful,
+                                  backgroundColor: ColorsPallete.red70,
+                                  onPressed: () async {
+                                    await Provider.of<PlanProvider>(context,
+                                            listen: false)
+                                        .updateSuccessPlan(
+                                      plan: provider.currentTraining!,
+                                      isSuccessful: false,
+                                    )
+                                        .then((onValue) {
+                                      DialogUtils.showMessageDialog(
+                                        context,
+                                        text: word.deceptionMessage,
+                                        dialogType: DialogType.error,
+                                        primaryButtonText: word.nextExercice,
+                                        primaryButtonIsVisible:
+                                            (provider.trainingToDo.length > 1),
+                                        primaryButtonColor:
+                                            ColorsPallete.blue80,
+                                        secondaryButtonText:
+                                            word.finishTraining,
+                                        secondaryButtonColor:
+                                            ColorsPallete.green60,
+                                        primaryButtonAction: (ctx) async {
+                                          provider.nextTraining();
+
+                                          duration = await getLastTrackSaved();
+                                          setState(() {
+                                            durationString = FormatStringUtils
+                                                .formatDuration(duration);
+                                          });
+                                          controller.changeVideo(
+                                            playVideoFrom: initVideo(),
+                                          );
+                                        },
+                                        secondaryButtonAction: (ctx) {
+                                          provider.trainingToDo = [];
+                                          Navigator.pop(context);
+                                        },
+                                        autoCloseOnPrimaryButtonClicked: true,
+                                        autoCloseOnSencondButtonClicked: true,
                                       );
-                                    },
-                                    secondaryButtonAction: () {
-                                      provider.trainingToDo = [];
-                                      Navigator.pop(context);
-                                    },
-                                    autoCloseOnPrimaryButtonClicked: true,
-                                    autoCloseOnSencondButtonClicked: true,
-                                  );
-                                },
+                                    });
+                                  },
+                                ),
                               ),
-                            ),
-                          ],
+                            ],
+                          ),
                         ),
                       ),
                     ],

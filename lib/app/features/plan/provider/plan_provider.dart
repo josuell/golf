@@ -152,6 +152,7 @@ class PlanProvider with ChangeNotifier {
       }
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }
@@ -271,14 +272,17 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> updatSuccessPlan(
+  Future<void> updateSuccessPlan(
       {required PlanDetailsModel plan, required bool isSuccessful}) async {
     try {
       changeLoading(true);
       await _planService.updateSuccessFull(
-          uuid: plan.uuid!, isSuccessFul: isSuccessful);
+        uuid: plan.uuid!,
+        isSuccessFul: isSuccessful,
+      );
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }
@@ -291,6 +295,7 @@ class PlanProvider with ChangeNotifier {
       await _planService.updateProgress(uuid: plan.uuid!, countDown: countDown);
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }
@@ -311,23 +316,24 @@ class PlanProvider with ChangeNotifier {
       this.percentPlan = percentPlan;
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }
   }
 
-  void selectTrainingToDo(
-      {required bool fromDay, required PlanDetailsModel planToPlay}) {
+  void selectTrainingToDo({
+    required bool fromDay,
+    required PlanDetailsModel planToPlay,
+    required int planIndex,
+  }) {
     final DateTime now = DateTime.now();
     if (fromDay) {
-      trainingToDo = trainingOfTheDay.where((training) {
-        final date = training.trainingHourly!;
-        return (date.year == now.year &&
-            date.month == now.month &&
-            date.day == now.day);
-      }).toList();
+      for (var i = planIndex; i < trainingOfTheDay.length; i++) {
+        trainingToDo.add(trainingOfTheDay[i]);
+      }
     } else {
-      trainingToDo = plans
+      List tempTrainingTodo = plans
           .where((plan) {
             final date = plan.date;
             return (date.year == now.year &&
@@ -336,6 +342,9 @@ class PlanProvider with ChangeNotifier {
           })
           .expand((plan) => plan.allPlans)
           .toList();
+      for (var i = planIndex; i < tempTrainingTodo.length; i++) {
+        trainingToDo.add(tempTrainingTodo[i]);
+      }
     }
     currentTraining = trainingToDo.where((plan) => plan == planToPlay).first;
   }

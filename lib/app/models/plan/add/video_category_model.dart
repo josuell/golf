@@ -3,12 +3,16 @@ class VideoCategoryModel {
   final String uuid;
   final String title;
   final String category;
+  final bool? hasSubTheme;
+  final bool? hasUnderSubTheme;
 
   VideoCategoryModel({
     required this.id,
     required this.uuid,
     required this.title,
     required this.category,
+    this.hasSubTheme = true,
+    this.hasUnderSubTheme = true,
   });
 
   // Factory constructor to create a Video object from JSON
@@ -18,16 +22,8 @@ class VideoCategoryModel {
       uuid: json['uuid'],
       title: json['title'],
       category: json['category'],
+      hasSubTheme: json['subTheme'] ?? true,
+      hasUnderSubTheme: json['underSubTheme'] ?? true,
     );
-  }
-
-  // Method to convert a Video object to JSON
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'uuid': uuid,
-      'title': title,
-      'category': category,
-    };
   }
 }

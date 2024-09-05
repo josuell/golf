@@ -95,7 +95,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
               primaryButtonAction: (ctx) {
                 fetchIssueDetails(refetch: true);
               },
-              secondaryButtonAction: () {
+              secondaryButtonAction: (ctx) {
                 if (widget.issue.details == null) {
                   Navigator.of(context).pop();
                 }

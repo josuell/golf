@@ -47,30 +47,50 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
     });
   }
 
-  List<Widget> tabContentList(PlanDayWeekModel plan) {
+  List<Widget> tabContentList(AppLocalizations word, PlanDayWeekModel plan) {
     List<Widget> list = [];
     if (plan.practiceList.isNotEmpty) {
       list.add(TrainingTabViewContent(
         list: plan.practiceList,
         showDeleting: showDeleting,
+        start: widget.start,
+        end: widget.end,
+        onCallback: (plan) {
+          deletePlanDialog(word, plan);
+        },
       ));
     }
     if (plan.parcoursList.isNotEmpty) {
       list.add(TrainingTabViewContent(
         list: plan.parcoursList,
         showDeleting: showDeleting,
+        start: widget.start,
+        end: widget.end,
+        onCallback: (plan) {
+          deletePlanDialog(word, plan);
+        },
       ));
     }
     if (plan.physicList.isNotEmpty) {
       list.add(TrainingTabViewContent(
         list: plan.physicList,
         showDeleting: showDeleting,
+        start: widget.start,
+        end: widget.end,
+        onCallback: (plan) {
+          deletePlanDialog(word, plan);
+        },
       ));
     }
     if (plan.othersList.isNotEmpty) {
       list.add(TrainingTabViewContent(
         list: plan.othersList,
         showDeleting: showDeleting,
+        start: widget.start,
+        end: widget.end,
+        onCallback: (plan) {
+          deletePlanDialog(word, plan);
+        },
       ));
     }
     return list;
@@ -194,28 +214,27 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                             child: ListView.builder(
                               itemCount: planProvider.plans.length,
                               itemBuilder: (context, index) {
-                                final plan = planProvider.plans[index];
-                                final day = days[plan.date.weekday - 1];
+                                final weekPlan = planProvider.plans[index];
+                                final day = days[weekPlan.date.weekday - 1];
                                 return Container(
                                   margin: const EdgeInsets.symmetric(
                                     vertical: 12,
                                   ),
                                   child: TrainingPlanBloc(
                                     showDeleteing: showDeleting,
-                                    onDeleted: () {
-                                      // print("plan on deleted: $plan");
-                                      deletePlansWeekDialog(word, plan);
-                                    },
                                     title: day,
                                     content: DynamicTabNav(
                                       backgroundColor: ColorsPallete.blue,
                                       showPractice:
-                                          plan.practiceList.isNotEmpty,
+                                          weekPlan.practiceList.isNotEmpty,
                                       showParcours:
-                                          plan.parcoursList.isNotEmpty,
-                                      showPhysic: plan.physicList.isNotEmpty,
-                                      showOthers: plan.othersList.isNotEmpty,
-                                      tabBarViewContent: tabContentList(plan),
+                                          weekPlan.parcoursList.isNotEmpty,
+                                      showPhysic:
+                                          weekPlan.physicList.isNotEmpty,
+                                      showOthers:
+                                          weekPlan.othersList.isNotEmpty,
+                                      tabBarViewContent:
+                                          tabContentList(word, weekPlan),
                                     ),
                                   ),
                                 );
@@ -238,28 +257,41 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
     DialogUtils.showMessageDialog(
       context,
-      text: word.deletePlansConfirmation,
+      text: word.deletePlansConfirmation + plan.navigation.toString(),
       dialogType: DialogType.info,
       primaryButtonText: word.thisEvent,
-      tertiaryButtonText: word.thisEventSeries,
+      tertiaryButtonText: !plan.isWeekly! ? "" : word.thisEventSeries,
       addCancelButton: true,
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
+      autoCloseOnSencondButtonClicked: true,
       primaryButtonAction: (ctx) async {
         await Provider.of<PlanProvider>(context, listen: false)
             .deletePlans(plans: [plan], isWeekly: false);
-
-        if (widget.onDeletePlans != null) {
-          widget.onDeletePlans!();
-        }
+        await Provider.of<PlanProvider>(context, listen: false)
+            .getPlans(
+          startDate: widget.start,
+          endDate: widget.end,
+        )
+            .then((onValue) {
+          setState(() {
+            showDeleting = false;
+          });
+        });
       },
-      tertiaryButtonAction: () async {
+      tertiaryButtonAction: (ctx) async {
         await Provider.of<PlanProvider>(context, listen: false)
             .deletePlans(plans: [plan], isWeekly: true);
-
-        if (widget.onDeletePlans != null) {
-          widget.onDeletePlans!();
-        }
+        Provider.of<PlanProvider>(context, listen: false)
+            .getPlans(
+          startDate: widget.start,
+          endDate: widget.end,
+        )
+            .then((onValue) {
+          setState(() {
+            showDeleting = false;
+          });
+        });
       },
     );
   }
@@ -275,16 +307,26 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
       primaryButtonAction: (ctx) async {
-        await Provider.of<PlanProvider>(context, listen: false)
-            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false);
+        Provider.of<PlanProvider>(context, listen: false)
+            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false)
+            .then((onValue) {
+          setState(() {
+            showDeleting = false;
+          });
+        });
 
         if (widget.onDeletePlans != null) {
           widget.onDeletePlans!();
         }
       },
-      tertiaryButtonAction: () async {
-        await Provider.of<PlanProvider>(context, listen: false)
-            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true);
+      tertiaryButtonAction: (ctx) async {
+        Provider.of<PlanProvider>(context, listen: false)
+            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true)
+            .then((onValue) {
+          setState(() {
+            showDeleting = false;
+          });
+        });
 
         if (widget.onDeletePlans != null) {
           widget.onDeletePlans!();

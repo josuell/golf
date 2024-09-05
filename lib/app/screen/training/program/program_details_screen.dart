@@ -111,7 +111,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
             primaryButtonAction: (ctx) {
               fetchDetails(refetch: true);
             },
-            secondaryButtonAction: () {
+            secondaryButtonAction: (ctx) {
               if (programProvider.subProgramDetails == null) {
                 Navigator.of(context).pop();
               }
@@ -196,7 +196,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         Positioned(
                                           top: 50,
                                           child: SizedBox(
-                                            
                                             width: MediaQuery.of(context)
                                                 .size
                                                 .width,
@@ -228,8 +227,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 ],
                               ),
                               Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 16,vertical: 16),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 16, vertical: 16),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -239,12 +238,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           child: Text(
                                             "${word.welcome2} ${widget.subProgramTitle}",
                                             overflow: TextOverflow.clip,
-                                            style:
-                                                textTheme.titleSmall!.copyWith(
-                                              fontSize: 24,
-                                              overflow: TextOverflow.clip,
-                                              height: 1.3
-                                            ),
+                                            style: textTheme.titleSmall!
+                                                .copyWith(
+                                                    fontSize: 24,
+                                                    overflow: TextOverflow.clip,
+                                                    height: 1.3),
                                           ),
                                         ),
                                         const SizedBox(
@@ -544,8 +542,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                                   .start,
                                                           children: [
                                                             NetworkCircleAvatar(
-                                                              borderColor: Colors
-                                                                  .white  ,
+                                                              borderColor:
+                                                                  Colors.white,
                                                               imageUrl: coach
                                                                   .imageUrl,
                                                             ),

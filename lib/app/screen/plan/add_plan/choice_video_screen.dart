@@ -21,7 +21,8 @@ class ChoiceVideoScreen extends StatefulWidget {
 }
 
 class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
-  bool isSubTheme = false;
+  bool hasSubTheme = true;
+  bool hasUnderSubTheme = true;
   int pageIndex = 1;
 
   String subThemeUuid = "";
@@ -44,6 +45,12 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
               onPressed: () {
                 if (pageIndex > 1) {
                   setState(() {
+                    if (!hasSubTheme) {
+                      pageIndex--;
+                    }
+                    if (!hasUnderSubTheme) {
+                      pageIndex--;
+                    }
                     pageIndex--;
                   });
                 } else {
@@ -65,10 +72,20 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
       case 1:
         return VideoCategoryPlanScreen(
           importUuid: widget.videoCategoriesUuid,
-          onTap: (stepUuid, stepCategory) {
+          onTap: (stepUuid, stepCategory, videoCategory) {
             setState(() {
               subThemeUuid = stepUuid;
               subThemeCategory = stepCategory;
+              if (!videoCategory.hasSubTheme!) {
+                hasSubTheme = false;
+                pageIndex++;
+              }
+              if (!videoCategory.hasUnderSubTheme!) {
+                hasUnderSubTheme = false;
+                underSubThemeUuid = videoCategory.uuid;
+                underSubThemeCategory = videoCategory.category;
+                pageIndex++;
+              }
               pageIndex++;
             });
           },
@@ -98,8 +115,11 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
           },
         );
       case 4:
-        return StepPlanVideos(
+        return StepPlanVideosScreen(
           videoData: videoData,
+          stepuuid: underSubThemeUuid,
+          stepCategory: underSubThemeCategory,
+          hasUnderSubTheme: hasUnderSubTheme,
           onTap: (video) {
             widget.onCallback(video);
           },

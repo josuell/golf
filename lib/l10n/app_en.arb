@@ -1064,12 +1064,12 @@
     "@nextExercice":{
         "description":"Exercice suivant"
     },
-    "finishTraining":"Terminer l'entrainement",
+    "finishTraining":"J’ai terminé mon entraînement",
     "@finishTraining":{
-        "description":"Terminer l'entrainement"
+        "description":"J’ai terminé mon entraînement"
     },
     "dayAndHour":"Jour et heure",
-    "@dayAndHour":{
+ "@dayAndHour":{
         "description":"Jour et Heure"
     },
     "putting":"Putting",

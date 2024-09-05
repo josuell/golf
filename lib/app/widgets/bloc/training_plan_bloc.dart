@@ -35,7 +35,7 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
         heading: Row(
           children: [
             Visibility(
-              visible: widget.showDeleteing!,
+              visible: false,
               child: IconButton(
                 onPressed: () {
                   if (widget.onDeleted != null) {

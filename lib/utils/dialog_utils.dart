@@ -41,8 +41,8 @@ class DialogUtils {
     final String? secondaryButtonText = "",
     final String? tertiaryButtonText = "",
     final void Function(BuildContext context)? primaryButtonAction,
-    final void Function()? secondaryButtonAction,
-    final void Function()? tertiaryButtonAction,
+    final void Function(BuildContext context)? secondaryButtonAction,
+    final void Function(BuildContext context)? tertiaryButtonAction,
     final bool? primaryButtonIsVisible = true,
     final bool? addCancelButton = false,
     final bool? autoCloseOnPrimaryButtonClicked = true,
@@ -99,7 +99,7 @@ class DialogUtils {
                       child: CustomTextButton(
                         text: primaryButtonText ?? "OK",
                         backgroundColor:
-                            primaryButtonColor ?? dialogColor(dialogType!),
+                            primaryButtonColor ?? dialogColor(dialogType),
                         onPressed: () {
                           if (primaryButtonAction != null) {
                             primaryButtonAction(ctx);
@@ -120,7 +120,7 @@ class DialogUtils {
                         backgroundColor: tertiaryButtonColor,
                         onPressed: () {
                           if (tertiaryButtonAction != null) {
-                            tertiaryButtonAction();
+                            tertiaryButtonAction(ctx);
                           }
                           if (autoCloseOnTertiaryButtonClicked!) {
                             Navigator.of(ctx).pop();
@@ -142,7 +142,7 @@ class DialogUtils {
                       backgroundColor: secondaryButtonColor,
                       onPressed: () {
                         if (secondaryButtonAction != null) {
-                          secondaryButtonAction();
+                          secondaryButtonAction(ctx);
                         }
                         if (autoCloseOnSencondButtonClicked!) {
                           Navigator.of(ctx).pop();

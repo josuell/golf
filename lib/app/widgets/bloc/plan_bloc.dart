@@ -26,8 +26,8 @@ class PlanBloc extends StatelessWidget {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     DateTime now = DateTime.now();
-    int differenceInDay = DateTime(details.trainingHourly!.year,
-            details.trainingHourly!.month, details.trainingHourly!.day)
+    int differenceInDay = DateTime(details.trainingDateTime!.year,
+            details.trainingDateTime!.month, details.trainingDateTime!.day)
         .difference(DateTime(now.year, now.month, now.day))
         .inDays;
     return Container(
@@ -40,6 +40,21 @@ class PlanBloc extends StatelessWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
+          Visibility(
+            visible: showOnDeleting!,
+            child: IconButton(
+              onPressed: () {
+                if (onDeleted != null) {
+                  onDeleted!();
+                }
+              },
+              iconSize: 30,
+              icon: const Icon(
+                FontAwesomeIcons.circleMinus,
+                color: ColorsPallete.red70,
+              ),
+            ),
+          ),
           Expanded(
             child: LayoutBuilder(
               builder: (context, constraints) {
@@ -71,7 +86,7 @@ class PlanBloc extends StatelessWidget {
                     crossAxisAlignment: CrossAxisAlignment.start,
                     children: [
                       Text(
-                        "${word.schedule} : ${DateFormat("HH'h'mm").format(details.trainingHourly!)}",
+                        "${word.schedule} : ${DateFormat("HH'h'mm").format(details.trainingDateTime!)}",
                         maxLines: 1,
                         overflow: TextOverflow.ellipsis,
                         style: textTheme.titleSmall!.copyWith(

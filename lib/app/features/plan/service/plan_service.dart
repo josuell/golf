@@ -206,16 +206,16 @@ class PlanService {
       {required String uuid, required bool isSuccessFul}) async {
     await _api
         .dio()
-        .then(
-          (value) => value.post(
-            PlanEndpoint.isSuccessFul,
-            data: {
-              "uuid": uuid,
-              "isSuccessful": isSuccessFul,
-            },
-          ),
-        )
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+        .then((value) => value.post(
+              PlanEndpoint.isSuccessFul,
+              data: {
+                "uuid": uuid,
+                "isSuccessful": isSuccessFul,
+              },
+            ))
+        .timeout(
+          const Duration(seconds: ConstantValue.timeoutDuration),
+        );
   }
 
   Future<void> updateProgress(
@@ -254,7 +254,7 @@ class PlanService {
             ),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return PercentPlanModel.fromJson(response.data!["data"]);
+      return PercentPlanModel.fromJson(response.data!);
     } catch (e) {
       throw Exception(e);
     }

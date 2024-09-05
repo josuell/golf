@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/percent/percent_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
 import 'package:inside_golf_mobile/app/widgets/chart/y_axis_progress_chart.dart';
@@ -64,6 +65,75 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
       weekEnd: widget.endWeek,
       gameSector: gameSector,
     );
+  }
+
+  List<double?> percentDay() {
+    PlanProvider planProvider =
+        Provider.of<PlanProvider>(context, listen: false);
+    List<double?> percent = [];
+
+    for (var index = 0; index < 7; index++) {
+      double? percentValue;
+      if (planProvider.percentPlan.daily != null &&
+          planProvider.percentPlan.daily!.isNotEmpty) {
+        for (var element in planProvider.percentPlan.daily!) {
+          if (index == (element.dayIndex! - 1)) {
+            percentValue = (element.data!.totalProgressPercentage! / 100);
+            break;
+          } else {
+            percentValue = null;
+          }
+        }
+      }
+      percent.add(percentValue);
+    }
+    return percent;
+  }
+
+  List<double?> percentWeek() {
+    PlanProvider planProvider =
+        Provider.of<PlanProvider>(context, listen: false);
+    List<double?> percent = [];
+
+    for (var index = 0; index < 4; index++) {
+      double? percentValue;
+      if (planProvider.percentPlan.weekly != null &&
+          planProvider.percentPlan.weekly!.isNotEmpty) {
+        for (var element in planProvider.percentPlan.weekly!) {
+          if (index == (element.weekIndex! - 1)) {
+            percentValue = (element.data!.totalProgressPercentage! / 100);
+            break;
+          } else {
+            percentValue = null;
+          }
+        }
+      }
+      percent.add(percentValue);
+    }
+    return percent;
+  }
+
+  List<double?> percentMonth() {
+    PlanProvider planProvider =
+        Provider.of<PlanProvider>(context, listen: false);
+    List<double?> percent = [];
+
+    for (var index = 0; index < 12; index++) {
+      double? percentValue;
+      if (planProvider.percentPlan.month != null &&
+          planProvider.percentPlan.month!.isNotEmpty) {
+        for (var element in planProvider.percentPlan.month!) {
+          if (index == (element.monthIndex! - 1)) {
+            percentValue = (element.data!.totalProgressPercentage! / 100);
+            break;
+          } else {
+            percentValue = null;
+          }
+        }
+      }
+      percent.add(percentValue);
+    }
+    return percent;
   }
 
   String gameSectorName(GameSector gameSector, AppLocalizations word) {
@@ -154,31 +224,14 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                               children: [
                                 YAxisProgressChart(
                                   yAxisValue: days,
-                                  progressValue: List.generate(
-                                    days.length,
-                                    (index) {
-                                      double? percentValue;
-                                      if (planProvider.percentPlan.daily !=
-                                              null &&
-                                          planProvider
-                                              .percentPlan.daily!.isNotEmpty) {
-                                        for (var element in planProvider
-                                            .percentPlan.daily!) {
-                                          if (index ==
-                                              (element.dayIndex! - 1)) {
-                                            percentValue = (element.data!
-                                                    .totalProgressPercentage! /
-                                                100);
-                                          } else {
-                                            percentValue = null;
-                                          }
-                                        }
-                                      }
-                                      return percentValue;
-                                    },
-                                  ),
+                                  progressValue: percentDay(),
                                 ),
-                                totalStatisticsValue(word, textTheme),
+                                totalStatisticsValue(
+                                  word,
+                                  textTheme,
+                                  planProvider.percentPlan.totalDay ??
+                                      TotalPercentPlanModel(),
+                                ),
                               ],
                             ),
                           ),
@@ -190,31 +243,14 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                               children: [
                                 YAxisProgressChart(
                                   yAxisValue: const ["S1", "S2", "S3", "S4"],
-                                  progressValue: List.generate(
-                                    4,
-                                    (index) {
-                                      double? percentValue;
-                                      if (planProvider.percentPlan.weekly !=
-                                              null &&
-                                          planProvider
-                                              .percentPlan.weekly!.isNotEmpty) {
-                                        for (var element in planProvider
-                                            .percentPlan.weekly!) {
-                                          if (index ==
-                                              (element.weekIndex! - 1)) {
-                                            percentValue = (element.data!
-                                                    .totalProgressPercentage! /
-                                                100);
-                                          } else {
-                                            percentValue = null;
-                                          }
-                                        }
-                                      }
-                                      return percentValue;
-                                    },
-                                  ),
+                                  progressValue: percentWeek(),
                                 ),
-                                totalStatisticsValue(word, textTheme),
+                                totalStatisticsValue(
+                                  word,
+                                  textTheme,
+                                  planProvider.percentPlan.totalDay ??
+                                      TotalPercentPlanModel(),
+                                ),
                               ],
                             ),
                           ),
@@ -226,31 +262,14 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                               children: [
                                 YAxisProgressChart(
                                   yAxisValue: months,
-                                  progressValue: List.generate(
-                                    months.length,
-                                    (index) {
-                                      double? percentValue;
-                                      if (planProvider.percentPlan.month !=
-                                              null &&
-                                          planProvider
-                                              .percentPlan.month!.isNotEmpty) {
-                                        for (var element in planProvider
-                                            .percentPlan.month!) {
-                                          if (index ==
-                                              (element.monthIndex! - 1)) {
-                                            percentValue = (element.data!
-                                                    .totalProgressPercentage! /
-                                                100);
-                                          } else {
-                                            percentValue = null;
-                                          }
-                                        }
-                                      }
-                                      return percentValue;
-                                    },
-                                  ),
+                                  progressValue: percentMonth(),
                                 ),
-                                totalStatisticsValue(word, textTheme),
+                                totalStatisticsValue(
+                                  word,
+                                  textTheme,
+                                  planProvider.percentPlan.totalDay ??
+                                      TotalPercentPlanModel(),
+                                ),
                               ],
                             ),
                           ),
@@ -267,14 +286,18 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
     );
   }
 
-  Widget totalStatisticsValue(AppLocalizations word, TextTheme textTheme) {
+  Widget totalStatisticsValue(
+    AppLocalizations word,
+    TextTheme textTheme,
+    TotalPercentPlanModel? total,
+  ) {
     return Padding(
       padding: const EdgeInsets.only(left: 16, right: 16, top: 16, bottom: 25),
       child: Row(
         children: [
           Expanded(
             child: CustomCircularProgress(
-              labelValue: "120",
+              labelValue: total!.totalDuration!.toString(),
               labelIndicator: "min",
               labelValueStyle: textTheme.titleMedium!.copyWith(
                 color: ColorsPallete.orange60,
@@ -297,7 +320,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
           ),
           Expanded(
             child: CustomCircularProgress(
-              labelValue: "31",
+              labelValue: total.dailyAverage.toString(),
               labelIndicator: "min",
               radius: 50,
               lineWidth: 10,
@@ -322,7 +345,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
               child: Column(
             children: [
               Text(
-                "22%",
+                "${total.percent}%",
                 style: textTheme.titleMedium!.copyWith(
                   color: ColorsPallete.orange60,
                   fontWeight: FontWeight.bold,

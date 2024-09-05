@@ -149,7 +149,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              dateFormat.format(plan.trainingHourly!),
+                              dateFormat.format(plan.trainingDateTime!),
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
@@ -162,15 +162,18 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               showDeleteing: showDeleting,
                               title:
                                   "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
-                              onDeleted: () {
-                                deletePlanDialog(word, plan);
-                              },
                               content: PlanBloc(
                                 showOnDeleting: showDeleting,
                                 details: plan,
+                                onDeleted: () {
+                                  deletePlanDialog(word, plan);
+                                },
                                 onPlanPlayed: () {
                                   planProvider.selectTrainingToDo(
-                                      fromDay: true, planToPlay: plan);
+                                    fromDay: true,
+                                    planToPlay: plan,
+                                    planIndex: index,
+                                  );
                                   pushScreenWithNavBar(
                                     context,
                                     const PlanDetailsScreen(),
@@ -218,12 +221,20 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
       primaryButtonAction: (ctx) async {
-        await Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: false);
+        Provider.of<PlanProvider>(context, listen: false)
+            .deletePlans(plans: [plan], isWeekly: false).then((onValue) {
+          setState(() {
+            showDeleting = false;
+          });
+        });
       },
-      tertiaryButtonAction: () async {
-        await Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: true);
+      tertiaryButtonAction: (ctx) async {
+        Provider.of<PlanProvider>(context, listen: false)
+            .deletePlans(plans: [plan], isWeekly: true).then((onValue) {
+          setState(() {
+            showDeleting = false;
+          });
+        });
       },
     );
   }

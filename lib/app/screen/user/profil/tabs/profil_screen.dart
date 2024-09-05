@@ -178,7 +178,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                       profilProvider: profilProvider,
                                       word: word,
                                       context: context),
-                                  secondaryButtonAction: () => editImage(
+                                  secondaryButtonAction: (ctx) => editImage(
                                     source: ImageSource.camera,
                                     profilProvider: profilProvider,
                                     word: word,
@@ -382,7 +382,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                 primaryButtonText: word.no,
                                 secondaryButtonText: word.yes,
                                 autoCloseOnSencondButtonClicked: true,
-                                secondaryButtonAction: () async {
+                                secondaryButtonAction: (ctx) async {
                                   profilProvider.onLoading(true);
                                   final authProvider =
                                       Provider.of<AuthProvider>(context,

@@ -11,7 +11,11 @@ import 'package:inside_golf_mobile/utils/common.dart';
 
 class VideoCategoryPlanScreen extends StatefulWidget {
   final String importUuid;
-  final void Function(String stepUuid, String stepCategory) onTap;
+  final void Function(
+    String stepUuid,
+    String stepCategory,
+    VideoCategoryModel videoCategoryModel,
+  ) onTap;
 
   const VideoCategoryPlanScreen({
     super.key,
@@ -117,6 +121,7 @@ class _VideoCategoryPlanScreenState extends State<VideoCategoryPlanScreen> {
                         widget.onTap(
                           videoCategoriesSearchList[index].uuid,
                           videoCategoriesSearchList[index].category,
+                          videoCategoriesSearchList[index],
                         );
                       },
                       child: Row(

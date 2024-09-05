@@ -12,9 +12,11 @@ class PlanDetailsModel {
   String? videoTitle;
   String? videoThumbnail;
   int? videoDuration;
-  DateTime? trainingHourly;
+  DateTime? trainingDateTime;
   String? videoUrl;
   int? duration;
+  String? drill;
+  String? objectif;
   bool? isWeekly;
   String? navigation;
   TrainingType? trainingType;
@@ -31,8 +33,10 @@ class PlanDetailsModel {
     this.videoTitle,
     this.videoThumbnail,
     this.videoDuration,
-    this.trainingHourly,
+    this.trainingDateTime,
     this.duration,
+    this.drill,
+    this.objectif,
     this.videoUrl,
     this.isWeekly = false,
     this.navigation,
@@ -40,8 +44,8 @@ class PlanDetailsModel {
   });
 
   PlanDetailsModel.fromJson(Map<String, dynamic> json) {
-    id = json["trainingId"];
-    uuid = json["trainingUuid"];
+    id = json["id"];
+    uuid = json["uuid"];
     durationString = json["trainingDuration"];
     sectorUuid = json["sectorUuid"];
     themeUuid = json["themeUuid"];
@@ -51,9 +55,11 @@ class PlanDetailsModel {
     videoTitle = json["videoTitle"];
     videoThumbnail = json["videoThumbnail"];
     videoDuration = json["videoDuration"];
-    trainingHourly = DateTime.tryParse(json["trainingHourly"]);
+    trainingDateTime = DateTime.tryParse(json["trainingHourly"]);
     videoUrl = json["videoUrl"];
     duration = json["trainingDurationSecond"];
+    drill = json["drill"] ?? "";
+    objectif = json["objectif"] ?? "";
     isWeekly = json["isWeekly"];
     navigation = json["navigation"];
     trainingType = navigationType(json["navigationId"]);

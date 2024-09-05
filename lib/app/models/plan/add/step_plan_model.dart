@@ -1,5 +1,5 @@
 class StepPlanModel {
-  int id;
+  int? id;
   String uuid;
   String title;
   String thumbnail;
@@ -7,7 +7,7 @@ class StepPlanModel {
   List<String> informations;
   List<UnderSubThemeModel> underSubTheme;
 
-   StepPlanModel({
+  StepPlanModel({
     required this.id,
     required this.uuid,
     required this.title,
@@ -19,7 +19,7 @@ class StepPlanModel {
 
   factory StepPlanModel.fromJson(Map<String, dynamic> json) {
     return StepPlanModel(
-      id: json['id'],
+      id: json['id'] ?? 0,
       uuid: json['uuid'],
       title: json['title'],
       thumbnail: json['thumbnail'],
@@ -31,25 +31,13 @@ class StepPlanModel {
     );
   }
 
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'uuid': uuid,
-      'title': title,
-      'thumbnail': thumbnail,
-      'category': category,
-      'informations': informations,
-      'underSubTheme': underSubTheme.map((e) => e.toJson()).toList(),
-    };
-  }
-
   int get totalVideoDuration {
     return underSubTheme.fold(0, (sum, item) => sum + item.videoDuration);
   }
 }
 
 class UnderSubThemeModel {
-  int id;
+  int? id;
   String uuid;
   String title;
   int? videoId;
@@ -73,7 +61,7 @@ class UnderSubThemeModel {
 
   factory UnderSubThemeModel.fromJson(Map<String, dynamic> json) {
     return UnderSubThemeModel(
-      id: json['id'],
+      id: json['id'] ?? 0,
       uuid: json['uuid'],
       title: json['title'],
       videoId: json['videoId'],
