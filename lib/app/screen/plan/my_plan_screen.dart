@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
@@ -20,11 +21,13 @@ import 'package:provider/provider.dart';
 class MyPlanScreen extends StatefulWidget {
   final DateTime start;
   final DateTime end;
+  final bool? isFromDetails;
   final void Function()? onDeletePlans;
   const MyPlanScreen({
     super.key,
     required this.start,
     required this.end,
+    this.isFromDetails = false,
     this.onDeletePlans,
   });
 
@@ -35,6 +38,7 @@ class MyPlanScreen extends StatefulWidget {
 class _MyPlanScreenState extends State<MyPlanScreen> {
   bool showDeleting = false;
   Set<PlanDayWeekModel> plansToDelete = {};
+  int _selectedTab = 0;
 
   @override
   void initState() {
@@ -48,9 +52,9 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
   }
 
   List<Widget> tabContentList(AppLocalizations word, PlanDayWeekModel plan) {
-    List<Widget> list = [];
+    List<Widget> listWidget = [];
     if (plan.practiceList.isNotEmpty) {
-      list.add(TrainingTabViewContent(
+      listWidget.add(TrainingTabViewContent(
         list: plan.practiceList,
         showDeleting: showDeleting,
         start: widget.start,
@@ -61,7 +65,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       ));
     }
     if (plan.parcoursList.isNotEmpty) {
-      list.add(TrainingTabViewContent(
+      listWidget.add(TrainingTabViewContent(
         list: plan.parcoursList,
         showDeleting: showDeleting,
         start: widget.start,
@@ -72,7 +76,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       ));
     }
     if (plan.physicList.isNotEmpty) {
-      list.add(TrainingTabViewContent(
+      listWidget.add(TrainingTabViewContent(
         list: plan.physicList,
         showDeleting: showDeleting,
         start: widget.start,
@@ -83,7 +87,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       ));
     }
     if (plan.othersList.isNotEmpty) {
-      list.add(TrainingTabViewContent(
+      listWidget.add(TrainingTabViewContent(
         list: plan.othersList,
         showDeleting: showDeleting,
         start: widget.start,
@@ -93,7 +97,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
         },
       ));
     }
-    return list;
+    return listWidget;
   }
 
   @override
@@ -123,7 +127,18 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  CustomAppBar(title: word.myTrainingPlan),
+                  CustomAppBar(
+                    title: word.myTrainingPlan,
+                    autoPop: false,
+                    onPressed: () {
+                      pushReplacementWithNavBar(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => const PlanHomeScreen(),
+                        ),
+                      );
+                    },
+                  ),
                   const SizedBox(
                     height: 17,
                   ),
@@ -211,34 +226,45 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                             height: 12,
                           ),
                           Expanded(
-                            child: ListView.builder(
-                              itemCount: planProvider.plans.length,
-                              itemBuilder: (context, index) {
-                                final weekPlan = planProvider.plans[index];
-                                final day = days[weekPlan.date.weekday - 1];
-                                return Container(
-                                  margin: const EdgeInsets.symmetric(
-                                    vertical: 12,
-                                  ),
-                                  child: TrainingPlanBloc(
-                                    showDeleteing: showDeleting,
-                                    title: day,
-                                    content: DynamicTabNav(
-                                      backgroundColor: ColorsPallete.blue,
-                                      showPractice:
-                                          weekPlan.practiceList.isNotEmpty,
-                                      showParcours:
-                                          weekPlan.parcoursList.isNotEmpty,
-                                      showPhysic:
-                                          weekPlan.physicList.isNotEmpty,
-                                      showOthers:
-                                          weekPlan.othersList.isNotEmpty,
-                                      tabBarViewContent:
-                                          tabContentList(word, weekPlan),
+                            child: SingleChildScrollView(
+                              child: ListView.builder(
+                                itemCount: planProvider.planDayWeekList.length,
+                                shrinkWrap: true,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemBuilder: (context, index) {
+                                  final weekPlan =
+                                      planProvider.planDayWeekList[index];
+                                  final day = days[weekPlan.date.weekday - 1];
+                                  return Container(
+                                    margin: const EdgeInsets.symmetric(
+                                      vertical: 12,
                                     ),
-                                  ),
-                                );
-                              },
+                                    child: TrainingPlanBloc(
+                                      showDeleteing: showDeleting,
+                                      title: day,
+                                      content: DynamicTabNav(
+                                        backgroundColor: ColorsPallete.blue,
+                                        showPractice:
+                                            weekPlan.practiceList.isNotEmpty,
+                                        showParcours:
+                                            weekPlan.parcoursList.isNotEmpty,
+                                        showPhysic:
+                                            weekPlan.physicList.isNotEmpty,
+                                        showOthers:
+                                            weekPlan.othersList.isNotEmpty,
+                                        tabBarViewContent:
+                                            tabContentList(word, weekPlan),
+                                        tabSelected: _selectedTab,
+                                        onTap: (index) {
+                                          setState(() {
+                                            _selectedTab = index;
+                                          });
+                                        },
+                                      ),
+                                    ),
+                                  );
+                                },
+                              ),
                             ),
                           )
                         ],

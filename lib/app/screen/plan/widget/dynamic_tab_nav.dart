@@ -1,3 +1,4 @@
+import 'package:autoscale_tabbarview/autoscale_tabbarview.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -5,13 +6,15 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class DynamicTabNav extends StatefulWidget {
-  final List<Widget> tabBarViewContent;
+  final List<Widget?> tabBarViewContent;
   final Color? backgroundColor;
   final Color? selectedColor;
   final bool? showPractice;
   final bool? showParcours;
   final bool? showPhysic;
   final bool? showOthers;
+  final int? tabSelected;
+  final void Function(int index)? onTap;
 
   const DynamicTabNav({
     super.key,
@@ -22,6 +25,8 @@ class DynamicTabNav extends StatefulWidget {
     this.showParcours = true,
     this.showPhysic = true,
     this.showOthers = true,
+    this.tabSelected = 0,
+    this.onTap,
   });
 
   @override
@@ -77,9 +82,33 @@ class _DynamicTabNavState extends State<DynamicTabNav>
       ));
     }
     if (widget.showOthers!) {
-      tabs.add(tabWidget(
-        imageUrl: AppIconAssets.othersIcon,
-        title: word.others,
+      tabs.add(Tab(
+        height: 75,
+        child: Padding(
+          padding: const EdgeInsets.all(8.0),
+          child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: [
+              Image.asset(
+                height: 32,
+                AppIconAssets.others,
+                fit: BoxFit.cover,
+              ),
+              const SizedBox(
+                height: 4,
+              ),
+              Text(
+                word.others,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: Theme.of(context).textTheme.displaySmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      fontSize: 11,
+                    ),
+              ),
+            ],
+          ),
+        ),
       ));
     }
   }
@@ -104,6 +133,8 @@ class _DynamicTabNavState extends State<DynamicTabNav>
             ),
             Text(
               title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: Theme.of(context).textTheme.displaySmall?.copyWith(
                     fontWeight: FontWeight.w800,
                     fontSize: 11,
@@ -148,13 +179,19 @@ class _DynamicTabNavState extends State<DynamicTabNav>
             ),
             indicatorSize: TabBarIndicatorSize.tab,
             dividerColor: Colors.transparent,
+            onTap: widget.onTap,
             tabs: tabs,
           ),
         ),
         Container(
           color: widget.backgroundColor,
-          child: Column(
-            children: widget.tabBarViewContent,
+          width: double.maxFinite,
+          child: AutoScaleTabBarView(
+            controller: tabController,
+            physics: const NeverScrollableScrollPhysics(),
+            children: List.generate(widget.tabBarViewContent.length, (index) {
+              return widget.tabBarViewContent[index]!;
+            }),
           ),
         ),
       ],

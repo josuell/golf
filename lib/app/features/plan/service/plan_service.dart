@@ -3,11 +3,11 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/training_data_type_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/percent/percent_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_day_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/video_category_model.dart';
@@ -41,14 +41,13 @@ class PlanService {
     }
   }
 
-  Future<List<SectorPlanModel>> getSectorThemePlan() async {
+  Future<TrainingDataTypeModel> getSectorThemePlan() async {
     try {
       Response response = await _api
           .dio()
           .then((value) => value.get(PlanEndpoint.sectornThemePlan))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      var jsonData = response.data as List;
-      return jsonData.map((json) => SectorPlanModel.fromJson(json)).toList();
+      return TrainingDataTypeModel.fromJson(response.data);
     } catch (e) {
       throw Exception();
     }
@@ -101,6 +100,7 @@ class PlanService {
           planDays: plans,
         );
       }).toList();
+      result.sort((a, b) => a.date.compareTo(b.date));
       return result;
     } catch (e) {
       throw Exception();

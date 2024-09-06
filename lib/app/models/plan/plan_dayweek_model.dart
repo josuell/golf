@@ -1,3 +1,4 @@
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_day_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 
@@ -18,29 +19,29 @@ class PlanDayWeekModel {
 
   List<PlanDetailsModel> get practiceList {
     return planDays
-        .where((plan) => plan.navigation == "Practice")
         .expand<PlanDetailsModel>((p) => [...p.details!])
+        .where((plan) => plan.trainingType == TrainingType.practice)
         .toList();
   }
 
   List<PlanDetailsModel> get parcoursList {
     return planDays
-        .where((plan) => plan.navigation == "Parcours")
         .expand<PlanDetailsModel>((p) => [...p.details!])
+        .where((plan) => plan.trainingType == TrainingType.parcours)
         .toList();
   }
 
   List<PlanDetailsModel> get physicList {
     return planDays
-        .where((plan) => plan.navigation == "Physique")
         .expand<PlanDetailsModel>((p) => [...p.details!])
+        .where((plan) => plan.trainingType == TrainingType.physics)
         .toList();
   }
 
   List<PlanDetailsModel> get othersList {
     return planDays
-        .where((plan) => plan.navigation == "Autres")
         .expand<PlanDetailsModel>((p) => [...p.details!])
+        .where((plan) => plan.trainingType == TrainingType.other)
         .toList();
   }
 }

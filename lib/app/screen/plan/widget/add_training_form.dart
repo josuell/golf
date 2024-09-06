@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
@@ -33,6 +34,8 @@ class AddTrainingForm extends StatefulWidget {
 
 class _AddTrainingFormState extends State<AddTrainingForm> {
   PlanCreatedModel? planModel;
+  List<SectorPlanModel> sectorPlanList = [];
+  List<SectorPlanModel> sectorPracticePlanList = [];
 
   DateTime? selectedDate;
   TimeOfDay? selectedTime;
@@ -49,6 +52,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
     } else {
       planModel = PlanCreatedModel(navigation: widget.navigationType);
     }
+    setSectorList();
     final provider = Provider.of<PlanProvider>(context, listen: false);
     planHoursData = provider.planHours;
   }
@@ -58,6 +62,65 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
       selectedDate = dateTime;
       planModel!.setDate = selectedDate!;
     });
+  }
+
+  void setSectorList() {
+    PlanProvider planProvider =
+        Provider.of<PlanProvider>(context, listen: false);
+    switch (widget.navigationType) {
+      case TrainingType.practice:
+        sectorPracticePlanList = planProvider.trainingDataPlan.practice!;
+        break;
+      case TrainingType.parcours:
+        sectorPlanList = planProvider.trainingDataPlan.parcours!;
+        themeList = planProvider.trainingDataPlan.parcours!.first.theme!;
+        planModel!.setSector = planProvider.trainingDataPlan.parcours!.first;
+        break;
+      case TrainingType.physics:
+        sectorPlanList = planProvider.trainingDataPlan.physics!;
+        themeList = planProvider.trainingDataPlan.physics!.first.theme!;
+        planModel!.setSector = planProvider.trainingDataPlan.physics!.first;
+        break;
+      case TrainingType.other:
+        sectorPlanList = planProvider.trainingDataPlan.other!;
+        themeList = planProvider.trainingDataPlan.other!.first.theme!;
+        planModel!.setSector = planProvider.trainingDataPlan.other!.first;
+        break;
+      default:
+        sectorPracticePlanList = planProvider.trainingDataPlan.practice!;
+    }
+  }
+
+  bool stateCondition() {
+    switch (widget.navigationType) {
+      case TrainingType.practice:
+        return (planModel!.date != null) &&
+            (planModel!.duration != null) &&
+            (planModel!.sectorPlanModel != null) &&
+            (planModel!.theme != null) &&
+            (planModel!.video != null);
+      case TrainingType.parcours:
+        return (planModel!.date != null) &&
+            (planModel!.duration != null) &&
+            (planModel!.theme != null) &&
+            (planModel!.video != null);
+      case TrainingType.physics:
+        return (planModel!.date != null) &&
+            (planModel!.duration != null) &&
+            (planModel!.theme != null) &&
+            (planModel!.video != null);
+      case TrainingType.other:
+        return (planModel!.date != null) &&
+            (planModel!.duration != null) &&
+            (planModel!.theme != null) &&
+            (planModel!.video != null);
+      default:
+        return (planModel!.date != null) &&
+            (planModel!.duration != null) &&
+            (planModel!.sectorPlanModel != null) &&
+            (planModel!.theme != null) &&
+            (planModel!.video != null);
+    }
   }
 
   @override
@@ -127,34 +190,33 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             },
           ),
           const SizedBox(height: 16),
-          Visibility(
-            visible: planProvider.sectorThemePlan.isNotEmpty,
-            child: LabelWithDropdown(
-              isExpanded: false,
-              dropdownList: planProvider.sectorThemePlan
-                  .map((sector) => sector.title!)
-                  .toList(),
-              labelText: word.sector,
-              autoSelectLastIndex: false,
-              selectedValue: planModel?.sectorPlanModel == null
-                  ? null
-                  : planModel!.sectorPlanModel!.title,
-              direction: Axis.vertical,
-              hintText: word.chooseSector,
-              onChange: (index, labelIndex) {
-                setState(() {
-                  themeList = [];
-                  planModel!.setTheme = null;
-                });
-                Future.delayed(const Duration(milliseconds: 100), () {
-                  setState(() {
-                    planModel!.setSector = planProvider.sectorThemePlan[index];
-                    themeList = planModel!.sectorPlanModel!.theme!;
-                  });
-                });
-              },
-            ),
-          ),
+          (widget.navigationType == TrainingType.practice)
+              ? LabelWithDropdown(
+                  isExpanded: false,
+                  dropdownList: sectorPracticePlanList
+                      .map((sector) => sector.sector!)
+                      .toList(),
+                  labelText: word.sector,
+                  autoSelectLastIndex: false,
+                  selectedValue: planModel?.sectorPlanModel == null
+                      ? null
+                      : planModel!.sectorPlanModel!.sector,
+                  direction: Axis.vertical,
+                  hintText: word.chooseSector,
+                  onChange: (index, labelIndex) {
+                    setState(() {
+                      themeList = [];
+                      planModel!.setTheme = null;
+                    });
+                    Future.delayed(const Duration(milliseconds: 100), () {
+                      setState(() {
+                        planModel!.setSector = sectorPracticePlanList[index];
+                        themeList = planModel!.sectorPlanModel!.theme!;
+                      });
+                    });
+                  },
+                )
+              : Container(),
           const SizedBox(height: 16),
           themeList.isNotEmpty
               ? LabelWithDropdown(
@@ -198,24 +260,12 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
           Column(
             children: [
               IgnorePointer(
-                ignoring: (planModel!.date == null) &&
-                    (planModel!.duration == null) &&
-                    (planModel!.sectorPlanModel == null) &&
-                    (planModel!.theme == null) &&
-                    (planModel!.video == null),
+                ignoring: !stateCondition(),
                 child: CustomButton(
-                  backgroundColor: (planModel!.date != null) &&
-                          (planModel!.duration != null) &&
-                          (planModel!.sectorPlanModel != null) &&
-                          (planModel!.theme != null) &&
-                          (planModel!.video != null)
+                  backgroundColor: stateCondition()
                       ? ColorsPallete.green60
                       : ColorsPallete.grey50,
-                  borderColor: (planModel!.date != null) &&
-                          (planModel!.duration != null) &&
-                          (planModel!.sectorPlanModel != null) &&
-                          (planModel!.theme != null) &&
-                          (planModel!.video != null)
+                  borderColor: stateCondition()
                       ? ColorsPallete.green60
                       : ColorsPallete.grey50,
                   text: Text(

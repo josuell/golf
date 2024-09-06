@@ -1004,9 +1004,13 @@
     "@successful":{
         "description":"Réussi"
     },
-    "notSuccessful":"Non Réussi",
-    "@notSuccessful":{
+    "failed":"Non Réussi",
+    "@failed":{
         "description":"Non Réussi"
+    },
+    "uncompleted":"Non Terminé",
+    "@uncompleted":{
+        "description":"Non Terminé"
     },
     "others":"Autres",
     "@others":{

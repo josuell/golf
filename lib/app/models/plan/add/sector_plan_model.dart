@@ -3,13 +3,13 @@ import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 class SectorPlanModel {
   late int? id;
   late String? uuid;
-  late String? title;
+  late String? sector;
   List<ThemePlanModel>? theme = [];
 
   SectorPlanModel({
     this.id = 0,
     this.uuid = "",
-    this.title = "",
+    this.sector = "",
     this.theme,
   });
 
@@ -26,7 +26,7 @@ class SectorPlanModel {
     return SectorPlanModel(
       id: json['id'],
       uuid: json['uuid'],
-      title: json['title'],
+      sector: json['sector'],
       theme: themeObjects,
     );
   }
@@ -35,7 +35,7 @@ class SectorPlanModel {
     return {
       'id': id,
       'uuid': uuid,
-      'title': title,
+      'sector': sector,
       'theme': theme!.map((themeModel) => themeModel.toJson()).toList(),
     };
   }

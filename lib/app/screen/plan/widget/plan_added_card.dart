@@ -144,11 +144,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                   children: [
                     Column(
                       children: [
-                        SvgPicture.asset(
-                          height: 30,
-                          widget.planCreatedModel.navigation.trainingIcon,
-                          fit: BoxFit.cover,
-                        ),
+                        widget.planCreatedModel.navigation.trainingIcon,
                         Text(
                           getNavigationString(),
                           style: textTheme.labelLarge!.copyWith(
@@ -209,14 +205,23 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                           const SizedBox(
                             height: 4,
                           ),
-                          Text(
-                            '${word.sector} : ${widget.planCreatedModel.sectorPlanModel!.title}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textStyle,
-                          ),
-                          const SizedBox(
-                            height: 4,
+                          Visibility(
+                            visible: widget
+                                    .planCreatedModel.sectorPlanModel!.sector !=
+                                null,
+                            child: Column(
+                              children: [
+                                Text(
+                                  '${word.sector} : ${widget.planCreatedModel.sectorPlanModel!.sector}',
+                                  maxLines: 1,
+                                  overflow: TextOverflow.ellipsis,
+                                  style: textStyle,
+                                ),
+                                const SizedBox(
+                                  height: 4,
+                                ),
+                              ],
+                            ),
                           ),
                           Text(
                             '${word.theme} : ${widget.planCreatedModel.theme!.title}',

@@ -17,8 +17,12 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class PlanHomeLayout extends StatefulWidget {
+  final DateTime start;
+  final DateTime end;
   const PlanHomeLayout({
     super.key,
+    required this.start,
+    required this.end,
   });
 
   @override
@@ -168,6 +172,21 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                 onDeleted: () {
                                   deletePlanDialog(word, plan);
                                 },
+                                onTap: (differenceDay) {
+                                  planProvider.selectTrainingToDo(
+                                    fromDay: true,
+                                    planToPlay: plan,
+                                    planIndex: index,
+                                  );
+                                  pushScreenWithNavBar(
+                                    context,
+                                    PlanDetailsScreen(
+                                      differenceDay: differenceDay,
+                                      start: widget.start,
+                                      end: widget.end,
+                                    ),
+                                  );
+                                },
                                 onPlanPlayed: () {
                                   planProvider.selectTrainingToDo(
                                     fromDay: true,
@@ -176,7 +195,11 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                   );
                                   pushScreenWithNavBar(
                                     context,
-                                    const PlanDetailsScreen(),
+                                    PlanDetailsScreen(
+                                      differenceDay: 0,
+                                      start: widget.start,
+                                      end: widget.end,
+                                    ),
                                   );
                                 },
                               ),
@@ -202,7 +225,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       case TrainingType.parcours:
         return word.course;
       case TrainingType.physics:
-        return word.practice;
+        return word.physical;
       case TrainingType.other:
         return word.others;
       default:

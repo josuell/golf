@@ -110,7 +110,12 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                         Positioned.fill(
                           child: Column(
                             children: [
-                              CustomAppBar(title: word.addTrainingPlural),
+                              CustomAppBar(
+                                title: word.addTrainingPlural,
+                                onPressed: () {
+                                  planProvider.clearPreCreatedPlanData();
+                                },
+                              ),
                               const SizedBox(
                                 height: 24,
                               ),
@@ -179,45 +184,86 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                   }
                                                 },
                                                 tabBarViewContent: [
-                                                  AddTrainingForm(
-                                                    navigationType:
-                                                        TrainingType.practice,
-                                                    onCallback: () {
-                                                      setState(() {
-                                                        showForm = false;
-                                                      });
-                                                    },
-                                                  ),
-                                                  Container(),
-                                                  Container(),
-                                                  Container(),
-                                                  // AddTrainingForm(
-                                                  //   navigationType:
-                                                  //       TrainingType.parcours,
-                                                  //   onCallback: () {
-                                                  //     setState(() {
-                                                  //       showForm = false;
-                                                  //     });
-                                                  //   },
-                                                  // ),
-                                                  // AddTrainingForm(
-                                                  //   navigationType:
-                                                  //       TrainingType.physics,
-                                                  //   onCallback: () {
-                                                  //     setState(() {
-                                                  //       showForm = false;
-                                                  //     });
-                                                  //   },
-                                                  // ),
-                                                  // AddTrainingForm(
-                                                  //   navigationType:
-                                                  //       TrainingType.other,
-                                                  //   onCallback: () {
-                                                  //     setState(() {
-                                                  //       showForm = false;
-                                                  //     });
-                                                  //   },
-                                                  // ),
+                                                  planProvider
+                                                          .trainingDataPlan
+                                                          .practice!
+                                                          .first
+                                                          .theme!
+                                                          .isNotEmpty
+                                                      ? AddTrainingForm(
+                                                          navigationType:
+                                                              TrainingType
+                                                                  .practice,
+                                                          onCallback: () {
+                                                            setState(() {
+                                                              showForm = false;
+                                                            });
+                                                          },
+                                                        )
+                                                      : Center(
+                                                          child:
+                                                              Text(word.noData),
+                                                        ),
+                                                  planProvider
+                                                          .trainingDataPlan
+                                                          .parcours!
+                                                          .first
+                                                          .theme!
+                                                          .isNotEmpty
+                                                      ? AddTrainingForm(
+                                                          navigationType:
+                                                              TrainingType
+                                                                  .parcours,
+                                                          onCallback: () {
+                                                            setState(() {
+                                                              showForm = false;
+                                                            });
+                                                          },
+                                                        )
+                                                      : Center(
+                                                          child:
+                                                              Text(word.noData),
+                                                        ),
+                                                  planProvider
+                                                          .trainingDataPlan
+                                                          .physics!
+                                                          .first
+                                                          .theme!
+                                                          .isNotEmpty
+                                                      ? AddTrainingForm(
+                                                          navigationType:
+                                                              TrainingType
+                                                                  .physics,
+                                                          onCallback: () {
+                                                            setState(() {
+                                                              showForm = false;
+                                                            });
+                                                          },
+                                                        )
+                                                      : Center(
+                                                          child:
+                                                              Text(word.noData),
+                                                        ),
+                                                  planProvider
+                                                          .trainingDataPlan
+                                                          .other!
+                                                          .first
+                                                          .theme!
+                                                          .isNotEmpty
+                                                      ? AddTrainingForm(
+                                                          navigationType:
+                                                              TrainingType
+                                                                  .other,
+                                                          onCallback: () {
+                                                            setState(() {
+                                                              showForm = false;
+                                                            });
+                                                          },
+                                                        )
+                                                      : Center(
+                                                          child:
+                                                              Text(word.noData),
+                                                        ),
                                                 ],
                                               ),
                                             ],

@@ -29,6 +29,9 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   @override
   void initState() {
     super.initState();
+    final (start, end) = weekCorners();
+    startWeek = start;
+    endWeek = end;
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _getTrainingOfTheDay();
     });
@@ -37,6 +40,18 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   _getTrainingOfTheDay() {
     Provider.of<PlanProvider>(context, listen: false)
         .getTrainingsOfTheDay(date: selectedDate);
+  }
+
+  (DateTime start, DateTime end) weekCorners() {
+    DateTime startWeek = selectedDate;
+    DateTime endWeek = selectedDate;
+    while (startWeek.weekday != 1) {
+      startWeek = startWeek.subtract(const Duration(days: 1));
+    }
+    while (endWeek.weekday != 7) {
+      endWeek = endWeek.add(const Duration(days: 1));
+    }
+    return (startWeek, endWeek);
   }
 
   @override
@@ -58,8 +73,11 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                       _getTrainingOfTheDay();
                     },
                   ),
-                  const Expanded(
-                    child: PlanHomeLayout(),
+                  Expanded(
+                    child: PlanHomeLayout(
+                      start: startWeek,
+                      end: endWeek,
+                    ),
                   ),
                 ],
               ),

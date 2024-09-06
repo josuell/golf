@@ -39,11 +39,13 @@ class PercentPlanModel {
 
 class TotalPercentPlanModel {
   final int? totalDuration;
+  final int? totalElapsed;
   final int? dailyAverage;
   final int? percent;
 
   TotalPercentPlanModel({
     this.totalDuration = 0,
+    this.totalElapsed = 0,
     this.dailyAverage = 0,
     this.percent = 0,
   });
@@ -51,7 +53,8 @@ class TotalPercentPlanModel {
   factory TotalPercentPlanModel.fromJson(Map<String, dynamic> json) {
     return TotalPercentPlanModel(
       totalDuration: json["totalDuration"] ?? 0,
-      dailyAverage: json["dailyAverage"] ?? 0,
+      totalElapsed: json["totalElapsed"] ?? 0,
+      dailyAverage: int.tryParse((json["dailyAverage"]).toString()) ?? 0,
       percent: json["percent"] ?? 0,
     );
   }

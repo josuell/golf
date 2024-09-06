@@ -44,6 +44,21 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
                   widget.onCallback!(plan);
                 }
               },
+              onTap: (differenceDay) {
+                planProvider.selectTrainingToDo(
+                  fromDay: false,
+                  planToPlay: plan,
+                  planIndex: index,
+                );
+                pushScreenWithNavBar(
+                  context,
+                  PlanDetailsScreen(
+                    differenceDay: differenceDay,
+                    start: widget.start,
+                    end: widget.end,
+                  ),
+                );
+              },
               onPlanPlayed: () {
                 planProvider.selectTrainingToDo(
                   fromDay: false,
@@ -52,7 +67,11 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
                 );
                 pushScreenWithNavBar(
                   context,
-                  const PlanDetailsScreen(),
+                  PlanDetailsScreen(
+                    differenceDay: 0,
+                    start: widget.start,
+                    end: widget.end,
+                  ),
                 );
               },
             ),

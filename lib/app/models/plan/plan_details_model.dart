@@ -17,6 +17,10 @@ class PlanDetailsModel {
   int? duration;
   String? drill;
   String? objectif;
+  TrainingSuccessfulStatus? successfulStatus;
+  bool? hasBegan;
+  bool? isCompleted;
+  int? trainingRemainingDuration;
   bool? isWeekly;
   String? navigation;
   TrainingType? trainingType;
@@ -38,6 +42,10 @@ class PlanDetailsModel {
     this.drill,
     this.objectif,
     this.videoUrl,
+    this.successfulStatus = TrainingSuccessfulStatus.uncompleted,
+    this.hasBegan = false,
+    this.isCompleted = false,
+    this.trainingRemainingDuration = 0,
     this.isWeekly = false,
     this.navigation,
     this.trainingType,
@@ -60,9 +68,30 @@ class PlanDetailsModel {
     duration = json["trainingDurationSecond"];
     drill = json["drill"] ?? "";
     objectif = json["objectif"] ?? "";
+    successfulStatus = trainingStatus(json["isSuccessful"]);
+    hasBegan = json["hasBegan"] ?? false;
+    isCompleted = json["isCompleted"] ?? false;
+    trainingRemainingDuration = json["trainingRemainingDuration"] ?? 0;
     isWeekly = json["isWeekly"];
     navigation = json["navigation"];
     trainingType = navigationType(json["navigationId"]);
+  }
+
+  set setSuccessfulStatus(TrainingSuccessfulStatus successfulStatus) {
+    this.successfulStatus = successfulStatus;
+  }
+
+  TrainingSuccessfulStatus trainingStatus(bool? status) {
+    switch (status) {
+      case true:
+        return TrainingSuccessfulStatus.success;
+      case false:
+        return TrainingSuccessfulStatus.failed;
+      case null:
+        return TrainingSuccessfulStatus.uncompleted;
+      default:
+        return TrainingSuccessfulStatus.uncompleted;
+    }
   }
 
   TrainingType navigationType(int navigationIndex) {

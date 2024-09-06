@@ -78,7 +78,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
           planProvider.percentPlan.daily!.isNotEmpty) {
         for (var element in planProvider.percentPlan.daily!) {
           if (index == (element.dayIndex! - 1)) {
-            percentValue = (element.data!.totalProgressPercentage! / 100);
+            percentValue = element.data!.totalProgressPercentage!;
             break;
           } else {
             percentValue = null;
@@ -101,7 +101,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
           planProvider.percentPlan.weekly!.isNotEmpty) {
         for (var element in planProvider.percentPlan.weekly!) {
           if (index == (element.weekIndex! - 1)) {
-            percentValue = (element.data!.totalProgressPercentage! / 100);
+            percentValue = element.data!.totalProgressPercentage!;
             break;
           } else {
             percentValue = null;
@@ -124,7 +124,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
           planProvider.percentPlan.month!.isNotEmpty) {
         for (var element in planProvider.percentPlan.month!) {
           if (index == (element.monthIndex! - 1)) {
-            percentValue = (element.data!.totalProgressPercentage! / 100);
+            percentValue = element.data!.totalProgressPercentage!;
             break;
           } else {
             percentValue = null;
@@ -297,7 +297,8 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
         children: [
           Expanded(
             child: CustomCircularProgress(
-              labelValue: total!.totalDuration!.toString(),
+              labelValue: total!.totalElapsed!.toString(),
+              percent: 1,
               labelIndicator: "min",
               labelValueStyle: textTheme.titleMedium!.copyWith(
                 color: ColorsPallete.orange60,
@@ -321,6 +322,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
           Expanded(
             child: CustomCircularProgress(
               labelValue: total.dailyAverage.toString(),
+              percent: 1,
               labelIndicator: "min",
               radius: 50,
               lineWidth: 10,

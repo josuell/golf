@@ -3,10 +3,10 @@ import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/training_data_type_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/percent/percent_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
@@ -17,13 +17,13 @@ class PlanProvider with ChangeNotifier {
   final PlanService _planService = PlanService();
   bool hasError = false;
   List<TrainingTimePlanModel> planHours = [];
-  List<SectorPlanModel> sectorThemePlan = [];
+  TrainingDataTypeModel trainingDataPlan = TrainingDataTypeModel();
   List<ThemePlanModel> themes = [];
   List<MenuImportListModel> menuImportList = [];
   List<VideoCategoryModel> videoCategoriesList = [];
   List<VideoCategoryModel> subthemeVideoCategoryList = [];
   List<StepPlanModel> stepPlanList = [];
-  List<PlanDayWeekModel> plans = [];
+  List<PlanDayWeekModel> planDayWeekList = [];
   List<PlanDetailsModel> trainingOfTheDay = [];
   List<PlanDetailsModel> trainingToDo = [];
   PlanDetailsModel? currentTraining;
@@ -110,11 +110,11 @@ class PlanProvider with ChangeNotifier {
       {required DateTime startDate, required DateTime endDate}) async {
     try {
       changeLoading(true);
-      final result = await _planService.getWeekPlans(
+      List<PlanDayWeekModel> result = await _planService.getWeekPlans(
         startDate: startDate,
         endDate: endDate,
       );
-      plans = result;
+      planDayWeekList = result;
     } catch (e) {
       hasError = true;
     } finally {
@@ -172,17 +172,12 @@ class PlanProvider with ChangeNotifier {
 
       await _planService.deleteTrainingPlans(plans: planList);
 
-      plans.remove(weekPlan);
+      planDayWeekList.remove(weekPlan);
     } catch (e) {
       hasError = true;
     } finally {
       changeLoading(false);
     }
-  }
-
-  void updateThemes(int sectorIndex) {
-    themes = sectorThemePlan[sectorIndex].theme!;
-    notifyListeners();
   }
 
   Future<void> getPlanHours() async {
@@ -199,7 +194,7 @@ class PlanProvider with ChangeNotifier {
   Future<void> getSectorThemeData() async {
     try {
       changeLoading(true);
-      sectorThemePlan = await _planService.getSectorThemePlan();
+      trainingDataPlan = await _planService.getSectorThemePlan();
     } catch (e) {
       hasError = true;
     } finally {
@@ -301,6 +296,11 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
+  void changeTrainingStatus(TrainingSuccessfulStatus status) {
+    currentTraining!.setSuccessfulStatus = status;
+    notifyListeners();
+  }
+
   Future<void> userProgress({
     required DateTime weekStart,
     required DateTime weekEnd,
@@ -328,25 +328,35 @@ class PlanProvider with ChangeNotifier {
     required int planIndex,
   }) {
     final DateTime now = DateTime.now();
-    if (fromDay) {
-      for (var i = planIndex; i < trainingOfTheDay.length; i++) {
-        trainingToDo.add(trainingOfTheDay[i]);
-      }
-    } else {
-      List tempTrainingTodo = plans
-          .where((plan) {
-            final date = plan.date;
-            return (date.year == now.year &&
-                date.month == now.month &&
-                date.day == now.day);
-          })
-          .expand((plan) => plan.allPlans)
-          .toList();
-      for (var i = planIndex; i < tempTrainingTodo.length; i++) {
-        trainingToDo.add(tempTrainingTodo[i]);
+    planIndex++;
+    if ((planIndex + 1) < trainingOfTheDay.length) {
+      if (fromDay) {
+        for (var i = planIndex; i < trainingOfTheDay.length; i++) {
+          if (trainingOfTheDay[i].successfulStatus! ==
+              TrainingSuccessfulStatus.uncompleted) {
+            trainingToDo.add(trainingOfTheDay[i]);
+          }
+        }
+      } else {
+        List tempTrainingTodo = planDayWeekList
+            .where((plan) {
+              final date = plan.date;
+              return (date.year == now.year &&
+                  date.month == now.month &&
+                  date.day == now.day);
+            })
+            .expand((plan) => plan.allPlans)
+            .toList();
+        for (var i = planIndex; i < tempTrainingTodo.length; i++) {
+          if (trainingOfTheDay[i].successfulStatus! ==
+              TrainingSuccessfulStatus.uncompleted) {
+            trainingToDo.add(trainingOfTheDay[i]);
+          }
+        }
       }
     }
-    currentTraining = trainingToDo.where((plan) => plan == planToPlay).first;
+
+    currentTraining = planToPlay;
   }
 
   void nextTraining() {

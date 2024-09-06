@@ -1,4 +1,8 @@
+import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 enum TrainingType { practice, parcours, physics, other }
 
@@ -18,18 +22,39 @@ extension TrainingTypeExtenstion on TrainingType {
     }
   }
 
-  String get trainingIcon {
+  Widget get trainingIcon {
     switch (this) {
       case TrainingType.practice:
-        return AppIconAssets.practiceIcon;
+        return SvgPicture.asset(
+          height: 30,
+          AppIconAssets.practiceIcon,
+          fit: BoxFit.cover,
+        );
       case TrainingType.parcours:
-        return AppIconAssets.parcourIcon;
+        return SvgPicture.asset(
+          height: 30,
+          AppIconAssets.parcourIcon,
+          fit: BoxFit.cover,
+        );
+
       case TrainingType.physics:
-        return AppIconAssets.physicIcon;
+        return SvgPicture.asset(
+          height: 30,
+          AppIconAssets.physicIcon,
+          fit: BoxFit.cover,
+        );
       case TrainingType.other:
-        return AppIconAssets.othersIcon;
+        return Image.asset(
+          height: 30,
+          AppIconAssets.others,
+          fit: BoxFit.contain,
+        );
       default:
-        return AppIconAssets.practiceIcon;
+        return SvgPicture.asset(
+          height: 30,
+          AppIconAssets.practiceIcon,
+          fit: BoxFit.cover,
+        );
     }
   }
 }
@@ -50,6 +75,36 @@ extension GameSectorExtenstion on GameSector {
         return 4;
       default:
         return 1;
+    }
+  }
+}
+
+enum TrainingSuccessfulStatus { success, failed, uncompleted }
+
+extension TrainingSuccessfulStatusExtension on TrainingSuccessfulStatus {
+  Color get statusColor {
+    switch (this) {
+      case TrainingSuccessfulStatus.success:
+        return ColorsPallete.green60;
+      case TrainingSuccessfulStatus.failed:
+        return ColorsPallete.red70;
+      case TrainingSuccessfulStatus.uncompleted:
+        return ColorsPallete.grey50;
+      default:
+        return ColorsPallete.grey50;
+    }
+  }
+
+  IconData get statusIcon {
+    switch (this) {
+      case TrainingSuccessfulStatus.success:
+        return FontAwesomeIcons.circleCheck;
+      case TrainingSuccessfulStatus.failed:
+        return FontAwesomeIcons.circleXmark;
+      case TrainingSuccessfulStatus.uncompleted:
+        return FontAwesomeIcons.circleInfo;
+      default:
+        return FontAwesomeIcons.circleInfo;
     }
   }
 }
