@@ -110,7 +110,7 @@ class CorrectionListTile extends StatelessWidget {
                 textStyle: textTheme.displaySmall!
                     .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 onPressed: () {},
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 0),
               ),
               IconTextButton(
                 height: 26,
