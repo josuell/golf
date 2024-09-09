@@ -262,7 +262,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                           RichText(
                             text: TextSpan(
                               text:
-                                  "${provider.currentTraining!.navigation}/${provider.currentTraining!.sector}/",
+                                  "${provider.currentTraining!.navigation}${provider.currentTraining!.sector!.isEmpty ? "/" : ""}/",
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),
