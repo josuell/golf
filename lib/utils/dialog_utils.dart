@@ -54,6 +54,7 @@ class DialogUtils {
     final DialogType? dialogType = DialogType.success,
     final Widget? customIcon,
   }) {
+    bool ignoring = false;
     showGeneralDialog(
       context: context,
       transitionDuration: const Duration(milliseconds: 700),
@@ -96,18 +97,22 @@ class DialogUtils {
                     visible: primaryButtonIsVisible!,
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width,
-                      child: CustomTextButton(
-                        text: primaryButtonText ?? "OK",
-                        backgroundColor:
-                            primaryButtonColor ?? dialogColor(dialogType),
-                        onPressed: () {
-                          if (primaryButtonAction != null) {
-                            primaryButtonAction(ctx);
-                          }
-                          if (autoCloseOnPrimaryButtonClicked!) {
-                            Navigator.of(ctx).pop();
-                          }
-                        },
+                      child: IgnorePointer(
+                        ignoring: ignoring,
+                        child: CustomTextButton(
+                          text: primaryButtonText ?? "OK",
+                          backgroundColor:
+                              primaryButtonColor ?? dialogColor(dialogType),
+                          onPressed: () {
+                            ignoring = true;
+                            if (primaryButtonAction != null) {
+                              primaryButtonAction(ctx);
+                            }
+                            if (autoCloseOnPrimaryButtonClicked!) {
+                              Navigator.of(ctx).pop();
+                            }
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -115,17 +120,21 @@ class DialogUtils {
                     visible: tertiaryButtonText!.isNotEmpty,
                     child: Container(
                       margin: const EdgeInsets.only(top: 15),
-                      child: CustomTextButton(
-                        text: tertiaryButtonText,
-                        backgroundColor: tertiaryButtonColor,
-                        onPressed: () {
-                          if (tertiaryButtonAction != null) {
-                            tertiaryButtonAction(ctx);
-                          }
-                          if (autoCloseOnTertiaryButtonClicked!) {
-                            Navigator.of(ctx).pop();
-                          }
-                        },
+                      child: IgnorePointer(
+                        ignoring: ignoring,
+                        child: CustomTextButton(
+                          text: tertiaryButtonText,
+                          backgroundColor: tertiaryButtonColor,
+                          onPressed: () {
+                            ignoring = true;
+                            if (tertiaryButtonAction != null) {
+                              tertiaryButtonAction(ctx);
+                            }
+                            if (autoCloseOnTertiaryButtonClicked!) {
+                              Navigator.of(ctx).pop();
+                            }
+                          },
+                        ),
                       ),
                     ),
                   ),
@@ -135,19 +144,23 @@ class DialogUtils {
                   Visibility(
                     visible:
                         secondaryButtonText!.isNotEmpty || addCancelButton!,
-                    child: CustomTextButton(
-                      text: addCancelButton!
-                          ? AppLocalizations.of(context)!.cancel
-                          : secondaryButtonText,
-                      backgroundColor: secondaryButtonColor,
-                      onPressed: () {
-                        if (secondaryButtonAction != null) {
-                          secondaryButtonAction(ctx);
-                        }
-                        if (autoCloseOnSencondButtonClicked!) {
-                          Navigator.of(ctx).pop();
-                        }
-                      },
+                    child: IgnorePointer(
+                      ignoring: ignoring,
+                      child: CustomTextButton(
+                        text: addCancelButton!
+                            ? AppLocalizations.of(context)!.cancel
+                            : secondaryButtonText,
+                        backgroundColor: secondaryButtonColor,
+                        onPressed: () {
+                          ignoring = true;
+                          if (secondaryButtonAction != null) {
+                            secondaryButtonAction(ctx);
+                          }
+                          if (autoCloseOnSencondButtonClicked!) {
+                            Navigator.of(ctx).pop();
+                          }
+                        },
+                      ),
                     ),
                   ),
                 ],
