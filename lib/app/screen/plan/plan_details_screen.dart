@@ -444,10 +444,10 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           secondaryButtonColor:
                                               ColorsPallete.green60,
                                           primaryButtonAction: (ctx) async {
-                                            provider.nextTraining();
                                             provider.changeTrainingStatus(
                                               TrainingSuccessfulStatus.success,
                                             );
+                                            provider.nextTraining();
                                             duration =
                                                 await getLastTrackSaved();
                                             setState(() {
@@ -500,6 +500,9 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           secondaryButtonColor:
                                               ColorsPallete.green60,
                                           primaryButtonAction: (ctx) async {
+                                            provider.changeTrainingStatus(
+                                              TrainingSuccessfulStatus.failed,
+                                            );
                                             provider.nextTraining();
                                             duration =
                                                 await getLastTrackSaved();
