@@ -167,7 +167,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       ),
                               ),
                               Container(
-                                padding: const EdgeInsets.all(16),
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -196,7 +196,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           textStyle: textTheme.displaySmall!,
                                           onPressed: () {},
                                           padding: const EdgeInsets.symmetric(
-                                            horizontal: 5,
+                                            horizontal: 0,
                                           ),
                                           fontWeight: FontWeight.normal,
                                         ),
@@ -270,72 +270,82 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                     const SizedBox(
                                       height: 16,
                                     ),
-                                    Column(
-                                      children: List.generate(
-                                          widget.trajectory.details?.metadata
-                                                  ?.length ??
-                                              0, (index) {
-                                        var metadata = widget.trajectory
-                                            .details!.metadata![index];
-                                        return Container(
-                                          margin: const EdgeInsets.only(
-                                            bottom: 5,
-                                          ),
-                                          child: ExpandedTextsBloc(
-                                            leading: Row(
-                                              children: [
-                                                const Icon(
-                                                  FontAwesomeIcons.check,
-                                                  color: ColorsPallete.green60,
-                                                  size: 12,
-                                                ),
-                                                const SizedBox(
-                                                  width: 8,
-                                                ),
-                                                Text(
-                                                  "${metadata.title} :",
-                                                  style: textTheme.displayLarge!
-                                                      .copyWith(
-                                                    color: Colors.white,
-                                                    fontWeight: FontWeight.bold,
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                                      child: Column(
+                                        children: List.generate(
+                                            widget.trajectory.details?.metadata
+                                                    ?.length ??
+                                                0, (index) {
+                                          var metadata = widget.trajectory
+                                              .details!.metadata![index];
+                                          return Container(
+                                            margin: const EdgeInsets.only(
+                                              bottom: 5,
+                                            ),
+                                            child: ExpandedTextsBloc(
+                                              leading: Row(
+                                                children: [
+                                                  const Icon(
+                                                    FontAwesomeIcons.check,
+                                                    color: ColorsPallete.green60,
+                                                    size: 12,
                                                   ),
-                                                )
-                                              ],
+                                                  const SizedBox(
+                                                    width: 8,
+                                                  ),
+                                                  Text(
+                                                    "${metadata.title} :",
+                                                    style: textTheme.displayLarge!
+                                                        .copyWith(
+                                                      color: Colors.white,
+                                                      fontWeight: FontWeight.bold,
+                                                    ),
+                                                  )
+                                                ],
+                                              ),
+                                              ending: _buildMetadata(
+                                                metadata.type,
+                                                metadata.value,
+                                              ),
+                                              addDivider: false,
                                             ),
-                                            ending: _buildMetadata(
-                                              metadata.type,
-                                              metadata.value,
-                                            ),
-                                            addDivider: false,
-                                          ),
-                                        );
-                                      }),
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
-                                    const Divider(
-                                      color: Colors.white,
-                                    ),
-                                    const SizedBox(
-                                      height: 20,
-                                    ),
-                                    Text(
-                                      "${word.description} :",
-                                      style: textTheme.displayLarge!.copyWith(
-                                        color: Colors.white,
-                                        fontWeight: FontWeight.bold,
+                                          );
+                                        }),
                                       ),
                                     ),
-                                    const SizedBox(
-                                      height: 8,
+                                    Padding(
+                                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                                      child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
+                                          const SizedBox(
+                                            height: 20,
+                                          ),
+                                          const Divider(
+                                            color: Colors.white,
+                                          ),
+                                          const SizedBox(
+                                            height: 20,
+                                          ),
+                                          Text(
+                                            "${word.description} :",
+                                            style:
+                                                textTheme.displayLarge!.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                          const SizedBox(
+                                            height: 8,
+                                          ),
+                                          Text(
+                                            widget.trajectory.details
+                                                    ?.description ??
+                                                "",
+                                            style: textTheme.displayMedium!
+                                                .copyWith(color: Colors.white),
+                                          )
+                                        ],),
                                     ),
-                                    Text(
-                                      widget.trajectory.details?.description ??
-                                          "",
-                                      style: textTheme.displayMedium!
-                                          .copyWith(color: Colors.white),
-                                    )
                                   ],
                                 ),
                               )
