@@ -57,36 +57,38 @@ class LibraryDialog extends StatelessWidget {
         child: Column(
           children: [
             const Padding(
-              padding: EdgeInsets.symmetric(horizontal: 8),
+              padding: EdgeInsets.symmetric(horizontal: 0),
               child: Divider(
                 color: ColorsPallete.grey10,
                 height: 2,
                 thickness: 0.5,
               ),
             ),
-            ListView.separated(
-              separatorBuilder: (context, index) => const Divider(
-                color: ColorsPallete.grey10,
-                height: 2,
-                thickness: 0.5,
+            Flexible(
+              child: ListView.separated(
+                separatorBuilder: (context, index) => const Divider(
+                  color: ColorsPallete.grey10,
+                  height: 2,
+                  thickness: 0.5,
+                ),
+                shrinkWrap: true,
+                itemCount: libraryList.length,
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                itemBuilder: (context, index) {
+                  return ListTile(
+                    onTap: () {
+                      if (onTap != null) {
+                        onTap!(index, libraryList[index]);
+                      }
+                    },
+                    title: Text(
+                      textAlign: TextAlign.center,
+                      libraryList[index],
+                      style: const TextStyle(color: Colors.white),
+                    ),
+                  );
+                },
               ),
-              shrinkWrap: true,
-              itemCount: libraryList.length,
-              padding: const EdgeInsets.symmetric(horizontal: 8),
-              itemBuilder: (context, index) {
-                return ListTile(
-                  onTap: () {
-                    if (onTap != null) {
-                      onTap!(index, libraryList[index]);
-                    }
-                  },
-                  title: Text(
-                    textAlign: TextAlign.center,
-                    libraryList[index],
-                    style: const TextStyle(color: Colors.white),
-                  ),
-                );
-              },
             ),
           ],
         ),
