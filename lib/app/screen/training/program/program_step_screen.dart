@@ -210,28 +210,31 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                           !programProvider.isLoading) {
                         return const NoDataBloc();
                       }
-                      return StepPlanVideo(
-                        stepPlan:
-                            widget.completeProgramNstep.stepPlanList[index],
-                        isEnabled: widget.isEnabled,
-                        onCompleted: () async {
-                          await Provider.of<ProgramProvider>(context,
-                                  listen: false)
-                              .changeVideAcquiredValue(
-                            video: widget
-                                .completeProgramNstep.stepPlanList[index].video,
-                            isAcquired: !widget.completeProgramNstep
-                                .stepPlanList[index].video.isCompleted,
-                          )
-                              .then((value) {
-                            setState(() {
-                              widget.completeProgramNstep.stepPlanList[index]
-                                      .video.setComplete =
-                                  !widget.completeProgramNstep
-                                      .stepPlanList[index].video.isCompleted;
+                      return Container(
+                        margin: const EdgeInsets.only(bottom: 16),
+                        child: StepPlanVideo(
+                          stepPlan:
+                              widget.completeProgramNstep.stepPlanList[index],
+                          isEnabled: widget.isEnabled,
+                          onCompleted: () async {
+                            await Provider.of<ProgramProvider>(context,
+                                    listen: false)
+                                .changeVideAcquiredValue(
+                              video: widget
+                                  .completeProgramNstep.stepPlanList[index].video,
+                              isAcquired: !widget.completeProgramNstep
+                                  .stepPlanList[index].video.isCompleted,
+                            )
+                                .then((value) {
+                              setState(() {
+                                widget.completeProgramNstep.stepPlanList[index]
+                                        .video.setComplete =
+                                    !widget.completeProgramNstep
+                                        .stepPlanList[index].video.isCompleted;
+                              });
                             });
-                          });
-                        },
+                          },
+                        ),
                       );
                     },
                   ),
