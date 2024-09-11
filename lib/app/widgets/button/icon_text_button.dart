@@ -78,7 +78,7 @@ class IconTextButton extends StatelessWidget {
       mainAxisAlignment: alignment ?? MainAxisAlignment.center,
       children: [
         Padding(
-          padding: padding ?? const EdgeInsets.symmetric(horizontal: 8),
+          padding: padding ?? const EdgeInsets.symmetric(horizontal: 8,),
           child: SizedBox(
             height: iconHeight ?? 24,
             child: icon,

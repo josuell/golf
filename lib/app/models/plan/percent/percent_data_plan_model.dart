@@ -1,6 +1,6 @@
 class PercentDataPlanModel {
   final double? totalTrainingDuration;
-  final double? totalProgressPercentage;
+  final dynamic totalProgressPercentage;
   final double? totalRemainingDuration;
 
   PercentDataPlanModel({

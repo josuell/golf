@@ -370,22 +370,36 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           }
                                         }
                                       },
-                                      style: IconButton.styleFrom(
-                                        shape: RoundedRectangleBorder(
-                                          borderRadius:
-                                              BorderRadius.circular(200),
-                                        ),
-                                        side: const BorderSide(
-                                          color: ColorsPallete.blue80,
-                                          width: 3,
-                                        ),
-                                      ),
+                                      style: isPaused
+                                          ? IconButton.styleFrom(
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(200),
+                                              ),
+                                              side: const BorderSide(
+                                                color: ColorsPallete.blue80,
+                                                width: 3,
+                                              ),
+                                            )
+                                          : IconButton.styleFrom(
+                                              shape: RoundedRectangleBorder(
+                                                borderRadius:
+                                                    BorderRadius.circular(200),
+                                              ),
+                                              side: const BorderSide(
+                                                color: ColorsPallete.red70,
+                                                width: 3,
+                                              ),
+                                              
+                                            ),
                                       icon: Icon(
                                         isPaused
                                             ? FontAwesomeIcons.play
                                             : FontAwesomeIcons.pause,
                                         // size: 24,
-                                        color: ColorsPallete.blue80,
+                                        color: isPaused
+                                            ? ColorsPallete.blue80
+                                            : ColorsPallete.red70,
                                       ),
                                     ),
                                   ),

@@ -274,8 +274,12 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isWidthExpanded: false,
                                               backgroundColor:
                                                   Colors.transparent,
-                                              iconHeight: 16,
-                                              icon: SvgPicture.asset(AppIconAssets.calendarIcon2,height: 30.0,fit: BoxFit.cover,),
+                                              iconHeight: 26,
+                                              icon: SvgPicture.asset(
+                                                 AppIconAssets.calreal,
+                                                height: 20,
+                                                fit: BoxFit.none,
+                                              ),
                                               isUpperCase: false,
                                               isExpanded: false,
                                               textAlign: TextAlign.start,
@@ -297,8 +301,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isWidthExpanded: false,
                                               iconHeight: 13,
                                               icon: SvgPicture.asset(
+                                                height: 30,
                                                 AppIconAssets.starIcon2,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.none,
                                               ),
                                               padding: EdgeInsets.zero,
                                               isUpperCase: false,
@@ -316,6 +321,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               onPressed: () {},
                                             )
                                           ],
+                                        ),
+                                        const SizedBox(
+                                          height: 10,
                                         )
                                       ],
                                     ),

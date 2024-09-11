@@ -271,7 +271,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       height: 16,
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
+                                      padding: const EdgeInsets.symmetric(horizontal: 2),
                                       child: Column(
                                         children: List.generate(
                                             widget.trajectory.details?.metadata

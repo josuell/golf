@@ -41,7 +41,7 @@ class TotalPercentPlanModel {
   final int? totalDuration;
   final int? totalElapsed;
   final int? dailyAverage;
-  final int? percent;
+  final dynamic percent;
 
   TotalPercentPlanModel({
     this.totalDuration = 0,
