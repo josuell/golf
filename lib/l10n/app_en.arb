@@ -1109,5 +1109,9 @@
     "thisEventSeries":"Tous les événements de la série",
     "@thisEventSeries":{
         "description":"Tous les événement de la série"
+    },
+    "emptyData":"You do not have a scheduled workout",
+    "@emptyData":{
+        "description":"You do not have a scheduled workout"
     }
 }

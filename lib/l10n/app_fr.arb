@@ -261,5 +261,6 @@
     "faceOff":"Mise en jeu",
     "deleteEvent":"Supprimer l'événement {event}",
     "thisEvent":"Cet événement",
-    "thisEventSeries":"Tous les événements de la série"
+    "thisEventSeries":"Tous les événements de la série",
+    "emptyData":"Vous n’avez pas d’entraînement programmé"
 }
