@@ -2,6 +2,8 @@ class AppImageAssets {
   static const String imageBasePath = "assets/images";
 
   // Image
+  
+  static const String noData = "$imageBasePath/no_data.svg";
   static const String logo = "$imageBasePath/logo.png";
   static const String logo2 = "$imageBasePath/logo2.png";
   static const String background = "$imageBasePath/background.png";

@@ -6,8 +6,8 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
-import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/plan/my_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -45,7 +45,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   int duration = 0;
   late Timer _timer;
   bool isPaused = true;
-  late AuthProvider authProvider;
+  late ProfilProvider profileProvider;
   late PlanProvider planProvider;
   late final PodPlayerController controller;
   bool isInitialised = false;
@@ -54,7 +54,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   @override
   void initState() {
     super.initState();
-    authProvider = Provider.of<AuthProvider>(context, listen: false);
+    profileProvider = Provider.of<ProfilProvider>(context, listen: false);
     planProvider = Provider.of<PlanProvider>(context, listen: false);
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await initParameter();
@@ -110,7 +110,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   }
 
   String get _lastTrakey {
-    return "track_${authProvider.connectedEmail}_${planProvider.currentTraining!.id}";
+    return "track_${profileProvider.connectedEmail}_${planProvider.currentTraining!.id}";
   }
 
   void startTimer() {

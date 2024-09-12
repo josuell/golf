@@ -55,6 +55,13 @@ class _PlanTabNavState extends State<PlanTabNav>
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
 
+    void hanldeTab(TrainingType trainingType, int indexTabController) {
+      setState(() {
+        selectedTypePlan = trainingType;
+        tabController.index = indexTabController;
+      });
+    }
+
     return Container(
       decoration: BoxDecoration(
         color: ColorsPallete.blue,
@@ -99,11 +106,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        setState(() {
-                          selectedTypePlan = TrainingType.practice;
-                          tabController.index = TrainingType.values
-                              .indexOf(TrainingType.practice);
-                        });
+                        hanldeTab(TrainingType.practice,TrainingType.values.indexOf(TrainingType.practice));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -133,7 +136,12 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 value: TrainingType.practice,
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
-                                onChanged: (value) {},
+                                onChanged: (value) {
+                                   hanldeTab(
+                                      TrainingType.practice,
+                                      TrainingType.values
+                                          .indexOf(TrainingType.practice));
+                                },
                               ),
                             )
                           ],
@@ -145,11 +153,8 @@ class _PlanTabNavState extends State<PlanTabNav>
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        setState(() {
-                          selectedTypePlan = TrainingType.parcours;
-                          tabController.index = TrainingType.values
-                              .indexOf(TrainingType.parcours);
-                        });
+                        hanldeTab(TrainingType.parcours, TrainingType.values
+                              .indexOf(TrainingType.parcours));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -179,7 +184,12 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 value: TrainingType.parcours,
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
-                                onChanged: (value) {},
+                                onChanged: (value) {
+                                  hanldeTab(
+                                      TrainingType.parcours,
+                                      TrainingType.values
+                                          .indexOf(TrainingType.parcours));
+                                },
                               ),
                             )
                           ],
@@ -191,11 +201,8 @@ class _PlanTabNavState extends State<PlanTabNav>
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        setState(() {
-                          selectedTypePlan = TrainingType.physics;
-                          tabController.index =
-                              TrainingType.values.indexOf(TrainingType.physics);
-                        });
+                        hanldeTab(TrainingType.physics, TrainingType.values.indexOf(TrainingType.physics));
+                   
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -225,7 +232,12 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 value: TrainingType.physics,
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
-                                onChanged: (value) {},
+                                onChanged: (value) {
+                                  hanldeTab(
+                                      TrainingType.physics,
+                                      TrainingType.values
+                                          .indexOf(TrainingType.physics));
+                                },
                               ),
                             )
                           ],
@@ -237,11 +249,8 @@ class _PlanTabNavState extends State<PlanTabNav>
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        setState(() {
-                          selectedTypePlan = TrainingType.other;
-                          tabController.index =
-                              TrainingType.values.indexOf(TrainingType.other);
-                        });
+                        hanldeTab( TrainingType.other, TrainingType.values.indexOf(TrainingType.other));
+                        
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -272,7 +281,12 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 value: TrainingType.other,
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
-                                onChanged: (value) {},
+                                onChanged: (value) {
+                                    hanldeTab(
+                                      TrainingType.other,
+                                      TrainingType.values
+                                          .indexOf(TrainingType.other));
+                                },
                               ),
                             )
                           ],

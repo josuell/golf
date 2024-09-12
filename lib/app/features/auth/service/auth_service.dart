@@ -33,20 +33,27 @@ class AuthService {
   }
 
   Future<TokenModel> appleSignInService(Map<String, dynamic> user) async {
+    try {
     Response response = await api
         .dio()
         .then((methode) => methode.post(AuthEndPoint.appleSignin, data: user))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    return TokenModel.fromJson(response.data);
+    return TokenModel.fromJson(response.data);}
+    catch(e){
+      throw Exception(e);
+    }
   }
 
   Future<dynamic> sendMailToResetPassword(Map<String, String> data) async {
+    
     Response response = await api
         .dio()
         .then(
             (methode) => methode.post(AuthEndPoint.sendMailToReset, data: data))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     return response.statusCode;
+      
+    
   }
 
   Future<dynamic> resetPassword(Map<String, String> data, String token) async {
@@ -59,6 +66,7 @@ class AuthService {
 
   Future<void> deleteFirebaseToken(String token) async {
     try {
+      print(token);
       await api.dio().then(
           (methode) => methode.put(AuthEndPoint.deleteFirebaseToken, data: {
                 "firebaseToken": [token],
