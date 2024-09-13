@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
@@ -183,22 +185,30 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                 ),
                                 Expanded(
                                   child: CustomButton(
+                                    borderColor:
+                                        planProvider.trainingOfTheDay.isEmpty
+                                            ? ColorsPallete.grey40
+                                            : ColorsPallete.red70,
+                                    backgroundColor:
+                                        planProvider.trainingOfTheDay.isEmpty
+                                            ? ColorsPallete.grey40
+                                            : ColorsPallete.red70,
+                                    radius: 50,
                                     text: Text(
-                                      word.deleteTrainings.toUpperCase(),
+                                      word.deleteTraining.toUpperCase(),
                                       textAlign: TextAlign.center,
                                       style: textTheme.displaySmall!.copyWith(
-                                        color: Colors.white,
                                         fontWeight: FontWeight.bold,
+                                        color: Colors.white,
                                       ),
                                     ),
                                     onPressed: () {
-                                      setState(() {
-                                        showDeleting = true;
-                                      });
+                                      planProvider.trainingOfTheDay.isEmpty
+                                          ? null
+                                          : setState(() {
+                                              showDeleting = true;
+                                            });
                                     },
-                                    backgroundColor: ColorsPallete.red70,
-                                    radius: 25,
-                                    borderColor: Colors.transparent,
                                   ),
                                 ),
                               ],
@@ -227,7 +237,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                           ),
                           Expanded(
                             child: SingleChildScrollView(
-                              child: ListView.builder(
+                              child: planProvider.planDayWeekList.isNotEmpty ? ListView.builder(
                                 itemCount: planProvider.planDayWeekList.length,
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
@@ -264,7 +274,24 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                     ),
                                   );
                                 },
-                              ),
+                              ) : SizedBox(
+                                      child: Column(
+                                        children: [
+                                          const SizedBox(
+                                            height: 33.0,
+                                          ),
+                                          SvgPicture.asset(
+                                              AppImageAssets.noData),
+                                          Text(
+                                            textAlign: TextAlign.center,
+                                            word.emptyData,
+                                            style: textTheme.titleSmall!
+                                                .copyWith(
+                                                    color: ColorsPallete.white),
+                                          )
+                                        ],
+                                      ),
+                                    ),
                             ),
                           )
                         ],

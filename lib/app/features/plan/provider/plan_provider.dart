@@ -328,12 +328,11 @@ class PlanProvider with ChangeNotifier {
     required int planIndex,
   }) {
     final DateTime now = DateTime.now();
-    planIndex++;
-    if ((planIndex + 1) < trainingOfTheDay.length) {
+    if (planIndex < trainingOfTheDay.length) {
       if (fromDay) {
         for (var i = planIndex; i < trainingOfTheDay.length; i++) {
-          if (trainingOfTheDay[i].successfulStatus! ==
-              TrainingSuccessfulStatus.uncompleted) {
+          if ((trainingOfTheDay[i].successfulStatus! ==
+              TrainingSuccessfulStatus.uncompleted) && trainingOfTheDay[i] != planToPlay) {
             trainingToDo.add(trainingOfTheDay[i]);
           }
         }
@@ -348,8 +347,8 @@ class PlanProvider with ChangeNotifier {
             .expand((plan) => plan.allPlans)
             .toList();
         for (var i = planIndex; i < tempTrainingTodo.length; i++) {
-          if (trainingOfTheDay[i].successfulStatus! ==
-              TrainingSuccessfulStatus.uncompleted) {
+          if ((trainingOfTheDay[i].successfulStatus! ==
+              TrainingSuccessfulStatus.uncompleted) && trainingOfTheDay[i] != planToPlay){
             trainingToDo.add(trainingOfTheDay[i]);
           }
         }
@@ -360,8 +359,8 @@ class PlanProvider with ChangeNotifier {
   }
 
   void nextTraining() {
-    trainingToDo.remove(currentTraining);
     currentTraining = trainingToDo.first;
+    trainingToDo.removeAt(0);
     notifyListeners();
   }
 }
