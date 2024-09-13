@@ -151,7 +151,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   bool isAlertSet = false;
   void changeStatusBarColor() {
     // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
-    FlutterStatusbarcolor.setNavigationBarColor(Colors.red);
+    FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
 
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [
       SystemUiOverlay.top,
