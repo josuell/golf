@@ -29,6 +29,7 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
   @override
   Widget build(BuildContext context) {
     final planProvider = Provider.of<PlanProvider>(context, listen: false);
+    
     return Column(
       children: List.generate(
         widget.list.length,
