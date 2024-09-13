@@ -50,14 +50,15 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
                   planToPlay: plan,
                   planIndex: index,
                 );
-                pushScreenWithNavBar(
-                  context,
-                  PlanDetailsScreen(
-                    differenceDay: differenceDay,
-                    start: widget.start,
-                    end: widget.end,
-                  ),
-                );
+                pushWithoutNavBar(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => PlanDetailsScreen(
+                        differenceDay: differenceDay,
+                        start: widget.start,
+                        end: widget.end,
+                      ),
+                    ));
               },
               onPlanPlayed: () {
                 planProvider.selectTrainingToDo(
@@ -65,14 +66,16 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
                   planToPlay: plan,
                   planIndex: index,
                 );
-                pushScreenWithNavBar(
-                  context,
-                  PlanDetailsScreen(
-                    differenceDay: 0,
-                    start: widget.start,
-                    end: widget.end,
-                  ),
-                );
+                
+                pushWithoutNavBar(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => PlanDetailsScreen(
+                        differenceDay: 0,
+                        start: widget.start,
+                        end: widget.end,
+                      ),
+                    ));
               },
             ),
           );

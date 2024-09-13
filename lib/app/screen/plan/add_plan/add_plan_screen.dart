@@ -106,6 +106,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                   isLoading: planProvider.isLoading,
                   child: SafeArea(
                     child: Stack(
+
                       children: [
                         Positioned.fill(
                           child: Column(
@@ -115,9 +116,6 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                 onPressed: () {
                                   planProvider.clearPreCreatedPlanData();
                                 },
-                              ),
-                              const SizedBox(
-                                height: 24,
                               ),
                               Expanded(
                                 child: SingleChildScrollView(
@@ -299,9 +297,6 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                             ),
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        height: 100,
                                       ),
                                     ],
                                   ),

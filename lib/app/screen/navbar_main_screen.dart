@@ -62,6 +62,12 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
   }
 
   @override
+  void dispose() {
+    // controller.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;

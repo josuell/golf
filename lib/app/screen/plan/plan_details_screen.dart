@@ -390,7 +390,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                                 color: ColorsPallete.red70,
                                                 width: 3,
                                               ),
-                                              
                                             ),
                                       icon: Icon(
                                         isPaused
@@ -448,9 +447,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           primaryButtonText: word.nextExercice,
                                           autoCloseOnSencondButtonClicked: true,
                                           autoCloseOnPrimaryButtonClicked: true,
-                                          primaryButtonIsVisible:
-                                              (provider.trainingToDo.length >
-                                                  1),
+                                          primaryButtonIsVisible: (provider
+                                              .trainingToDo.isNotEmpty),
                                           primaryButtonColor:
                                               ColorsPallete.blue80,
                                           secondaryButtonText:
@@ -504,9 +502,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           primaryButtonText: word.nextExercice,
                                           autoCloseOnPrimaryButtonClicked: true,
                                           autoCloseOnSencondButtonClicked: true,
-                                          primaryButtonIsVisible:
-                                              (provider.trainingToDo.length >
-                                                  1),
+                                          primaryButtonIsVisible: (provider
+                                              .trainingToDo.isNotEmpty),
                                           primaryButtonColor:
                                               ColorsPallete.blue80,
                                           secondaryButtonText:
