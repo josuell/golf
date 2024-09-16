@@ -14,7 +14,6 @@ class DialogUtils {
         return AppIconAssets.checkIcon;
       case DialogType.info:
         return AppIconAssets.questionIcon;
-
       default:
         return AppIconAssets.questionIcon;
     }
