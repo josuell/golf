@@ -126,6 +126,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
               saveLastTrack();
             } else {
               _timer.cancel();
+              isPaused = true;
             }
           },
         );

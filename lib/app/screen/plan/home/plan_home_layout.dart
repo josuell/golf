@@ -214,6 +214,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                       },
                                     ),
                                   ),
+                                  const SizedBox(height: 10,)
                                 ],
                               ),
                             );
@@ -260,9 +261,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
     DialogUtils.showMessageDialog(
       context,
-      text: word.deletePlansConfirmation + plan.navigation.toString(),
+     text: "${word.deletePlansConfirmation}\"${plan.navigation}\"",
       dialogType: DialogType.info,
-      primaryButtonText: word.thisEvent,
+      primaryButtonColor: ColorsPallete.red70,
+      secondaryButtonColor: ColorsPallete.grey30,
+      tertiaryButtonColor: ColorsPallete.white,
+      tertiaryTextColor: ColorsPallete.red70,
+      tertiaryBorderColor: ColorsPallete.red70,
+      primaryButtonText: !plan.isWeekly! ? word.yes : word.thisEvent,
       tertiaryButtonText: !plan.isWeekly! ? "" : word.thisEventSeries,
       addCancelButton: true,
       autoCloseOnPrimaryButtonClicked: true,

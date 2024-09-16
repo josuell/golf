@@ -151,6 +151,7 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
             sizeFactor: expandAnimation,
             child: widget.content,
           ),
+          const SizedBox(height: 10,)
         ],
       ),
     );

@@ -43,7 +43,9 @@ class PlanBloc extends StatelessWidget {
         }
       },
       child: Container(
-        color: Colors.white,
+        decoration: BoxDecoration(
+            color: ColorsPallete.white,
+            borderRadius: BorderRadius.circular(10.0)),
         padding: const EdgeInsets.symmetric(
           horizontal: 10,
           vertical: 16,
