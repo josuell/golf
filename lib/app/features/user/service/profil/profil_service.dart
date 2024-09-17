@@ -6,6 +6,20 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 
 class ProfilService {
   DioClient api = DioClient();
+
+  Future<Response> sendTimezone(String timezone) async {
+    try {
+      Response res = await api
+          .dio()
+          .then((onValue) => onValue
+              .put(ProfilEndPoint.sendTimezone, data: {"timezone": timezone}))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return res;
+    } on DioException catch (e) {
+      throw Exception(e);
+    }
+  }
+
   Future<ProfilModel> getProfil() async {
     try {
       Response response = await api
