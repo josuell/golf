@@ -8,7 +8,6 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
-import 'package:inside_golf_mobile/app/screen/plan/my_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -18,7 +17,6 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
@@ -164,15 +162,16 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
               isTrainingFinished = false;
             });
             Future.delayed(const Duration(milliseconds: 900), () {
-              pushReplacementWithNavBar(
-                context,
-                MaterialPageRoute(
-                  builder: (_) => MyPlanScreen(
-                    start: widget.start,
-                    end: widget.end,
-                  ),
-                ),
-              );
+              Navigator.of(context).pop();
+              // pushReplacementWithNavBar(
+              //   context,
+              //   MaterialPageRoute(
+              //     builder: (_) => MyPlanScreen(
+              //       start: widget.start,
+              //       end: widget.end,
+              //     ),
+              //   ),
+              // );
             });
           }
         },
@@ -441,6 +440,10 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                         isSuccessful: true,
                                       )
                                           .then((onValue) {
+                                            Future.wait([planProvider.getPlans(startDate: widget.start, endDate: widget.end),
+                                          planProvider.getTrainingsOfTheDay(
+                                              date: widget.selectedDate!,),
+                                        ]);
                                         DialogUtils.showMessageDialog(
                                           context,
                                           text: word.congratulationMessage,
@@ -496,6 +499,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                         isSuccessful: false,
                                       )
                                           .then((onValue) {
+                                            
                                         DialogUtils.showMessageDialog(
                                           context,
                                           text: word.deceptionMessage,

@@ -109,6 +109,7 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
                     child: StepListTile(
                       onTap: () {
                         widget.onTap(stepPlan.underSubTheme);
+                        print("stepplan: ${stepPlan.uuid}");
                       },
                       imageUrl: stepPlan.thumbnail,
                       title: stepPlan.title,

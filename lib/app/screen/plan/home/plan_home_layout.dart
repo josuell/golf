@@ -85,7 +85,8 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                           onPressed: () {
                             pushWithoutNavBar(
                               context,
-                              MaterialPageRoute(builder: (_) => const AddPlanScreen()),
+                              MaterialPageRoute(
+                                  builder: (_) => const AddPlanScreen()),
                             );
                           },
                           backgroundColor: ColorsPallete.green60,
@@ -113,12 +114,11 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             ),
                           ),
                           onPressed: () {
-                            planProvider.trainingOfTheDay.isEmpty ? null : 
-                              setState(() {
-                                showDeleting = true;
-                              });
-                            
-
+                            planProvider.trainingOfTheDay.isEmpty
+                                ? null
+                                : setState(() {
+                                    showDeleting = true;
+                                  });
                           },
                         ),
                       ),
@@ -187,14 +187,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                           planIndex: index,
                                         );
                                         pushWithoutNavBar(
-                                          context,
-                                          MaterialPageRoute(builder: (_) => PlanDetailsScreen(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) => PlanDetailsScreen(
                                                 differenceDay: differenceDay,
                                                 start: widget.start,
                                                 end: widget.end,
                                               ),
-                                            )
-                                        );
+                                            ));
                                       },
                                       onPlanPlayed: () {
                                         planProvider.selectTrainingToDo(
@@ -202,19 +202,20 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                           planToPlay: plan,
                                           planIndex: index,
                                         );
-                                        pushWithoutNavBar(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (_) => PlanDetailsScreen(
-                                                differenceDay: 0,
-                                                start: widget.start,
-                                                end: widget.end,
-                                              ),
-                                            ));
+                                        pushScreenWithNavBar(
+                                          context,
+                                          PlanDetailsScreen(
+                                            differenceDay: 0,
+                                            start: widget.start,
+                                            end: widget.end,
+                                          ),
+                                        );
                                       },
                                     ),
                                   ),
-                                  const SizedBox(height: 10,)
+                                  const SizedBox(
+                                    height: 10,
+                                  )
                                 ],
                               ),
                             );
@@ -224,7 +225,9 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                     : SizedBox(
                         child: Column(
                           children: [
-                            const SizedBox(height: 33.0,),
+                            const SizedBox(
+                              height: 33.0,
+                            ),
                             SvgPicture.asset(AppImageAssets.noData),
                             Text(
                               textAlign: TextAlign.center,
@@ -261,7 +264,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
   void deletePlanDialog(AppLocalizations word, PlanDetailsModel plan) {
     DialogUtils.showMessageDialog(
       context,
-     text: "${word.deletePlansConfirmation}\"${plan.navigation}\"",
+      text: "${word.deletePlansConfirmation}\"${plan.navigation}\"",
       dialogType: DialogType.info,
       primaryButtonColor: ColorsPallete.red70,
       secondaryButtonColor: ColorsPallete.grey30,
