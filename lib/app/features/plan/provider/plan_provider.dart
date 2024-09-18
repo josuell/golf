@@ -327,15 +327,23 @@ class PlanProvider with ChangeNotifier {
     required PlanDetailsModel planToPlay,
     required int planIndex,
   }) {
+    trainingToDo.clear();
+    notifyListeners();
     final DateTime now = DateTime.now();
     if (planIndex < trainingOfTheDay.length) {
       if (fromDay) {
+        List<PlanDetailsModel> finalList = [];
         for (var i = planIndex; i < trainingOfTheDay.length; i++) {
-          if ((trainingOfTheDay[i].successfulStatus! ==
-              TrainingSuccessfulStatus.uncompleted) && trainingOfTheDay[i] != planToPlay) {
-            trainingToDo.add(trainingOfTheDay[i]);
-          }
+          finalList.add(trainingOfTheDay[i]);
         }
+
+        List<PlanDetailsModel> tempTrainingTodo = finalList.where((plan) {
+          return ((plan.successfulStatus! ==
+                  TrainingSuccessfulStatus.uncompleted) &&
+              plan != planToPlay);
+        }).toList();
+
+        trainingToDo.addAll(tempTrainingTodo);
       } else {
         List tempTrainingTodo = planDayWeekList
             .where((plan) {
@@ -347,9 +355,10 @@ class PlanProvider with ChangeNotifier {
             .expand((plan) => plan.allPlans)
             .toList();
         for (var i = planIndex; i < tempTrainingTodo.length; i++) {
-          if ((trainingOfTheDay[i].successfulStatus! ==
-              TrainingSuccessfulStatus.uncompleted) && trainingOfTheDay[i] != planToPlay){
-            trainingToDo.add(trainingOfTheDay[i]);
+          if ((tempTrainingTodo[i].successfulStatus! ==
+                  TrainingSuccessfulStatus.uncompleted) &&
+              tempTrainingTodo[i] != planToPlay) {
+            trainingToDo.add(tempTrainingTodo[i]);
           }
         }
       }

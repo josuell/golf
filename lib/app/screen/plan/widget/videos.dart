@@ -31,6 +31,7 @@ class _VideosState extends State<Videos> {
           height: 120,
           child: VideoDetailsPreview(
             defaultImageUrl: widget.videoData.videoThumbnail,
+            isLocked: !widget.videoData.isEnabled!,
             onThumbnailClicked: () {
               VideoUtils.displayVideo(
                 context: context,

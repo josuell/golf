@@ -86,7 +86,11 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             pushWithoutNavBar(
                               context,
                               MaterialPageRoute(
-                                  builder: (_) => const AddPlanScreen()),
+                                builder: (_) => AddPlanScreen(
+                                  start: widget.start,
+                                  end: widget.end,
+                                ),
+                              ),
                             );
                           },
                           backgroundColor: ColorsPallete.green60,
@@ -146,98 +150,107 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                 const SizedBox(
                   height: 12,
                 ),
-                planProvider.trainingOfTheDay.isNotEmpty
-                    ? Expanded(
-                        child: ListView.builder(
-                          itemCount: planProvider.trainingOfTheDay.length,
-                          itemBuilder: (context, index) {
-                            final plan = planProvider.trainingOfTheDay[index];
-                            final DateFormat dateFormat = DateFormat("HH'h'mm");
-                            return Container(
-                              margin: const EdgeInsets.symmetric(
-                                vertical: 12,
-                              ),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    dateFormat.format(plan.trainingDateTime!),
-                                    style: textTheme.displayMedium!.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
+                Visibility(
+                  visible: !planProvider.isLoading,
+                  child: planProvider.trainingOfTheDay.isNotEmpty
+                      ? Expanded(
+                          child: ListView.builder(
+                            itemCount: planProvider.trainingOfTheDay.length,
+                            itemBuilder: (context, index) {
+                              final plan = planProvider.trainingOfTheDay[index];
+                              final DateFormat dateFormat =
+                                  DateFormat("HH'h'mm");
+                              return Container(
+                                margin: const EdgeInsets.symmetric(
+                                  vertical: 12,
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      dateFormat.format(plan.trainingDateTime!),
+                                      style: textTheme.displayMedium!.copyWith(
+                                        color: Colors.white,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(
-                                    height: 8,
-                                  ),
-                                  TrainingPlanBloc(
-                                    showDeleteing: showDeleting,
-                                    title:
-                                        "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
-                                    content: PlanBloc(
-                                      showOnDeleting: showDeleting,
-                                      details: plan,
-                                      onDeleted: () {
-                                        deletePlanDialog(word, plan);
-                                      },
-                                      onTap: (differenceDay) {
-                                        planProvider.selectTrainingToDo(
-                                          fromDay: true,
-                                          planToPlay: plan,
-                                          planIndex: index,
-                                        );
-                                        pushWithoutNavBar(
+                                    const SizedBox(
+                                      height: 8,
+                                    ),
+                                    TrainingPlanBloc(
+                                      showDeleteing: showDeleting,
+                                      title:
+                                          "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
+                                      content: PlanBloc(
+                                        showOnDeleting: showDeleting,
+                                        details: plan,
+                                        onDeleted: () {
+                                          deletePlanDialog(word, plan);
+                                        },
+                                        onTap: (differenceDay) {
+                                          planProvider.selectTrainingToDo(
+                                            fromDay: true,
+                                            planToPlay: plan,
+                                            planIndex: index,
+                                          );
+                                          pushWithoutNavBar(
                                             context,
                                             MaterialPageRoute(
                                               builder: (_) => PlanDetailsScreen(
                                                 differenceDay: differenceDay,
                                                 start: widget.start,
                                                 end: widget.end,
+                                                selectedDate: DateTime.now(),
                                               ),
-                                            ));
-                                      },
-                                      onPlanPlayed: () {
-                                        planProvider.selectTrainingToDo(
-                                          fromDay: true,
-                                          planToPlay: plan,
-                                          planIndex: index,
-                                        );
-                                        pushScreenWithNavBar(
-                                          context,
-                                          PlanDetailsScreen(
-                                            differenceDay: 0,
-                                            start: widget.start,
-                                            end: widget.end,
-                                          ),
-                                        );
-                                      },
+                                            ),
+                                          );
+                                        },
+                                        onPlanPlayed: () {
+                                          planProvider.selectTrainingToDo(
+                                            fromDay: true,
+                                            planToPlay: plan,
+                                            planIndex: index,
+                                          );
+                                          pushWithoutNavBar(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) => PlanDetailsScreen(
+                                                differenceDay: 0,
+                                                start: widget.start,
+                                                end: widget.end,
+                                                selectedDate: DateTime.now(),
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                      ),
                                     ),
-                                  ),
-                                  const SizedBox(
-                                    height: 10,
-                                  )
-                                ],
+                                    const SizedBox(
+                                      height: 10,
+                                    )
+                                  ],
+                                ),
+                              );
+                            },
+                          ),
+                        )
+                      : SizedBox(
+                          child: Column(
+                            children: [
+                              const SizedBox(
+                                height: 33.0,
                               ),
-                            );
-                          },
+                              SvgPicture.asset(AppImageAssets.noData),
+                              Text(
+                                textAlign: TextAlign.center,
+                                word.emptyData,
+                                style: textTheme.titleSmall!
+                                    .copyWith(color: ColorsPallete.white),
+                              )
+                            ],
+                          ),
                         ),
-                      )
-                    : SizedBox(
-                        child: Column(
-                          children: [
-                            const SizedBox(
-                              height: 33.0,
-                            ),
-                            SvgPicture.asset(AppImageAssets.noData),
-                            Text(
-                              textAlign: TextAlign.center,
-                              word.emptyData,
-                              style: textTheme.titleSmall!
-                                  .copyWith(color: ColorsPallete.white),
-                            )
-                          ],
-                        ),
-                      )
+                ),
               ],
             ),
           ),

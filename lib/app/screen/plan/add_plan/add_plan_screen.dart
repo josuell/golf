@@ -20,10 +20,14 @@ import 'package:provider/provider.dart';
 
 class AddPlanScreen extends StatefulWidget {
   final String navigationType;
+  final DateTime start;
+  final DateTime end;
 
   const AddPlanScreen({
     super.key,
     this.navigationType = '',
+    required this.start,
+    required this.end,
   });
 
   @override
@@ -106,7 +110,6 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                   isLoading: planProvider.isLoading,
                   child: SafeArea(
                     child: Stack(
-
                       children: [
                         Positioned.fill(
                           child: Column(
@@ -336,8 +339,16 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                     planProvider.preCreatedPlanData,
                                   )
                                       .then((value) async {
-                                    await planProvider.getTrainingsOfTheDay(
-                                      date: DateTime.now(),
+                                    Future.wait(
+                                      [
+                                        planProvider.getPlans(
+                                          startDate: widget.start,
+                                          endDate: widget.end,
+                                        ),
+                                        planProvider.getTrainingsOfTheDay(
+                                          date: DateTime.now(),
+                                        ),
+                                      ],
                                     );
 
                                     planProvider.clearPreCreatedPlanData();

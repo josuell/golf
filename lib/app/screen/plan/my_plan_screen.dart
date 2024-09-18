@@ -172,7 +172,10 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       pushWithNavBar(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (_) => const AddPlanScreen(),
+                                          builder: (_) => AddPlanScreen(
+                                            start: widget.start,
+                                            end: widget.end,
+                                          ),
                                         ),
                                       );
                                     },
@@ -236,62 +239,73 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                             height: 12,
                           ),
                           Expanded(
-                            child: SingleChildScrollView(
-                              child: planProvider.planDayWeekList.isNotEmpty ? ListView.builder(
-                                itemCount: planProvider.planDayWeekList.length,
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemBuilder: (context, index) {
-                                  final weekPlan =
-                                      planProvider.planDayWeekList[index];
-                                  final day = days[weekPlan.date.weekday - 1];
-                                  return Container(
-                                    margin: const EdgeInsets.symmetric(
-                                      vertical: 12,
-                                    ),
-                                    child: TrainingPlanBloc(
-                                      showDeleteing: showDeleting,
-                                      title: day,
-                                      content: DynamicTabNav(
-                                        backgroundColor: ColorsPallete.blue,
-                                        showPractice:
-                                            weekPlan.practiceList.isNotEmpty,
-                                        showParcours:
-                                            weekPlan.parcoursList.isNotEmpty,
-                                        showPhysic:
-                                            weekPlan.physicList.isNotEmpty,
-                                        showOthers:
-                                            weekPlan.othersList.isNotEmpty,
-                                        tabBarViewContent:
-                                            tabContentList(word, weekPlan),
-                                        tabSelected: _selectedTab,
-                                        onTap: (index) {
-                                          setState(() {
-                                            _selectedTab = index;
-                                          });
+                            child: Visibility(
+                              visible: !planProvider.isLoading,
+                              child: SingleChildScrollView(
+                                child: planProvider.planDayWeekList.isNotEmpty
+                                    ? ListView.builder(
+                                        itemCount:
+                                            planProvider.planDayWeekList.length,
+                                        shrinkWrap: true,
+                                        physics:
+                                            const NeverScrollableScrollPhysics(),
+                                        itemBuilder: (context, index) {
+                                          final weekPlan = planProvider
+                                              .planDayWeekList[index];
+                                          final day =
+                                              days[weekPlan.date.weekday - 1];
+                                          return Container(
+                                            margin: const EdgeInsets.symmetric(
+                                              vertical: 12,
+                                            ),
+                                            child: TrainingPlanBloc(
+                                              showDeleteing: showDeleting,
+                                              title: day,
+                                              content: DynamicTabNav(
+                                                backgroundColor:
+                                                    ColorsPallete.blue,
+                                                showPractice: weekPlan
+                                                    .practiceList.isNotEmpty,
+                                                showParcours: weekPlan
+                                                    .parcoursList.isNotEmpty,
+                                                showPhysic: weekPlan
+                                                    .physicList.isNotEmpty,
+                                                showOthers: weekPlan
+                                                    .othersList.isNotEmpty,
+                                                tabBarViewContent:
+                                                    tabContentList(
+                                                        word, weekPlan),
+                                                tabSelected: _selectedTab,
+                                                onTap: (index) {
+                                                  setState(() {
+                                                    _selectedTab = index;
+                                                  });
+                                                },
+                                              ),
+                                            ),
+                                          );
                                         },
+                                      )
+                                    : SizedBox(
+                                        child: Column(
+                                          children: [
+                                            const SizedBox(
+                                              height: 33.0,
+                                            ),
+                                            SvgPicture.asset(
+                                                AppImageAssets.noData),
+                                            Text(
+                                              textAlign: TextAlign.center,
+                                              word.emptyData,
+                                              style: textTheme.titleSmall!
+                                                  .copyWith(
+                                                      color:
+                                                          ColorsPallete.white),
+                                            )
+                                          ],
+                                        ),
                                       ),
-                                    ),
-                                  );
-                                },
-                              ) : SizedBox(
-                                      child: Column(
-                                        children: [
-                                          const SizedBox(
-                                            height: 33.0,
-                                          ),
-                                          SvgPicture.asset(
-                                              AppImageAssets.noData),
-                                          Text(
-                                            textAlign: TextAlign.center,
-                                            word.emptyData,
-                                            style: textTheme.titleSmall!
-                                                .copyWith(
-                                                    color: ColorsPallete.white),
-                                          )
-                                        ],
-                                      ),
-                                    ),
+                              ),
                             ),
                           )
                         ],

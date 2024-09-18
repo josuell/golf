@@ -161,17 +161,19 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
             setState(() {
               isTrainingFinished = false;
             });
+            Future.wait(
+              [
+                planProvider.getPlans(
+                  startDate: widget.start,
+                  endDate: widget.end,
+                ),
+                planProvider.getTrainingsOfTheDay(
+                  date: widget.selectedDate!,
+                ),
+              ],
+            );
             Future.delayed(const Duration(milliseconds: 900), () {
               Navigator.of(context).pop();
-              // pushReplacementWithNavBar(
-              //   context,
-              //   MaterialPageRoute(
-              //     builder: (_) => MyPlanScreen(
-              //       start: widget.start,
-              //       end: widget.end,
-              //     ),
-              //   ),
-              // );
             });
           }
         },
@@ -440,10 +442,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                         isSuccessful: true,
                                       )
                                           .then((onValue) {
-                                            Future.wait([planProvider.getPlans(startDate: widget.start, endDate: widget.end),
-                                          planProvider.getTrainingsOfTheDay(
-                                              date: widget.selectedDate!,),
-                                        ]);
                                         DialogUtils.showMessageDialog(
                                           context,
                                           text: word.congratulationMessage,
@@ -469,7 +467,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                             setState(() {
                                               durationString = FormatStringUtils
                                                   .formatDuration(duration);
-                                                  print("object");
+                                              print("object");
                                             });
                                             controller.changeVideo(
                                               playVideoFrom: initVideo(),
@@ -500,7 +498,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                         isSuccessful: false,
                                       )
                                           .then((onValue) {
-                                            
                                         DialogUtils.showMessageDialog(
                                           context,
                                           text: word.deceptionMessage,

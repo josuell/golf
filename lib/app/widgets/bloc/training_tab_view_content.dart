@@ -29,7 +29,7 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
   @override
   Widget build(BuildContext context) {
     final planProvider = Provider.of<PlanProvider>(context, listen: false);
-    
+
     return Column(
       children: List.generate(
         widget.list.length,
@@ -52,14 +52,16 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
                   planIndex: index,
                 );
                 pushWithoutNavBar(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => PlanDetailsScreen(
-                        differenceDay: differenceDay,
-                        start: widget.start,
-                        end: widget.end,
-                      ),
-                    ));
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PlanDetailsScreen(
+                      differenceDay: differenceDay,
+                      start: widget.start,
+                      end: widget.end,
+                      selectedDate: DateTime.now(),
+                    ),
+                  ),
+                );
               },
               onPlanPlayed: () {
                 planProvider.selectTrainingToDo(
@@ -67,16 +69,18 @@ class _TrainingTabViewContentState extends State<TrainingTabViewContent> {
                   planToPlay: plan,
                   planIndex: index,
                 );
-                
+
                 pushWithoutNavBar(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => PlanDetailsScreen(
-                        differenceDay: 0,
-                        start: widget.start,
-                        end: widget.end,
-                      ),
-                    ));
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => PlanDetailsScreen(
+                      differenceDay: 0,
+                      start: widget.start,
+                      end: widget.end,
+                      selectedDate: DateTime.now(),
+                    ),
+                  ),
+                );
               },
             ),
           );
