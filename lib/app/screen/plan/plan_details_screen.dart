@@ -469,6 +469,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                             setState(() {
                                               durationString = FormatStringUtils
                                                   .formatDuration(duration);
+                                                  print("object");
                                             });
                                             controller.changeVideo(
                                               playVideoFrom: initVideo(),
