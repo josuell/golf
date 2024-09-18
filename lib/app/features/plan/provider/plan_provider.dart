@@ -332,7 +332,8 @@ class PlanProvider with ChangeNotifier {
       if (fromDay) {
         for (var i = planIndex; i < trainingOfTheDay.length; i++) {
           if ((trainingOfTheDay[i].successfulStatus! ==
-              TrainingSuccessfulStatus.uncompleted) && trainingOfTheDay[i] != planToPlay) {
+                  TrainingSuccessfulStatus.uncompleted) &&
+              trainingOfTheDay[i] != planToPlay) {
             trainingToDo.add(trainingOfTheDay[i]);
           }
         }
@@ -348,7 +349,8 @@ class PlanProvider with ChangeNotifier {
             .toList();
         for (var i = planIndex; i < tempTrainingTodo.length; i++) {
           if ((trainingOfTheDay[i].successfulStatus! ==
-              TrainingSuccessfulStatus.uncompleted) && trainingOfTheDay[i] != planToPlay){
+                  TrainingSuccessfulStatus.uncompleted) &&
+              trainingOfTheDay[i] != planToPlay) {
             trainingToDo.add(trainingOfTheDay[i]);
           }
         }
