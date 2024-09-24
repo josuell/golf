@@ -171,6 +171,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                     onPressed: () {
                       setState(() {
                         selectedMonth = subtractMonth(selectedMonth);
+                        print("left");
                       });
                     },
                     icon: const Icon(
