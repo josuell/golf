@@ -116,9 +116,11 @@ class _StepPlanVideosScreenState extends State<StepPlanVideosScreen> {
                     margin: const EdgeInsets.only(bottom: 16),
                     child: InkWell(
                       onTap: () {
-                        widget.onTap(
-                          videoDataSearch[index],
-                        );
+                        if (videoDataSearch[index].isEnabled!) {
+                          widget.onTap(
+                            videoDataSearch[index],
+                          );
+                        }
                       },
                       child: Container(
                         height: 120,

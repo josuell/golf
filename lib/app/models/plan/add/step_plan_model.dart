@@ -46,6 +46,7 @@ class UnderSubThemeModel {
   String videoUrl;
   String videoThumbnail;
   int videoDuration;
+  bool? isEnabled;
 
   UnderSubThemeModel({
     required this.id,
@@ -57,6 +58,7 @@ class UnderSubThemeModel {
     required this.videoUrl,
     required this.videoThumbnail,
     required this.videoDuration,
+    this.isEnabled,
   });
 
   factory UnderSubThemeModel.fromJson(Map<String, dynamic> json) {
@@ -70,20 +72,7 @@ class UnderSubThemeModel {
       videoUrl: json['videoUrl'],
       videoThumbnail: json['videoThumbnail'],
       videoDuration: json['videoDuration'],
+      isEnabled: json['enabled'] ?? false,
     );
-  }
-
-  Map<String, dynamic> toJson() {
-    return {
-      'id': id,
-      'uuid': uuid,
-      'title': title,
-      'videoId': videoId,
-      'videoUuid': videoUuid,
-      'videoTitle': videoTitle,
-      'videoUrl': videoUrl,
-      'videoThumbnail': videoThumbnail,
-      'videoDuration': videoDuration,
-    };
   }
 }

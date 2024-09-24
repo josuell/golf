@@ -14,7 +14,6 @@ class DialogUtils {
         return AppIconAssets.checkIcon;
       case DialogType.info:
         return AppIconAssets.questionIcon;
-
       default:
         return AppIconAssets.questionIcon;
     }
@@ -40,6 +39,8 @@ class DialogUtils {
     final String? primaryButtonText,
     final String? secondaryButtonText = "",
     final String? tertiaryButtonText = "",
+    final Color? tertiaryTextColor,
+    final Color? tertiaryBorderColor,
     final void Function(BuildContext context)? primaryButtonAction,
     final void Function(BuildContext context)? secondaryButtonAction,
     final void Function(BuildContext context)? tertiaryButtonAction,
@@ -123,6 +124,8 @@ class DialogUtils {
                       child: IgnorePointer(
                         ignoring: ignoring,
                         child: CustomTextButton(
+                          tertiaryBorderColor: tertiaryBorderColor,
+                          foregroundColor: tertiaryTextColor,
                           text: tertiaryButtonText,
                           backgroundColor: tertiaryButtonColor,
                           onPressed: () {

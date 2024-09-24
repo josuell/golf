@@ -155,11 +155,9 @@ class StepPlanVideo extends StatelessWidget {
                                   ),
                                 ],
                               ),
-                              // const SizedBox(
-                              //   height: 10,
-                              // ),
                               Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                mainAxisAlignment:
+                                    MainAxisAlignment.spaceBetween,
                                 children: [
                                   Row(
                                     children: [
@@ -176,56 +174,64 @@ class StepPlanVideo extends StatelessWidget {
                                       )
                                     ],
                                   ),
-                                  Visibility(
-                                    visible: stepPlan.form!.isNotEmpty,
-                                    child: SizedBox(
-                                      width: 65,
-                                      child: IconTextButton(
-                                        backgroundColor: Colors.transparent,
-                                        foregroundColor: ColorsPallete.blue80,
-                                        iconHeight: 15,
-                                        icon: SvgPicture.asset(
-                                          AppIconAssets.eyeIconSVG,
-                                          fit: BoxFit.cover,
-                                        ),
-                                        isUpperCase: false,
-                                        isExpanded: false,
-                                        textAlign: TextAlign.start,
-                                        alignment: MainAxisAlignment.start,
-                                        fontWeight: FontWeight.normal,
-                                        text: word.form,
-                                        overflow: TextOverflow.clip,
-                                        textStyle:
-                                            textTheme.displaySmall!.copyWith(
-                                          fontSize: 12.8,
-                                        ),
-                                        onPressed: () {
-                                          showDialog(
-                                            context: context,
-                                            builder: (context) {
-                                              return AlertDialog(
-                                                backgroundColor: Colors.white,
-                                                shape: RoundedRectangleBorder(
-                                                  borderRadius:
-                                                      BorderRadius.circular(15),
-                                                ),
-                                                contentPadding: EdgeInsets.zero,
-                                                insetPadding:
-                                                    const EdgeInsets.symmetric(
-                                                  horizontal: 0,
-                                                  vertical: 10,
-                                                ),
-                                                content: TrainingSheet(
-                                                  stepPlanId: stepPlan.id,
-                                                ),
+                                  stepPlan.form!.isNotEmpty
+                                      ? SizedBox(
+                                          width: 65,
+                                          child: IconTextButton(
+                                            backgroundColor: Colors.transparent,
+                                            foregroundColor:
+                                                ColorsPallete.blue80,
+                                            iconHeight: 15,
+                                            icon: SvgPicture.asset(
+                                              AppIconAssets.eyeIconSVG,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            isUpperCase: false,
+                                            isExpanded: false,
+                                            textAlign: TextAlign.start,
+                                            alignment: MainAxisAlignment.start,
+                                            fontWeight: FontWeight.normal,
+                                            text: word.form,
+                                            overflow: TextOverflow.clip,
+                                            textStyle: textTheme.displaySmall!
+                                                .copyWith(
+                                              fontSize: 12.8,
+                                            ),
+                                            onPressed: () {
+                                              showDialog(
+                                                context: context,
+                                                builder: (context) {
+                                                  return AlertDialog(
+                                                    backgroundColor:
+                                                        Colors.white,
+                                                    shape:
+                                                        RoundedRectangleBorder(
+                                                      borderRadius:
+                                                          BorderRadius.circular(
+                                                              15),
+                                                    ),
+                                                    contentPadding:
+                                                        EdgeInsets.zero,
+                                                    insetPadding:
+                                                        const EdgeInsets
+                                                            .symmetric(
+                                                      horizontal: 0,
+                                                      vertical: 10,
+                                                    ),
+                                                    content: TrainingSheet(
+                                                      stepPlanId: stepPlan.id,
+                                                    ),
+                                                  );
+                                                },
                                               );
                                             },
-                                          );
-                                        },
-                                        padding: EdgeInsets.zero,
-                                      ),
-                                    ),
-                                  ),
+                                            padding: EdgeInsets.zero,
+                                          ),
+                                        )
+                                      : const SizedBox(
+                                          width: 65,
+                                          height: 15,
+                                        ),
                                 ],
                               ),
                             ],
@@ -264,7 +270,9 @@ class StepPlanVideo extends StatelessWidget {
                               padding: EdgeInsets.zero,
                             ),
                           ),
-                          const SizedBox(height: 20,),
+                          const SizedBox(
+                            height: 20,
+                          ),
                           IconTextButton(
                             width: 60,
                             backgroundColor: Colors.transparent,

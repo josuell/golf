@@ -124,6 +124,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
               saveLastTrack();
             } else {
               _timer.cancel();
+              isPaused = true;
             }
           },
         );
@@ -160,6 +161,17 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
             setState(() {
               isTrainingFinished = false;
             });
+            Future.wait(
+              [
+                planProvider.getPlans(
+                  startDate: widget.start,
+                  endDate: widget.end,
+                ),
+                planProvider.getTrainingsOfTheDay(
+                  date: widget.selectedDate!,
+                ),
+              ],
+            );
             Future.delayed(const Duration(milliseconds: 900), () {
               Navigator.of(context).pop();
             });
@@ -455,6 +467,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                             setState(() {
                                               durationString = FormatStringUtils
                                                   .formatDuration(duration);
+                                              print("object");
                                             });
                                             controller.changeVideo(
                                               playVideoFrom: initVideo(),

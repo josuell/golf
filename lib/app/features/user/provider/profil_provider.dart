@@ -26,6 +26,14 @@ class ProfilProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> sendTimezone(String timezone) async{
+    try {
+      await _service.sendTimezone(timezone);
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   Future<void> getProfil(BuildContext context) async {
     try {
       onLoading(true);

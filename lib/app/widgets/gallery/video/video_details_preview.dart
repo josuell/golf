@@ -54,11 +54,17 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
       child: Stack(
         fit: StackFit.expand,
         children: [
-          CustomCachedImage(
-            imageUrl: widget.defaultImageUrl,
+          ClipRRect(
+            borderRadius: BorderRadius.circular(16),
+            child: CustomCachedImage(
+              imageUrl: widget.defaultImageUrl,
+            ),
           ),
           Container(
-            color: ColorsPallete.blue80.withOpacity(.6),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: ColorsPallete.blue80.withOpacity(.6),
+            ),
           ),
           Positioned.fill(
             child: Center(
