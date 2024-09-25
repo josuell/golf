@@ -14,7 +14,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-
 import '../features/auth/provider/auth_provider.dart';
 
 class SplashScreen extends StatefulWidget {
