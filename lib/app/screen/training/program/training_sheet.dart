@@ -122,6 +122,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
         enableSwipe: true,
         autoSpacing: false,
         pageFling: false,
+        fitEachPage: true,
       ),
     );
   }

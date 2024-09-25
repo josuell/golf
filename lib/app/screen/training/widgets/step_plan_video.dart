@@ -76,17 +76,21 @@ class StepPlanVideo extends StatelessWidget {
                       children: [
                         Row(
                           children: [
-                            SizedBox(
-                              height: 10,
-                              width: 15,
-                              child: Transform.scale(
-                                scale: 0.9,
-                                child: Checkbox(
-                                    side: const BorderSide(
-                                        color: ColorsPallete.grey60, width: 1),
-                                    value: stepPlan.video.isViewed,
-                                    activeColor: ColorsPallete.green60,
-                                    onChanged: (value) async {}),
+                            IgnorePointer(
+                              child: SizedBox(
+                                height: 10,
+                                width: 15,
+                                child: Transform.scale(
+                                  scale: 0.9,
+                                  child: Checkbox(
+                                      side: const BorderSide(
+                                          color: ColorsPallete.grey60, width: 1),
+                                      value: stepPlan.video.isViewed,
+                                      activeColor: ColorsPallete.green60,
+                                      onChanged: (value) async {
+                                        //here
+                                      }),
+                                ),
                               ),
                             ),
                             const SizedBox(
@@ -98,32 +102,39 @@ class StepPlanVideo extends StatelessWidget {
                             ),
                           ],
                         ),
-                        const SizedBox(
-                          width: 30,
-                        ),
-                        Row(
-                          children: [
-                            SizedBox(
-                              height: 10,
-                              width: 15,
-                              child: Transform.scale(
-                                scale: 0.9,
-                                child: Checkbox(
-                                    side: const BorderSide(
-                                        color: ColorsPallete.grey60, width: 1),
-                                    value: stepPlan.video.isViewed,
-                                    activeColor: ColorsPallete.green60,
-                                    onChanged: (value) async {}),
-                              ),
+                        // const SizedBox(
+                        //   width: 30,
+                        // ),
+                        InkWell(
+                          onTap: onCompleted,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 30,vertical: 0),
+                            child: Row(
+                              
+                              children: [
+                                SizedBox(
+                                  height: 10,
+                                  width: 15,
+                                  child: Transform.scale(
+                                    scale: 0.9,
+                                    child: Checkbox(
+                                        side: const BorderSide(
+                                            color: ColorsPallete.grey60, width: 1),
+                                        value: stepPlan.video.isCompleted,
+                                        activeColor: ColorsPallete.green60,
+                                        onChanged: (value) async {}),
+                                  ),
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                  word.acquired,
+                                  style: textTheme.displayMedium,
+                                ),
+                              ],
                             ),
-                            const SizedBox(
-                              width: 10,
-                            ),
-                            Text(
-                              word.acquired,
-                              style: textTheme.displayMedium,
-                            ),
-                          ],
+                          ),
                         )
                       ],
                     ),
@@ -162,7 +173,7 @@ class StepPlanVideo extends StatelessWidget {
                                     ),
                                     contentPadding: EdgeInsets.zero,
                                     insetPadding:
-                                        const EdgeInsets.symmetric(vertical: 10),
+                                        const EdgeInsets.symmetric(vertical: 10,horizontal: 0),
                                     content:
                                         TrainingSheet(stepPlanId: stepPlan.id),
                                   );
