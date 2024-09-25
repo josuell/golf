@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -72,7 +72,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   Future<void> sendTimezone() async {
     ProfilProvider profilProvider =
         Provider.of<ProfilProvider>(context, listen: false);
-    String currentTimeZone = await FlutterNativeTimezone.getLocalTimezone();
+    String currentTimeZone = await FlutterTimezone.getLocalTimezone();
     profilProvider.sendTimezone(currentTimeZone);
     print("timezone: $currentTimeZone");
   }
