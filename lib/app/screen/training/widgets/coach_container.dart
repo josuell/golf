@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
-import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class CoachContainer extends StatelessWidget {
@@ -36,10 +36,19 @@ class CoachContainer extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        CustomCircleAvatar(
-            fromUrl: true,
-            imageUrl: imageUrl,
-            borderColor: ColorsPallete.blue80),
+        Container(
+          width: 42,
+          height: 42,
+          clipBehavior: Clip.antiAlias,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(100),
+            border: Border.all(
+              color: ColorsPallete.blue80,
+              width: 2,
+            ),
+          ),
+          child: ClipRRect(borderRadius: BorderRadius.circular(100),child: CustomCachedImage(imageUrl: imageUrl,),),
+        ),
         Text(
           name,
           maxLines: 3,

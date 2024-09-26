@@ -33,12 +33,11 @@ class StepPlanVideo extends StatelessWidget {
     return Consumer2<HelperProvider, ProgramProvider>(
         builder: (context, provider, child, programProvider) {
       return SizedBox(
-        height: 110,
+        height: 104,
         child: Row(
           children: [
             SizedBox(
               width: 104,
-              height: 104,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: VideoDetailsPreview(
@@ -63,7 +62,6 @@ class StepPlanVideo extends StatelessWidget {
                 padding: const EdgeInsets.symmetric(horizontal: 8),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       stepPlan.name,
@@ -76,225 +74,186 @@ class StepPlanVideo extends StatelessWidget {
                     ),
                     Row(
                       children: [
-                        Expanded(
-                          child: Column(
-                            children: [
-                              Row(
-                                children: [
-                                  Row(
-                                    children: [
-                                      IgnorePointer(
-                                        child: SizedBox(
-                                          height: 10,
-                                          width: 15,
-                                          child: Transform.scale(
-                                            scale: 0.9,
-                                            child: Checkbox(
-                                              value: stepPlan.video.isViewed,
-                                              activeColor:
-                                                  ColorsPallete.green60,
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                              ),
-                                              side: const BorderSide(
-                                                color: ColorsPallete.grey60,
-                                                width: 1,
-                                              ),
-                                              onChanged: (value) async {},
-                                            ),
-                                          ),
-                                        ),
-                                      ),
-                                      const SizedBox(
-                                        width: 10,
-                                      ),
-                                      Text(
-                                        word.view,
-                                        style: textTheme.displayMedium,
-                                      ),
-                                    ],
+                        Row(
+                          children: [
+                            IgnorePointer(
+                              child: SizedBox(
+                                height: 10,
+                                width: 15,
+                                child: Transform.scale(
+                                  scale: 0.9,
+                                  child: Checkbox(
+                                      side: const BorderSide(
+                                          color: ColorsPallete.grey60, width: 1),
+                                      value: stepPlan.video.isViewed,
+                                      activeColor: ColorsPallete.green60,
+                                      onChanged: (value) async {
+                                        //here
+                                      }),
+                                ),
+                              ),
+                            ),
+                            const SizedBox(
+                              width: 10,
+                            ),
+                            Text(
+                              word.view,
+                              style: textTheme.displayMedium,
+                            ),
+                          ],
+                        ),
+                        // const SizedBox(
+                        //   width: 30,
+                        // ),
+                        InkWell(
+                          onTap: onCompleted,
+                          child: Container(
+                            margin: const EdgeInsets.symmetric(horizontal: 30,vertical: 0),
+                            child: Row(
+                              
+                              children: [
+                                SizedBox(
+                                  height: 10,
+                                  width: 15,
+                                  child: Transform.scale(
+                                    scale: 0.9,
+                                    child: Checkbox(
+                                        side: const BorderSide(
+                                            color: ColorsPallete.grey60, width: 1),
+                                        value: stepPlan.video.isCompleted,
+                                        activeColor: ColorsPallete.green60,
+                                        onChanged: (value) async {}),
                                   ),
-                                  const SizedBox(
-                                    width: 30,
-                                  ),
-                                  InkWell(
-                                    onTap: onCompleted,
-                                    child: Row(
-                                      children: [
-                                        SizedBox(
-                                          height: 0,
-                                          width: 15,
-                                          child: Transform.scale(
-                                            scale: 0.9,
-                                            child: Checkbox(
-                                              value: stepPlan.video.isCompleted,
-                                              activeColor:
-                                                  ColorsPallete.green60,
-                                              shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(5),
-                                              ),
-                                              side: const BorderSide(
-                                                color: ColorsPallete.grey60,
-                                                width: 1,
-                                              ),
-                                              onChanged: (value) async {},
-                                            ),
-                                          ),
-                                        ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
-                                        Text(
-                                          word.acquired,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                      ],
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                  word.acquired,
+                                  style: textTheme.displayMedium,
+                                ),
+                              ],
+                            ),
+                          ),
+                        )
+                      ],
+                    ),
+                    const SizedBox(
+                      height: 15,
+                    ),
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                      children: [
+                        Row(
+                          children: [
+                            SvgPicture.asset(
+                              AppIconAssets.browserIcon,
+                              height: 15,
+                              fit: BoxFit.cover,
+                            ),
+                            const SizedBox(
+                              width: 8,
+                            ),
+                            DurationText(
+                              duration: stepPlan.video.duration!,
+                            )
+                          ],
+                        ),
+                        Visibility(
+                          visible: stepPlan.form!.isNotEmpty,
+                          child: InkWell(
+                            onTap: () {
+                              showDialog(
+                                context: context,
+                                builder: (context) {
+                                  return AlertDialog(
+                                    backgroundColor: ColorsPallete.white,
+                                    shape: RoundedRectangleBorder(
+                                      borderRadius: BorderRadius.circular(15),
                                     ),
-                                  ),
-                                ],
-                              ),
-                              Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceBetween,
-                                children: [
-                                  Row(
-                                    children: [
-                                      SvgPicture.asset(
-                                        AppIconAssets.browserIcon,
-                                        height: 15,
-                                        fit: BoxFit.cover,
-                                      ),
-                                      const SizedBox(
-                                        width: 8,
-                                      ),
-                                      DurationText(
-                                        duration: stepPlan.video.duration!,
-                                      )
-                                    ],
-                                  ),
-                                  stepPlan.form!.isNotEmpty
-                                      ? SizedBox(
-                                          width: 65,
-                                          child: IconTextButton(
-                                            backgroundColor: Colors.transparent,
-                                            foregroundColor:
-                                                ColorsPallete.blue80,
-                                            iconHeight: 15,
-                                            icon: SvgPicture.asset(
-                                              AppIconAssets.eyeIconSVG,
-                                              fit: BoxFit.cover,
-                                            ),
-                                            isUpperCase: false,
-                                            isExpanded: false,
-                                            textAlign: TextAlign.start,
-                                            alignment: MainAxisAlignment.start,
-                                            fontWeight: FontWeight.normal,
-                                            text: word.form,
-                                            overflow: TextOverflow.clip,
-                                            textStyle: textTheme.displaySmall!
-                                                .copyWith(
-                                              fontSize: 12.8,
-                                            ),
-                                            onPressed: () {
-                                              showDialog(
-                                                context: context,
-                                                builder: (context) {
-                                                  return AlertDialog(
-                                                    backgroundColor:
-                                                        Colors.white,
-                                                    shape:
-                                                        RoundedRectangleBorder(
-                                                      borderRadius:
-                                                          BorderRadius.circular(
-                                                              15),
-                                                    ),
-                                                    contentPadding:
-                                                        EdgeInsets.zero,
-                                                    insetPadding:
-                                                        const EdgeInsets
-                                                            .symmetric(
-                                                      horizontal: 0,
-                                                      vertical: 10,
-                                                    ),
-                                                    content: TrainingSheet(
-                                                      stepPlanId: stepPlan.id,
-                                                    ),
-                                                  );
-                                                },
-                                              );
-                                            },
-                                            padding: EdgeInsets.zero,
-                                          ),
-                                        )
-                                      : const SizedBox(
-                                          width: 65,
-                                          height: 15,
-                                        ),
-                                ],
-                              ),
-                            ],
+                                    contentPadding: EdgeInsets.zero,
+                                    insetPadding:
+                                        const EdgeInsets.symmetric(vertical: 10,horizontal: 0),
+                                    content:
+                                        TrainingSheet(stepPlanId: stepPlan.id),
+                                  );
+                                },
+                              );
+                            },
+                            child: Row(
+                              children: [
+                                SvgPicture.asset(
+                                  AppIconAssets.eyeIconSVG,
+                                  height: 15,
+                                  fit: BoxFit.cover,
+                                ),
+                                const SizedBox(
+                                  width: 10,
+                                ),
+                                Text(
+                                  word.form,
+                                  style: textTheme.displayMedium,
+                                ),
+                              ],
+                            ),
                           ),
                         ),
                       ],
+                    ),
+                    const SizedBox(
+                      height: 15.25,
                     ),
                     Expanded(
                       child: Row(
                         mainAxisAlignment: MainAxisAlignment.spaceBetween,
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Expanded(
-                            child: IconTextButton(
-                              backgroundColor: Colors.transparent,
-                              foregroundColor: ColorsPallete.blue80,
-                              iconSpacer: 5,
-                              icon: SvgPicture.asset(
-                                AppIconAssets.calreal,
-                                height: 20,
-                                fit: BoxFit.none,
-                              ),
-                              isRounded: false,
-                              isWidthExpanded: false,
-                              isUpperCase: false,
-                              isExpanded: false,
-                              textAlign: TextAlign.start,
-                              alignment: MainAxisAlignment.start,
-                              text: word.addToMyPlan,
-                              overflow: TextOverflow.clip,
-                              fontWeight: FontWeight.normal,
-                              textStyle: textTheme.displaySmall!.copyWith(
-                                fontSize: 12.8,
-                              ),
-                              onPressed: () {},
-                              padding: EdgeInsets.zero,
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
                           IconTextButton(
-                            width: 60,
+                            padding: EdgeInsets.zero,
                             backgroundColor: Colors.transparent,
-                            foregroundColor: ColorsPallete.grey60,
-                            iconHeight: 12,
+                            foregroundColor: ColorsPallete.blue80,
+                            iconSpacer: 5,
+                            text: word.addToMyPlan,
+                            onPressed: () {},
                             isRounded: false,
-                            icon: SvgPicture.asset(
-                              AppIconAssets.starIcon2,
-                              fit: BoxFit.cover,
-                            ),
+                            isWidthExpanded: false,
                             isUpperCase: false,
                             isExpanded: false,
                             textAlign: TextAlign.start,
                             alignment: MainAxisAlignment.start,
-                            text: word.favorite,
+                            overflow: TextOverflow.clip,
                             fontWeight: FontWeight.normal,
                             textStyle: textTheme.displaySmall!.copyWith(
                               fontSize: 12.8,
                             ),
-                            onPressed: () {},
-                            padding: EdgeInsets.zero,
+                            icon: SvgPicture.asset(
+                              AppIconAssets.calreal,
+                              fit: BoxFit.none,
+                            ),
                           ),
+                          IconTextButton(
+                            padding: EdgeInsets.zero,
+                            backgroundColor: Colors.transparent,
+                            foregroundColor: ColorsPallete.blue80,
+                            iconSpacer: 5,
+                            text: word.favorite,
+                            onPressed: () {},
+                            isRounded: false,
+                            isWidthExpanded: false,
+                            isUpperCase: false,
+                            isExpanded: false,
+                            textAlign: TextAlign.start,
+                            alignment: MainAxisAlignment.start,
+                            overflow: TextOverflow.clip,
+                            fontWeight: FontWeight.normal,
+                            textStyle: textTheme.displaySmall!.copyWith(
+                              fontSize: 12.8,
+                            ),
+                            icon: SvgPicture.asset(
+                              AppIconAssets.starIcon2,
+                              fit: BoxFit.none,
+                            ),
+                          )
                         ],
                       ),
                     )

@@ -339,7 +339,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                     planProvider.preCreatedPlanData,
                                   )
                                       .then((value) async {
-                                    Future.wait(
+                                   await Future.wait(
                                       [
                                         planProvider.getPlans(
                                           startDate: widget.start,

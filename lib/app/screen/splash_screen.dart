@@ -3,10 +3,8 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_native_timezone/flutter_native_timezone.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -16,7 +14,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-
 import '../features/auth/provider/auth_provider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -33,19 +30,13 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    sendTimezone();
+    
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await loadAsync();
     });
   }
 
-  Future<void> sendTimezone() async {
-    ProfilProvider profilProvider =
-        Provider.of<ProfilProvider>(context, listen: false);
-    String currentTimeZone = await FlutterNativeTimezone.getLocalTimezone();
-    profilProvider.sendTimezone(currentTimeZone);
-    print("timezone: $currentTimeZone");
-  }
+  
 
   Future<void> loadAsync() async {
     HelperProvider utilsProvider =

@@ -189,11 +189,11 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                 Expanded(
                                   child: CustomButton(
                                     borderColor:
-                                        planProvider.trainingOfTheDay.isEmpty
+                                        planProvider.planDayWeekList.isEmpty
                                             ? ColorsPallete.grey40
                                             : ColorsPallete.red70,
                                     backgroundColor:
-                                        planProvider.trainingOfTheDay.isEmpty
+                                        planProvider.planDayWeekList.isEmpty
                                             ? ColorsPallete.grey40
                                             : ColorsPallete.red70,
                                     radius: 50,
@@ -206,7 +206,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                       ),
                                     ),
                                     onPressed: () {
-                                      planProvider.trainingOfTheDay.isEmpty
+                                      planProvider.planDayWeekList.isEmpty
                                           ? null
                                           : setState(() {
                                               showDeleting = true;
