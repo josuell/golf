@@ -1,11 +1,10 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class WelcomeVideoScreen extends StatefulWidget {
@@ -23,30 +22,37 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
     with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
-
-  late final PodPlayerController controller;
-  final Map<String, String> headers = {};
-
-  Map<String, String> initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
-    return headers;
-  }
+  late BetterPlayerController _betterPlayerController;
 
   @override
   void initState() {
-    initVimeoHeadersAutorization();
-    controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        widget.videoID,
-        httpHeaders: headers,
-      ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
-      ),
-    )..initialise();
     super.initState();
+
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      videoFormat: BetterPlayerVideoFormat.hls,
+      cacheConfiguration: const BetterPlayerCacheConfiguration(
+        useCache: true,
+        preCacheSize: 10 * 1024 * 1024,
+        maxCacheSize: 10 * 1024 * 1024,
+        maxCacheFileSize: 10 * 1024 * 1024,
+
+        ///Android only option to use cached video between app sessions
+        key: "testCacheKey",
+      ),
+    );
+    _betterPlayerController = BetterPlayerController(
+      const BetterPlayerConfiguration(
+        autoPlay: true,
+        aspectRatio: 16 / 9,
+        autoDispose: false,
+        controlsConfiguration: BetterPlayerControlsConfiguration(
+          enableQualities: true, // Enable quality control options
+        ),
+      ),
+      betterPlayerDataSource: betterPlayerDataSource,
+    );
 
     _animationController = AnimationController(
       vsync: this,
@@ -64,7 +70,7 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
 
   @override
   void dispose() {
-    controller.dispose();
+    _betterPlayerController.dispose();
     _animationController.dispose();
     super.dispose();
   }
@@ -108,10 +114,8 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
                       ],
                     ),
                   ),
-                  PodVideoPlayer(
-                    controller: controller,
-                    matchVideoAspectRatioToFrame: true,
-                    matchFrameAspectRatioToVideo: true,
+                  BetterPlayer(
+                    controller: _betterPlayerController,
                   ),
                   Expanded(
                     child: Padding(

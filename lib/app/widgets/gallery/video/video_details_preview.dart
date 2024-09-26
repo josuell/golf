@@ -5,7 +5,6 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:pod_player/pod_player.dart';
 
 class VideoDetailsPreview extends StatefulWidget {
   final bool? isLocked;
@@ -15,7 +14,6 @@ class VideoDetailsPreview extends StatefulWidget {
   final double? height;
   final String defaultImageUrl;
   final void Function() onThumbnailClicked;
-  final void Function(PodPlayerController controller)? videoController;
 
   const VideoDetailsPreview({
     super.key,
@@ -25,7 +23,6 @@ class VideoDetailsPreview extends StatefulWidget {
     this.lockIconSize = 65,
     required this.defaultImageUrl,
     this.height,
-    this.videoController,
     required this.onThumbnailClicked,
   });
 

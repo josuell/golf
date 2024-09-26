@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
@@ -16,13 +16,12 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart'
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playler.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -43,7 +42,7 @@ class ProgramDetailsScreen extends StatefulWidget {
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
-  late final PodPlayerController videoController;
+  late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
   int? maxLines = 6;
@@ -61,33 +60,44 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
 
   Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    await provider.getSubProgramDetails(widget.subProgramUuid);
-    videoController = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        FormatStringUtils.parseVimeoUrlToID(
-          provider.subProgramDetails!.video!.videoUrl!,
-        ),
-        httpHeaders: {
-          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
-        },
-      ),
-      podPlayerConfig: const PodPlayerConfig(
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
-      ),
-    );
-    await videoController.initialise().then((value) {
-      videoController.play();
+    await provider.getSubProgramDetails(widget.subProgramUuid).then((value) {
       setState(() {
         isInitialised = true;
       });
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        provider.subProgramDetails!.video!.videoUrl!,
+        videoFormat: BetterPlayerVideoFormat.hls,
+        cacheConfiguration: BetterPlayerCacheConfiguration(
+          useCache: true,
+          preCacheSize: 10 * 1024 * 1024,
+          maxCacheSize: 10 * 1024 * 1024,
+          maxCacheFileSize: 10 * 1024 * 1024,
+          key: provider.subProgramDetails!.video!.videoUrl!,
+        ),
+      );
+      _betterPlayerController = BetterPlayerController(
+        BetterPlayerConfiguration(
+          autoPlay: true,
+          aspectRatio: 16 / 9,
+          autoDispose: false,
+          placeholder: CustomCachedImage(
+            imageUrl: provider.subProgramDetails!.video!.thumbnail!,
+            defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          ),
+          controlsConfiguration: const BetterPlayerControlsConfiguration(
+            enableQualities: true,
+          ),
+        ),
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
     });
   }
 
   @override
   void dispose() {
-    videoController.pause();
-    videoController.dispose();
+    _betterPlayerController.pause();
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
@@ -149,50 +159,38 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                     child: Stack(
                                       alignment: Alignment.center,
                                       children: [
-                                        AspectRatio(
-                                          aspectRatio: 16 / 9,
-                                          child: !isInitialised
-                                              ? Container(
-                                                  color: Colors.black,
-                                                  child: Stack(
-                                                    alignment: Alignment.center,
-                                                    children: [
-                                                      Positioned.fill(
-                                                        child:
-                                                            CustomCachedImage(
-                                                          imageUrl: programProvider
-                                                                  .subProgramDetails!
-                                                                  .video!
-                                                                  .thumbnail ??
-                                                              "${ConstantValue.baseUrl}/image/image.png",
-                                                        ),
+                                        !isInitialised
+                                            ? Container(
+                                                color: Colors.black,
+                                                child: Stack(
+                                                  alignment: Alignment.center,
+                                                  children: [
+                                                    Positioned.fill(
+                                                      child: CustomCachedImage(
+                                                        imageUrl: programProvider
+                                                                .subProgramDetails!
+                                                                .video!
+                                                                .thumbnail ??
+                                                            "${ConstantValue.baseUrl}/image/image.png",
                                                       ),
-                                                      const CircularProgressIndicator(
-                                                        color: Colors.white,
-                                                      ),
-                                                    ],
-                                                  ),
-                                                )
-                                              : PodVideoPlayer(
-                                                  controller: videoController,
-                                                  matchVideoAspectRatioToFrame:
-                                                      true,
-                                                  matchFrameAspectRatioToVideo:
-                                                      true,
-                                                  videoThumbnail:
-                                                      DecorationImage(
-                                                    fit: BoxFit.cover,
-                                                    image:
-                                                        CachedNetworkImageProvider(
-                                                      programProvider
-                                                              .subProgramDetails!
-                                                              .video!
-                                                              .thumbnail ??
-                                                          "${ConstantValue.baseUrl}/image/image.png",
                                                     ),
-                                                  ),
+                                                    const CircularProgressIndicator(
+                                                      color: Colors.white,
+                                                    ),
+                                                  ],
                                                 ),
-                                        ),
+                                              )
+                                            : CustomBetterPlayler(
+                                                isMainVideo: true,
+                                                defaultImageUrl: programProvider
+                                                    .subProgramDetails!
+                                                    .video!
+                                                    .thumbnail!,
+                                                videoUrl: programProvider
+                                                    .subProgramDetails!
+                                                    .video!
+                                                    .videoUrl!,
+                                              ),
                                         Positioned(
                                           top: 50,
                                           child: SizedBox(
@@ -594,8 +592,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           CustomTextButton(
                             text: word.viewFullProgram,
                             onPressed: () {
-                              videoController.pause();
-
+                              _betterPlayerController.pause();
                               pushWithNavBar(
                                 context,
                                 MaterialPageRoute(
@@ -623,8 +620,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   text: word.buyProgram,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
-                                    videoController.pause();
-
+                                    _betterPlayerController.pause();
                                     pushWithNavBar(
                                       context,
                                       MaterialPageRoute(

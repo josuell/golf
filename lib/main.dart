@@ -36,7 +36,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
 
@@ -61,7 +60,6 @@ void main() async {
   Stripe.publishableKey = ConstantValue.stripePublishKey;
   await Stripe.instance.applySettings();
 
-  PodVideoPlayer.enableLogs = true;
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );

@@ -34,12 +34,11 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart
 import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/default_pod_playler.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playler.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -500,10 +499,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   onTap: () {
                     pushScreen(
                       context,
-                      screen: DefaultPodPlayler(
-                        videoId: FormatStringUtils.parseVimeoUrlToID(
-                          videosProvider.top10[index].videoUrl!,
-                        ),
+                      screen: CustomBetterPlayler(
+                        videoUrl: videosProvider.top10[index].videoUrl!,
                         defaultImageUrl: videosProvider.top10[index].thumbnail!,
                         video: videosProvider.top10[index],
                       ),

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
@@ -276,7 +275,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                   Colors.transparent,
                                               iconHeight: 26,
                                               icon: SvgPicture.asset(
-                                                 AppIconAssets.calreal,
+                                                AppIconAssets.calreal,
                                                 height: 20,
                                                 fit: BoxFit.none,
                                               ),

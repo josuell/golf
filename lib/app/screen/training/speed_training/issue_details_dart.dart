@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
@@ -15,7 +15,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class IssueDetailsScreen extends StatefulWidget {
@@ -30,9 +29,9 @@ class IssueDetailsScreen extends StatefulWidget {
 }
 
 class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
-  late final PodPlayerController controller;
+  late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  bool isInitialised = false;
+  bool isInitialised = true;
 
   @override
   void initState() {
@@ -45,32 +44,35 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   Future<void> fetchIssueDetails({bool refetch = false}) async {
     await Provider.of<SpeedTrainingProvider>(context, listen: false)
         .getIssueDetails(issue: widget.issue);
-    controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        FormatStringUtils.parseVimeoUrlToID(
-          widget.issue.details?.videoUrl ?? "",
-        ),
-        httpHeaders: {
-          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
-        },
-      ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      videoFormat: BetterPlayerVideoFormat.hls,
+      cacheConfiguration: const BetterPlayerCacheConfiguration(
+        useCache: true,
+        preCacheSize: 10 * 1024 * 1024,
+        maxCacheSize: 10 * 1024 * 1024,
+        maxCacheFileSize: 10 * 1024 * 1024,
+
+        ///Android only option to use cached video between app sessions
+        key: "testCacheKey",
       ),
     );
-    await controller.initialise().then((onValue) {
-      controller.play();
-      setState(() {
-        isInitialised = true;
-      });
-    });
+    _betterPlayerController = BetterPlayerController(
+      const BetterPlayerConfiguration(
+        autoPlay: true,
+        aspectRatio: 16 / 9,
+        controlsConfiguration: BetterPlayerControlsConfiguration(
+          enableQualities: true, // Enable quality control options
+        ),
+      ),
+      betterPlayerDataSource: betterPlayerDataSource,
+    );
   }
 
   @override
   void dispose() {
-    controller.dispose();
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
@@ -126,40 +128,28 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
-                              AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: !isInitialised
-                                    ? Container(
-                                        color: Colors.black,
-                                        child: Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            Positioned.fill(
-                                              child: CustomCachedImage(
-                                                imageUrl: widget.issue.details
-                                                        ?.thumbnail ??
-                                                    "${ConstantValue.baseUrl}/image/image.png",
-                                              ),
+                              !isInitialised
+                                  ? Container(
+                                      color: Colors.black,
+                                      child: Stack(
+                                        alignment: Alignment.center,
+                                        children: [
+                                          Positioned.fill(
+                                            child: CustomCachedImage(
+                                              imageUrl: widget.issue.details
+                                                      ?.thumbnail ??
+                                                  "${ConstantValue.baseUrl}/image/image.png",
                                             ),
-                                            const CircularProgressIndicator(
-                                              color: Colors.white,
-                                            ),
-                                          ],
-                                        ),
-                                      )
-                                    : PodVideoPlayer(
-                                        controller: controller,
-                                        matchVideoAspectRatioToFrame: true,
-                                        matchFrameAspectRatioToVideo: true,
-                                        videoThumbnail: DecorationImage(
-                                          fit: BoxFit.cover,
-                                          image: CachedNetworkImageProvider(
-                                            widget.issue.details?.thumbnail ??
-                                                "${ConstantValue.baseUrl}/image/image.png",
                                           ),
-                                        ),
+                                          const CircularProgressIndicator(
+                                            color: Colors.white,
+                                          ),
+                                        ],
                                       ),
-                              ),
+                                    )
+                                  : BetterPlayer(
+                                      controller: _betterPlayerController,
+                                    ),
                               Padding(
                                 padding: const EdgeInsets.all(16),
                                 child: Column(
@@ -225,9 +215,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                               description: widget.issue.details!
                                                   .solutions[index].description,
                                               onThumbnailClicked: () {
-                                                if (isInitialised) {
-                                                  controller.pause();
-                                                }
+                                                _betterPlayerController.pause();
                                                 VideoUtils.displayVideo(
                                                   context: context,
                                                   videoId: FormatStringUtils

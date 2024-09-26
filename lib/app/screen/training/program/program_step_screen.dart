@@ -17,7 +17,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:percent_indicator/linear_percent_indicator.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class ProgramStepScreen extends StatefulWidget {
@@ -37,7 +36,6 @@ class ProgramStepScreen extends StatefulWidget {
 class _ProgramStepScreenState extends State<ProgramStepScreen> {
   bool onError = false;
   Map<String, String> headers = {};
-  late PodPlayerController playerController;
 
   @override
   void initState() {
@@ -220,8 +218,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                             await Provider.of<ProgramProvider>(context,
                                     listen: false)
                                 .changeVideAcquiredValue(
-                              video: widget
-                                  .completeProgramNstep.stepPlanList[index].video,
+                              video: widget.completeProgramNstep
+                                  .stepPlanList[index].video,
                               isAcquired: !widget.completeProgramNstep
                                   .stepPlanList[index].video.isCompleted,
                             )

@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_rating_stars/flutter_rating_stars.dart';
@@ -19,8 +19,6 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
@@ -38,7 +36,7 @@ class MorphotypesDetailsScreen extends StatefulWidget {
 }
 
 class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
-  late final PodPlayerController controller;
+  late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
 
@@ -53,33 +51,39 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
   Future<void> fetchDetails() async {
     var provider = Provider.of<MorphotypesProvider>(context, listen: false);
     await provider.getDetails(trajectory: widget.trajectory);
-    controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        FormatStringUtils.parseVimeoUrlToID(
-          widget.trajectory.details?.video?.videoUrl ?? "",
-        ),
-        httpHeaders: {
-          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
-        },
-      ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      videoFormat: BetterPlayerVideoFormat.hls,
+      cacheConfiguration: const BetterPlayerCacheConfiguration(
+        useCache: true,
+        preCacheSize: 10 * 1024 * 1024,
+        maxCacheSize: 10 * 1024 * 1024,
+        maxCacheFileSize: 10 * 1024 * 1024,
+
+        ///Android only option to use cached video between app sessions
+        key: "testCacheKey",
       ),
     );
-
-    await controller.initialise().then((onValue) {
-      controller.play();
-      setState(() {
-        isInitialised = true;
-      });
-    });
+    _betterPlayerController = BetterPlayerController(
+      BetterPlayerConfiguration(
+        autoPlay: true,
+        aspectRatio: 16 / 9,
+        placeholder: CustomCachedImage(
+          imageUrl: widget.trajectory.details?.video?.thumbnail ??
+              "${ConstantValue.baseUrl}/image/image.png",
+        ),
+        controlsConfiguration: const BetterPlayerControlsConfiguration(
+          enableQualities: true, // Enable quality control options
+        ),
+      ),
+      betterPlayerDataSource: betterPlayerDataSource,
+    );
   }
 
   @override
   void dispose() {
-    controller.dispose();
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
@@ -129,45 +133,12 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                           edgeOffset: 10,
                           child: ListView(
                             children: [
-                              AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: !isInitialised
-                                    ? Container(
-                                        color: Colors.black,
-                                        child: Stack(
-                                          alignment: Alignment.center,
-                                          children: [
-                                            Positioned.fill(
-                                              child: CustomCachedImage(
-                                                imageUrl: widget
-                                                        .trajectory
-                                                        .details
-                                                        ?.video
-                                                        ?.thumbnail ??
-                                                    "${ConstantValue.baseUrl}/image/image.png",
-                                              ),
-                                            ),
-                                            const CircularProgressIndicator(
-                                              color: Colors.white,
-                                            ),
-                                          ],
-                                        ),
-                                      )
-                                    : PodVideoPlayer(
-                                        controller: controller,
-                                        matchVideoAspectRatioToFrame: true,
-                                        matchFrameAspectRatioToVideo: true,
-                                        videoThumbnail: DecorationImage(
-                                          image: CachedNetworkImageProvider(
-                                            widget.trajectory.details?.video
-                                                    ?.thumbnail ??
-                                                "${ConstantValue.baseUrl}/image/image.png",
-                                          ),
-                                        ),
-                                      ),
+                              BetterPlayer(
+                                controller: _betterPlayerController,
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
+                                padding: const EdgeInsets.symmetric(
+                                    horizontal: 12, vertical: 16),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
@@ -271,7 +242,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       height: 16,
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 2),
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 2),
                                       child: Column(
                                         children: List.generate(
                                             widget.trajectory.details?.metadata
@@ -288,7 +260,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                                 children: [
                                                   const Icon(
                                                     FontAwesomeIcons.check,
-                                                    color: ColorsPallete.green60,
+                                                    color:
+                                                        ColorsPallete.green60,
                                                     size: 12,
                                                   ),
                                                   const SizedBox(
@@ -296,10 +269,12 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                                   ),
                                                   Text(
                                                     "${metadata.title} :",
-                                                    style: textTheme.displayLarge!
+                                                    style: textTheme
+                                                        .displayLarge!
                                                         .copyWith(
                                                       color: Colors.white,
-                                                      fontWeight: FontWeight.bold,
+                                                      fontWeight:
+                                                          FontWeight.bold,
                                                     ),
                                                   )
                                                 ],
@@ -315,8 +290,12 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       ),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(horizontal: 4),
-                                      child: Column(crossAxisAlignment: CrossAxisAlignment.start,children: [
+                                      padding: const EdgeInsets.symmetric(
+                                          horizontal: 4),
+                                      child: Column(
+                                        crossAxisAlignment:
+                                            CrossAxisAlignment.start,
+                                        children: [
                                           const SizedBox(
                                             height: 20,
                                           ),
@@ -328,8 +307,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           ),
                                           Text(
                                             "${word.description} :",
-                                            style:
-                                                textTheme.displayLarge!.copyWith(
+                                            style: textTheme.displayLarge!
+                                                .copyWith(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -344,7 +323,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                             style: textTheme.displayMedium!
                                                 .copyWith(color: Colors.white),
                                           )
-                                        ],),
+                                        ],
+                                      ),
                                     ),
                                   ],
                                 ),

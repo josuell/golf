@@ -1,4 +1,4 @@
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
@@ -16,9 +16,7 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 // import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -32,9 +30,9 @@ class TrainingFaultsScreen extends StatefulWidget {
 class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
     with AutomaticKeepAliveClientMixin {
   List<SectionTrainingFaultModel>? fromSearch;
-  late final PodPlayerController controller;
+  late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  bool isInitialised = false;
+  bool isInitialised = true;
 
   @override
   void initState() {
@@ -47,34 +45,37 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
 
   @override
   void dispose() {
-    controller.dispose();
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
   Future<void> _fetchData({bool refetch = false}) async {
     var provider = Provider.of<TrainingFaultProvider>(context, listen: false);
     await provider.getTrainingFaults();
-    controller = PodPlayerController(
-      playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-        FormatStringUtils.parseVimeoUrlToID(
-          provider.trainingFaultParams.videoUrl!,
-        ),
-        httpHeaders: {
-          'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'
-        },
-      ),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: true,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      videoFormat: BetterPlayerVideoFormat.hls,
+      cacheConfiguration: const BetterPlayerCacheConfiguration(
+        useCache: true,
+        preCacheSize: 10 * 1024 * 1024,
+        maxCacheSize: 10 * 1024 * 1024,
+        maxCacheFileSize: 10 * 1024 * 1024,
+
+        ///Android only option to use cached video between app sessions
+        key: "testCacheKey",
       ),
     );
-    await controller.initialise().then((onValue) {
-      controller.play();
-      setState(() {
-        isInitialised = true;
-      });
-    });
+    _betterPlayerController = BetterPlayerController(
+      const BetterPlayerConfiguration(
+        autoPlay: true,
+        aspectRatio: 16 / 9,
+        controlsConfiguration: BetterPlayerControlsConfiguration(
+          enableQualities: true, // Enable quality control options
+        ),
+      ),
+      betterPlayerDataSource: betterPlayerDataSource,
+    );
   }
 
   @override
@@ -176,18 +177,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                           ),
                                         ),
                                       )
-                                    : PodVideoPlayer(
-                                        controller: controller,
-                                        matchVideoAspectRatioToFrame: true,
-                                        matchFrameAspectRatioToVideo: true,
-                                        videoThumbnail: DecorationImage(
-                                          fit: BoxFit.cover,
-                                          image: CachedNetworkImageProvider(
-                                            provider.trainingFaultParams
-                                                    .thumbnail ??
-                                                "${ConstantValue.baseUrl}/image/image.png",
-                                          ),
-                                        ),
+                                    : BetterPlayer(
+                                        controller: _betterPlayerController,
                                       ),
                               ),
                               const SizedBox(
@@ -255,12 +246,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                                     return TrainingFaultWidget(
                                                       fault: fault,
                                                       onFaultPressed: () {
-                                                        bool isInitialised =
-                                                            controller
-                                                                .isInitialised;
-                                                        if (isInitialised) {
-                                                          controller.pause();
-                                                        }
+                                                        _betterPlayerController
+                                                            .pause();
                                                         pushScreenWithNavBar(
                                                           context,
                                                           TrainingFaultDetailsScreen(

@@ -1,6 +1,6 @@
 import 'dart:async';
 
-import 'package:cached_network_image/cached_network_image.dart';
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -17,7 +17,6 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -45,8 +44,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   bool isPaused = true;
   late ProfilProvider profileProvider;
   late PlanProvider planProvider;
-  late final PodPlayerController controller;
-  bool isInitialised = false;
+
+  late BetterPlayerController _betterPlayerController;
   bool isTrainingFinished = false;
 
   @override
@@ -64,32 +63,37 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     setState(() {
       durationString = FormatStringUtils.formatDuration(duration);
     });
-    controller = PodPlayerController(
-      playVideoFrom: initVideo(),
-      podPlayerConfig: const PodPlayerConfig(
-        autoPlay: false,
-        isLooping: true,
-        videoQualityPriority: [1080, 720, 480, 360],
+
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      videoFormat: BetterPlayerVideoFormat.hls,
+      cacheConfiguration: const BetterPlayerCacheConfiguration(
+        useCache: true,
+        preCacheSize: 10 * 1024 * 1024,
+        maxCacheSize: 10 * 1024 * 1024,
+        maxCacheFileSize: 10 * 1024 * 1024,
+        key: "testCacheKey",
       ),
     );
-    await controller.initialise();
-    setState(() {
-      isInitialised = true;
-    });
-  }
-
-  PlayVideoFrom initVideo() {
-    return PlayVideoFrom.vimeoPrivateVideos(
-      FormatStringUtils.parseVimeoUrlToID(
-        planProvider.currentTraining!.videoUrl!,
+    _betterPlayerController = BetterPlayerController(
+      BetterPlayerConfiguration(
+        autoPlay: true,
+        aspectRatio: 16 / 9,
+        placeholder: CustomCachedImage(
+          imageUrl: "${ConstantValue.baseUrl}/image/image.png",
+        ),
+        controlsConfiguration: const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+        ),
       ),
-      httpHeaders: {'Authorization': 'Bearer ${ConstantValue.vimeoCredential}'},
+      betterPlayerDataSource: betterPlayerDataSource,
     );
   }
 
   @override
   void dispose() {
-    controller.dispose();
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
@@ -129,6 +133,15 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
           },
         );
       },
+    );
+  }
+
+  void nextVideo(String videoUrl) {
+    _betterPlayerController.setupDataSource(
+      BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        videoUrl,
+      ),
     );
   }
 
@@ -215,39 +228,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                 const SizedBox(
                   height: 24,
                 ),
-                AspectRatio(
-                  aspectRatio: 16 / 9,
-                  child: !isInitialised
-                      ? Container(
-                          color: Colors.black,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            children: [
-                              Positioned.fill(
-                                child: CustomCachedImage(
-                                  imageUrl: provider
-                                          .currentTraining!.videoThumbnail ??
-                                      "${ConstantValue.baseUrl}/image/image.png",
-                                ),
-                              ),
-                              const CircularProgressIndicator(
-                                color: Colors.white,
-                              ),
-                            ],
-                          ),
-                        )
-                      : PodVideoPlayer(
-                          controller: controller,
-                          matchVideoAspectRatioToFrame: true,
-                          matchFrameAspectRatioToVideo: true,
-                          videoThumbnail: DecorationImage(
-                            fit: BoxFit.cover,
-                            image: CachedNetworkImageProvider(
-                              provider.currentTraining!.videoThumbnail ??
-                                  "${ConstantValue.baseUrl}/image/image.png",
-                            ),
-                          ),
-                        ),
+                BetterPlayer(
+                  controller: _betterPlayerController,
                 ),
                 Expanded(
                   child: Container(
@@ -469,8 +451,9 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                                   .formatDuration(duration);
                                               print("object");
                                             });
-                                            controller.changeVideo(
-                                              playVideoFrom: initVideo(),
+                                            nextVideo(
+                                              provider
+                                                  .currentTraining!.videoUrl!,
                                             );
                                           },
                                           secondaryButtonAction: (ctx) {
@@ -524,8 +507,9 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                               durationString = FormatStringUtils
                                                   .formatDuration(duration);
                                             });
-                                            controller.changeVideo(
-                                              playVideoFrom: initVideo(),
+                                            nextVideo(
+                                              provider
+                                                  .currentTraining!.videoUrl!,
                                             );
                                           },
                                           secondaryButtonAction: (ctx) {

@@ -1,11 +1,10 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FifthQuestionForm extends StatefulWidget {
@@ -33,37 +32,43 @@ class FifthQuestionForm extends StatefulWidget {
 }
 
 class _FifthQuestionFormState extends State<FifthQuestionForm> {
-  late final PodPlayerController _controller;
-  final Map<String, String> headers = {};
-
-  Map<String, String> initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
-    return headers;
-  }
+  late BetterPlayerController _betterPlayerController;
 
   @override
   void initState() {
-    initVimeoHeadersAutorization();
+    super.initState();
     if (widget.videoID!.isNotEmpty) {
-      _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeo(
-          widget.videoID!,
-          httpHeaders: headers,
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        "https://spin360.madiapps.com/hls/playlist.m3u8",
+        videoFormat: BetterPlayerVideoFormat.hls,
+        cacheConfiguration: const BetterPlayerCacheConfiguration(
+          useCache: true,
+          preCacheSize: 10 * 1024 * 1024,
+          maxCacheSize: 10 * 1024 * 1024,
+          maxCacheFileSize: 10 * 1024 * 1024,
+
+          ///Android only option to use cached video between app sessions
+          key: "testCacheKey",
         ),
-        podPlayerConfig: const PodPlayerConfig(
+      );
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
           autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
+          aspectRatio: 16 / 9,
+          controlsConfiguration: BetterPlayerControlsConfiguration(
+            enableQualities: true, // Enable quality control options
+          ),
         ),
-      )..initialise();
-      super.initState();
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
     }
   }
 
   @override
   void dispose() {
     if (widget.videoID!.isNotEmpty) {
-      _controller.dispose();
+      _betterPlayerController.dispose();
     }
     super.dispose();
   }
@@ -77,10 +82,8 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.videoID!.isNotEmpty) ...[
-            PodVideoPlayer(
-              controller: _controller,
-              matchVideoAspectRatioToFrame: true,
-              matchFrameAspectRatioToVideo: true,
+            BetterPlayer(
+              controller: _betterPlayerController,
             ),
           ],
           Visibility(
