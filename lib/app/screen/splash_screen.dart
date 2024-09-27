@@ -30,13 +30,11 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
-    
+
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await loadAsync();
     });
   }
-
-  
 
   Future<void> loadAsync() async {
     HelperProvider utilsProvider =
@@ -91,7 +89,6 @@ class _SplashScreenState extends State<SplashScreen> {
           //   );
           // }
         }
-        authProvider.deleteAuthToken();
         throw Exception(e);
       }
     } else {

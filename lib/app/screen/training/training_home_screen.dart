@@ -35,7 +35,7 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart
 import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playler.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -68,12 +68,17 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       fetchData();
     });
   }
+
   Future<void> sendTimezone() async {
     ProfilProvider profilProvider =
         Provider.of<ProfilProvider>(context, listen: false);
-    String currentTimeZone = await FlutterTimezone.getLocalTimezone();
-    profilProvider.sendTimezone(currentTimeZone);
-    print("timezone: $currentTimeZone");
+    try {
+      String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+      await profilProvider.sendTimezone(currentTimeZone);
+      print("timezone: $currentTimeZone");
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<void> fetchData() async {
@@ -506,12 +511,15 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   showBadge: false,
                   index: index + 1,
                   onTap: () {
-                    pushScreen(
+                    pushWithoutNavBar(
                       context,
-                      screen: CustomBetterPlayler(
-                        videoUrl: videosProvider.top10[index].videoUrl!,
-                        defaultImageUrl: videosProvider.top10[index].thumbnail!,
-                        video: videosProvider.top10[index],
+                      MaterialPageRoute(
+                        builder: ((_) => VideoPreviewPlayer(
+                              videoUrl: videosProvider.top10[index].videoUrl!,
+                              defaultImageUrl:
+                                  videosProvider.top10[index].thumbnail!,
+                              video: videosProvider.top10[index],
+                            )),
                       ),
                     );
                   },

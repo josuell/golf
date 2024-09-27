@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playler.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_player.dart';
 
 class VideoUtils {
   static void displayVideo({
@@ -12,7 +12,7 @@ class VideoUtils {
     showGeneralDialog(
       context: context,
       pageBuilder: (context, animation, secondaryAnimation) {
-        return CustomBetterPlayler(
+        return VideoPreviewPlayer(
           defaultImageUrl: defaultImageUrl,
           videoUrl: videoModel!.videoUrl!,
           video: videoModel,

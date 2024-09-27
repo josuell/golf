@@ -15,7 +15,7 @@ class VideoModel {
     this.thumbnail,
     required this.uuid,
     this.duration,
-    this.isViewed,
+    this.isViewed = false,
     this.drill,
     this.goal,
   });

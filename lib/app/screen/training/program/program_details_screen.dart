@@ -16,7 +16,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart'
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playler.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -87,6 +87,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
           ),
           controlsConfiguration: const BetterPlayerControlsConfiguration(
             enableQualities: true,
+            showControls: true,
           ),
         ),
         betterPlayerDataSource: betterPlayerDataSource,
@@ -159,38 +160,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                     child: Stack(
                                       alignment: Alignment.center,
                                       children: [
-                                        !isInitialised
-                                            ? Container(
-                                                color: Colors.black,
-                                                child: Stack(
-                                                  alignment: Alignment.center,
-                                                  children: [
-                                                    Positioned.fill(
-                                                      child: CustomCachedImage(
-                                                        imageUrl: programProvider
-                                                                .subProgramDetails!
-                                                                .video!
-                                                                .thumbnail ??
-                                                            "${ConstantValue.baseUrl}/image/image.png",
-                                                      ),
-                                                    ),
-                                                    const CircularProgressIndicator(
-                                                      color: Colors.white,
-                                                    ),
-                                                  ],
-                                                ),
-                                              )
-                                            : CustomBetterPlayler(
-                                                isMainVideo: true,
-                                                defaultImageUrl: programProvider
-                                                    .subProgramDetails!
-                                                    .video!
-                                                    .thumbnail!,
-                                                videoUrl: programProvider
-                                                    .subProgramDetails!
-                                                    .video!
-                                                    .videoUrl!,
-                                              ),
+                                        SafeArea(
+                                          child: CustomBetterPlayer(
+                                            controller: _betterPlayerController,
+                                          ),
+                                        ),
                                         Positioned(
                                           top: 50,
                                           child: SizedBox(
@@ -531,9 +505,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                           .coachs![index];
                                                       return Container(
                                                         margin: const EdgeInsets
-                                                            .only(
-                                                          right: 15,
-                                                        ),
+                                                            .only(right: 15),
                                                         child: Column(
                                                           crossAxisAlignment:
                                                               CrossAxisAlignment
