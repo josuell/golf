@@ -88,8 +88,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     }
 
     // Subtract one day from the first day of the next month to get the last day of the current month
-    DateTime lastDayCurrentMonth =
-        firstDayNextMonth.subtract(const Duration(days: 1));
+    DateTime lastDayCurrentMonth =firstDayNextMonth.subtract(const Duration(days: 1));
 
     // Return the day of the last day of the current month, which gives the number of days in the month
     return lastDayCurrentMonth.day;
@@ -130,7 +129,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     if (newDay > daysInNewMonth) {
       newDay = daysInNewMonth;
     }
-
+    print("datetime in switch month: ${DateTime(newYear, newMonth, newDay)}");
     return DateTime(newYear, newMonth, newDay);
   }
 
@@ -151,7 +150,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
     final weeks = divideMonthByWeek(selectedMonth);
-    final months = word.months.split(".").toList();
+    dynamic months = word.months.split(".");
     final days = word.days.split(".").toList();
     return Container(
       padding: const EdgeInsets.only(
@@ -269,6 +268,8 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                       onPressed: () {
                                         setState(() {
                                           selectedDate = date;
+                                          months = months[selectedDate.month - 1];
+                                          print("selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
                                         });
                                         final (startWeek, endWeek) =
                                             weekCorners();
