@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/app/screen/plan/my_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/percent_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/calendar/custom_inline_calendar.dart';
 import 'package:inside_golf_mobile/app/widgets/calendar/inline_calendar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -66,18 +65,15 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
               child: Column(
                 children: [
                   InlineCalendar(
-                      initialDate: DateTime.now(), onDateSelected: (date) {
-                        print("Selected Date: $date");
-                      }),
-                  // CustomInlineCalendar(
-                  //   selectedDate: selectedDate,
-                  //   onSelectedDate: (date, start, end) {
-                  //     selectedDate = date;
-                  //     startWeek = start;
-                  //     endWeek = end;
-                  //     _getTrainingOfTheDay();
-                  //   },
-                  // ),
+                    selectedDate: selectedDate,
+                    onSelectedDate:
+                        (DateTime date, DateTime start, DateTime end) {
+                      selectedDate = date;
+                      startWeek = startWeek;
+                      endWeek = end;
+                      _getTrainingOfTheDay();
+                    },
+                  ),
                   Expanded(
                     child: PlanHomeLayout(
                       start: startWeek,

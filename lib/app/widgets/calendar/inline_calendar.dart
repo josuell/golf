@@ -2,16 +2,18 @@ import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:intl/intl.dart'; // For date formatting
+import 'package:intl/intl.dart';
 
 class InlineCalendar extends StatefulWidget {
-  final DateTime initialDate;
-  final void Function(DateTime selectedDate) onDateSelected;
+  final DateTime selectedDate;
+  final void Function(
+          DateTime selectedDate, DateTime startWeek, DateTime endWeek)
+      onSelectedDate;
 
   const InlineCalendar({
     Key? key,
-    required this.initialDate,
-    required this.onDateSelected,
+    required this.selectedDate,
+    required this.onSelectedDate,
   }) : super(key: key);
 
   @override
@@ -26,7 +28,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
   @override
   void initState() {
     super.initState();
-    selectedDate = widget.initialDate;
+    selectedDate = widget.selectedDate;
     weeks = _generateWeeksInMonth(selectedDate);
     pageController = PageController(initialPage: _getInitialWeekIndex());
   }
@@ -67,11 +69,47 @@ class _InlineCalendarState extends State<InlineCalendar> {
         selectedDate.day == date.day;
   }
 
+  void setWeek() {
+    var (startWeek, endWeek) = weekCorners();
+    widget.onSelectedDate(selectedDate, startWeek, endWeek);
+  }
+
+  void _goToNextMonth() {
+    setState(() {
+      selectedDate = DateTime(selectedDate.year, selectedDate.month + 1, 1);
+      weeks = _generateWeeksInMonth(selectedDate);
+      pageController.jumpToPage(0); // Go to the first week of the new month
+    });
+    setWeek();
+  }
+
+  void _goToPreviousMonth() {
+    setState(() {
+      selectedDate = DateTime(selectedDate.year, selectedDate.month - 1, 1);
+      weeks = _generateWeeksInMonth(selectedDate);
+      pageController.jumpToPage(0); // Go to the first week of the new month
+    });
+    setWeek();
+  }
+
+  (DateTime start, DateTime end) weekCorners() {
+    DateTime startWeek = selectedDate;
+    DateTime endWeek = selectedDate;
+    while (startWeek.weekday != 1) {
+      startWeek = startWeek.subtract(const Duration(days: 1));
+    }
+    while (endWeek.weekday != 7) {
+      endWeek = endWeek.add(const Duration(days: 1));
+    }
+    return (startWeek, endWeek);
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     final days = word.days.split(".").toList();
+    final months = word.months.split('.');
 
     return Column(
       children: [
@@ -81,9 +119,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
               IconButton(
-                onPressed: () {
-                  setState(() {});
-                },
+                onPressed: _goToPreviousMonth,
                 icon: const Icon(
                   FontAwesomeIcons.chevronLeft,
                   size: 27,
@@ -91,11 +127,11 @@ class _InlineCalendarState extends State<InlineCalendar> {
                 ),
               ),
               Text(
-                DateFormat('MMMM yyyy').format(selectedDate),
-                style: textTheme.titleSmall,
+                "${months[selectedDate.month - 1]} ${selectedDate.year}",
+                style: textTheme.titleMedium,
               ),
               IconButton(
-                onPressed: () {},
+                onPressed: _goToNextMonth,
                 icon: const Icon(
                   FontAwesomeIcons.chevronRight,
                   size: 27,
@@ -108,64 +144,78 @@ class _InlineCalendarState extends State<InlineCalendar> {
         const SizedBox(height: 8),
         Column(
           children: [
-            Row(
-              mainAxisAlignment: MainAxisAlignment.spaceAround,
-              children: List.generate(7, (index) {
-                return Text(
-                  days[index].substring(0, 3),
-                  style: textTheme.displaySmall!.copyWith(
-                      color: ColorsPallete.grey60,
-                      fontSize: 14,
-                      fontWeight: FontWeight.bold),
-                );
-              }),
-            ),
             SizedBox(
-              height: 80,
+              height: 66,
               child: PageView.builder(
                 controller: pageController,
                 itemCount: weeks.length,
                 itemBuilder: (context, index) {
                   return Row(
-                    children: weeks[index].map((date) {
-                      final isSelected =
-                          _isSelected(date); // Check if the date is selected
+                    children: List.generate(7, (dayIndex) {
+                      DateTime date = weeks[index][dayIndex];
+                      final isSelected = _isSelected(date);
+
                       return Expanded(
                         child: GestureDetector(
                           onTap: () {
                             setState(() {
                               selectedDate = date;
                             });
-                            widget.onDateSelected(selectedDate);
+                            setWeek();
                           },
-                          child: Container(
-                            decoration: isSelected
-                                ? const BoxDecoration(
-                                    color: ColorsPallete
-                                        .blue80, // Highlight the selected date
-                                    borderRadius: const BorderRadius.only(
-                                      topLeft: Radius.circular(10),
-                                      topRight: Radius.circular(10),
-                                    ),
-                                  )
-                                : null,
-                            padding: const EdgeInsets.symmetric(vertical: 10),
-                            child: Text(
-                              textAlign: TextAlign.center,
-                              DateFormat('d').format(date),
-                              style: textTheme.displaySmall!.copyWith(
-                                color: isSelected
-                                    ? Colors.white
-                                    : ColorsPallete
-                                        .grey60, // Color text based on selection
-                                fontSize: 20,
-                                fontWeight: FontWeight.bold,
-                              ),
+                          child: InkWell(
+                            borderRadius: BorderRadius.circular(10),
+                            child: Column(
+                              children: [
+                                Container(
+                                  decoration: isSelected
+                                      ? const BoxDecoration(
+                                          color: ColorsPallete.blue80,
+                                          borderRadius: BorderRadius.only(
+                                            topLeft: Radius.circular(10),
+                                            topRight: Radius.circular(10),
+                                          ),
+                                        )
+                                      : null,
+                                  padding: const EdgeInsets.only(
+                                      top: 6.0,
+                                      bottom: 3.0,
+                                      left: 10.0,
+                                      right: 10.0),
+                                  child: Column(
+                                    children: [
+                                      Text(
+                                        days[dayIndex].substring(0, 3),
+                                        style: textTheme.bodyMedium!.copyWith(
+                                          color: isSelected
+                                              ? Colors.white
+                                              : ColorsPallete.grey60,
+                                          fontSize: 14,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 8,
+                                      ),
+                                      Text(
+                                        DateFormat('d').format(date),
+                                        style: textTheme.bodyMedium!.copyWith(
+                                          color: isSelected
+                                              ? Colors.white
+                                              : ColorsPallete.grey60,
+                                          fontSize: 20,
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ),
                       );
-                    }).toList(),
+                    }),
                   );
                 },
               ),
