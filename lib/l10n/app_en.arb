@@ -475,9 +475,9 @@
     "@momentSwing": {
         "description": "Mon swing du moment à retenir (garder le bon mind-set)"
     },
-    "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
+    "months":"January.February.March.April.May.June.July.August.September.October.November.December",
     "@months": {
-        "description": "Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre"
+        "description": "January.February.March.April.May.June.July.August.September.October.November.December"
     },
     "importVideo": "Importer une vidéo",
     "@importVideo": {
