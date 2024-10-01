@@ -1,6 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
@@ -8,12 +9,12 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/list_tile/correction_list_tile.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 
@@ -31,7 +32,7 @@ class IssueDetailsScreen extends StatefulWidget {
 class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  bool isInitialised = true;
+  bool isInitialised = false;
 
   @override
   void initState() {
@@ -42,38 +43,45 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   }
 
   Future<void> fetchIssueDetails({bool refetch = false}) async {
-    await Provider.of<SpeedTrainingProvider>(context, listen: false)
-        .getIssueDetails(issue: widget.issue);
+    SpeedTrainingProvider provider =
+        Provider.of<SpeedTrainingProvider>(context, listen: false);
+    await provider.getIssueDetails(issue: widget.issue);
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
-      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      widget.issue.details!.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: const BetterPlayerCacheConfiguration(
+      cacheConfiguration: BetterPlayerCacheConfiguration(
         useCache: true,
         preCacheSize: 10 * 1024 * 1024,
         maxCacheSize: 10 * 1024 * 1024,
         maxCacheFileSize: 10 * 1024 * 1024,
-
-        ///Android only option to use cached video between app sessions
-        key: "testCacheKey",
+        key: widget.issue.details!.uuid,
       ),
     );
     _betterPlayerController = BetterPlayerController(
-      const BetterPlayerConfiguration(
+      BetterPlayerConfiguration(
         autoPlay: true,
-        aspectRatio: 16 / 9,
-        controlsConfiguration: BetterPlayerControlsConfiguration(
-          enableQualities: true, // Enable quality control options
+        placeholder: CustomCachedImage(
+          imageUrl: widget.issue.details!.thumbnail,
+          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
         ),
+        autoDetectFullscreenDeviceOrientation: true,
+        autoDetectFullscreenAspectRatio: true,
+        deviceOrientationsAfterFullScreen: [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+        deviceOrientationsOnFullScreen: [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-  }
 
-  @override
-  void dispose() {
-    _betterPlayerController.dispose();
-    super.dispose();
+    setState(() {
+      isInitialised = true;
+    });
   }
 
   @override
@@ -109,7 +117,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       return Scaffold(
         key: _scaffoldKey,
         body: SafeArea(
-          child: !provider.isLoading && widget.issue.details != null
+          child: !provider.isLoading &&
+                  widget.issue.details != null &&
+                  isInitialised
               ? Column(
                   children: [
                     CustomAppBar(title: widget.issue.title),
@@ -128,28 +138,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         child: SingleChildScrollView(
                           child: Column(
                             children: [
-                              !isInitialised
-                                  ? Container(
-                                      color: Colors.black,
-                                      child: Stack(
-                                        alignment: Alignment.center,
-                                        children: [
-                                          Positioned.fill(
-                                            child: CustomCachedImage(
-                                              imageUrl: widget.issue.details
-                                                      ?.thumbnail ??
-                                                  "${ConstantValue.baseUrl}/image/image.png",
-                                            ),
-                                          ),
-                                          const CircularProgressIndicator(
-                                            color: Colors.white,
-                                          ),
-                                        ],
-                                      ),
-                                    )
-                                  : BetterPlayer(
-                                      controller: _betterPlayerController,
-                                    ),
+                              CustomBetterPlayer(
+                                controller: _betterPlayerController,
+                              ),
                               Padding(
                                 padding: const EdgeInsets.all(16),
                                 child: Column(
@@ -218,15 +209,12 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                                 _betterPlayerController.pause();
                                                 VideoUtils.displayVideo(
                                                   context: context,
-                                                  videoId: FormatStringUtils
-                                                      .parseVimeoUrlToID(
-                                                    widget
-                                                        .issue
-                                                        .details!
-                                                        .solutions[index]
-                                                        .video
-                                                        .videoUrl!,
-                                                  ),
+                                                  videoId: widget
+                                                      .issue
+                                                      .details!
+                                                      .solutions[index]
+                                                      .video
+                                                      .videoUrl!,
                                                   defaultImageUrl: widget
                                                       .issue
                                                       .details!

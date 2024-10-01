@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:provider/provider.dart';
 
 class VideoPreviewPlayer extends StatefulWidget {
@@ -38,9 +39,9 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
         preCacheSize: 10 * 1024 * 1024,
         maxCacheSize: 10 * 1024 * 1024,
         maxCacheFileSize: 10 * 1024 * 1024,
-
-        ///Android only option to use cached video between app sessions
-        key: widget.videoUrl,
+        key: widget.video != null
+            ? widget.video!.uuid
+            : widget.videoUrl.split("/").last,
       ),
     );
     _betterPlayerController = BetterPlayerController(
@@ -52,7 +53,9 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
         ),
         controlsConfiguration: const BetterPlayerControlsConfiguration(
-          enableQualities: true, // Enable quality control options
+          enableQualities: true,
+          showControls: false,
+          showControlsOnInitialize: false,
         ),
       ),
       betterPlayerDataSource: betterPlayerDataSource,
@@ -113,11 +116,18 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
             ),
           ),
           Positioned.fill(
-            child: AspectRatio(
-              aspectRatio: 16 / 9,
-              child: BetterPlayer(
-                controller: _betterPlayerController,
-              ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(
+                  child: AspectRatio(
+                    aspectRatio: 16 / 9,
+                    child: CustomBetterPlayer(
+                      controller: _betterPlayerController,
+                    ),
+                  ),
+                ),
+              ],
             ),
           ),
         ],

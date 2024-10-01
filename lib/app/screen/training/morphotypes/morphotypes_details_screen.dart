@@ -1,6 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_rating_stars/flutter_rating_stars.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -15,6 +16,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -53,38 +55,38 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
     await provider.getDetails(trajectory: widget.trajectory);
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
-      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      widget.trajectory.details!.video!.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: const BetterPlayerCacheConfiguration(
+      cacheConfiguration: BetterPlayerCacheConfiguration(
         useCache: true,
         preCacheSize: 10 * 1024 * 1024,
         maxCacheSize: 10 * 1024 * 1024,
         maxCacheFileSize: 10 * 1024 * 1024,
-
-        ///Android only option to use cached video between app sessions
-        key: "testCacheKey",
+        key: widget.trajectory.details!.video!.uuid,
       ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
         autoPlay: true,
         aspectRatio: 16 / 9,
+        autoDispose: true,
         placeholder: CustomCachedImage(
-          imageUrl: widget.trajectory.details?.video?.thumbnail ??
-              "${ConstantValue.baseUrl}/image/image.png",
+          imageUrl: widget.trajectory.details!.video!.thumbnail!,
+          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
         ),
-        controlsConfiguration: const BetterPlayerControlsConfiguration(
-          enableQualities: true, // Enable quality control options
-        ),
+        autoDetectFullscreenDeviceOrientation: true,
+        autoDetectFullscreenAspectRatio: true,
+        deviceOrientationsAfterFullScreen: [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+        deviceOrientationsOnFullScreen: [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-  }
-
-  @override
-  void dispose() {
-    _betterPlayerController.dispose();
-    super.dispose();
   }
 
   @override
@@ -133,7 +135,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                           edgeOffset: 10,
                           child: ListView(
                             children: [
-                              BetterPlayer(
+                              CustomBetterPlayer(
                                 controller: _betterPlayerController,
                               ),
                               Container(

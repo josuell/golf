@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
@@ -78,7 +80,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                         ),
                       ),
                       Positioned(
-                        top: 50,
+                        top: Platform.isIOS ? 50 : 30,
                         child: SizedBox(
                           width: MediaQuery.of(context).size.width,
                           child: CustomAppBar(

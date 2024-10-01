@@ -10,19 +10,19 @@ class FormatStringUtils {
     return {'lastName': lastName, 'firstName': firstName};
   }
 
-  static String parseVimeoUrlToID(String videoUrl) {
-    if (videoUrl.isNotEmpty) {
-      String path = videoUrl.split("/")[3];
-      return path;
-    }
-    return "";
-  }
+  // static String parseVimeoUrlToID(String videoUrl) {
+  //   if (videoUrl.isNotEmpty) {
+  //     String path = videoUrl.split("/")[3];
+  //     return path;
+  //   }
+  //   return "";
+  // }
 
   static Map<String, String> parseUrlToVimeoCredentials(String videoUrl) {
     if (videoUrl.isNotEmpty) {
       final splited = videoUrl.split("/").last.split("?").first;
       return {
-        "id": FormatStringUtils.parseVimeoUrlToID(videoUrl),
+        "id": videoUrl,
         "hash": splited,
       };
     }

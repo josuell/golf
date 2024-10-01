@@ -1,6 +1,8 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -8,10 +10,10 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 class WelcomeVideoScreen extends StatefulWidget {
-  final String videoID;
+  final String videoUrl;
   const WelcomeVideoScreen({
     super.key,
-    required this.videoID,
+    required this.videoUrl,
   });
 
   @override
@@ -30,26 +32,31 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
 
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
-      "https://spin360.madiapps.com/hls/playlist.m3u8",
+      widget.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: const BetterPlayerCacheConfiguration(
+      cacheConfiguration: BetterPlayerCacheConfiguration(
         useCache: true,
         preCacheSize: 10 * 1024 * 1024,
         maxCacheSize: 10 * 1024 * 1024,
         maxCacheFileSize: 10 * 1024 * 1024,
 
         ///Android only option to use cached video between app sessions
-        key: "testCacheKey",
+        key: widget.videoUrl,
       ),
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: true,
-        aspectRatio: 16 / 9,
-        autoDispose: false,
-        controlsConfiguration: BetterPlayerControlsConfiguration(
-          enableQualities: true, // Enable quality control options
-        ),
+        autoDetectFullscreenDeviceOrientation: true,
+        autoDetectFullscreenAspectRatio: true,
+        deviceOrientationsAfterFullScreen: [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+        deviceOrientationsOnFullScreen: [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
@@ -70,7 +77,6 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
 
   @override
   void dispose() {
-    _betterPlayerController.dispose();
     _animationController.dispose();
     super.dispose();
   }
@@ -114,7 +120,7 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
                       ],
                     ),
                   ),
-                  BetterPlayer(
+                  CustomBetterPlayer(
                     controller: _betterPlayerController,
                   ),
                   Expanded(

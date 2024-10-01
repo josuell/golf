@@ -1,5 +1,3 @@
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-
 class SectionParametersModel {
   SectionParamsModel? section1;
   SectionParamsModel? section2;
@@ -34,8 +32,7 @@ class SectionParamsModel {
   });
 
   SectionParamsModel.fromJson(Map<String, dynamic> json) {
-    sectionVideoUrl =
-        FormatStringUtils.parseVimeoUrlToID(json['sectionVideoUrl'] ?? "");
+    sectionVideoUrl = json['sectionVideoUrl'] ?? "";
     sectionQuestion = json['sectionQuestion'] ?? "";
   }
 }

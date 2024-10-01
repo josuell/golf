@@ -10,7 +10,6 @@ import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 
@@ -47,9 +46,7 @@ class StepPlanVideo extends StatelessWidget {
                   onThumbnailClicked: () {
                     VideoUtils.displayVideo(
                       context: context,
-                      videoId: FormatStringUtils.parseVimeoUrlToID(
-                        stepPlan.video.videoUrl!,
-                      ),
+                      videoId: stepPlan.video.videoUrl!,
                       defaultImageUrl: stepPlan.video.thumbnail!,
                       videoModel: stepPlan.video,
                     );
@@ -84,7 +81,8 @@ class StepPlanVideo extends StatelessWidget {
                                   scale: 0.9,
                                   child: Checkbox(
                                       side: const BorderSide(
-                                          color: ColorsPallete.grey60, width: 1),
+                                          color: ColorsPallete.grey60,
+                                          width: 1),
                                       value: stepPlan.video.isViewed,
                                       activeColor: ColorsPallete.green60,
                                       onChanged: (value) async {
@@ -108,9 +106,9 @@ class StepPlanVideo extends StatelessWidget {
                         InkWell(
                           onTap: onCompleted,
                           child: Container(
-                            margin: const EdgeInsets.symmetric(horizontal: 30,vertical: 0),
+                            margin: const EdgeInsets.symmetric(
+                                horizontal: 30, vertical: 0),
                             child: Row(
-                              
                               children: [
                                 SizedBox(
                                   height: 10,
@@ -119,7 +117,8 @@ class StepPlanVideo extends StatelessWidget {
                                     scale: 0.9,
                                     child: Checkbox(
                                         side: const BorderSide(
-                                            color: ColorsPallete.grey60, width: 1),
+                                            color: ColorsPallete.grey60,
+                                            width: 1),
                                         value: stepPlan.video.isCompleted,
                                         activeColor: ColorsPallete.green60,
                                         onChanged: (value) async {}),
@@ -172,8 +171,8 @@ class StepPlanVideo extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(15),
                                     ),
                                     contentPadding: EdgeInsets.zero,
-                                    insetPadding:
-                                        const EdgeInsets.symmetric(vertical: 10,horizontal: 0),
+                                    insetPadding: const EdgeInsets.symmetric(
+                                        vertical: 10, horizontal: 0),
                                     content:
                                         TrainingSheet(stepPlanId: stepPlan.id),
                                   );

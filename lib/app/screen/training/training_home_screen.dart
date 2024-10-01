@@ -836,7 +836,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         context: ctx,
         builder: (_) {
           return WelcomeVideoScreen(
-            videoID: questionProvider.welcomeVideoUrl,
+            videoUrl: questionProvider.welcomeVideoUrl,
           );
         });
   }

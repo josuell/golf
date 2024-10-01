@@ -3,6 +3,7 @@ import 'dart:async';
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
@@ -12,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -53,9 +55,49 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     super.initState();
     profileProvider = Provider.of<ProfilProvider>(context, listen: false);
     planProvider = Provider.of<PlanProvider>(context, listen: false);
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      planProvider.currentTraining!.videoUrl!,
+      videoFormat: BetterPlayerVideoFormat.hls,
+      cacheConfiguration: BetterPlayerCacheConfiguration(
+        useCache: true,
+        preCacheSize: 10 * 1024 * 1024,
+        maxCacheSize: 10 * 1024 * 1024,
+        maxCacheFileSize: 10 * 1024 * 1024,
+        key: planProvider.currentTraining!.uuid!,
+      ),
+    );
+    _betterPlayerController = BetterPlayerController(
+      BetterPlayerConfiguration(
+        autoPlay: true,
+        autoDispose: false,
+        placeholder: CustomCachedImage(
+          imageUrl: planProvider.currentTraining!.videoThumbnail!,
+          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+        ),
+        autoDetectFullscreenDeviceOrientation: true,
+        autoDetectFullscreenAspectRatio: true,
+        deviceOrientationsAfterFullScreen: [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+        deviceOrientationsOnFullScreen: [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
+      ),
+      betterPlayerDataSource: betterPlayerDataSource,
+    );
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await initParameter();
     });
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController.pause();
+    _betterPlayerController.dispose();
+    super.dispose();
   }
 
   Future<void> initParameter() async {
@@ -63,38 +105,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     setState(() {
       durationString = FormatStringUtils.formatDuration(duration);
     });
-
-    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network,
-      "https://spin360.madiapps.com/hls/playlist.m3u8",
-      videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: const BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: "testCacheKey",
-      ),
-    );
-    _betterPlayerController = BetterPlayerController(
-      BetterPlayerConfiguration(
-        autoPlay: true,
-        aspectRatio: 16 / 9,
-        placeholder: CustomCachedImage(
-          imageUrl: "${ConstantValue.baseUrl}/image/image.png",
-        ),
-        controlsConfiguration: const BetterPlayerControlsConfiguration(
-          enableQualities: true,
-        ),
-      ),
-      betterPlayerDataSource: betterPlayerDataSource,
-    );
-  }
-
-  @override
-  void dispose() {
-    _betterPlayerController.dispose();
-    super.dispose();
   }
 
   Future<int> getLastTrackSaved() async {
@@ -141,6 +151,17 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       BetterPlayerDataSource(
         BetterPlayerDataSourceType.network,
         videoUrl,
+        cacheConfiguration: BetterPlayerCacheConfiguration(
+          useCache: true,
+          preCacheSize: 10 * 1024 * 1024,
+          maxCacheSize: 10 * 1024 * 1024,
+          maxCacheFileSize: 10 * 1024 * 1024,
+          key: planProvider.currentTraining!.uuid!,
+        ),
+        placeholder: CustomCachedImage(
+          imageUrl: planProvider.currentTraining!.videoThumbnail!,
+          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+        ),
       ),
     );
   }
@@ -228,7 +249,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                 const SizedBox(
                   height: 24,
                 ),
-                BetterPlayer(
+                CustomBetterPlayer(
                   controller: _betterPlayerController,
                 ),
                 Expanded(

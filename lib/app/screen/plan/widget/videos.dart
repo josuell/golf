@@ -35,9 +35,7 @@ class _VideosState extends State<Videos> {
             onThumbnailClicked: () {
               VideoUtils.displayVideo(
                 context: context,
-                videoId: FormatStringUtils.parseVimeoUrlToID(
-                  widget.videoData.videoUrl,
-                ),
+                videoId: widget.videoData.videoUrl,
                 defaultImageUrl: widget.videoData.videoThumbnail,
               );
             },

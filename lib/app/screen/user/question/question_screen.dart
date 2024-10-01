@@ -208,25 +208,25 @@ class _QuestionScreenState extends State<QuestionScreen>
         question: questionModel.questionParameters!.section1!.sectionQuestion!,
         objectives: questionModel.objectives!,
         hcp: questionModel.hcp!,
-        videoID: questionModel.questionParameters!.section1!.sectionVideoUrl,
+        videoUrl: questionModel.questionParameters!.section1!.sectionVideoUrl,
       ),
       SecondQuestionForm(
         question: questionModel.questionParameters!.section2!.sectionQuestion!,
         trainingDayTime: questionModel.trainingDay!,
-        videoID: questionModel.questionParameters!.section2!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section2!.sectionVideoUrl!,
       ),
       ThirdQuestionForm(
         question: questionModel.questionParameters!.section3!.sectionQuestion!,
         trainingTimeValue: questionModel.trainingTimeValue!,
         trainingDay: questionModel.trainingDay!,
         trainingTimeResponse: userProvider.trainingDayResponse,
-        videoID: questionModel.questionParameters!.section3!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section3!.sectionVideoUrl!,
       ),
       FourthQuestionForm(
         question: questionModel.questionParameters!.section4!.sectionQuestion!,
         gameSectorImprovement: questionModel.gameSectorImprovement!,
         gameSectorImprovementValue: questionModel.gameSectorImprovementValue!,
-        videoID: questionModel.questionParameters!.section4!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section4!.sectionVideoUrl!,
       ),
       FifthQuestionForm(
         question: questionModel.questionParameters!.section5!.sectionQuestion!,
@@ -235,7 +235,7 @@ class _QuestionScreenState extends State<QuestionScreen>
         improvementPhysicValue: questionModel.improvementPhysicValue!,
         improvementTactic: questionModel.improvementTactic!,
         improvementMental: questionModel.improvementMental!,
-        videoID: questionModel.questionParameters!.section5!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section5!.sectionVideoUrl!,
       )
     ];
 

@@ -51,9 +51,9 @@ void main() async {
   dotenv.load(fileName: ".env");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
-    // DeviceOrientation.portraitDown,
+    DeviceOrientation.portraitDown,
     DeviceOrientation.landscapeLeft,
-    // DeviceOrientation.landscapeRight,
+    DeviceOrientation.landscapeRight,
   ]);
   await init();
 

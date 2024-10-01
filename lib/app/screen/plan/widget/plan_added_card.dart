@@ -168,9 +168,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                         onThumbnailClicked: () {
                           VideoUtils.displayVideo(
                             context: context,
-                            videoId: FormatStringUtils.parseVimeoUrlToID(
-                              widget.planCreatedModel.video!.videoUrl,
-                            ),
+                            videoId: widget.planCreatedModel.video!.videoUrl,
                             defaultImageUrl:
                                 widget.planCreatedModel.video!.videoThumbnail,
                           );

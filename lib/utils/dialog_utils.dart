@@ -83,10 +83,12 @@ class DialogUtils {
                 child: Text(
                   text,
                   textAlign: TextAlign.center,
-                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
-                        fontSize: 20,
-                        color: ColorsPallete.blue80,
-                      ),
+                  style: const TextStyle(
+                    fontSize: 20,
+                    color: ColorsPallete.blue80,
+                    fontWeight: FontWeight.bold,
+                    height: 1,
+                  ),
                 ),
               ),
             ),
@@ -97,7 +99,7 @@ class DialogUtils {
                   Visibility(
                     visible: primaryButtonIsVisible!,
                     child: SizedBox(
-                      width: MediaQuery.of(context).size.width,
+                      width: double.maxFinite,
                       child: IgnorePointer(
                         ignoring: ignoring,
                         child: CustomTextButton(
