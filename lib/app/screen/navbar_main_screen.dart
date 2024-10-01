@@ -4,6 +4,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
@@ -108,7 +109,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             },
             tabs: [
               PersistentTabConfig(
-                screen: const VideoPlayerBetter(), //const PlanHomeScreen(),
+                screen: const PlanHomeScreen(),
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.calendarIcon,
