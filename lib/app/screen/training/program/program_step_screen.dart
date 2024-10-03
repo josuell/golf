@@ -183,7 +183,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                                   MainAxisAlignment.end,
                                               children: [
                                                 Text(
-                                                  "${widget.completeProgramNstep.stepCompletedInPercent().round()}%",
+                                                  "${widget.completeProgramNstep.stepCompletedInPercent().toStringAsFixed(2)}%",
                                                   style: textTheme
                                                       .displayMedium!
                                                       .copyWith(
