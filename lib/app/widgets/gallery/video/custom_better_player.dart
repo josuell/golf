@@ -5,10 +5,14 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:syncfusion_flutter_sliders/sliders.dart';
 
 class CustomBetterPlayer extends StatefulWidget {
+  final GlobalKey? widgetKey;
   final BetterPlayerController controller;
   final bool? isDisposed;
   const CustomBetterPlayer(
-      {super.key, required this.controller, this.isDisposed = false});
+      {super.key,
+      required this.controller,
+      this.isDisposed = false,
+      this.widgetKey});
 
   @override
   State<CustomBetterPlayer> createState() => _CustomBetterPlayerState();
@@ -33,7 +37,8 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return BetterPlayer(controller: _betterPlayerController);
+    return BetterPlayer(
+        key: widget.widgetKey, controller: _betterPlayerController);
   }
 }
 

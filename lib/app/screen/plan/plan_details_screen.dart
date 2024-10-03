@@ -13,7 +13,6 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -49,6 +48,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
 
   late BetterPlayerController _betterPlayerController;
   bool isTrainingFinished = false;
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
   @override
   void initState() {
@@ -88,6 +88,14 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
         ],
       ),
       betterPlayerDataSource: betterPlayerDataSource,
+    );
+    _betterPlayerController.setOverriddenFit(BoxFit.contain);
+    _betterPlayerController.setBetterPlayerControlsConfiguration(
+      const BetterPlayerControlsConfiguration(
+        enableQualities: true,
+        playerTheme: BetterPlayerTheme.material,
+        enablePip: false,
+      ),
     );
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await initParameter();
@@ -251,7 +259,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                 const SizedBox(
                   height: 24,
                 ),
-                CustomBetterPlayer(
+                BetterPlayer(
+                  key: _betterPlayerKey,
                   controller: _betterPlayerController,
                 ),
                 Expanded(
