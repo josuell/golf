@@ -55,14 +55,13 @@ class _InlineCalendarState extends State<InlineCalendar> {
     return weeks;
   }
 
-  // Determine the initial week index to jump to
+ 
   int _getInitialWeekIndex() {
     DateTime firstDayOfMonth =
         DateTime(selectedDate.year, selectedDate.month, 1);
     return DateTime.now().difference(firstDayOfMonth).inDays ~/ 7;
   }
 
-  // Check if a date is selected
   bool _isSelected(DateTime date) {
     return selectedDate.year == date.year &&
         selectedDate.month == date.month &&
@@ -78,7 +77,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
     setState(() {
       selectedDate = DateTime(selectedDate.year, selectedDate.month + 1, 1);
       weeks = _generateWeeksInMonth(selectedDate);
-      pageController.jumpToPage(0); // Go to the first week of the new month
+      pageController.jumpToPage(0); 
     });
     setWeek();
   }
@@ -87,7 +86,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
     setState(() {
       selectedDate = DateTime(selectedDate.year, selectedDate.month - 1, 1);
       weeks = _generateWeeksInMonth(selectedDate);
-      pageController.jumpToPage(0); // Go to the first week of the new month
+      pageController.jumpToPage(0);
     });
     setWeek();
   }
@@ -113,39 +112,35 @@ class _InlineCalendarState extends State<InlineCalendar> {
 
     return Column(
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [
-              IconButton(
-                onPressed: _goToPreviousMonth,
-                icon: const Icon(
-                  FontAwesomeIcons.chevronLeft,
-                  size: 27,
-                  color: ColorsPallete.blue80,
-                ),
+        Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            IconButton(
+              onPressed: _goToPreviousMonth,
+              icon: const Icon(
+                FontAwesomeIcons.chevronLeft,
+                size: 27,
+                color: ColorsPallete.blue80,
               ),
-              Text(
-                "${months[selectedDate.month - 1]} ${selectedDate.year}",
-                style: textTheme.titleMedium,
+            ),
+            Text(
+              "${months[selectedDate.month - 1]} ${selectedDate.year}",
+              style: textTheme.titleMedium,
+            ),
+            IconButton(
+              onPressed: _goToNextMonth,
+              icon: const Icon(
+                FontAwesomeIcons.chevronRight,
+                size: 27,
+                color: ColorsPallete.blue80,
               ),
-              IconButton(
-                onPressed: _goToNextMonth,
-                icon: const Icon(
-                  FontAwesomeIcons.chevronRight,
-                  size: 27,
-                  color: ColorsPallete.blue80,
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
-        const SizedBox(height: 8),
         Column(
           children: [
             SizedBox(
-              height: 66,
+              height: 70,
               child: PageView.builder(
                 controller: pageController,
                 itemCount: weeks.length,
@@ -154,7 +149,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
                     children: List.generate(7, (dayIndex) {
                       DateTime date = weeks[index][dayIndex];
                       final isSelected = _isSelected(date);
-
+                  
                       return Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -167,47 +162,49 @@ class _InlineCalendarState extends State<InlineCalendar> {
                             borderRadius: BorderRadius.circular(10),
                             child: Column(
                               children: [
-                                Container(
-                                  decoration: isSelected
-                                      ? const BoxDecoration(
-                                          color: ColorsPallete.blue80,
-                                          borderRadius: BorderRadius.only(
-                                            topLeft: Radius.circular(10),
-                                            topRight: Radius.circular(10),
+                                Expanded(
+                                  child: Container(
+                                    decoration: isSelected
+                                        ? const BoxDecoration(
+                                            color: ColorsPallete.blue80,
+                                            borderRadius: BorderRadius.only(
+                                              topLeft: Radius.circular(10),
+                                              topRight: Radius.circular(10),
+                                            ),
+                                          )
+                                        : null,
+                                    padding: const EdgeInsets.only(
+                                        top: 6.3,
+                                        bottom: 6.0,
+                                        left: 10.0,
+                                        right: 10.0),
+                                    child: Column(
+                                      children: [
+                                        Text(
+                                          days[dayIndex].substring(0, 3),
+                                          style: textTheme.bodyMedium!.copyWith(
+                                            color: isSelected
+                                                ? Colors.white
+                                                : ColorsPallete.grey60,
+                                            fontSize: 14,
+                                            fontWeight: FontWeight.bold,
                                           ),
-                                        )
-                                      : null,
-                                  padding: const EdgeInsets.only(
-                                      top: 6.0,
-                                      bottom: 3.0,
-                                      left: 10.0,
-                                      right: 10.0),
-                                  child: Column(
-                                    children: [
-                                      Text(
-                                        days[dayIndex].substring(0, 3),
-                                        style: textTheme.bodyMedium!.copyWith(
-                                          color: isSelected
-                                              ? Colors.white
-                                              : ColorsPallete.grey60,
-                                          fontSize: 14,
-                                          fontWeight: FontWeight.bold,
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        height: 8,
-                                      ),
-                                      Text(
-                                        DateFormat('d').format(date),
-                                        style: textTheme.bodyMedium!.copyWith(
-                                          color: isSelected
-                                              ? Colors.white
-                                              : ColorsPallete.grey60,
-                                          fontSize: 20,
-                                          fontWeight: FontWeight.bold,
+                                        const SizedBox(
+                                          height: 8,
                                         ),
-                                      ),
-                                    ],
+                                        Text(
+                                          DateFormat('d').format(date),
+                                          style: textTheme.bodyMedium!.copyWith(
+                                            color: isSelected
+                                                ? Colors.white
+                                                : ColorsPallete.grey60,
+                                            fontSize: 20,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ],
+                                    ),
                                   ),
                                 ),
                               ],
