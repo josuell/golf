@@ -337,7 +337,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               ),
                             ),
                             SizedBox(
-                              height: !widget.subProgramDetails.isEnabled!
+                              height: widget.subProgramDetails.isEnabled!
                                   ? 250
                                   : 100,
                             ),

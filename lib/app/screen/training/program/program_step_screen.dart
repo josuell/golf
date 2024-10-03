@@ -268,6 +268,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               );
                             },
                           ),
+                          const SizedBox(
+                            height: 100,
+                          )
                         ],
                       ),
                     ),
