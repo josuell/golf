@@ -55,14 +55,13 @@ class _InlineCalendarState extends State<InlineCalendar> {
     return weeks;
   }
 
-  // Determine the initial week index to jump to
+ 
   int _getInitialWeekIndex() {
     DateTime firstDayOfMonth =
         DateTime(selectedDate.year, selectedDate.month, 1);
     return DateTime.now().difference(firstDayOfMonth).inDays ~/ 7;
   }
 
-  // Check if a date is selected
   bool _isSelected(DateTime date) {
     return selectedDate.year == date.year &&
         selectedDate.month == date.month &&
@@ -78,7 +77,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
     setState(() {
       selectedDate = DateTime(selectedDate.year, selectedDate.month + 1, 1);
       weeks = _generateWeeksInMonth(selectedDate);
-      pageController.jumpToPage(0); // Go to the first week of the new month
+      pageController.jumpToPage(0); 
     });
     setWeek();
   }
@@ -87,7 +86,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
     setState(() {
       selectedDate = DateTime(selectedDate.year, selectedDate.month - 1, 1);
       weeks = _generateWeeksInMonth(selectedDate);
-      pageController.jumpToPage(0); // Go to the first week of the new month
+      pageController.jumpToPage(0);
     });
     setWeek();
   }
@@ -138,7 +137,6 @@ class _InlineCalendarState extends State<InlineCalendar> {
             ),
           ],
         ),
-        // const SizedBox(height: 8),
         Column(
           children: [
             SizedBox(
