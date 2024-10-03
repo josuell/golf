@@ -63,94 +63,98 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
       return LoaderWrapper(
         isLoading: provider.isLoading,
         child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
-          child: Column(
-            children: [
-              CustomAppBar(title: word.speedTraining),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 100),
-                child: Padding(
-                  padding: const EdgeInsets.all(16),
-                  child: SingleChildScrollView(
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        fetchSpeedTrainings(refetch: true);
-                      },
-                      color: Colors.white,
-                      backgroundColor: ColorsPallete.green60,
-                      displacement: 0,
-                      edgeOffset: 10,
-                      child: Builder(builder: (context) {
-                        final width = MediaQuery.of(context).size.width;
-                        const height = 214;
-                        const double spacing = 16;
-                        final aspecRatio = ((width - spacing) / 2) / height;
-                        if (!provider.isLoading &&
-                            provider.speedTrainings.isEmpty) {
-                          return const NoDataBloc();
-                        }
-                        return GridView.builder(
-                            itemCount: provider.speedTrainings.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: spacing,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspecRatio),
-                            shrinkWrap: true,
-                            itemBuilder: (context, index) {
-                              var speedTraining =
-                                  provider.speedTrainings[index];
-                              return GestureDetector(
-                                onTap: () {
-                                  pushScreenWithNavBar(
-                                    context,
-                                    SubThemeScreen(
-                                      speedTraining:
-                                          provider.speedTrainings[index],
-                                    ),
-                                  );
-                                },
-                                child: SizedBox(
-                                  height: 214,
-                                  child: Stack(
-                                    fit: StackFit.expand,
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: CustomCachedImage(
-                                          imageUrl: speedTraining.imageUrl,
-                                          onErrorWidget: Image.asset(
-                                            AppImageAssets.photo2,
-                                            fit: BoxFit.cover,
-                                          ),
+              child: Column(
+                children: [
+                  CustomAppBar(title: word.speedTraining),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 100),
+                    child: Padding(
+                      padding: const EdgeInsets.all(16),
+                      child: SingleChildScrollView(
+                        child: RefreshIndicator(
+                          onRefresh: () async {
+                            fetchSpeedTrainings(refetch: true);
+                          },
+                          color: Colors.white,
+                          backgroundColor: ColorsPallete.green60,
+                          displacement: 0,
+                          edgeOffset: 10,
+                          child: Builder(builder: (context) {
+                            final width = MediaQuery.of(context).size.width;
+                            const height = 214;
+                            const double spacing = 16;
+                            final aspecRatio = ((width - spacing) / 2) / height;
+                            if (!provider.isLoading &&
+                                provider.speedTrainings.isEmpty) {
+                              return const NoDataBloc();
+                            }
+                            return GridView.builder(
+                                itemCount: provider.speedTrainings.length,
+                                gridDelegate:
+                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: 2,
+                                        crossAxisSpacing: spacing,
+                                        mainAxisSpacing: spacing,
+                                        childAspectRatio: aspecRatio),
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  var speedTraining =
+                                      provider.speedTrainings[index];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      pushScreenWithNavBar(
+                                        context,
+                                        SubThemeScreen(
+                                          speedTraining:
+                                              provider.speedTrainings[index],
                                         ),
-                                      ),
-                                      Positioned.fill(
-                                        child: Center(
-                                          child: Text(
-                                            speedTraining.title,
-                                            style:
-                                                textTheme.titleSmall!.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
+                                      );
+                                    },
+                                    child: SizedBox(
+                                      height: 214,
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius:
+                                                BorderRadius.circular(8),
+                                            child: CustomCachedImage(
+                                              imageUrl: speedTraining.imageUrl,
+                                              onErrorWidget: Image.asset(
+                                                AppImageAssets.photo2,
+                                                fit: BoxFit.cover,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              );
-                            });
-                      }),
+                                          Positioned.fill(
+                                            child: Center(
+                                              child: Text(
+                                                speedTraining.title,
+                                                style: textTheme.titleSmall!
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                });
+                          }),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-        )),
+            )),
       );
     });
   }

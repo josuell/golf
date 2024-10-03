@@ -1,3 +1,4 @@
+import 'dart:async';
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -43,17 +44,14 @@ class ProgramDetailsScreen extends StatefulWidget {
 
 class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
-  late BetterPlayerController _betterPlayerController;
+  BetterPlayerController? _betterPlayerController;
+  bool isOnScreen = true;
+
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
   int? maxLines = 6;
   bool isDisposed = false;
-
-  @override
-  void dispose() {
-    isDisposed = true;
-    super.dispose();
-  }
+  final int currentTabIndex = ConstantValue.trainingIndex;
 
   @override
   void initState() {
@@ -76,21 +74,23 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         BetterPlayerDataSourceType.network,
         provider.subProgramDetails!.video!.videoUrl!,
         videoFormat: BetterPlayerVideoFormat.hls,
-        cacheConfiguration: BetterPlayerCacheConfiguration(
-          useCache: true,
-          preCacheSize: 10 * 1024 * 1024,
-          maxCacheSize: 10 * 1024 * 1024,
-          maxCacheFileSize: 10 * 1024 * 1024,
-          key: provider.subProgramDetails!.video!.uuid,
-        ),
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
+        //   key: provider.subProgramDetails!.video!.uuid,
+        // ),
       );
       _betterPlayerController = BetterPlayerController(
         BetterPlayerConfiguration(
           autoPlay: true,
-          autoDispose: true,
+          showPlaceholderUntilPlay: true,
+          autoDispose: false,
           placeholder: CustomCachedImage(
             imageUrl: provider.subProgramDetails!.video!.thumbnail!,
             defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+            fit: BoxFit.contain,
           ),
           autoDetectFullscreenDeviceOrientation: true,
           autoDetectFullscreenAspectRatio: true,
@@ -105,7 +105,27 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      _betterPlayerController!.addEventsListener(_previousControllerListener);
     });
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType ==
+            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      if (currentTabIndex != ConstantValue.currentTabIndex) {
+        _betterPlayerController!.pause();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController!.pause();
+    _betterPlayerController!.dispose();
+    _betterPlayerController!.removeEventsListener(_previousControllerListener);
+    super.dispose();
   }
 
   @override
@@ -137,35 +157,68 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         }
       });
       return Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 0,
+        ),
         key: _scaffoldKey,
         body: ((!programProvider.isLoading) &&
                 (programProvider.subProgramDetails != null) &&
                 isInitialised)
-            ? SafeArea(
-                child: Column(
-                  children: [
-                    CustomAppBar(
-                      isWhite: false,
-                      title: widget.subProgramTitle[0].toUpperCase() +
-                          widget.subProgramTitle.substring(1).toLowerCase(),
-                    ),
-                    Visibility(
-                      visible: programProvider.subProgramDetails != null,
-                      child: Expanded(
-                        child: RefreshIndicator(
-                          onRefresh: () async {
-                            fetchDetails(refetch: true);
-                          },
-                          color: Colors.white,
-                          backgroundColor: ColorsPallete.green60,
-                          displacement: 50,
-                          edgeOffset: 10,
-                          child: ListView(padding: EdgeInsets.zero, children: [
-                            const SizedBox(
-                              height: 20,
+            ? Column(
+                children: [
+                  Visibility(
+                    visible: programProvider.subProgramDetails != null,
+                    child: Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          fetchDetails(refetch: true);
+                        },
+                        color: Colors.white,
+                        backgroundColor: ColorsPallete.green60,
+                        displacement: 50,
+                        edgeOffset: 10,
+                        child: ListView(
+                          padding: EdgeInsets.zero,
+                          children: [
+                            Visibility(
+                              visible: programProvider
+                                  .subProgramDetails!.video!.videoUrl!.isEmpty,
+                              child: CustomAppBar(
+                                isWhite: false,
+                                title: widget.subProgramTitle[0].toUpperCase() +
+                                    widget.subProgramTitle
+                                        .substring(1)
+                                        .toLowerCase(),
+                              ),
                             ),
-                            CustomBetterPlayer(
-                              controller: _betterPlayerController,
+                            Visibility(
+                              visible: programProvider.subProgramDetails!.video!
+                                  .videoUrl!.isNotEmpty,
+                              child: Stack(
+                                alignment: Alignment.center,
+                                children: [
+                                  SafeArea(
+                                    bottom: false,
+                                    child: CustomBetterPlayer(
+                                      controller: _betterPlayerController!,
+                                    ),
+                                  ),
+                                  Positioned(
+                                    top: 0,
+                                    child: SizedBox(
+                                      width: MediaQuery.of(context).size.width,
+                                      child: CustomAppBar(
+                                        isWhite: true,
+                                        title: widget.subProgramTitle[0]
+                                                .toUpperCase() +
+                                            widget.subProgramTitle
+                                                .substring(1)
+                                                .toLowerCase(),
+                                      ),
+                                    ),
+                                  ),
+                                ],
+                              ),
                             ),
                             Padding(
                               padding: const EdgeInsets.symmetric(
@@ -512,79 +565,89 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 ],
                               ),
                             )
-                          ]),
-                        ),
-                      ),
-                    ),
-                    SafeArea(
-                      top: false,
-                      child: ExpandedBottomBar(
-                        iconSize: 25,
-                        iconColor: ColorsPallete.blue80,
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.center,
-                          children: [
-                            CustomTextButton(
-                              text: word.viewFullProgram,
-                              onPressed: () {
-                                _betterPlayerController.pause();
-                                pushReplacementWithNavBar(
-                                  context,
-                                  MaterialPageRoute(
-                                    maintainState: true,
-                                    builder: (_) {
-                                      return CompleteProgram(
-                                        subProgramTitle: widget.subProgramTitle,
-                                        subProgramDetails:
-                                            programProvider.subProgramDetails!,
-                                      );
-                                    },
-                                  ),
-                                );
-                              },
-                            ),
-                            Visibility(
-                              visible: !programProvider
-                                  .subProgramDetails!.isEnabled!,
-                              child: Column(
-                                children: [
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  CustomTextButton(
-                                    text: word.buyProgram,
-                                    backgroundColor: ColorsPallete.blue80,
-                                    onPressed: () {
-                                      _betterPlayerController.pause();
-                                      pushReplacementWithNavBar(
-                                        context,
-                                        MaterialPageRoute(
-                                          maintainState: false,
-                                          builder: (_) {
-                                            return PurchaseScreen(
-                                              isOffer: false,
-                                              offerModel: programProvider
-                                                  .subProgramDetails!.offer!,
-                                              imageUrl: programProvider
-                                                  .subProgramDetails!.imageUrl!,
-                                              subProgramDetails: programProvider
-                                                  .subProgramDetails,
-                                              title: widget.subProgramTitle,
-                                            );
-                                          },
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
-                              ),
-                            ),
                           ],
                         ),
                       ),
-                    )
-                  ],
-                ),
+                    ),
+                  ),
+                  SafeArea(
+                    top: false,
+                    child: ExpandedBottomBar(
+                      iconSize: 25,
+                      iconColor: ColorsPallete.blue80,
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          CustomTextButton(
+                            text: word.viewFullProgram,
+                            onPressed: () {
+                              _betterPlayerController!.pause();
+                              pushWithNavBar(
+                                context,
+                                MaterialPageRoute(
+                                  maintainState: true,
+                                  builder: (_) {
+                                    return CompleteProgram(
+                                      subProgramTitle: widget.subProgramTitle,
+                                      subProgramDetails:
+                                          programProvider.subProgramDetails!,
+                                      previousController:
+                                          _betterPlayerController!,
+                                    );
+                                  },
+                                ),
+                              );
+                            },
+                          ),
+                          Visibility(
+                            visible:
+                                !programProvider.subProgramDetails!.isEnabled!,
+                            child: Column(
+                              children: [
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                CustomTextButton(
+                                  text: word.buyProgram,
+                                  backgroundColor: ColorsPallete.blue80,
+                                  onPressed: () {
+                                    _betterPlayerController!.pause();
+                                    setState(() {
+                                      isOnScreen = false;
+                                    });
+                                    pushWithNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                        maintainState: false,
+                                        builder: (_) {
+                                          return PurchaseScreen(
+                                            isOffer: false,
+                                            offerModel: programProvider
+                                                .subProgramDetails!.offer!,
+                                            imageUrl: programProvider
+                                                .subProgramDetails!.imageUrl!,
+                                            subProgramDetails: programProvider
+                                                .subProgramDetails,
+                                            title: widget.subProgramTitle,
+                                            previousController:
+                                                _betterPlayerController!,
+                                          );
+                                        },
+                                      ),
+                                    );
+                                    setState(() {
+                                      isOnScreen = true;
+                                    });
+                                  },
+                                ),
+                              ],
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  )
+                ],
               )
             : const Center(
                 child: Loader(),

@@ -66,6 +66,9 @@ class _FreeCategoriesScreenState extends State<FreeCategoriesScreen> {
         return LoaderWrapper(
           isLoading: videoProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [

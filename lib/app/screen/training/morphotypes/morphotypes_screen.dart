@@ -62,6 +62,9 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
       return LoaderWrapper(
         isLoading: provider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [

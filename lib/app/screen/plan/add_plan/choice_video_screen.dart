@@ -36,6 +36,9 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: Column(
           children: [

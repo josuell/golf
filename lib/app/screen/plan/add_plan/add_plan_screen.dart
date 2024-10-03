@@ -102,6 +102,9 @@ class _AddPlanScreenState extends State<AddPlanScreen>
           },
         );
         return Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: isGetInfoLoading
               ? const Center(
                   child: Loader(),
@@ -339,7 +342,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                     planProvider.preCreatedPlanData,
                                   )
                                       .then((value) async {
-                                   await Future.wait(
+                                    await Future.wait(
                                       [
                                         planProvider.getPlans(
                                           startDate: widget.start,

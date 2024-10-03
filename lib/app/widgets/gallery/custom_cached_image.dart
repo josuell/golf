@@ -7,18 +7,20 @@ class CustomCachedImage extends StatelessWidget {
   final String imageUrl;
   final Widget? onErrorWidget;
   final String? defaultImageErrorPath;
+  final BoxFit? fit;
   const CustomCachedImage({
     super.key,
     required this.imageUrl,
     this.onErrorWidget,
     this.defaultImageErrorPath,
+    this.fit = BoxFit.cover,
   });
 
   @override
   Widget build(BuildContext context) {
     return CachedNetworkImage(
       imageUrl: imageUrl,
-      fit: BoxFit.cover,
+      fit: fit,
       // color: Colors.transparent,
       progressIndicatorBuilder: (context, url, progress) => Container(
         height: double.maxFinite,
@@ -29,7 +31,7 @@ class CustomCachedImage extends StatelessWidget {
           onErrorWidget ??
           Image.asset(
             defaultImageErrorPath ?? AppImageAssets.userDefaultAvatar,
-            fit: BoxFit.cover,
+            fit: fit,
             alignment: Alignment.center,
           ),
     );

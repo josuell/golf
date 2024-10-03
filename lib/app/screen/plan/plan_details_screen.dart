@@ -59,13 +59,13 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       BetterPlayerDataSourceType.network,
       planProvider.currentTraining!.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: planProvider.currentTraining!.uuid!,
-      ),
+      // cacheConfiguration: BetterPlayerCacheConfiguration(
+      //   useCache: true,
+      //   preCacheSize: 10 * 1024 * 1024,
+      //   maxCacheSize: 10 * 1024 * 1024,
+      //   maxCacheFileSize: 10 * 1024 * 1024,
+      //   key: planProvider.currentTraining!.uuid!,
+      // ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
@@ -74,6 +74,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
         placeholder: CustomCachedImage(
           imageUrl: planProvider.currentTraining!.videoThumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          fit: BoxFit.contain,
         ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -151,16 +152,17 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       BetterPlayerDataSource(
         BetterPlayerDataSourceType.network,
         videoUrl,
-        cacheConfiguration: BetterPlayerCacheConfiguration(
-          useCache: true,
-          preCacheSize: 10 * 1024 * 1024,
-          maxCacheSize: 10 * 1024 * 1024,
-          maxCacheFileSize: 10 * 1024 * 1024,
-          key: planProvider.currentTraining!.uuid!,
-        ),
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
+        //   key: planProvider.currentTraining!.uuid!,
+        // ),
         placeholder: CustomCachedImage(
           imageUrl: planProvider.currentTraining!.videoThumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          fit: BoxFit.contain,
         ),
       ),
     );

@@ -1,5 +1,6 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
@@ -34,28 +35,33 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       BetterPlayerDataSourceType.network,
       widget.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: widget.video != null
-            ? widget.video!.uuid
-            : widget.videoUrl.split("/").last,
-      ),
+      // cacheConfiguration: BetterPlayerCacheConfiguration(
+      //   useCache: true,
+      //   preCacheSize: 10 * 1024 * 1024,
+      //   maxCacheSize: 10 * 1024 * 1024,
+      //   maxCacheFileSize: 10 * 1024 * 1024,
+      //   key: widget.video != null
+      //       ? widget.video!.uuid
+      //       : widget.videoUrl.split("/").last,
+      // ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
         autoPlay: true,
-        aspectRatio: 16 / 9,
+        autoDetectFullscreenDeviceOrientation: true,
+        autoDetectFullscreenAspectRatio: true,
+        deviceOrientationsAfterFullScreen: [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+        deviceOrientationsOnFullScreen: [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
         placeholder: CustomCachedImage(
           imageUrl: widget.defaultImageUrl!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-        ),
-        controlsConfiguration: const BetterPlayerControlsConfiguration(
-          enableQualities: true,
-          showControls: false,
-          showControlsOnInitialize: false,
+          fit: BoxFit.contain,
         ),
       ),
       betterPlayerDataSource: betterPlayerDataSource,

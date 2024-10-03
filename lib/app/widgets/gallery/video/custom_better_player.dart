@@ -25,12 +25,8 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
     _betterPlayerController.setBetterPlayerControlsConfiguration(
       const BetterPlayerControlsConfiguration(
         enableQualities: true,
+        playerTheme: BetterPlayerTheme.material,
         enablePip: false,
-        // customControlsBuilder: (controller, onPlayerVisibilityChanged) {
-        //   return CustomPlayerControl(
-        //     controller: controller,
-        //   );
-        // },
       ),
     );
   }

@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -10,7 +11,6 @@ import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_card.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -30,6 +30,7 @@ class PurchaseScreen extends StatefulWidget {
   final String? title;
   final bool? isOffer;
   final String? imageUrl;
+  final BetterPlayerController? previousController;
   const PurchaseScreen({
     super.key,
     required this.offerModel,
@@ -37,6 +38,7 @@ class PurchaseScreen extends StatefulWidget {
     this.imageUrl,
     this.subProgramDetails,
     this.title,
+    this.previousController,
   });
 
   @override
@@ -53,6 +55,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   final _formKey = GlobalKey<FormState>();
 
   bool wrongPromoCode = false;
+  BetterPlayerController? _previousController;
 
   @override
   void initState() {
@@ -64,6 +67,24 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             interval: 3,
             promoReductionRate: 10,
           );
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
+    super.dispose();
   }
 
   double currencyWithPromo(PriceModel price) {
@@ -79,26 +100,29 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
       return LoaderWrapper(
         isLoading: subscriptionProvider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [
                 CustomAppBar(
                   title: word.confirmOffer,
-                  autoPop: widget.isOffer,
-                  onPressed: () {
-                    if (!widget.isOffer!) {
-                      pushReplacementWithNavBar(
-                        context,
-                        MaterialPageRoute(
-                          builder: (_) => ProgramDetailsScreen(
-                            subProgramTitle: widget.title!,
-                            subProgramID: widget.subProgramDetails!.id!,
-                            subProgramUuid: widget.subProgramDetails!.uuid!,
-                          ),
-                        ),
-                      );
-                    }
-                  },
+                  // autoPop: widget.isOffer,
+                  // onPressed: () {
+                  //   if (!widget.isOffer!) {
+                  //     pushReplacementWithNavBar(
+                  //       context,
+                  //       MaterialPageRoute(
+                  //         builder: (_) => ProgramDetailsScreen(
+                  //           subProgramTitle: widget.title!,
+                  //           subProgramID: widget.subProgramDetails!.id!,
+                  //           subProgramUuid: widget.subProgramDetails!.uuid!,
+                  //         ),
+                  //       ),
+                  //     );
+                  //   }
+                  // },
                 ),
                 Expanded(
                   child: ListView(

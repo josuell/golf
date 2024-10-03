@@ -69,6 +69,9 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
         return LoaderWrapper(
           isLoading: videoProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [

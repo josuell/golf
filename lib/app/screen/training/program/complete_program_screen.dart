@@ -1,7 +1,9 @@
 import 'dart:io';
 
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
@@ -10,7 +12,6 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
-import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
@@ -31,11 +32,13 @@ import 'package:provider/provider.dart';
 class CompleteProgram extends StatefulWidget {
   final String subProgramTitle;
   final SubProgramDetailsModel subProgramDetails;
+  final BetterPlayerController? previousController;
 
   const CompleteProgram({
     super.key,
     required this.subProgramTitle,
     required this.subProgramDetails,
+    this.previousController,
   });
 
   @override
@@ -43,6 +46,8 @@ class CompleteProgram extends StatefulWidget {
 }
 
 class _CompleteProgramState extends State<CompleteProgram> {
+  BetterPlayerController? _previousController;
+
   @override
   void initState() {
     super.initState();
@@ -50,6 +55,25 @@ class _CompleteProgramState extends State<CompleteProgram> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       fetchPlan(refetchOnNull: true);
     });
+
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
+    super.dispose();
   }
 
   Future<void> fetchPlan({bool refetchOnNull = false}) async {
@@ -85,298 +109,309 @@ class _CompleteProgramState extends State<CompleteProgram> {
         isLoading: programProvider.isLoading,
         child: PopScope(
           canPop: false,
-          child: Scaffold(
-            body: Padding(
-              padding: const EdgeInsets.only(bottom: 100),
-              child: Column(
-                children: [
-                  Expanded(
-                    child: RefreshIndicator(
-                      onRefresh: () async {
-                        fetchPlan(refetchOnNull: true);
-                      },
-                      color: Colors.white,
-                      backgroundColor: ColorsPallete.green60,
-                      displacement: 50,
-                      edgeOffset: 10,
-                      child: SingleChildScrollView(
-                        physics: const AlwaysScrollableScrollPhysics(
-                          parent: BouncingScrollPhysics(),
-                        ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            SizedBox(
-                              width: double.maxFinite,
-                              height: 177,
-                              child: Stack(
-                                children: [
-                                  Positioned.fill(
-                                    child: CustomCachedImage(
-                                      imageUrl:
-                                          widget.subProgramDetails.imageUrl!,
-                                      onErrorWidget: Image.asset(
-                                        AppImageAssets.photo2,
-                                        fit: BoxFit.cover,
-                                      ),
-                                    ),
-                                  ),
-                                  Positioned(
-                                    top: Platform.isIOS ? 50 : 30,
-                                    child: SizedBox(
-                                      width: MediaQuery.of(context).size.width,
-                                      child: CustomAppBar(
-                                        title: widget.subProgramTitle[0]
-                                                .toUpperCase() +
-                                            widget.subProgramTitle
-                                                .substring(1)
-                                                .toLowerCase(),
-                                        isWhite: true,
-                                        autoPop: false,
-                                        onPressed: () {
-                                          pushReplacementWithNavBar(
-                                            context,
-                                            MaterialPageRoute(
-                                              builder: (_) =>
-                                                  ProgramDetailsScreen(
-                                                subProgramTitle:
-                                                    widget.subProgramTitle,
-                                                subProgramID: widget
-                                                    .subProgramDetails.id!,
-                                                subProgramUuid: widget
-                                                    .subProgramDetails.uuid!,
-                                              ),
-                                            ),
-                                          );
-                                        },
-                                      ),
-                                    ),
-                                  )
-                                ],
-                              ),
-                            ),
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.subProgramDetails.description!,
-                                    overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!
-                                        .copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                  const SizedBox(
-                                    height: 20,
-                                  ),
-                                  Container(
-                                    padding: const EdgeInsets.all(16),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      color: ColorsPallete.blue,
-                                    ),
-                                    child: Column(
-                                      children: [
-                                        Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
-                                          children: [
-                                            SizedBox(
-                                              height: 60,
-                                              child: CoachContainer(
-                                                coaches: widget
-                                                    .subProgramDetails.coachs!,
-                                              ),
-                                            ),
-                                            verticalDivider(),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            Text(
-                                              "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
-                                              style: textTheme.displayLarge!
-                                                  .copyWith(
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            verticalDivider(),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            SvgPicture.asset(
-                                              AppIconAssets.browserIcon,
-                                              height: 15,
-                                              width: 17,
-                                              fit: BoxFit.cover,
-                                            ),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            DurationText(
-                                              duration: widget.subProgramDetails
-                                                  .programDuration(),
-                                            ),
-                                          ],
-                                        ),
-                                        const SizedBox(
-                                          height: 8,
-                                        ),
-                                        Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                              word.realize,
-                                              style: textTheme.displayMedium,
-                                            ),
-                                            const SizedBox(
-                                              width: 6,
-                                            ),
-                                            Expanded(child:
-                                                Builder(builder: (context) {
-                                              var percent = widget
-                                                  .subProgramDetails
-                                                  .percentCompleted()
-                                                  .round();
-                                              return Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
-                                                children: [
-                                                  Text(
-                                                    "$percent%",
-                                                    style: textTheme
-                                                        .displayMedium!
-                                                        .copyWith(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: ColorsPallete
-                                                          .orange60,
-                                                    ),
-                                                  ),
-                                                  LinearPercentIndicator(
-                                                    lineHeight: 15,
-                                                    backgroundColor:
-                                                        Colors.white,
-                                                    percent: percent / 100,
-                                                    barRadius:
-                                                        const Radius.circular(
-                                                            8),
-                                                    progressColor:
-                                                        ColorsPallete.orange60,
-                                                  )
-                                                ],
-                                              );
-                                            })),
-                                            const SizedBox(
-                                              width: 6,
-                                            ),
-                                            Text(
-                                              word.realize2,
-                                              style: textTheme.displayMedium,
-                                            ),
-                                          ],
-                                        )
-                                      ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  ListView.builder(
-                                    itemCount:
-                                        widget.subProgramDetails.plans.length,
-                                    shrinkWrap: true,
-                                    padding: EdgeInsets.zero,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemBuilder: (context, index) {
-                                      if (widget.subProgramDetails.plans
-                                              .isEmpty &&
-                                          !programProvider.isLoading) {
-                                        return const NoDataBloc();
-                                      }
-                                      return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                          vertical: 8,
-                                        ),
-                                        child: StepWidget(
-                                          plan: widget
-                                              .subProgramDetails.plans[index],
-                                          isEnabled: widget.subProgramDetails
-                                                  .isEnabled ??
-                                              false,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
-                  ),
-                  Visibility(
-                    visible: !widget.subProgramDetails.isEnabled!,
-                    child: ExpandedBottomBar(
-                      iconSize: 23,
-                      iconColor: ColorsPallete.blue80,
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+          child: AnnotatedRegion(
+            value: const SystemUiOverlayStyle(
+              statusBarColor: Color(0xffffdabe),
+              statusBarIconBrightness: Brightness.light,
+            ),
+            child: Scaffold(
+              body: AnnotatedRegion<SystemUiOverlayStyle>(
+                value: SystemUiOverlayStyle.light,
+                child: Column(
+                  children: [
+                    SizedBox(
+                      width: double.maxFinite,
+                      height: 177,
+                      child: Stack(
                         children: [
-                          CustomTextButton(
-                            text: word.buyFormation,
-                            onPressed: () => pushWithNavBar(
-                              context,
-                              MaterialPageRoute(
-                                builder: (_) {
-                                  return PurchaseScreen(
-                                    isOffer: false,
-                                    offerModel: widget.subProgramDetails.offer!,
-                                    title: widget.subProgramTitle,
-                                    imageUrl: widget.subProgramDetails.imageUrl,
-                                    subProgramDetails: widget.subProgramDetails,
-                                  );
-                                },
+                          Positioned.fill(
+                            child: CustomCachedImage(
+                              imageUrl: widget.subProgramDetails.imageUrl!,
+                              onErrorWidget: Image.asset(
+                                AppImageAssets.photo2,
+                                fit: BoxFit.cover,
                               ),
                             ),
                           ),
-                          Column(
-                            children: [
-                              const SizedBox(
-                                height: 16,
+                          Positioned(
+                            top: Platform.isIOS ? 50 : 30,
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: CustomAppBar(
+                                title: widget.subProgramTitle[0].toUpperCase() +
+                                    widget.subProgramTitle
+                                        .substring(1)
+                                        .toLowerCase(),
+                                isWhite: true,
+                                // autoPop: false,
+                                // onPressed: () {
+                                //   pushReplacementWithNavBar(
+                                //     context,
+                                //     MaterialPageRoute(
+                                //       builder: (_) => ProgramDetailsScreen(
+                                //         subProgramTitle: widget.subProgramTitle,
+                                //         subProgramID:
+                                //             widget.subProgramDetails.id!,
+                                //         subProgramUuid:
+                                //             widget.subProgramDetails.uuid!,
+                                //       ),
+                                //     ),
+                                //   );
+                                // },
                               ),
-                              CustomTextButton(
-                                text: word.toSubscribe,
-                                backgroundColor: ColorsPallete.blue80,
-                                onPressed: () {
-                                  var provider = Provider.of<HelperProvider>(
-                                      context,
-                                      listen: false);
-                                  var tabController =
-                                      provider.persistentTabController;
-                                  if (tabController != null) {
-                                    tabController.jumpToTab(
-                                      BottomTabbarConstants.profil,
-                                    );
-                                    provider.jumpToTab(
-                                      ProfilTabbarConstants.subscribe,
-                                    );
-                                  }
-                                },
-                              )
-                            ],
-                          ),
+                            ),
+                          )
                         ],
                       ),
                     ),
-                  )
-                ],
+                    Expanded(
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          fetchPlan(refetchOnNull: true);
+                        },
+                        color: Colors.white,
+                        backgroundColor: ColorsPallete.green60,
+                        displacement: 50,
+                        edgeOffset: 10,
+                        child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
+                          ),
+                          child: Column(
+                            mainAxisAlignment: MainAxisAlignment.start,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.all(16),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      widget.subProgramDetails.description!,
+                                      overflow: TextOverflow.clip,
+                                      style: textTheme.displayMedium!.copyWith(
+                                          fontWeight: FontWeight.bold),
+                                    ),
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
+                                    Container(
+                                      padding: const EdgeInsets.all(16),
+                                      decoration: BoxDecoration(
+                                        borderRadius: BorderRadius.circular(16),
+                                        color: ColorsPallete.blue,
+                                      ),
+                                      child: Column(
+                                        children: [
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.center,
+                                            children: [
+                                              SizedBox(
+                                                height: 60,
+                                                child: CoachContainer(
+                                                  coaches: widget
+                                                      .subProgramDetails
+                                                      .coachs!,
+                                                ),
+                                              ),
+                                              verticalDivider(),
+                                              const SizedBox(
+                                                width: 8,
+                                              ),
+                                              Text(
+                                                "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
+                                                style: textTheme.displayLarge!
+                                                    .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                ),
+                                              ),
+                                              const SizedBox(
+                                                width: 8,
+                                              ),
+                                              verticalDivider(),
+                                              const SizedBox(
+                                                width: 8,
+                                              ),
+                                              SvgPicture.asset(
+                                                AppIconAssets.browserIcon,
+                                                height: 15,
+                                                width: 17,
+                                                fit: BoxFit.cover,
+                                              ),
+                                              const SizedBox(
+                                                width: 8,
+                                              ),
+                                              DurationText(
+                                                duration: widget
+                                                    .subProgramDetails
+                                                    .programDuration(),
+                                              ),
+                                            ],
+                                          ),
+                                          const SizedBox(
+                                            height: 8,
+                                          ),
+                                          Row(
+                                            crossAxisAlignment:
+                                                CrossAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                word.realize,
+                                                style: textTheme.displayMedium,
+                                              ),
+                                              const SizedBox(
+                                                width: 6,
+                                              ),
+                                              Expanded(child:
+                                                  Builder(builder: (context) {
+                                                var percent = widget
+                                                    .subProgramDetails
+                                                    .percentCompleted()
+                                                    .round();
+                                                return Column(
+                                                  mainAxisAlignment:
+                                                      MainAxisAlignment.end,
+                                                  children: [
+                                                    Text(
+                                                      "$percent%",
+                                                      style: textTheme
+                                                          .displayMedium!
+                                                          .copyWith(
+                                                        fontWeight:
+                                                            FontWeight.bold,
+                                                        color: ColorsPallete
+                                                            .orange60,
+                                                      ),
+                                                    ),
+                                                    LinearPercentIndicator(
+                                                      lineHeight: 15,
+                                                      backgroundColor:
+                                                          Colors.white,
+                                                      percent: percent / 100,
+                                                      barRadius:
+                                                          const Radius.circular(
+                                                              8),
+                                                      progressColor:
+                                                          ColorsPallete
+                                                              .orange60,
+                                                    )
+                                                  ],
+                                                );
+                                              })),
+                                              const SizedBox(
+                                                width: 6,
+                                              ),
+                                              Text(
+                                                word.realize2,
+                                                style: textTheme.displayMedium,
+                                              ),
+                                            ],
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                    const SizedBox(
+                                      height: 16,
+                                    ),
+                                    ListView.builder(
+                                      itemCount:
+                                          widget.subProgramDetails.plans.length,
+                                      shrinkWrap: true,
+                                      padding: EdgeInsets.zero,
+                                      physics:
+                                          const NeverScrollableScrollPhysics(),
+                                      itemBuilder: (context, index) {
+                                        if (widget.subProgramDetails.plans
+                                                .isEmpty &&
+                                            !programProvider.isLoading) {
+                                          return const NoDataBloc();
+                                        }
+                                        return Container(
+                                          margin: const EdgeInsets.symmetric(
+                                            vertical: 8,
+                                          ),
+                                          child: StepWidget(
+                                            plan: widget
+                                                .subProgramDetails.plans[index],
+                                            isEnabled: widget.subProgramDetails
+                                                    .isEnabled ??
+                                                false,
+                                          ),
+                                        );
+                                      },
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 100,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+                    ),
+                    Visibility(
+                      visible: !widget.subProgramDetails.isEnabled!,
+                      child: ExpandedBottomBar(
+                        iconSize: 23,
+                        iconColor: ColorsPallete.blue80,
+                        child: Column(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            CustomTextButton(
+                              text: word.buyFormation,
+                              onPressed: () => pushWithNavBar(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) {
+                                    return PurchaseScreen(
+                                      isOffer: false,
+                                      offerModel:
+                                          widget.subProgramDetails.offer!,
+                                      title: widget.subProgramTitle,
+                                      imageUrl:
+                                          widget.subProgramDetails.imageUrl,
+                                      subProgramDetails:
+                                          widget.subProgramDetails,
+                                    );
+                                  },
+                                ),
+                              ),
+                            ),
+                            Column(
+                              children: [
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                CustomTextButton(
+                                  text: word.toSubscribe,
+                                  backgroundColor: ColorsPallete.blue80,
+                                  onPressed: () {
+                                    var provider = Provider.of<HelperProvider>(
+                                        context,
+                                        listen: false);
+                                    var tabController =
+                                        provider.persistentTabController;
+                                    if (tabController != null) {
+                                      tabController.jumpToTab(
+                                        BottomTabbarConstants.profil,
+                                      );
+                                      provider.jumpToTab(
+                                        ProfilTabbarConstants.subscribe,
+                                      );
+                                    }
+                                  },
+                                )
+                              ],
+                            ),
+                          ],
+                        ),
+                      ),
+                    )
+                  ],
+                ),
               ),
             ),
           ),

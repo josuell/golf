@@ -45,15 +45,15 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         BetterPlayerDataSourceType.network,
         widget.videoUrl!,
         videoFormat: BetterPlayerVideoFormat.hls,
-        cacheConfiguration: BetterPlayerCacheConfiguration(
-          useCache: true,
-          preCacheSize: 10 * 1024 * 1024,
-          maxCacheSize: 10 * 1024 * 1024,
-          maxCacheFileSize: 10 * 1024 * 1024,
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
 
-          ///Android only option to use cached video between app sessions
-          key: widget.videoUrl,
-        ),
+        //   ///Android only option to use cached video between app sessions
+        //   key: widget.videoUrl,
+        // ),
       );
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(

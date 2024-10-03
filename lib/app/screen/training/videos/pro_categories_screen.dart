@@ -65,6 +65,9 @@ class _ProCategoriesScreenState extends State<ProCategoriesScreen> {
         return LoaderWrapper(
           isLoading: coachProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [

@@ -58,6 +58,9 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: Column(
           children: [

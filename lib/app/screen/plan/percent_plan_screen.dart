@@ -181,6 +181,9 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
         return LoaderWrapper(
           isLoading: planProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [

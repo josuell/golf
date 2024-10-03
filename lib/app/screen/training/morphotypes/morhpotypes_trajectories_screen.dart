@@ -65,6 +65,9 @@ class _MorphotypesTrajectoriesScreenState
         }
       });
       return Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 0,
+        ),
         body: SafeArea(
           child: !provider.isLoading && widget.morphotype.trajectories != null
               ? Column(

@@ -70,6 +70,9 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
       return LoaderWrapper(
         isLoading: programProvider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [

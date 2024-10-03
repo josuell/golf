@@ -36,13 +36,13 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
         BetterPlayerDataSourceType.network,
         widget.videoUrl!,
         videoFormat: BetterPlayerVideoFormat.hls,
-        cacheConfiguration: BetterPlayerCacheConfiguration(
-          useCache: true,
-          preCacheSize: 10 * 1024 * 1024,
-          maxCacheSize: 10 * 1024 * 1024,
-          maxCacheFileSize: 10 * 1024 * 1024,
-          key: widget.videoUrl!,
-        ),
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
+        //   key: widget.videoUrl!,
+        // ),
       );
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(

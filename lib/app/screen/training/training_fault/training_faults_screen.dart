@@ -34,22 +34,17 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
   List<SectionTrainingFaultModel>? fromSearch;
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  bool isInitialised = true;
+  bool isInitialised = false;
   bool isDisposed = false;
+
+  final int currentTabIndex = ConstantValue.trainingIndex;
 
   @override
   void initState() {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await _fetchData();
     });
-
     super.initState();
-  }
-
-  @override
-  void dispose() {
-    isDisposed = true;
-    super.dispose();
   }
 
   Future<void> _fetchData({bool refetch = false}) async {
@@ -59,22 +54,22 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
       BetterPlayerDataSourceType.network,
       provider.trainingFaultParams.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: provider.trainingFaultParams.uuid!,
-      ),
+      // cacheConfiguration: BetterPlayerCacheConfiguration(
+      //   useCache: true,
+      //   preCacheSize: 10 * 1024 * 1024,
+      //   maxCacheSize: 10 * 1024 * 1024,
+      //   maxCacheFileSize: 10 * 1024 * 1024,
+      //   key: provider.trainingFaultParams.uuid!,
+      // ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
         autoPlay: true,
-        aspectRatio: 16 / 9,
-        autoDispose: true,
+        autoDispose: false,
         placeholder: CustomCachedImage(
           imageUrl: provider.trainingFaultParams.thumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          fit: BoxFit.contain,
         ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -89,6 +84,30 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+    _betterPlayerController.addEventsListener(_previousControllerListener);
+    setState(() {
+      isInitialised = true;
+    });
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType ==
+            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      if (currentTabIndex != ConstantValue.currentTabIndex) {
+        _betterPlayerController.pause();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    isDisposed = true;
+    _betterPlayerController.pause();
+    _betterPlayerController.dispose();
+    _betterPlayerController.removeEventsListener(_previousControllerListener);
+    super.dispose();
   }
 
   @override
@@ -120,7 +139,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
             key: _scaffoldKey,
             body: SafeArea(
               child: !provider.isLoading &&
-                      provider.trainingFaultParams.videoUrl != null
+                      provider.trainingFaultParams.videoUrl != null &&
+                      isInitialised
                   ? Column(
                       children: [
                         CustomAppBar(
@@ -239,7 +259,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                                         onFaultPressed: () {
                                                           _betterPlayerController
                                                               .pause();
-                                                          pushReplacementWithNavBar(
+                                                          pushWithNavBar(
                                                               context,
                                                               MaterialPageRoute(
                                                                 builder: (_) =>
@@ -247,6 +267,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                                                   fault: fault,
                                                                   isFromHome:
                                                                       false,
+                                                                  previousController:
+                                                                      _betterPlayerController,
                                                                 ),
                                                               ));
                                                         },

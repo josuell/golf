@@ -33,6 +33,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
+  final int currentTabIndex = ConstantValue.trainingIndex;
 
   @override
   void initState() {
@@ -40,6 +41,23 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       await fetchIssueDetails();
     });
     super.initState();
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType ==
+            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      if (currentTabIndex != ConstantValue.currentTabIndex) {
+        _betterPlayerController.pause();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController.removeEventsListener(_previousControllerListener);
+    super.dispose();
   }
 
   Future<void> fetchIssueDetails({bool refetch = false}) async {
@@ -50,13 +68,13 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       BetterPlayerDataSourceType.network,
       widget.issue.details!.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: widget.issue.details!.uuid,
-      ),
+      // cacheConfiguration: BetterPlayerCacheConfiguration(
+      //   useCache: true,
+      //   preCacheSize: 10 * 1024 * 1024,
+      //   maxCacheSize: 10 * 1024 * 1024,
+      //   maxCacheFileSize: 10 * 1024 * 1024,
+      //   key: widget.issue.details!.uuid,
+      // ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
@@ -64,6 +82,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         placeholder: CustomCachedImage(
           imageUrl: widget.issue.details!.thumbnail,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          fit: BoxFit.contain,
         ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -78,6 +97,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+
+    _betterPlayerController.addEventsListener(_previousControllerListener);
 
     setState(() {
       isInitialised = true;
@@ -115,6 +136,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         },
       );
       return Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 0,
+        ),
         key: _scaffoldKey,
         body: SafeArea(
           child: !provider.isLoading &&

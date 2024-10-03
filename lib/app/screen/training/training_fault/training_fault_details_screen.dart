@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
-import 'package:inside_golf_mobile/app/screen/training/training_fault/training_faults_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -16,17 +15,18 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class TrainingFaultDetailsScreen extends StatefulWidget {
   final TrainingFaultModel fault;
   final bool? isFromHome;
+  final BetterPlayerController? previousController;
 
   const TrainingFaultDetailsScreen({
     super.key,
     required this.fault,
     this.isFromHome = true,
+    this.previousController,
   });
 
   @override
@@ -38,7 +38,9 @@ class _TrainingFaultDetailsScreenState
     extends State<TrainingFaultDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
-  bool isInitialised = true;
+  final int currentTabIndex = ConstantValue.trainingIndex;
+  bool isInitialised = false;
+
   @override
   void initState() {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
@@ -54,13 +56,13 @@ class _TrainingFaultDetailsScreenState
       BetterPlayerDataSourceType.network,
       provider.trainingFaultDetails.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: provider.trainingFaultDetails.uuid!,
-      ),
+      // cacheConfiguration: BetterPlayerCacheConfiguration(
+      //   useCache: true,
+      //   preCacheSize: 10 * 1024 * 1024,
+      //   maxCacheSize: 10 * 1024 * 1024,
+      //   maxCacheFileSize: 10 * 1024 * 1024,
+      //   key: provider.trainingFaultDetails.uuid!,
+      // ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
@@ -68,6 +70,7 @@ class _TrainingFaultDetailsScreenState
         placeholder: CustomCachedImage(
           imageUrl: provider.trainingFaultDetails.thumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          fit: BoxFit.contain,
         ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -82,6 +85,27 @@ class _TrainingFaultDetailsScreenState
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+    _betterPlayerController.addEventsListener(_previousControllerListener);
+    setState(() {
+      isInitialised = true;
+    });
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType ==
+            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      if (currentTabIndex != ConstantValue.currentTabIndex) {
+        _betterPlayerController.pause();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController.removeEventsListener(_previousControllerListener);
+    super.dispose();
   }
 
   @override
@@ -116,22 +140,12 @@ class _TrainingFaultDetailsScreenState
             key: _scaffoldKey,
             body: SafeArea(
               child: !provider.isLoading &&
-                      provider.trainingFaultDetails.videoUrl != null
+                      provider.trainingFaultDetails.videoUrl != null &&
+                      isInitialised
                   ? Column(
                       children: [
                         CustomAppBar(
                           title: provider.trainingFaultDetails.title ?? "",
-                          autoPop: widget.isFromHome,
-                          onPressed: () {
-                            if (!widget.isFromHome!) {
-                              pushReplacementWithNavBar(
-                                context,
-                                MaterialPageRoute(
-                                  builder: (_) => const TrainingFaultsScreen(),
-                                ),
-                              );
-                            }
-                          },
                         ),
                         const SizedBox(
                           height: 24,

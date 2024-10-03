@@ -41,6 +41,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
+  int currentTabIndex = ConstantValue.trainingIndex;
 
   @override
   void initState() {
@@ -57,22 +58,21 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       BetterPlayerDataSourceType.network,
       widget.trajectory.details!.video!.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      cacheConfiguration: BetterPlayerCacheConfiguration(
-        useCache: true,
-        preCacheSize: 10 * 1024 * 1024,
-        maxCacheSize: 10 * 1024 * 1024,
-        maxCacheFileSize: 10 * 1024 * 1024,
-        key: widget.trajectory.details!.video!.uuid,
-      ),
+      // cacheConfiguration: BetterPlayerCacheConfiguration(
+      //   useCache: true,
+      //   preCacheSize: 10 * 1024 * 1024,
+      //   maxCacheSize: 10 * 1024 * 1024,
+      //   maxCacheFileSize: 10 * 1024 * 1024,
+      //   key: widget.trajectory.details!.video!.uuid,
+      // ),
     );
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
         autoPlay: true,
-        aspectRatio: 16 / 9,
-        autoDispose: true,
         placeholder: CustomCachedImage(
           imageUrl: widget.trajectory.details!.video!.thumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+          fit: BoxFit.contain,
         ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -87,6 +87,24 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+    _betterPlayerController.addEventsListener(_previousControllerListener);
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType ==
+            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      if (currentTabIndex != ConstantValue.currentTabIndex) {
+        _betterPlayerController.pause();
+      }
+    }
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController.removeEventsListener(_previousControllerListener);
+    super.dispose();
   }
 
   @override
@@ -111,6 +129,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
         }
       });
       return Scaffold(
+        appBar: AppBar(
+          toolbarHeight: 0,
+        ),
         key: _scaffoldKey,
         body: SafeArea(
           child: !provider.isLoading && widget.trajectory.details != null

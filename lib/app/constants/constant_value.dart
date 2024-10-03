@@ -23,4 +23,12 @@ class ConstantValue {
   static const int freeVideoTrainingLayoutIndex = 5;
   static const int proVideoTrainingLayoutIndex = 6;
   static const int customSectionLayoutIndex = 7;
+
+  static const int planIndex = 0;
+  static const int testingIndex = 1;
+  static const int trainingIndex = 2;
+  static const int videoIndex = 3;
+  static const int profilIndex = 4;
+
+  static int currentTabIndex = trainingIndex;
 }

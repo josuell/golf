@@ -126,6 +126,9 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
         return LoaderWrapper(
           isLoading: planProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [

@@ -134,6 +134,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
         return LoaderWrapper(
           isLoading: _isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [
