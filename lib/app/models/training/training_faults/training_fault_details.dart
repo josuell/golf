@@ -1,3 +1,5 @@
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+
 class TrainingFaultDetailsModel {
   final int? id;
   final String? uuid;
@@ -6,7 +8,7 @@ class TrainingFaultDetailsModel {
   final String? description;
   final String? videoUrl;
   final String? thumbnail;
-  List<Solution>? solutions = [];
+  List<SolutionModel>? solutions = [];
 
   TrainingFaultDetailsModel({
     this.id,
@@ -28,37 +30,37 @@ class TrainingFaultDetailsModel {
       description: json['description'] ?? "",
       videoUrl: json['videoUrl'] ?? "",
       thumbnail: json['thumbnail'] ?? "",
-      solutions:
-          (json["solutions"] as List).map((e) => Solution.fromJson(e)).toList(),
+      solutions: (json["solutions"] as List)
+          .map((e) => SolutionModel.fromJson(e))
+          .toList(),
     );
   }
 }
 
-class Solution {
+class SolutionModel {
   final int id;
   final String uuid;
   final String title;
-  final String thumbnail;
-  final String videoUrl;
   final List<String> description;
+  final VideoModel video;
 
-  Solution({
-    required this.videoUrl,
+  SolutionModel({
     required this.id,
     required this.uuid,
     required this.title,
     required this.description,
-    required this.thumbnail,
+    required this.video,
   });
 
-  factory Solution.fromJson(Map<String, dynamic> json) {
-    return Solution(
+  factory SolutionModel.fromJson(Map<String, dynamic> json) {
+    return SolutionModel(
       id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
-      videoUrl: json['videoUrl'] ?? "",
       description: List<String>.from(json['description'] ?? []),
-      thumbnail: json['thumbnail'] ?? "",
+      video: VideoModel.fromJson(
+        json["video"],
+      ),
     );
   }
 }

@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -47,25 +48,26 @@ class _ProCategoriesScreenState extends State<ProCategoriesScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (coachProvider.hasError) {
             coachProvider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
-                  coachProvider.getAllCoaches();
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: (ctx) {
+                coachProvider.getAllCoaches();
+              },
             );
           }
         });
         return LoaderWrapper(
           isLoading: coachProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [

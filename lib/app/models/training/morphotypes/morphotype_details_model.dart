@@ -1,10 +1,10 @@
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_metadata_model.dart';
 
 class MorphotypeDetails {
   final int? id;
   final String? description;
-  final String? videoUrl;
-  final String? thumbnail;
+  final VideoModel? video;
   final List<MorphoTypeMetaDataModel>? metadata;
   final String? professionalName;
   final String? professionalImageUrl;
@@ -13,8 +13,7 @@ class MorphotypeDetails {
   MorphotypeDetails({
     this.id,
     this.description,
-    this.videoUrl,
-    this.thumbnail,
+    this.video,
     this.metadata,
     this.professionalImageUrl,
     this.professionalName,
@@ -25,8 +24,7 @@ class MorphotypeDetails {
     return MorphotypeDetails(
       id: json["id"] ?? 0,
       description: json["description"] ?? "",
-      videoUrl: json["videoUrl"] ?? "",
-      thumbnail: json["thumbnail"] ?? "",
+      video: VideoModel.fromJson(json["video"]),
       professionalName: json["professional"]["fullname"] ?? "",
       professionalImageUrl: json["professional"]["imageUrl"] ?? "",
       metadata: (json["metadata"]["hydra:member"][0]) != null

@@ -1,114 +1,73 @@
+import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/models/plan/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan/choice_video_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/library_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
 class Upload extends StatefulWidget {
-  final List<String> menuImportData;
-  final void Function(FilePickerResult?) onHandleUpload;
+  final List<MenuImportListModel> menuImportData;
+  final UnderSubThemeModel? video;
+  final void Function(FilePickerResult?)? onHandleUpload;
+  final void Function(UnderSubThemeModel video) onCallback;
+  final void Function()? onTap;
+  final double? height;
 
-  const Upload({super.key, required this.onHandleUpload, required this.menuImportData});
+  const Upload({
+    super.key,
+    this.onHandleUpload,
+    required this.menuImportData,
+    required this.onCallback,
+    this.height = 160,
+    this.onTap,
+    this.video,
+  });
 
   @override
   State<Upload> createState() => _UploadState();
 }
 
 class _UploadState extends State<Upload> {
-  FilePickerResult result = const FilePickerResult([]);
+  UnderSubThemeModel? video;
 
-  uploadHandler() async {
-    try {
-      await _dialogBuilder(context);
-
-      // result = (await FilePicker.platform.pickFiles(allowMultiple: true))!;
-      // if (result == FilePickerResult([])) {
-      //   print("No file selected");
-      // } else {
-      //   setState(() {});
-      //   for (var element in result.files) {
-      //     print(element.name);
-      //   }
-      // }
-    } catch (e) {
-      throw Exception(e);
-    } finally {
-      widget.onHandleUpload(result);
+  @override
+  void initState() {
+    super.initState();
+    if (widget.video != null) {
+      video = widget.video;
     }
-  }
-
-  Future<void> _dialogBuilder(BuildContext context) {
-    return showDialog<void>(
-      context: context,
-      builder: (BuildContext context) {
-        TextTheme textTheme = Theme.of(context).textTheme;
-
-        return SizedBox(
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              AlertDialog(
-                backgroundColor: const Color.fromARGB(191, 11, 29, 55),
-                title: Text(
-                    textAlign: TextAlign.center,
-                    'Importer une vidéo de',
-                    style: textTheme.labelLarge
-                        ?.copyWith(fontSize: 18, color: Colors.white)),
-                content: SizedBox(
-                  // height: 300,
-                  width: 300,
-                  child: ListView.separated(
-                    separatorBuilder: (context, index) => const Divider(
-                      color: Colors.white,
-                    ),
-                    shrinkWrap: true,
-                    itemCount: widget.menuImportData.length,
-                    itemBuilder: (context, index) {
-                      return ListTile(
-                        title: Text(
-                          textAlign: TextAlign.center,
-                         widget.menuImportData[index],
-                          style: const TextStyle(color: Colors.white),
-                        ),
-                      );
-                    },
-                  ),
-                ),
-              ),
-              Container(
-                width: 320,
-                decoration: const BoxDecoration(
-                    color: Color.fromARGB(191, 11, 29, 55),
-                    borderRadius: BorderRadius.all(Radius.circular(18))),
-                child: TextButton(
-                    style: TextButton.styleFrom(
-                      foregroundColor: Colors.white,
-                    ),
-                    onPressed: () {
-                      Navigator.of(context).pop();
-                    },
-                    child: const Text("Cancel")),
-              )
-            ],
-          ),
-        );
-      },
-    );
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Container(
-      decoration: BoxDecoration(
-        color: ColorsPallete.blue80,
-        borderRadius: BorderRadius.circular(16),
-      ),
-      child: Padding(
-        padding: const EdgeInsets.all(40.0),
-        child: GestureDetector(
-          onTap: () => uploadHandler(),
+    return Consumer<PlanProvider>(builder: (context, planProvider, _) {
+      return InkWell(
+        onTap: () {
+          _dialogBuilder(widget.menuImportData);
+        },
+        child: Container(
+          width: double.maxFinite,
+          height: 160,
+          decoration: BoxDecoration(
+            color: video != null ? null : ColorsPallete.blue80,
+            image: video != null
+                ? DecorationImage(
+                    fit: BoxFit.cover,
+                    image: CachedNetworkImageProvider(
+                      video!.videoThumbnail,
+                    ),
+                  )
+                : null,
+            borderRadius: BorderRadius.circular(16),
+          ),
           child: Column(
+            mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Container(
                 padding: const EdgeInsets.all(8),
@@ -130,7 +89,42 @@ class _UploadState extends State<Upload> {
             ],
           ),
         ),
-      ),
+      );
+    });
+  }
+
+  void _openVideoLibraryDialog(String uuid) async {
+    showGeneralDialog(
+      context: context,
+      useRootNavigator: false,
+      pageBuilder: (BuildContext ctx, animation, secondaryAnimation) {
+        return ChoiceVideoScreen(
+          videoCategoriesUuid: uuid,
+          onCallback: (video) {
+            setState(() {
+              this.video = video;
+            });
+            widget.onCallback(video);
+            Navigator.of(ctx).pop();
+          },
+        );
+      },
+    );
+  }
+
+  Future<void> _dialogBuilder(List<MenuImportListModel> menuImportData) async {
+    showDialog(
+      context: context,
+      builder: (BuildContext ctx) {
+        return LibraryDialog(
+          title: 'Importer une vidéo de',
+          libraryList: menuImportData.map((element) => element.title).toList(),
+          onTap: (index, value) async {
+            Navigator.of(ctx).pop();
+            _openVideoLibraryDialog(menuImportData[index].uuid);
+          },
+        );
+      },
     );
   }
 }

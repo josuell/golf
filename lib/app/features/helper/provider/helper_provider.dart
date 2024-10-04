@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/helper/service/helper_service.dart';
@@ -29,6 +28,7 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+  int? defaultTabIndex;
 
   void setBottomNavbarVisibility(bool hide) {
     hideBottomNavbar = hide;
@@ -194,8 +194,11 @@ class HelperProvider with ChangeNotifier {
 
   jumpToTab(int index) {
     if (tabController != null) {
+      defaultTabIndex = null;
       tabController!.index = index;
-      notifyListeners();
+    } else {
+      defaultTabIndex = index;
     }
+    notifyListeners();
   }
 }

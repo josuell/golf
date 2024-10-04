@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
+import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -34,11 +35,11 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_screen.dart
 import 'package:inside_golf_mobile/app/widgets/gallery/training/mid_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -68,6 +69,18 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
+  Future<void> sendTimezone() async {
+    ProfilProvider profilProvider =
+        Provider.of<ProfilProvider>(context, listen: false);
+    try {
+      String currentTimeZone = await FlutterTimezone.getLocalTimezone();
+      await profilProvider.sendTimezone(currentTimeZone);
+      print("timezone: $currentTimeZone");
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
   Future<void> fetchData() async {
     try {
       ProgramProvider programProvider =
@@ -84,6 +97,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           Provider.of<CoachProvider>(context, listen: false);
 
       Future.wait([
+        sendTimezone(),
         programProvider.getAllPrograms(),
         speedTrainingProvider.getSpeedTrainings(),
         morphotypesProvider.getCategories(),
@@ -255,7 +269,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                         ),
                         Visibility(
                           visible: trainingFaultProvider
-                                  .trainingFaultParams.sections!.isNotEmpty ||
+                                  .trainingFaultParams.sections.isNotEmpty ||
                               trainingFaultProvider.isLoading,
                           child: TrainingLayout(
                             layoutIndex:
@@ -497,14 +511,15 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   showBadge: false,
                   index: index + 1,
                   onTap: () {
-                    pushScreen(
+                    pushWithoutNavBar(
                       context,
-                      screen: VideoPreview(
-                        videoId: FormatStringUtils.parseVimeoUrlToID(
-                          videosProvider.top10[index].videoUrl!,
-                        ),
-                        defaultImageUrl: videosProvider.top10[index].thumbnail!,
-                        video: videosProvider.top10[index],
+                      MaterialPageRoute(
+                        builder: ((_) => VideoPreviewPlayer(
+                              videoUrl: videosProvider.top10[index].videoUrl!,
+                              defaultImageUrl:
+                                  videosProvider.top10[index].thumbnail!,
+                              video: videosProvider.top10[index],
+                            )),
                       ),
                     );
                   },
@@ -780,11 +795,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(
       QuestionProvider userProvider, AppLocalizations word) {
-    SchedulerBinding.instance.addPostFrameCallback((_) {
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
       if (userProvider.questionModel != null &&
           !isQuestionOnScreen &&
           !userProvider.questionModel!.isAnsweredQuestion!) {
         isQuestionOnScreen = true;
+
         showDialog(
           context: context,
           barrierDismissible: false,
@@ -802,8 +818,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   buttonText: word.iExplore,
                   onCallback: (ctx) {
                     if (userProvider.welcomeVideoUrl.isNotEmpty) {
-                      Navigator.of(ctx).pop();
-                      welcomeVideoDialog(userProvider);
+                      welcomeVideoDialog(ctx, userProvider);
                     }
                   },
                 );
@@ -815,12 +830,13 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     });
   }
 
-  void welcomeVideoDialog(QuestionProvider questionProvider) async {
+  void welcomeVideoDialog(
+      BuildContext ctx, QuestionProvider questionProvider) async {
     showDialog(
-        context: context,
+        context: ctx,
         builder: (_) {
           return WelcomeVideoScreen(
-            videoID: questionProvider.welcomeVideoUrl,
+            videoUrl: questionProvider.welcomeVideoUrl,
           );
         });
   }
@@ -832,20 +848,15 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     bool autoClosed = true,
     String? buttonText,
   }) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (ctx) {
-        return PopScope(
-          canPop: canPop,
-          child: MessageDialog(
-            text: message,
-            autoCloseOnPrimaryButtonClicked: autoClosed,
-            primaryButtonText: buttonText ?? "OK",
-            dialogType: DialogType.success,
-            primaryButtonAction: () => onCallback!(ctx),
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      primaryButtonText: buttonText ?? "OK",
+      dialogType: DialogType.success,
+      autoCloseOnPrimaryButtonClicked: false,
+      primaryButtonAction: (ctx) {
+        Navigator.of(ctx).pop();
+        onCallback!(ctx);
       },
     );
   }
@@ -855,25 +866,17 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     void Function()? onCallback,
     String? textButton,
   }) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: false,
-          child: MessageDialog(
-            text: message,
-            primaryButtonText: textButton,
-            secondaryButtonText: AppLocalizations.of(context)!.close,
-            primaryButtonColor: ColorsPallete.blue80,
-            dialogType: DialogType.error,
-            primaryButtonAction: () {
-              if (onCallback != null) {
-                onCallback();
-              }
-            },
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      primaryButtonText: textButton,
+      secondaryButtonText: AppLocalizations.of(context)!.close,
+      primaryButtonColor: ColorsPallete.blue80,
+      dialogType: DialogType.error,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
       },
     );
   }

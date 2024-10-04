@@ -36,32 +36,43 @@ class SpeedTrainingService {
   }
 
   Future<List<SpeedTrainingSubThemeModel>> getSubThemes(
-      {required int speedTrainingId}) async {
-    Response response = await _api
-        .dio()
-        .then((value) => value.get(
-            SpeedTrainingEndPoint.subTheme(speedTraining: speedTrainingId)))
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    var list = response.data["hydra:member"] as List<dynamic>;
-    return list.map((e) => SpeedTrainingSubThemeModel.fromJson(e)).toList();
+      {required String speedTrainingUuid}) async {
+    try {
+      Response response = await _api
+          .dio()
+          .then(
+            (value) => value.get(
+              SpeedTrainingEndPoint.subTheme(speedTraining: speedTrainingUuid),
+            ),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      var list = response.data["hydra:member"] as List<dynamic>;
+      return list.map((e) => SpeedTrainingSubThemeModel.fromJson(e)).toList();
+    } catch (e) {
+      throw Exception();
+    }
   }
 
-  Future<List<IssueModel>> getIssues({required int subThemeId}) async {
+  Future<List<IssueModel>> getIssues({required String subThemeUuid}) async {
     Response response = await _api
         .dio()
         .then((value) =>
-            value.get(SpeedTrainingEndPoint.issues(subTheme: subThemeId)))
+            value.get(SpeedTrainingEndPoint.issues(subTheme: subThemeUuid)))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     var list = response.data["hydra:member"] as List<dynamic>;
     return list.map((e) => IssueModel.fromJson(e)).toList();
   }
 
-  Future<IssueDetailsModel> getIssueDetails({required int issue}) async {
-    Response response = await _api
-        .dio()
-        .then((value) =>
-            value.get(SpeedTrainingEndPoint.issueDetails(issue: issue)))
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    return IssueDetailsModel.fromJson(response.data);
+  Future<IssueDetailsModel> getIssueDetails({required int issueUuid}) async {
+    try {
+      Response response = await _api
+          .dio()
+          .then((value) =>
+              value.get(SpeedTrainingEndPoint.issueDetails(issue: issueUuid)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return IssueDetailsModel.fromJson(response.data);
+    } catch (e) {
+      throw Exception();
+    }
   }
 }

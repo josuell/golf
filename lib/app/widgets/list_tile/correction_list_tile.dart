@@ -5,78 +5,27 @@ import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
-class Details extends StatelessWidget {
+class CorrectionListTile extends StatelessWidget {
+  final String title;
   final String videoUrl;
   final String thumbnail;
-  final String uuid;
-  final String subTitle;
-  final int solutionsLength;
-  final String solutionTitle;
-  final String solutionVideoUrl;
-  final String solutionThumbnailUrl;
-  final String solutionUuid;
-  final int solutionDescriptionLength;
-  final List<String> solutionDescription;
-  final void Function()? onThumbnailClicked;
+  final List<String> description;
+  final void Function() onThumbnailClicked;
 
-  const Details({
+  const CorrectionListTile({
     super.key,
+    required this.title,
     required this.videoUrl,
     required this.thumbnail,
-    required this.uuid,
-    required this.subTitle,
-    required this.solutionsLength,
-    required this.solutionTitle,
-    required this.solutionVideoUrl,
-    required this.solutionThumbnailUrl,
-    required this.solutionUuid,
-    required this.solutionDescriptionLength,
-    required this.solutionDescription,
-    this.onThumbnailClicked,
+    required this.description,
+    required this.onThumbnailClicked,
   });
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-
-    return Padding(
-      padding: const EdgeInsets.symmetric(horizontal: 16),
-      child: Column(
-        children: [
-          Container(
-            margin: const EdgeInsets.symmetric(vertical: 8),
-            child: correctionContainer(
-              context: context,
-              word: word,
-              textTheme: textTheme,
-              videoUrl: solutionVideoUrl,
-              thumbnail: solutionThumbnailUrl,
-              uuid: solutionUuid,
-              title: solutionTitle,
-              descriptionLength: solutionDescriptionLength,
-              description: solutionDescription,
-            ),
-          )
-        ],
-      ),
-    );
-  }
-
-  Widget correctionContainer({
-    required AppLocalizations word,
-    required TextTheme textTheme,
-    bool canPlay = true,
-    required BuildContext context,
-    required String videoUrl,
-    required String thumbnail,
-    required String uuid,
-    required String title,
-    required int descriptionLength,
-    required List<String> description,
-  }) {
     return Container(
       width: double.maxFinite,
       decoration: BoxDecoration(
@@ -96,13 +45,9 @@ class Details extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      videoId: FormatStringUtils.parseVimeoUrlToID(videoUrl),
                       defaultImageUrl: thumbnail,
-                      canDisplayToFullScreen: true,
                       onThumbnailClicked: () {
-                        if (onThumbnailClicked != null) {
-                          onThumbnailClicked!();
-                        }
+                        onThumbnailClicked();
                       },
                     ),
                   ),
@@ -124,7 +69,7 @@ class Details extends StatelessWidget {
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: List.generate(
-                        descriptionLength,
+                        description.length,
                         (index) => Text(
                           "·\t\t${description[index]}",
                           overflow: TextOverflow.clip,
@@ -146,15 +91,15 @@ class Details extends StatelessWidget {
             children: [
               IconTextButton(
                 height: 26,
-                iconHeight: 14,
+                iconHeight: 18,
                 isRounded: false,
                 isWidthExpanded: false,
                 backgroundColor: Colors.transparent,
                 icon: SvgPicture.asset(
-                  AppIconAssets.whiteCalendar,
+                  AppIconAssets.calendarIcon2,
                   fit: BoxFit.cover,
-                  width: 12,
-                  height: 12,
+                  height: 30,
+                  color: Colors.white,
                 ),
                 isUpperCase: false,
                 isExpanded: false,
@@ -162,10 +107,10 @@ class Details extends StatelessWidget {
                 alignment: MainAxisAlignment.start,
                 text: word.addToMyPlan,
                 fontWeight: FontWeight.normal,
-                style: textTheme.displaySmall!
+                textStyle: textTheme.displaySmall!
                     .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 onPressed: () {},
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 0),
               ),
               IconTextButton(
                 height: 26,
@@ -174,18 +119,16 @@ class Details extends StatelessWidget {
                 isWidthExpanded: false,
                 icon: SvgPicture.asset(
                   AppIconAssets.starIcon2,
-                  width: 12,
-                  height: 12,
                   fit: BoxFit.cover,
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 4),
+                padding: const EdgeInsets.symmetric(horizontal: 5),
                 fontWeight: FontWeight.normal,
                 isUpperCase: false,
                 isExpanded: false,
                 textAlign: TextAlign.start,
                 alignment: MainAxisAlignment.end,
                 text: word.addToFavorites,
-                style: textTheme.displaySmall!
+                textStyle: textTheme.displaySmall!
                     .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 backgroundColor: Colors.transparent,
                 onPressed: () {},

@@ -1,9 +1,12 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
-import 'package:inside_golf_mobile/app/screen/plan/plan_home_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
@@ -12,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -61,7 +65,6 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
 
   @override
   void dispose() {
-    controller.dispose();
     super.dispose();
   }
 
@@ -74,20 +77,18 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
         builder: (context, profilProvider, helperProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onProfilError) {
-          showDialog(
-            context: context,
-            barrierDismissible: true,
-            builder: (_) {
-              return MessageDialog(
-                text: word.errorOnLoadingProfile,
-                dialogType: DialogType.error,
-                primaryButtonAction: () {
-                  setState(() {
-                    onProfilError = false;
-                  });
-                  fetchProfile();
-                },
-              );
+          setState(() {
+            onProfilError = false;
+          });
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingProfile,
+            dialogType: DialogType.error,
+            primaryButtonAction: (ctx) {
+              setState(() {
+                onProfilError = false;
+              });
+              fetchProfile();
             },
           );
         }
@@ -104,6 +105,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             onTabChanged: (value) {
               setState(() {
                 tabIndex = value;
+                ConstantValue.currentTabIndex = tabIndex;
               });
             },
             tabs: [
@@ -144,7 +146,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
               PersistentTabConfig(
                 screen: const TrainingHomeScreen(),
                 item: ItemConfig(
-                  icon: Image.asset(
+                  icon: SvgPicture.asset(
                     AppIconAssets.trainingIcon,
                     color: tabIndex == 2
                         ? ColorsPallete.green60

@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 class ProfilProvider with ChangeNotifier {
   bool isLoading = false;
   String errorMessage = "";
+  String connectedEmail = "";
 
   ProfilModel profil = ProfilModel(
       email: "",
@@ -25,10 +26,19 @@ class ProfilProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> sendTimezone(String timezone) async{
+    try {
+      await _service.sendTimezone(timezone);
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   Future<void> getProfil(BuildContext context) async {
     try {
       onLoading(true);
       profil = await _service.getProfil();
+      connectedEmail = profil.email;
     } catch (error) {
       // errorMessage = AppLocalizations.of(context)!.unexpectedError;
       throw Exception(error);

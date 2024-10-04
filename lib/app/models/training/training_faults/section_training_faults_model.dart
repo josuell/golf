@@ -2,7 +2,7 @@ import 'package:inside_golf_mobile/app/models/training/training_faults/training_
 
 class SectionTrainingFaultModel {
   final String title;
-  final List<TrainingFaultModel> faults;
+  List<TrainingFaultModel> faults;
 
   SectionTrainingFaultModel({
     required this.title,

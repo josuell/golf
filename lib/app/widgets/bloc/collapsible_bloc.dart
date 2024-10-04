@@ -27,8 +27,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
   late Animation<double> expandAnimation;
   late AnimationController expandController;
 
-  bool _isVisible = false;
-  int _currIndex = 0;
+  bool _isVisible = true;
+  int _currIndex = 1;
 
   @override
   void initState() {
@@ -48,6 +48,8 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
       parent: expandController,
       curve: Curves.fastOutSlowIn,
     );
+
+    expandController.value = 1.0;
   }
 
   void _runExpandCheck() {
@@ -107,10 +109,10 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
                   ),
                 )
               : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    widget.heading!,
+                    Expanded(child: widget.heading!),
+                    // const Spacer(),
                     IconButton(
                       icon: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
@@ -124,13 +126,13 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
                             ? Icon(
                                 FontAwesomeIcons.chevronDown,
                                 key: const ValueKey('icon1'),
-                                size: widget.iconSize ?? 14,
+                                size: widget.iconSize ?? 16,
                                 color: widget.iconColor ?? ColorsPallete.blue80,
                               )
                             : Icon(
                                 FontAwesomeIcons.chevronUp,
                                 key: const ValueKey('icon2'),
-                                size: widget.iconSize ?? 14,
+                                size: widget.iconSize ?? 16,
                                 color: widget.iconColor ?? ColorsPallete.blue80,
                               ),
                       ),
@@ -149,6 +151,7 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
             sizeFactor: expandAnimation,
             child: widget.content,
           ),
+          const SizedBox(height: 10,)
         ],
       ),
     );

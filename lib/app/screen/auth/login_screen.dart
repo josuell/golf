@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -344,35 +345,23 @@ class _LoginScreenState extends State<LoginScreen> {
   }
 
   void successDialog(String message, {void Function()? onCallback}) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: true,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.success,
-            primaryButtonAction: onCallback,
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      dialogType: DialogType.success,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
       },
     );
   }
 
   void errorDialog(String message) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: true,
-          child: MessageDialog(
-            text: message,
-            dialogType: DialogType.error,
-          ),
-        );
-      },
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      dialogType: DialogType.error,
     );
   }
 }

@@ -1,11 +1,12 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FifthQuestionForm extends StatefulWidget {
@@ -15,7 +16,7 @@ class FifthQuestionForm extends StatefulWidget {
   final List<int> improvementPhysicValue;
   final Map<String, dynamic> improvementTactic;
   final Map<String, dynamic> improvementMental;
-  final String? videoID;
+  final String? videoUrl;
 
   const FifthQuestionForm({
     super.key,
@@ -25,7 +26,7 @@ class FifthQuestionForm extends StatefulWidget {
     required this.improvementPhysicValue,
     required this.improvementTactic,
     required this.improvementMental,
-    this.videoID = "",
+    this.videoUrl = "",
   });
 
   @override
@@ -33,39 +34,41 @@ class FifthQuestionForm extends StatefulWidget {
 }
 
 class _FifthQuestionFormState extends State<FifthQuestionForm> {
-  late final PodPlayerController _controller;
-  final Map<String, String> headers = {};
-
-  Map<String, String> initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
-    return headers;
-  }
+  late BetterPlayerController _betterPlayerController;
 
   @override
   void initState() {
-    initVimeoHeadersAutorization();
-    if (widget.videoID!.isNotEmpty) {
-      _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeo(
-          widget.videoID!,
-          httpHeaders: headers,
-        ),
-        podPlayerConfig: const PodPlayerConfig(
+    super.initState();
+    if (widget.videoUrl!.isNotEmpty) {
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        widget.videoUrl!,
+        videoFormat: BetterPlayerVideoFormat.hls,
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
+        //   key: widget.videoUrl,
+        // ),
+      );
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
           autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
+          autoDetectFullscreenDeviceOrientation: true,
+          autoDetectFullscreenAspectRatio: true,
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ],
+          deviceOrientationsOnFullScreen: [
+            DeviceOrientation.landscapeLeft,
+            DeviceOrientation.landscapeRight,
+          ],
         ),
-      )..initialise();
-      super.initState();
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
     }
-  }
-
-  @override
-  void dispose() {
-    if (widget.videoID!.isNotEmpty) {
-      _controller.dispose();
-    }
-    super.dispose();
   }
 
   @override
@@ -76,15 +79,13 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.videoID!.isNotEmpty) ...[
-            PodVideoPlayer(
-              controller: _controller,
-              matchVideoAspectRatioToFrame: true,
-              matchFrameAspectRatioToVideo: true,
+          if (widget.videoUrl!.isNotEmpty) ...[
+            CustomBetterPlayer(
+              controller: _betterPlayerController,
             ),
           ],
           Visibility(
-            visible: widget.videoID!.isNotEmpty,
+            visible: widget.videoUrl!.isNotEmpty,
             child: const SizedBox(
               height: 16,
             ),

@@ -4,9 +4,7 @@ class ConstantValue {
   static int questionNumber = 5;
   static int emailExistStatusCode = 409;
 
-  static ProductionMode productionMode = ProductionMode.dev;
-
-  static const int timeoutDuration = 30;
+  static const int timeoutDuration = 60;
 
   static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
 
@@ -14,6 +12,8 @@ class ConstantValue {
   static String stripePublishKey = dotenv.env['STRIPE_PUBLISH_KEY']!;
 
   static String baseUrl = dotenv.env['APP_BASE_URL']!;
+
+  static bool isTestMode = true;
 
   static const int programTrainingLayoutIndex = 0;
   static const int topTrainingLayoutIndex = 1;
@@ -23,6 +23,12 @@ class ConstantValue {
   static const int freeVideoTrainingLayoutIndex = 5;
   static const int proVideoTrainingLayoutIndex = 6;
   static const int customSectionLayoutIndex = 7;
-}
 
-enum ProductionMode { dev, preprod, prod }
+  static const int planIndex = 0;
+  static const int testingIndex = 1;
+  static const int trainingIndex = 2;
+  static const int videoIndex = 3;
+  static const int profilIndex = 4;
+
+  static int currentTabIndex = trainingIndex;
+}

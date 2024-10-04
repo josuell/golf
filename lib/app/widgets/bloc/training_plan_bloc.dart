@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TrainingPlanBloc extends StatefulWidget {
-  final bool? canBeSelected;
+  final bool? showDeleteing;
   final Widget content;
-  final void Function(bool selected)? onSelected;
+  final String title;
+  final void Function()? onDeleted;
   const TrainingPlanBloc({
     super.key,
     required this.content,
-    this.canBeSelected = false,
-    this.onSelected,
+    this.showDeleteing = false,
+    this.onDeleted,
+    required this.title,
   });
 
   @override
@@ -24,45 +27,34 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       decoration: BoxDecoration(
-          color: ColorsPallete.blue, borderRadius: BorderRadius.circular(8)),
-      padding: const EdgeInsets.all(16),
+        color: ColorsPallete.blue,
+        borderRadius: BorderRadius.circular(8),
+      ),
+      padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
       child: CollapsibleBloc(
         heading: Row(
           children: [
             Visibility(
-              visible: widget.canBeSelected!,
-              child: Checkbox(
-                value: isSelected,
-                shape: RoundedRectangleBorder(
-                  borderRadius: BorderRadius.circular(20),
-                ),
-                fillColor: MaterialStateProperty.resolveWith((states) {
-                  if (!states.contains(MaterialState.selected)) {
-                    return Colors.white;
-                  }
-                  return null;
-                }),
-                side: const BorderSide(
-                  color: Colors.transparent,
-                  width: 0,
-                ),
-                checkColor: Colors.white,
-                activeColor: ColorsPallete.green60,
-                onChanged: (selected) {
-                  setState(() {
-                    isSelected = !isSelected;
-                  });
-                  if (widget.onSelected != null) {
-                    widget.onSelected!(isSelected);
+              visible: false,
+              child: IconButton(
+                onPressed: () {
+                  if (widget.onDeleted != null) {
+                    widget.onDeleted!();
                   }
                 },
+                iconSize: 30,
+                icon: const Icon(
+                  FontAwesomeIcons.circleMinus,
+                  color: ColorsPallete.red70,
+                ),
               ),
             ),
             Text(
-              "Practice - Putting",
+              widget.title.toUpperCase(),
               style: textTheme.titleSmall!.copyWith(
                 fontSize: 16,
               ),
+              overflow: TextOverflow.clip,
             ),
           ],
         ),

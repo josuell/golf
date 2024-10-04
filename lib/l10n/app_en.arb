@@ -305,6 +305,10 @@
     "@trainingFault": {
         "description": "Training fautes"
     },
+    "searchFault": "Rechercher une faute",
+    "@searchFault": {
+        "description": "Rechercher une faute"
+    },
     "morphotypes": "Morphotypes",
     "@morphotypes": {
         "description": "Morphotypes"
@@ -383,9 +387,17 @@
     "@membership": {
         "description": "Membre depuis"
     },
-    "favorites": "Mes favoris",
-    "@favorites": {
+    "myFavorites": "Mes favoris",
+    "@myFavorites": {
         "description": "Mes favoris"
+    },
+    "favorite": "Favoris",
+    "@favorite": {
+        "description": "Favoris"
+    },
+    "lesson": "Leçons",
+    "@lesson": {
+        "description": "Leçons"
     },
     "age": "Age",
     "@age": {
@@ -463,9 +475,9 @@
     "@momentSwing": {
         "description": "Mon swing du moment à retenir (garder le bon mind-set)"
     },
-    "months":"Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
+    "months":"January.February.March.April.May.June.July.August.September.October.November.December",
     "@months": {
-        "description": "Janvier.Fevrier.Mars.Avril.Main.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre"
+        "description": "January.February.March.April.May.June.July.August.September.October.November.December"
     },
     "importVideo": "Importer une vidéo",
     "@importVideo": {
@@ -790,13 +802,13 @@
     "@formation": {
         "description": "Formation"
     },
-    "paymentErrorOnInit" : "Une erreur c'est produite lors de l'initialization du payments",
+    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du payments",
     "@paymentErrorOnInit": {
-        "description": "Une erreur c'est produite lors de l'initialization du payments"
+        "description": "Une erreur s'est produite lors de l'initialization du payments"
     },
-    "paymentError" : "Une erreur c'est produite lors de la procédure de payment",
+    "paymentError" : "Une erreur s'est produite lors de la procédure de payment",
     "@paymentError": {
-        "description": "Une erreur c'est produite lors de la procédure de payment"
+        "description": "Une erreur s'est produite lors de la procédure de payment"
     },
     "paymentSucces" : "Votre payment est effectué avec succès",
     "@paymentSucces": {
@@ -840,14 +852,10 @@
             }
         }
     },
-    "formationPayFor":"Paiement pour {interval} mois la formation de {price}",
-    "@formationPayFor": {
+    "payFormationFor":"Prix de la formation : {price}",
+    "@payFormationFor": {
         "description": "Paiement",
         "placeholders" : {
-            "interval" : {
-                "type" : "int",
-                "example" : "1"
-            },
             "price" : {
                 "type" : "String",
                 "example" : "Bonjour"
@@ -858,21 +866,25 @@
     "@noData":{
         "description":"Aucune donnée disponible pour le moment"
     },
-    "errorOnActivateProgram":"Une erreur c'est produite lors de l'activation du programme",
+    "errorOnActivateProgram":"Une erreur s'est produite lors de l'activation du programme",
     "@errorOnActivateProgram":{
-        "description":"Une erreur c'est produite lors de l'activation du programme"
+        "description":"Une erreur s'est produite lors de l'activation du programme"
     },
     "noDescription":"Aucune description",
     "@noDescription":{
         "description":"Aucune description"
     },
-    "select":"Sélectionner",
-    "@select":{
-        "description":"Sélectionner"
+    "deleteTrainings":"Supprimer des entrainement",
+    "@deleteTrainings":{
+        "description":"Supprimer des entrainement"
     },
     "addTraining":"Ajouter un entrainement",
     "@addTraining":{
         "description":"Ajouter un entrainement"
+    },
+    "addTrainingPlural":"Ajouter entrainement(s)",
+    "@addTrainingPlural":{
+        "description":"Ajouter entrainement(s)"
     },
     "schedule":"Horaire",
     "@schedule":{
@@ -889,6 +901,22 @@
     "time":"Temps",
     "@time":{
         "description":"Temps"
+    },
+    "dayOfTraining":"Jours d'entrainements",
+    "@dayOfTraining": {
+        "description": "Jours d'entrainements"
+    },
+    "themeWork":"Thème de travail",
+    "@themeWork": {
+        "description": "Thème de travail"
+    },
+    "deleteThemeWork":"Supprimer le thème de travail",
+    "@deleteThemeWork": {
+        "description": "Supprimer le thème de travail"
+    },
+    "validateTraining":"Valider mon entraînement",
+    "@validateTraining": {
+        "description": "Valider mon entraînement"
     },
     "myTrainingPlan":"Mon plan d'entrainement",
     "@myTrainingPlan":{
@@ -909,5 +937,181 @@
     "drill":"Drill",
     "@drill":{
         "description":"Drill"
+    },
+    "percentOfTraining":"% de vos entrainements",
+    "@percentOfTraining":{
+        "description":"% de vos entrainements"
+    },
+    "dayWord":"Jour",
+    "@dayWord":{
+        "description":"Jour"
+    },
+    "weekWord":"Semaine",
+    "@weekWord":{
+        "description":"Semaine"
+    },
+    "mounthWord":"Mois",
+    "@mounthWord":{
+        "description":"Mois"
+    },
+    "percentOfGoals":"{percent}% de mes objectifs",
+    "@percentOfGoals": {
+        "description": "Pourcentage de mes objectifs",
+        "placeholders" : {
+            "percent" : {
+                "type" : "double",
+                "example" : "1.0"
+            }
+        }
+    },
+    "percentOfSector":"% de temps par rapport aux autres secteur de jeu",
+    "@percentOfSector": {
+        "description": "% de temps par rapport aux autres secteur de jeu"
+    },
+    "totalWeek":"Total semaine",
+    "@totalWeek": {
+        "description": "Total semaine"
+    },
+    "averagePerDays":"Moyenne par jour",
+    "@averagePerDays": {
+        "description": "Moyenne par jour"
+    },
+    "noGoal":"Pas d'objectif",
+    "@noGoal": {
+        "description": "Pas d'objectif"
+    },
+    "wrongPromoCode":"Code éronné",
+    "@wrongPromoCode": {
+        "description": "Code éronné"
+    },
+    "correctCodePromo":"Code valide",
+    "@correctCodePromo": {
+        "description": "Code valide"
+    },
+    "deletePlansConfirmation":"Supprimer l'événement ",
+    "@deletePlansConfirmation":{
+        "description":"Supprimer l'événement "
+    },
+    "taskUnresolved":"Échec de l'exécution du processus. Veuillez réessayer!",
+    "@taskUnresolved":{
+        "description":"Échec de l'exécution du processus. Veuillez réessayer!"
+    },
+    "ok":"Ok",
+    "@ok":{
+        "description":"Ok"
+    },
+    "successful":"Réussi",
+    "@successful":{
+        "description":"Réussi"
+    },
+    "failed":"Non Réussi",
+    "@failed":{
+        "description":"Non Réussi"
+    },
+    "uncompleted":"Non Terminé",
+    "@uncompleted":{
+        "description":"Non Terminé"
+    },
+    "others":"Autres",
+    "@others":{
+        "description":"Autres"
+    },
+    "deleteTraining":"Supprimer des entrainements",
+    "@deleteTraining":{
+        "description":"Supprimer des entrainements"
+    },
+    "at":"at",
+    "@at":{
+        "description":"à"
+    },
+    "chooseSectorGame":"Choisir votre secteur de jeu",
+    "@chooseSectorGame":{
+        "description":"Choisir votre secteur de jeu "
+    },
+    "chooseDateTime":"Choisissez votre Jour et heure",
+    "@chooseDateTime":{
+        "description":"Choisissez votre Jour et heure"
+    },
+    "makeTrainingToWeekly":"Rendre l’entrainement hebdomadaire",
+    "@makeTrainingToWeekly":{
+        "description":"Rendre l’entrainement hebdomadaire"
+    },
+    "chooseTrainingTime":"Choisissez le temps d’entrainement",
+    "@chooseTrainingTime":{
+        "description":"Choisissez le temps d’entrainement"
+    },
+    "chooseSector":"Choisissez le secteur",
+    "@chooseSector":{
+        "description":"Choisissez le secteur"
+    },
+    "chooseTheme":"Choisissez le thème",
+    "@chooseTheme":{
+        "description":"Choisissez le thème"
+    },
+    "validatePlanning":"Valider mon planning",
+    "@validatePlanning":{
+        "description":"Valider mon planning"
+    },
+    "saveChanges":"Enregistrer les modifications",
+    "@saveChanges":{
+        "description":"Enregistrer les modifications"
+    },
+    "congratulationMessage":"Bravo vous avez réussi votre exercice !",
+    "@congratulationMessage":{
+        "description":"Bravo vous avez réussi votre exercice !"
+    },
+    "deceptionMessage":"Dommage, vous n'avez pas réussi votre exercice !",
+    "@deceptionMessage":{
+        "description":"Dommage, vous n'avez pas réussi votre exercice !"
+    },
+    "nextExercice":"Exercice suivant",
+    "@nextExercice":{
+        "description":"Exercice suivant"
+    },
+    "finishTraining":"J’ai terminé mon entraînement",
+    "@finishTraining":{
+        "description":"J’ai terminé mon entraînement"
+    },
+    "dayAndHour":"Jour et heure",
+ "@dayAndHour":{
+        "description":"Jour et Heure"
+    },
+    "putting":"Putting",
+    "@putting":{
+        "description":"Putting"
+    },
+    "autGreen":"Aut du Green",
+    "@autGreen":{
+        "description":"Aut du Green"
+    },
+    "attGreen":"Att du green",
+    "@attGreen":{
+        "description":"Att du green"
+    },
+    "faceOff":"Mise en jeu",
+    "@faceOff":{
+        "description":"Mise en jeu"
+    },
+    "deleteEvent":"Supprimer l'événement {event}",
+    "@deleteEvent":{
+        "description":"Supprimer l'événement",
+        "placeholders":{
+            "event":{
+                "type":"String",
+                "example":"Practice"
+            }
+        }
+    },
+    "thisEvent":"Cet événement",
+    "@thisEvent":{
+        "description":"Cet événement"
+    },
+    "thisEventSeries":"Tous les événements de la série",
+    "@thisEventSeries":{
+        "description":"Tous les événement de la série"
+    },
+    "emptyData":"You do not have a scheduled workout",
+    "@emptyData":{
+        "description":"You do not have a scheduled workout"
     }
 }

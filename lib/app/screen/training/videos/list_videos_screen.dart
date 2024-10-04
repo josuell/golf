@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
@@ -11,6 +10,7 @@ import 'package:inside_golf_mobile/app/models/training/videos/custom_category_mo
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/free_category_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -19,7 +19,8 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 
 class ListVideosScreen extends StatefulWidget {
@@ -116,25 +117,26 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (videoProvider.hasError) {
             videoProvider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
-                  fetchData();
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: (ctx) {
+                fetchData();
+              },
             );
           }
         });
         return LoaderWrapper(
           isLoading: _isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [
@@ -202,13 +204,16 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                             borderRadius:
                                                 BorderRadius.circular(16),
                                             child: VideoDetailsPreview(
-                                              videoId: FormatStringUtils
-                                                  .parseVimeoUrlToID(
-                                                video.videoUrl!,
-                                              ),
                                               defaultImageUrl: video.thumbnail!,
-                                              canDisplayToFullScreen: true,
-                                              video: video,
+                                              onThumbnailClicked: () {
+                                                VideoUtils.displayVideo(
+                                                  context: context,
+                                                  videoId: video.videoUrl!,
+                                                  defaultImageUrl:
+                                                      video.thumbnail!,
+                                                  videoModel: video,
+                                                );
+                                              },
                                             ),
                                           ),
                                         ),
@@ -223,6 +228,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               child: Text(
                                                 video.title!,
                                                 overflow: TextOverflow.clip,
+                                                maxLines: 2,
                                                 style: textTheme.displayMedium!
                                                     .copyWith(
                                                   color: ColorsPallete.blue80,
@@ -246,14 +252,9 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                 const SizedBox(
                                                   width: 8,
                                                 ),
-                                                Text(
-                                                  "${FormatStringUtils.formatDuration(video.duration!)}",
-                                                  style: textTheme.titleSmall!
-                                                      .copyWith(
-                                                    fontSize: 14,
-                                                    fontWeight: FontWeight.w500,
-                                                  ),
-                                                )
+                                                DurationText(
+                                                  duration: video.duration!,
+                                                ),
                                               ],
                                             )
                                           ],
@@ -271,11 +272,11 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isWidthExpanded: false,
                                               backgroundColor:
                                                   Colors.transparent,
-                                              iconHeight: 16,
-                                              icon: const Icon(
-                                                FontAwesomeIcons.plus,
-                                                color: ColorsPallete.green60,
-                                                size: 16,
+                                              iconHeight: 26,
+                                              icon: SvgPicture.asset(
+                                                AppIconAssets.calreal,
+                                                height: 20,
+                                                fit: BoxFit.none,
                                               ),
                                               isUpperCase: false,
                                               isExpanded: false,
@@ -285,25 +286,22 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               alignment:
                                                   MainAxisAlignment.start,
                                               text: word.addToMyPlan,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                      fontSize:
-                                                          MediaQuery.sizeOf(
-                                                                      context)
-                                                                  .width /
-                                                              25),
+                                              textStyle:
+                                                  textTheme.displaySmall!,
                                               onPressed: () {},
                                               padding: EdgeInsets.zero,
                                               fontWeight: FontWeight.normal,
+                                              iconSpacer: 4,
                                             ),
                                             IconTextButton(
                                               height: 26,
                                               isRounded: false,
                                               isWidthExpanded: false,
-                                              iconHeight: 16,
+                                              iconHeight: 13,
                                               icon: SvgPicture.asset(
+                                                height: 30,
                                                 AppIconAssets.starIcon2,
-                                                fit: BoxFit.cover,
+                                                fit: BoxFit.none,
                                               ),
                                               padding: EdgeInsets.zero,
                                               isUpperCase: false,
@@ -314,18 +312,16 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               foregroundColor:
                                                   ColorsPallete.grey70,
                                               fontWeight: FontWeight.normal,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
-                                                      fontSize:
-                                                          MediaQuery.sizeOf(
-                                                                      context)
-                                                                  .width /
-                                                              25),
+                                              textStyle:
+                                                  textTheme.displaySmall!,
                                               backgroundColor:
                                                   Colors.transparent,
                                               onPressed: () {},
                                             )
                                           ],
+                                        ),
+                                        const SizedBox(
+                                          height: 10,
                                         )
                                       ],
                                     ),

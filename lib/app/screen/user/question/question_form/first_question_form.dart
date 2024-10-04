@@ -1,25 +1,25 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:flutter/services.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FirstQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> objectives;
   final List<double> hcp;
-  final String? videoID;
+  final String? videoUrl;
   const FirstQuestionForm({
     super.key,
     required this.question,
     required this.objectives,
     required this.hcp,
-    this.videoID = "",
+    this.videoUrl = "",
   });
 
   @override
@@ -31,38 +31,44 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
   bool isValidate = false;
   Map<String, dynamic>? data = {};
   double hcp = 0;
-  late final PodPlayerController _controller;
-  final Map<String, String> headers = {};
 
-  void initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
-  }
+  late BetterPlayerController _betterPlayerController;
 
   @override
   void initState() {
-    initVimeoHeadersAutorization();
-    if (widget.videoID!.isNotEmpty) {
-      _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-          widget.videoID!,
-          httpHeaders: headers,
-        ),
-        podPlayerConfig: const PodPlayerConfig(
-          autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
-        ),
-      )..initialise();
-      super.initState();
-    }
-  }
+    super.initState();
+    if (widget.videoUrl!.isNotEmpty) {
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        widget.videoUrl!,
+        videoFormat: BetterPlayerVideoFormat.hls,
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
 
-  @override
-  void dispose() {
-    if (widget.videoID!.isNotEmpty) {
-      _controller.dispose();
+        //   ///Android only option to use cached video between app sessions
+        //   key: widget.videoUrl!,
+        // ),
+      );
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
+          autoPlay: true,
+          autoDetectFullscreenDeviceOrientation: true,
+          autoDetectFullscreenAspectRatio: true,
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ],
+          deviceOrientationsOnFullScreen: [
+            DeviceOrientation.landscapeLeft,
+            DeviceOrientation.landscapeRight,
+          ],
+        ),
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
     }
-    super.dispose();
   }
 
   @override
@@ -72,15 +78,13 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
     return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
-          if (widget.videoID!.isNotEmpty) ...[
-            PodVideoPlayer(
-              controller: _controller,
-              matchVideoAspectRatioToFrame: true,
-              matchFrameAspectRatioToVideo: true,
+          if (widget.videoUrl!.isNotEmpty) ...[
+            CustomBetterPlayer(
+              controller: _betterPlayerController,
             ),
           ],
           Visibility(
-            visible: widget.videoID!.isNotEmpty,
+            visible: widget.videoUrl!.isNotEmpty,
             child: const SizedBox(
               height: 16,
             ),

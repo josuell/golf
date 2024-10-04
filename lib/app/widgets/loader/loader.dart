@@ -4,7 +4,10 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class Loader extends StatelessWidget {
   final Color? color;
-  const Loader({super.key, this.color = ColorsPallete.blue70});
+  const Loader({
+    super.key,
+    this.color = ColorsPallete.green50,
+  });
 
   @override
   Widget build(BuildContext context) {

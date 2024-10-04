@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class EncartMiddle extends StatefulWidget {
   final String name;
@@ -65,7 +66,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                         children: widget.infoList!.isEmpty
                             ? [
                                 Text(
-                                  "·\t\t Aucune description",
+                                  "·\t\t ${AppLocalizations.of(context)!.noDescription}",
                                   style: textTheme.displayMedium!.copyWith(
                                     color: ColorsPallete.white,
                                     fontWeight: FontWeight.bold,

@@ -9,6 +9,7 @@ class CustomTextButton extends StatelessWidget {
   final double? height;
   final TextStyle? textStyle;
   final bool? isUpperCase;
+  final Color? tertiaryBorderColor;
 
   const CustomTextButton({
     super.key,
@@ -19,6 +20,7 @@ class CustomTextButton extends StatelessWidget {
     this.height = 48,
     this.textStyle,
     this.isUpperCase = true,
+    this.tertiaryBorderColor = Colors.transparent,
   });
 
   @override
@@ -31,15 +33,18 @@ class CustomTextButton extends StatelessWidget {
         style: TextButton.styleFrom(
           backgroundColor: backgroundColor,
           shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(25),
-          ),
+              borderRadius: BorderRadius.circular(25),
+              side: BorderSide(color: tertiaryBorderColor!,width: 2)),
         ),
-        child: Text(
-          isUpperCase! ? text.toUpperCase() : text,
-          style:
-              (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
-            fontWeight: FontWeight.bold,
-            color: foregroundColor,
+        child: Center(
+          child: Text(
+            isUpperCase! ? text.toUpperCase() : text,
+            textAlign: TextAlign.center,
+            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!)
+                .copyWith(
+              fontWeight: FontWeight.bold,
+              color: foregroundColor,
+            ),
           ),
         ),
       ),

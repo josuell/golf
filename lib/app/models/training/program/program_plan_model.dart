@@ -49,6 +49,6 @@ class ProgramPlanModel {
   double stepCompletedInPercent() {
     var completed =
         stepPlanList.where((element) => element.video.isViewed!).length;
-    return (completed / stepPlanList.length) * 100;
+    return (completed / (stepPlanList.isEmpty ? 1 : stepPlanList.length)) * 100;
   }
 }

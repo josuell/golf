@@ -23,13 +23,14 @@ class ProgramProvider with ChangeNotifier {
     name: "Program",
     imageUrl: "",
     specifications: [],
+    uuid: "",
   );
 
   List<ProgramModel> programsFromSearch = [];
   List<SubProgramModel> subProgramsFromSearch = [];
 
   List<SubProgramModel> subPrograms = [];
-  SubProgramDetails? subProgramDetails;
+  SubProgramDetailsModel? subProgramDetails;
 
   Map<int, String> temporaryFiles = {};
   Map<String, dynamic> responseAcquiredVideo = {};
@@ -75,7 +76,8 @@ class ProgramProvider with ChangeNotifier {
   Future<void> getSubPrograms(ProgramModel programModel) async {
     try {
       changeLoading(true);
-      subPrograms = await _service.getSubProgram(programId: programModel.id);
+      subPrograms =
+          await _service.getSubProgram(programUuid: programModel.uuid);
       programModel.subPrograms = subPrograms;
       subProgramsFromSearch.clear();
       subProgramsFromSearch = subPrograms;
@@ -95,10 +97,11 @@ class ProgramProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getSubProgramDetails(int id) async {
+  Future<void> getSubProgramDetails(String uuid) async {
     try {
       changeLoading(true);
-      subProgramDetails = await _service.getSubProgramDetails(subProgramId: id);
+      subProgramDetails =
+          await _service.getSubProgramDetails(subProgramUuid: uuid);
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -106,10 +109,11 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getCompletePlan(SubProgramDetails details) async {
+  Future<void> getCompletePlan(SubProgramDetailsModel details) async {
     try {
       changeLoading(true);
-      details.plans = await _service.getCompletePlan(programId: details.id!);
+      details.plans =
+          await _service.getCompletePlan(programUuid: details.uuid!);
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -159,11 +163,14 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> changeVideAcquiredValue({required StepVideoModel video}) async {
+  Future<void> changeVideAcquiredValue(
+      {required StepVideoModel video, bool? isAcquired = false}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(
-          videoUuId: video.uuid, isAcquired: video.isCompleted);
+        videoUuId: video.uuid,
+        isAcquired: isAcquired!,
+      );
     } catch (e) {
       setErrorValue(hasError: true);
     } finally {

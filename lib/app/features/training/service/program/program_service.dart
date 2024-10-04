@@ -26,11 +26,12 @@ class ProgramService {
     }
   }
 
-  Future<List<SubProgramModel>> getSubProgram({required int programId}) async {
+  Future<List<SubProgramModel>> getSubProgram(
+      {required String programUuid}) async {
     Response response = await _api
         .dio()
         .then((value) =>
-            value.get(ProgramEndPoint.subPrograms(programId: programId)))
+            value.get(ProgramEndPoint.subPrograms(programUuid: programUuid)))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     if (response.data is List) {
       return (response.data as List<dynamic>)
@@ -44,27 +45,27 @@ class ProgramService {
     throw Exception();
   }
 
-  Future<SubProgramDetails> getSubProgramDetails(
-      {required int subProgramId}) async {
+  Future<SubProgramDetailsModel> getSubProgramDetails(
+      {required String subProgramUuid}) async {
     try {
       Response response = await _api
           .dio()
-          .then((value) => value.get(
-              ProgramEndPoint.subProgramDetails(subProgramId: subProgramId)))
+          .then((value) => value.get(ProgramEndPoint.subProgramDetails(
+              subProgramUuid: subProgramUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return SubProgramDetails.fromJson(response.data);
+      return SubProgramDetailsModel.fromJson(response.data);
     } catch (e) {
       throw Exception();
     }
   }
 
   Future<List<ProgramPlanModel>> getCompletePlan(
-      {required int programId}) async {
+      {required String programUuid}) async {
     try {
       Response response = await _api
           .dio()
-          .then((value) =>
-              value.get(ProgramEndPoint.completePlan(subProgramId: programId)))
+          .then((value) => value
+              .get(ProgramEndPoint.completePlan(subProgramUuid: programUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       var list = response.data["hydra:member"] as List<dynamic>;
       return list.map((e) => ProgramPlanModel.fromJson(e)).toList();
@@ -77,7 +78,7 @@ class ProgramService {
     Response response = await _api
         .dio()
         .then((value) =>
-            value.get(ProgramEndPoint.stepProgram(programId: programId)))
+            value.get(ProgramEndPoint.stepProgram(programUuid: programId)))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     return response.data;
   }
@@ -102,7 +103,9 @@ class ProgramService {
         .dio()
         .then(
           (value) => value.post(
-              ProgramEndPoint.acquiredStep(videoUuId: videoUuId),
+              isAcquired
+                  ? ProgramEndPoint.acquiredStep(videoUuId: videoUuId)
+                  : ProgramEndPoint.uncompletedStep(videoUuId: videoUuId),
               data: {"isCompleted": isAcquired}),
         )
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));

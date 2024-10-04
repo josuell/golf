@@ -3,7 +3,7 @@ import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 
-class SubProgramDetails {
+class SubProgramDetailsModel {
   final int? id;
   final String? uuid;
   final String? imageUrl;
@@ -16,10 +16,10 @@ class SubProgramDetails {
   final List<CoachModel>? coachs;
   final OfferModel? offer;
   final VideoModel? video;
-  final bool? isEnabled;
+  bool? isEnabled;
   List<ProgramPlanModel> plans = [];
 
-  SubProgramDetails({
+  SubProgramDetailsModel({
     this.id,
     this.uuid,
     this.imageUrl,
@@ -35,8 +35,16 @@ class SubProgramDetails {
     this.isEnabled,
   });
 
-  factory SubProgramDetails.fromJson(Map<String, dynamic> json) {
-    return SubProgramDetails(
+  void enabled() {
+    isEnabled = true;
+  }
+
+  void disable() {
+    isEnabled = false;
+  }
+
+  factory SubProgramDetailsModel.fromJson(Map<String, dynamic> json) {
+    return SubProgramDetailsModel(
       id: json["id"] ?? 0,
       uuid: json["uuid"] ?? "",
       imageUrl: json["imageUrl"] ?? "",

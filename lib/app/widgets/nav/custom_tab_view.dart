@@ -11,6 +11,8 @@ class CustomTabView extends StatefulWidget {
   final bool? scrollableWithTabBar;
   final int? index;
   final Function(int index)? onIndexChanged;
+  final double? marginTop;
+  final Widget? topWidget;
   const CustomTabView({
     super.key,
     required this.items,
@@ -21,6 +23,8 @@ class CustomTabView extends StatefulWidget {
     this.scrollableWithTabBar = false,
     this.index,
     required this.controller,
+    this.marginTop = 0,
+    this.topWidget,
   });
 
   @override
@@ -37,7 +41,9 @@ class _CustomTabViewState extends State<CustomTabView> {
       });
     }
     widget.controller.addListener(() {
-      widget.onIndexChanged!(widget.controller.index);
+      if (widget.onIndexChanged != null) {
+        widget.onIndexChanged!(widget.controller.index);
+      }
     });
   }
 
@@ -50,14 +56,28 @@ class _CustomTabViewState extends State<CustomTabView> {
         height: MediaQuery.of(context).size.height,
         child: Stack(
           children: [
-            Positioned.fill(
-              child: TabBarView(
-                controller: widget.controller,
-                children: widget.items.map((item) => item.widget).toList(),
+            Positioned(
+              top: widget.marginTop,
+              right: 0,
+              left: 0,
+              bottom: 0,
+              child: Column(
+                children: [
+                  widget.topWidget != null
+                      ? widget.topWidget!
+                      : const SizedBox(),
+                  Expanded(
+                    child: TabBarView(
+                      controller: widget.controller,
+                      children:
+                          widget.items.map((item) => item.widget).toList(),
+                    ),
+                  ),
+                ],
               ),
             ),
             Positioned(
-              top: 10,
+              top: 16,
               right: 16,
               left: 16,
               child: SafeArea(
@@ -77,7 +97,9 @@ class _CustomTabViewState extends State<CustomTabView> {
       height: 52,
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16), color: ColorsPallete.grey),
+        borderRadius: BorderRadius.circular(16),
+        color: ColorsPallete.grey,
+      ),
       child: TabBar(
         controller: widget.controller,
         dividerColor: Colors.transparent,
@@ -104,9 +126,15 @@ class _CustomTabViewState extends State<CustomTabView> {
         tabAlignment: TabAlignment.fill,
         tabs: widget.items
             .map(
-              (item) => Text(
-                item.text.toUpperCase(),
-                textAlign: TextAlign.center,
+              (item) => SizedBox(
+                width: double.maxFinite,
+                height: double.maxFinite,
+                child: Center(
+                  child: Text(
+                    item.text.toUpperCase(),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
             )
             .toList(),

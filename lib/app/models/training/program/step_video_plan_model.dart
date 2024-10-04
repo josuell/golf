@@ -15,6 +15,10 @@ class StepVideoModel extends VideoModel {
     required super.uuid,
   });
 
+  set setComplete(bool isCompleted) {
+    this.isCompleted = isCompleted;
+  }
+
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {
     return StepVideoModel(
       id: json["id"] ?? 0,

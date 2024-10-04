@@ -29,7 +29,6 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     setState(() {
       selectedOffer = SubscriptionTabScreen._defaultSelected;
