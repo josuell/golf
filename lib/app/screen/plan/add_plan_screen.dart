@@ -38,7 +38,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
     with SingleTickerProviderStateMixin {
   TabController? tabController;
   late List<PlanCreatedModel> planList;
-  bool showForm = false;
+  bool showForm = true;
   bool isGetInfoLoading = true;
 
   @override

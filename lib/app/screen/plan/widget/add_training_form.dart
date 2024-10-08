@@ -6,7 +6,7 @@ import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
-import 'package:inside_golf_mobile/app/screen/plan/widget/upload.dart';
+import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -155,7 +155,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                           borderRadius: BorderRadius.circular(5),
                         ),
                         side: const BorderSide(
-                          color: ColorsPallete.grey60,
+                          color: ColorsPallete.gray60,
                           width: 1.5,
                         ),
                         onChanged: (value) {},
@@ -246,7 +246,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                   onChange: (index, labelIndex) {},
                 ),
           const SizedBox(height: 16),
-          Upload(
+          UploadVideoButton(
             menuImportData:
                 planProvider.menuImportList.map((menu) => menu).toList(),
             video: planModel!.video,
@@ -264,10 +264,10 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                 child: CustomButton(
                   backgroundColor: stateCondition()
                       ? ColorsPallete.green60
-                      : ColorsPallete.grey50,
+                      : ColorsPallete.gray50,
                   borderColor: stateCondition()
                       ? ColorsPallete.green60
-                      : ColorsPallete.grey50,
+                      : ColorsPallete.gray50,
                   text: Text(
                     widget.planCreatedModel == null
                         ? word.validateTraining.toUpperCase()

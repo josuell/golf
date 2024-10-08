@@ -150,7 +150,10 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   void changeStatusBarColor() {
     // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
     FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
-
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.portraitUp,
+    ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [
       SystemUiOverlay.top,
     ]);

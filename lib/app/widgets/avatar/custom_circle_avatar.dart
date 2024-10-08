@@ -43,7 +43,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                           ? widget.borderColor!
                           : (widget.isActivate!
                               ? ColorsPallete.green60
-                              : ColorsPallete.grey60),
+                              : ColorsPallete.gray60),
                       width: 2,
                     ),
                   ),
@@ -64,7 +64,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                           ? widget.borderColor!
                           : (widget.isActivate!
                               ? ColorsPallete.green60
-                              : ColorsPallete.grey60),
+                              : ColorsPallete.gray60),
                       width: 2,
                     ),
                   ),

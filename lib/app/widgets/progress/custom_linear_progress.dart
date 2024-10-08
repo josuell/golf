@@ -13,7 +13,7 @@ class CustomLinearProgress extends StatefulWidget {
     super.key,
     required this.value,
     this.valueColor = ColorsPallete.blue80,
-    this.backgroundColor = ColorsPallete.grey20,
+    this.backgroundColor = ColorsPallete.gray20,
     this.text = "",
     this.textColor = ColorsPallete.orange60,
     this.lineHeight = 15,

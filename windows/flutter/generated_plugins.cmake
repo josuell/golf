@@ -11,6 +11,7 @@ list(APPEND FLUTTER_PLUGIN_LIST
   flutter_timezone
   modal_progress_hud_nsn
   permission_handler_windows
+  record_windows
   share_plus
   url_launcher_windows
 )

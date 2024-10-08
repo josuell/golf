@@ -55,7 +55,6 @@ class _InlineCalendarState extends State<InlineCalendar> {
     return weeks;
   }
 
- 
   int _getInitialWeekIndex() {
     DateTime firstDayOfMonth =
         DateTime(selectedDate.year, selectedDate.month, 1);
@@ -77,7 +76,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
     setState(() {
       selectedDate = DateTime(selectedDate.year, selectedDate.month + 1, 1);
       weeks = _generateWeeksInMonth(selectedDate);
-      pageController.jumpToPage(0); 
+      pageController.jumpToPage(0);
     });
     setWeek();
   }
@@ -149,7 +148,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
                     children: List.generate(7, (dayIndex) {
                       DateTime date = weeks[index][dayIndex];
                       final isSelected = _isSelected(date);
-                  
+
                       return Expanded(
                         child: GestureDetector(
                           onTap: () {
@@ -185,7 +184,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
                                           style: textTheme.bodyMedium!.copyWith(
                                             color: isSelected
                                                 ? Colors.white
-                                                : ColorsPallete.grey60,
+                                                : ColorsPallete.gray60,
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -198,7 +197,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
                                           style: textTheme.bodyMedium!.copyWith(
                                             color: isSelected
                                                 ? Colors.white
-                                                : ColorsPallete.grey60,
+                                                : ColorsPallete.gray60,
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
                                           ),

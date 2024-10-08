@@ -59,7 +59,7 @@ class LibraryDialog extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 0),
               child: Divider(
-                color: ColorsPallete.grey10,
+                color: ColorsPallete.gray10,
                 height: 2,
                 thickness: 0.5,
               ),
@@ -67,7 +67,7 @@ class LibraryDialog extends StatelessWidget {
             Flexible(
               child: ListView.separated(
                 separatorBuilder: (context, index) => const Divider(
-                  color: ColorsPallete.grey10,
+                  color: ColorsPallete.gray10,
                   height: 2,
                   thickness: 0.5,
                 ),

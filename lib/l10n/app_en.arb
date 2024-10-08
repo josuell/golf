@@ -1113,5 +1113,25 @@
     "emptyData":"You do not have a scheduled workout",
     "@emptyData":{
         "description":"You do not have a scheduled workout"
+    },
+    "position":"Positionement",
+    "@position":{
+        "description":"Positionement"
+    },
+    "movement":"En mouvement",
+    "@movement":{
+        "description":"En mouvement"
+    },
+    "exerciseAndDrill":"Exercices ou Drill",
+    "@exerciseAndDrill":{
+        "description":"Exercices ou Drill"
+    },
+    "myTrainingNote":"Mes notes d’entrainements",
+    "@myTrainingNote":{
+        "description":"Mes notes d’entrainements"
+    },
+    "settings":"Settings",
+    "@settings":{
+        "description":"Settings"
     }
 }

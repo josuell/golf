@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_playe
 class VideoUtils {
   static void displayVideo({
     required BuildContext context,
-    required String videoId,
+    required String videoUrl,
     required String defaultImageUrl,
     VideoModel? videoModel,
   }) {
@@ -14,7 +14,7 @@ class VideoUtils {
       pageBuilder: (context, animation, secondaryAnimation) {
         return VideoPreviewPlayer(
           defaultImageUrl: defaultImageUrl,
-          videoUrl: videoModel!.videoUrl!,
+          videoUrl: videoUrl,
           video: videoModel,
         );
       },

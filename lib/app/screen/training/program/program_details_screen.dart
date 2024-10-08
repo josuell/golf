@@ -389,7 +389,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 "",
                                             style: textTheme.displayMedium!
                                                 .copyWith(
-                                              color: ColorsPallete.grey10,
+                                              color: ColorsPallete.gray10,
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -415,7 +415,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 "",
                                             style: textTheme.displayMedium!
                                                 .copyWith(
-                                              color: ColorsPallete.grey10,
+                                              color: ColorsPallete.gray10,
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -441,7 +441,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 "",
                                             style: textTheme.displayMedium!
                                                 .copyWith(
-                                              color: ColorsPallete.grey10,
+                                              color: ColorsPallete.gray10,
                                               fontSize: 14,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -477,7 +477,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 "•\t\t ${programProvider.subProgramDetails!.needsAndMaterials![index]}",
                                                 style: textTheme.displayMedium!
                                                     .copyWith(
-                                                  color: ColorsPallete.grey10,
+                                                  color: ColorsPallete.gray10,
                                                   fontSize: 12,
                                                 ),
                                               ),

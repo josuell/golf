@@ -59,7 +59,7 @@ class FormatStringUtils {
       local.languageCode,
     );
     String dateFormatterString = dateFormatter.format(dateTime);
-    final String timeFormatter = formatTime(dateTime);
+    final String timeFormatter = formatDateTime(dateTime);
     final String formatter = "$dateFormatterString - $timeFormatter";
     return toPascalCase(formatter);
   }
@@ -73,7 +73,7 @@ class FormatStringUtils {
     return toPascalCase(dateFormatterString);
   }
 
-  static String formatTime(DateTime dateTime) {
+  static String formatDateTime(DateTime dateTime) {
     final DateFormat formatter = DateFormat('H:m');
     String formattedString = formatter.format(dateTime);
 

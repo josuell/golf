@@ -196,7 +196,7 @@ class _BigGalleryState extends State<BigGallery> {
                               }
                             },
                             backgroundColor: ColorsPallete.white,
-                            foregroundColor: ColorsPallete.grey100,
+                            foregroundColor: ColorsPallete.gray100,
                           ),
                         ),
                       ],

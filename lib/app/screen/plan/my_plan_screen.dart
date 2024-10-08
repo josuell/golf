@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_dayweek_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/dynamic_tab_nav.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -193,11 +193,11 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                   child: CustomButton(
                                     borderColor:
                                         planProvider.planDayWeekList.isEmpty
-                                            ? ColorsPallete.grey40
+                                            ? ColorsPallete.gray40
                                             : ColorsPallete.red70,
                                     backgroundColor:
                                         planProvider.planDayWeekList.isEmpty
-                                            ? ColorsPallete.grey40
+                                            ? ColorsPallete.gray40
                                             : ColorsPallete.red70,
                                     radius: 50,
                                     text: Text(
@@ -235,7 +235,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                   showDeleting = false;
                                 });
                               },
-                              backgroundColor: ColorsPallete.grey20,
+                              backgroundColor: ColorsPallete.gray20,
                             ),
                           ),
                           const SizedBox(
@@ -330,7 +330,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       text: word.deletePlansConfirmation + plan.navigation.toString(),
       dialogType: DialogType.info,
       primaryButtonColor: ColorsPallete.red70,
-      secondaryButtonColor: ColorsPallete.grey30,
+      secondaryButtonColor: ColorsPallete.gray30,
       tertiaryButtonColor: ColorsPallete.white,
       tertiaryTextColor: ColorsPallete.red70,
       tertiaryBorderColor: ColorsPallete.red70,

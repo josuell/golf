@@ -4,7 +4,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
@@ -103,10 +103,10 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                       Expanded(
                         child: CustomButton(
                           borderColor: planProvider.trainingOfTheDay.isEmpty
-                              ? ColorsPallete.grey40
+                              ? ColorsPallete.gray40
                               : ColorsPallete.red70,
                           backgroundColor: planProvider.trainingOfTheDay.isEmpty
-                              ? ColorsPallete.grey40
+                              ? ColorsPallete.gray40
                               : ColorsPallete.red70,
                           radius: 50,
                           text: Text(
@@ -144,7 +144,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                         showDeleting = false;
                       });
                     },
-                    backgroundColor: ColorsPallete.grey20,
+                    backgroundColor: ColorsPallete.gray20,
                   ),
                 ),
                 const SizedBox(
@@ -280,7 +280,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       text: "${word.deletePlansConfirmation}\"${plan.navigation}\"",
       dialogType: DialogType.info,
       primaryButtonColor: ColorsPallete.red70,
-      secondaryButtonColor: ColorsPallete.grey30,
+      secondaryButtonColor: ColorsPallete.gray30,
       tertiaryButtonColor: ColorsPallete.white,
       tertiaryTextColor: ColorsPallete.red70,
       tertiaryBorderColor: ColorsPallete.red70,

@@ -4,34 +4,41 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/screen/plan/add_plan/choice_video_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/import/choice_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/library_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
-class Upload extends StatefulWidget {
+class UploadVideoButton extends StatefulWidget {
   final List<MenuImportListModel> menuImportData;
   final UnderSubThemeModel? video;
   final void Function(FilePickerResult?)? onHandleUpload;
   final void Function(UnderSubThemeModel video) onCallback;
   final void Function()? onTap;
   final double? height;
+  final double? width;
+  final TextStyle? textStyle;
+  final double? iconSized;
 
-  const Upload({
+  const UploadVideoButton({
     super.key,
     this.onHandleUpload,
     required this.menuImportData,
     required this.onCallback,
     this.height = 160,
+    this.width = double.maxFinite,
     this.onTap,
     this.video,
+    this.textStyle,
+    this.iconSized,
   });
 
   @override
-  State<Upload> createState() => _UploadState();
+  State<UploadVideoButton> createState() => _UploadVideoButtonState();
 }
 
-class _UploadState extends State<Upload> {
+class _UploadVideoButtonState extends State<UploadVideoButton> {
   UnderSubThemeModel? video;
 
   @override
@@ -45,15 +52,16 @@ class _UploadState extends State<Upload> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
 
     return Consumer<PlanProvider>(builder: (context, planProvider, _) {
       return InkWell(
         onTap: () {
-          _dialogBuilder(widget.menuImportData);
+          _dialogBuilder(widget.menuImportData, word);
         },
         child: Container(
-          width: double.maxFinite,
-          height: 160,
+          width: widget.width,
+          height: widget.height,
           decoration: BoxDecoration(
             color: video != null ? null : ColorsPallete.blue80,
             image: video != null
@@ -75,16 +83,22 @@ class _UploadState extends State<Upload> {
                   color: Colors.green,
                   shape: BoxShape.circle,
                 ),
-                child: const Icon(
+                child: Icon(
                   Icons.add,
                   color: Colors.black,
+                  size: widget.iconSized,
                 ),
               ),
+              const SizedBox(
+                height: 5,
+              ),
               Text(
-                "Importer une vidéo",
-                style: textTheme.labelLarge?.copyWith(
-                  color: ColorsPallete.white,
-                ),
+                word.importVideo,
+                textAlign: TextAlign.center,
+                style: widget.textStyle ??
+                    textTheme.labelLarge?.copyWith(
+                      color: ColorsPallete.white,
+                    ),
               ),
             ],
           ),
@@ -112,12 +126,13 @@ class _UploadState extends State<Upload> {
     );
   }
 
-  Future<void> _dialogBuilder(List<MenuImportListModel> menuImportData) async {
+  Future<void> _dialogBuilder(
+      List<MenuImportListModel> menuImportData, AppLocalizations word) async {
     showDialog(
       context: context,
       builder: (BuildContext ctx) {
         return LibraryDialog(
-          title: 'Importer une vidéo de',
+          title: word.importVideo,
           libraryList: menuImportData.map((element) => element.title).toList(),
           onTap: (index, value) async {
             Navigator.of(ctx).pop();

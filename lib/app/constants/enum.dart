@@ -89,9 +89,9 @@ extension TrainingSuccessfulStatusExtension on TrainingSuccessfulStatus {
       case TrainingSuccessfulStatus.failed:
         return ColorsPallete.red70;
       case TrainingSuccessfulStatus.uncompleted:
-        return ColorsPallete.grey50;
+        return ColorsPallete.gray50;
       default:
-        return ColorsPallete.grey50;
+        return ColorsPallete.gray50;
     }
   }
 

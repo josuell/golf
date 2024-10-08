@@ -41,4 +41,5 @@ class AppIconAssets {
   static String chevronUp = "$iconBasePath/chevron-up.svg";
   static String chevronDown = "$iconBasePath/chevron-down.svg";
   static String calreal = "$iconBasePath/calreal.svg";
+  static String microphone = "$iconBasePath/microphone.svg";
 }

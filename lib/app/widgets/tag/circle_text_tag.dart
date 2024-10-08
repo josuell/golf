@@ -21,11 +21,11 @@ class CircleTextTag extends StatelessWidget {
           height: 42,
           decoration: BoxDecoration(
               borderRadius: BorderRadius.circular(42),
-              color: isSelected ? ColorsPallete.blue30 : ColorsPallete.grey),
+              color: isSelected ? ColorsPallete.blue30 : ColorsPallete.gray),
           child: Center(
             child: Text(text,
                 style: theme.labelLarge!.copyWith(
-                    color: isSelected ? Colors.white : ColorsPallete.grey60,
+                    color: isSelected ? Colors.white : ColorsPallete.gray60,
                     fontWeight: FontWeight.bold)),
           ),
         ));

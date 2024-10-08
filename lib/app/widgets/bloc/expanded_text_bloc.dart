@@ -29,7 +29,7 @@ class ExpandedTextsBloc extends StatelessWidget {
           Visibility(
             visible: addDivider!,
             child: Divider(
-              color: dividerColor ?? ColorsPallete.grey30,
+              color: dividerColor ?? ColorsPallete.gray30,
               height: 1,
             ),
           )

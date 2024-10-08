@@ -88,7 +88,8 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     }
 
     // Subtract one day from the first day of the next month to get the last day of the current month
-    DateTime lastDayCurrentMonth =firstDayNextMonth.subtract(const Duration(days: 1));
+    DateTime lastDayCurrentMonth =
+        firstDayNextMonth.subtract(const Duration(days: 1));
 
     // Return the day of the last day of the current month, which gives the number of days in the month
     return lastDayCurrentMonth.day;
@@ -268,8 +269,10 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                       onPressed: () {
                                         setState(() {
                                           selectedDate = date;
-                                          months = months[selectedDate.month - 1];
-                                          print("selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
+                                          months =
+                                              months[selectedDate.month - 1];
+                                          print(
+                                              "selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
                                         });
                                         final (startWeek, endWeek) =
                                             weekCorners();
@@ -285,7 +288,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                               style: textTheme.displaySmall!
                                                   .copyWith(
                                                 fontSize: 14,
-                                                color: ColorsPallete.grey60,
+                                                color: ColorsPallete.gray60,
                                               ),
                                               overflow: TextOverflow.ellipsis,
                                             ),
@@ -298,7 +301,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                             style: textTheme.displaySmall!
                                                 .copyWith(
                                               fontSize: 20,
-                                              color: ColorsPallete.grey60,
+                                              color: ColorsPallete.gray60,
                                               fontWeight: FontWeight.bold,
                                             ),
                                           )

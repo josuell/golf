@@ -145,7 +145,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           const Divider(
-            color: ColorsPallete.grey,
+            color: ColorsPallete.gray,
           ),
           const SizedBox(
             height: 20,

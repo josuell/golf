@@ -208,7 +208,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               onThumbnailClicked: () {
                                                 VideoUtils.displayVideo(
                                                   context: context,
-                                                  videoId: video.videoUrl!,
+                                                  videoUrl: video.videoUrl!,
                                                   defaultImageUrl:
                                                       video.thumbnail!,
                                                   videoModel: video,
@@ -282,7 +282,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isExpanded: false,
                                               textAlign: TextAlign.start,
                                               foregroundColor:
-                                                  ColorsPallete.grey70,
+                                                  ColorsPallete.gray70,
                                               alignment:
                                                   MainAxisAlignment.start,
                                               text: word.addToMyPlan,
@@ -310,7 +310,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               alignment: MainAxisAlignment.end,
                                               text: word.addToFavorites,
                                               foregroundColor:
-                                                  ColorsPallete.grey70,
+                                                  ColorsPallete.gray70,
                                               fontWeight: FontWeight.normal,
                                               textStyle:
                                                   textTheme.displaySmall!,

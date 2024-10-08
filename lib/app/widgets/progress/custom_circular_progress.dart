@@ -21,7 +21,7 @@ class CustomCircularProgress extends StatefulWidget {
     this.labelIndicator,
     this.color = ColorsPallete.blue60,
     this.title,
-    this.backgroundColor = ColorsPallete.grey10,
+    this.backgroundColor = ColorsPallete.gray10,
     this.textPadding,
     this.labelValueStyle,
     this.titleStyle,

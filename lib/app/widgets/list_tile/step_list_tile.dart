@@ -118,7 +118,7 @@ class StepListTile extends StatelessWidget {
                                               : const Icon(
                                                   FontAwesomeIcons.circleCheck,
                                                   size: 8,
-                                                  color: ColorsPallete.grey60,
+                                                  color: ColorsPallete.gray60,
                                                 ),
                                           const SizedBox(
                                             width: 5,
@@ -168,7 +168,7 @@ class StepListTile extends StatelessWidget {
                                             height: 20,
                                             backgroundColor: Colors.transparent,
                                             foregroundColor:
-                                                ColorsPallete.grey60,
+                                                ColorsPallete.gray60,
                                             iconHeight: 12,
                                             isRounded: false,
                                             icon: SvgPicture.asset(

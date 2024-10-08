@@ -168,7 +168,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                         onThumbnailClicked: () {
                           VideoUtils.displayVideo(
                             context: context,
-                            videoId: widget.planCreatedModel.video!.videoUrl,
+                            videoUrl: widget.planCreatedModel.video!.videoUrl,
                             defaultImageUrl:
                                 widget.planCreatedModel.video!.videoThumbnail,
                           );
@@ -193,7 +193,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                             height: 4,
                           ),
                           Text(
-                            '${word.at} ${FormatStringUtils.formatTime(
+                            '${word.at} ${FormatStringUtils.formatDateTime(
                               widget.planCreatedModel.date!,
                             )}',
                             maxLines: 1,

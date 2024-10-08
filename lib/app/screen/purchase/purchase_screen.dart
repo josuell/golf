@@ -217,7 +217,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                                       (code ==
                                                           _selectedValue!
                                                               .promoCode)
-                                                  ? ColorsPallete.grey40
+                                                  ? ColorsPallete.gray40
                                                   : ColorsPallete.green60,
                                               onPressed: () {
                                                 code = promoCode.text;

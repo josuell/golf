@@ -84,6 +84,8 @@ dependencies:
   flutter_timezone: ^3.0.1
   better_player: ^0.0.84
   syncfusion_flutter_sliders: ^27.1.51
+  just_audio: ^0.9.40
+  record: ^5.1.2
 
   
 dev_dependencies:

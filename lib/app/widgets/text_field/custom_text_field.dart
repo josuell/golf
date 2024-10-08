@@ -164,7 +164,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 : (widget.suffixIcon),
             hintText: widget.hintText,
             hintStyle: textTheme.displayMedium!.copyWith(
-              color: widget.hintColor ?? ColorsPallete.grey70,
+              color: widget.hintColor ?? ColorsPallete.gray70,
               fontSize: 12,
             ),
             border: OutlineInputBorder(

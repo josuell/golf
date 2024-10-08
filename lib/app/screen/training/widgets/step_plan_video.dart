@@ -46,7 +46,7 @@ class StepPlanVideo extends StatelessWidget {
                   onThumbnailClicked: () {
                     VideoUtils.displayVideo(
                       context: context,
-                      videoId: stepPlan.video.videoUrl!,
+                      videoUrl: stepPlan.video.videoUrl!,
                       defaultImageUrl: stepPlan.video.thumbnail!,
                       videoModel: stepPlan.video,
                     );
@@ -81,7 +81,7 @@ class StepPlanVideo extends StatelessWidget {
                                   scale: 0.9,
                                   child: Checkbox(
                                       side: const BorderSide(
-                                          color: ColorsPallete.grey60,
+                                          color: ColorsPallete.gray60,
                                           width: 1),
                                       value: stepPlan.video.isViewed,
                                       activeColor: ColorsPallete.green60,
@@ -117,7 +117,7 @@ class StepPlanVideo extends StatelessWidget {
                                     scale: 0.9,
                                     child: Checkbox(
                                         side: const BorderSide(
-                                            color: ColorsPallete.grey60,
+                                            color: ColorsPallete.gray60,
                                             width: 1),
                                         value: stepPlan.video.isCompleted,
                                         activeColor: ColorsPallete.green60,

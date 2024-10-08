@@ -1,7 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression_note_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class ScoreContainer extends StatefulWidget {
   const ScoreContainer({super.key});
@@ -44,14 +47,24 @@ class _ScoreContainerState extends State<ScoreContainer> {
               return Container(
                 margin: const EdgeInsets.only(right: 10),
                 child: SquareImageButton(
-                  text: "test",
+                  text: GameSector.putting.name,
                   isSelected: index == selectedNoteIndex,
+                  image: AppImageAssets.putter1,
                   onPressed: () {
                     setState(() {
                       selectedNoteIndex = index;
                     });
+                    pushWithNavBar(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const ProgressionNoteScreen(
+                          title: "Mes notes d’entrainements",
+                          sector: GameSector.putting,
+                          imageUrl: AppImageAssets.putter1,
+                        ),
+                      ),
+                    );
                   },
-                  image: AppImageAssets.logo,
                 ),
               );
             },

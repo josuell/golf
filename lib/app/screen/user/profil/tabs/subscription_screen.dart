@@ -100,7 +100,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                         padding: const EdgeInsets.all(8),
                         decoration: BoxDecoration(
                             borderRadius: BorderRadius.circular(16),
-                            color: ColorsPallete.grey),
+                            color: ColorsPallete.gray),
                         child: TabBar(
                           controller: _tabController,
                           dividerColor: Colors.transparent,
@@ -116,7 +116,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                                   color: Colors.black.withOpacity(0.06))
                             ],
                           ),
-                          unselectedLabelColor: ColorsPallete.grey70,
+                          unselectedLabelColor: ColorsPallete.gray70,
                           labelColor: ColorsPallete.green60,
                           labelStyle: textTheme.displaySmall!
                               .copyWith(color: ColorsPallete.green60),

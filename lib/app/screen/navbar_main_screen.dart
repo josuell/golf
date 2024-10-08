@@ -116,14 +116,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                     AppIconAssets.calendarIcon,
                     color: tabIndex == 0
                         ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                        : ColorsPallete.gray60,
                   ),
                   title: word.myPlan,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -133,14 +133,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                     AppIconAssets.testingIcon,
                     color: tabIndex == 1
                         ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                        : ColorsPallete.gray60,
                   ),
                   title: word.testing,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -150,14 +150,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                     AppIconAssets.trainingIcon,
                     color: tabIndex == 2
                         ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                        : ColorsPallete.gray60,
                   ),
                   title: word.training,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -167,14 +167,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                     AppIconAssets.videoIcon,
                     color: tabIndex == 3
                         ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                        : ColorsPallete.gray60,
                   ),
                   title: word.video,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -189,7 +189,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
             ],

@@ -237,7 +237,7 @@ class _ProfilTabState extends State<ProfilTab> {
                               Container(
                                 height: 40,
                                 width: 1,
-                                color: ColorsPallete.grey20,
+                                color: ColorsPallete.gray20,
                               ),
                               const Spacer(),
                               Container(
@@ -260,7 +260,7 @@ class _ProfilTabState extends State<ProfilTab> {
                               Container(
                                 height: 40,
                                 width: 1,
-                                color: ColorsPallete.grey20,
+                                color: ColorsPallete.gray20,
                               ),
                               const Spacer(),
                               Container(

@@ -18,8 +18,8 @@ class BackgroundShimmer extends StatelessWidget {
     return Skeletonizer(
       enabled: isLoading!,
       effect: ShimmerEffect(
-        baseColor: isDark! ? ColorsPallete.blue50 : ColorsPallete.grey80,
-        highlightColor: isDark! ? ColorsPallete.blue40 : ColorsPallete.grey70,
+        baseColor: isDark! ? ColorsPallete.blue50 : ColorsPallete.gray80,
+        highlightColor: isDark! ? ColorsPallete.blue40 : ColorsPallete.gray70,
         duration: const Duration(milliseconds: 1500),
       ),
       child: child,

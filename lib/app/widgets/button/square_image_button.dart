@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class SquareImageButton extends StatelessWidget {
@@ -25,7 +23,7 @@ class SquareImageButton extends StatelessWidget {
         width: 83,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: ColorsPallete.grey10, width: 1),
+            border: Border.all(color: ColorsPallete.gray10, width: 1),
             color: isSelected ? ColorsPallete.blue : Colors.transparent),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,

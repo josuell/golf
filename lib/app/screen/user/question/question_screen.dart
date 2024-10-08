@@ -131,7 +131,7 @@ class _QuestionScreenState extends State<QuestionScreen>
                   width: MediaQuery.of(context).size.width,
                   child: CustomTextButton(
                     text: word.previous,
-                    backgroundColor: ColorsPallete.grey40,
+                    backgroundColor: ColorsPallete.gray40,
                     onPressed: () {
                       setState(() {
                         if (questionIndex > 0) {
@@ -174,13 +174,13 @@ class _QuestionScreenState extends State<QuestionScreen>
       if (userProvider.objectifResponse > 0) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else if (questionIndex == 1) {
       if (userProvider.trainingDayResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else if (questionIndex == 4) {
       if (userProvider.technicResponse.isNotEmpty &&
@@ -188,7 +188,7 @@ class _QuestionScreenState extends State<QuestionScreen>
           userProvider.mentalResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else {
       return ColorsPallete.green60;

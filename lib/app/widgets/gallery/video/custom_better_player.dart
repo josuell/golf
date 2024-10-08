@@ -415,7 +415,7 @@ class VideoScrubberState extends State<VideoScrubber> {
       showTicks: false,
       showLabels: false,
       activeColor: Colors.white,
-      inactiveColor: ColorsPallete.grey40,
+      inactiveColor: ColorsPallete.gray40,
       enableTooltip: false,
       minorTicksPerInterval: 1,
       onChangeStart: (newValue) {

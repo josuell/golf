@@ -233,7 +233,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                                 _betterPlayerController.pause();
                                                 VideoUtils.displayVideo(
                                                   context: context,
-                                                  videoId: widget
+                                                  videoUrl: widget
                                                       .issue
                                                       .details!
                                                       .solutions[index]

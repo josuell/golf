@@ -165,7 +165,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     style: textTheme.displaySmall!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      color: ColorsPallete.grey80,
+                      color: ColorsPallete.gray80,
                     ),
                   ),
                   Text(
@@ -173,7 +173,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 8,
-                      color: ColorsPallete.grey70,
+                      color: ColorsPallete.gray70,
                     ),
                   ),
                 ],

@@ -263,7 +263,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           ),
                           CustomTextButton(
                             text: word.createAccount,
-                            backgroundColor: ColorsPallete.grey,
+                            backgroundColor: ColorsPallete.gray,
                             foregroundColor: ColorsPallete.blue80,
                             onPressed: () {
                               signupModalBottomSheet();
@@ -288,7 +288,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           IconTextButton(
                             text: word.signInWithGoogle,
                             backgroundColor: Colors.white,
-                            foregroundColor: ColorsPallete.grey80,
+                            foregroundColor: ColorsPallete.gray80,
                             icon: Image.asset(
                               AppImageAssets.google,
                             ),

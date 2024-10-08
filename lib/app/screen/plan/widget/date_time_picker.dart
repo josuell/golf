@@ -100,7 +100,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
               color: ColorsPallete.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: ColorsPallete.grey,
+                color: ColorsPallete.gray,
               ),
             ),
             child: Row(
@@ -119,7 +119,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
                       fontWeight: FontWeight.bold,
                       color: selectedDateTime != null
                           ? ColorsPallete.blue80
-                          : ColorsPallete.grey60,
+                          : ColorsPallete.gray60,
                     ),
                   ),
                 ),

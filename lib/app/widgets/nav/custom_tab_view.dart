@@ -98,7 +98,7 @@ class _CustomTabViewState extends State<CustomTabView> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: ColorsPallete.grey,
+        color: ColorsPallete.gray,
       ),
       child: TabBar(
         controller: widget.controller,
@@ -116,7 +116,7 @@ class _CustomTabViewState extends State<CustomTabView> {
             )
           ],
         ),
-        unselectedLabelColor: ColorsPallete.grey70,
+        unselectedLabelColor: ColorsPallete.gray70,
         labelColor: ColorsPallete.green60,
         labelStyle: textTheme.displaySmall!.copyWith(
           fontSize: 11,

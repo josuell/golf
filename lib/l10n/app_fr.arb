@@ -262,5 +262,10 @@
     "deleteEvent":"Supprimer l'événement {event}",
     "thisEvent":"Cet événement",
     "thisEventSeries":"Tous les événements de la série",
-    "emptyData":"Vous n’avez pas d’entraînement programmé"
+    "emptyData":"Vous n’avez pas d’entraînement programmé",
+    "position":"Positionement",
+    "movement":"En mouvement",
+    "exerciseAndDrill":"Exercices ou Drill",
+    "myTrainingNote":"Mes notes d’entrainements",
+    "settings":"Paramètre"
 }

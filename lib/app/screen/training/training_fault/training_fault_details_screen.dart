@@ -219,7 +219,7 @@ class _TrainingFaultDetailsScreenState
                                           _betterPlayerController.pause();
                                           VideoUtils.displayVideo(
                                             context: context,
-                                            videoId: solution.video.videoUrl!,
+                                            videoUrl: solution.video.videoUrl!,
                                             defaultImageUrl:
                                                 solution.video.thumbnail!,
                                             videoModel: solution.video,

@@ -103,7 +103,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                     widget.hintText!,
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: ColorsPallete.grey60,
+                      color: ColorsPallete.gray60,
                     ),
                   ),
                   items: widget.dropdownList
@@ -151,7 +151,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: ColorsPallete.grey,
+                        color: ColorsPallete.gray,
                       ),
                       color: Colors.white,
                     ),
@@ -163,7 +163,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                     decoration: BoxDecoration(
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(
-                        color: ColorsPallete.grey,
+                        color: ColorsPallete.gray,
                       ),
                       color: Colors.white,
                     ),
@@ -253,7 +253,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: ColorsPallete.grey,
+                          color: ColorsPallete.gray,
                         ),
                         color: Colors.white,
                       ),
@@ -265,7 +265,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                       decoration: BoxDecoration(
                         borderRadius: BorderRadius.circular(16),
                         border: Border.all(
-                          color: ColorsPallete.grey,
+                          color: ColorsPallete.gray,
                         ),
                         color: Colors.white,
                       ),
