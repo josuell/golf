@@ -250,9 +250,9 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             menuImportData:
                 planProvider.menuImportList.map((menu) => menu).toList(),
             video: planModel!.video,
-            onCallback: (video) {
+            onSelectVideo: (video) {
               setState(() {
-                planModel!.setVideo = video;
+                planModel!.setVideo = video!;
               });
             },
           ),

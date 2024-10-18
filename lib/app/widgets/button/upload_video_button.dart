@@ -6,32 +6,38 @@ import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.da
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/import/choice_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/library_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:provider/provider.dart';
 
 class UploadVideoButton extends StatefulWidget {
   final List<MenuImportListModel> menuImportData;
   final UnderSubThemeModel? video;
   final void Function(FilePickerResult?)? onHandleUpload;
-  final void Function(UnderSubThemeModel video) onCallback;
+  final void Function(UnderSubThemeModel? video) onSelectVideo;
+  final void Function(UnderSubThemeModel? video)? onLongPress;
   final void Function()? onTap;
   final double? height;
   final double? width;
   final TextStyle? textStyle;
   final double? iconSized;
+  final bool? enableThumbnailClicked;
 
   const UploadVideoButton({
     super.key,
     this.onHandleUpload,
     required this.menuImportData,
-    required this.onCallback,
+    required this.onSelectVideo,
+    this.onLongPress,
     this.height = 160,
     this.width = double.maxFinite,
     this.onTap,
     this.video,
     this.textStyle,
     this.iconSized,
+    this.enableThumbnailClicked = false,
   });
 
   @override
@@ -57,52 +63,81 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     return Consumer<PlanProvider>(builder: (context, planProvider, _) {
       return InkWell(
         onTap: () {
-          _dialogBuilder(widget.menuImportData, word);
+          if (!widget.enableThumbnailClicked! ||
+              (widget.enableThumbnailClicked! && video == null)) {
+            _dialogBuilder(widget.menuImportData, word);
+          }
         },
-        child: Container(
-          width: widget.width,
-          height: widget.height,
-          decoration: BoxDecoration(
-            color: video != null ? null : ColorsPallete.blue80,
-            image: video != null
-                ? DecorationImage(
-                    fit: BoxFit.cover,
-                    image: CachedNetworkImageProvider(
-                      video!.videoThumbnail,
-                    ),
-                  )
-                : null,
-            borderRadius: BorderRadius.circular(16),
-          ),
-          child: Column(
-            mainAxisAlignment: MainAxisAlignment.center,
-            children: [
-              Container(
-                padding: const EdgeInsets.all(8),
-                decoration: const BoxDecoration(
-                  color: Colors.green,
-                  shape: BoxShape.circle,
+        onLongPress: () {
+          if (widget.onLongPress != null) {
+            widget.onLongPress!(video!);
+            setState(() {
+              video = null;
+            });
+          }
+        },
+        child: (widget.enableThumbnailClicked! && video != null)
+            ? SizedBox(
+                width: widget.width,
+                height: widget.height,
+                child: ClipRRect(
+                  borderRadius: BorderRadius.circular(8),
+                  child: VideoDetailsPreview(
+                    defaultImageUrl: video!.videoUrl,
+                    onThumbnailClicked: () {
+                      VideoUtils.displayVideo(
+                        context: context,
+                        videoUrl: video!.videoUrl,
+                        defaultImageUrl: video!.videoThumbnail,
+                      );
+                    },
+                  ),
                 ),
-                child: Icon(
-                  Icons.add,
-                  color: Colors.black,
-                  size: widget.iconSized,
+              )
+            : Container(
+                width: widget.width,
+                height: widget.height,
+                decoration: BoxDecoration(
+                  color: video != null ? null : ColorsPallete.blue80,
+                  image: video != null
+                      ? DecorationImage(
+                          fit: BoxFit.cover,
+                          image: CachedNetworkImageProvider(
+                            video!.videoThumbnail,
+                          ),
+                        )
+                      : null,
+                  borderRadius: BorderRadius.circular(16),
+                ),
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+                    Container(
+                      padding: const EdgeInsets.all(8),
+                      decoration: const BoxDecoration(
+                        color: Colors.green,
+                        shape: BoxShape.circle,
+                      ),
+                      child: Icon(
+                        Icons.add,
+                        color: Colors.black,
+                        size: widget.iconSized,
+                      ),
+                    ),
+                    const SizedBox(
+                      height: 5,
+                    ),
+                    Text(
+                      word.importVideo,
+                      textAlign: TextAlign.center,
+                      style: widget.textStyle ??
+                          textTheme.labelLarge?.copyWith(
+                            color: ColorsPallete.white,
+                          ),
+                    ),
+                  ],
                 ),
               ),
-              const SizedBox(
-                height: 5,
-              ),
-              Text(
-                word.importVideo,
-                textAlign: TextAlign.center,
-                style: widget.textStyle ??
-                    textTheme.labelLarge?.copyWith(
-                      color: ColorsPallete.white,
-                    ),
-              ),
-            ],
-          ),
-        ),
       );
     });
   }
@@ -118,7 +153,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
             setState(() {
               this.video = video;
             });
-            widget.onCallback(video);
+            widget.onSelectVideo(video);
             Navigator.of(ctx).pop();
           },
         );

@@ -1,11 +1,15 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/profil/profil_service.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 
 class ProfilProvider with ChangeNotifier {
   bool isLoading = false;
   String errorMessage = "";
   String connectedEmail = "";
+  bool hasError = false;
 
   ProfilModel profil = ProfilModel(
       email: "",
@@ -21,12 +25,18 @@ class ProfilProvider with ChangeNotifier {
       userParameters: {"hcp": 0});
   final ProfilService _service = ProfilService();
 
+  List<ProgressionNoteModel> progressionNoteList = [];
+  void setError(bool hasError) {
+    this.hasError = hasError;
+    notifyListeners();
+  }
+
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
     notifyListeners();
   }
 
-  Future<void> sendTimezone(String timezone) async{
+  Future<void> sendTimezone(String timezone) async {
     try {
       await _service.sendTimezone(timezone);
     } catch (e) {
@@ -69,6 +79,63 @@ class ProfilProvider with ChangeNotifier {
       profil.imageUrl = imageUrl;
       notifyListeners();
     } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> getNote(GameSector sector) async {
+    try {
+      onLoading(true);
+      var progression = await _service.getNote(sector);
+      progressionNoteList = progression;
+      notifyListeners();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> sendNote(
+    FormData data, {
+    bool fetchError = true,
+  }) async {
+    try {
+      onLoading(true);
+      await _service.sendNote(data);
+      notifyListeners();
+    } catch (error) {
+      if (fetchError) {
+        hasError = true;
+      }
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> deleteAudioNote(String uuid) async {
+    try {
+      onLoading(true);
+      await _service.deleteAudioNote(uuid);
+      notifyListeners();
+    } catch (error) {
+      hasError = true;
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> deleteVideoNote(String uuid, String noteUuid) async {
+    try {
+      onLoading(true);
+      await _service.deleteVideoNote(uuid, noteUuid);
+      notifyListeners();
+    } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);

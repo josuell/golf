@@ -22,6 +22,7 @@ class NoDataBloc extends StatelessWidget {
       child: Center(
         child: Text(
           word.noData,
+          textAlign: TextAlign.center,
           style: textTheme.displayMedium,
         ),
       ),

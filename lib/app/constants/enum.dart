@@ -79,6 +79,23 @@ extension GameSectorExtenstion on GameSector {
   }
 }
 
+enum ProgressionNoteType { position, movement, exerciseAndDrill }
+
+extension ProgressionNoteTypeExtension on ProgressionNoteType {
+  int get noteTypeIndex {
+    switch (this) {
+      case ProgressionNoteType.position:
+        return 1;
+      case ProgressionNoteType.movement:
+        return 2;
+      case ProgressionNoteType.exerciseAndDrill:
+        return 3;
+      default:
+        return 1;
+    }
+  }
+}
+
 enum TrainingSuccessfulStatus { success, failed, uncompleted }
 
 extension TrainingSuccessfulStatusExtension on TrainingSuccessfulStatus {

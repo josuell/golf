@@ -1,13 +1,23 @@
+import 'dart:async';
+
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/note_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/recorder_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
 class ProgressionNoteScreen extends StatefulWidget {
@@ -26,25 +36,85 @@ class ProgressionNoteScreen extends StatefulWidget {
 }
 
 class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
+  ProgressionNoteModel? _position = ProgressionNoteModel(
+    noteType: ProgressionNoteType.position,
+    details: NoteModel(
+      advices: [],
+      audios: [],
+      videos: [],
+    ),
+  );
+  ProgressionNoteModel? _movement = ProgressionNoteModel(
+    noteType: ProgressionNoteType.movement,
+    details: NoteModel(
+      advices: [],
+      audios: [],
+      videos: [],
+    ),
+  );
+  ProgressionNoteModel? _exercise = ProgressionNoteModel(
+    noteType: ProgressionNoteType.exerciseAndDrill,
+    details: NoteModel(
+      advices: [],
+      audios: [],
+      videos: [],
+    ),
+  );
+  bool _isLoading = true;
+  bool _hasError = false;
+
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      await getMenuImportList();
+      await getData();
     });
   }
 
-  Future<void> getMenuImportList() async {
-    var provider = Provider.of<PlanProvider>(context, listen: false);
-    await provider.getMenuImportList();
+  Future<void> getData() async {
+    var planProvider = Provider.of<PlanProvider>(context, listen: false);
+    var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+    Future.wait([
+      planProvider.getMenuImportList(),
+      profilProvider.getNote(widget.sector),
+    ]).then((value) {
+      setState(() {
+        for (var element in profilProvider.progressionNoteList) {
+          switch (element.noteType) {
+            case ProgressionNoteType.position:
+              _position = element;
+              break;
+            case ProgressionNoteType.movement:
+              _movement = element;
+              break;
+            case ProgressionNoteType.exerciseAndDrill:
+              _exercise = element;
+              break;
+            default:
+          }
+        }
+        _isLoading = false;
+      });
+    }).catchError((value) {
+      setState(() {
+        _hasError = true;
+      });
+    });
   }
 
-  Widget videoImport(PlanProvider planProvider) {
+  Widget videoImport(
+    PlanProvider planProvider,
+    ProfilProvider profilProvider, {
+    required List<UnderSubThemeModel> videoData,
+    required void Function(List<UnderSubThemeModel> video) onSelectVideo,
+    required void Function(UnderSubThemeModel video) onLongPress,
+  }) {
     TextStyle textStyle = Theme.of(context).textTheme.displaySmall!.copyWith(
           fontSize: 12,
           fontWeight: FontWeight.bold,
           color: Colors.white,
         );
+    List<UnderSubThemeModel> videoList = videoData;
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -52,25 +122,64 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           height: 100,
           width: 100,
           iconSized: 20,
+          video: videoList.isNotEmpty ? videoList[0] : null,
           textStyle: textStyle,
           menuImportData: planProvider.menuImportList,
-          onCallback: (video) {},
+          enableThumbnailClicked: true,
+          onLongPress: (video) {
+            videoList.removeAt(0);
+            onLongPress(video!);
+          },
+          onSelectVideo: (video) {
+            if (videoList.isNotEmpty) {
+              videoList[0] = video!;
+            } else {
+              videoList.add(video!);
+            }
+            onSelectVideo(videoList);
+          },
         ),
         UploadVideoButton(
           height: 100,
           width: 100,
           iconSized: 20,
           textStyle: textStyle,
+          video: videoList.length >= 2 ? videoList[1] : null,
+          enableThumbnailClicked: true,
           menuImportData: planProvider.menuImportList,
-          onCallback: (video) {},
+          onLongPress: (video) {
+            videoList.removeAt(1);
+            onLongPress(video!);
+          },
+          onSelectVideo: (video) {
+            if (videoList.length >= 2) {
+              videoList[1] = video!;
+            } else {
+              videoList.add(video!);
+            }
+            onSelectVideo(videoList);
+          },
         ),
         UploadVideoButton(
           height: 100,
           width: 100,
           iconSized: 20,
           textStyle: textStyle,
+          video: videoList.length >= 3 ? videoList[2] : null,
+          enableThumbnailClicked: true,
           menuImportData: planProvider.menuImportList,
-          onCallback: (video) {},
+          onLongPress: (video) {
+            videoList.removeAt(2);
+            onLongPress(video!);
+          },
+          onSelectVideo: (video) {
+            if (videoList.length >= 3) {
+              videoList[2] = video!;
+            } else {
+              videoList.add(video!);
+            }
+            onSelectVideo(videoList);
+          },
         ),
       ],
     );
@@ -81,107 +190,175 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      body: Consumer<PlanProvider>(builder: (context, planProvider, _) {
-        return SafeArea(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 16),
-                child: CustomAppBar(title: word.myTrainingNote),
-              ),
-              planProvider.isLoading
-                  ? const Expanded(
-                      child: Center(
-                        child: Loader(),
-                      ),
-                    )
-                  : Expanded(
-                      child: SingleChildScrollView(
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: ColorsPallete.blue,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        SizedBox(
-                                          height: 50,
-                                          child: Image.asset(
-                                            widget.imageUrl,
+      body: Consumer2<PlanProvider, ProfilProvider>(
+          builder: (context, planProvider, profilProvider, _) {
+        Future.delayed(const Duration(seconds: 3), () {
+          if (_hasError || profilProvider.hasError) {
+            profilProvider.setError(false);
+            setState(() {
+              _hasError = false;
+            });
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.unexpectedError,
+              primaryButtonText: AppLocalizations.of(context)!.reload,
+              primaryButtonColor: ColorsPallete.blue80,
+              secondaryButtonText: AppLocalizations.of(context)!.close,
+              dialogType: DialogType.error,
+              primaryButtonAction: (context) {
+                getData();
+              },
+            );
+          }
+        });
+        return LoaderWrapper(
+          isLoading: profilProvider.isLoading,
+          child: SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: CustomAppBar(title: word.myTrainingNote),
+                ),
+                _isLoading
+                    ? const Expanded(
+                        child: Center(
+                          child: Loader(),
+                        ),
+                      )
+                    : Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16),
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: ColorsPallete.blue,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          SizedBox(
+                                            height: 50,
+                                            child: Image.asset(
+                                              widget.imageUrl,
+                                            ),
                                           ),
-                                        ),
-                                        Text(
-                                          widget.sector.name[0].toUpperCase() +
-                                              widget.sector.name
-                                                  .substring(1)
-                                                  .toLowerCase(),
-                                          style: textTheme.titleSmall,
-                                        ),
-                                      ],
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    const Divider(
-                                      color: ColorsPallete.blue80,
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    position(planProvider, textTheme, word),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    const Divider(
-                                      color: ColorsPallete.blue80,
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    movement(planProvider, textTheme, word),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    const Divider(
-                                      color: ColorsPallete.blue80,
-                                    ),
-                                    const SizedBox(
-                                      height: 10,
-                                    ),
-                                    exerciseAndDrill(
-                                        planProvider, textTheme, word),
-                                  ],
+                                          Text(
+                                            widget.sector.name[0]
+                                                    .toUpperCase() +
+                                                widget.sector.name
+                                                    .substring(1)
+                                                    .toLowerCase(),
+                                            style: textTheme.titleSmall,
+                                          ),
+                                        ],
+                                      ),
+                                      position(
+                                        planProvider,
+                                        profilProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      movement(
+                                        planProvider,
+                                        profilProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      exerciseAndDrill(
+                                        planProvider,
+                                        profilProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(
-                              height: 30,
-                            ),
-                          ],
+                              const SizedBox(
+                                height: 30,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-            ],
+              ],
+            ),
           ),
         );
       }),
     );
   }
 
+  Map<String, dynamic> convertToFormData({
+    required String key,
+    required String audioPath,
+  }) {
+    Map<String, dynamic> data = {};
+
+    FormData formData = FormData();
+    String fileName = audioPath.split("/").last;
+
+    formData.files.add(
+      MapEntry(
+        "audio1",
+        MultipartFile.fromFileSync(
+          audioPath,
+          filename: fileName,
+        ),
+      ),
+    );
+
+    for (var element in formData.files) {
+      data.addAll({element.key: element.value});
+    }
+    return data;
+  }
+
+  Future<void> sendData(
+      Map<String, dynamic> data, ProfilProvider profilProvider) async {
+    var body = FormData.fromMap(data);
+    await profilProvider.sendNote(body, fetchError: false).catchError((value) {
+      DialogUtils.showMessageDialog(
+        context,
+        text: AppLocalizations.of(context)!.unexpectedError,
+        primaryButtonText: AppLocalizations.of(context)!.reload,
+        primaryButtonColor: ColorsPallete.blue80,
+        secondaryButtonText: AppLocalizations.of(context)!.close,
+        dialogType: DialogType.error,
+        primaryButtonAction: (context) {
+          sendData(data, profilProvider);
+        },
+      );
+    });
+  }
+
   Widget position(
-      PlanProvider planProvider, TextTheme textTheme, AppLocalizations word) {
+    PlanProvider planProvider,
+    ProfilProvider profilProvider,
+    TextTheme textTheme,
+    AppLocalizations word,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(
+          height: 10,
+        ),
+        const Divider(
+          color: ColorsPallete.blue80,
+        ),
+        const SizedBox(
+          height: 10,
+        ),
         Row(
           children: [
             Expanded(
@@ -194,9 +371,26 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             Expanded(
               child: RecorderWithDropdown(
-                dropdownList: const ["Bonjour", "Salut"],
-                onChange: (value) {},
-                onRecorded: () {},
+                dropdownList: _position!.details!.audios,
+                onDelete: (value) async {
+                  await profilProvider.deleteAudioNote(value.uuid!);
+                },
+                onRecorded: (audioPath) async {
+                  _position!.details!.audios.add(audioPath);
+
+                  Map<String, dynamic> data = {
+                    "technicId1": 1,
+                    "sectionId1": 1,
+                  };
+
+                  data.addAll(
+                    convertToFormData(
+                      key: "audio1",
+                      audioPath: audioPath.localPath!,
+                    ),
+                  );
+                  await sendData(data, profilProvider);
+                },
               ),
             )
           ],
@@ -204,31 +398,69 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        Text(
-          "1  - conseil n°1 - Texte ( à prévoir en illimité)",
-          style: textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
-        ),
-        Text(
-          "2  - conseil n°2 - Texte ( à prévoir en illimité)",
-          style: textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
-        ),
+        _position!.details!.advices.length >= 2
+            ? Column(
+                children: [
+                  Text(
+                    _position!.details!.advices.first,
+                    style: textTheme.displaySmall!.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                  Text(
+                    _position!.details!.advices.last,
+                    style: textTheme.displaySmall!.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              )
+            : Container(),
         const SizedBox(
           height: 10,
         ),
-        videoImport(planProvider),
+        videoImport(
+          planProvider,
+          profilProvider,
+          videoData: _position!.details!.videos,
+          onLongPress: (value) async {
+            await profilProvider.deleteVideoNote(
+              value.videoUuid,
+              _position!.uuid!,
+            );
+          },
+          onSelectVideo: (videoList) async {
+            _position!.details!.videos = videoList;
+            Map<String, dynamic> data = {
+              "technicId1": 1,
+              "sectionId1": 1,
+              "video1": videoList.map((value) => value.videoUuid).toList()
+            };
+            await sendData(data, profilProvider);
+          },
+        ),
       ],
     );
   }
 
   Widget movement(
-      PlanProvider planProvider, TextTheme textTheme, AppLocalizations word) {
+    PlanProvider planProvider,
+    ProfilProvider profilProvider,
+    TextTheme textTheme,
+    AppLocalizations word,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(
+          height: 10,
+        ),
+        const Divider(
+          color: ColorsPallete.blue80,
+        ),
+        const SizedBox(
+          height: 10,
+        ),
         Row(
           children: [
             Expanded(
@@ -241,9 +473,26 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             Expanded(
               child: RecorderWithDropdown(
-                dropdownList: const ["Bonjour", "Salut"],
-                onChange: (value) {},
-                onRecorded: () {},
+                dropdownList: _movement!.details!.audios,
+                onDelete: (value) async {
+                  await profilProvider.deleteAudioNote(value.uuid!);
+                },
+                onRecorded: (audioPath) async {
+                  _movement!.details!.audios.add(audioPath);
+                  Map<String, dynamic> data = {
+                    "technicId2": 1,
+                    "sectionId2": 2,
+                  };
+
+                  data.addAll(
+                    convertToFormData(
+                      key: "audio2",
+                      audioPath: audioPath.localPath!,
+                    ),
+                  );
+
+                  await sendData(data, profilProvider);
+                },
               ),
             )
           ],
@@ -251,31 +500,68 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        Text(
-          "1  - conseil n°1 - Texte ( à prévoir en illimité)",
-          style: textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
-        ),
-        Text(
-          "2  - conseil n°2 - Texte ( à prévoir en illimité)",
-          style: textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
-        ),
+        _movement!.details!.advices.length >= 2
+            ? Column(
+                children: [
+                  Text(
+                    _movement!.details!.advices.first,
+                    style: textTheme.displaySmall!.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                  Text(
+                    _movement!.details!.advices.last,
+                    style: textTheme.displaySmall!.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              )
+            : Container(),
         const SizedBox(
           height: 10,
         ),
-        videoImport(planProvider),
+        videoImport(
+          planProvider,
+          profilProvider,
+          videoData: _movement!.details!.videos,
+          onLongPress: (value) async {
+            await profilProvider.deleteVideoNote(
+              value.videoUuid,
+              _movement!.uuid!,
+            );
+          },
+          onSelectVideo: (videoList) async {
+            Map<String, dynamic> data = {
+              "technicId2": 1,
+              "sectionId2": 2,
+              "video2": videoList.map((value) => value.videoUuid).toList()
+            };
+            await sendData(data, profilProvider);
+          },
+        ),
       ],
     );
   }
 
   Widget exerciseAndDrill(
-      PlanProvider planProvider, TextTheme textTheme, AppLocalizations word) {
+    PlanProvider planProvider,
+    ProfilProvider profilProvider,
+    TextTheme textTheme,
+    AppLocalizations word,
+  ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
+        const SizedBox(
+          height: 10,
+        ),
+        const Divider(
+          color: ColorsPallete.blue80,
+        ),
+        const SizedBox(
+          height: 10,
+        ),
         Row(
           children: [
             Expanded(
@@ -288,9 +574,27 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             Expanded(
               child: RecorderWithDropdown(
-                dropdownList: const ["Bonjour", "Salut"],
-                onChange: (value) {},
-                onRecorded: () {},
+                dropdownList: _exercise!.details!.audios,
+                onDelete: (value) async {
+                  await profilProvider.deleteAudioNote(value.uuid!);
+                },
+                onRecorded: (audioPath) async {
+                  _exercise!.details!.audios.add(audioPath);
+
+                  Map<String, dynamic> data = {
+                    "technicId3": 1,
+                    "sectionId3": 3,
+                  };
+
+                  data.addAll(
+                    convertToFormData(
+                      key: "audio3",
+                      audioPath: audioPath.localPath!,
+                    ),
+                  );
+
+                  await sendData(data, profilProvider);
+                },
               ),
             )
           ],
@@ -298,22 +602,46 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        Text(
-          "1  - conseil n°1 - Texte ( à prévoir en illimité)",
-          style: textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
-        ),
-        Text(
-          "2  - conseil n°2 - Texte ( à prévoir en illimité)",
-          style: textTheme.displaySmall!.copyWith(
-            fontSize: 14,
-          ),
-        ),
+        _exercise!.details!.advices.length >= 2
+            ? Column(
+                children: [
+                  Text(
+                    _exercise!.details!.advices.first,
+                    style: textTheme.displaySmall!.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                  Text(
+                    _exercise!.details!.advices.last,
+                    style: textTheme.displaySmall!.copyWith(
+                      fontSize: 14,
+                    ),
+                  ),
+                ],
+              )
+            : Container(),
         const SizedBox(
           height: 10,
         ),
-        videoImport(planProvider),
+        videoImport(
+          planProvider,
+          profilProvider,
+          videoData: _exercise!.details!.videos,
+          onLongPress: (value) async {
+            await profilProvider.deleteVideoNote(
+              value.videoUuid,
+              _exercise!.uuid!,
+            );
+          },
+          onSelectVideo: (videoList) async {
+            Map<String, dynamic> data = {
+              "technicId3": 1,
+              "sectionId3": 3,
+              "video3": videoList.map((value) => value.videoUuid).toList()
+            };
+            await sendData(data, profilProvider);
+          },
+        ),
       ],
     );
   }

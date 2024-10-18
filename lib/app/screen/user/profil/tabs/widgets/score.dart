@@ -57,8 +57,8 @@ class _ScoreContainerState extends State<ScoreContainer> {
                     pushWithNavBar(
                       context,
                       MaterialPageRoute(
-                        builder: (_) => const ProgressionNoteScreen(
-                          title: "Mes notes d’entrainements",
+                        builder: (_) => ProgressionNoteScreen(
+                          title: word.myTrainingNote,
                           sector: GameSector.putting,
                           imageUrl: AppImageAssets.putter1,
                         ),

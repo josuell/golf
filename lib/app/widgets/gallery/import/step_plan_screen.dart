@@ -52,10 +52,12 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
       widget.stepuuid,
       widget.stepCategory,
     );
-    setState(() {
-      stepPlanList = list;
-      stepPlanSearchList = list;
-    });
+    if (mounted) {
+      setState(() {
+        stepPlanList = list;
+        stepPlanSearchList = list;
+      });
+    }
   }
 
   void search(String text) {

@@ -64,8 +64,8 @@ class UnderSubThemeModel {
   factory UnderSubThemeModel.fromJson(Map<String, dynamic> json) {
     return UnderSubThemeModel(
       id: json['id'] ?? 0,
-      uuid: json['uuid'],
-      title: json['title'],
+      uuid: json['uuid'] ?? "",
+      title: json['title'] ?? "",
       videoId: json['videoId'],
       videoUuid: json['videoUuid'],
       videoTitle: json['videoTitle'],
