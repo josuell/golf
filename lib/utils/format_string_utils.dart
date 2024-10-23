@@ -10,14 +10,6 @@ class FormatStringUtils {
     return {'lastName': lastName, 'firstName': firstName};
   }
 
-  // static String parseVimeoUrlToID(String videoUrl) {
-  //   if (videoUrl.isNotEmpty) {
-  //     String path = videoUrl.split("/")[3];
-  //     return path;
-  //   }
-  //   return "";
-  // }
-
   static Map<String, String> parseUrlToVimeoCredentials(String videoUrl) {
     if (videoUrl.isNotEmpty) {
       final splited = videoUrl.split("/").last.split("?").first;
@@ -59,7 +51,7 @@ class FormatStringUtils {
       local.languageCode,
     );
     String dateFormatterString = dateFormatter.format(dateTime);
-    final String timeFormatter = formatDateTime(dateTime);
+    final String timeFormatter = formatTime(dateTime);
     final String formatter = "$dateFormatterString - $timeFormatter";
     return toPascalCase(formatter);
   }
@@ -73,7 +65,7 @@ class FormatStringUtils {
     return toPascalCase(dateFormatterString);
   }
 
-  static String formatDateTime(DateTime dateTime) {
+  static String formatTime(DateTime dateTime) {
     final DateFormat formatter = DateFormat('H:m');
     String formattedString = formatter.format(dateTime);
 
@@ -83,5 +75,16 @@ class FormatStringUtils {
     } else {
       return '${parts[0]}h${parts[1]}';
     }
+  }
+
+  static String favoriteDateTimeFormat(DateTime dateTime, Locale local) {
+    final DateFormat dateFormatter = DateFormat(
+      'dd MMMM',
+      local.languageCode,
+    );
+    String dateFormatterString = dateFormatter.format(dateTime);
+    final String timeFormatter = formatTime(dateTime);
+    final String formatter = "$dateFormatterString, $timeFormatter";
+    return formatter;
   }
 }

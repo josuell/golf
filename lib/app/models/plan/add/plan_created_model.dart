@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart
 class PlanCreatedModel {
   late DateTime? date;
   late TrainingTimePlanModel? duration;
-  late TrainingType navigation;
+  late PlanTrainingType navigation;
   late SectorPlanModel? sectorPlanModel;
   late ThemePlanModel? theme;
   late UnderSubThemeModel? video;
@@ -31,7 +31,7 @@ class PlanCreatedModel {
     this.duration = duration;
   }
 
-  set setNavigation(TrainingType navigation) {
+  set setNavigation(PlanTrainingType navigation) {
     this.navigation = navigation;
   }
 

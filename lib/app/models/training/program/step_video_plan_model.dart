@@ -13,10 +13,16 @@ class StepVideoModel extends VideoModel {
     required super.videoUrl,
     required super.thumbnail,
     required super.uuid,
+    super.isFavorite,
   });
 
   set setComplete(bool isCompleted) {
     this.isCompleted = isCompleted;
+  }
+
+  @override
+  set setFavorite(bool isFavorite) {
+    this.isFavorite = isFavorite;
   }
 
   factory StepVideoModel.fromJson(Map<String, dynamic> json) {
@@ -29,6 +35,7 @@ class StepVideoModel extends VideoModel {
       thumbnail: json["thumbnail"] ?? "",
       videoUrl: json["videoUrl"] ?? "",
       uuid: json["uuid"] ?? "",
+      isFavorite: json["isFavorite"] ?? false,
     );
   }
 }

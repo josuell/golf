@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/import/sub_theme_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/import/video_category_plan_screen.dart';
@@ -109,6 +110,7 @@ class _ChoiceVideoScreenState extends State<ChoiceVideoScreen> {
         return StepPlanScreen(
           stepuuid: underSubThemeUuid,
           stepCategory: underSubThemeCategory,
+          trainingType: TrainingType.program,
           onTap: (videoData) {
             setState(() {
               this.videoData.clear();

@@ -7,7 +7,9 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_metadata_model.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/trajectory_model.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
@@ -194,25 +196,50 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           ),
                                           fontWeight: FontWeight.normal,
                                         ),
-                                        IconTextButton(
-                                          height: 26,
-                                          isWidthExpanded: false,
-                                          isRounded: false,
-                                          iconHeight: 12,
-                                          icon: SvgPicture.asset(
-                                            AppIconAssets.starIcon2,
-                                            fit: BoxFit.cover,
+                                        Visibility(
+                                          visible: !widget.trajectory.details!
+                                              .video!.isFavorite!,
+                                          child: IconTextButton(
+                                            height: 26,
+                                            isWidthExpanded: false,
+                                            isRounded: false,
+                                            iconHeight: 12,
+                                            icon: SvgPicture.asset(
+                                              AppIconAssets.starIcon2,
+                                              fit: BoxFit.cover,
+                                            ),
+                                            padding: EdgeInsets.zero,
+                                            isUpperCase: false,
+                                            isExpanded: false,
+                                            textAlign: TextAlign.end,
+                                            alignment: MainAxisAlignment.end,
+                                            text: word.addToFavorites,
+                                            fontWeight: FontWeight.normal,
+                                            textStyle: textTheme.displaySmall!,
+                                            backgroundColor: Colors.transparent,
+                                            onPressed: () {
+                                              var profilProvider =
+                                                  Provider.of<ProfilProvider>(
+                                                      context,
+                                                      listen: false);
+                                              profilProvider.addToFavorite(
+                                                uuidList: [
+                                                  widget.trajectory.details!
+                                                      .video!.uuid
+                                                ],
+                                                trainingType:
+                                                    TrainingType.morphotype,
+                                              ).then((value) {
+                                                setState(() {
+                                                  widget
+                                                      .trajectory
+                                                      .details!
+                                                      .video!
+                                                      .setFavorite = true;
+                                                });
+                                              });
+                                            },
                                           ),
-                                          padding: EdgeInsets.zero,
-                                          isUpperCase: false,
-                                          isExpanded: false,
-                                          textAlign: TextAlign.end,
-                                          alignment: MainAxisAlignment.end,
-                                          text: word.addToFavorites,
-                                          fontWeight: FontWeight.normal,
-                                          textStyle: textTheme.displaySmall!,
-                                          backgroundColor: Colors.transparent,
-                                          onPressed: () {},
                                         )
                                       ],
                                     ),

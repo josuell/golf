@@ -87,8 +87,11 @@ class _QuestionScreenState extends State<QuestionScreen>
             content: SizedBox(
               height: double.maxFinite,
               width: double.maxFinite,
-              child: SingleChildScrollView(
-                child: currentQuestion(userProvider, widget.questionModel),
+              child: Scrollbar(
+                thumbVisibility: true,
+                child: SingleChildScrollView(
+                  child: currentQuestion(userProvider, widget.questionModel),
+                ),
               ),
             ),
             actions: [

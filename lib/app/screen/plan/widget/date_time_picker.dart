@@ -43,6 +43,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
   Future<void> timePickerHandler(DateTime date) async {
     TimeOfDay? picked = await showTimePicker(
       context: context,
+      initialEntryMode: TimePickerEntryMode.inputOnly,
       initialTime: selectedDateTime != null
           ? TimeOfDay(
               hour: selectedDateTime!.hour, minute: selectedDateTime!.minute)

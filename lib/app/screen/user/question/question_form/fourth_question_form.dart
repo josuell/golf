@@ -92,6 +92,7 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               color: ColorsPallete.blue80,
             ),

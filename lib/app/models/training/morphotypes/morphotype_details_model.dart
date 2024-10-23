@@ -27,12 +27,12 @@ class MorphotypeDetails {
       video: VideoModel.fromJson(json["video"]),
       professionalName: json["professional"]["fullname"] ?? "",
       professionalImageUrl: json["professional"]["imageUrl"] ?? "",
+      uuid: json["uuid"] ?? "",
       metadata: (json["metadata"]["hydra:member"][0]) != null
           ? (json["metadata"]["hydra:member"] as List)
               .map((json) => MorphoTypeMetaDataModel.fromJson(json))
               .toList()
           : [],
-      uuid: json["uuid"] ?? "",
     );
   }
 }

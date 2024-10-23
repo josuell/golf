@@ -1,17 +1,23 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:provider/provider.dart';
 
-class CorrectionListTile extends StatelessWidget {
+class CorrectionListTile extends StatefulWidget {
   final String title;
   final String videoUrl;
   final String thumbnail;
+  final String videoUuid;
   final List<String> description;
+  final TrainingType trainingType;
   final void Function() onThumbnailClicked;
+  final bool? showFavorite;
 
   const CorrectionListTile({
     super.key,
@@ -20,7 +26,23 @@ class CorrectionListTile extends StatelessWidget {
     required this.thumbnail,
     required this.description,
     required this.onThumbnailClicked,
+    required this.videoUuid,
+    required this.trainingType,
+    this.showFavorite = true,
   });
+
+  @override
+  State<CorrectionListTile> createState() => _CorrectionListTileState();
+}
+
+class _CorrectionListTileState extends State<CorrectionListTile> {
+  bool showFavorite = true;
+
+  @override
+  void initState() {
+    super.initState();
+    showFavorite = widget.showFavorite!;
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -45,9 +67,9 @@ class CorrectionListTile extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      defaultImageUrl: thumbnail,
+                      defaultImageUrl: widget.thumbnail,
                       onThumbnailClicked: () {
-                        onThumbnailClicked();
+                        widget.onThumbnailClicked();
                       },
                     ),
                   ),
@@ -62,16 +84,16 @@ class CorrectionListTile extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      title,
+                      widget.title,
                       style: textTheme.displayLarge!.copyWith(
                           fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: List.generate(
-                        description.length,
+                        widget.description.length,
                         (index) => Text(
-                          "·\t\t${description[index]}",
+                          "·\t\t${widget.description[index]}",
                           overflow: TextOverflow.clip,
                           style: textTheme.displaySmall!
                               .copyWith(color: Colors.white),
@@ -112,26 +134,41 @@ class CorrectionListTile extends StatelessWidget {
                 onPressed: () {},
                 padding: const EdgeInsets.symmetric(horizontal: 0),
               ),
-              IconTextButton(
-                height: 26,
-                iconHeight: 12,
-                isRounded: false,
-                isWidthExpanded: false,
-                icon: SvgPicture.asset(
-                  AppIconAssets.starIcon2,
-                  fit: BoxFit.cover,
+              Visibility(
+                visible: showFavorite,
+                child: IconTextButton(
+                  height: 26,
+                  iconHeight: 12,
+                  isRounded: false,
+                  isWidthExpanded: false,
+                  icon: SvgPicture.asset(
+                    AppIconAssets.starIcon2,
+                    fit: BoxFit.cover,
+                  ),
+                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                  fontWeight: FontWeight.normal,
+                  isUpperCase: false,
+                  isExpanded: false,
+                  textAlign: TextAlign.start,
+                  alignment: MainAxisAlignment.end,
+                  text: word.addToFavorites,
+                  textStyle: textTheme.displaySmall!.copyWith(
+                      fontSize: MediaQuery.sizeOf(context).width / 35),
+                  backgroundColor: Colors.transparent,
+                  onPressed: () {
+                    var profilProvider =
+                        Provider.of<ProfilProvider>(context, listen: false);
+                    profilProvider.addToFavorite(
+                      uuidList: [widget.videoUuid],
+                      trainingType: widget.trainingType,
+                    ).then((value) {
+                      setState(() {
+                        showFavorite = false;
+                      });
+                    });
+                    ;
+                  },
                 ),
-                padding: const EdgeInsets.symmetric(horizontal: 5),
-                fontWeight: FontWeight.normal,
-                isUpperCase: false,
-                isExpanded: false,
-                textAlign: TextAlign.start,
-                alignment: MainAxisAlignment.end,
-                text: word.addToFavorites,
-                textStyle: textTheme.displaySmall!
-                    .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
-                backgroundColor: Colors.transparent,
-                onPressed: () {},
               )
             ],
           )

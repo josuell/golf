@@ -103,6 +103,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               color: ColorsPallete.blue80,
             ),

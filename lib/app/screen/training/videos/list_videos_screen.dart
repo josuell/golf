@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
@@ -49,6 +51,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
   List<VideoModel> globalList = [];
   List<VideoModel> globalListSearch = [];
   bool _isLoading = false;
+  TrainingType trainingType = TrainingType.free;
 
   @override
   void initState() {
@@ -72,6 +75,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
           Provider.of<VideosProvider>(context, listen: false).freeVideoList;
       globalListSearch =
           Provider.of<VideosProvider>(context, listen: false).freeVideoList;
+      trainingType = TrainingType.free;
     } else if (widget.categoryType == CategoryType.pro) {
       await Provider.of<CoachProvider>(context, listen: false).getCoachVideos(
         widget.coachModel!,
@@ -80,6 +84,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
           Provider.of<CoachProvider>(context, listen: false).coachVideoList;
       globalListSearch =
           Provider.of<CoachProvider>(context, listen: false).coachVideoList;
+      trainingType = TrainingType.pro;
     } else if (widget.categoryType == CategoryType.custom) {
       await Provider.of<VideosProvider>(context, listen: false).getCustomVideos(
         customCategory: widget.customCategoryModel!,
@@ -88,11 +93,13 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
           Provider.of<VideosProvider>(context, listen: false).customVideoList;
       globalListSearch =
           Provider.of<VideosProvider>(context, listen: false).customVideoList;
+      trainingType = TrainingType.customSection;
     } else if (widget.categoryType == CategoryType.top) {
       await Provider.of<VideosProvider>(context, listen: false).getTop10();
       globalList = Provider.of<VideosProvider>(context, listen: false).top10;
       globalListSearch =
           Provider.of<VideosProvider>(context, listen: false).top10;
+      trainingType = TrainingType.top10;
     }
     setState(() {
       _isLoading = false;
@@ -112,8 +119,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<VideosProvider, CoachProvider>(
-      builder: (context, videoProvider, coachProvider, _) {
+    return Consumer3<VideosProvider, CoachProvider, ProfilProvider>(
+      builder: (context, videoProvider, coachProvider, profilProvider, _) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (videoProvider.hasError) {
             videoProvider.resetError();
@@ -132,7 +139,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
           }
         });
         return LoaderWrapper(
-          isLoading: _isLoading,
+          isLoading: _isLoading || profilProvider.isLoading,
           child: Scaffold(
             appBar: AppBar(
               toolbarHeight: 0,
@@ -293,30 +300,43 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               fontWeight: FontWeight.normal,
                                               iconSpacer: 4,
                                             ),
-                                            IconTextButton(
-                                              height: 26,
-                                              isRounded: false,
-                                              isWidthExpanded: false,
-                                              iconHeight: 13,
-                                              icon: SvgPicture.asset(
-                                                height: 30,
-                                                AppIconAssets.starIcon2,
-                                                fit: BoxFit.none,
+                                            Visibility(
+                                              visible: !video.isFavorite!,
+                                              child: IconTextButton(
+                                                height: 26,
+                                                isRounded: false,
+                                                isWidthExpanded: false,
+                                                iconHeight: 13,
+                                                icon: SvgPicture.asset(
+                                                  height: 30,
+                                                  AppIconAssets.starIcon2,
+                                                  fit: BoxFit.none,
+                                                ),
+                                                padding: EdgeInsets.zero,
+                                                isUpperCase: false,
+                                                isExpanded: false,
+                                                textAlign: TextAlign.start,
+                                                alignment:
+                                                    MainAxisAlignment.end,
+                                                text: word.addToFavorites,
+                                                foregroundColor:
+                                                    ColorsPallete.gray70,
+                                                fontWeight: FontWeight.normal,
+                                                textStyle:
+                                                    textTheme.displaySmall!,
+                                                backgroundColor:
+                                                    Colors.transparent,
+                                                onPressed: () {
+                                                  profilProvider.addToFavorite(
+                                                    uuidList: [video.uuid],
+                                                    trainingType: trainingType,
+                                                  ).then((value) {
+                                                    setState(() {
+                                                      video.setFavorite = true;
+                                                    });
+                                                  });
+                                                },
                                               ),
-                                              padding: EdgeInsets.zero,
-                                              isUpperCase: false,
-                                              isExpanded: false,
-                                              textAlign: TextAlign.start,
-                                              alignment: MainAxisAlignment.end,
-                                              text: word.addToFavorites,
-                                              foregroundColor:
-                                                  ColorsPallete.gray70,
-                                              fontWeight: FontWeight.normal,
-                                              textStyle:
-                                                  textTheme.displaySmall!,
-                                              backgroundColor:
-                                                  Colors.transparent,
-                                              onPressed: () {},
                                             )
                                           ],
                                         ),

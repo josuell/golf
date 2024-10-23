@@ -89,18 +89,19 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
           ),
         ),
         Positioned.fill(
-            child: Center(
-          child: IconButton(
-            icon: Icon(
-              FontAwesomeIcons.play,
-              color: Colors.white,
-              size: widget.playIconSize ?? 65,
+          child: Center(
+            child: IconButton(
+              icon: Icon(
+                FontAwesomeIcons.play,
+                color: Colors.white,
+                size: widget.playIconSize ?? 65,
+              ),
+              onPressed: () {
+                widget.onThumbnailClicked();
+              },
             ),
-            onPressed: () {
-              widget.onThumbnailClicked();
-            },
           ),
-        ))
+        )
       ],
     );
   }

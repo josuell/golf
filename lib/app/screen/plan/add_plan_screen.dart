@@ -117,11 +117,16 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                         Positioned.fill(
                           child: Column(
                             children: [
-                              CustomAppBar(
-                                title: word.addTrainingPlural,
-                                onPressed: () {
-                                  planProvider.clearPreCreatedPlanData();
-                                },
+                              Padding(
+                                padding: const EdgeInsets.only(
+                                  bottom: 16,
+                                ),
+                                child: CustomAppBar(
+                                  title: word.addTrainingPlural,
+                                  onPressed: () {
+                                    planProvider.clearPreCreatedPlanData();
+                                  },
+                                ),
                               ),
                               Expanded(
                                 child: SingleChildScrollView(
@@ -196,7 +201,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
                                                           navigationType:
-                                                              TrainingType
+                                                              PlanTrainingType
                                                                   .practice,
                                                           onCallback: () {
                                                             setState(() {
@@ -216,7 +221,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
                                                           navigationType:
-                                                              TrainingType
+                                                              PlanTrainingType
                                                                   .parcours,
                                                           onCallback: () {
                                                             setState(() {
@@ -236,7 +241,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
                                                           navigationType:
-                                                              TrainingType
+                                                              PlanTrainingType
                                                                   .physics,
                                                           onCallback: () {
                                                             setState(() {
@@ -256,7 +261,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
                                                           navigationType:
-                                                              TrainingType
+                                                              PlanTrainingType
                                                                   .other,
                                                           onCallback: () {
                                                             setState(() {

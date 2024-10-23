@@ -98,6 +98,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displaySmall!.copyWith(
               color: ColorsPallete.blue80,
             ),

@@ -7,6 +7,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/step_plan_video.dart';
@@ -43,8 +44,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<ProgramProvider, HelperProvider>(
-      builder: (context, programProvider, helperProvider, child) {
+    return Consumer3<ProgramProvider, HelperProvider, ProfilProvider>(
+      builder: (context, programProvider, helperProvider, profilProvider, _) {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (programProvider.hasError) {
             programProvider.setErrorValue(hasError: false);
@@ -61,7 +62,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
           }
         });
         return LoaderWrapper(
-          isLoading: programProvider.isLoading,
+          isLoading: programProvider.isLoading || profilProvider.isLoading,
           child: Scaffold(
             body: AnnotatedRegion<SystemUiOverlayStyle>(
               value: SystemUiOverlayStyle.light,

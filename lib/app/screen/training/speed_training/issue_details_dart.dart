@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -227,6 +228,16 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                                   .solutions[index]
                                                   .video
                                                   .thumbnail!,
+                                              showFavorite: widget
+                                                  .issue
+                                                  .details!
+                                                  .solutions[index]
+                                                  .video
+                                                  .isFavorite,
+                                              trainingType:
+                                                  TrainingType.speedTraining,
+                                              videoUuid: widget.issue.details!
+                                                  .solutions[index].video.uuid,
                                               description: widget.issue.details!
                                                   .solutions[index].description,
                                               onThumbnailClicked: () {

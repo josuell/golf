@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/profil/profil_end_point.dart';
+import 'package:inside_golf_mobile/app/models/profil/favorite_model.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
@@ -75,7 +76,6 @@ class ProfilService {
             (method) => method.post(ProfilEndPoint.sendNotes, data: data),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      print("Mety ve");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
@@ -102,6 +102,51 @@ class ProfilService {
             (method) => method.put(
               ProfilEndPoint.deleteVideoNotes(uuid, noteUuid),
             ),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<List<FavoriteModel>> getFavorite({required isTraining}) async {
+    try {
+      Response response = await api
+          .dio()
+          .then(
+            (method) =>
+                method.get(ProfilEndPoint.getFavorite, queryParameters: {
+              "training": isTraining,
+            }),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return (response.data as List)
+          .map((e) => FavoriteModel.fromJson(e))
+          .toList();
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> addToFavorite(Map<String, dynamic> data) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProfilEndPoint.addToFavorite, data: data),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> removeFavorite(Map<String, dynamic> data) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProfilEndPoint.removeFavorite, data: data),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     } catch (error, stacktrace) {

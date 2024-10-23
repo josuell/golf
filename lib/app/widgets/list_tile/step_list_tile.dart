@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -14,10 +15,13 @@ class StepListTile extends StatelessWidget {
   final String imageUrl;
   final String title;
   final bool? checkAll;
+  final String videoUuid;
   final List<String> checkList;
   final void Function()? onTap;
+  final void Function()? onChangeFavorite;
   final int? duration;
   final bool showFavorite;
+  final TrainingType trainingType;
 
   const StepListTile({
     super.key,
@@ -29,6 +33,9 @@ class StepListTile extends StatelessWidget {
     this.onTap,
     this.duration = 0,
     this.showFavorite = true,
+    required this.videoUuid,
+    required this.trainingType,
+    this.onChangeFavorite,
   });
 
   @override
@@ -185,7 +192,11 @@ class StepListTile extends StatelessWidget {
                                                 .copyWith(
                                               fontSize: 12.8,
                                             ),
-                                            onPressed: () {},
+                                            onPressed: () {
+                                              if (onChangeFavorite != null) {
+                                                onChangeFavorite!();
+                                              }
+                                            },
                                             padding: EdgeInsets.zero,
                                           )
                                         : Container()

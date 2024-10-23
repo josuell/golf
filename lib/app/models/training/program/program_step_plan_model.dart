@@ -1,6 +1,6 @@
 import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 
-class StepPlanModel {
+class ProgramStepPlanModel {
   final int id;
   final String uuid;
   final String description;
@@ -8,7 +8,7 @@ class StepPlanModel {
   final String name;
   final String? form;
 
-  StepPlanModel({
+  ProgramStepPlanModel({
     required this.id,
     required this.uuid,
     required this.description,
@@ -17,8 +17,8 @@ class StepPlanModel {
     this.form,
   });
 
-  factory StepPlanModel.fromJson(Map<String, dynamic> json) {
-    return StepPlanModel(
+  factory ProgramStepPlanModel.fromJson(Map<String, dynamic> json) {
+    return ProgramStepPlanModel(
       id: json["id"] ?? 0,
       uuid: json["uuid"] ?? "",
       description: json["description"] ?? "",

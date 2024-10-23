@@ -309,7 +309,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
     formData.files.add(
       MapEntry(
-        "audio1",
+        key,
         MultipartFile.fromFileSync(
           audioPath,
           filename: fileName,
@@ -385,7 +385,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
                   data.addAll(
                     convertToFormData(
-                      key: "audio1",
+                      key: "audios1[]",
                       audioPath: audioPath.localPath!,
                     ),
                   );
@@ -434,7 +434,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             Map<String, dynamic> data = {
               "technicId1": 1,
               "sectionId1": 1,
-              "video1": videoList.map((value) => value.videoUuid).toList()
+              "videos1[]": videoList.map((value) => value.videoUuid).toList()
             };
             await sendData(data, profilProvider);
           },
@@ -486,7 +486,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
                   data.addAll(
                     convertToFormData(
-                      key: "audio2",
+                      key: "audios2[]",
                       audioPath: audioPath.localPath!,
                     ),
                   );
@@ -535,7 +535,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             Map<String, dynamic> data = {
               "technicId2": 1,
               "sectionId2": 2,
-              "video2": videoList.map((value) => value.videoUuid).toList()
+              "videos2[]": videoList.map((value) => value.videoUuid).toList()
             };
             await sendData(data, profilProvider);
           },
@@ -588,7 +588,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
                   data.addAll(
                     convertToFormData(
-                      key: "audio3",
+                      key: "audios3[]",
                       audioPath: audioPath.localPath!,
                     ),
                   );
@@ -637,7 +637,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             Map<String, dynamic> data = {
               "technicId3": 1,
               "sectionId3": 3,
-              "video3": videoList.map((value) => value.videoUuid).toList()
+              "videos3[]": videoList.map((value) => value.videoUuid).toList()
             };
             await sendData(data, profilProvider);
           },

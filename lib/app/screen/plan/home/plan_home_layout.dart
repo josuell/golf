@@ -259,15 +259,15 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
     );
   }
 
-  String trainingType(AppLocalizations word, TrainingType trainingType) {
+  String trainingType(AppLocalizations word, PlanTrainingType trainingType) {
     switch (trainingType) {
-      case TrainingType.practice:
+      case PlanTrainingType.practice:
         return word.practice;
-      case TrainingType.parcours:
+      case PlanTrainingType.parcours:
         return word.course;
-      case TrainingType.physics:
+      case PlanTrainingType.physics:
         return word.physical;
-      case TrainingType.other:
+      case PlanTrainingType.other:
         return word.others;
       default:
         return word.practice;

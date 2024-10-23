@@ -7,9 +7,11 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
@@ -85,8 +87,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<ProgramProvider, HelperProvider>(
-        builder: (context, programProvider, libraryProvider, child) {
+    return Consumer3<ProgramProvider, HelperProvider, ProfilProvider>(builder:
+        (context, programProvider, libraryProvider, profilProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -106,7 +108,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
         }
       });
       return LoaderWrapper(
-        isLoading: programProvider.isLoading,
+        isLoading: programProvider.isLoading || profilProvider.isLoading,
         child: PopScope(
           canPop: false,
           child: Scaffold(
@@ -329,6 +331,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           isEnabled: widget.subProgramDetails
                                                   .isEnabled ??
                                               false,
+                                          trainingType: TrainingType.program,
                                         ),
                                       );
                                     },
@@ -336,11 +339,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 ],
                               ),
                             ),
-                            SizedBox(
-                              height: widget.subProgramDetails.isEnabled!
-                                  ? 250
-                                  : 100,
-                            ),
+                            const SizedBox(height: 100),
                           ],
                         ),
                       ),

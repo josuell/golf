@@ -9,4 +9,8 @@ class ProfilEndPoint {
 
   static String deleteVideoNotes(String uuid, String noteUuid) =>
       "/api/progression/note/video/remove/$uuid/$noteUuid";
+
+  static String getFavorite = "/api/video/favorites";
+  static String addToFavorite = "/api/video/favorite";
+  static String removeFavorite = "/api/remove/video/favorites";
 }

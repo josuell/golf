@@ -44,13 +44,13 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
 
     String getNavigationString() {
       switch (widget.planCreatedModel.navigation) {
-        case TrainingType.practice:
+        case PlanTrainingType.practice:
           return AppLocalizations.of(context)!.practice;
-        case TrainingType.parcours:
+        case PlanTrainingType.parcours:
           return AppLocalizations.of(context)!.course;
-        case TrainingType.physics:
+        case PlanTrainingType.physics:
           return AppLocalizations.of(context)!.physical;
-        case TrainingType.other:
+        case PlanTrainingType.other:
           return AppLocalizations.of(context)!.others;
         default:
           return AppLocalizations.of(context)!.practice;
@@ -73,9 +73,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                   },
                   tabBarViewContent: [
                     AddTrainingForm(
-                      navigationType: TrainingType.practice,
+                      navigationType: PlanTrainingType.practice,
                       planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.practice
+                              PlanTrainingType.practice
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -85,9 +85,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
-                      navigationType: TrainingType.parcours,
+                      navigationType: PlanTrainingType.parcours,
                       planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.parcours
+                              PlanTrainingType.parcours
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -97,9 +97,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
-                      navigationType: TrainingType.physics,
+                      navigationType: PlanTrainingType.physics,
                       planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.physics
+                              PlanTrainingType.physics
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -109,9 +109,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
-                      navigationType: TrainingType.other,
+                      navigationType: PlanTrainingType.other,
                       planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.other
+                              PlanTrainingType.other
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -193,7 +193,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                             height: 4,
                           ),
                           Text(
-                            '${word.at} ${FormatStringUtils.formatDateTime(
+                            '${word.at} ${FormatStringUtils.formatTime(
                               widget.planCreatedModel.date!,
                             )}',
                             maxLines: 1,

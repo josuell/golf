@@ -17,7 +17,7 @@ class AddTrainingForm extends StatefulWidget {
   final bool? isAddingPlan;
   final bool? hasSector;
   final PlanCreatedModel? planCreatedModel;
-  final TrainingType navigationType;
+  final PlanTrainingType navigationType;
   final void Function() onCallback;
   const AddTrainingForm({
     super.key,
@@ -68,20 +68,20 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
     PlanProvider planProvider =
         Provider.of<PlanProvider>(context, listen: false);
     switch (widget.navigationType) {
-      case TrainingType.practice:
+      case PlanTrainingType.practice:
         sectorPracticePlanList = planProvider.trainingDataPlan.practice!;
         break;
-      case TrainingType.parcours:
+      case PlanTrainingType.parcours:
         sectorPlanList = planProvider.trainingDataPlan.parcours!;
         themeList = planProvider.trainingDataPlan.parcours!.first.theme!;
         planModel!.setSector = planProvider.trainingDataPlan.parcours!.first;
         break;
-      case TrainingType.physics:
+      case PlanTrainingType.physics:
         sectorPlanList = planProvider.trainingDataPlan.physics!;
         themeList = planProvider.trainingDataPlan.physics!.first.theme!;
         planModel!.setSector = planProvider.trainingDataPlan.physics!.first;
         break;
-      case TrainingType.other:
+      case PlanTrainingType.other:
         sectorPlanList = planProvider.trainingDataPlan.other!;
         themeList = planProvider.trainingDataPlan.other!.first.theme!;
         planModel!.setSector = planProvider.trainingDataPlan.other!.first;
@@ -93,23 +93,23 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
 
   bool stateCondition() {
     switch (widget.navigationType) {
-      case TrainingType.practice:
+      case PlanTrainingType.practice:
         return (planModel!.date != null) &&
             (planModel!.duration != null) &&
             (planModel!.sectorPlanModel != null) &&
             (planModel!.theme != null) &&
             (planModel!.video != null);
-      case TrainingType.parcours:
+      case PlanTrainingType.parcours:
         return (planModel!.date != null) &&
             (planModel!.duration != null) &&
             (planModel!.theme != null) &&
             (planModel!.video != null);
-      case TrainingType.physics:
+      case PlanTrainingType.physics:
         return (planModel!.date != null) &&
             (planModel!.duration != null) &&
             (planModel!.theme != null) &&
             (planModel!.video != null);
-      case TrainingType.other:
+      case PlanTrainingType.other:
         return (planModel!.date != null) &&
             (planModel!.duration != null) &&
             (planModel!.theme != null) &&
@@ -190,7 +190,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             },
           ),
           const SizedBox(height: 16),
-          (widget.navigationType == TrainingType.practice)
+          (widget.navigationType == PlanTrainingType.practice)
               ? LabelWithDropdown(
                   isExpanded: false,
                   dropdownList: sectorPracticePlanList

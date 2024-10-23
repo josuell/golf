@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/list_tile/step_list_tile.dart';
@@ -12,6 +13,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 class StepPlanScreen extends StatefulWidget {
   final String stepuuid;
   final String stepCategory;
+  final TrainingType trainingType;
   final void Function(List<UnderSubThemeModel> videoData) onTap;
 
   const StepPlanScreen({
@@ -19,6 +21,7 @@ class StepPlanScreen extends StatefulWidget {
     required this.stepuuid,
     required this.stepCategory,
     required this.onTap,
+    required this.trainingType,
   });
 
   @override
@@ -114,12 +117,14 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
                         print("stepplan: ${stepPlan.uuid}");
                       },
                       imageUrl: stepPlan.thumbnail,
+                      videoUuid: "",
                       title: stepPlan.title,
                       checkList: stepPlan.informations,
                       checkAll: true,
                       showFavorite: false,
                       duration: stepPlan.totalVideoDuration,
                       isEnabled: true,
+                      trainingType: widget.trainingType,
                     ),
                   );
                 },

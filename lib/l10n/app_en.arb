@@ -575,6 +575,10 @@
     "@programs": {
         "description": "Tous nos programmes"
     },
+    "program":"Programmes",
+    "@program": {
+        "description": "Programmes"
+    },
     "programsHint":"Trouve ton programme / ta séance",
     "@programsHint": {
         "description": "Trouve ton programme / ta séance"
@@ -802,17 +806,17 @@
     "@formation": {
         "description": "Formation"
     },
-    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du payments",
+    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du paiments",
     "@paymentErrorOnInit": {
-        "description": "Une erreur s'est produite lors de l'initialization du payments"
+        "description": "Une erreur s'est produite lors de l'initialization du paiments"
     },
-    "paymentError" : "Une erreur s'est produite lors de la procédure de payment",
+    "paymentError" : "Une erreur s'est produite lors de la procédure de paiment",
     "@paymentError": {
-        "description": "Une erreur s'est produite lors de la procédure de payment"
+        "description": "Une erreur s'est produite lors de la procédure de paiment"
     },
-    "paymentSucces" : "Votre payment est effectué avec succès",
+    "paymentSucces" : "Votre paiment est effectué avec succès",
     "@paymentSucces": {
-        "description": "Votre payment est effectué avec succès"
+        "description": "Votre paiment est effectué avec succès"
     },
     "close" : "Fermer",
     "@close": {
@@ -1133,5 +1137,13 @@
     "settings":"Settings",
     "@settings":{
         "description":"Settings"
+    },
+    "select":"Sélectionner",
+    "@select":{
+        "description":"Sélectionner"
+    },
+    "videoAnalyzer":"Analyseur vidéo",
+    "@videoAnalyzer":{
+        "description":"Analyseur vidéo"
     }
 }

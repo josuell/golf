@@ -4,18 +4,18 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-enum TrainingType { practice, parcours, physics, other }
+enum PlanTrainingType { practice, parcours, physics, other }
 
-extension TrainingTypeExtenstion on TrainingType {
+extension PlanTrainingTypeExtenstion on PlanTrainingType {
   int get trainingIndex {
     switch (this) {
-      case TrainingType.practice:
+      case PlanTrainingType.practice:
         return 1;
-      case TrainingType.parcours:
+      case PlanTrainingType.parcours:
         return 2;
-      case TrainingType.physics:
+      case PlanTrainingType.physics:
         return 3;
-      case TrainingType.other:
+      case PlanTrainingType.other:
         return 4;
       default:
         return 1;
@@ -24,26 +24,26 @@ extension TrainingTypeExtenstion on TrainingType {
 
   Widget get trainingIcon {
     switch (this) {
-      case TrainingType.practice:
+      case PlanTrainingType.practice:
         return SvgPicture.asset(
           height: 30,
           AppIconAssets.practiceIcon,
           fit: BoxFit.cover,
         );
-      case TrainingType.parcours:
+      case PlanTrainingType.parcours:
         return SvgPicture.asset(
           height: 30,
           AppIconAssets.parcourIcon,
           fit: BoxFit.cover,
         );
 
-      case TrainingType.physics:
+      case PlanTrainingType.physics:
         return SvgPicture.asset(
           height: 30,
           AppIconAssets.physicIcon,
           fit: BoxFit.cover,
         );
-      case TrainingType.other:
+      case PlanTrainingType.other:
         return Image.asset(
           height: 30,
           AppIconAssets.others,
@@ -122,6 +122,42 @@ extension TrainingSuccessfulStatusExtension on TrainingSuccessfulStatus {
         return FontAwesomeIcons.circleInfo;
       default:
         return FontAwesomeIcons.circleInfo;
+    }
+  }
+}
+
+enum TrainingType {
+  pro,
+  free,
+  trainingFaute,
+  speedTraining,
+  morphotype,
+  program,
+  customSection,
+  top10,
+}
+
+extension TrainingTypeExtension on TrainingType {
+  String get trainingTypeString {
+    switch (this) {
+      case TrainingType.pro:
+        return "PRO";
+      case TrainingType.free:
+        return "FREE";
+      case TrainingType.customSection:
+        return "CUSTOM_SECTION";
+      case TrainingType.top10:
+        return "TOP10";
+      case TrainingType.trainingFaute:
+        return "TRAINING_FAUTE";
+      case TrainingType.morphotype:
+        return "MORPHOTYPE";
+      case TrainingType.speedTraining:
+        return "SPEED_TRAINING";
+      case TrainingType.program:
+        return "PROGRAM";
+      default:
+        return "PRO";
     }
   }
 }

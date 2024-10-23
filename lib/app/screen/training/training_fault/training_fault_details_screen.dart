@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -212,9 +213,13 @@ class _TrainingFaultDetailsScreenState
                                       margin: const EdgeInsets.only(bottom: 16),
                                       child: CorrectionListTile(
                                         title: solution.title,
+                                        trainingType:
+                                            TrainingType.trainingFaute,
                                         videoUrl: solution.video.videoUrl!,
+                                        videoUuid: solution.video.uuid,
                                         thumbnail: solution.video.thumbnail!,
                                         description: solution.description,
+                                        showFavorite: solution.video.isFavorite,
                                         onThumbnailClicked: () {
                                           _betterPlayerController.pause();
                                           VideoUtils.displayVideo(
