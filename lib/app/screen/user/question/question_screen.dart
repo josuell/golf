@@ -84,12 +84,21 @@ class _QuestionScreenState extends State<QuestionScreen>
                 ),
               ),
             ),
+            contentPadding: EdgeInsets.zero,
+            surfaceTintColor: Colors.white,
+            elevation: 0,
             content: SizedBox(
               height: double.maxFinite,
               width: double.maxFinite,
               child: RawScrollbar(
-                child: SingleChildScrollView(
-                  child: currentQuestion(userProvider, widget.questionModel),
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: 16,
+                  ),
+                  child: SingleChildScrollView(
+                    child: currentQuestion(userProvider, widget.questionModel),
+                  ),
                 ),
               ),
             ),

@@ -169,38 +169,41 @@ class StepListTile extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    IconTextButton(
-                                      width: 60,
-                                      height: 20,
-                                      backgroundColor: Colors.transparent,
-                                      foregroundColor: ColorsPallete.gray60,
-                                      iconHeight: 12,
-                                      isRounded: false,
-                                      isUpperCase: false,
-                                      isExpanded: false,
-                                      textAlign: TextAlign.start,
-                                      alignment: MainAxisAlignment.start,
-                                      text: word.favorite,
-                                      fontWeight: FontWeight.normal,
-                                      icon: isFavorite
-                                          ? SvgPicture.asset(
-                                              AppIconAssets.starIcon3,
-                                              fit: BoxFit.cover,
-                                            )
-                                          : SvgPicture.asset(
-                                              AppIconAssets.starIcon2,
-                                              fit: BoxFit.cover,
-                                            ),
-                                      textStyle:
-                                          textTheme.displaySmall!.copyWith(
-                                        fontSize: 12.8,
+                                    Visibility(
+                                      visible: isEnabled!,
+                                      child: IconTextButton(
+                                        width: 60,
+                                        height: 20,
+                                        backgroundColor: Colors.transparent,
+                                        foregroundColor: ColorsPallete.gray60,
+                                        iconHeight: 12,
+                                        isRounded: false,
+                                        isUpperCase: false,
+                                        isExpanded: false,
+                                        textAlign: TextAlign.start,
+                                        alignment: MainAxisAlignment.start,
+                                        text: word.favorite,
+                                        fontWeight: FontWeight.normal,
+                                        icon: isFavorite
+                                            ? SvgPicture.asset(
+                                                AppIconAssets.starIcon3,
+                                                fit: BoxFit.cover,
+                                              )
+                                            : SvgPicture.asset(
+                                                AppIconAssets.starIcon2,
+                                                fit: BoxFit.cover,
+                                              ),
+                                        textStyle:
+                                            textTheme.displaySmall!.copyWith(
+                                          fontSize: 12.8,
+                                        ),
+                                        onPressed: () {
+                                          if (onChangeFavorite != null) {
+                                            onChangeFavorite!();
+                                          }
+                                        },
+                                        padding: EdgeInsets.zero,
                                       ),
-                                      onPressed: () {
-                                        if (onChangeFavorite != null) {
-                                          onChangeFavorite!();
-                                        }
-                                      },
-                                      padding: EdgeInsets.zero,
                                     )
                                   ],
                                 ),

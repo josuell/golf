@@ -2,7 +2,6 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -60,6 +59,14 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
   }
 
@@ -71,7 +78,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
       return Column(
         children: [
           if (widget.videoUrl!.isNotEmpty) ...[
-            CustomBetterPlayer(
+            BetterPlayer(
               controller: _betterPlayerController,
             ),
           ],

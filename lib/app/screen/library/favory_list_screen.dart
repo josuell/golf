@@ -44,9 +44,8 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
       favList = profilProvider.videoAnalyzerFavoriteList;
     }
 
-    _favoriteList.addAll(favList);
-    _searchList.addAll(favList);
-    _sectionSelectedList = List.generate(favList.length, (index) => false);
+    _favoriteList = favList;
+    _searchList = favList;
   }
 
   void search(String text) {
@@ -236,6 +235,9 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                 onPressed: () {
                                                   setState(() {
                                                     showDeleting = false;
+                                                    _selectedVideos.clear();
+                                                    _sectionSelectedList.map(
+                                                        (element) => false);
                                                   });
                                                 },
                                               ),
@@ -293,6 +295,10 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                         ),
                                         onPressed: () {
                                           setState(() {
+                                            _sectionSelectedList =
+                                                List.generate(
+                                                    _favoriteList.length,
+                                                    (index) => false);
                                             showDeleting = true;
                                           });
                                         },
@@ -351,62 +357,47 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                                             .titleSmall,
                                                                       ),
                                                                     ),
-                                                                    Visibility(
-                                                                      visible:
-                                                                          showDeleting,
-                                                                      child:
-                                                                          Container(
-                                                                        clipBehavior:
-                                                                            Clip.antiAlias,
-                                                                        width:
-                                                                            33,
-                                                                        height:
-                                                                            33,
-                                                                        decoration:
-                                                                            BoxDecoration(
-                                                                          borderRadius:
-                                                                              BorderRadius.circular(50),
-                                                                          color:
-                                                                              Colors.white,
-                                                                        ),
-                                                                        child: Transform
-                                                                            .scale(
-                                                                          scale:
-                                                                              1.5,
-                                                                          child:
-                                                                              Checkbox(
-                                                                            value:
-                                                                                _sectionSelectedList[index],
-                                                                            activeColor:
-                                                                                ColorsPallete.blue80,
-                                                                            tristate:
-                                                                                true,
-                                                                            fillColor:
-                                                                                const WidgetStatePropertyAll(
-                                                                              ColorsPallete.gray20,
-                                                                            ),
-                                                                            checkColor:
-                                                                                Colors.white,
-                                                                            side:
-                                                                                BorderSide.none,
-                                                                            shape:
-                                                                                RoundedRectangleBorder(
+                                                                    showDeleting
+                                                                        ? Container(
+                                                                            clipBehavior:
+                                                                                Clip.antiAlias,
+                                                                            width:
+                                                                                33,
+                                                                            height:
+                                                                                33,
+                                                                            decoration:
+                                                                                BoxDecoration(
                                                                               borderRadius: BorderRadius.circular(50),
+                                                                              color: Colors.white,
                                                                             ),
-                                                                            onChanged:
-                                                                                (value) {
-                                                                              setState(() {
-                                                                                showDeleting = true;
-                                                                                _multipleToggleChecked(
-                                                                                  index,
-                                                                                  favorite,
-                                                                                );
-                                                                              });
-                                                                            },
-                                                                          ),
-                                                                        ),
-                                                                      ),
-                                                                    ),
+                                                                            child:
+                                                                                Transform.scale(
+                                                                              scale: 1.5,
+                                                                              child: Checkbox(
+                                                                                value: _sectionSelectedList[index],
+                                                                                activeColor: ColorsPallete.blue80,
+                                                                                tristate: true,
+                                                                                fillColor: const WidgetStatePropertyAll(
+                                                                                  ColorsPallete.gray20,
+                                                                                ),
+                                                                                checkColor: Colors.white,
+                                                                                side: BorderSide.none,
+                                                                                shape: RoundedRectangleBorder(
+                                                                                  borderRadius: BorderRadius.circular(50),
+                                                                                ),
+                                                                                onChanged: (value) {
+                                                                                  setState(() {
+                                                                                    showDeleting = true;
+                                                                                    _multipleToggleChecked(
+                                                                                      index,
+                                                                                      favorite,
+                                                                                    );
+                                                                                  });
+                                                                                },
+                                                                              ),
+                                                                            ),
+                                                                          )
+                                                                        : Container(),
                                                                   ],
                                                                 ),
                                                               ),
