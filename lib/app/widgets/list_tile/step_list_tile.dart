@@ -20,7 +20,7 @@ class StepListTile extends StatelessWidget {
   final void Function()? onTap;
   final void Function()? onChangeFavorite;
   final int? duration;
-  final bool showFavorite;
+  final bool isFavorite;
   final TrainingType trainingType;
 
   const StepListTile({
@@ -32,7 +32,7 @@ class StepListTile extends StatelessWidget {
     required this.checkList,
     this.onTap,
     this.duration = 0,
-    this.showFavorite = true,
+    this.isFavorite = true,
     required this.videoUuid,
     required this.trainingType,
     this.onChangeFavorite,
@@ -169,37 +169,39 @@ class StepListTile extends StatelessWidget {
                                         ],
                                       ),
                                     ),
-                                    showFavorite
-                                        ? IconTextButton(
-                                            width: 60,
-                                            height: 20,
-                                            backgroundColor: Colors.transparent,
-                                            foregroundColor:
-                                                ColorsPallete.gray60,
-                                            iconHeight: 12,
-                                            isRounded: false,
-                                            icon: SvgPicture.asset(
+                                    IconTextButton(
+                                      width: 60,
+                                      height: 20,
+                                      backgroundColor: Colors.transparent,
+                                      foregroundColor: ColorsPallete.gray60,
+                                      iconHeight: 12,
+                                      isRounded: false,
+                                      isUpperCase: false,
+                                      isExpanded: false,
+                                      textAlign: TextAlign.start,
+                                      alignment: MainAxisAlignment.start,
+                                      text: word.favorite,
+                                      fontWeight: FontWeight.normal,
+                                      icon: isFavorite
+                                          ? SvgPicture.asset(
+                                              AppIconAssets.starIcon3,
+                                              fit: BoxFit.cover,
+                                            )
+                                          : SvgPicture.asset(
                                               AppIconAssets.starIcon2,
                                               fit: BoxFit.cover,
                                             ),
-                                            isUpperCase: false,
-                                            isExpanded: false,
-                                            textAlign: TextAlign.start,
-                                            alignment: MainAxisAlignment.start,
-                                            text: word.favorite,
-                                            fontWeight: FontWeight.normal,
-                                            textStyle: textTheme.displaySmall!
-                                                .copyWith(
-                                              fontSize: 12.8,
-                                            ),
-                                            onPressed: () {
-                                              if (onChangeFavorite != null) {
-                                                onChangeFavorite!();
-                                              }
-                                            },
-                                            padding: EdgeInsets.zero,
-                                          )
-                                        : Container()
+                                      textStyle:
+                                          textTheme.displaySmall!.copyWith(
+                                        fontSize: 12.8,
+                                      ),
+                                      onPressed: () {
+                                        if (onChangeFavorite != null) {
+                                          onChangeFavorite!();
+                                        }
+                                      },
+                                      padding: EdgeInsets.zero,
+                                    )
                                   ],
                                 ),
                               ],

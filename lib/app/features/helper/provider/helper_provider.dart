@@ -86,10 +86,6 @@ class HelperProvider with ChangeNotifier {
     try {
       onLoading(true);
       onBoardingParameter = await _service.getParameters();
-      await downloadMedia(
-        onBoardingParameter.videoUrl,
-        onBoardingParameter.imageUrl,
-      );
     } catch (error) {
       throw Exception(error);
     } finally {

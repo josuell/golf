@@ -87,6 +87,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               context,
                               MaterialPageRoute(
                                 builder: (_) => AddPlanScreen(
+                                  selectVideo: null,
                                   start: widget.start,
                                   end: widget.end,
                                 ),

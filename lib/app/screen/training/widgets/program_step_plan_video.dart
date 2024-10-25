@@ -6,31 +6,36 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/training_sheet.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class StepPlanVideo extends StatefulWidget {
+class ProgramStepPlanVideo extends StatefulWidget {
   final ProgramStepPlanModel stepPlan;
   final bool? isEnabled;
   final void Function()? onCompleted;
-  const StepPlanVideo({
+  final void Function(bool isFavorite)? onFavorite;
+  const ProgramStepPlanVideo({
     super.key,
     required this.stepPlan,
     this.isEnabled = false,
     this.onCompleted,
+    this.onFavorite,
   });
 
   @override
-  State<StepPlanVideo> createState() => _StepPlanVideoState();
+  State<ProgramStepPlanVideo> createState() => _ProgramStepPlanVideoState();
 }
 
-class _StepPlanVideoState extends State<StepPlanVideo> {
+class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -221,7 +226,18 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                             foregroundColor: ColorsPallete.blue80,
                             iconSpacer: 5,
                             text: word.addToMyPlan,
-                            onPressed: () {},
+                            onPressed: () {
+                              pushWithoutNavBar(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => AddPlanScreen(
+                                    start: DateTimeUtils.weekCorners().$1,
+                                    end: DateTimeUtils.weekCorners().$2,
+                                    selectVideo: widget.stepPlan.video,
+                                  ),
+                                ),
+                              );
+                            },
                             isRounded: false,
                             isWidthExpanded: false,
                             isUpperCase: false,
@@ -238,43 +254,55 @@ class _StepPlanVideoState extends State<StepPlanVideo> {
                               fit: BoxFit.none,
                             ),
                           ),
-                          Visibility(
-                            visible: !widget.stepPlan.video.isFavorite!,
-                            child: IconTextButton(
-                              padding: EdgeInsets.zero,
-                              backgroundColor: Colors.transparent,
-                              foregroundColor: ColorsPallete.blue80,
-                              iconSpacer: 5,
-                              text: word.favorite,
-                              onPressed: () {
-                                var profilProvider =
-                                    Provider.of<ProfilProvider>(context,
-                                        listen: false);
+                          IconTextButton(
+                            padding: EdgeInsets.zero,
+                            backgroundColor: Colors.transparent,
+                            foregroundColor: ColorsPallete.blue80,
+                            iconSpacer: 5,
+                            text: word.favorite,
+                            onPressed: () {
+                              var profilProvider = Provider.of<ProfilProvider>(
+                                  context,
+                                  listen: false);
+                              if (widget.stepPlan.video.isFavorite!) {
+                                profilProvider.removeFavorite(
+                                  uuidList: [widget.stepPlan.video.uuid],
+                                ).then((value) {
+                                  if (widget.onFavorite != null) {
+                                    widget.onFavorite!(false);
+                                  }
+                                });
+                              } else {
                                 profilProvider.addToFavorite(
                                   uuidList: [widget.stepPlan.video.uuid],
                                   trainingType: TrainingType.program,
                                 ).then((value) {
-                                  setState(() {
-                                    widget.stepPlan.video.setFavorite = true;
-                                  });
+                                  if (widget.onFavorite != null) {
+                                    widget.onFavorite!(true);
+                                  }
                                 });
-                              },
-                              isRounded: false,
-                              isWidthExpanded: false,
-                              isUpperCase: false,
-                              isExpanded: false,
-                              textAlign: TextAlign.start,
-                              alignment: MainAxisAlignment.start,
-                              overflow: TextOverflow.clip,
-                              fontWeight: FontWeight.normal,
-                              textStyle: textTheme.displaySmall!.copyWith(
-                                fontSize: 12.8,
-                              ),
-                              icon: SvgPicture.asset(
-                                AppIconAssets.starIcon2,
-                                fit: BoxFit.none,
-                              ),
+                              }
+                            },
+                            isRounded: false,
+                            isWidthExpanded: false,
+                            isUpperCase: false,
+                            isExpanded: false,
+                            textAlign: TextAlign.start,
+                            alignment: MainAxisAlignment.start,
+                            overflow: TextOverflow.clip,
+                            fontWeight: FontWeight.normal,
+                            textStyle: textTheme.displaySmall!.copyWith(
+                              fontSize: 12.8,
                             ),
+                            icon: widget.stepPlan.video.isFavorite!
+                                ? SvgPicture.asset(
+                                    AppIconAssets.starIcon3,
+                                    fit: BoxFit.none,
+                                  )
+                                : SvgPicture.asset(
+                                    AppIconAssets.starIcon2,
+                                    fit: BoxFit.none,
+                                  ),
                           )
                         ],
                       ),

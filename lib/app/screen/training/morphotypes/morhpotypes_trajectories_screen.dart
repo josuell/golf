@@ -126,11 +126,12 @@ class _MorphotypesTrajectoriesScreenState
                                     ),
                                   ),
                                   onInsertPressed: () => pushScreenWithNavBar(
-                                      context,
-                                      MorphotypesDetailsScreen(
-                                        trajectory: trajectory,
-                                        title: widget.morphotype.title,
-                                      )),
+                                    context,
+                                    MorphotypesDetailsScreen(
+                                      trajectory: trajectory,
+                                      title: widget.morphotype.title,
+                                    ),
+                                  ),
                                   value: null,
                                 );
                               },

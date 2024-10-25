@@ -83,7 +83,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                 child: ClipRRect(
                   borderRadius: BorderRadius.circular(8),
                   child: VideoDetailsPreview(
-                    defaultImageUrl: video!.videoUrl,
+                    defaultImageUrl: video!.videoThumbnail,
                     onThumbnailClicked: () {
                       VideoUtils.displayVideo(
                         context: context,
@@ -94,46 +94,58 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                   ),
                 ),
               )
-            : Container(
+            : SizedBox(
                 width: widget.width,
                 height: widget.height,
-                decoration: BoxDecoration(
-                  color: video != null ? null : ColorsPallete.blue80,
-                  image: video != null
-                      ? DecorationImage(
-                          fit: BoxFit.cover,
-                          image: CachedNetworkImageProvider(
-                            video!.videoThumbnail,
-                          ),
-                        )
-                      : null,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
+                child: Stack(
                   children: [
-                    Container(
-                      padding: const EdgeInsets.all(8),
-                      decoration: const BoxDecoration(
-                        color: Colors.green,
-                        shape: BoxShape.circle,
-                      ),
-                      child: Icon(
-                        Icons.add,
-                        color: Colors.black,
-                        size: widget.iconSized,
-                      ),
+                    Positioned.fill(
+                      child: video != null
+                          ? ClipRRect(
+                              borderRadius: BorderRadius.circular(16),
+                              child: CachedNetworkImage(
+                                imageUrl: video!.videoThumbnail,
+                              ),
+                            )
+                          : Container(
+                              decoration: BoxDecoration(
+                                color: ColorsPallete.blue80,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                            ),
                     ),
-                    const SizedBox(
-                      height: 5,
-                    ),
-                    Text(
-                      word.importVideo,
-                      textAlign: TextAlign.center,
-                      style: widget.textStyle ??
-                          textTheme.labelLarge?.copyWith(
-                            color: ColorsPallete.white,
+                    Positioned.fill(
+                      child: Column(
+                        mainAxisAlignment: MainAxisAlignment.center,
+                        children: [
+                          Container(
+                            padding: const EdgeInsets.all(8),
+                            decoration: const BoxDecoration(
+                              color: Colors.green,
+                              shape: BoxShape.circle,
+                            ),
+                            child: Icon(
+                              Icons.add,
+                              color: Colors.black,
+                              size: widget.iconSized,
+                            ),
                           ),
+                          const SizedBox(
+                            height: 5,
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 5),
+                            child: Text(
+                              word.importVideo,
+                              textAlign: TextAlign.center,
+                              style: widget.textStyle ??
+                                  textTheme.labelLarge?.copyWith(
+                                    color: ColorsPallete.white,
+                                  ),
+                            ),
+                          ),
+                        ],
+                      ),
                     ),
                   ],
                 ),

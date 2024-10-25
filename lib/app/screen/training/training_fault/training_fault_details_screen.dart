@@ -152,89 +152,111 @@ class _TrainingFaultDetailsScreenState
                           height: 24,
                         ),
                         Expanded(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                CustomBetterPlayer(
-                                  controller: _betterPlayerController,
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
+                          child: RefreshIndicator(
+                            onRefresh: () async {
+                              getFaultDetails();
+                            },
+                            child: SingleChildScrollView(
+                              physics: const AlwaysScrollableScrollPhysics(
+                                parent: BouncingScrollPhysics(),
+                              ),
+                              child: Column(
+                                children: [
+                                  CustomBetterPlayer(
+                                    controller: _betterPlayerController,
                                   ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        provider.trainingFaultDetails.subTitle!,
-                                        style: textTheme.displayLarge!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: ColorsPallete.blue80,
-                                        ),
-                                      ),
-                                      Visibility(
-                                        visible: provider.trainingFaultDetails
-                                            .description!.isNotEmpty,
-                                        child: Column(
-                                          children: [
-                                            const SizedBox(
-                                              height: 5,
-                                            ),
-                                            Text(
-                                              provider.trainingFaultDetails
-                                                  .description!,
-                                              style: textTheme.displayMedium,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                                  const SizedBox(
+                                    height: 16,
                                   ),
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: provider.trainingFaultDetails
-                                          .solutions?.length ??
-                                      0,
-                                  itemBuilder: (context, index) {
-                                    final solution = provider
-                                        .trainingFaultDetails.solutions![index];
-                                    return Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                      ),
-                                      margin: const EdgeInsets.only(bottom: 16),
-                                      child: CorrectionListTile(
-                                        title: solution.title,
-                                        trainingType:
-                                            TrainingType.trainingFaute,
-                                        videoUrl: solution.video.videoUrl!,
-                                        videoUuid: solution.video.uuid,
-                                        thumbnail: solution.video.thumbnail!,
-                                        description: solution.description,
-                                        showFavorite: solution.video.isFavorite,
-                                        onThumbnailClicked: () {
-                                          _betterPlayerController.pause();
-                                          VideoUtils.displayVideo(
-                                            context: context,
-                                            videoUrl: solution.video.videoUrl!,
-                                            defaultImageUrl:
-                                                solution.video.thumbnail!,
-                                            videoModel: solution.video,
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment:
+                                          CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          provider
+                                              .trainingFaultDetails.subTitle!,
+                                          style:
+                                              textTheme.displayLarge!.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: ColorsPallete.blue80,
+                                          ),
+                                        ),
+                                        Visibility(
+                                          visible: provider.trainingFaultDetails
+                                              .description!.isNotEmpty,
+                                          child: Column(
+                                            children: [
+                                              const SizedBox(
+                                                height: 5,
+                                              ),
+                                              Text(
+                                                provider.trainingFaultDetails
+                                                    .description!,
+                                                style: textTheme.displayMedium,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  ListView.builder(
+                                    shrinkWrap: true,
+                                    physics:
+                                        const NeverScrollableScrollPhysics(),
+                                    itemCount: provider.trainingFaultDetails
+                                            .solutions?.length ??
+                                        0,
+                                    itemBuilder: (context, index) {
+                                      final solution = provider
+                                          .trainingFaultDetails
+                                          .solutions![index];
+                                      return Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                        ),
+                                        margin:
+                                            const EdgeInsets.only(bottom: 16),
+                                        child: CorrectionListTile(
+                                          title: solution.title,
+                                          onFavorite: (isFavorite) {
+                                            setState(() {
+                                              solution.video.setFavorite =
+                                                  isFavorite;
+                                            });
+                                          },
+                                          trainingType:
+                                              TrainingType.trainingFaute,
+                                          videoUrl: solution.video.videoUrl!,
+                                          videoUuid: solution.video.uuid,
+                                          thumbnail: solution.video.thumbnail!,
+                                          description: solution.description,
+                                          isFavorite: solution.video.isFavorite,
+                                          duration: solution.video.duration!,
+                                          onThumbnailClicked: () {
+                                            _betterPlayerController.pause();
+                                            VideoUtils.displayVideo(
+                                              context: context,
+                                              videoUrl:
+                                                  solution.video.videoUrl!,
+                                              defaultImageUrl:
+                                                  solution.video.thumbnail!,
+                                              videoModel: solution.video,
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         )

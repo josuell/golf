@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_pr
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_metadata_model.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/trajectory_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
@@ -22,7 +23,9 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playe
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
@@ -190,38 +193,77 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           alignment: MainAxisAlignment.start,
                                           text: word.addToMyPlan,
                                           textStyle: textTheme.displaySmall!,
-                                          onPressed: () {},
+                                          onPressed: () {
+                                            pushWithoutNavBar(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (_) => AddPlanScreen(
+                                                  start: DateTimeUtils
+                                                          .weekCorners()
+                                                      .$1,
+                                                  end: DateTimeUtils
+                                                          .weekCorners()
+                                                      .$2,
+                                                  selectVideo: widget.trajectory
+                                                      .details!.video,
+                                                ),
+                                              ),
+                                            );
+                                          },
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 0,
                                           ),
                                           fontWeight: FontWeight.normal,
                                         ),
-                                        Visibility(
-                                          visible: !widget.trajectory.details!
-                                              .video!.isFavorite!,
-                                          child: IconTextButton(
-                                            height: 26,
-                                            isWidthExpanded: false,
-                                            isRounded: false,
-                                            iconHeight: 12,
-                                            icon: SvgPicture.asset(
-                                              AppIconAssets.starIcon2,
-                                              fit: BoxFit.cover,
-                                            ),
-                                            padding: EdgeInsets.zero,
-                                            isUpperCase: false,
-                                            isExpanded: false,
-                                            textAlign: TextAlign.end,
-                                            alignment: MainAxisAlignment.end,
-                                            text: word.addToFavorites,
-                                            fontWeight: FontWeight.normal,
-                                            textStyle: textTheme.displaySmall!,
-                                            backgroundColor: Colors.transparent,
-                                            onPressed: () {
-                                              var profilProvider =
-                                                  Provider.of<ProfilProvider>(
-                                                      context,
-                                                      listen: false);
+                                        IconTextButton(
+                                          height: 26,
+                                          isWidthExpanded: false,
+                                          isRounded: false,
+                                          iconHeight: 12,
+                                          icon: widget.trajectory.details!
+                                                  .video!.isFavorite!
+                                              ? SvgPicture.asset(
+                                                  AppIconAssets.starIcon3,
+                                                  fit: BoxFit.cover,
+                                                )
+                                              : SvgPicture.asset(
+                                                  AppIconAssets.starIcon2,
+                                                  fit: BoxFit.cover,
+                                                ),
+                                          padding: EdgeInsets.zero,
+                                          isUpperCase: false,
+                                          isExpanded: false,
+                                          textAlign: TextAlign.end,
+                                          alignment: MainAxisAlignment.end,
+                                          text: widget.trajectory.details!
+                                                  .video!.isFavorite!
+                                              ? word.removeFromFavorites
+                                              : word.addToFavorites,
+                                          fontWeight: FontWeight.normal,
+                                          textStyle: textTheme.displaySmall!,
+                                          backgroundColor: Colors.transparent,
+                                          onPressed: () {
+                                            var profilProvider =
+                                                Provider.of<ProfilProvider>(
+                                                    context,
+                                                    listen: false);
+                                            if (widget.trajectory.details!
+                                                .video!.isFavorite!) {
+                                              profilProvider.removeFavorite(
+                                                uuidList: [
+                                                  widget.trajectory.details!
+                                                      .video!.uuid
+                                                ],
+                                              ).then((value) {
+                                                setState(() {
+                                                  widget
+                                                      .trajectory
+                                                      .details!
+                                                      .video!
+                                                      .setFavorite = false;
+                                                });
+                                              });
+                                            } else {
                                               profilProvider.addToFavorite(
                                                 uuidList: [
                                                   widget.trajectory.details!
@@ -238,8 +280,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                                       .setFavorite = true;
                                                 });
                                               });
-                                            },
-                                          ),
+                                            }
+                                          },
                                         )
                                       ],
                                     ),

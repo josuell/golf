@@ -655,6 +655,10 @@
     "@addToFavorites":{
         "description":"Ajouter aux favoris"
     },
+    "removeFromFavorites":"Retirer des favoris",
+    "@removeFromFavorites":{
+        "description":"Retirer des favoris"
+    },
     "view":"Vu",
     "@view":{
         "description":"Vu"
@@ -806,17 +810,17 @@
     "@formation": {
         "description": "Formation"
     },
-    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du paiments",
+    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du paiements",
     "@paymentErrorOnInit": {
-        "description": "Une erreur s'est produite lors de l'initialization du paiments"
+        "description": "Une erreur s'est produite lors de l'initialization du paiements"
     },
-    "paymentError" : "Une erreur s'est produite lors de la procédure de paiment",
+    "paymentError" : "Une erreur s'est produite lors de la procédure de paiement",
     "@paymentError": {
-        "description": "Une erreur s'est produite lors de la procédure de paiment"
+        "description": "Une erreur s'est produite lors de la procédure de paiement"
     },
-    "paymentSucces" : "Votre paiment est effectué avec succès",
+    "paymentSucces" : "Votre paiement est effectué avec succès, bon entrainement !",
     "@paymentSucces": {
-        "description": "Votre paiment est effectué avec succès"
+        "description": "Votre paiement est effectué avec succès, bon entrainement !"
     },
     "close" : "Fermer",
     "@close": {
@@ -1145,5 +1149,13 @@
     "videoAnalyzer":"Analyseur vidéo",
     "@videoAnalyzer":{
         "description":"Analyseur vidéo"
+    },
+    "myAnalasisVideo":"Mes analyses vidéos",
+    "@myAnalasisVideo":{
+        "description":"Mes analyses vidéos"
+    },
+    "errorOccuredWhilePlayingAudio":"Une erreur c'est produite lors de la lecture de l'audio",
+    "@errorOccuredWhilePlayingAudio":{
+        "description":"Une erreur c'est produite lors de la lecture de l'audio"
     }
 }

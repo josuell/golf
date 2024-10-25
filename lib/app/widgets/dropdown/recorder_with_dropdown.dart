@@ -58,6 +58,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
   final _audioRecorder = AudioRecorder();
   final _audioPlayer = AudioPlayer();
   int? _audioIndexPlaying;
+  bool isLoading = false;
 
   @override
   void initState() {
@@ -122,10 +123,16 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
       );
       return savePath;
     } catch (e) {
-      ScaffoldMessenger.of(context).showSnackBar(
-        const SnackBar(
-          backgroundColor: ColorsPallete.red40,
-          content: Text("Error on downloading"),
+      ScaffoldMessenger.maybeOf(context)!.showSnackBar(
+        SnackBar(
+          content: Text(
+            AppLocalizations.of(context)!.errorOccuredWhilePlayingAudio,
+            style: const TextStyle(
+              color: Colors.white,
+              fontSize: 12,
+            ),
+          ),
+          backgroundColor: ColorsPallete.red70,
         ),
       );
       throw Exception();
@@ -153,7 +160,22 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
           localPath,
         ),
       );
-      await _audioPlayer.play();
+      try {
+        await _audioPlayer.play();
+      } catch (e) {
+        ScaffoldMessenger.maybeOf(context)!.showSnackBar(
+          SnackBar(
+            content: Text(
+              AppLocalizations.of(context)!.errorOccuredWhilePlayingAudio,
+              style: const TextStyle(
+                color: Colors.white,
+                fontSize: 12,
+              ),
+            ),
+            backgroundColor: ColorsPallete.red70,
+          ),
+        );
+      }
     }
   }
 
@@ -216,65 +238,81 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                                         MainAxisAlignment.spaceBetween,
                                     children: [
                                       StreamBuilder<PlayerState>(
-                                          stream:
-                                              _audioPlayer.playerStateStream,
-                                          builder: (context, playingSnapshot) {
-                                            bool isPlaying = playingSnapshot
-                                                    .hasData
-                                                ? playingSnapshot.data!.playing
-                                                : false;
-                                            return InkWell(
-                                              onTap: () async {
-                                                String localPath = item
-                                                    .audioUrl!
-                                                    .split("/")
-                                                    .last;
-                                                var dir =
-                                                    await getTemporaryDirectory();
+                                        stream: _audioPlayer.playerStateStream,
+                                        builder: (context, playingSnapshot) {
+                                          bool isPlaying = playingSnapshot
+                                                  .hasData
+                                              ? playingSnapshot.data!.playing
+                                              : false;
+                                          return InkWell(
+                                            onTap: () async {
+                                              String localPath = item.audioUrl!
+                                                  .split("/")
+                                                  .last;
+                                              var dir =
+                                                  await getTemporaryDirectory();
 
-                                                if (!File(
-                                                  "${dir.path}/$localPath",
-                                                ).existsSync()) {
-                                                  await downloadAudio(
-                                                    audioUrl: item.audioUrl!,
-                                                    savePath:
-                                                        "${dir.path}/$localPath",
-                                                  ).then((value) {
-                                                    setState(() {
-                                                      item.setLocalPath = value;
-                                                    });
+                                              if (!File(
+                                                "${dir.path}/$localPath.wav",
+                                              ).existsSync()) {
+                                                state(() {
+                                                  isLoading = true;
+                                                });
+                                                await downloadAudio(
+                                                  audioUrl: item.audioUrl!,
+                                                  savePath:
+                                                      "${dir.path}/$localPath.wav",
+                                                ).then((value) async {
+                                                  state(() {
+                                                    item.setLocalPath = value;
+                                                    isLoading = false;
                                                   });
-                                                } else {
                                                   await playPause(
                                                     index: index,
                                                     isPlaying: isPlaying,
-                                                    localPath: item.localPath!,
+                                                    localPath: value,
                                                   );
-
-                                                  state(() {
-                                                    _audioIndexPlaying = index;
-                                                  });
-                                                }
-                                              },
-                                              child: ((_audioIndexPlaying !=
-                                                              null &&
-                                                          _audioIndexPlaying ==
-                                                              index) &&
-                                                      isPlaying)
-                                                  ? const Icon(
-                                                      FontAwesomeIcons
-                                                          .circlePause,
+                                                });
+                                              } else {
+                                                await playPause(
+                                                  index: index,
+                                                  isPlaying: isPlaying,
+                                                  localPath:
+                                                      "${dir.path}/$localPath.wav",
+                                                );
+                                              }
+                                              state(() {
+                                                _audioIndexPlaying = index;
+                                              });
+                                            },
+                                            child: isLoading &&
+                                                    _audioIndexPlaying !=
+                                                        null &&
+                                                    _audioIndexPlaying == index
+                                                ? const SizedBox(
+                                                    height: 5,
+                                                    width: 5,
+                                                    child:
+                                                        CircularProgressIndicator(
                                                       color: Colors.white,
-                                                      size: 28,
-                                                    )
-                                                  : const Icon(
-                                                      FontAwesomeIcons
-                                                          .circlePlay,
-                                                      color: Colors.white,
-                                                      size: 28,
                                                     ),
-                                            );
-                                          }),
+                                                  )
+                                                : Icon(
+                                                    ((_audioIndexPlaying !=
+                                                                    null &&
+                                                                _audioIndexPlaying ==
+                                                                    index) &&
+                                                            isPlaying)
+                                                        ? FontAwesomeIcons
+                                                            .circlePause
+                                                        : FontAwesomeIcons
+                                                            .circlePlay,
+                                                    color: Colors.white,
+                                                    size: 28,
+                                                  ),
+                                          );
+                                        },
+                                      ),
                                       const SizedBox(
                                         width: 15,
                                       ),
@@ -294,12 +332,11 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                                           }
                                           return Expanded(
                                             child: Text(
-                                              _audioIndexPlaying != index
-                                                  ? "00:00"
-                                                  : FormatStringUtils
-                                                      .formatDuration(
-                                                      progress.inSeconds,
-                                                    ),
+                                              FormatStringUtils.formatDuration(
+                                                _audioIndexPlaying != index
+                                                    ? item.duration!
+                                                    : progress.inSeconds,
+                                              ),
                                               style: Theme.of(context)
                                                   .textTheme
                                                   .displaySmall!

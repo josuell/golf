@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/theme_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/training_time_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/date_time_picker.dart';
@@ -19,6 +20,7 @@ class AddTrainingForm extends StatefulWidget {
   final PlanCreatedModel? planCreatedModel;
   final PlanTrainingType navigationType;
   final void Function() onCallback;
+  final UnderSubThemeModel? video;
   const AddTrainingForm({
     super.key,
     this.isAddingPlan = true,
@@ -26,6 +28,7 @@ class AddTrainingForm extends StatefulWidget {
     required this.navigationType,
     required this.onCallback,
     this.planCreatedModel,
+    required this.video,
   });
 
   @override
@@ -50,7 +53,10 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
       planModel = widget.planCreatedModel;
       themeList = widget.planCreatedModel!.sectorPlanModel!.theme!;
     } else {
-      planModel = PlanCreatedModel(navigation: widget.navigationType);
+      planModel = PlanCreatedModel(
+        video: widget.video,
+        navigation: widget.navigationType,
+      );
     }
     setSectorList();
     final provider = Provider.of<PlanProvider>(context, listen: false);

@@ -37,7 +37,8 @@ class AppIconAssets {
   static String rightArrow = "$iconBasePath/right_arrow.svg";
   static String videoSvgIcon = "$iconBasePath/videoIcon.svg";
   static String editIcon = "$iconBasePath/editIcon.svg";
-  static String deleteIcon = "$iconBasePath/deleteIcon.svg";
+  static String deleteIcon = "$iconBasePath/delete_icon.svg";
+  static String deleteIconDisable = "$iconBasePath/delete_icon_disable.svg";
   static String chevronUp = "$iconBasePath/chevron-up.svg";
   static String chevronDown = "$iconBasePath/chevron-down.svg";
   static String calreal = "$iconBasePath/calreal.svg";

@@ -5,7 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/progression_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/note_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
@@ -73,13 +73,14 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Future<void> getData() async {
     var planProvider = Provider.of<PlanProvider>(context, listen: false);
-    var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+    var progressionProvider =
+        Provider.of<ProgressionProvider>(context, listen: false);
     Future.wait([
       planProvider.getMenuImportList(),
-      profilProvider.getNote(widget.sector),
+      progressionProvider.getNote(widget.sector),
     ]).then((value) {
       setState(() {
-        for (var element in profilProvider.progressionNoteList) {
+        for (var element in progressionProvider.progressionNoteList) {
           switch (element.noteType) {
             case ProgressionNoteType.position:
               _position = element;
@@ -104,7 +105,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Widget videoImport(
     PlanProvider planProvider,
-    ProfilProvider profilProvider, {
+    ProgressionProvider progression, {
     required List<UnderSubThemeModel> videoData,
     required void Function(List<UnderSubThemeModel> video) onSelectVideo,
     required void Function(UnderSubThemeModel video) onLongPress,
@@ -115,8 +116,12 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           color: Colors.white,
         );
     List<UnderSubThemeModel> videoList = videoData;
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
+    return GridView(
+      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        crossAxisCount: 3,
+        crossAxisSpacing: 16,
+      ),
+      shrinkWrap: true,
       children: [
         UploadVideoButton(
           height: 100,
@@ -190,11 +195,11 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      body: Consumer2<PlanProvider, ProfilProvider>(
-          builder: (context, planProvider, profilProvider, _) {
+      body: Consumer2<PlanProvider, ProgressionProvider>(
+          builder: (context, planProvider, progressionProvider, _) {
         Future.delayed(const Duration(seconds: 3), () {
-          if (_hasError || profilProvider.hasError) {
-            profilProvider.setError(false);
+          if (_hasError || progressionProvider.hasError) {
+            progressionProvider.setError(false);
             setState(() {
               _hasError = false;
             });
@@ -212,7 +217,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           }
         });
         return LoaderWrapper(
-          isLoading: profilProvider.isLoading,
+          isLoading: progressionProvider.isLoading && !_isLoading,
           child: SafeArea(
             child: Column(
               children: [
@@ -263,19 +268,19 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                                       ),
                                       position(
                                         planProvider,
-                                        profilProvider,
+                                        progressionProvider,
                                         textTheme,
                                         word,
                                       ),
                                       movement(
                                         planProvider,
-                                        profilProvider,
+                                        progressionProvider,
                                         textTheme,
                                         word,
                                       ),
                                       exerciseAndDrill(
                                         planProvider,
-                                        profilProvider,
+                                        progressionProvider,
                                         textTheme,
                                         word,
                                       ),
@@ -323,10 +328,12 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     return data;
   }
 
-  Future<void> sendData(
-      Map<String, dynamic> data, ProfilProvider profilProvider) async {
+  Future<void> sendData(Map<String, dynamic> data,
+      ProgressionProvider progressionProvider) async {
     var body = FormData.fromMap(data);
-    await profilProvider.sendNote(body, fetchError: false).catchError((value) {
+    await progressionProvider
+        .sendNote(body, fetchError: false)
+        .catchError((value) {
       DialogUtils.showMessageDialog(
         context,
         text: AppLocalizations.of(context)!.unexpectedError,
@@ -335,7 +342,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         secondaryButtonText: AppLocalizations.of(context)!.close,
         dialogType: DialogType.error,
         primaryButtonAction: (context) {
-          sendData(data, profilProvider);
+          sendData(data, progressionProvider);
         },
       );
     });
@@ -343,7 +350,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Widget position(
     PlanProvider planProvider,
-    ProfilProvider profilProvider,
+    ProgressionProvider progression,
     TextTheme textTheme,
     AppLocalizations word,
   ) {
@@ -373,7 +380,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               child: RecorderWithDropdown(
                 dropdownList: _position!.details!.audios,
                 onDelete: (value) async {
-                  await profilProvider.deleteAudioNote(value.uuid!);
+                  await progression.deleteAudioNote(value.uuid!);
                 },
                 onRecorded: (audioPath) async {
                   _position!.details!.audios.add(audioPath);
@@ -389,7 +396,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                       audioPath: audioPath.localPath!,
                     ),
                   );
-                  await sendData(data, profilProvider);
+                  await sendData(data, progression);
                 },
               ),
             )
@@ -421,10 +428,10 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         ),
         videoImport(
           planProvider,
-          profilProvider,
+          progression,
           videoData: _position!.details!.videos,
           onLongPress: (value) async {
-            await profilProvider.deleteVideoNote(
+            await progression.deleteVideoNote(
               value.videoUuid,
               _position!.uuid!,
             );
@@ -436,7 +443,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               "sectionId1": 1,
               "videos1[]": videoList.map((value) => value.videoUuid).toList()
             };
-            await sendData(data, profilProvider);
+            await sendData(data, progression);
           },
         ),
       ],
@@ -445,7 +452,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Widget movement(
     PlanProvider planProvider,
-    ProfilProvider profilProvider,
+    ProgressionProvider progression,
     TextTheme textTheme,
     AppLocalizations word,
   ) {
@@ -475,7 +482,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               child: RecorderWithDropdown(
                 dropdownList: _movement!.details!.audios,
                 onDelete: (value) async {
-                  await profilProvider.deleteAudioNote(value.uuid!);
+                  await progression.deleteAudioNote(value.uuid!);
                 },
                 onRecorded: (audioPath) async {
                   _movement!.details!.audios.add(audioPath);
@@ -491,7 +498,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     ),
                   );
 
-                  await sendData(data, profilProvider);
+                  await sendData(data, progression);
                 },
               ),
             )
@@ -523,10 +530,10 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         ),
         videoImport(
           planProvider,
-          profilProvider,
+          progression,
           videoData: _movement!.details!.videos,
           onLongPress: (value) async {
-            await profilProvider.deleteVideoNote(
+            await progression.deleteVideoNote(
               value.videoUuid,
               _movement!.uuid!,
             );
@@ -537,7 +544,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               "sectionId2": 2,
               "videos2[]": videoList.map((value) => value.videoUuid).toList()
             };
-            await sendData(data, profilProvider);
+            await sendData(data, progression);
           },
         ),
       ],
@@ -546,7 +553,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Widget exerciseAndDrill(
     PlanProvider planProvider,
-    ProfilProvider profilProvider,
+    ProgressionProvider progression,
     TextTheme textTheme,
     AppLocalizations word,
   ) {
@@ -576,7 +583,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               child: RecorderWithDropdown(
                 dropdownList: _exercise!.details!.audios,
                 onDelete: (value) async {
-                  await profilProvider.deleteAudioNote(value.uuid!);
+                  await progression.deleteAudioNote(value.uuid!);
                 },
                 onRecorded: (audioPath) async {
                   _exercise!.details!.audios.add(audioPath);
@@ -593,7 +600,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     ),
                   );
 
-                  await sendData(data, profilProvider);
+                  await sendData(data, progression);
                 },
               ),
             )
@@ -625,10 +632,10 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         ),
         videoImport(
           planProvider,
-          profilProvider,
+          progression,
           videoData: _exercise!.details!.videos,
           onLongPress: (value) async {
-            await profilProvider.deleteVideoNote(
+            await progression.deleteVideoNote(
               value.videoUuid,
               _exercise!.uuid!,
             );
@@ -639,7 +646,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               "sectionId3": 3,
               "videos3[]": videoList.map((value) => value.videoUuid).toList()
             };
-            await sendData(data, profilProvider);
+            await sendData(data, progression);
           },
         ),
       ],

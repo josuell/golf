@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/issue_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solution_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -161,6 +162,9 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                         displacement: 0,
                         edgeOffset: 10,
                         child: SingleChildScrollView(
+                          physics: const AlwaysScrollableScrollPhysics(
+                            parent: BouncingScrollPhysics(),
+                          ),
                           child: Column(
                             children: [
                               CustomBetterPlayer(
@@ -209,58 +213,41 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                               !provider.isLoading) {
                                             return const NoDataBloc();
                                           }
+                                          IssueSolution solution = widget
+                                              .issue.details!.solutions[index];
                                           return Container(
                                             margin: const EdgeInsets.only(
                                               bottom: 16,
                                             ),
                                             child: CorrectionListTile(
-                                              title: widget.issue.details!
-                                                  .solutions[index].title,
-                                              videoUrl: widget
-                                                  .issue
-                                                  .details!
-                                                  .solutions[index]
-                                                  .video
-                                                  .videoUrl!,
-                                              thumbnail: widget
-                                                  .issue
-                                                  .details!
-                                                  .solutions[index]
-                                                  .video
-                                                  .thumbnail!,
-                                              showFavorite: widget
-                                                  .issue
-                                                  .details!
-                                                  .solutions[index]
-                                                  .video
-                                                  .isFavorite,
+                                              title: solution.title,
+                                              onFavorite: (isFavorite) {
+                                                setState(() {
+                                                  solution.video.setFavorite =
+                                                      isFavorite;
+                                                });
+                                              },
+                                              videoUrl:
+                                                  solution.video.videoUrl!,
+                                              thumbnail:
+                                                  solution.video.thumbnail!,
+                                              isFavorite:
+                                                  solution.video.isFavorite,
                                               trainingType:
                                                   TrainingType.speedTraining,
-                                              videoUuid: widget.issue.details!
-                                                  .solutions[index].video.uuid,
-                                              description: widget.issue.details!
-                                                  .solutions[index].description,
+                                              videoUuid: solution.video.uuid,
+                                              description: solution.description,
+                                              duration:
+                                                  solution.video.duration!,
                                               onThumbnailClicked: () {
                                                 _betterPlayerController.pause();
                                                 VideoUtils.displayVideo(
                                                   context: context,
-                                                  videoUrl: widget
-                                                      .issue
-                                                      .details!
-                                                      .solutions[index]
-                                                      .video
-                                                      .videoUrl!,
-                                                  defaultImageUrl: widget
-                                                      .issue
-                                                      .details!
-                                                      .solutions[index]
-                                                      .video
-                                                      .thumbnail!,
-                                                  videoModel: widget
-                                                      .issue
-                                                      .details!
-                                                      .solutions[index]
-                                                      .video,
+                                                  videoUrl:
+                                                      solution.video.videoUrl!,
+                                                  defaultImageUrl:
+                                                      solution.video.thumbnail!,
+                                                  videoModel: solution.video,
                                                 );
                                               },
                                             ),

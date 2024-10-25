@@ -176,6 +176,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                         context,
                                         MaterialPageRoute(
                                           builder: (_) => AddPlanScreen(
+                                            selectVideo: null,
                                             start: widget.start,
                                             end: widget.end,
                                           ),

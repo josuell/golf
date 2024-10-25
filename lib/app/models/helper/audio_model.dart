@@ -9,6 +9,7 @@ class AudioModel {
   String? originalName;
   String? audioUrl;
   String? localPath;
+  int? duration;
 
   AudioModel({
     this.id,
@@ -17,6 +18,7 @@ class AudioModel {
     this.originalName,
     this.audioUrl,
     this.localPath,
+    this.duration = 0,
   });
 
   String _localPath(String url) {
@@ -42,5 +44,6 @@ class AudioModel {
     originalName = json["originalName"] ?? "";
     audioUrl = json["url"] ?? "";
     localPath = _localPath(json["url"] ?? "");
+    duration = json["playtimeSecond"] ?? 0;
   }
 }

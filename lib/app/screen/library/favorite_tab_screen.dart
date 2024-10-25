@@ -5,7 +5,6 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/screen/library/favory_list_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -39,9 +38,7 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen>
       Future.wait([
         getData(false),
         getData(true),
-      ]).then((value) {
-        setState(() {});
-      });
+      ]);
     });
   }
 
@@ -84,13 +81,7 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen>
           DialogUtils.showMessageDialog(
             context,
             text: word.unexpectedError,
-            // primaryButtonText: AppLocalizations.of(context)!.reload,
-            // primaryButtonColor: ColorsPallete.blue80,
-            // secondaryButtonText: AppLocalizations.of(context)!.close,
             dialogType: DialogType.error,
-            // primaryButtonAction: (context) {
-            //   getData(isTraining);
-            // },
           );
         }
       });
@@ -103,34 +94,29 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen>
           child: Column(
             children: [
               CustomAppBar(
-                title: word.favorite,
+                title: word.myFavorites,
               ),
               Expanded(
                 child: CustomTabView(
                   controller: _tabController,
                   items: [
                     TabItem(
-                      text: word.videoAnalyzer,
-                      widget: profilProvider.isLoading &&
-                              profilProvider.videoAnalyzerFavoriteList.isEmpty
-                          ? const Center(
-                              child: Loader(),
-                            )
-                          : FavoriteListScreen(
-                              favoriteList:
-                                  profilProvider.videoAnalyzerFavoriteList,
-                            ),
+                      text: word.myAnalasisVideo,
+                      widget: FavoriteListScreen(
+                        onRefresh: () async {
+                          getData(false);
+                        },
+                        isTraining: false,
+                      ),
                     ),
                     TabItem(
                       text: word.training,
-                      widget: profilProvider.isLoading &&
-                              profilProvider.trainingFavoriteList.isEmpty
-                          ? const Center(
-                              child: Loader(),
-                            )
-                          : FavoriteListScreen(
-                              favoriteList: profilProvider.trainingFavoriteList,
-                            ),
+                      widget: FavoriteListScreen(
+                        onRefresh: () async {
+                          getData(true);
+                        },
+                        isTraining: true,
+                      ),
                     ),
                   ],
                 ),

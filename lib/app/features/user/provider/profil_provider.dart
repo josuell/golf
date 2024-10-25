@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/profil/profil_service.dart';
@@ -11,6 +10,9 @@ class ProfilProvider with ChangeNotifier {
   String errorMessage = "";
   String connectedEmail = "";
   bool hasError = false;
+
+  bool loadingTraining = false;
+  bool loadingAnalyse = false;
 
   ProfilModel profil = ProfilModel(
       email: "",
@@ -89,71 +91,18 @@ class ProfilProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getNote(GameSector sector) async {
-    try {
-      onLoading(true);
-      var progression = await _service.getNote(sector);
-      progressionNoteList = progression;
-      notifyListeners();
-    } catch (error) {
-      throw Exception(error);
-    } finally {
-      onLoading(false);
-    }
-  }
-
-  Future<void> sendNote(
-    FormData data, {
-    bool fetchError = true,
-  }) async {
-    try {
-      onLoading(true);
-      await _service.sendNote(data);
-      notifyListeners();
-    } catch (error) {
-      if (fetchError) {
-        hasError = true;
-      }
-      throw Exception(error);
-    } finally {
-      onLoading(false);
-    }
-  }
-
-  Future<void> deleteAudioNote(String uuid) async {
-    try {
-      onLoading(true);
-      await _service.deleteAudioNote(uuid);
-      notifyListeners();
-    } catch (error) {
-      hasError = true;
-      throw Exception(error);
-    } finally {
-      onLoading(false);
-    }
-  }
-
-  Future<void> deleteVideoNote(String uuid, String noteUuid) async {
-    try {
-      onLoading(true);
-      await _service.deleteVideoNote(uuid, noteUuid);
-      notifyListeners();
-    } catch (error) {
-      hasError = true;
-      throw Exception(error);
-    } finally {
-      onLoading(false);
-    }
-  }
-
   Future<void> getFavorites({required bool isTraining}) async {
     try {
+      loadingTraining = true;
+      loadingAnalyse = true;
       onLoading(true);
       var favorites = await _service.getFavorite(isTraining: isTraining);
       if (isTraining) {
         trainingFavoriteList = favorites;
+        loadingTraining = false;
       } else {
         videoAnalyzerFavoriteList = favorites;
+        loadingAnalyse = false;
       }
       notifyListeners();
     } catch (error) {

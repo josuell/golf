@@ -46,51 +46,31 @@ class _SplashScreenState extends State<SplashScreen> {
 
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
-      try {
-        await utilsProvider.onBoarding().then((value) {
-          if (mounted) {
-            if (!hasToken) {
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const OnBoardingScreen()),
-                (Route<dynamic> route) => false,
-              );
-            } else {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-              );
-            }
+      await utilsProvider.onBoarding().then((value) async {
+        await utilsProvider.downloadMedia(
+          utilsProvider.onBoardingParameter.videoUrl,
+          utilsProvider.onBoardingParameter.imageUrl,
+        );
+        if (mounted) {
+          if (!hasToken) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
           }
-        });
-      } catch (e) {
-        setState(() {
-          hasError = true;
-        });
+        }
+      }).catchError((onError) {
         if (mounted) {
           setState(() {
             hasError = true;
           });
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //   SnackBar(
-          //     content: Text(AppLocalizations.of(context)!.unexpectedError),
-          //     backgroundColor: ColorsPallete.red70,
-          //   ),
-          // );
-          // if (!hasToken) {
-          //   Navigator.pushAndRemoveUntil(
-          //     context,
-          //     MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-          //     (Route<dynamic> route) => false,
-          //   );
-          // } else {
-          //   Navigator.of(context).pushReplacement(
-          //     MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-          //   );
-          // }
         }
-        throw Exception(e);
-      }
+      });
     } else {
       DialogUtils.showMessageDialog(
         context,

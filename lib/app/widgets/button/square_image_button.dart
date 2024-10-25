@@ -6,12 +6,13 @@ class SquareImageButton extends StatelessWidget {
   final bool isSelected;
   final String image;
   final Function() onPressed;
-  const SquareImageButton(
-      {super.key,
-      required this.text,
-      required this.isSelected,
-      required this.image,
-      required this.onPressed});
+  const SquareImageButton({
+    super.key,
+    required this.text,
+    required this.isSelected,
+    required this.image,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {

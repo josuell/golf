@@ -1,0 +1,101 @@
+import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
+import 'package:inside_golf_mobile/app/features/user/service/progression/progression_end_point.dart';
+import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
+import 'package:inside_golf_mobile/core/api/dio_client.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+
+class ProgressionService {
+  DioClient api = DioClient();
+
+  Future<List<ProgressionNoteModel>> getNote(GameSector sector) async {
+    try {
+      Response response = await api
+          .dio()
+          .then(
+            (method) =>
+                method.get(ProgressionEndPoint.getNotes, queryParameters: {
+              "gameSector": sector.gameSectorIndex,
+            }),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return (response.data["progressionNoteItem"] as List)
+          .map((e) => ProgressionNoteModel.fromJson(e))
+          .toList();
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> sendNote(FormData data) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProgressionEndPoint.sendNotes, data: data),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> deleteAudioNote(String uuid) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.put(ProgressionEndPoint.deleteAudioNotes(uuid)),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> deleteVideoNote(String uuid, String noteUuid) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.put(
+              ProgressionEndPoint.deleteVideoNotes(uuid, noteUuid),
+            ),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<ObjectiveModel> getObjectives() async {
+    try {
+      Response response = await api
+          .dio()
+          .then(
+            (method) => method.get(ProgressionEndPoint.getObjectives),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return ObjectiveModel.fromJson(response.data["objectifId"]);
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> changeObjective(int id) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProgressionEndPoint.sendNotes, data: {
+              "objectifId": id,
+            }),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      print('lasa');
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+}

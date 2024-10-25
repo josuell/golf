@@ -332,6 +332,20 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                                   .isEnabled ??
                                               false,
                                           trainingType: TrainingType.program,
+                                          onRefresh: () async {
+                                            fetchPlan(refetchOnNull: true);
+                                          },
+                                          onFavorite: (isFavorite) {
+                                            setState(() {
+                                              for (var element in widget
+                                                  .subProgramDetails
+                                                  .plans[index]
+                                                  .stepPlanList) {
+                                                element.video.setFavorite =
+                                                    isFavorite;
+                                              }
+                                            });
+                                          },
                                         ),
                                       );
                                     },

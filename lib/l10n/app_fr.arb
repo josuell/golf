@@ -158,6 +158,7 @@
     "realize":"J'ai réalisé",
     "realize2":"de la formation",
     "addToFavorites":"Ajouter aux favoris",
+    "removeFromFavorites":"Retirer des favoris",
     "view":"Vu",
     "acquired":"Acquis",
     "form":"Fiche",
@@ -193,9 +194,9 @@
     "questionRequired":"Les questions sont obligatoires afin de définir votre profil",
     "promoText" : "{promoRate}% soit -{promoPrice} € d'économie",
     "formation" : "Formation",
-    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du paiments",
-    "paymentError" : "Une erreur s'est produite lors de la procédure de paiment",
-    "paymentSucces" : "Votre paiment est effectué avec succès",
+    "paymentErrorOnInit" : "Une erreur s'est produite lors de l'initialization du paiements",
+    "paymentError" : "Une erreur s'est produite lors de la procédure de paiement",
+    "paymentSucces" : "Votre paiement est effectué avec succès, bon entrainement !",
     "close" : "Fermer",
     "noTraining":"Pas d'entrainement",
     "trainingSheet":"Fiche d'entrainement",
@@ -270,5 +271,7 @@
     "myTrainingNote":"Mes notes d’entrainements",
     "settings":"Paramètre",
     "select":"Sélectionner",
-    "videoAnalyzer":"Analyseur vidéo"
+    "videoAnalyzer":"Analyseur vidéo",
+    "myAnalasisVideo":"Mes analyses vidéos",
+    "errorOccuredWhilePlayingAudio":"Une erreur c'est produite lors de la lecture de l'audio"
 }

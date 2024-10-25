@@ -135,17 +135,19 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
               ),
             ),
           ),
-          Positioned.fill(
-            child: AnimatedOpacity(
-              opacity: widget.showCheckbox! ? 1 : 0,
-              duration: const Duration(milliseconds: 30),
-              child: Container(
-                width: double.maxFinite,
-                height: double.maxFinite,
-                color: ColorsPallete.gray20.withOpacity(.7),
-              ),
-            ),
-          ),
+          widget.showCheckbox!
+              ? Positioned.fill(
+                  child: AnimatedOpacity(
+                    opacity: widget.showCheckbox! ? 1 : 0,
+                    duration: const Duration(milliseconds: 30),
+                    child: Container(
+                      width: double.maxFinite,
+                      height: double.maxFinite,
+                      color: ColorsPallete.gray20.withOpacity(.7),
+                    ),
+                  ),
+                )
+              : Container(),
           Positioned(
             top: 8,
             right: 8,
@@ -174,7 +176,7 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
                         ),
                         onChanged: (value) {
                           setState(() {
-                            isChecked = widget.isChecked!;
+                            isChecked = value ?? false;
                           });
                           if (widget.onChange != null) {
                             widget.onChange!(isChecked);

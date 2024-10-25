@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/custom_category_model.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/free_category_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
@@ -21,8 +22,10 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class ListVideosScreen extends StatefulWidget {
@@ -295,38 +298,68 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               text: word.addToMyPlan,
                                               textStyle:
                                                   textTheme.displaySmall!,
-                                              onPressed: () {},
+                                              onPressed: () {
+                                                pushWithoutNavBar(
+                                                  context,
+                                                  MaterialPageRoute(
+                                                    builder: (_) =>
+                                                        AddPlanScreen(
+                                                      start: DateTimeUtils
+                                                              .weekCorners()
+                                                          .$1,
+                                                      end: DateTimeUtils
+                                                              .weekCorners()
+                                                          .$2,
+                                                      selectVideo: video,
+                                                    ),
+                                                  ),
+                                                );
+                                              },
                                               padding: EdgeInsets.zero,
                                               fontWeight: FontWeight.normal,
                                               iconSpacer: 4,
                                             ),
-                                            Visibility(
-                                              visible: !video.isFavorite!,
-                                              child: IconTextButton(
-                                                height: 26,
-                                                isRounded: false,
-                                                isWidthExpanded: false,
-                                                iconHeight: 13,
-                                                icon: SvgPicture.asset(
-                                                  height: 30,
-                                                  AppIconAssets.starIcon2,
-                                                  fit: BoxFit.none,
-                                                ),
-                                                padding: EdgeInsets.zero,
-                                                isUpperCase: false,
-                                                isExpanded: false,
-                                                textAlign: TextAlign.start,
-                                                alignment:
-                                                    MainAxisAlignment.end,
-                                                text: word.addToFavorites,
-                                                foregroundColor:
-                                                    ColorsPallete.gray70,
-                                                fontWeight: FontWeight.normal,
-                                                textStyle:
-                                                    textTheme.displaySmall!,
-                                                backgroundColor:
-                                                    Colors.transparent,
-                                                onPressed: () {
+                                            IconTextButton(
+                                              height: 26,
+                                              isRounded: false,
+                                              isWidthExpanded: false,
+                                              iconHeight: 13,
+                                              icon: video.isFavorite!
+                                                  ? SvgPicture.asset(
+                                                      height: 30,
+                                                      AppIconAssets.starIcon3,
+                                                      fit: BoxFit.none,
+                                                    )
+                                                  : SvgPicture.asset(
+                                                      height: 30,
+                                                      AppIconAssets.starIcon2,
+                                                      fit: BoxFit.none,
+                                                    ),
+                                              padding: EdgeInsets.zero,
+                                              isUpperCase: false,
+                                              isExpanded: false,
+                                              textAlign: TextAlign.start,
+                                              alignment: MainAxisAlignment.end,
+                                              text: video.isFavorite!
+                                                  ? word.removeFromFavorites
+                                                  : word.addToFavorites,
+                                              foregroundColor:
+                                                  ColorsPallete.gray70,
+                                              fontWeight: FontWeight.normal,
+                                              textStyle:
+                                                  textTheme.displaySmall!,
+                                              backgroundColor:
+                                                  Colors.transparent,
+                                              onPressed: () {
+                                                if (video.isFavorite!) {
+                                                  profilProvider.removeFavorite(
+                                                    uuidList: [video.uuid],
+                                                  ).then((value) {
+                                                    setState(() {
+                                                      video.setFavorite = true;
+                                                    });
+                                                  });
+                                                } else {
                                                   profilProvider.addToFavorite(
                                                     uuidList: [video.uuid],
                                                     trainingType: trainingType,
@@ -335,8 +368,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                       video.setFavorite = true;
                                                     });
                                                   });
-                                                },
-                                              ),
+                                                }
+                                              },
                                             )
                                           ],
                                         ),

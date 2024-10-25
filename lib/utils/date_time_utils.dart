@@ -1,0 +1,14 @@
+class DateTimeUtils {
+  static (DateTime start, DateTime end) weekCorners() {
+    DateTime selectedDate = DateTime.now();
+    DateTime startWeek = selectedDate;
+    DateTime endWeek = selectedDate;
+    while (startWeek.weekday != 1) {
+      startWeek = startWeek.subtract(const Duration(days: 1));
+    }
+    while (endWeek.weekday != 7) {
+      endWeek = endWeek.add(const Duration(days: 1));
+    }
+    return (startWeek, endWeek);
+  }
+}

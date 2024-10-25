@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/add_training_form.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_tab_nav.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
@@ -16,6 +17,7 @@ class PlanAddedCard extends StatefulWidget {
   final bool? isEditable;
   final void Function()? onEdit;
   final void Function()? onDelete;
+  final UnderSubThemeModel? video;
 
   const PlanAddedCard({
     super.key,
@@ -23,6 +25,7 @@ class PlanAddedCard extends StatefulWidget {
     this.isEditable = true,
     this.onEdit,
     this.onDelete,
+    required this.video,
   });
 
   @override
@@ -73,6 +76,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                   },
                   tabBarViewContent: [
                     AddTrainingForm(
+                      video: widget.video,
                       navigationType: PlanTrainingType.practice,
                       planCreatedModel: widget.planCreatedModel.navigation ==
                               PlanTrainingType.practice
@@ -85,6 +89,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
+                      video: widget.video,
                       navigationType: PlanTrainingType.parcours,
                       planCreatedModel: widget.planCreatedModel.navigation ==
                               PlanTrainingType.parcours
@@ -97,6 +102,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
+                      video: widget.video,
                       navigationType: PlanTrainingType.physics,
                       planCreatedModel: widget.planCreatedModel.navigation ==
                               PlanTrainingType.physics
@@ -109,6 +115,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
+                      video: widget.video,
                       navigationType: PlanTrainingType.other,
                       planCreatedModel: widget.planCreatedModel.navigation ==
                               PlanTrainingType.other

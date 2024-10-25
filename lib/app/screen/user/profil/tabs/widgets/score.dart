@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression_note_
 import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class ScoreContainer extends StatefulWidget {
@@ -15,6 +16,20 @@ class ScoreContainer extends StatefulWidget {
 
 class _ScoreContainerState extends State<ScoreContainer> {
   int selectedNoteIndex = -1;
+
+  List<GameSector> gameSectorList = [
+    GameSector.putting,
+    GameSector.autGreen,
+    GameSector.attGreen,
+    GameSector.faceoff,
+  ];
+
+  List<String> imageAssets = [
+    AppImageAssets.putter1,
+    AppImageAssets.putter2,
+    AppImageAssets.putter3,
+    AppImageAssets.putter4,
+  ];
 
   @override
   Widget build(BuildContext context) {
@@ -42,14 +57,14 @@ class _ScoreContainerState extends State<ScoreContainer> {
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
-            itemCount: 4,
+            itemCount: gameSectorList.length,
             itemBuilder: (BuildContext context, int index) {
               return Container(
                 margin: const EdgeInsets.only(right: 10),
                 child: SquareImageButton(
-                  text: GameSector.putting.name,
+                  text: StringUtils.gameSectorName(gameSectorList[index], word),
                   isSelected: index == selectedNoteIndex,
-                  image: AppImageAssets.putter1,
+                  image: imageAssets[index],
                   onPressed: () {
                     setState(() {
                       selectedNoteIndex = index;
@@ -59,7 +74,7 @@ class _ScoreContainerState extends State<ScoreContainer> {
                       MaterialPageRoute(
                         builder: (_) => ProgressionNoteScreen(
                           title: word.myTrainingNote,
-                          sector: GameSector.putting,
+                          sector: gameSectorList[index],
                           imageUrl: AppImageAssets.putter1,
                         ),
                       ),

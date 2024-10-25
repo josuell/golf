@@ -121,7 +121,7 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
                       title: stepPlan.title,
                       checkList: stepPlan.informations,
                       checkAll: true,
-                      showFavorite: false,
+                      isFavorite: false,
                       duration: stepPlan.totalVideoDuration,
                       isEnabled: true,
                       trainingType: widget.trainingType,

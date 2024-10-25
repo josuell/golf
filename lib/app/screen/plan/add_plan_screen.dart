@@ -3,7 +3,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/add_training_form.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_added_card.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_tab_nav.dart';
@@ -22,12 +24,14 @@ class AddPlanScreen extends StatefulWidget {
   final String navigationType;
   final DateTime start;
   final DateTime end;
+  final VideoModel? selectVideo;
 
   const AddPlanScreen({
     super.key,
     this.navigationType = '',
     required this.start,
     required this.end,
+    required this.selectVideo,
   });
 
   @override
@@ -40,11 +44,24 @@ class _AddPlanScreenState extends State<AddPlanScreen>
   late List<PlanCreatedModel> planList;
   bool showForm = true;
   bool isGetInfoLoading = true;
+  UnderSubThemeModel? _underSubThemeModel;
 
   @override
   void initState() {
     super.initState();
     tabController = TabController(length: 3, vsync: this);
+    if (widget.selectVideo != null) {
+      _underSubThemeModel = UnderSubThemeModel(
+        id: 0,
+        uuid: "",
+        title: widget.selectVideo!.title!,
+        videoUuid: widget.selectVideo!.uuid,
+        videoTitle: widget.selectVideo!.title!,
+        videoUrl: widget.selectVideo!.videoUrl!,
+        videoThumbnail: widget.selectVideo!.thumbnail!,
+        videoDuration: widget.selectVideo!.duration!,
+      );
+    }
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       Future.wait([
         getMenuImportList(),
@@ -147,6 +164,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                 bottom: 24,
                                               ),
                                               child: PlanAddedCard(
+                                                video: _underSubThemeModel,
                                                 planCreatedModel: planProvider
                                                     .preCreatedPlanData[index],
                                                 onEdit: () {
@@ -200,6 +218,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .theme!
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
+                                                          video:
+                                                              _underSubThemeModel,
                                                           navigationType:
                                                               PlanTrainingType
                                                                   .practice,
@@ -220,6 +240,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .theme!
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
+                                                          video:
+                                                              _underSubThemeModel,
                                                           navigationType:
                                                               PlanTrainingType
                                                                   .parcours,
@@ -240,6 +262,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .theme!
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
+                                                          video:
+                                                              _underSubThemeModel,
                                                           navigationType:
                                                               PlanTrainingType
                                                                   .physics,
@@ -260,6 +284,8 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           .theme!
                                                           .isNotEmpty
                                                       ? AddTrainingForm(
+                                                          video:
+                                                              _underSubThemeModel,
                                                           navigationType:
                                                               PlanTrainingType
                                                                   .other,
@@ -278,9 +304,6 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                             ],
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        height: 24,
                                       ),
                                       Visibility(
                                         visible: !showForm,
@@ -309,6 +332,9 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                           ),
                                         ),
                                       ),
+                                      const SizedBox(
+                                        height: 100,
+                                      )
                                     ],
                                   ),
                                 ),

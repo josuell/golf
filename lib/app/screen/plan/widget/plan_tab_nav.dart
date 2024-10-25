@@ -312,6 +312,7 @@ class _PlanTabNavState extends State<PlanTabNav>
             height: widget.height,
             child: TabBarView(
               controller: tabController,
+              physics: const NeverScrollableScrollPhysics(),
               children: widget.tabBarViewContent.map((content) {
                 return Padding(
                   padding: widget.contentPadding!,

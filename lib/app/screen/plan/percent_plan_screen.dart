@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/string_utils.dart';
 import 'package:provider/provider.dart';
 
 class PercentPlanScreen extends StatefulWidget {
@@ -136,21 +137,6 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
     return percent;
   }
 
-  String gameSectorName(GameSector gameSector, AppLocalizations word) {
-    switch (gameSector) {
-      case GameSector.putting:
-        return word.putting;
-      case GameSector.autGreen:
-        return word.autGreen;
-      case GameSector.attGreen:
-        return word.attGreen;
-      case GameSector.faceoff:
-        return word.faceOff;
-      default:
-        return word.putting;
-    }
-  }
-
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -204,7 +190,8 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                             return Container(
                               margin: const EdgeInsets.only(left: 8, right: 4),
                               child: SquareImageButton(
-                                text: gameSectorName(tagList[index], word),
+                                text: StringUtils.gameSectorName(
+                                    tagList[index], word),
                                 isSelected: currentTagIndex == index,
                                 image: tagImageList[index],
                                 onPressed: () {
