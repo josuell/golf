@@ -58,10 +58,11 @@ class _ScoreContainerState extends State<ScoreContainer> {
             scrollDirection: Axis.horizontal,
             shrinkWrap: true,
             itemCount: gameSectorList.length,
+            physics:const ClampingScrollPhysics(),
             itemBuilder: (BuildContext context, int index) {
-              return Container(
-                margin: const EdgeInsets.only(right: 10),
-                child: SquareImageButton(
+              return Padding(
+                padding: const EdgeInsets.only(right: 8.0),
+                child:  SquareImageButton(
                   text: StringUtils.gameSectorName(gameSectorList[index], word),
                   isSelected: index == selectedNoteIndex,
                   image: imageAssets[index],

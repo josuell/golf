@@ -120,11 +120,6 @@ class HelperProvider with ChangeNotifier {
     return isAllAccepted;
   }
 
-  void setAllPermissionAcceptedValue(bool isAccepted) {
-    isAllPermissionAccepted = isAccepted;
-    notifyListeners();
-  }
-
   Future<void> downloadMedia(String backgroundUrl, String logoUrl) async {
     var tempPath = await getTemporaryDirectory();
 
