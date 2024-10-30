@@ -7,14 +7,14 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/string_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
-class ScoreContainer extends StatefulWidget {
-  const ScoreContainer({super.key});
+class SecteurContainer extends StatefulWidget {
+  const SecteurContainer({super.key});
 
   @override
-  State<ScoreContainer> createState() => _ScoreContainerState();
+  State<SecteurContainer> createState() => _SecteurContainerState();
 }
 
-class _ScoreContainerState extends State<ScoreContainer> {
+class _SecteurContainerState extends State<SecteurContainer> {
   int selectedNoteIndex = -1;
 
   List<GameSector> gameSectorList = [
@@ -53,16 +53,17 @@ class _ScoreContainerState extends State<ScoreContainer> {
           height: 12,
         ),
         SizedBox(
-          height: 83,
+          height: MediaQuery.of(context).size.width / 4.65,
           child: ListView.builder(
             scrollDirection: Axis.horizontal,
+            itemCount: gameSectorList.length > 4 ? 4 : gameSectorList.length,
             shrinkWrap: true,
-            itemCount: gameSectorList.length,
-            physics:const ClampingScrollPhysics(),
-            itemBuilder: (BuildContext context, int index) {
+            padding: EdgeInsets.zero,
+            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
+            itemBuilder: (context, index) {
               return Padding(
-                padding: const EdgeInsets.only(right: 8.0),
-                child:  SquareImageButton(
+                padding: EdgeInsets.only(right: index == 3 ? 0 : 8),
+                child: SquareImageButton(
                   text: StringUtils.gameSectorName(gameSectorList[index], word),
                   isSelected: index == selectedNoteIndex,
                   image: imageAssets[index],
@@ -85,7 +86,39 @@ class _ScoreContainerState extends State<ScoreContainer> {
               );
             },
           ),
-        )
+        ),
+        // GridView.builder(
+        //   shrinkWrap: true,
+        //   itemCount: gameSectorList.length,
+        //   physics: const NeverScrollableScrollPhysics(),
+        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+        //     crossAxisCount: 4,
+        //     childAspectRatio: 1.05,
+        //     crossAxisSpacing: 10,
+        //   ),
+        //   itemBuilder: (BuildContext context, int index) {
+        // return SquareImageButton(
+        //   text: StringUtils.gameSectorName(gameSectorList[index], word),
+        //   isSelected: index == selectedNoteIndex,
+        //   image: imageAssets[index],
+        //   onPressed: () {
+        //     setState(() {
+        //       selectedNoteIndex = index;
+        //     });
+        //     pushWithNavBar(
+        //       context,
+        //       MaterialPageRoute(
+        //         builder: (_) => ProgressionNoteScreen(
+        //           title: word.myTrainingNote,
+        //           sector: gameSectorList[index],
+        //           imageUrl: AppImageAssets.putter1,
+        //         ),
+        //       ),
+        //     );
+        //   },
+        // );
+        //   },
+        // )
       ],
     );
   }

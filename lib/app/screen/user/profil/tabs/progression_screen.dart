@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
-import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/secteur_container.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/import_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
@@ -67,7 +67,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
                   child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
-                    defaultContainer(child: const ScoreContainer()),
+                    defaultContainer(child: const SecteurContainer()),
                     defaultContainer(child: const ScoringGoal()),
                     currentLevelSection(theme, word),
                     monthlyProgress(theme, word),

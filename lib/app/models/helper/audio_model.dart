@@ -1,7 +1,3 @@
-import 'dart:io';
-
-import 'package:path_provider/path_provider.dart';
-
 class AudioModel {
   int? id;
   String? uuid;
@@ -9,6 +5,7 @@ class AudioModel {
   String? originalName;
   String? audioUrl;
   String? localPath;
+  String? audioKey;
   int? duration;
 
   AudioModel({
@@ -18,19 +15,13 @@ class AudioModel {
     this.originalName,
     this.audioUrl,
     this.localPath,
+    this.audioKey = "",
     this.duration = 0,
   });
 
-  String _localPath(String url) {
-    String localPath = url.split("/").last;
-    String tempPath = "";
-    getTemporaryDirectory().then((value) {
-      tempPath = value.path;
-      if (File("$tempPath/$localPath").existsSync()) {
-        return "$tempPath/$localPath";
-      }
-    });
-    return "";
+  String _setAudioKey(String url) {
+    String key = url.split("/").last;
+    return "$key.wav";
   }
 
   set setLocalPath(String localPath) {
@@ -43,7 +34,8 @@ class AudioModel {
     name = json["name"] ?? "";
     originalName = json["originalName"] ?? "";
     audioUrl = json["url"] ?? "";
-    localPath = _localPath(json["url"] ?? "");
+    localPath = "";
+    audioKey = _setAudioKey(json["url"] ?? "");
     duration = json["playtimeSecond"] ?? 0;
   }
 }

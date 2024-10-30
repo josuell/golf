@@ -181,7 +181,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen> with SingleTicker
                           padding: EdgeInsets.zero,
                           itemBuilder: (context, index) {
                             return Container(
-                              margin: const EdgeInsets.only( right: 8),
+                              margin: const EdgeInsets.only(right: 8),
                               child: SquareImageButton(
                                 text: StringUtils.gameSectorName(tagList[index], word),
                                 isSelected: currentTagIndex == index,

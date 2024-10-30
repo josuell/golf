@@ -1,11 +1,11 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
-import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/audio_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/audio_model.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:provider/provider.dart';
 import 'package:record/record.dart';
 
 class RecorderWithDropdown extends StatefulWidget {
@@ -56,8 +57,6 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
   Timer? timeRecording;
 
   final _audioRecorder = AudioRecorder();
-  final _audioPlayer = AudioPlayer();
-  int? _audioIndexPlaying;
   bool isLoading = false;
 
   @override
@@ -89,7 +88,6 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
   void dispose() {
     _animationController.dispose();
     _audioRecorder.dispose();
-    _audioPlayer.dispose();
     super.dispose();
   }
 
@@ -111,77 +109,14 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
     }
   }
 
-  Future<String> downloadAudio({
-    required String audioUrl,
-    required String savePath,
-  }) async {
-    Dio dio = Dio();
-    try {
-      await dio.download(
-        audioUrl,
-        savePath,
-      );
-      return savePath;
-    } catch (e) {
-      ScaffoldMessenger.maybeOf(context)!.showSnackBar(
-        SnackBar(
-          content: Text(
-            AppLocalizations.of(context)!.errorOccuredWhilePlayingAudio,
-            style: const TextStyle(
-              color: Colors.white,
-              fontSize: 12,
-            ),
-          ),
-          backgroundColor: ColorsPallete.red70,
-        ),
-      );
-      throw Exception();
-    }
-  }
-
-  Future<void> playPause({
-    required int index,
-    required bool isPlaying,
-    required String localPath,
-  }) async {
-    if (_audioIndexPlaying != null && _audioIndexPlaying == index) {
-      if (isPlaying) {
-        _audioPlayer.pause();
-      } else {
-        _audioPlayer.play();
-      }
-    } else if ((_audioIndexPlaying != null && _audioIndexPlaying != index) || (_audioIndexPlaying == null)) {
-      if (isPlaying) {
-        _audioPlayer.stop();
-      }
-      _audioPlayer.setAudioSource(
-        AudioSource.file(
-          localPath,
-        ),
-      );
-      try {
-        await _audioPlayer.play();
-      } catch (e) {
-        ScaffoldMessenger.maybeOf(context)!.showSnackBar(
-          SnackBar(
-            content: Text(
-              AppLocalizations.of(context)!.errorOccuredWhilePlayingAudio,
-              style: const TextStyle(
-                color: Colors.white,
-                fontSize: 12,
-              ),
-            ),
-            backgroundColor: ColorsPallete.red70,
-          ),
-        );
-      }
-    }
-  }
-
   void _createDropdown() {
     final overlay = Overlay.of(context);
     final renderBox = context.findRenderObject() as RenderBox;
     final size = renderBox.size;
+    AudioProvider audioProvider = Provider.of<AudioProvider>(context, listen: false);
+    if (audioProvider.audioPlayer.playing) {
+      audioProvider.stop();
+    }
 
     setState(() {
       _currIndex = 1;
@@ -232,55 +167,48 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       StreamBuilder<PlayerState>(
-                                        stream: _audioPlayer.playerStateStream,
+                                        stream: audioProvider.audioPlayer.playerStateStream,
                                         builder: (context, playingSnapshot) {
                                           bool isPlaying = playingSnapshot.hasData ? playingSnapshot.data!.playing : false;
                                           return InkWell(
                                             onTap: () async {
-                                              String localPath = item.localPath!.isNotEmpty ? item.localPath! : item.audioUrl!.split("/").last;
                                               var dir = await getTemporaryDirectory();
 
                                               if (!File(
-                                                "${dir.path}/$localPath.wav",
+                                                "${dir.path}/${item.audioKey}",
                                               ).existsSync()) {
-                                                state(() {
-                                                  isLoading = true;
-                                                });
-                                                await downloadAudio(
+                                                audioProvider.setAudioKey(item.audioKey!);
+                                                await audioProvider
+                                                    .downloadAudio(
+                                                  context,
                                                   audioUrl: item.audioUrl!,
-                                                  savePath: "${dir.path}/$localPath.wav",
-                                                ).then((value) async {
+                                                  savePath: "${dir.path}/${item.audioKey}",
+                                                )
+                                                    .then((value) async {
                                                   state(() {
                                                     item.setLocalPath = value;
-                                                    isLoading = false;
                                                   });
-                                                  await playPause(
-                                                    index: index,
-                                                    isPlaying: isPlaying,
-                                                    localPath: value,
-                                                  );
+                                                  audioProvider.setAudioSource("${dir.path}/${item.audioKey}", item.audioKey!);
+                                                  await audioProvider.playPause();
                                                 });
                                               } else {
-                                                await playPause(
-                                                  index: index,
-                                                  isPlaying: isPlaying,
-                                                  localPath: "${dir.path}/$localPath.wav",
-                                                );
+                                                if (audioProvider.audioKey != item.audioKey) {
+                                                  await audioProvider.stop();
+                                                }
+                                                audioProvider.setAudioSource("${dir.path}/${item.audioKey}", item.audioKey!);
+                                                await audioProvider.playPause();
                                               }
-                                              state(() {
-                                                _audioIndexPlaying = index;
-                                              });
                                             },
-                                            child: isLoading && _audioIndexPlaying != null && _audioIndexPlaying == index
+                                            child: audioProvider.isDownloading && (audioProvider.audioKey == item.audioKey!)
                                                 ? const SizedBox(
-                                                    height: 5,
-                                                    width: 5,
+                                                    height: 25,
+                                                    width: 25,
                                                     child: CircularProgressIndicator(
                                                       color: Colors.white,
                                                     ),
                                                   )
                                                 : Icon(
-                                                    ((_audioIndexPlaying != null && _audioIndexPlaying == index) && isPlaying)
+                                                    ((audioProvider.audioKey == item.audioKey!) && isPlaying)
                                                         ? FontAwesomeIcons.circlePause
                                                         : FontAwesomeIcons.circlePlay,
                                                     color: Colors.white,
@@ -294,29 +222,30 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                       ),
                                       StreamBuilder<Duration>(
                                         initialData: const Duration(seconds: 10),
-                                        stream: _audioPlayer.positionStream,
+                                        stream: audioProvider.audioPlayer.positionStream,
                                         builder: (context, snapshotProgress) {
                                           final progress = snapshotProgress.hasData ? snapshotProgress.data! : Duration.zero;
-                                          if (progress == _audioPlayer.duration) {
-                                            _audioPlayer.stop();
-                                            _audioIndexPlaying = null;
+                                          if (progress == audioProvider.audioPlayer.duration) {
+                                            audioProvider.audioPlayer.stop();
                                           }
                                           return Expanded(
                                             child: Text(
                                               FormatStringUtils.formatDuration(
-                                                _audioIndexPlaying != index ? item.duration! : progress.inSeconds,
+                                                (!audioProvider.audioPlayer.playing)
+                                                    ? item.duration!
+                                                    : (audioProvider.audioKey == item.audioKey)
+                                                        ? progress.inSeconds
+                                                        : item.duration!,
                                               ),
-                                              style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                                                    color: Colors.white,
-                                                  ),
+                                              style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
                                             ),
                                           );
                                         },
                                       ),
                                       InkWell(
                                         onTap: () {
-                                          if (_audioPlayer.playing) {
-                                            _audioPlayer.stop();
+                                          if (audioProvider.audioPlayer.playing) {
+                                            audioProvider.audioPlayer.stop();
                                           }
                                           if (widget.onDelete != null) {
                                             widget.onDelete!(item);
@@ -357,6 +286,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
   }
 
   void _removeDropdown() {
+    AudioProvider audioProvider = Provider.of<AudioProvider>(context, listen: false);
     if (_overlayEntry != null) {
       setState(() {
         _currIndex = 0;
@@ -365,8 +295,10 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
         _overlayEntry!.remove();
         setState(() {
           _isDropdownOpen = false;
-          _audioIndexPlaying = null;
         });
+        if (audioProvider.audioPlayer.playing) {
+          audioProvider.stop();
+        }
       });
     }
   }
@@ -448,25 +380,17 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                         countDowntimeRecordingValue = 0;
 
                         String? file = await _audioRecorder.stop();
-                        bool exist = File(file!).existsSync();
-                        print(exist);
                         if (timeRecording != null) {
                           timeRecording!.cancel();
                         }
                         widget.onRecorded(
                           AudioModel(
                             localPath: file,
+                            audioKey: file!.split("/").last,
                             duration: timeRecordingValue,
                           ),
                         );
-
                         setState(() {
-                          _dropdownList.add(
-                            AudioModel(
-                              localPath: file,
-                              duration: timeRecordingValue,
-                            ),
-                          );
                           timeRecordingValue = 0;
                         });
                       }
