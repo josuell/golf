@@ -133,12 +133,10 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
-                  dropdownList: List.generate(
-                      trainingTimeValue.length, (valueTimeIndex) => trainingTimeValue.values.elementAt(valueTimeIndex)),
+                  dropdownList: List.generate(trainingTimeValue.length, (valueTimeIndex) => trainingTimeValue.values.elementAt(valueTimeIndex)),
                   labelText: widget.trainingDay[(userProvider.trainingTimeResponse.keys.elementAt(trainingIndex))],
                   labelIndex: trainingIndex,
-                  selectedValue: trainingTimeValue.values
-                      .elementAt((userProvider.trainingTimeResponse.values.elementAt(trainingIndex)) - 1),
+                  selectedValue: trainingTimeValue.values.elementAt((userProvider.trainingTimeResponse.values.elementAt(trainingIndex)) - 1),
                   onChange: (dropIndex, labelIndex) {
                     userProvider.setTrainingTimeResponse(labelIndex, (dropIndex + 1));
                   },

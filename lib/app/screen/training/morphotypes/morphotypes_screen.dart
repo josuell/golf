@@ -87,14 +87,13 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                         const height = 162;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing)) / height;
-                        if (!provider.isLoading &&
-                            (widget.category.morphotypes == null || widget.category.morphotypes!.isEmpty)) {
+                        if (!provider.isLoading && (widget.category.morphotypes == null || widget.category.morphotypes!.isEmpty)) {
                           return const NoDataBloc();
                         }
                         return GridView.builder(
                             itemCount: widget.category.morphotypes?.length ?? 0,
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 1, mainAxisSpacing: spacing, childAspectRatio: aspectRatio),
+                            gridDelegate:
+                                SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 1, mainAxisSpacing: spacing, childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
                               var morphotype = widget.category.morphotypes![index];
                               return InsertWidget(

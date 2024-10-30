@@ -191,9 +191,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           ),
                           AnimatedSmoothIndicator(
                             activeIndex: instructionIndex,
-                            count: utilsProvider.onBoardingParameter.description.isNotEmpty
-                                ? utilsProvider.onBoardingParameter.description.length
-                                : 1,
+                            count:
+                                utilsProvider.onBoardingParameter.description.isNotEmpty ? utilsProvider.onBoardingParameter.description.length : 1,
                             effect: const ExpandingDotsEffect(
                               expansionFactor: 3,
                               dotHeight: 10,
@@ -227,8 +226,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                               ),
                               Text(
                                 word.or,
-                                style:
-                                    textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                               ),
                               const SizedBox(
                                 width: 16,

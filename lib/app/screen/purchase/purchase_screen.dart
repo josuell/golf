@@ -209,9 +209,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                             ignoring: (code == _selectedValue!.promoCode),
                                             child: CustomTextButton(
                                               text: word.validate,
-                                              backgroundColor: isPromo && (code == _selectedValue!.promoCode)
-                                                  ? ColorsPallete.gray40
-                                                  : ColorsPallete.green60,
+                                              backgroundColor:
+                                                  isPromo && (code == _selectedValue!.promoCode) ? ColorsPallete.gray40 : ColorsPallete.green60,
                                               onPressed: () {
                                                 code = promoCode.text;
 

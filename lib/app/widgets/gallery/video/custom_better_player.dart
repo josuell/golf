@@ -88,8 +88,7 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
         _isPlaying = false;
       });
     } else {
-      if (_betterPlayerController.videoPlayerController!.value.position ==
-          _betterPlayerController.videoPlayerController!.value.duration) {
+      if (_betterPlayerController.videoPlayerController!.value.position == _betterPlayerController.videoPlayerController!.value.duration) {
         _betterPlayerController.seekTo(Duration.zero);
       }
       _betterPlayerController.play();
@@ -157,8 +156,7 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
 
   void _showQualitySelection() {
     List<BetterPlayerAsmsTrack> tracks = [_betterPlayerController.betterPlayerAsmsTracks.first];
-    final tracksAvailable =
-        _betterPlayerController.betterPlayerAsmsTracks.where((element) => element.height! > 0).toList();
+    final tracksAvailable = _betterPlayerController.betterPlayerAsmsTracks.where((element) => element.height! > 0).toList();
     tracksAvailable.sort((b, a) => a.height!.compareTo(b.height!));
     tracks.addAll(tracksAvailable);
     _resetHideControlsTimer();
@@ -335,8 +333,8 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
         ),
         Positioned.fill(
           child: Visibility(
-            visible: !_betterPlayerController.isVideoInitialized()! ||
-                (_betterPlayerController.isPlaying()! && _betterPlayerController.isBuffering()!),
+            visible:
+                !_betterPlayerController.isVideoInitialized()! || (_betterPlayerController.isPlaying()! && _betterPlayerController.isBuffering()!),
             child: const Center(
               child: CircularProgressIndicator(
                 color: Colors.white,

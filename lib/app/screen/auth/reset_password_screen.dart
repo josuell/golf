@@ -107,9 +107,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 ),
                               ),
                             ),
-                            widget.isEmailScreen
-                                ? sendMailForm(word, textTheme, authProvider)
-                                : resetPasswordForm(word, textTheme, authProvider),
+                            widget.isEmailScreen ? sendMailForm(word, textTheme, authProvider) : resetPasswordForm(word, textTheme, authProvider),
                             const SizedBox(
                               height: 20,
                             ),

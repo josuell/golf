@@ -276,8 +276,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                         children: [
                           RichText(
                             text: TextSpan(
-                              text:
-                                  "${provider.currentTraining!.navigation}${provider.currentTraining!.sector!.isEmpty ? "/" : ""}/",
+                              text: "${provider.currentTraining!.navigation}${provider.currentTraining!.sector!.isEmpty ? "/" : ""}/",
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),
@@ -346,8 +345,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                   ),
                 ),
                 Visibility(
-                  visible: widget.differenceDay == 0 &&
-                      (provider.currentTraining!.successfulStatus == TrainingSuccessfulStatus.uncompleted),
+                  visible: widget.differenceDay == 0 && (provider.currentTraining!.successfulStatus == TrainingSuccessfulStatus.uncompleted),
                   child: Container(
                     color: Colors.white,
                     child: Column(

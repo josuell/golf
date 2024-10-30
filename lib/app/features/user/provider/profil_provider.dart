@@ -93,8 +93,10 @@ class ProfilProvider with ChangeNotifier {
 
   Future<void> getFavorites({required bool isTraining}) async {
     try {
-      loadingTraining = true;
-      loadingAnalyse = true;
+      loadingTraining = isTraining;
+      loadingAnalyse = !isTraining;
+      trainingFavoriteList.clear();
+      videoAnalyzerFavoriteList.clear();
       onLoading(true);
       var favorites = await _service.getFavorite(isTraining: isTraining);
       if (isTraining) {
@@ -120,7 +122,7 @@ class ProfilProvider with ChangeNotifier {
   }) async {
     try {
       onLoading(true);
-      Map<String, dynamic> data = {"uuid": uuidList, "type": trainingType.trainingTypeString};
+      Map<String, dynamic> data = {"uuid": uuidList, "type": trainingType.trainingTypeKey};
       await _service.addToFavorite(data);
       notifyListeners();
     } catch (error) {

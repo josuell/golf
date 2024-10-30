@@ -103,13 +103,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                           indicator: BoxDecoration(
                             borderRadius: BorderRadius.circular(12),
                             color: Colors.white,
-                            boxShadow: [
-                              BoxShadow(
-                                  blurRadius: 5,
-                                  offset: const Offset(0, 4),
-                                  spreadRadius: 0,
-                                  color: Colors.black.withOpacity(0.06))
-                            ],
+                            boxShadow: [BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))],
                           ),
                           unselectedLabelColor: ColorsPallete.gray70,
                           labelColor: ColorsPallete.green60,
@@ -195,8 +189,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                 ),
                 CollapsibleBloc(
                     //Widget used for the question
-                    heading: Text("Put your question here",
-                        style: textTheme.titleSmall!.copyWith(fontSize: 16, color: ColorsPallete.blue80)),
+                    heading: Text("Put your question here", style: textTheme.titleSmall!.copyWith(fontSize: 16, color: ColorsPallete.blue80)),
                     //Content of the question
                     content: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),

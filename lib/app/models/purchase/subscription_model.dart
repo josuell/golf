@@ -49,15 +49,10 @@ class SubscriptionModel {
             OfferPlanModel(title: "Profil", include: true, descriptions: ["Carnet, suivi & progression"])
           ]),
           OfferDescriptionModel(list: [
-            OfferPlanModel(
-                title: "Training",
-                include: true,
-                descriptions: ["test 1", "description mais longue", "+ 10 formations chaque trimestre"])
+            OfferPlanModel(title: "Training", include: true, descriptions: ["test 1", "description mais longue", "+ 10 formations chaque trimestre"])
           ]),
-          OfferDescriptionModel(list: [
-            OfferPlanModel(
-                title: "Analyseur vidéo pour corriger, progresser rapidement", include: true, descriptions: [])
-          ]),
+          OfferDescriptionModel(
+              list: [OfferPlanModel(title: "Analyseur vidéo pour corriger, progresser rapidement", include: true, descriptions: [])]),
           OfferDescriptionModel(list: [
             OfferPlanModel(title: "Coaching en visio", include: false, descriptions: ["visio"]),
             OfferPlanModel(title: "Coaching stages", include: false, descriptions: ["stages de golf"])
@@ -77,21 +72,12 @@ class SubscriptionModel {
         OfferPlanModel(title: "Profil", include: true, descriptions: ["Carnet, suivi & progression"])
       ]),
       OfferDescriptionModel(list: [
-        OfferPlanModel(
-            title: "Training",
-            include: true,
-            descriptions: ["test 1", "description mais longue", "+ 10 formations chaque trimestre"])
+        OfferPlanModel(title: "Training", include: true, descriptions: ["test 1", "description mais longue", "+ 10 formations chaque trimestre"])
       ]),
+      OfferDescriptionModel(list: [OfferPlanModel(title: "Analyseur vidéo pour corriger, progresser rapidement", include: true, descriptions: [])]),
       OfferDescriptionModel(list: [
-        OfferPlanModel(title: "Analyseur vidéo pour corriger, progresser rapidement", include: true, descriptions: [])
-      ]),
-      OfferDescriptionModel(list: [
-        OfferPlanModel(
-            title: "Coaching en visio", include: true, descriptions: ["visio", "test coach", "test coach 2"]),
-        OfferPlanModel(
-            title: "Coaching stages",
-            include: true,
-            descriptions: ["stages de golf", "votre stage est valable pendant 1 an"])
+        OfferPlanModel(title: "Coaching en visio", include: true, descriptions: ["visio", "test coach", "test coach 2"]),
+        OfferPlanModel(title: "Coaching stages", include: true, descriptions: ["stages de golf", "votre stage est valable pendant 1 an"])
       ])
     ])
   ];

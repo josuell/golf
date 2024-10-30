@@ -87,8 +87,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer3<ProgramProvider, HelperProvider, ProfilProvider>(
-        builder: (context, programProvider, libraryProvider, profilProvider, _) {
+    return Consumer3<ProgramProvider, HelperProvider, ProfilProvider>(builder: (context, programProvider, libraryProvider, profilProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -135,8 +134,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           child: SizedBox(
                             width: MediaQuery.of(context).size.width,
                             child: CustomAppBar(
-                              title: widget.subProgramTitle[0].toUpperCase() +
-                                  widget.subProgramTitle.substring(1).toLowerCase(),
+                              title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
                               isWhite: true,
                               // autoPop: false,
                               // onPressed: () {

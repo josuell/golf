@@ -104,8 +104,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        hanldeTab(
-                            PlanTrainingType.practice, PlanTrainingType.values.indexOf(PlanTrainingType.practice));
+                        hanldeTab(PlanTrainingType.practice, PlanTrainingType.values.indexOf(PlanTrainingType.practice));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -123,9 +122,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                               word.practice,
                               style: textTheme.displaySmall?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: (selectedTypePlan == PlanTrainingType.practice)
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
+                                fontWeight: (selectedTypePlan == PlanTrainingType.practice) ? FontWeight.bold : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -135,8 +132,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(PlanTrainingType.practice,
-                                      PlanTrainingType.values.indexOf(PlanTrainingType.practice));
+                                  hanldeTab(PlanTrainingType.practice, PlanTrainingType.values.indexOf(PlanTrainingType.practice));
                                 },
                               ),
                             )
@@ -149,8 +145,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        hanldeTab(
-                            PlanTrainingType.parcours, PlanTrainingType.values.indexOf(PlanTrainingType.parcours));
+                        hanldeTab(PlanTrainingType.parcours, PlanTrainingType.values.indexOf(PlanTrainingType.parcours));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -168,9 +163,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                               word.course,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: (selectedTypePlan == PlanTrainingType.parcours)
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
+                                fontWeight: (selectedTypePlan == PlanTrainingType.parcours) ? FontWeight.bold : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -180,8 +173,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(PlanTrainingType.parcours,
-                                      PlanTrainingType.values.indexOf(PlanTrainingType.parcours));
+                                  hanldeTab(PlanTrainingType.parcours, PlanTrainingType.values.indexOf(PlanTrainingType.parcours));
                                 },
                               ),
                             )
@@ -212,9 +204,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                               word.physical,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: (selectedTypePlan == PlanTrainingType.physics)
-                                    ? FontWeight.bold
-                                    : FontWeight.normal,
+                                fontWeight: (selectedTypePlan == PlanTrainingType.physics) ? FontWeight.bold : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -224,8 +214,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(PlanTrainingType.physics,
-                                      PlanTrainingType.values.indexOf(PlanTrainingType.physics));
+                                  hanldeTab(PlanTrainingType.physics, PlanTrainingType.values.indexOf(PlanTrainingType.physics));
                                 },
                               ),
                             )
@@ -257,8 +246,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                               word.others,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight:
-                                    (selectedTypePlan == PlanTrainingType.other) ? FontWeight.bold : FontWeight.normal,
+                                fontWeight: (selectedTypePlan == PlanTrainingType.other) ? FontWeight.bold : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -268,8 +256,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(
-                                      PlanTrainingType.other, PlanTrainingType.values.indexOf(PlanTrainingType.other));
+                                  hanldeTab(PlanTrainingType.other, PlanTrainingType.values.indexOf(PlanTrainingType.other));
                                 },
                               ),
                             )

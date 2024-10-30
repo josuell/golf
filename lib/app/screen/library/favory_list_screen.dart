@@ -44,52 +44,33 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
       favList = profilProvider.videoAnalyzerFavoriteList;
     }
 
-    _favoriteList = favList;
-    _searchList = favList;
+    _favoriteList.clear();
+    _searchList.clear();
+    _favoriteList.addAll(favList);
+    _searchList.addAll(favList);
   }
 
-  void search(String text) {
-    _searchList = _favoriteList.map((element) {
-      FavoriteModel fav = _findVideoByTitle(text, element);
-      return fav;
-    }).toList();
-    print(_searchList);
-  }
+  void _search(String text) {
+    List<FavoriteModel> results = [];
 
-  FavoriteModel _findVideoByTitle(String text, FavoriteModel favorite) {
-    FavoriteModel favoriteModel = FavoriteModel(
-      type: favorite.type,
-      items: [],
-    );
-    favoriteModel.items = favorite.items!
-        .where((element) => element.title!.contains(text))
-        .toList();
-
-    // List<FavoriteModel> results = [];
-
-    // if (text.isEmpty) {
-    //   results.addAll(_favoriteList);
-    // } else {
-    //   for (var favIndex = 0; favIndex < _favoriteList.length; favIndex++) {
-    //     List<VideoModel> videos = [];
-    //     videos = _favoriteList[favIndex]
-    //         .items!
-    //         .where(
-    //           (element) => element.title!.contains(text),
-    //         )
-    //         .toList();
-    //     if (videos.isNotEmpty) {
-    //       results.add(
-    //         FavoriteModel(
-    //           type: _favoriteList[favIndex].type,
-    //           items: videos,
-    //         ),
-    //       );
-    //     }
-    //   }
-    // }
-
-    return favoriteModel;
+    if (text.isEmpty) {
+      results.addAll(_favoriteList);
+    } else {
+      for (var favIndex = 0; favIndex < _favoriteList.length; favIndex++) {
+        List<VideoModel> videos = [];
+        videos = _favoriteList[favIndex].items!.where((element) => element.title!.toLowerCase().contains(text.toLowerCase())).toList();
+        if (videos.isNotEmpty) {
+          results.add(
+            FavoriteModel(
+              type: _favoriteList[favIndex].type,
+              items: videos,
+            ),
+          );
+        }
+      }
+    }
+    _searchList.clear();
+    _searchList.addAll(results);
   }
 
   String favoriteTitle(
@@ -114,9 +95,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
     List<FavoriteModel> tempList = [];
     tempList.addAll(_favoriteList);
     for (var index = 0; index < tempList.length; index++) {
-      _searchList[index]
-          .items!
-          .removeWhere((element) => _selectedVideos.contains(element));
+      _searchList[index].items!.removeWhere((element) => _selectedVideos.contains(element));
     }
     _searchList.removeWhere((element) => element.items!.isEmpty);
   }
@@ -147,16 +126,23 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
   }
 
   @override
+  void initState() {
+    super.initState();
+    ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+    initList(profilProvider);
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
-      initList(profilProvider);
+      if (_favoriteList.isEmpty) {
+        initList(profilProvider);
+      }
       return Scaffold(
         body: LoaderWrapper(
-          isLoading: (!profilProvider.loadingAnalyse &&
-              !profilProvider.loadingTraining &&
-              profilProvider.isLoading),
+          isLoading: (!profilProvider.loadingAnalyse && !profilProvider.loadingTraining && profilProvider.isLoading),
           child: Column(
             children: [
               const SizedBox(
@@ -171,7 +157,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                     hintText: word.programsHint,
                     onChange: (value) {
                       setState(() {
-                        search(value);
+                        _search(value);
                       });
                     },
                     validator: (validator) => null,
@@ -195,7 +181,11 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                 height: 16,
               ),
               (profilProvider.loadingTraining || profilProvider.loadingAnalyse)
-                  ? const Expanded(child: Center(child: Loader()))
+                  ? const Expanded(
+                      child: Center(
+                        child: Loader(),
+                      ),
+                    )
                   : _favoriteList.isEmpty
                       ? Expanded(
                           child: RefreshIndicator(
@@ -229,17 +219,14 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                           children: [
                                             Expanded(
                                               child: CustomButton(
-                                                borderColor:
-                                                    ColorsPallete.gray20,
-                                                backgroundColor:
-                                                    ColorsPallete.gray20,
+                                                borderColor: ColorsPallete.gray20,
+                                                backgroundColor: ColorsPallete.gray20,
                                                 radius: 50,
                                                 height: 35,
                                                 text: Text(
                                                   word.cancel.toUpperCase(),
                                                   textAlign: TextAlign.center,
-                                                  style: textTheme.displaySmall!
-                                                      .copyWith(
+                                                  style: textTheme.displaySmall!.copyWith(
                                                     fontWeight: FontWeight.bold,
                                                     color: ColorsPallete.blue80,
                                                   ),
@@ -248,8 +235,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                   setState(() {
                                                     showDeleting = false;
                                                     _selectedVideos.clear();
-                                                    _sectionSelectedList.map(
-                                                        (element) => false);
+                                                    _sectionSelectedList.map((element) => false);
                                                   });
                                                 },
                                               ),
@@ -262,11 +248,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                               child: InkWell(
                                                 onTap: () async {
                                                   await profilProvider
-                                                      .removeFavorite(
-                                                          uuidList: _selectedVideos
-                                                              .map((element) =>
-                                                                  element.uuid)
-                                                              .toList())
+                                                      .removeFavorite(uuidList: _selectedVideos.map((element) => element.uuid).toList())
                                                       .then((value) {
                                                     setState(() {
                                                       _deleteVideos();
@@ -274,18 +256,15 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                     });
                                                   });
                                                 },
-                                                child:
-                                                    _selectedVideos.isNotEmpty
-                                                        ? SvgPicture.asset(
-                                                            AppIconAssets
-                                                                .deleteIcon,
-                                                            height: 35,
-                                                          )
-                                                        : SvgPicture.asset(
-                                                            AppIconAssets
-                                                                .deleteIconDisable,
-                                                            height: 35,
-                                                          ),
+                                                child: _selectedVideos.isNotEmpty
+                                                    ? SvgPicture.asset(
+                                                        AppIconAssets.deleteIcon,
+                                                        height: 35,
+                                                      )
+                                                    : SvgPicture.asset(
+                                                        AppIconAssets.deleteIconDisable,
+                                                        height: 35,
+                                                      ),
                                               ),
                                             )
                                           ],
@@ -299,18 +278,14 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                         text: Text(
                                           word.select.toUpperCase(),
                                           textAlign: TextAlign.center,
-                                          style:
-                                              textTheme.displaySmall!.copyWith(
+                                          style: textTheme.displaySmall!.copyWith(
                                             fontWeight: FontWeight.bold,
                                             color: Colors.white,
                                           ),
                                         ),
                                         onPressed: () {
                                           setState(() {
-                                            _sectionSelectedList =
-                                                List.generate(
-                                                    _favoriteList.length,
-                                                    (index) => false);
+                                            _sectionSelectedList = List.generate(_favoriteList.length, (index) => false);
                                             showDeleting = true;
                                           });
                                         },
@@ -339,51 +314,37 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                               child: ListView.builder(
                                                   itemCount: _searchList.length,
                                                   shrinkWrap: true,
-                                                  physics:
-                                                      const NeverScrollableScrollPhysics(),
-                                                  itemBuilder:
-                                                      (context, index) {
-                                                    FavoriteModel favorite =
-                                                        _searchList[index];
-                                                    return favorite
-                                                            .items!.isEmpty
+                                                  physics: const NeverScrollableScrollPhysics(),
+                                                  itemBuilder: (context, index) {
+                                                    FavoriteModel favorite = _searchList[index];
+                                                    return favorite.items!.isEmpty
                                                         ? Container()
                                                         : Column(
-                                                            crossAxisAlignment:
-                                                                CrossAxisAlignment
-                                                                    .start,
+                                                            crossAxisAlignment: CrossAxisAlignment.start,
                                                             children: [
                                                               SizedBox(
                                                                 height: 33,
                                                                 child: Row(
                                                                   children: [
                                                                     Expanded(
-                                                                      child:
-                                                                          Text(
+                                                                      child: Text(
                                                                         favoriteTitle(
                                                                           word,
-                                                                          favorite
-                                                                              .type!,
+                                                                          favorite.type!,
                                                                         ),
-                                                                        style: textTheme
-                                                                            .titleSmall,
+                                                                        style: textTheme.titleSmall,
                                                                       ),
                                                                     ),
                                                                     showDeleting
                                                                         ? Container(
-                                                                            clipBehavior:
-                                                                                Clip.antiAlias,
-                                                                            width:
-                                                                                33,
-                                                                            height:
-                                                                                33,
-                                                                            decoration:
-                                                                                BoxDecoration(
+                                                                            clipBehavior: Clip.antiAlias,
+                                                                            width: 33,
+                                                                            height: 33,
+                                                                            decoration: BoxDecoration(
                                                                               borderRadius: BorderRadius.circular(50),
                                                                               color: Colors.white,
                                                                             ),
-                                                                            child:
-                                                                                Transform.scale(
+                                                                            child: Transform.scale(
                                                                               scale: 1.5,
                                                                               child: Checkbox(
                                                                                 value: _sectionSelectedList[index],
@@ -417,51 +378,26 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                                 height: 20,
                                                               ),
                                                               GridView.builder(
-                                                                shrinkWrap:
-                                                                    true,
-                                                                itemCount:
-                                                                    favorite
-                                                                        .items!
-                                                                        .length,
-                                                                physics:
-                                                                    const NeverScrollableScrollPhysics(),
-                                                                gridDelegate:
-                                                                    const SliverGridDelegateWithFixedCrossAxisCount(
-                                                                  crossAxisCount:
-                                                                      2,
-                                                                  mainAxisSpacing:
-                                                                      16,
-                                                                  crossAxisSpacing:
-                                                                      16,
-                                                                  childAspectRatio:
-                                                                      .85,
+                                                                shrinkWrap: true,
+                                                                itemCount: favorite.items!.length,
+                                                                physics: const NeverScrollableScrollPhysics(),
+                                                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                                                  crossAxisCount: 2,
+                                                                  mainAxisSpacing: 16,
+                                                                  crossAxisSpacing: 16,
+                                                                  childAspectRatio: .85,
                                                                 ),
-                                                                itemBuilder:
-                                                                    (context,
-                                                                        itemIndex) {
-                                                                  VideoModel
-                                                                      video =
-                                                                      favorite.items![
-                                                                          itemIndex];
+                                                                itemBuilder: (context, itemIndex) {
+                                                                  VideoModel video = favorite.items![itemIndex];
                                                                   return FavoriteGallery(
-                                                                    imageUrl: video
-                                                                        .thumbnail!,
-                                                                    videoUrl: video
-                                                                        .videoUrl!,
-                                                                    duration: video
-                                                                        .duration,
-                                                                    createdDate: video
-                                                                        .dateTimeZoneModel!
-                                                                        .dateTime!,
-                                                                    showCheckbox:
-                                                                        showDeleting,
-                                                                    isChecked: _selectedVideos
-                                                                        .contains(
-                                                                            video),
-                                                                    onChange:
-                                                                        (isChecked) {
-                                                                      setState(
-                                                                          () {
+                                                                    imageUrl: video.thumbnail!,
+                                                                    videoUrl: video.videoUrl!,
+                                                                    duration: video.duration,
+                                                                    createdDate: video.dateTimeZoneModel!.dateTime!,
+                                                                    showCheckbox: showDeleting,
+                                                                    isChecked: _selectedVideos.contains(video),
+                                                                    onChange: (isChecked) {
+                                                                      setState(() {
                                                                         _singleToggleChecked(
                                                                           isChecked,
                                                                           video,

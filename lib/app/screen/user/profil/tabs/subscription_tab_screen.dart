@@ -47,9 +47,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
             padding: const EdgeInsets.all(12),
             width: double.maxFinite,
             decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: ColorsPallete.green60, width: 2),
-                borderRadius: BorderRadius.circular(16)),
+                color: Colors.white, border: Border.all(color: ColorsPallete.green60, width: 2), borderRadius: BorderRadius.circular(16)),
             child: Column(
               children: [
                 Text(
@@ -154,8 +152,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                       child: Text(
                                         "${plan.title} :",
                                         overflow: TextOverflow.clip,
-                                        style: theme.displayMedium!
-                                            .copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                        style: theme.displayMedium!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                                       ),
                                     ),
                                   ],
@@ -169,8 +166,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                     return Text(
                                       plan.descriptions[index],
                                       textAlign: TextAlign.end,
-                                      style:
-                                          theme.labelSmall!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                      style: theme.labelSmall!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                                     );
                                   }),
                                 ),

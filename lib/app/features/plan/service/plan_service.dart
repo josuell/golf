@@ -20,10 +20,8 @@ class PlanService {
 
   Future<List<TrainingTimePlanModel>> getTimePlanDuration() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(PlanEndpoint.planDuration))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await _api.dio().then((value) => value.get(PlanEndpoint.planDuration)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       Map<String, dynamic> data = Map<String, dynamic>.from(response.data);
       List<TrainingTimePlanModel> durations = data.entries
           .map(
@@ -43,10 +41,8 @@ class PlanService {
 
   Future<TrainingDataTypeModel> getSectorThemePlan() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(PlanEndpoint.sectornThemePlan))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await _api.dio().then((value) => value.get(PlanEndpoint.sectornThemePlan)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return TrainingDataTypeModel.fromJson(response.data);
     } catch (e) {
       throw Exception();
@@ -55,14 +51,10 @@ class PlanService {
 
   Future<List<MenuImportListModel>> getMenuImportList() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(PlanEndpoint.listImportVideo))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await _api.dio().then((value) => value.get(PlanEndpoint.listImportVideo)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       if (response.statusCode == 200) {
-        var jsonData = (response.data["hydra:member"] as List<dynamic>)
-            .map((value) => MenuImportListModel.fromJson(value))
-            .toList();
+        var jsonData = (response.data["hydra:member"] as List<dynamic>).map((value) => MenuImportListModel.fromJson(value)).toList();
         return jsonData;
       } else {
         return [];
@@ -87,10 +79,7 @@ class PlanService {
               },
             ),
           );
-      final groupedData = (response.data as List)
-          .map((json) => PlanDayModel.fromJson(json))
-          .toList()
-          .groupBy((plan) => plan.trainingDate);
+      final groupedData = (response.data as List).map((json) => PlanDayModel.fromJson(json)).toList().groupBy((plan) => plan.trainingDate);
 
       final result = groupedData.keys.map((key) {
         final date = DateTime.parse(key!);

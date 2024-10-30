@@ -54,12 +54,14 @@ class DialogUtils {
     final Color? tertiaryButtonColor = ColorsPallete.blue80,
     final DialogType? dialogType = DialogType.success,
     final Widget? customIcon,
+    final bool? barrierDismissible = false,
   }) {
     bool ignoring = false;
     showGeneralDialog(
       context: context,
       transitionDuration: const Duration(milliseconds: 700),
-      barrierDismissible: false,
+      barrierDismissible: barrierDismissible!,
+      barrierLabel: "Bonjour",
       transitionBuilder: (ctx, animation, secondaryAnimation, child) {
         return ScaleTransition(
           scale: Tween<double>(begin: 0.0, end: 1.0).animate(
@@ -72,9 +74,7 @@ class DialogUtils {
             icon: SizedBox(
               height: 120,
               width: 120,
-              child: (dialogType! == DialogType.custom && customIcon != null)
-                  ? customIcon
-                  : Image.asset(dialogIconPath(dialogType)),
+              child: (dialogType! == DialogType.custom && customIcon != null) ? customIcon : Image.asset(dialogIconPath(dialogType)),
             ),
             insetPadding: const EdgeInsets.symmetric(horizontal: 16),
             content: SizedBox(

@@ -77,9 +77,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.practice,
-                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.practice
-                          ? widget.planCreatedModel
-                          : null,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.practice ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -89,9 +87,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.parcours,
-                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.parcours
-                          ? widget.planCreatedModel
-                          : null,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.parcours ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -101,9 +97,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.physics,
-                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.physics
-                          ? widget.planCreatedModel
-                          : null,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.physics ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -113,8 +107,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.other,
-                      planCreatedModel:
-                          widget.planCreatedModel.navigation == PlanTrainingType.other ? widget.planCreatedModel : null,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.other ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;

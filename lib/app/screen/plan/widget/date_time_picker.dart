@@ -44,9 +44,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
     TimeOfDay? picked = await showTimePicker(
       context: context,
       initialEntryMode: TimePickerEntryMode.inputOnly,
-      initialTime: selectedDateTime != null
-          ? TimeOfDay(hour: selectedDateTime!.hour, minute: selectedDateTime!.minute)
-          : TimeOfDay.now(),
+      initialTime: selectedDateTime != null ? TimeOfDay(hour: selectedDateTime!.hour, minute: selectedDateTime!.minute) : TimeOfDay.now(),
     );
 
     if (picked != null) {

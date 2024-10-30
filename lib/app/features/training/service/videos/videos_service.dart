@@ -63,9 +63,7 @@ class VideosService {
   Future<List<CustomCategoryModel>> getCustomCategories(int videoCateId) async {
     try {
       Response response = await _api.dio().then((value) => value.get(VideosEndpoint.customCategory(videoCateId)));
-      return (response.data["trainingVideoCategories"] as List)
-          .map((json) => CustomCategoryModel.fromJson(json))
-          .toList();
+      return (response.data["trainingVideoCategories"] as List).map((json) => CustomCategoryModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception();
     }

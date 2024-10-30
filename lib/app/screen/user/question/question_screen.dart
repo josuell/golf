@@ -167,9 +167,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
         questionIndex++;
       }
     } else if (questionIndex == 4) {
-      if (userProvider.technicResponse.isNotEmpty &&
-          userProvider.tacticResponse.isNotEmpty &&
-          userProvider.mentalResponse.isNotEmpty) {
+      if (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty) {
         questionIndex++;
       }
     } else {
@@ -191,9 +189,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
         return ColorsPallete.gray60;
       }
     } else if (questionIndex == 4) {
-      if (userProvider.technicResponse.isNotEmpty &&
-          userProvider.tacticResponse.isNotEmpty &&
-          userProvider.mentalResponse.isNotEmpty) {
+      if (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
         return ColorsPallete.gray60;
@@ -204,9 +200,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   }
 
   bool activeSendResponseButton(QuestionProvider userProvider) {
-    return (userProvider.technicResponse.isNotEmpty &&
-        userProvider.tacticResponse.isNotEmpty &&
-        userProvider.mentalResponse.isNotEmpty);
+    return (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty);
   }
 
   Widget currentQuestion(QuestionProvider userProvider, QuestionModel questionModel) {

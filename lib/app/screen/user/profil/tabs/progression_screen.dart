@@ -16,14 +16,14 @@ import 'package:provider/provider.dart';
 
 import '../../../../widgets/dialog/message_dialog.dart';
 
-class ProgressionTab extends StatefulWidget {
-  const ProgressionTab({super.key});
+class ProgressionScreen extends StatefulWidget {
+  const ProgressionScreen({super.key});
 
   @override
-  State<ProgressionTab> createState() => _ProgressionTabState();
+  State<ProgressionScreen> createState() => _ProgressionScreenState();
 }
 
-class _ProgressionTabState extends State<ProgressionTab> {
+class _ProgressionScreenState extends State<ProgressionScreen> {
   @override
   void initState() {
     super.initState();
@@ -66,42 +66,38 @@ class _ProgressionTabState extends State<ProgressionTab> {
                 margin: const EdgeInsets.only(top: 70),
                 child: Padding(
                   padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisAlignment: MainAxisAlignment.start,
+                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+                    defaultContainer(child: const ScoreContainer()),
+                    defaultContainer(child: const ScoringGoal()),
+                    currentLevelSection(theme, word),
+                    monthlyProgress(theme, word),
+                    defaultContainer(
+                        child: Column(
                       children: [
-                        defaultContainer(child: const ScoreContainer()),
-                        defaultContainer(child: const ScoringGoal()),
-                        currentLevelSection(theme, word),
-                        monthlyProgress(theme, word),
-                        defaultContainer(
-                            child: Column(
-                          children: [
-                            Text(
-                              word.momentSwing,
-                              style: theme.titleSmall,
-                            ),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                            SingleChildScrollView(
-                              scrollDirection: Axis.horizontal,
-                              child: Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceAround,
-                                children: [
-                                  const VideoThumbnail(),
-                                  const SizedBox(
-                                    width: 20,
-                                  ),
-                                  ImportVideoButton(onImportVideo: () {})
-                                ],
+                        Text(
+                          word.momentSwing,
+                          style: theme.titleSmall,
+                        ),
+                        const SizedBox(
+                          height: 20,
+                        ),
+                        SingleChildScrollView(
+                          scrollDirection: Axis.horizontal,
+                          child: Row(
+                            mainAxisAlignment: MainAxisAlignment.spaceAround,
+                            children: [
+                              const VideoThumbnail(),
+                              const SizedBox(
+                                width: 20,
                               ),
-                            )
-                          ],
-                        )),
-                        Container(
-                            margin: const EdgeInsets.symmetric(vertical: 25), child: const ShareWithFriendsButton())
-                      ]),
+                              ImportVideoButton(onImportVideo: () {})
+                            ],
+                          ),
+                        )
+                      ],
+                    )),
+                    Container(margin: const EdgeInsets.symmetric(vertical: 25), child: const ShareWithFriendsButton())
+                  ]),
                 ),
               ),
             ),

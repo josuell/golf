@@ -110,10 +110,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer6<CoachProvider, ProgramProvider, SpeedTrainingProvider, MorphotypesProvider, VideosProvider,
-            TrainingFaultProvider>(
-        builder: (context, coachProvider, programProvider, speedTrainingProvider, morphotypesProvider, videosProvider,
-            trainingFaultProvider, _) {
+    return Consumer6<CoachProvider, ProgramProvider, SpeedTrainingProvider, MorphotypesProvider, VideosProvider, TrainingFaultProvider>(
+        builder: (context, coachProvider, programProvider, speedTrainingProvider, morphotypesProvider, videosProvider, trainingFaultProvider, _) {
       if (Provider.of<HelperProvider>(context, listen: false).isRedirected) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           pushWithNavBar(
@@ -238,8 +236,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                           ),
                         ),
                         Visibility(
-                          visible: trainingFaultProvider.trainingFaultParams.sections.isNotEmpty ||
-                              trainingFaultProvider.isLoading,
+                          visible: trainingFaultProvider.trainingFaultParams.sections.isNotEmpty || trainingFaultProvider.isLoading,
                           child: TrainingLayout(
                             layoutIndex: ConstantValue.faultsTrainingLayoutIndex,
                             heigthCard: MediaQuery.of(context).size.height / 3.5,
@@ -721,9 +718,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(QuestionProvider userProvider, AppLocalizations word) {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (userProvider.questionModel != null &&
-          !isQuestionOnScreen &&
-          !userProvider.questionModel!.isAnsweredQuestion!) {
+      if (userProvider.questionModel != null && !isQuestionOnScreen && !userProvider.questionModel!.isAnsweredQuestion!) {
         isQuestionOnScreen = true;
 
         showDialog(

@@ -94,17 +94,13 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                             const height = 214;
                             const double spacing = 16;
                             final aspecRatio = ((width - spacing) / 2) / height;
-                            if (!provider.isLoading &&
-                                (widget.speedTraining.subThemes == null || widget.speedTraining.subThemes!.isEmpty)) {
+                            if (!provider.isLoading && (widget.speedTraining.subThemes == null || widget.speedTraining.subThemes!.isEmpty)) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(
                                 itemCount: widget.speedTraining.subThemes?.length ?? 0,
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: spacing,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspecRatio),
+                                    crossAxisCount: 2, crossAxisSpacing: spacing, mainAxisSpacing: spacing, childAspectRatio: aspecRatio),
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
                                   var subTheme = widget.speedTraining.subThemes![index];

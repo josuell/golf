@@ -68,8 +68,7 @@ class StepListTile extends StatelessWidget {
                     child: Visibility(
                       visible: !isEnabled!,
                       child: Container(
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8), color: ColorsPallete.blue80.withOpacity(.6)),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: ColorsPallete.blue80.withOpacity(.6)),
                         child: Center(
                           child: SvgPicture.asset(AppIconAssets.lockIcon2),
                         ),

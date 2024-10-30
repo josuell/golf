@@ -43,8 +43,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
           opacity: showInfo ? 1 : 0,
           duration: const Duration(milliseconds: 200),
           child: Container(
-            decoration:
-                BoxDecoration(color: ColorsPallete.blue80.withOpacity(.6), borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: ColorsPallete.blue80.withOpacity(.6), borderRadius: BorderRadius.circular(16)),
           ),
         )),
         Positioned.fill(

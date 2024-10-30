@@ -85,8 +85,7 @@ class _MorphotypesTrajectoriesScreenState extends State<MorphotypesTrajectoriesS
                             const height = 162;
                             const double spacing = 16;
                             final aspectRatio = ((width - spacing)) / height;
-                            if (!provider.isLoading &&
-                                (widget.morphotype.trajectories!.isEmpty || widget.morphotype.trajectories == null)) {
+                            if (!provider.isLoading && (widget.morphotype.trajectories!.isEmpty || widget.morphotype.trajectories == null)) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(

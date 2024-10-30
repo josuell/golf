@@ -138,7 +138,7 @@ enum TrainingType {
 }
 
 extension TrainingTypeExtension on TrainingType {
-  String get trainingTypeString {
+  String get trainingTypeKey {
     switch (this) {
       case TrainingType.pro:
         return "PRO";

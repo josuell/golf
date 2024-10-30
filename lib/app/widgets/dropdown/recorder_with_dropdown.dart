@@ -234,13 +234,10 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                       StreamBuilder<PlayerState>(
                                         stream: _audioPlayer.playerStateStream,
                                         builder: (context, playingSnapshot) {
-                                          bool isPlaying =
-                                              playingSnapshot.hasData ? playingSnapshot.data!.playing : false;
+                                          bool isPlaying = playingSnapshot.hasData ? playingSnapshot.data!.playing : false;
                                           return InkWell(
                                             onTap: () async {
-                                              String localPath = item.localPath!.isNotEmpty
-                                                  ? item.localPath!
-                                                  : item.audioUrl!.split("/").last;
+                                              String localPath = item.localPath!.isNotEmpty ? item.localPath! : item.audioUrl!.split("/").last;
                                               var dir = await getTemporaryDirectory();
 
                                               if (!File(
@@ -274,23 +271,21 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                                 _audioIndexPlaying = index;
                                               });
                                             },
-                                            child:
-                                                isLoading && _audioIndexPlaying != null && _audioIndexPlaying == index
-                                                    ? const SizedBox(
-                                                        height: 5,
-                                                        width: 5,
-                                                        child: CircularProgressIndicator(
-                                                          color: Colors.white,
-                                                        ),
-                                                      )
-                                                    : Icon(
-                                                        ((_audioIndexPlaying != null && _audioIndexPlaying == index) &&
-                                                                isPlaying)
-                                                            ? FontAwesomeIcons.circlePause
-                                                            : FontAwesomeIcons.circlePlay,
-                                                        color: Colors.white,
-                                                        size: 28,
-                                                      ),
+                                            child: isLoading && _audioIndexPlaying != null && _audioIndexPlaying == index
+                                                ? const SizedBox(
+                                                    height: 5,
+                                                    width: 5,
+                                                    child: CircularProgressIndicator(
+                                                      color: Colors.white,
+                                                    ),
+                                                  )
+                                                : Icon(
+                                                    ((_audioIndexPlaying != null && _audioIndexPlaying == index) && isPlaying)
+                                                        ? FontAwesomeIcons.circlePause
+                                                        : FontAwesomeIcons.circlePlay,
+                                                    color: Colors.white,
+                                                    size: 28,
+                                                  ),
                                           );
                                         },
                                       ),
@@ -301,8 +296,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                         initialData: const Duration(seconds: 10),
                                         stream: _audioPlayer.positionStream,
                                         builder: (context, snapshotProgress) {
-                                          final progress =
-                                              snapshotProgress.hasData ? snapshotProgress.data! : Duration.zero;
+                                          final progress = snapshotProgress.hasData ? snapshotProgress.data! : Duration.zero;
                                           if (progress == _audioPlayer.duration) {
                                             _audioPlayer.stop();
                                             _audioIndexPlaying = null;
@@ -411,8 +405,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                       _removeDropdown();
                     }
                     PermissionStatus audioPermission = await Permission.microphone.request();
-                    String filePath =
-                        await getTemporaryDirectory().then((value) => '${value.path}/${_generateRandomId()}.wav');
+                    String filePath = await getTemporaryDirectory().then((value) => '${value.path}/${_generateRandomId()}.wav');
                     if (audioPermission != PermissionStatus.granted) {
                       DialogUtils.showMessageDialog(
                         context,

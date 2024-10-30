@@ -103,10 +103,8 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                       ),
                       Expanded(
                         child: CustomButton(
-                          borderColor:
-                              planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
-                          backgroundColor:
-                              planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
+                          borderColor: planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
+                          backgroundColor: planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
                           radius: 50,
                           text: Text(
                             word.deleteTraining.toUpperCase(),
@@ -177,8 +175,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                     ),
                                     TrainingPlanBloc(
                                       showDeleteing: showDeleting,
-                                      title:
-                                          "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
+                                      title: "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
                                       content: PlanBloc(
                                         showOnDeleting: showDeleting,
                                         details: plan,

@@ -26,14 +26,14 @@ import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class ProfilTab extends StatefulWidget {
-  const ProfilTab({super.key});
+class ProfilScreen extends StatefulWidget {
+  const ProfilScreen({super.key});
 
   @override
-  State<ProfilTab> createState() => _ProfilTabState();
+  State<ProfilScreen> createState() => _ProfilScreenState();
 }
 
-class _ProfilTabState extends State<ProfilTab> {
+class _ProfilScreenState extends State<ProfilScreen> {
   bool isLoading = true;
   File? pickedImage;
   bool onEditError = false;
@@ -161,6 +161,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                     context,
                                     text: word.choosePhoto,
                                     dialogType: DialogType.custom,
+                                    barrierDismissible: true,
                                     customIcon: const Icon(
                                       FontAwesomeIcons.camera,
                                       size: 100,
@@ -170,11 +171,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                     primaryButtonColor: ColorsPallete.blue80,
                                     secondaryButtonText: word.fromCamera,
                                     secondaryButtonColor: ColorsPallete.blue80,
-                                    primaryButtonAction: (ctx) => editImage(
-                                        source: ImageSource.gallery,
-                                        profilProvider: profilProvider,
-                                        word: word,
-                                        context: context),
+                                    primaryButtonAction: (ctx) =>
+                                        editImage(source: ImageSource.gallery, profilProvider: profilProvider, word: word, context: context),
                                     secondaryButtonAction: (ctx) => editImage(
                                       source: ImageSource.camera,
                                       profilProvider: profilProvider,
@@ -186,8 +184,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                 child: Container(
                                   width: 50,
                                   height: 50,
-                                  decoration: BoxDecoration(
-                                      color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(30)),
+                                  decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(30)),
                                   child: const Center(
                                     child: Icon(
                                       FontAwesomeIcons.pen,
@@ -212,8 +209,7 @@ class _ProfilTabState extends State<ProfilTab> {
                               Column(
                                 children: [
                                   Text(
-                                    (double.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0)
-                                        .toString(),
+                                    (double.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0).toString(),
                                     style: textTheme.titleSmall,
                                   ),
                                   Text(
@@ -440,10 +436,7 @@ class _ProfilTabState extends State<ProfilTab> {
   }
 
   editImage(
-      {required ImageSource source,
-      required ProfilProvider profilProvider,
-      required AppLocalizations word,
-      required BuildContext context}) async {
+      {required ImageSource source, required ProfilProvider profilProvider, required AppLocalizations word, required BuildContext context}) async {
     final XFile? image = await _picker.pickImage(source: source);
     if (image != null) {
       final file = File(image.path);
@@ -464,8 +457,7 @@ class _ProfilTabState extends State<ProfilTab> {
         var croppedImage = await imageCropper.cropImage(
           sourcePath: image.path,
           cropStyle: CropStyle.rectangle,
-          aspectRatio: CropAspectRatio(
-              ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
+          aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
         );
 
         if (croppedImage != null) {

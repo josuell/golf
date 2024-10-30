@@ -192,12 +192,8 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                 ),
                                 Expanded(
                                   child: CustomButton(
-                                    borderColor: planProvider.planDayWeekList.isEmpty
-                                        ? ColorsPallete.gray40
-                                        : ColorsPallete.red70,
-                                    backgroundColor: planProvider.planDayWeekList.isEmpty
-                                        ? ColorsPallete.gray40
-                                        : ColorsPallete.red70,
+                                    borderColor: planProvider.planDayWeekList.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
+                                    backgroundColor: planProvider.planDayWeekList.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
                                     radius: 50,
                                     text: Text(
                                       word.deleteTraining.toUpperCase(),
@@ -364,9 +360,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
       primaryButtonAction: (ctx) async {
-        Provider.of<PlanProvider>(context, listen: false)
-            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false)
-            .then((onValue) {
+        Provider.of<PlanProvider>(context, listen: false).deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: false).then((onValue) {
           setState(() {
             showDeleting = false;
           });
@@ -377,9 +371,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
         }
       },
       tertiaryButtonAction: (ctx) async {
-        Provider.of<PlanProvider>(context, listen: false)
-            .deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true)
-            .then((onValue) {
+        Provider.of<PlanProvider>(context, listen: false).deletePlansByWeekDay(weekPlan: weekPlan, isWeekly: true).then((onValue) {
           setState(() {
             showDeleting = false;
           });

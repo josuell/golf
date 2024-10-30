@@ -431,11 +431,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           },
           onSelectVideo: (videoList) async {
             _position!.details!.videos = videoList;
-            Map<String, dynamic> data = {
-              "technicId1": 1,
-              "sectionId1": 1,
-              "videos1[]": videoList.map((value) => value.videoUuid).toList()
-            };
+            Map<String, dynamic> data = {"technicId1": 1, "sectionId1": 1, "videos1[]": videoList.map((value) => value.videoUuid).toList()};
             await sendData(data, progression);
           },
         ),
@@ -532,11 +528,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             );
           },
           onSelectVideo: (videoList) async {
-            Map<String, dynamic> data = {
-              "technicId2": 1,
-              "sectionId2": 2,
-              "videos2[]": videoList.map((value) => value.videoUuid).toList()
-            };
+            Map<String, dynamic> data = {"technicId2": 1, "sectionId2": 2, "videos2[]": videoList.map((value) => value.videoUuid).toList()};
             await sendData(data, progression);
           },
         ),
@@ -634,11 +626,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             );
           },
           onSelectVideo: (videoList) async {
-            Map<String, dynamic> data = {
-              "technicId3": 1,
-              "sectionId3": 3,
-              "videos3[]": videoList.map((value) => value.videoUuid).toList()
-            };
+            Map<String, dynamic> data = {"technicId3": 1, "sectionId3": 3, "videos3[]": videoList.map((value) => value.videoUuid).toList()};
             await sendData(data, progression);
           },
         ),

@@ -117,8 +117,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                   ),
                                   Container(
                                     padding: const EdgeInsets.all(16),
-                                    decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(16), color: ColorsPallete.blue),
+                                    decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.blue),
                                     child: Column(
                                       children: [
                                         Row(

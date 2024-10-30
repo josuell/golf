@@ -77,8 +77,7 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                         child: CustomLinearProgress(
                           lineHeight: 18,
                           value: widget.progressValue[index] ?? 0,
-                          textColor:
-                              widget.progressValue[index] == null ? ColorsPallete.gray20 : ColorsPallete.orange60,
+                          textColor: widget.progressValue[index] == null ? ColorsPallete.gray20 : ColorsPallete.orange60,
                           text: widget.progressValue[index] != null
                               ? word.percentOfGoals(
                                   widget.progressValue[index]!,

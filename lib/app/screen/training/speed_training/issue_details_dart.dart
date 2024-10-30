@@ -200,9 +200,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                         physics: const NeverScrollableScrollPhysics(),
                                         itemCount: widget.issue.details?.solutions.length,
                                         itemBuilder: (context, index) {
-                                          if ((widget.issue.details == null ||
-                                                  widget.issue.details!.solutions.isEmpty) &&
-                                              !provider.isLoading) {
+                                          if ((widget.issue.details == null || widget.issue.details!.solutions.isEmpty) && !provider.isLoading) {
                                             return const NoDataBloc();
                                           }
                                           IssueSolution solution = widget.issue.details!.solutions[index];

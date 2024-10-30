@@ -45,11 +45,7 @@ class NotificationTemplate {
   }
 
   Future showSimpleNotification(
-      {required int id,
-      required String? title,
-      required body,
-      var payload,
-      required FlutterLocalNotificationsPlugin flutterNotification}) async {
+      {required int id, required String? title, required body, var payload, required FlutterLocalNotificationsPlugin flutterNotification}) async {
     AndroidNotificationDetails androidNotificationDetails = const AndroidNotificationDetails(
       'hello', 'inside_golf_channel',
       playSound: true,
@@ -58,8 +54,7 @@ class NotificationTemplate {
       priority: Priority.high,
     );
 
-    DarwinNotificationDetails iOSNotificationDetails =
-        const DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true);
+    DarwinNotificationDetails iOSNotificationDetails = const DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true);
 
     NotificationDetails notification = NotificationDetails(
       android: androidNotificationDetails,
@@ -76,12 +71,7 @@ class NotificationTemplate {
   }
 
   void showImageNotification(
-      {required int id,
-      required String? title,
-      required body,
-      String? url,
-      var payload,
-      required FlutterLocalNotificationsPlugin fln}) {
+      {required int id, required String? title, required body, String? url, var payload, required FlutterLocalNotificationsPlugin fln}) {
     getImageBytes(url!).then((bodyBytes) async {
       AndroidBitmap<Object> androidBitmap = ByteArrayAndroidBitmap.fromBase64String(base64.encode(bodyBytes));
       AndroidNotificationDetails androidNotificationDetails = AndroidNotificationDetails(
@@ -93,8 +83,7 @@ class NotificationTemplate {
         priority: Priority.high,
       );
 
-      DarwinNotificationDetails iOSNotificationDetails =
-          const DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true);
+      DarwinNotificationDetails iOSNotificationDetails = const DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true);
 
       NotificationDetails notif = NotificationDetails(
         android: androidNotificationDetails,

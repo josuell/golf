@@ -42,8 +42,7 @@ class CoachProvider with ChangeNotifier {
     coachSearch = coachList
         .where(
           (element) =>
-              element.firstname!.toLowerCase().contains(value.toLowerCase()) ||
-              element.lastname!.toLowerCase().contains(value.toLowerCase()),
+              element.firstname!.toLowerCase().contains(value.toLowerCase()) || element.lastname!.toLowerCase().contains(value.toLowerCase()),
         )
         .toList();
     notifyListeners();

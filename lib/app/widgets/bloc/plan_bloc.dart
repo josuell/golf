@@ -155,8 +155,7 @@ class PlanBloc extends StatelessWidget {
                       ),
                     ),
                     Visibility(
-                      visible:
-                          differenceDay == 0 && (details.successfulStatus! == TrainingSuccessfulStatus.uncompleted),
+                      visible: differenceDay == 0 && (details.successfulStatus! == TrainingSuccessfulStatus.uncompleted),
                       child: SizedBox(
                         width: 132,
                         child: CustomButton(

@@ -90,8 +90,7 @@ class _IssueScreenState extends State<IssueScreen> {
                             const height = 214;
                             const double spacing = 16;
                             final aspecRatio = ((width - spacing) / 2) / height;
-                            if (!provider.isLoading &&
-                                (widget.subThemeModel.issues == null || widget.subThemeModel.issues!.isEmpty)) {
+                            if (!provider.isLoading && (widget.subThemeModel.issues == null || widget.subThemeModel.issues!.isEmpty)) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(

@@ -22,10 +22,8 @@ class ProfilService {
 
   Future<ProfilModel> getProfil() async {
     try {
-      Response response = await api
-          .dio()
-          .then((method) => method.get(ProfilEndPoint.profil))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await api.dio().then((method) => method.get(ProfilEndPoint.profil)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return ProfilModel.fromJson(response.data);
     } on DioException catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");

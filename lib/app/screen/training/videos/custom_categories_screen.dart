@@ -74,8 +74,7 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
               child: Column(
                 children: [
                   CustomAppBar(
-                    title:
-                        "${word.video} ${widget.appBarTitle[0].toUpperCase() + widget.appBarTitle.substring(1).toLowerCase()}",
+                    title: "${word.video} ${widget.appBarTitle[0].toUpperCase() + widget.appBarTitle.substring(1).toLowerCase()}",
                   ),
                   const SizedBox(
                     height: 16,

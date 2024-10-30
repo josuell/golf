@@ -21,8 +21,7 @@ class CustomSectionModel {
       uuid: json['uuid'] ?? '',
       title: json['title'] ?? '',
       description: json['description'] ?? '',
-      videoCategories:
-          (json['trainingVideoCategories'] as List).map((json) => CustomCategoryModel.fromJson(json)).toList(),
+      videoCategories: (json['trainingVideoCategories'] as List).map((json) => CustomCategoryModel.fromJson(json)).toList(),
     );
   }
 }

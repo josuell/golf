@@ -180,8 +180,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               visible: programProvider.subProgramDetails!.video!.videoUrl!.isEmpty,
                               child: CustomAppBar(
                                 isWhite: false,
-                                title: widget.subProgramTitle[0].toUpperCase() +
-                                    widget.subProgramTitle.substring(1).toLowerCase(),
+                                title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
                               ),
                             ),
                             Visibility(
@@ -201,8 +200,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                       width: MediaQuery.of(context).size.width,
                                       child: CustomAppBar(
                                         isWhite: true,
-                                        title: widget.subProgramTitle[0].toUpperCase() +
-                                            widget.subProgramTitle.substring(1).toLowerCase(),
+                                        title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
                                       ),
                                     ),
                                   ),
@@ -223,8 +221,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                         child: Text(
                                           "${word.welcome2} ${widget.subProgramTitle}",
                                           overflow: TextOverflow.clip,
-                                          style: textTheme.titleSmall!
-                                              .copyWith(fontSize: 24, overflow: TextOverflow.clip, height: 1.3),
+                                          style: textTheme.titleSmall!.copyWith(fontSize: 24, overflow: TextOverflow.clip, height: 1.3),
                                         ),
                                       ),
                                       const SizedBox(
@@ -251,8 +248,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                             onPressed: () {
                                               String title = widget.subProgramTitle;
                                               int id = widget.subProgramID;
-                                              String url =
-                                                  "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
+                                              String url = "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
                                               Uri uri = Uri.parse(url);
                                               Share.shareUri(uri);
                                             },
@@ -330,8 +326,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   ),
                                   Container(
                                     width: MediaQuery.of(context).size.width,
-                                    decoration: BoxDecoration(
-                                        color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
+                                    decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
                                     padding: const EdgeInsets.all(20),
                                     child: Column(
                                       crossAxisAlignment: CrossAxisAlignment.start,

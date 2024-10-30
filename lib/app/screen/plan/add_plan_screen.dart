@@ -185,8 +185,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                                               PlanTabNav(
                                                 onInitialized: (controller) {
                                                   if (planProvider.selectedPlan != null) {
-                                                    controller.animateTo(
-                                                        (planProvider.selectedPlan!.navigation.trainingIndex) - 1);
+                                                    controller.animateTo((planProvider.selectedPlan!.navigation.trainingIndex) - 1);
                                                   }
                                                 },
                                                 tabBarViewContent: [

@@ -210,9 +210,8 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                               dates.length,
                               (dateIndex) {
                                 final date = dates[dateIndex];
-                                final bool isSelected = (selectedDate.day == date.day &&
-                                    selectedDate.month == date.month &&
-                                    selectedDate.year == date.year);
+                                final bool isSelected =
+                                    (selectedDate.day == date.day && selectedDate.month == date.month && selectedDate.year == date.year);
                                 final String day = days[date.weekday - 1].substring(0, 3);
                                 if (isSelected) {
                                   return Container(
@@ -260,8 +259,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                         setState(() {
                                           selectedDate = date;
                                           months = months[selectedDate.month - 1];
-                                          print(
-                                              "selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
+                                          print("selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
                                         });
                                         final (startWeek, endWeek) = weekCorners();
                                         widget.onSelectedDate(selectedDate, startWeek, endWeek);

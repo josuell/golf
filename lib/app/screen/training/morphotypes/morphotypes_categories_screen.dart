@@ -87,10 +87,7 @@ class _MorphotypesCategoriesScreenState extends State<MorphotypesCategoriesScree
                         return GridView.builder(
                             itemCount: provider.categories.length,
                             gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2,
-                                mainAxisSpacing: spacing,
-                                crossAxisSpacing: spacing,
-                                childAspectRatio: aspectRatio),
+                                crossAxisCount: 2, mainAxisSpacing: spacing, crossAxisSpacing: spacing, childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
                               var category = provider.categories[index];
                               return InsertWidget(

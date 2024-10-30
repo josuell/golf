@@ -15,12 +15,10 @@ class CircleTextTag extends StatelessWidget {
         child: Container(
           width: 42,
           height: 42,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(42), color: isSelected ? ColorsPallete.blue30 : ColorsPallete.gray),
+          decoration: BoxDecoration(borderRadius: BorderRadius.circular(42), color: isSelected ? ColorsPallete.blue30 : ColorsPallete.gray),
           child: Center(
-            child: Text(text,
-                style: theme.labelLarge!
-                    .copyWith(color: isSelected ? Colors.white : ColorsPallete.gray60, fontWeight: FontWeight.bold)),
+            child:
+                Text(text, style: theme.labelLarge!.copyWith(color: isSelected ? Colors.white : ColorsPallete.gray60, fontWeight: FontWeight.bold)),
           ),
         ));
   }

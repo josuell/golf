@@ -13,8 +13,7 @@ class FavoriteModel {
   factory FavoriteModel.fromJson(Map<String, dynamic> json) {
     return FavoriteModel(
       type: _trainingType(json["type"]),
-      items:
-          (json["items"] as List).map((e) => VideoModel.fromJson(e)).toList(),
+      items: (json["items"] as List).map((e) => VideoModel.fromJson(e)).toList(),
     );
   }
 

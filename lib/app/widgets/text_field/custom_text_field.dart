@@ -204,8 +204,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                         Icon(
                           TextFieldUtils.inputFormIcon(inputFormType),
                           size: 12.8,
-                          color: TextFieldUtils.inputFormColor(
-                              widget.activateErrorBorder! ? InputFormType.error : inputFormType),
+                          color: TextFieldUtils.inputFormColor(widget.activateErrorBorder! ? InputFormType.error : inputFormType),
                         ),
                         const SizedBox(
                           width: 8,
@@ -214,8 +213,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                           child: Text(
                             errorMessage,
                             style: textTheme.displaySmall!.copyWith(
-                              color: TextFieldUtils.inputFormColor(
-                                  widget.activateErrorBorder! ? InputFormType.error : inputFormType),
+                              color: TextFieldUtils.inputFormColor(widget.activateErrorBorder! ? InputFormType.error : inputFormType),
                             ),
                           ),
                         ),

@@ -225,9 +225,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           isExpanded: false,
                                           textAlign: TextAlign.end,
                                           alignment: MainAxisAlignment.end,
-                                          text: widget.trajectory.details!.video!.isFavorite!
-                                              ? word.removeFromFavorites
-                                              : word.addToFavorites,
+                                          text: widget.trajectory.details!.video!.isFavorite! ? word.removeFromFavorites : word.addToFavorites,
                                           fontWeight: FontWeight.normal,
                                           textStyle: textTheme.displaySmall!,
                                           backgroundColor: Colors.transparent,
@@ -298,8 +296,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                     Padding(
                                       padding: const EdgeInsets.symmetric(horizontal: 2),
                                       child: Column(
-                                        children:
-                                            List.generate(widget.trajectory.details?.metadata?.length ?? 0, (index) {
+                                        children: List.generate(widget.trajectory.details?.metadata?.length ?? 0, (index) {
                                           var metadata = widget.trajectory.details!.metadata![index];
                                           return Container(
                                             margin: const EdgeInsets.only(

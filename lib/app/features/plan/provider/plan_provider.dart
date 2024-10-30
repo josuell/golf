@@ -343,8 +343,7 @@ class PlanProvider with ChangeNotifier {
             .expand((plan) => plan.allPlans)
             .toList();
         for (var i = planIndex; i < tempTrainingTodo.length; i++) {
-          if ((tempTrainingTodo[i].successfulStatus! == TrainingSuccessfulStatus.uncompleted) &&
-              tempTrainingTodo[i] != planToPlay) {
+          if ((tempTrainingTodo[i].successfulStatus! == TrainingSuccessfulStatus.uncompleted) && tempTrainingTodo[i] != planToPlay) {
             trainingToDo.add(tempTrainingTodo[i]);
           }
         }

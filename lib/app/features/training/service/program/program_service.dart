@@ -87,9 +87,7 @@ class ProgramService {
         .dio()
         .then(
           (value) => value.post(
-              isAcquired
-                  ? ProgramEndPoint.acquiredStep(videoUuId: videoUuId)
-                  : ProgramEndPoint.uncompletedStep(videoUuId: videoUuId),
+              isAcquired ? ProgramEndPoint.acquiredStep(videoUuId: videoUuId) : ProgramEndPoint.uncompletedStep(videoUuId: videoUuId),
               data: {"isCompleted": isAcquired}),
         )
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));

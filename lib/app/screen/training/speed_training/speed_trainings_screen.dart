@@ -93,10 +93,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                             return GridView.builder(
                                 itemCount: provider.speedTrainings.length,
                                 gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: spacing,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspecRatio),
+                                    crossAxisCount: 2, crossAxisSpacing: spacing, mainAxisSpacing: spacing, childAspectRatio: aspecRatio),
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
                                   var speedTraining = provider.speedTrainings[index];

@@ -168,7 +168,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 ),
               ),
               PersistentTabConfig(
-                screen: const ProfilScreen(),
+                screen: const ProfilTabsScreen(),
                 item: ItemConfig(
                   icon: NetworkCircleAvatar(
                     imageUrl: profilProvider.profil.imageUrl,
