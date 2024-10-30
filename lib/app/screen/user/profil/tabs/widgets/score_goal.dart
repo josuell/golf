@@ -61,8 +61,8 @@ class _ScoringGoalState extends State<ScoringGoal> {
                 shrinkWrap: true,
                 itemCount: goalList.length,
                 itemBuilder: (context, index) {
-                  return Container(
-                    margin: const EdgeInsets.symmetric(horizontal: 5),
+                  return Padding(
+                    padding: const EdgeInsets.only(right: 10.67),
                     child: CircleTextTag(
                       text: goalList[index],
                       isSelected: selectedIndex == index,

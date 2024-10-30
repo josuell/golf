@@ -12,16 +12,24 @@ class CircleTextTag extends StatelessWidget {
     TextTheme theme = Theme.of(context).textTheme;
     return GestureDetector(
         onTap: onPressed,
-        child: Container(
-          width: 42,
-          height: 42,
-          decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(42), color: isSelected ? ColorsPallete.blue30 : ColorsPallete.gray),
-          child: Center(
-            child: Text(text,
-                style: theme.labelLarge!
-                    .copyWith(color: isSelected ? Colors.white : ColorsPallete.gray60, fontWeight: FontWeight.bold)),
-          ),
-        ));
+        child: CircleAvatar(
+          maxRadius: 19.4,
+          backgroundColor: isSelected ? ColorsPallete.blue30 : ColorsPallete.gray,
+          child: Center(child: Text(text,
+          style: theme.labelLarge!
+                  .copyWith(color: isSelected ? Colors.white : ColorsPallete.gray60, fontWeight: FontWeight.bold),)),
+        )
+        // Container(
+        //   width: MediaQuery.of(context).size.width/10,
+        //   height: MediaQuery.of(context).size.width/10,
+        //   decoration: BoxDecoration(
+        //       borderRadius: BorderRadius.circular(42), color: isSelected ? ColorsPallete.blue30 : ColorsPallete.gray),
+        //   child: Center(
+        //     child: Text(text,
+        //         style: theme.labelLarge!
+        //             .copyWith(color: isSelected ? Colors.white : ColorsPallete.gray60, fontWeight: FontWeight.bold)),
+        //   ),
+        // )
+    );
   }
 }

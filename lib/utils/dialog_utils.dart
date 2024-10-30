@@ -3,7 +3,8 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/utils/common.dart';
+
+import 'common.dart';
 
 class DialogUtils {
   static String dialogIconPath(DialogType dialogType) {

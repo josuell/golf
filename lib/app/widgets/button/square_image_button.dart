@@ -21,7 +21,7 @@ class SquareImageButton extends StatelessWidget {
       onTap: onPressed,
       child: Container(
         height: 83,
-        width: 83,
+        width: MediaQuery.of(context).size.width/4.65,
         decoration: BoxDecoration(
             borderRadius: BorderRadius.circular(16),
             border: Border.all(color: ColorsPallete.gray10, width: 1),
