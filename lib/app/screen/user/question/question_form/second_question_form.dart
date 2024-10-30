@@ -113,8 +113,7 @@ class _SecondQuestionFormState extends State<SecondQuestionForm> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: SelectionTag(
-                  isSelected: userProvider.trainingDayResponse
-                      .contains(widget.trainingDayTime.keys.elementAt(index)),
+                  isSelected: userProvider.trainingDayResponse.contains(widget.trainingDayTime.keys.elementAt(index)),
                   onTap: () {
                     userProvider.setTrainingDayResponse((index + 1).toString());
                   },

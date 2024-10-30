@@ -48,8 +48,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(
-        builder: (context, programProvider, child) {
+    return Consumer<ProgramProvider>(builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -77,8 +76,7 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: widget.program.name[0].toUpperCase() +
-                      widget.program.name.substring(1).toLowerCase(),
+                  title: widget.program.name[0].toUpperCase() + widget.program.name.substring(1).toLowerCase(),
                 ),
                 Expanded(
                   child: Padding(
@@ -89,13 +87,11 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                           controller: searchController,
                           hintText: word.programsHint,
                           onChange: (value) {
-                            programProvider
-                                .searchSubPrograms(searchController.text);
+                            programProvider.searchSubPrograms(searchController.text);
                           },
                           validator: (validator) => null,
                           prefixIcon: Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 5),
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
                             padding: const EdgeInsets.all(5),
                             height: 38,
                             width: 38,
@@ -124,28 +120,21 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
-                            child: (!programProvider.isLoading &&
-                                    programProvider
-                                        .subProgramsFromSearch.isEmpty)
+                            child: (!programProvider.isLoading && programProvider.subProgramsFromSearch.isEmpty)
                                 ? const NoDataBloc()
                                 : ListView.builder(
-                                    itemCount: programProvider
-                                        .subProgramsFromSearch.length,
+                                    itemCount: programProvider.subProgramsFromSearch.length,
                                     itemBuilder: ((context, index) {
-                                      final subProgram = programProvider
-                                              .subProgramsFromSearch.isNotEmpty
-                                          ? programProvider
-                                              .subProgramsFromSearch[index]
+                                      final subProgram = programProvider.subProgramsFromSearch.isNotEmpty
+                                          ? programProvider.subProgramsFromSearch[index]
                                           : programProvider.subPrograms[index];
                                       return GestureDetector(
                                         onTap: () {
                                           pushWithNavBar(
                                             context,
                                             MaterialPageRoute(
-                                              builder: (_) =>
-                                                  ProgramDetailsScreen(
-                                                subProgramTitle:
-                                                    subProgram.name,
+                                              builder: (_) => ProgramDetailsScreen(
+                                                subProgramTitle: subProgram.name,
                                                 subProgramID: subProgram.id,
                                                 subProgramUuid: subProgram.uuid,
                                               ),
@@ -153,12 +142,10 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                                           );
                                         },
                                         child: Container(
-                                          margin: const EdgeInsets.symmetric(
-                                              vertical: 8),
+                                          margin: const EdgeInsets.symmetric(vertical: 8),
                                           height: 162,
                                           child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(16),
+                                            borderRadius: BorderRadius.circular(16),
                                             child: CustomCachedImage(
                                               imageUrl: subProgram.imageUrl,
                                             ),

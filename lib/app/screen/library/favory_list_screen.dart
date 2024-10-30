@@ -31,7 +31,7 @@ class FavoriteListScreen extends StatefulWidget {
 class _FavoriteListScreenState extends State<FavoriteListScreen> {
   bool showDeleting = false;
 
-  List<VideoModel> _selectedVideos = [];
+  final List<VideoModel> _selectedVideos = [];
   List<bool> _sectionSelectedList = [];
   List<FavoriteModel> _favoriteList = [];
   List<FavoriteModel> _searchList = [];
@@ -49,35 +49,47 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
   }
 
   void search(String text) {
-    _searchList = _findVideoByTitle(text);
+    _searchList = _favoriteList.map((element) {
+      FavoriteModel fav = _findVideoByTitle(text, element);
+      return fav;
+    }).toList();
+    print(_searchList);
   }
 
-  List<FavoriteModel> _findVideoByTitle(String text) {
-    List<FavoriteModel> results = [];
+  FavoriteModel _findVideoByTitle(String text, FavoriteModel favorite) {
+    FavoriteModel favoriteModel = FavoriteModel(
+      type: favorite.type,
+      items: [],
+    );
+    favoriteModel.items = favorite.items!
+        .where((element) => element.title!.contains(text))
+        .toList();
 
-    if (text.isEmpty) {
-      results.addAll(_favoriteList);
-    } else {
-      for (var favIndex = 0; favIndex < _favoriteList.length; favIndex++) {
-        List<VideoModel> videos = [];
-        videos = _favoriteList[favIndex]
-            .items!
-            .where(
-              (element) => element.title!.contains(text),
-            )
-            .toList();
-        if (videos.isNotEmpty) {
-          results.add(
-            FavoriteModel(
-              type: _favoriteList[favIndex].type,
-              items: videos,
-            ),
-          );
-        }
-      }
-    }
+    // List<FavoriteModel> results = [];
 
-    return results;
+    // if (text.isEmpty) {
+    //   results.addAll(_favoriteList);
+    // } else {
+    //   for (var favIndex = 0; favIndex < _favoriteList.length; favIndex++) {
+    //     List<VideoModel> videos = [];
+    //     videos = _favoriteList[favIndex]
+    //         .items!
+    //         .where(
+    //           (element) => element.title!.contains(text),
+    //         )
+    //         .toList();
+    //     if (videos.isNotEmpty) {
+    //       results.add(
+    //         FavoriteModel(
+    //           type: _favoriteList[favIndex].type,
+    //           items: videos,
+    //         ),
+    //       );
+    //     }
+    //   }
+    // }
+
+    return favoriteModel;
   }
 
   String favoriteTitle(

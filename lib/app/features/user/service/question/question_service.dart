@@ -25,8 +25,7 @@ class QuestionService {
     try {
       Response response = await api
           .dio()
-          .then((methode) =>
-              methode.post(QuestionEndPoint.postQuestion, data: data))
+          .then((methode) => methode.post(QuestionEndPoint.postQuestion, data: data))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return response.data!["returnVideoUrl"] ?? "";
     } on DioException catch (error, stacktrace) {

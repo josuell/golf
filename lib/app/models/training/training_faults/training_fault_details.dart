@@ -30,9 +30,7 @@ class TrainingFaultDetailsModel {
       description: json['description'] ?? "",
       videoUrl: json['videoUrl'] ?? "",
       thumbnail: json['thumbnail'] ?? "",
-      solutions: (json["solutions"] as List)
-          .map((e) => SolutionModel.fromJson(e))
-          .toList(),
+      solutions: (json["solutions"] as List).map((e) => SolutionModel.fromJson(e)).toList(),
     );
   }
 }

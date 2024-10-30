@@ -19,12 +19,10 @@ class MorphotypesCategoriesScreen extends StatefulWidget {
   const MorphotypesCategoriesScreen({super.key});
 
   @override
-  State<MorphotypesCategoriesScreen> createState() =>
-      _MorphotypesCategoriesScreenState();
+  State<MorphotypesCategoriesScreen> createState() => _MorphotypesCategoriesScreenState();
 }
 
-class _MorphotypesCategoriesScreenState
-    extends State<MorphotypesCategoriesScreen> {
+class _MorphotypesCategoriesScreenState extends State<MorphotypesCategoriesScreen> {
   @override
   void initState() {
     super.initState();
@@ -83,18 +81,16 @@ class _MorphotypesCategoriesScreenState
                         const height = 214;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing) / 2) / height;
-                        if (provider.categories.isEmpty &&
-                            !provider.isLoading) {
+                        if (provider.categories.isEmpty && !provider.isLoading) {
                           return const NoDataBloc();
                         }
                         return GridView.builder(
                             itemCount: provider.categories.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    mainAxisSpacing: spacing,
-                                    crossAxisSpacing: spacing,
-                                    childAspectRatio: aspectRatio),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2,
+                                mainAxisSpacing: spacing,
+                                crossAxisSpacing: spacing,
+                                childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
                               var category = provider.categories[index];
                               return InsertWidget(

@@ -69,39 +69,31 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
       _isLoading = true;
     });
     if (widget.categoryType == CategoryType.free) {
-      await Provider.of<VideosProvider>(context, listen: false)
-          .getFreeCategories();
+      await Provider.of<VideosProvider>(context, listen: false).getFreeCategories();
       Provider.of<VideosProvider>(context, listen: false).setFreeVideoList(
         widget.freeCategoryModel!,
       );
-      globalList =
-          Provider.of<VideosProvider>(context, listen: false).freeVideoList;
-      globalListSearch =
-          Provider.of<VideosProvider>(context, listen: false).freeVideoList;
+      globalList = Provider.of<VideosProvider>(context, listen: false).freeVideoList;
+      globalListSearch = Provider.of<VideosProvider>(context, listen: false).freeVideoList;
       trainingType = TrainingType.free;
     } else if (widget.categoryType == CategoryType.pro) {
       await Provider.of<CoachProvider>(context, listen: false).getCoachVideos(
         widget.coachModel!,
       );
-      globalList =
-          Provider.of<CoachProvider>(context, listen: false).coachVideoList;
-      globalListSearch =
-          Provider.of<CoachProvider>(context, listen: false).coachVideoList;
+      globalList = Provider.of<CoachProvider>(context, listen: false).coachVideoList;
+      globalListSearch = Provider.of<CoachProvider>(context, listen: false).coachVideoList;
       trainingType = TrainingType.pro;
     } else if (widget.categoryType == CategoryType.custom) {
       await Provider.of<VideosProvider>(context, listen: false).getCustomVideos(
         customCategory: widget.customCategoryModel!,
       );
-      globalList =
-          Provider.of<VideosProvider>(context, listen: false).customVideoList;
-      globalListSearch =
-          Provider.of<VideosProvider>(context, listen: false).customVideoList;
+      globalList = Provider.of<VideosProvider>(context, listen: false).customVideoList;
+      globalListSearch = Provider.of<VideosProvider>(context, listen: false).customVideoList;
       trainingType = TrainingType.customSection;
     } else if (widget.categoryType == CategoryType.top) {
       await Provider.of<VideosProvider>(context, listen: false).getTop10();
       globalList = Provider.of<VideosProvider>(context, listen: false).top10;
-      globalListSearch =
-          Provider.of<VideosProvider>(context, listen: false).top10;
+      globalListSearch = Provider.of<VideosProvider>(context, listen: false).top10;
       trainingType = TrainingType.top10;
     }
     setState(() {
@@ -112,8 +104,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
   void searchCustomCategory(String value) {
     globalListSearch = globalList
         .where(
-          (element) =>
-              element.title!.toLowerCase().contains(value.toLowerCase()),
+          (element) => element.title!.toLowerCase().contains(value.toLowerCase()),
         )
         .toList();
   }
@@ -151,9 +142,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
               child: Column(
                 children: [
                   CustomAppBar(
-                    title: widget.addPrefix!
-                        ? "${word.video} ${widget.title}"
-                        : widget.title,
+                    title: widget.addPrefix! ? "${word.video} ${widget.title}" : widget.title,
                   ),
                   IgnorePointer(
                     ignoring: videoProvider.isLoading,
@@ -169,8 +158,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                         },
                         validator: (validator) => null,
                         prefixIcon: Container(
-                          margin: const EdgeInsets.symmetric(
-                              horizontal: 0, vertical: 5),
+                          margin: const EdgeInsets.symmetric(horizontal: 0, vertical: 5),
                           padding: const EdgeInsets.all(5),
                           height: 38,
                           width: 38,
@@ -204,23 +192,20 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                 itemBuilder: (_, index) {
                                   VideoModel video = globalListSearch[index];
                                   return Container(
-                                    margin:
-                                        const EdgeInsets.symmetric(vertical: 8),
+                                    margin: const EdgeInsets.symmetric(vertical: 8),
                                     child: Column(
                                       children: [
                                         SizedBox(
                                           height: 180,
                                           child: ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(16),
+                                            borderRadius: BorderRadius.circular(16),
                                             child: VideoDetailsPreview(
                                               defaultImageUrl: video.thumbnail!,
                                               onThumbnailClicked: () {
                                                 VideoUtils.displayVideo(
                                                   context: context,
                                                   videoUrl: video.videoUrl!,
-                                                  defaultImageUrl:
-                                                      video.thumbnail!,
+                                                  defaultImageUrl: video.thumbnail!,
                                                   videoModel: video,
                                                 );
                                               },
@@ -231,16 +216,14 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                           height: 16,
                                         ),
                                         Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Expanded(
                                               child: Text(
                                                 video.title!,
                                                 overflow: TextOverflow.clip,
                                                 maxLines: 2,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
+                                                style: textTheme.displayMedium!.copyWith(
                                                   color: ColorsPallete.blue80,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -250,8 +233,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               width: 16,
                                             ),
                                             Row(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.end,
+                                              crossAxisAlignment: CrossAxisAlignment.end,
                                               children: [
                                                 SvgPicture.asset(
                                                   AppIconAssets.browserIcon,
@@ -273,15 +255,13 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                           height: 8,
                                         ),
                                         Row(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.spaceBetween,
+                                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                           children: [
                                             IconTextButton(
                                               height: 26,
                                               isRounded: false,
                                               isWidthExpanded: false,
-                                              backgroundColor:
-                                                  Colors.transparent,
+                                              backgroundColor: Colors.transparent,
                                               iconHeight: 26,
                                               icon: SvgPicture.asset(
                                                 AppIconAssets.calreal,
@@ -291,25 +271,17 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isUpperCase: false,
                                               isExpanded: false,
                                               textAlign: TextAlign.start,
-                                              foregroundColor:
-                                                  ColorsPallete.gray70,
-                                              alignment:
-                                                  MainAxisAlignment.start,
+                                              foregroundColor: ColorsPallete.gray70,
+                                              alignment: MainAxisAlignment.start,
                                               text: word.addToMyPlan,
-                                              textStyle:
-                                                  textTheme.displaySmall!,
+                                              textStyle: textTheme.displaySmall!,
                                               onPressed: () {
                                                 pushWithoutNavBar(
                                                   context,
                                                   MaterialPageRoute(
-                                                    builder: (_) =>
-                                                        AddPlanScreen(
-                                                      start: DateTimeUtils
-                                                              .weekCorners()
-                                                          .$1,
-                                                      end: DateTimeUtils
-                                                              .weekCorners()
-                                                          .$2,
+                                                    builder: (_) => AddPlanScreen(
+                                                      start: DateTimeUtils.weekCorners().$1,
+                                                      end: DateTimeUtils.weekCorners().$2,
                                                       selectVideo: video,
                                                     ),
                                                   ),
@@ -340,16 +312,11 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                               isExpanded: false,
                                               textAlign: TextAlign.start,
                                               alignment: MainAxisAlignment.end,
-                                              text: video.isFavorite!
-                                                  ? word.removeFromFavorites
-                                                  : word.addToFavorites,
-                                              foregroundColor:
-                                                  ColorsPallete.gray70,
+                                              text: video.isFavorite! ? word.removeFromFavorites : word.addToFavorites,
+                                              foregroundColor: ColorsPallete.gray70,
                                               fontWeight: FontWeight.normal,
-                                              textStyle:
-                                                  textTheme.displaySmall!,
-                                              backgroundColor:
-                                                  Colors.transparent,
+                                              textStyle: textTheme.displaySmall!,
+                                              backgroundColor: Colors.transparent,
                                               onPressed: () {
                                                 if (video.isFavorite!) {
                                                   profilProvider.removeFavorite(

@@ -65,8 +65,7 @@ void main() async {
     options: FirebaseConfiguration.currentPlatform,
   );
 
-  final FlutterLocalNotificationsPlugin notificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin notificationsPlugin = FlutterLocalNotificationsPlugin();
   final NotificationTemplate notificationTemplate = NotificationTemplate();
   final NotificationService notificationService = NotificationService();
 
@@ -172,9 +171,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   }
 
   getConnectivity() {
-    subscription = Connectivity()
-        .onConnectivityChanged
-        .listen((ConnectivityResult result) async {
+    subscription = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) async {
       isDeviceConnected = await InternetConnectionChecker().hasConnection;
       if (!isDeviceConnected && !isAlertSet) {
         setState(() => isAlertSet = true);
@@ -190,13 +187,10 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         if ((deepLink != null) && (deepLink.path == "/share")) {
           Map<String, String> query = deepLink.queryParameters;
           // ignore: use_build_context_synchronously
-          bool hasToken =
-              await Provider.of<AuthProvider>(context, listen: false)
-                  .hasToken();
+          bool hasToken = await Provider.of<AuthProvider>(context, listen: false).hasToken();
           if (hasToken) {
             // ignore: use_build_context_synchronously
-            HelperProvider helperProvider =
-                Provider.of<HelperProvider>(context, listen: false);
+            HelperProvider helperProvider = Provider.of<HelperProvider>(context, listen: false);
             helperProvider.redirectionTo(
               ProgramDetailsScreen(
                 subProgramTitle: query["program_title"]!,

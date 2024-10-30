@@ -8,8 +8,7 @@ class VideosEndpoint {
     return "/api/training-video/${category == CategoryType.free ? "frees" : "pros"}";
   }
 
-  static categoryVideos(
-      {required CategoryType category, required int categoryId}) {
+  static categoryVideos({required CategoryType category, required int categoryId}) {
     return "/api/training-video/${category == CategoryType.free ? "frees" : "pros"}/$categoryId";
   }
 

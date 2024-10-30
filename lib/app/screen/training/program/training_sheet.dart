@@ -32,8 +32,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
 
   Future<void> _getPath() async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    String? path =
-        await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
+    String? path = await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
     setState(() {
       this.path = path;
     });

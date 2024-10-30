@@ -35,9 +35,7 @@ class HelperProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setPersistenNavbarConfig(
-      {required PersistentTabController controller,
-      required GlobalKey<NavigatorState> key}) {
+  void setPersistenNavbarConfig({required PersistentTabController controller, required GlobalKey<NavigatorState> key}) {
     persistentTabController = controller;
     navigatorKey = key;
   }

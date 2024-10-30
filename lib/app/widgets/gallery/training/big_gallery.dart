@@ -111,8 +111,7 @@ class _BigGalleryState extends State<BigGallery> {
                         child: Column(
                           mainAxisAlignment: MainAxisAlignment.end,
                           crossAxisAlignment: CrossAxisAlignment.start,
-                          children: widget.infoList != null &&
-                                  widget.infoList!.isNotEmpty
+                          children: widget.infoList != null && widget.infoList!.isNotEmpty
                               ? List.generate(widget.infoList!.length, (index) {
                                   return Container(
                                     margin: const EdgeInsets.only(bottom: 16),
@@ -183,9 +182,7 @@ class _BigGalleryState extends State<BigGallery> {
                           child: IconTextButton(
                             isUpperCase: false,
                             icon: Image.asset(
-                              widget.showInfo!
-                                  ? AppIconAssets.eyeSlashIcon
-                                  : AppIconAssets.eyeIcon,
+                              widget.showInfo! ? AppIconAssets.eyeSlashIcon : AppIconAssets.eyeIcon,
                             ),
                             isExpanded: false,
                             softWrap: false,

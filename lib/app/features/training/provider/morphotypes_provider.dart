@@ -38,12 +38,10 @@ class MorphotypesProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getMorphotypes(
-      {required MorphotypeCategoryModel category}) async {
+  Future<void> getMorphotypes({required MorphotypeCategoryModel category}) async {
     try {
       changeLoading(true);
-      category.morphotypes =
-          await _service.getMorphotypes(categoryId: category.id);
+      category.morphotypes = await _service.getMorphotypes(categoryId: category.id);
     } catch (e) {
       hasError = true;
     } finally {
@@ -54,8 +52,7 @@ class MorphotypesProvider with ChangeNotifier {
   Future<void> getTrajectories({required MorphotypeModel morphotype}) async {
     try {
       changeLoading(true);
-      morphotype.trajectories =
-          await _service.getTrajectories(morphotypeId: morphotype.id);
+      morphotype.trajectories = await _service.getTrajectories(morphotypeId: morphotype.id);
     } catch (e) {
       hasError = true;
     } finally {
@@ -66,8 +63,7 @@ class MorphotypesProvider with ChangeNotifier {
   Future<void> getDetails({required TrajectoryModel trajectory}) async {
     try {
       changeLoading(true);
-      trajectory.details =
-          await _service.getDetails(trajectoryId: trajectory.id);
+      trajectory.details = await _service.getDetails(trajectoryId: trajectory.id);
     } catch (e) {
       hasError = true;
     } finally {

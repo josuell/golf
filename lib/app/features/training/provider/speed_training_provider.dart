@@ -43,8 +43,7 @@ class SpeedTrainingProvider with ChangeNotifier {
   Future<void> getSubThemes({required SpeedTrainingModel speedTraining}) async {
     try {
       changeLoader(true);
-      speedTraining.subThemes =
-          await _service.getSubThemes(speedTrainingUuid: speedTraining.uuid);
+      speedTraining.subThemes = await _service.getSubThemes(speedTrainingUuid: speedTraining.uuid);
     } catch (error) {
       hasError = true;
     } finally {

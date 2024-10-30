@@ -25,8 +25,6 @@ class ProgramEndPoint {
     return "/api/sub-step/$stepPlanId/fiche";
   }
 
-  static acquiredStep({required String videoUuId}) =>
-      "/api/video/completed/$videoUuId";
-  static uncompletedStep({required String videoUuId}) =>
-      "/api/video/uncompleted/$videoUuId";
+  static acquiredStep({required String videoUuId}) => "/api/video/completed/$videoUuId";
+  static uncompletedStep({required String videoUuId}) => "/api/video/uncompleted/$videoUuId";
 }

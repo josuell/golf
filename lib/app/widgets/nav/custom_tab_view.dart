@@ -63,14 +63,11 @@ class _CustomTabViewState extends State<CustomTabView> {
               bottom: 0,
               child: Column(
                 children: [
-                  widget.topWidget != null
-                      ? widget.topWidget!
-                      : const SizedBox(),
+                  widget.topWidget != null ? widget.topWidget! : const SizedBox(),
                   Expanded(
                     child: TabBarView(
                       controller: widget.controller,
-                      children:
-                          widget.items.map((item) => item.widget).toList(),
+                      children: widget.items.map((item) => item.widget).toList(),
                     ),
                   ),
                 ],

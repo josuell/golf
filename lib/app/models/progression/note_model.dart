@@ -14,16 +14,12 @@ class NoteModel {
 
   factory NoteModel.fromJson(Map<String, dynamic> json) {
     return NoteModel(
-      advices: json["advices"] != null
-          ? (json["advices"] as List).map((e) => e.toString()).toList()
-          : [],
+      advices: json["advices"] != null ? (json["advices"] as List).map((e) => e.toString()).toList() : [],
       audios: (json["audios"] as List).isNotEmpty
           ? (json["audios"] as List).map((e) => AudioModel.fromJson(e)).toList()
           : [],
       videos: (json["videos"] as List).isNotEmpty
-          ? (json["videos"] as List)
-              .map((e) => UnderSubThemeModel.fromJson(e))
-              .toList()
+          ? (json["videos"] as List).map((e) => UnderSubThemeModel.fromJson(e)).toList()
           : [],
     );
   }

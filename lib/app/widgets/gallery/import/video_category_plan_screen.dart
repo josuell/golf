@@ -24,8 +24,7 @@ class VideoCategoryPlanScreen extends StatefulWidget {
   });
 
   @override
-  State<VideoCategoryPlanScreen> createState() =>
-      _VideoCategoryPlanScreenState();
+  State<VideoCategoryPlanScreen> createState() => _VideoCategoryPlanScreenState();
 }
 
 class _VideoCategoryPlanScreenState extends State<VideoCategoryPlanScreen> {
@@ -63,8 +62,7 @@ class _VideoCategoryPlanScreenState extends State<VideoCategoryPlanScreen> {
     setState(() {
       videoCategoriesSearchList = videoCategoriesList
           .where(
-            (element) =>
-                element.title.toLowerCase().contains(text.toLowerCase()),
+            (element) => element.title.toLowerCase().contains(text.toLowerCase()),
           )
           .toList();
     });

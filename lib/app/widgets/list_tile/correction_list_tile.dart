@@ -13,7 +13,7 @@ import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class CorrectionListTile extends StatefulWidget {
+class CorrectionListTile extends StatelessWidget {
   final String title;
   final String videoUrl;
   final String thumbnail;
@@ -40,19 +40,6 @@ class CorrectionListTile extends StatefulWidget {
   });
 
   @override
-  State<CorrectionListTile> createState() => _CorrectionListTileState();
-}
-
-class _CorrectionListTileState extends State<CorrectionListTile> {
-  bool isFavorite = false;
-
-  @override
-  void initState() {
-    super.initState();
-    isFavorite = widget.isFavorite!;
-  }
-
-  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -75,9 +62,9 @@ class _CorrectionListTileState extends State<CorrectionListTile> {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      defaultImageUrl: widget.thumbnail,
+                      defaultImageUrl: thumbnail,
                       onThumbnailClicked: () {
-                        widget.onThumbnailClicked();
+                        onThumbnailClicked();
                       },
                     ),
                   ),
@@ -92,19 +79,17 @@ class _CorrectionListTileState extends State<CorrectionListTile> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.title,
-                      style: textTheme.displayLarge!.copyWith(
-                          fontWeight: FontWeight.bold, color: Colors.white),
+                      title,
+                      style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                     ),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
                       children: List.generate(
-                        widget.description.length,
+                        description.length,
                         (index) => Text(
-                          "·\t\t${widget.description[index]}",
+                          "·\t\t${description[index]}",
                           overflow: TextOverflow.clip,
-                          style: textTheme.displaySmall!
-                              .copyWith(color: Colors.white),
+                          style: textTheme.displaySmall!.copyWith(color: Colors.white),
                         ),
                       ),
                     )
@@ -137,8 +122,7 @@ class _CorrectionListTileState extends State<CorrectionListTile> {
                 alignment: MainAxisAlignment.start,
                 text: word.addToMyPlan,
                 fontWeight: FontWeight.normal,
-                textStyle: textTheme.displaySmall!
-                    .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
+                textStyle: textTheme.displaySmall!.copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 onPressed: () {
                   pushWithoutNavBar(
                     context,
@@ -147,11 +131,11 @@ class _CorrectionListTileState extends State<CorrectionListTile> {
                         start: DateTimeUtils.weekCorners().$1,
                         end: DateTimeUtils.weekCorners().$2,
                         selectVideo: VideoModel(
-                          uuid: widget.videoUuid,
-                          videoUrl: widget.videoUrl,
-                          thumbnail: widget.thumbnail,
-                          duration: widget.duration,
-                          title: widget.title,
+                          uuid: videoUuid,
+                          videoUrl: videoUrl,
+                          thumbnail: thumbnail,
+                          duration: duration,
+                          title: title,
                         ),
                       ),
                     ),
@@ -164,7 +148,7 @@ class _CorrectionListTileState extends State<CorrectionListTile> {
                 iconHeight: 12,
                 isRounded: false,
                 isWidthExpanded: false,
-                icon: isFavorite
+                icon: isFavorite!
                     ? SvgPicture.asset(
                         AppIconAssets.starIcon3,
                         fit: BoxFit.cover,
@@ -179,30 +163,27 @@ class _CorrectionListTileState extends State<CorrectionListTile> {
                 isExpanded: false,
                 textAlign: TextAlign.start,
                 alignment: MainAxisAlignment.end,
-                text:
-                    isFavorite ? word.removeFromFavorites : word.addToFavorites,
-                textStyle: textTheme.displaySmall!
-                    .copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
+                text: isFavorite! ? word.removeFromFavorites : word.addToFavorites,
+                textStyle: textTheme.displaySmall!.copyWith(fontSize: MediaQuery.sizeOf(context).width / 35),
                 backgroundColor: Colors.transparent,
                 onPressed: () {
-                  var profilProvider =
-                      Provider.of<ProfilProvider>(context, listen: false);
+                  var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
-                  if (isFavorite) {
+                  if (isFavorite!) {
                     profilProvider.removeFavorite(
-                      uuidList: [widget.videoUuid],
+                      uuidList: [videoUuid],
                     ).then((value) {
-                      if (widget.onFavorite != null) {
-                        widget.onFavorite!(false);
+                      if (onFavorite != null) {
+                        onFavorite!(false);
                       }
                     });
                   } else {
                     profilProvider.addToFavorite(
-                      uuidList: [widget.videoUuid],
-                      trainingType: widget.trainingType,
+                      uuidList: [videoUuid],
+                      trainingType: trainingType,
                     ).then((value) {
-                      if (widget.onFavorite != null) {
-                        widget.onFavorite!(true);
+                      if (onFavorite != null) {
+                        onFavorite!(true);
                       }
                     });
                   }

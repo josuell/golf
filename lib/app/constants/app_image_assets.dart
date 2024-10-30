@@ -2,7 +2,7 @@ class AppImageAssets {
   static const String imageBasePath = "assets/images";
 
   // Image
-  
+
   static const String noData = "$imageBasePath/no_data.svg";
   static const String logo = "$imageBasePath/logo.png";
   static const String logo2 = "$imageBasePath/logo2.png";
@@ -30,6 +30,5 @@ class AppImageAssets {
   static const String avatar2 = "$imageBasePath/avatar2.png";
   static const String avatar3 = "$imageBasePath/avatar3.png";
   static const String avatar4 = "$imageBasePath/avatar4.png";
-  static const String userDefaultAvatar =
-      "$imageBasePath/user_default_avatar.png";
+  static const String userDefaultAvatar = "$imageBasePath/user_default_avatar.png";
 }

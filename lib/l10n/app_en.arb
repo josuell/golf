@@ -1096,6 +1096,14 @@
     "@attGreen":{
         "description":"Att du green"
     },
+    "autGreenText":"Autour du Green",
+    "@autGreenText":{
+        "description":"Autour du Green"
+    },
+    "attGreenText":"Attaque du green",
+    "@attGreenText":{
+        "description":"Attaque du green"
+    },
     "faceOff":"Mise en jeu",
     "@faceOff":{
         "description":"Mise en jeu"

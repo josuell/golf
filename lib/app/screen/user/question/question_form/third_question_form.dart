@@ -134,20 +134,13 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
                   dropdownList: List.generate(
-                      trainingTimeValue.length,
-                      (valueTimeIndex) =>
-                          trainingTimeValue.values.elementAt(valueTimeIndex)),
-                  labelText: widget.trainingDay[(userProvider
-                      .trainingTimeResponse.keys
-                      .elementAt(trainingIndex))],
+                      trainingTimeValue.length, (valueTimeIndex) => trainingTimeValue.values.elementAt(valueTimeIndex)),
+                  labelText: widget.trainingDay[(userProvider.trainingTimeResponse.keys.elementAt(trainingIndex))],
                   labelIndex: trainingIndex,
-                  selectedValue: trainingTimeValue.values.elementAt(
-                      (userProvider.trainingTimeResponse.values
-                              .elementAt(trainingIndex)) -
-                          1),
+                  selectedValue: trainingTimeValue.values
+                      .elementAt((userProvider.trainingTimeResponse.values.elementAt(trainingIndex)) - 1),
                   onChange: (dropIndex, labelIndex) {
-                    userProvider.setTrainingTimeResponse(
-                        labelIndex, (dropIndex + 1));
+                    userProvider.setTrainingTimeResponse(labelIndex, (dropIndex + 1));
                   },
                 ),
               );
@@ -167,10 +160,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(trainingTimeHome.length,
-                (index) => trainingTimeHome[index].toString()),
-            selectedValue:
-                trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
+            dropdownList: List.generate(trainingTimeHome.length, (index) => trainingTimeHome[index].toString()),
+            selectedValue: trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
             autoSelectLastIndex: true,
             onChange: (dropIndex, value) {
               userProvider.setTrainingTimeHomeResponse(dropIndex);

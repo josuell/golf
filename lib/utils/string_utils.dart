@@ -16,4 +16,19 @@ class StringUtils {
         return word.putting;
     }
   }
+
+  static String gameSectorText(GameSector gameSector, AppLocalizations word) {
+    switch (gameSector) {
+      case GameSector.putting:
+        return word.putting;
+      case GameSector.autGreen:
+        return word.autGreenText;
+      case GameSector.attGreen:
+        return word.attGreenText;
+      case GameSector.faceoff:
+        return word.faceOff;
+      default:
+        return word.putting;
+    }
+  }
 }

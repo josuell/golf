@@ -33,8 +33,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
   }
 
   Future<void> getProgressionData() async {
-    ProgressionProvider progressionProvider =
-        Provider.of<ProgressionProvider>(context, listen: false);
+    ProgressionProvider progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     await progressionProvider.getObjective();
   }
 
@@ -42,8 +41,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme theme = Theme.of(context).textTheme;
-    return Consumer<ProgressionProvider>(
-        builder: (context, progressionProvider, _) {
+    return Consumer<ProgressionProvider>(builder: (context, progressionProvider, _) {
       Future.delayed(const Duration(seconds: 3), () {
         if (progressionProvider.hasError) {
           progressionProvider.setError(false);
@@ -89,8 +87,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
                             SingleChildScrollView(
                               scrollDirection: Axis.horizontal,
                               child: Row(
-                                mainAxisAlignment:
-                                    MainAxisAlignment.spaceAround,
+                                mainAxisAlignment: MainAxisAlignment.spaceAround,
                                 children: [
                                   const VideoThumbnail(),
                                   const SizedBox(
@@ -103,8 +100,7 @@ class _ProgressionTabState extends State<ProgressionTab> {
                           ],
                         )),
                         Container(
-                            margin: const EdgeInsets.symmetric(vertical: 25),
-                            child: const ShareWithFriendsButton())
+                            margin: const EdgeInsets.symmetric(vertical: 25), child: const ShareWithFriendsButton())
                       ]),
                 ),
               ),

@@ -24,8 +24,7 @@ class CustomToolTip extends StatelessWidget {
             height: 24,
             width: 24,
             decoration: BoxDecoration(
-                border: Border.all(color: ColorsPallete.blue80, width: 2),
-                borderRadius: BorderRadius.circular(20)),
+                border: Border.all(color: ColorsPallete.blue80, width: 2), borderRadius: BorderRadius.circular(20)),
             child: const Center(
               child: Icon(
                 Icons.question_mark,

@@ -41,8 +41,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Consumer2<HelperProvider, ProgramProvider>(
-        builder: (context, provider, child, programProvider) {
+    return Consumer2<HelperProvider, ProgramProvider>(builder: (context, provider, child, programProvider) {
       return SizedBox(
         height: 104,
         child: Row(
@@ -74,8 +73,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                   children: [
                     Text(
                       widget.stepPlan.name,
-                      style: textTheme.displayMedium!
-                          .copyWith(fontWeight: FontWeight.bold),
+                      style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                       overflow: TextOverflow.clip,
                     ),
                     const SizedBox(
@@ -92,9 +90,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                                 child: Transform.scale(
                                   scale: 0.9,
                                   child: Checkbox(
-                                      side: const BorderSide(
-                                          color: ColorsPallete.gray60,
-                                          width: 1),
+                                      side: const BorderSide(color: ColorsPallete.gray60, width: 1),
                                       value: widget.stepPlan.video.isViewed,
                                       activeColor: ColorsPallete.green60,
                                       onChanged: (value) async {
@@ -118,8 +114,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                         InkWell(
                           onTap: widget.onCompleted,
                           child: Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 30, vertical: 0),
+                            margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 0),
                             child: Row(
                               children: [
                                 SizedBox(
@@ -128,11 +123,8 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                                   child: Transform.scale(
                                     scale: 0.9,
                                     child: Checkbox(
-                                        side: const BorderSide(
-                                            color: ColorsPallete.gray60,
-                                            width: 1),
-                                        value:
-                                            widget.stepPlan.video.isCompleted,
+                                        side: const BorderSide(color: ColorsPallete.gray60, width: 1),
+                                        value: widget.stepPlan.video.isCompleted,
                                         activeColor: ColorsPallete.green60,
                                         onChanged: (value) async {}),
                                   ),
@@ -184,10 +176,8 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                                       borderRadius: BorderRadius.circular(15),
                                     ),
                                     contentPadding: EdgeInsets.zero,
-                                    insetPadding: const EdgeInsets.symmetric(
-                                        vertical: 10, horizontal: 0),
-                                    content: TrainingSheet(
-                                        stepPlanId: widget.stepPlan.id),
+                                    insetPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
+                                    content: TrainingSheet(stepPlanId: widget.stepPlan.id),
                                   );
                                 },
                               );
@@ -261,9 +251,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                             iconSpacer: 5,
                             text: word.favorite,
                             onPressed: () {
-                              var profilProvider = Provider.of<ProfilProvider>(
-                                  context,
-                                  listen: false);
+                              var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
                               if (widget.stepPlan.video.isFavorite!) {
                                 profilProvider.removeFavorite(
                                   uuidList: [widget.stepPlan.video.uuid],

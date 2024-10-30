@@ -35,8 +35,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(
-        builder: (context, programProvider, child) {
+    return Consumer<ProgramProvider>(builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -73,13 +72,11 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                               controller: searchController,
                               hintText: word.programsHint,
                               onChange: (value) {
-                                programProvider
-                                    .searchPrograms(searchController.text);
+                                programProvider.searchPrograms(searchController.text);
                               },
                               validator: (validator) => null,
                               prefixIcon: Container(
-                                margin: const EdgeInsets.symmetric(
-                                    horizontal: 16, vertical: 5),
+                                margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
                                 padding: const EdgeInsets.all(5),
                                 height: 38,
                                 width: 38,
@@ -94,8 +91,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                             ),
                             Text(
                               word.programsInfo,
-                              style:
-                                  textTheme.titleSmall!.copyWith(fontSize: 16),
+                              style: textTheme.titleSmall!.copyWith(fontSize: 16),
                             ),
                             const SizedBox(
                               height: 10,
@@ -108,34 +104,26 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
                                 displacement: 0,
                                 edgeOffset: 10,
                                 child: Builder(builder: (context) {
-                                  final width =
-                                      MediaQuery.of(context).size.width;
+                                  final width = MediaQuery.of(context).size.width;
                                   const height = 214;
                                   const double spacing = 16;
-                                  final aspectRatio =
-                                      ((width - spacing) / 2) / height;
+                                  final aspectRatio = ((width - spacing) / 2) / height;
 
-                                  if (programProvider
-                                          .programsFromSearch.isEmpty &&
-                                      !programProvider.isLoading) {
+                                  if (programProvider.programsFromSearch.isEmpty && !programProvider.isLoading) {
                                     return const NoDataBloc();
                                   }
 
                                   return GridView.builder(
-                                    itemCount: programProvider
-                                        .programsFromSearch.length,
-                                    gridDelegate:
-                                        SliverGridDelegateWithFixedCrossAxisCount(
+                                    itemCount: programProvider.programsFromSearch.length,
+                                    gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                       crossAxisCount: 2,
                                       mainAxisSpacing: spacing,
                                       crossAxisSpacing: spacing,
                                       childAspectRatio: aspectRatio,
                                     ),
                                     itemBuilder: (context, index) {
-                                      var program = programProvider
-                                              .programsFromSearch.isNotEmpty
-                                          ? programProvider
-                                              .programsFromSearch[index]
+                                      var program = programProvider.programsFromSearch.isNotEmpty
+                                          ? programProvider.programsFromSearch[index]
                                           : programProvider.programs[index];
                                       return EncartMiddle(
                                         name: program.name,

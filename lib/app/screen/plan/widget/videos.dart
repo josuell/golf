@@ -51,9 +51,7 @@ class _VideosState extends State<Videos> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  widget.videoData.title.isNotEmpty
-                      ? widget.videoData.title
-                      : widget.videoData.videoTitle,
+                  widget.videoData.title.isNotEmpty ? widget.videoData.title : widget.videoData.videoTitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.displayLarge!.copyWith(

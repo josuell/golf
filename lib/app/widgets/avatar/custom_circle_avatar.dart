@@ -41,9 +41,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                     border: Border.all(
                       color: widget.borderColor != null
                           ? widget.borderColor!
-                          : (widget.isActivate!
-                              ? ColorsPallete.green60
-                              : ColorsPallete.gray60),
+                          : (widget.isActivate! ? ColorsPallete.green60 : ColorsPallete.gray60),
                       width: 2,
                     ),
                   ),
@@ -53,7 +51,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                 backgroundImage: image!,
                 onBackgroundImageError: (error, stackStrage) {
                   setState(() {
-                    image = AssetImage(AppImageAssets.photo);
+                    image = const AssetImage(AppImageAssets.photo);
                   });
                 },
                 child: Container(
@@ -62,9 +60,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                     border: Border.all(
                       color: widget.borderColor != null
                           ? widget.borderColor!
-                          : (widget.isActivate!
-                              ? ColorsPallete.green60
-                              : ColorsPallete.gray60),
+                          : (widget.isActivate! ? ColorsPallete.green60 : ColorsPallete.gray60),
                       width: 2,
                     ),
                   ),

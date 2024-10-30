@@ -31,8 +31,7 @@ class PercentPlanScreen extends StatefulWidget {
   State<PercentPlanScreen> createState() => _PercentPlanScreenState();
 }
 
-class _PercentPlanScreenState extends State<PercentPlanScreen>
-    with SingleTickerProviderStateMixin {
+class _PercentPlanScreenState extends State<PercentPlanScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int currentTagIndex = 0;
   GameSector gameSectorSelected = GameSector.putting;
@@ -69,14 +68,12 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   }
 
   List<double?> percentDay() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     List<double?> percent = [];
 
     for (var index = 0; index < 7; index++) {
       double? percentValue;
-      if (planProvider.percentPlan.daily != null &&
-          planProvider.percentPlan.daily!.isNotEmpty) {
+      if (planProvider.percentPlan.daily != null && planProvider.percentPlan.daily!.isNotEmpty) {
         for (var element in planProvider.percentPlan.daily!) {
           if (index == (element.dayIndex! - 1)) {
             percentValue = element.data!.totalProgressPercentage!;
@@ -92,14 +89,12 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   }
 
   List<double?> percentWeek() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     List<double?> percent = [];
 
     for (var index = 0; index < 4; index++) {
       double? percentValue;
-      if (planProvider.percentPlan.weekly != null &&
-          planProvider.percentPlan.weekly!.isNotEmpty) {
+      if (planProvider.percentPlan.weekly != null && planProvider.percentPlan.weekly!.isNotEmpty) {
         for (var element in planProvider.percentPlan.weekly!) {
           if (index == (element.weekIndex! - 1)) {
             percentValue = element.data!.totalProgressPercentage!;
@@ -115,14 +110,12 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   }
 
   List<double?> percentMonth() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     List<double?> percent = [];
 
     for (var index = 0; index < 12; index++) {
       double? percentValue;
-      if (planProvider.percentPlan.month != null &&
-          planProvider.percentPlan.month!.isNotEmpty) {
+      if (planProvider.percentPlan.month != null && planProvider.percentPlan.month!.isNotEmpty) {
         for (var element in planProvider.percentPlan.month!) {
           if (index == (element.monthIndex! - 1)) {
             percentValue = element.data!.totalProgressPercentage!;
@@ -190,8 +183,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                             return Container(
                               margin: const EdgeInsets.only(left: 8, right: 4),
                               child: SquareImageButton(
-                                text: StringUtils.gameSectorName(
-                                    tagList[index], word),
+                                text: StringUtils.gameSectorName(tagList[index], word),
                                 isSelected: currentTagIndex == index,
                                 image: tagImageList[index],
                                 onPressed: () {
@@ -219,8 +211,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                 totalStatisticsValue(
                                   word,
                                   textTheme,
-                                  planProvider.percentPlan.totalDay ??
-                                      TotalPercentPlanModel(),
+                                  planProvider.percentPlan.totalDay ?? TotalPercentPlanModel(),
                                 ),
                               ],
                             ),
@@ -238,8 +229,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                 totalStatisticsValue(
                                   word,
                                   textTheme,
-                                  planProvider.percentPlan.totalDay ??
-                                      TotalPercentPlanModel(),
+                                  planProvider.percentPlan.totalDay ?? TotalPercentPlanModel(),
                                 ),
                               ],
                             ),
@@ -257,8 +247,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                 totalStatisticsValue(
                                   word,
                                   textTheme,
-                                  planProvider.percentPlan.totalDay ??
-                                      TotalPercentPlanModel(),
+                                  planProvider.percentPlan.totalDay ?? TotalPercentPlanModel(),
                                 ),
                               ],
                             ),

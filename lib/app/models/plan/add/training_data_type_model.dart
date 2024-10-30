@@ -15,18 +15,10 @@ class TrainingDataTypeModel {
 
   factory TrainingDataTypeModel.fromJson(Map<String, dynamic> json) {
     return TrainingDataTypeModel(
-      practice: (json['practice'] as List)
-          .map((e) => SectorPlanModel.fromJson(e))
-          .toList(),
-      parcours: (json['parcours'] as List)
-          .map((e) => SectorPlanModel.fromJson(e))
-          .toList(),
-      physics: (json['physique'] as List)
-          .map((e) => SectorPlanModel.fromJson(e))
-          .toList(),
-      other: (json['other'] as List)
-          .map((e) => SectorPlanModel.fromJson(e))
-          .toList(),
+      practice: (json['practice'] as List).map((e) => SectorPlanModel.fromJson(e)).toList(),
+      parcours: (json['parcours'] as List).map((e) => SectorPlanModel.fromJson(e)).toList(),
+      physics: (json['physique'] as List).map((e) => SectorPlanModel.fromJson(e)).toList(),
+      other: (json['other'] as List).map((e) => SectorPlanModel.fromJson(e)).toList(),
     );
   }
 }

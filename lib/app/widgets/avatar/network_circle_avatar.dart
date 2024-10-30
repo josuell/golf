@@ -40,9 +40,7 @@ class _NetworkCircleAvatarState extends State<NetworkCircleAvatar> {
           border: Border.all(
             color: widget.borderColor != null
                 ? widget.borderColor!
-                : (widget.isActivate!
-                    ? ColorsPallete.green60
-                    : ColorsPallete.gray60),
+                : (widget.isActivate! ? ColorsPallete.green60 : ColorsPallete.gray60),
             width: 2,
           )),
       child: ClipRRect(

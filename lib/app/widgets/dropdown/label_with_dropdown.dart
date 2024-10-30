@@ -208,9 +208,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButtonFormField2<String>(
                     isExpanded: true,
-                    decoration: const InputDecoration(
-                        border: InputBorder.none,
-                        contentPadding: EdgeInsets.all(0)),
+                    decoration: const InputDecoration(border: InputBorder.none, contentPadding: EdgeInsets.all(0)),
                     items: widget.dropdownList
                         .map((
                           e,

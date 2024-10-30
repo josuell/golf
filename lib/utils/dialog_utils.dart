@@ -104,8 +104,7 @@ class DialogUtils {
                         ignoring: ignoring,
                         child: CustomTextButton(
                           text: primaryButtonText ?? "OK",
-                          backgroundColor:
-                              primaryButtonColor ?? dialogColor(dialogType),
+                          backgroundColor: primaryButtonColor ?? dialogColor(dialogType),
                           onPressed: () {
                             ignoring = true;
                             if (primaryButtonAction != null) {
@@ -147,14 +146,11 @@ class DialogUtils {
                     height: 15,
                   ),
                   Visibility(
-                    visible:
-                        secondaryButtonText!.isNotEmpty || addCancelButton!,
+                    visible: secondaryButtonText!.isNotEmpty || addCancelButton!,
                     child: IgnorePointer(
                       ignoring: ignoring,
                       child: CustomTextButton(
-                        text: addCancelButton!
-                            ? AppLocalizations.of(context)!.cancel
-                            : secondaryButtonText,
+                        text: addCancelButton! ? AppLocalizations.of(context)!.cancel : secondaryButtonText,
                         backgroundColor: secondaryButtonColor,
                         onPressed: () {
                           ignoring = true;

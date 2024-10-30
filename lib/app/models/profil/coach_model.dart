@@ -43,9 +43,7 @@ class CoachModel {
       createdAt: json["createdAt"] ?? "",
       userParameters: json["userParameters"] ?? {"hcp": 1},
       videos: json["coachVideo"] != null
-          ? (json["coachVideo"] as List)
-              .map((json) => VideoModel.fromJson(json))
-              .toList()
+          ? (json["coachVideo"] as List).map((json) => VideoModel.fromJson(json)).toList()
           : [],
     );
   }

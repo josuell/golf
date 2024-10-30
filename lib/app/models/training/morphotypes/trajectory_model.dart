@@ -11,9 +11,6 @@ class TrajectoryModel {
     required this.imageUrl,
   });
   factory TrajectoryModel.fromJson(Map<String, dynamic> json) {
-    return TrajectoryModel(
-        id: json["id"] ?? 0,
-        title: json["title"] ?? "",
-        imageUrl: json["imageUrl"] ?? "");
+    return TrajectoryModel(id: json["id"] ?? 0, title: json["title"] ?? "", imageUrl: json["imageUrl"] ?? "");
   }
 }

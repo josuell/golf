@@ -246,8 +246,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                             countDown: duration,
                           )
                               .then((value) {
-                            Future.delayed(const Duration(milliseconds: 500),
-                                () {
+                            Future.delayed(const Duration(milliseconds: 500), () {
                               Navigator.of(context).pop();
                             });
                           });
@@ -294,8 +293,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                             ),
                           ),
                           Visibility(
-                            visible:
-                                provider.currentTraining!.drill!.isNotEmpty,
+                            visible: provider.currentTraining!.drill!.isNotEmpty,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -319,8 +317,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                             ),
                           ),
                           Visibility(
-                            visible:
-                                provider.currentTraining!.objectif!.isNotEmpty,
+                            visible: provider.currentTraining!.objectif!.isNotEmpty,
                             child: Column(
                               crossAxisAlignment: CrossAxisAlignment.start,
                               children: [
@@ -350,8 +347,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                 ),
                 Visibility(
                   visible: widget.differenceDay == 0 &&
-                      (provider.currentTraining!.successfulStatus ==
-                          TrainingSuccessfulStatus.uncompleted),
+                      (provider.currentTraining!.successfulStatus == TrainingSuccessfulStatus.uncompleted),
                   child: Container(
                     color: Colors.white,
                     child: Column(
@@ -389,8 +385,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                       style: isPaused
                                           ? IconButton.styleFrom(
                                               shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(200),
+                                                borderRadius: BorderRadius.circular(200),
                                               ),
                                               side: const BorderSide(
                                                 color: ColorsPallete.blue80,
@@ -399,8 +394,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                             )
                                           : IconButton.styleFrom(
                                               shape: RoundedRectangleBorder(
-                                                borderRadius:
-                                                    BorderRadius.circular(200),
+                                                borderRadius: BorderRadius.circular(200),
                                               ),
                                               side: const BorderSide(
                                                 color: ColorsPallete.red70,
@@ -408,13 +402,9 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                               ),
                                             ),
                                       icon: Icon(
-                                        isPaused
-                                            ? FontAwesomeIcons.play
-                                            : FontAwesomeIcons.pause,
+                                        isPaused ? FontAwesomeIcons.play : FontAwesomeIcons.pause,
                                         // size: 24,
-                                        color: isPaused
-                                            ? ColorsPallete.blue80
-                                            : ColorsPallete.red70,
+                                        color: isPaused ? ColorsPallete.blue80 : ColorsPallete.red70,
                                       ),
                                     ),
                                   ),
@@ -436,9 +426,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                           height: 24,
                         ),
                         Visibility(
-                          visible: (provider.currentTraining!.duration! >
-                                  duration) &&
-                              isPaused,
+                          visible: (provider.currentTraining!.duration! > duration) && isPaused,
                           child: Padding(
                             padding: const EdgeInsets.symmetric(
                               horizontal: 16,
@@ -449,8 +437,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                   child: CustomTextButton(
                                     text: word.successful,
                                     onPressed: () async {
-                                      await Provider.of<PlanProvider>(context,
-                                              listen: false)
+                                      await Provider.of<PlanProvider>(context, listen: false)
                                           .updateSuccessPlan(
                                         plan: provider.currentTraining!,
                                         isSuccessful: true,
@@ -463,29 +450,22 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           primaryButtonText: word.nextExercice,
                                           autoCloseOnSencondButtonClicked: true,
                                           autoCloseOnPrimaryButtonClicked: true,
-                                          primaryButtonIsVisible: (provider
-                                              .trainingToDo.isNotEmpty),
-                                          primaryButtonColor:
-                                              ColorsPallete.blue80,
-                                          secondaryButtonText:
-                                              word.finishTraining,
-                                          secondaryButtonColor:
-                                              ColorsPallete.green60,
+                                          primaryButtonIsVisible: (provider.trainingToDo.isNotEmpty),
+                                          primaryButtonColor: ColorsPallete.blue80,
+                                          secondaryButtonText: word.finishTraining,
+                                          secondaryButtonColor: ColorsPallete.green60,
                                           primaryButtonAction: (ctx) async {
                                             provider.changeTrainingStatus(
                                               TrainingSuccessfulStatus.success,
                                             );
                                             provider.nextTraining();
-                                            duration =
-                                                await getLastTrackSaved();
+                                            duration = await getLastTrackSaved();
                                             setState(() {
-                                              durationString = FormatStringUtils
-                                                  .formatDuration(duration);
+                                              durationString = FormatStringUtils.formatDuration(duration);
                                               print("object");
                                             });
                                             nextVideo(
-                                              provider
-                                                  .currentTraining!.videoUrl!,
+                                              provider.currentTraining!.videoUrl!,
                                             );
                                           },
                                           secondaryButtonAction: (ctx) {
@@ -506,8 +486,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                     text: word.failed,
                                     backgroundColor: ColorsPallete.red70,
                                     onPressed: () async {
-                                      await Provider.of<PlanProvider>(context,
-                                              listen: false)
+                                      await Provider.of<PlanProvider>(context, listen: false)
                                           .updateSuccessPlan(
                                         plan: provider.currentTraining!,
                                         isSuccessful: false,
@@ -520,28 +499,21 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                           primaryButtonText: word.nextExercice,
                                           autoCloseOnPrimaryButtonClicked: true,
                                           autoCloseOnSencondButtonClicked: true,
-                                          primaryButtonIsVisible: (provider
-                                              .trainingToDo.isNotEmpty),
-                                          primaryButtonColor:
-                                              ColorsPallete.blue80,
-                                          secondaryButtonText:
-                                              word.finishTraining,
-                                          secondaryButtonColor:
-                                              ColorsPallete.green60,
+                                          primaryButtonIsVisible: (provider.trainingToDo.isNotEmpty),
+                                          primaryButtonColor: ColorsPallete.blue80,
+                                          secondaryButtonText: word.finishTraining,
+                                          secondaryButtonColor: ColorsPallete.green60,
                                           primaryButtonAction: (ctx) async {
                                             provider.changeTrainingStatus(
                                               TrainingSuccessfulStatus.failed,
                                             );
                                             provider.nextTraining();
-                                            duration =
-                                                await getLastTrackSaved();
+                                            duration = await getLastTrackSaved();
                                             setState(() {
-                                              durationString = FormatStringUtils
-                                                  .formatDuration(duration);
+                                              durationString = FormatStringUtils.formatDuration(duration);
                                             });
                                             nextVideo(
-                                              provider
-                                                  .currentTraining!.videoUrl!,
+                                              provider.currentTraining!.videoUrl!,
                                             );
                                           },
                                           secondaryButtonAction: (ctx) {

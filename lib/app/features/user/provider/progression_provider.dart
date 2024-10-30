@@ -9,7 +9,7 @@ class ProgressionProvider with ChangeNotifier {
   bool isLoading = false;
   String errorMessage = "";
   bool hasError = false;
-  ProgressionService _service = ProgressionService();
+  final ProgressionService _service = ProgressionService();
 
   ObjectiveModel objectiveModel = ObjectiveModel();
 
@@ -95,14 +95,14 @@ class ProgressionProvider with ChangeNotifier {
   }
 
   Future<void> changeObjective({
-    required int id,
+    required int idObjective,
     required String value,
     bool fetchError = true,
   }) async {
     try {
       onLoading(true);
-      await _service.changeObjective(id);
-      objectiveModel.setId = id;
+      await _service.changeObjective(idObjective);
+      objectiveModel.setId = idObjective;
       objectiveModel.setValue = value;
       notifyListeners();
     } catch (error) {

@@ -192,14 +192,12 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                 ),
                                 Expanded(
                                   child: CustomButton(
-                                    borderColor:
-                                        planProvider.planDayWeekList.isEmpty
-                                            ? ColorsPallete.gray40
-                                            : ColorsPallete.red70,
-                                    backgroundColor:
-                                        planProvider.planDayWeekList.isEmpty
-                                            ? ColorsPallete.gray40
-                                            : ColorsPallete.red70,
+                                    borderColor: planProvider.planDayWeekList.isEmpty
+                                        ? ColorsPallete.gray40
+                                        : ColorsPallete.red70,
+                                    backgroundColor: planProvider.planDayWeekList.isEmpty
+                                        ? ColorsPallete.gray40
+                                        : ColorsPallete.red70,
                                     radius: 50,
                                     text: Text(
                                       word.deleteTraining.toUpperCase(),
@@ -248,16 +246,12 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                               child: SingleChildScrollView(
                                 child: planProvider.planDayWeekList.isNotEmpty
                                     ? ListView.builder(
-                                        itemCount:
-                                            planProvider.planDayWeekList.length,
+                                        itemCount: planProvider.planDayWeekList.length,
                                         shrinkWrap: true,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
+                                        physics: const NeverScrollableScrollPhysics(),
                                         itemBuilder: (context, index) {
-                                          final weekPlan = planProvider
-                                              .planDayWeekList[index];
-                                          final day =
-                                              days[weekPlan.date.weekday - 1];
+                                          final weekPlan = planProvider.planDayWeekList[index];
+                                          final day = days[weekPlan.date.weekday - 1];
                                           return Container(
                                             margin: const EdgeInsets.symmetric(
                                               vertical: 12,
@@ -266,19 +260,12 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                               showDeleteing: showDeleting,
                                               title: day,
                                               content: DynamicTabNav(
-                                                backgroundColor:
-                                                    ColorsPallete.blue,
-                                                showPractice: weekPlan
-                                                    .practiceList.isNotEmpty,
-                                                showParcours: weekPlan
-                                                    .parcoursList.isNotEmpty,
-                                                showPhysic: weekPlan
-                                                    .physicList.isNotEmpty,
-                                                showOthers: weekPlan
-                                                    .othersList.isNotEmpty,
-                                                tabBarViewContent:
-                                                    tabContentList(
-                                                        word, weekPlan),
+                                                backgroundColor: ColorsPallete.blue,
+                                                showPractice: weekPlan.practiceList.isNotEmpty,
+                                                showParcours: weekPlan.parcoursList.isNotEmpty,
+                                                showPhysic: weekPlan.physicList.isNotEmpty,
+                                                showOthers: weekPlan.othersList.isNotEmpty,
+                                                tabBarViewContent: tabContentList(word, weekPlan),
                                                 tabSelected: _selectedTab,
                                                 onTap: (index) {
                                                   setState(() {
@@ -296,15 +283,11 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
                                             const SizedBox(
                                               height: 33.0,
                                             ),
-                                            SvgPicture.asset(
-                                                AppImageAssets.noData),
+                                            SvgPicture.asset(AppImageAssets.noData),
                                             Text(
                                               textAlign: TextAlign.center,
                                               word.emptyData,
-                                              style: textTheme.titleSmall!
-                                                  .copyWith(
-                                                      color:
-                                                          ColorsPallete.white),
+                                              style: textTheme.titleSmall!.copyWith(color: ColorsPallete.white),
                                             )
                                           ],
                                         ),
@@ -342,8 +325,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
       autoCloseOnTertiaryButtonClicked: true,
       autoCloseOnSencondButtonClicked: true,
       primaryButtonAction: (ctx) async {
-        await Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: false);
+        await Provider.of<PlanProvider>(context, listen: false).deletePlans(plans: [plan], isWeekly: false);
         await Provider.of<PlanProvider>(context, listen: false)
             .getPlans(
           startDate: widget.start,
@@ -356,8 +338,7 @@ class _MyPlanScreenState extends State<MyPlanScreen> {
         });
       },
       tertiaryButtonAction: (ctx) async {
-        await Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: true);
+        await Provider.of<PlanProvider>(context, listen: false).deletePlans(plans: [plan], isWeekly: true);
         Provider.of<PlanProvider>(context, listen: false)
             .getPlans(
           startDate: widget.start,

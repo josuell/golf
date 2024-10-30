@@ -14,15 +14,12 @@ class ProgressionService {
       Response response = await api
           .dio()
           .then(
-            (method) =>
-                method.get(ProgressionEndPoint.getNotes, queryParameters: {
+            (method) => method.get(ProgressionEndPoint.getNotes, queryParameters: {
               "gameSector": sector.gameSectorIndex,
             }),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return (response.data["progressionNoteItem"] as List)
-          .map((e) => ProgressionNoteModel.fromJson(e))
-          .toList();
+      return (response.data["progressionNoteItem"] as List).map((e) => ProgressionNoteModel.fromJson(e)).toList();
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

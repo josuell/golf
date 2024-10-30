@@ -47,8 +47,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
 
   void _previousControllerListener(BetterPlayerEvent event) {
     if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType ==
-            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
         (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
@@ -63,8 +62,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   }
 
   Future<void> fetchIssueDetails({bool refetch = false}) async {
-    SpeedTrainingProvider provider =
-        Provider.of<SpeedTrainingProvider>(context, listen: false);
+    SpeedTrainingProvider provider = Provider.of<SpeedTrainingProvider>(context, listen: false);
     await provider.getIssueDetails(issue: widget.issue);
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
@@ -143,9 +141,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
         ),
         key: _scaffoldKey,
         body: SafeArea(
-          child: !provider.isLoading &&
-                  widget.issue.details != null &&
-                  isInitialised
+          child: !provider.isLoading && widget.issue.details != null && isInitialised
               ? Column(
                   children: [
                     CustomAppBar(title: widget.issue.title),
@@ -183,8 +179,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                       ),
                                     ),
                                     Visibility(
-                                      visible: widget.issue.details!
-                                          .description!.isNotEmpty,
+                                      visible: widget.issue.details!.description!.isNotEmpty,
                                       child: Column(
                                         children: [
                                           const SizedBox(
@@ -202,19 +197,15 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                     ),
                                     ListView.builder(
                                         shrinkWrap: true,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
-                                        itemCount: widget
-                                            .issue.details?.solutions.length,
+                                        physics: const NeverScrollableScrollPhysics(),
+                                        itemCount: widget.issue.details?.solutions.length,
                                         itemBuilder: (context, index) {
                                           if ((widget.issue.details == null ||
-                                                  widget.issue.details!
-                                                      .solutions.isEmpty) &&
+                                                  widget.issue.details!.solutions.isEmpty) &&
                                               !provider.isLoading) {
                                             return const NoDataBloc();
                                           }
-                                          IssueSolution solution = widget
-                                              .issue.details!.solutions[index];
+                                          IssueSolution solution = widget.issue.details!.solutions[index];
                                           return Container(
                                             margin: const EdgeInsets.only(
                                               bottom: 16,
@@ -223,30 +214,22 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                               title: solution.title,
                                               onFavorite: (isFavorite) {
                                                 setState(() {
-                                                  solution.video.setFavorite =
-                                                      isFavorite;
+                                                  solution.video.setFavorite = isFavorite;
                                                 });
                                               },
-                                              videoUrl:
-                                                  solution.video.videoUrl!,
-                                              thumbnail:
-                                                  solution.video.thumbnail!,
-                                              isFavorite:
-                                                  solution.video.isFavorite,
-                                              trainingType:
-                                                  TrainingType.speedTraining,
+                                              videoUrl: solution.video.videoUrl!,
+                                              thumbnail: solution.video.thumbnail!,
+                                              isFavorite: solution.video.isFavorite,
+                                              trainingType: TrainingType.speedTraining,
                                               videoUuid: solution.video.uuid,
                                               description: solution.description,
-                                              duration:
-                                                  solution.video.duration!,
+                                              duration: solution.video.duration!,
                                               onThumbnailClicked: () {
                                                 _betterPlayerController.pause();
                                                 VideoUtils.displayVideo(
                                                   context: context,
-                                                  videoUrl:
-                                                      solution.video.videoUrl!,
-                                                  defaultImageUrl:
-                                                      solution.video.thumbnail!,
+                                                  videoUrl: solution.video.videoUrl!,
+                                                  defaultImageUrl: solution.video.thumbnail!,
                                                   videoModel: solution.video,
                                                 );
                                               },

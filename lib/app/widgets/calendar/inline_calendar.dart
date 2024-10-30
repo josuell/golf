@@ -6,9 +6,7 @@ import 'package:intl/intl.dart';
 
 class InlineCalendar extends StatefulWidget {
   final DateTime selectedDate;
-  final void Function(
-          DateTime selectedDate, DateTime startWeek, DateTime endWeek)
-      onSelectedDate;
+  final void Function(DateTime selectedDate, DateTime startWeek, DateTime endWeek) onSelectedDate;
 
   const InlineCalendar({
     Key? key,
@@ -39,10 +37,8 @@ class _InlineCalendarState extends State<InlineCalendar> {
     DateTime firstDayOfMonth = DateTime(date.year, date.month, 1);
     DateTime lastDayOfMonth = DateTime(date.year, date.month + 1, 0);
 
-    DateTime startDate =
-        firstDayOfMonth.subtract(Duration(days: firstDayOfMonth.weekday - 1));
-    DateTime endDate =
-        lastDayOfMonth.add(Duration(days: 7 - lastDayOfMonth.weekday));
+    DateTime startDate = firstDayOfMonth.subtract(Duration(days: firstDayOfMonth.weekday - 1));
+    DateTime endDate = lastDayOfMonth.add(Duration(days: 7 - lastDayOfMonth.weekday));
 
     while (startDate.isBefore(endDate)) {
       List<DateTime> week = [];
@@ -56,15 +52,12 @@ class _InlineCalendarState extends State<InlineCalendar> {
   }
 
   int _getInitialWeekIndex() {
-    DateTime firstDayOfMonth =
-        DateTime(selectedDate.year, selectedDate.month, 1);
+    DateTime firstDayOfMonth = DateTime(selectedDate.year, selectedDate.month, 1);
     return DateTime.now().difference(firstDayOfMonth).inDays ~/ 7;
   }
 
   bool _isSelected(DateTime date) {
-    return selectedDate.year == date.year &&
-        selectedDate.month == date.month &&
-        selectedDate.day == date.day;
+    return selectedDate.year == date.year && selectedDate.month == date.month && selectedDate.day == date.day;
   }
 
   void setWeek() {
@@ -172,19 +165,13 @@ class _InlineCalendarState extends State<InlineCalendar> {
                                             ),
                                           )
                                         : null,
-                                    padding: const EdgeInsets.only(
-                                        top: 6.3,
-                                        bottom: 6.0,
-                                        left: 10.0,
-                                        right: 10.0),
+                                    padding: const EdgeInsets.only(top: 6.3, bottom: 6.0, left: 10.0, right: 10.0),
                                     child: Column(
                                       children: [
                                         Text(
                                           days[dayIndex].substring(0, 3),
                                           style: textTheme.bodyMedium!.copyWith(
-                                            color: isSelected
-                                                ? Colors.white
-                                                : ColorsPallete.gray60,
+                                            color: isSelected ? Colors.white : ColorsPallete.gray60,
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
                                           ),
@@ -195,9 +182,7 @@ class _InlineCalendarState extends State<InlineCalendar> {
                                         Text(
                                           DateFormat('d').format(date),
                                           style: textTheme.bodyMedium!.copyWith(
-                                            color: isSelected
-                                                ? Colors.white
-                                                : ColorsPallete.gray60,
+                                            color: isSelected ? Colors.white : ColorsPallete.gray60,
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
                                           ),

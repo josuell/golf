@@ -6,11 +6,8 @@ import 'package:inside_golf_mobile/utils/common.dart';
 
 class CustomInlineCalendar extends StatefulWidget {
   final DateTime selectedDate;
-  final void Function(
-          DateTime selectedDate, DateTime startWeek, DateTime endWeek)
-      onSelectedDate;
-  const CustomInlineCalendar(
-      {super.key, required this.onSelectedDate, required this.selectedDate});
+  final void Function(DateTime selectedDate, DateTime startWeek, DateTime endWeek) onSelectedDate;
+  const CustomInlineCalendar({super.key, required this.onSelectedDate, required this.selectedDate});
 
   @override
   State<CustomInlineCalendar> createState() => _CustomInlineCalendarState();
@@ -41,8 +38,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     List<DateTime> dates = [];
 
     DateTime currentDate = startDate;
-    while (currentDate.isBefore(endDate) ||
-        currentDate.isAtSameMomentAs(endDate)) {
+    while (currentDate.isBefore(endDate) || currentDate.isAtSameMomentAs(endDate)) {
       dates.add(currentDate);
       currentDate = currentDate.add(const Duration(days: 1));
     }
@@ -60,8 +56,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
 
   List<List<DateTime>> divideMonthByWeek(DateTime month) {
     List<List<DateTime>> weeks = [];
-    final lastDayOfMonth = DateTime(month.year, month.month + 1, 1)
-        .subtract(const Duration(days: 1));
+    final lastDayOfMonth = DateTime(month.year, month.month + 1, 1).subtract(const Duration(days: 1));
     final firstMonday = getDayByIndex(month, 1);
     final lastSunday = getDayByIndex(lastDayOfMonth, 7);
 
@@ -88,8 +83,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     }
 
     // Subtract one day from the first day of the next month to get the last day of the current month
-    DateTime lastDayCurrentMonth =
-        firstDayNextMonth.subtract(const Duration(days: 1));
+    DateTime lastDayCurrentMonth = firstDayNextMonth.subtract(const Duration(days: 1));
 
     // Return the day of the last day of the current month, which gives the number of days in the month
     return lastDayCurrentMonth.day;
@@ -216,12 +210,10 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                               dates.length,
                               (dateIndex) {
                                 final date = dates[dateIndex];
-                                final bool isSelected =
-                                    (selectedDate.day == date.day &&
-                                        selectedDate.month == date.month &&
-                                        selectedDate.year == date.year);
-                                final String day =
-                                    days[date.weekday - 1].substring(0, 3);
+                                final bool isSelected = (selectedDate.day == date.day &&
+                                    selectedDate.month == date.month &&
+                                    selectedDate.year == date.year);
+                                final String day = days[date.weekday - 1].substring(0, 3);
                                 if (isSelected) {
                                   return Container(
                                     padding: const EdgeInsets.symmetric(
@@ -240,8 +232,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                       children: [
                                         Text(
                                           day,
-                                          style:
-                                              textTheme.displaySmall!.copyWith(
+                                          style: textTheme.displaySmall!.copyWith(
                                             color: Colors.white,
                                             fontSize: 14,
                                             fontWeight: FontWeight.bold,
@@ -252,8 +243,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                         ),
                                         Text(
                                           "${date.day}",
-                                          style:
-                                              textTheme.displaySmall!.copyWith(
+                                          style: textTheme.displaySmall!.copyWith(
                                             color: Colors.white,
                                             fontSize: 20,
                                             fontWeight: FontWeight.bold,
@@ -269,15 +259,12 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                       onPressed: () {
                                         setState(() {
                                           selectedDate = date;
-                                          months =
-                                              months[selectedDate.month - 1];
+                                          months = months[selectedDate.month - 1];
                                           print(
                                               "selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
                                         });
-                                        final (startWeek, endWeek) =
-                                            weekCorners();
-                                        widget.onSelectedDate(
-                                            selectedDate, startWeek, endWeek);
+                                        final (startWeek, endWeek) = weekCorners();
+                                        widget.onSelectedDate(selectedDate, startWeek, endWeek);
                                       },
                                       child: Column(
                                         children: [
@@ -285,8 +272,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                             width: double.maxFinite,
                                             child: Text(
                                               day,
-                                              style: textTheme.displaySmall!
-                                                  .copyWith(
+                                              style: textTheme.displaySmall!.copyWith(
                                                 fontSize: 14,
                                                 color: ColorsPallete.gray60,
                                               ),
@@ -298,8 +284,7 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                           ),
                                           Text(
                                             "${date.day}",
-                                            style: textTheme.displaySmall!
-                                                .copyWith(
+                                            style: textTheme.displaySmall!.copyWith(
                                               fontSize: 20,
                                               color: ColorsPallete.gray60,
                                               fontWeight: FontWeight.bold,

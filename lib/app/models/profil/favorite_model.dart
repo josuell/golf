@@ -3,7 +3,7 @@ import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 
 class FavoriteModel {
   final TrainingType? type;
-  final List<VideoModel>? items;
+  List<VideoModel>? items;
 
   FavoriteModel({
     this.type,

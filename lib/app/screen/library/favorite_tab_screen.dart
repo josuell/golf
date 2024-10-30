@@ -22,8 +22,7 @@ class FavoriteTabScreen extends StatefulWidget {
   State<FavoriteTabScreen> createState() => _FavoriteTabScreenState();
 }
 
-class _FavoriteTabScreenState extends State<FavoriteTabScreen>
-    with SingleTickerProviderStateMixin {
+class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTickerProviderStateMixin {
   bool showDeleting = false;
   late TabController _tabController;
   bool isTraining = true;

@@ -52,8 +52,7 @@ class QuestionModel {
     }
     improvementTactic = json['improvementTactic'];
     improvementMental = json['improvementMental'];
-    questionParameters =
-        SectionParametersModel.fromJson(json['questionParameters']);
+    questionParameters = SectionParametersModel.fromJson(json['questionParameters']);
     isAnsweredQuestion = json['isAnsweredQuestion'] ?? true;
   }
 

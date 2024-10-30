@@ -71,15 +71,13 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                 const SizedBox(height: 24),
                 PlanTabNav(
                   onInitialized: (controller) {
-                    controller.animateTo(
-                        (widget.planCreatedModel.navigation.trainingIndex) - 1);
+                    controller.animateTo((widget.planCreatedModel.navigation.trainingIndex) - 1);
                   },
                   tabBarViewContent: [
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.practice,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              PlanTrainingType.practice
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.practice
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -91,8 +89,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.parcours,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              PlanTrainingType.parcours
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.parcours
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -104,8 +101,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.physics,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              PlanTrainingType.physics
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.physics
                           ? widget.planCreatedModel
                           : null,
                       onCallback: () {
@@ -117,10 +113,8 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     AddTrainingForm(
                       video: widget.video,
                       navigationType: PlanTrainingType.other,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              PlanTrainingType.other
-                          ? widget.planCreatedModel
-                          : null,
+                      planCreatedModel:
+                          widget.planCreatedModel.navigation == PlanTrainingType.other ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -169,15 +163,13 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       height: 90,
                       width: 90,
                       child: VideoDetailsPreview(
-                        defaultImageUrl:
-                            widget.planCreatedModel.video!.videoThumbnail,
+                        defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail,
                         playIconSize: 30,
                         onThumbnailClicked: () {
                           VideoUtils.displayVideo(
                             context: context,
                             videoUrl: widget.planCreatedModel.video!.videoUrl,
-                            defaultImageUrl:
-                                widget.planCreatedModel.video!.videoThumbnail,
+                            defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail,
                           );
                         },
                       ),
@@ -211,9 +203,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                             height: 4,
                           ),
                           Visibility(
-                            visible: widget
-                                    .planCreatedModel.sectorPlanModel!.sector !=
-                                null,
+                            visible: widget.planCreatedModel.sectorPlanModel!.sector != null,
                             child: Column(
                               children: [
                                 Text(

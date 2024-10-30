@@ -17,8 +17,7 @@ class SubscriptionScreen extends StatefulWidget {
   State<SubscriptionScreen> createState() => _SubscriptionScreenState();
 }
 
-class _SubscriptionScreenState extends State<SubscriptionScreen>
-    with SingleTickerProviderStateMixin {
+class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTickerProviderStateMixin {
   List<SubscriptionOfferModel> offers = [];
   late TabController _tabController;
   int _index = 0;
@@ -28,16 +27,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
   @override
   void initState() {
     super.initState();
-    lastOffersSelected =
-        List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
+    lastOffersSelected = List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
       var subscription = SubscriptionModel.defaultSubscriptions[index];
       if (subscription.fixedPrice) {
         return subscription.offers!;
       }
       return [subscription.offers!.first];
     });
-    subscriptionScreens =
-        List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
+    subscriptionScreens = List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
       return SubscriptionTabScreen(
         subscription: SubscriptionModel.defaultSubscriptions[index],
         offerSelected: (value) {
@@ -98,9 +95,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                         width: double.maxFinite,
                         margin: const EdgeInsets.all(15),
                         padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(16),
-                            color: ColorsPallete.gray),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.gray),
                         child: TabBar(
                           controller: _tabController,
                           dividerColor: Colors.transparent,
@@ -118,15 +113,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                           ),
                           unselectedLabelColor: ColorsPallete.gray70,
                           labelColor: ColorsPallete.green60,
-                          labelStyle: textTheme.displaySmall!
-                              .copyWith(color: ColorsPallete.green60),
+                          labelStyle: textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
                           tabAlignment: TabAlignment.fill,
                           tabs: List.generate(
                             SubscriptionModel.defaultSubscriptions.length,
                             (index) {
-                              return Text(SubscriptionModel
-                                  .defaultSubscriptions[index].name
-                                  .toUpperCase());
+                              return Text(SubscriptionModel.defaultSubscriptions[index].name.toUpperCase());
                             },
                           ),
                         ),
@@ -204,8 +196,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen>
                 CollapsibleBloc(
                     //Widget used for the question
                     heading: Text("Put your question here",
-                        style: textTheme.titleSmall!.copyWith(
-                            fontSize: 16, color: ColorsPallete.blue80)),
+                        style: textTheme.titleSmall!.copyWith(fontSize: 16, color: ColorsPallete.blue80)),
                     //Content of the question
                     content: Padding(
                         padding: const EdgeInsets.symmetric(vertical: 10),

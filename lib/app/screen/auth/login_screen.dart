@@ -220,9 +220,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Text(
                     word.or,
-                    style: textTheme.displayLarge!.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ColorsPallete.blue80),
+                    style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: ColorsPallete.blue80),
                   ),
                   const SizedBox(
                     width: 16,

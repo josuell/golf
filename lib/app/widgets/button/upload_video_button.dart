@@ -1,9 +1,9 @@
-import 'package:cached_network_image/cached_network_image.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/import/choice_video_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/library_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
@@ -63,8 +63,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     return Consumer<PlanProvider>(builder: (context, planProvider, _) {
       return InkWell(
         onTap: () {
-          if (!widget.enableThumbnailClicked! ||
-              (widget.enableThumbnailClicked! && video == null)) {
+          if (!widget.enableThumbnailClicked! || (widget.enableThumbnailClicked! && video == null)) {
             _dialogBuilder(widget.menuImportData, word);
           }
         },
@@ -103,7 +102,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                       child: video != null
                           ? ClipRRect(
                               borderRadius: BorderRadius.circular(16),
-                              child: CachedNetworkImage(
+                              child: CustomCachedImage(
                                 imageUrl: video!.videoThumbnail,
                               ),
                             )
@@ -173,8 +172,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     );
   }
 
-  Future<void> _dialogBuilder(
-      List<MenuImportListModel> menuImportData, AppLocalizations word) async {
+  Future<void> _dialogBuilder(List<MenuImportListModel> menuImportData, AppLocalizations word) async {
     showDialog(
       context: context,
       builder: (BuildContext ctx) {

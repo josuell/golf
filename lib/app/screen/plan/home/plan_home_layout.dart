@@ -103,12 +103,10 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                       ),
                       Expanded(
                         child: CustomButton(
-                          borderColor: planProvider.trainingOfTheDay.isEmpty
-                              ? ColorsPallete.gray40
-                              : ColorsPallete.red70,
-                          backgroundColor: planProvider.trainingOfTheDay.isEmpty
-                              ? ColorsPallete.gray40
-                              : ColorsPallete.red70,
+                          borderColor:
+                              planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
+                          backgroundColor:
+                              planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
                           radius: 50,
                           text: Text(
                             word.deleteTraining.toUpperCase(),
@@ -159,8 +157,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             itemCount: planProvider.trainingOfTheDay.length,
                             itemBuilder: (context, index) {
                               final plan = planProvider.trainingOfTheDay[index];
-                              final DateFormat dateFormat =
-                                  DateFormat("HH'h'mm");
+                              final DateFormat dateFormat = DateFormat("HH'h'mm");
                               return Container(
                                 margin: const EdgeInsets.symmetric(
                                   vertical: 12,
@@ -245,8 +242,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               Text(
                                 textAlign: TextAlign.center,
                                 word.emptyData,
-                                style: textTheme.titleSmall!
-                                    .copyWith(color: ColorsPallete.white),
+                                style: textTheme.titleSmall!.copyWith(color: ColorsPallete.white),
                               )
                             ],
                           ),
@@ -291,16 +287,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
       primaryButtonAction: (ctx) async {
-        Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: false).then((onValue) {
+        Provider.of<PlanProvider>(context, listen: false).deletePlans(plans: [plan], isWeekly: false).then((onValue) {
           setState(() {
             showDeleting = false;
           });
         });
       },
       tertiaryButtonAction: (ctx) async {
-        Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: true).then((onValue) {
+        Provider.of<PlanProvider>(context, listen: false).deletePlans(plans: [plan], isWeekly: true).then((onValue) {
           setState(() {
             showDeleting = false;
           });

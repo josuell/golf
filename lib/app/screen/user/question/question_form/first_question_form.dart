@@ -114,9 +114,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           GridView.builder(
-            itemCount: widget.objectives.length.isOdd
-                ? widget.objectives.length - 1
-                : widget.objectives.length,
+            itemCount: widget.objectives.length.isOdd ? widget.objectives.length - 1 : widget.objectives.length,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -141,8 +139,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           Visibility(
             visible: widget.objectives.length.isOdd,
             child: SelectionTag(
-              isSelected:
-                  userProvider.objectifResponse == widget.objectives.length,
+              isSelected: userProvider.objectifResponse == widget.objectives.length,
               onTap: () {
                 userProvider.setObjectifResponse(widget.objectives.length);
               },
@@ -159,8 +156,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(
-                widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
+            dropdownList: List.generate(widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
             labelText: word.question1Index,
             selectedValue: "${userProvider.hcpResponse.toString()} HPC",
             onChange: (dropIndex, value) {

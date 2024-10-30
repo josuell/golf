@@ -46,9 +46,7 @@ class SquareImageButton extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: theme.labelMedium!.copyWith(
-                      fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal),
+                  style: theme.labelMedium!.copyWith(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                 ),
               ),
             )

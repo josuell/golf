@@ -87,8 +87,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer3<ProgramProvider, HelperProvider, ProfilProvider>(builder:
-        (context, programProvider, libraryProvider, profilProvider, _) {
+    return Consumer3<ProgramProvider, HelperProvider, ProfilProvider>(
+        builder: (context, programProvider, libraryProvider, profilProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
@@ -136,9 +136,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                             width: MediaQuery.of(context).size.width,
                             child: CustomAppBar(
                               title: widget.subProgramTitle[0].toUpperCase() +
-                                  widget.subProgramTitle
-                                      .substring(1)
-                                      .toLowerCase(),
+                                  widget.subProgramTitle.substring(1).toLowerCase(),
                               isWhite: true,
                               // autoPop: false,
                               // onPressed: () {
@@ -186,8 +184,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   Text(
                                     widget.subProgramDetails.description!,
                                     overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!
-                                        .copyWith(fontWeight: FontWeight.bold),
+                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(
                                     height: 20,
@@ -201,14 +198,12 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                     child: Column(
                                       children: [
                                         Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.center,
+                                          crossAxisAlignment: CrossAxisAlignment.center,
                                           children: [
                                             SizedBox(
                                               height: 60,
                                               child: CoachContainer(
-                                                coaches: widget
-                                                    .subProgramDetails.coachs!,
+                                                coaches: widget.subProgramDetails.coachs!,
                                               ),
                                             ),
                                             verticalDivider(),
@@ -217,8 +212,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             ),
                                             Text(
                                               "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
-                                              style: textTheme.displayLarge!
-                                                  .copyWith(
+                                              style: textTheme.displayLarge!.copyWith(
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -239,8 +233,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                               width: 8,
                                             ),
                                             DurationText(
-                                              duration: widget.subProgramDetails
-                                                  .programDuration(),
+                                              duration: widget.subProgramDetails.programDuration(),
                                             ),
                                           ],
                                         ),
@@ -248,8 +241,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           height: 8,
                                         ),
                                         Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
+                                          crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
                                             Text(
                                               word.realize,
@@ -258,37 +250,24 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             const SizedBox(
                                               width: 6,
                                             ),
-                                            Expanded(child:
-                                                Builder(builder: (context) {
-                                              var percent = widget
-                                                  .subProgramDetails
-                                                  .percentCompleted()
-                                                  .round();
+                                            Expanded(child: Builder(builder: (context) {
+                                              var percent = widget.subProgramDetails.percentCompleted().round();
                                               return Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
+                                                mainAxisAlignment: MainAxisAlignment.end,
                                                 children: [
                                                   Text(
                                                     "$percent%",
-                                                    style: textTheme
-                                                        .displayMedium!
-                                                        .copyWith(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: ColorsPallete
-                                                          .orange60,
+                                                    style: textTheme.displayMedium!.copyWith(
+                                                      fontWeight: FontWeight.bold,
+                                                      color: ColorsPallete.orange60,
                                                     ),
                                                   ),
                                                   LinearPercentIndicator(
                                                     lineHeight: 15,
-                                                    backgroundColor:
-                                                        Colors.white,
+                                                    backgroundColor: Colors.white,
                                                     percent: percent / 100,
-                                                    barRadius:
-                                                        const Radius.circular(
-                                                            8),
-                                                    progressColor:
-                                                        ColorsPallete.orange60,
+                                                    barRadius: const Radius.circular(8),
+                                                    progressColor: ColorsPallete.orange60,
                                                   )
                                                 ],
                                               );
@@ -309,16 +288,12 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                     height: 16,
                                   ),
                                   ListView.builder(
-                                    itemCount:
-                                        widget.subProgramDetails.plans.length,
+                                    itemCount: widget.subProgramDetails.plans.length,
                                     shrinkWrap: true,
                                     padding: EdgeInsets.zero,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
+                                    physics: const NeverScrollableScrollPhysics(),
                                     itemBuilder: (context, index) {
-                                      if (widget.subProgramDetails.plans
-                                              .isEmpty &&
-                                          !programProvider.isLoading) {
+                                      if (widget.subProgramDetails.plans.isEmpty && !programProvider.isLoading) {
                                         return const NoDataBloc();
                                       }
                                       return Container(
@@ -326,23 +301,16 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                           vertical: 8,
                                         ),
                                         child: StepWidget(
-                                          plan: widget
-                                              .subProgramDetails.plans[index],
-                                          isEnabled: widget.subProgramDetails
-                                                  .isEnabled ??
-                                              false,
+                                          plan: widget.subProgramDetails.plans[index],
+                                          isEnabled: widget.subProgramDetails.isEnabled ?? false,
                                           trainingType: TrainingType.program,
                                           onRefresh: () async {
                                             fetchPlan(refetchOnNull: true);
                                           },
                                           onFavorite: (isFavorite) {
                                             setState(() {
-                                              for (var element in widget
-                                                  .subProgramDetails
-                                                  .plans[index]
-                                                  .stepPlanList) {
-                                                element.video.setFavorite =
-                                                    isFavorite;
+                                              for (var element in widget.subProgramDetails.plans[index].stepPlanList) {
+                                                element.video.setFavorite = isFavorite;
                                               }
                                             });
                                           },
@@ -377,13 +345,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   builder: (_) {
                                     return PurchaseScreen(
                                       isOffer: false,
-                                      offerModel:
-                                          widget.subProgramDetails.offer!,
+                                      offerModel: widget.subProgramDetails.offer!,
                                       title: widget.subProgramTitle,
-                                      imageUrl:
-                                          widget.subProgramDetails.imageUrl,
-                                      subProgramDetails:
-                                          widget.subProgramDetails,
+                                      imageUrl: widget.subProgramDetails.imageUrl,
+                                      subProgramDetails: widget.subProgramDetails,
                                     );
                                   },
                                 ),
@@ -398,11 +363,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   text: word.toSubscribe,
                                   backgroundColor: ColorsPallete.blue80,
                                   onPressed: () {
-                                    var provider = Provider.of<HelperProvider>(
-                                        context,
-                                        listen: false);
-                                    var tabController =
-                                        provider.persistentTabController;
+                                    var provider = Provider.of<HelperProvider>(context, listen: false);
+                                    var tabController = provider.persistentTabController;
                                     if (tabController != null) {
                                       tabController.jumpToTab(
                                         BottomTabbarConstants.profil,

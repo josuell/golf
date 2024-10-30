@@ -30,11 +30,8 @@ class ProgramPlanModel {
       improvements: List<String>.from(json["improvements"] as List),
       imageUrl: json["imageUrl"] ?? "",
       stepPlanDescription: json["description"],
-      coaches:
-          (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
-      stepPlanList: (json["stepPlans"] as List)
-          .map((e) => ProgramStepPlanModel.fromJson(e))
-          .toList(),
+      coaches: (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
+      stepPlanList: (json["stepPlans"] as List).map((e) => ProgramStepPlanModel.fromJson(e)).toList(),
     );
   }
 
@@ -47,8 +44,7 @@ class ProgramPlanModel {
   }
 
   double stepCompletedInPercent() {
-    var completed =
-        stepPlanList.where((element) => element.video.isViewed!).length;
+    var completed = stepPlanList.where((element) => element.video.isViewed!).length;
     return (completed / (stepPlanList.isEmpty ? 1 : stepPlanList.length)) * 100;
   }
 }

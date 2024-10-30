@@ -30,13 +30,10 @@ class _StepWidgetState extends State<StepWidget> {
   @override
   Widget build(BuildContext context) {
     final checkIfAllViewed =
-        widget.plan.stepPlanList.where((plan) => plan.video.isViewed!).length ==
-            widget.plan.stepPlanList.length;
+        widget.plan.stepPlanList.where((plan) => plan.video.isViewed!).length == widget.plan.stepPlanList.length;
 
-    final isFavorite = widget.plan.stepPlanList
-            .where((plan) => plan.video.isFavorite!)
-            .length ==
-        widget.plan.stepPlanList.length;
+    final isFavorite =
+        widget.plan.stepPlanList.where((plan) => plan.video.isFavorite!).length == widget.plan.stepPlanList.length;
 
     return StepListTile(
       imageUrl: widget.plan.imageUrl!,
@@ -49,14 +46,11 @@ class _StepWidgetState extends State<StepWidget> {
       trainingType: widget.trainingType,
       isFavorite: isFavorite,
       onChangeFavorite: () async {
-        var profilProvider =
-            Provider.of<ProfilProvider>(context, listen: false);
+        var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
         if (isFavorite) {
           await profilProvider
               .removeFavorite(
-            uuidList: widget.plan.stepPlanList
-                .map((element) => element.video.uuid)
-                .toList(),
+            uuidList: widget.plan.stepPlanList.map((element) => element.video.uuid).toList(),
           )
               .then((value) {
             if (widget.onFavorite != null) {

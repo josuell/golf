@@ -34,10 +34,8 @@ class _DateTextFieldState extends State<DateTextField> {
         List<DateTime?>? datePicked = await datePicker(word, textTheme);
         setState(() {
           if (datePicked != null) {
-            apiDateFormat =
-                DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked[0]!);
-            String formattedDateString =
-                DateFormat("dd/MM/yyyy", "fr_FR").format(datePicked[0]!);
+            apiDateFormat = DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked[0]!);
+            String formattedDateString = DateFormat("dd/MM/yyyy", "fr_FR").format(datePicked[0]!);
             dateFieldValidate = true;
             dateInputController.text = formattedDateString;
           } else {
@@ -76,8 +74,7 @@ class _DateTextFieldState extends State<DateTextField> {
     );
   }
 
-  Future<List<DateTime?>?> datePicker(
-      AppLocalizations word, TextTheme textTheme) async {
+  Future<List<DateTime?>?> datePicker(AppLocalizations word, TextTheme textTheme) async {
     List<DateTime?>? dateSelected = await showCalendarDatePicker2Dialog(
       context: context,
       dialogBackgroundColor: Colors.white,

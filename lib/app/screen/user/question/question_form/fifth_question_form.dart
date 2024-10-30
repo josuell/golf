@@ -138,8 +138,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 ),
                 itemBuilder: (context, index) {
                   return SelectionTag(
-                    isSelected:
-                        userProvider.technicResponse.contains(index + 1),
+                    isSelected: userProvider.technicResponse.contains(index + 1),
                     onTap: () {
                       userProvider.setTechnicResponse(index + 1);
                     },
@@ -168,8 +167,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    word.improvementPhysicDescription(
-                        1, widget.improvementPhysicValue.length),
+                    word.improvementPhysicDescription(1, widget.improvementPhysicValue.length),
                     style: textTheme.displaySmall!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
@@ -199,19 +197,14 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     child: TagWithDropdown(
                       dropdownList: List.generate(
                         widget.improvementPhysicValue.length,
-                        (impValuePhysicIndex) =>
-                            (impValuePhysicIndex + 1).toString(),
+                        (impValuePhysicIndex) => (impValuePhysicIndex + 1).toString(),
                       ),
-                      tagText: widget.improvementPhysic.values
-                          .elementAt(impPhysicIndex),
+                      tagText: widget.improvementPhysic.values.elementAt(impPhysicIndex),
                       tagIndex: impPhysicIndex,
-                      selectedValue: userProvider.physicResponse.values
-                          .elementAt(impPhysicIndex)
-                          .toString(),
+                      selectedValue: userProvider.physicResponse.values.elementAt(impPhysicIndex).toString(),
                       preffixText: "/${widget.improvementPhysicValue.length}",
                       onCallback: (dropIndex, tagIndex) {
-                        userProvider.setPhysicResponse(
-                            tagIndex, (dropIndex + 1));
+                        userProvider.setPhysicResponse(tagIndex, (dropIndex + 1));
                       },
                     ),
                   );

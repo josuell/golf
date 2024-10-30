@@ -71,8 +71,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
   }
 
   void setSectorList() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     switch (widget.navigationType) {
       case PlanTrainingType.practice:
         sectorPracticePlanList = planProvider.trainingDataPlan.practice!;
@@ -185,9 +184,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             hintText: word.chooseTrainingTime,
             labelText: word.time,
             direction: Axis.vertical,
-            selectedValue: planModel?.duration == null
-                ? null
-                : planModel!.duration!.duration,
+            selectedValue: planModel?.duration == null ? null : planModel!.duration!.duration,
             autoSelectLastIndex: false,
             onChange: (index, labelIndex) {
               setState(() {
@@ -199,14 +196,10 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
           (widget.navigationType == PlanTrainingType.practice)
               ? LabelWithDropdown(
                   isExpanded: false,
-                  dropdownList: sectorPracticePlanList
-                      .map((sector) => sector.sector!)
-                      .toList(),
+                  dropdownList: sectorPracticePlanList.map((sector) => sector.sector!).toList(),
                   labelText: word.sector,
                   autoSelectLastIndex: false,
-                  selectedValue: planModel?.sectorPlanModel == null
-                      ? null
-                      : planModel!.sectorPlanModel!.sector,
+                  selectedValue: planModel?.sectorPlanModel == null ? null : planModel!.sectorPlanModel!.sector,
                   direction: Axis.vertical,
                   hintText: word.chooseSector,
                   onChange: (index, labelIndex) {
@@ -227,18 +220,14 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
           themeList.isNotEmpty
               ? LabelWithDropdown(
                   isExpanded: false,
-                  dropdownList: themeList.isNotEmpty
-                      ? themeList.map((theme) => theme.title).toList()
-                      : [],
+                  dropdownList: themeList.isNotEmpty ? themeList.map((theme) => theme.title).toList() : [],
                   labelText: word.theme,
                   direction: Axis.vertical,
-                  selectedValue:
-                      planModel?.theme == null ? null : planModel!.theme!.title,
+                  selectedValue: planModel?.theme == null ? null : planModel!.theme!.title,
                   hintText: word.chooseTheme,
                   onChange: (index, labelIndex) {
                     setState(() {
-                      planModel!.setTheme =
-                          planModel!.sectorPlanModel!.theme![index];
+                      planModel!.setTheme = planModel!.sectorPlanModel!.theme![index];
                     });
                   },
                 )
@@ -253,8 +242,7 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
                 ),
           const SizedBox(height: 16),
           UploadVideoButton(
-            menuImportData:
-                planProvider.menuImportList.map((menu) => menu).toList(),
+            menuImportData: planProvider.menuImportList.map((menu) => menu).toList(),
             video: planModel!.video,
             onSelectVideo: (video) {
               setState(() {
@@ -268,19 +256,13 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
               IgnorePointer(
                 ignoring: !stateCondition(),
                 child: CustomButton(
-                  backgroundColor: stateCondition()
-                      ? ColorsPallete.green60
-                      : ColorsPallete.gray50,
-                  borderColor: stateCondition()
-                      ? ColorsPallete.green60
-                      : ColorsPallete.gray50,
+                  backgroundColor: stateCondition() ? ColorsPallete.green60 : ColorsPallete.gray50,
+                  borderColor: stateCondition() ? ColorsPallete.green60 : ColorsPallete.gray50,
                   text: Text(
                     widget.planCreatedModel == null
                         ? word.validateTraining.toUpperCase()
                         : word.saveChanges.toUpperCase(),
-                    style: textTheme.labelLarge!.copyWith(
-                        color: ColorsPallete.white,
-                        fontWeight: FontWeight.w700),
+                    style: textTheme.labelLarge!.copyWith(color: ColorsPallete.white, fontWeight: FontWeight.w700),
                   ),
                   onPressed: () {
                     setState(() {

@@ -18,8 +18,7 @@ class ProfilScreen extends StatefulWidget {
   State<ProfilScreen> createState() => _ProfilScreenState();
 }
 
-class _ProfilScreenState extends State<ProfilScreen>
-    with SingleTickerProviderStateMixin {
+class _ProfilScreenState extends State<ProfilScreen> with SingleTickerProviderStateMixin {
   bool tabIsStack = false;
   late TabController _controller;
 

@@ -31,23 +31,27 @@ class TrainingFaultDetailsScreen extends StatefulWidget {
   });
 
   @override
-  State<TrainingFaultDetailsScreen> createState() =>
-      _TrainingFaultDetailsScreenState();
+  State<TrainingFaultDetailsScreen> createState() => _TrainingFaultDetailsScreenState();
 }
 
-class _TrainingFaultDetailsScreenState
-    extends State<TrainingFaultDetailsScreen> {
+class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
+  late BetterPlayerController? _previousPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final int currentTabIndex = ConstantValue.trainingIndex;
   bool isInitialised = false;
 
   @override
   void initState() {
+    super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await getFaultDetails();
     });
-    super.initState();
+    _previousPlayerController = widget.previousController;
+
+    if (_previousPlayerController != null) {
+      _previousPlayerController!.addEventsListener(_previousControllerListener);
+    }
   }
 
   getFaultDetails() async {
@@ -86,26 +90,22 @@ class _TrainingFaultDetailsScreenState
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-    _betterPlayerController.addEventsListener(_previousControllerListener);
     setState(() {
       isInitialised = true;
     });
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType ==
-            BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
-      if (currentTabIndex != ConstantValue.currentTabIndex) {
-        _betterPlayerController.pause();
-      }
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousPlayerController!.pause();
     }
   }
 
   @override
   void dispose() {
-    _betterPlayerController.removeEventsListener(_previousControllerListener);
+    if (_previousPlayerController != null) {
+      _previousPlayerController!.removeEventsListener(_previousControllerListener);
+    }
     super.dispose();
   }
 
@@ -140,9 +140,7 @@ class _TrainingFaultDetailsScreenState
           child: Scaffold(
             key: _scaffoldKey,
             body: SafeArea(
-              child: !provider.isLoading &&
-                      provider.trainingFaultDetails.videoUrl != null &&
-                      isInitialised
+              child: !provider.isLoading && provider.trainingFaultDetails.videoUrl != null && isInitialised
                   ? Column(
                       children: [
                         CustomAppBar(
@@ -173,29 +171,24 @@ class _TrainingFaultDetailsScreenState
                                       horizontal: 16,
                                     ),
                                     child: Column(
-                                      crossAxisAlignment:
-                                          CrossAxisAlignment.start,
+                                      crossAxisAlignment: CrossAxisAlignment.start,
                                       children: [
                                         Text(
-                                          provider
-                                              .trainingFaultDetails.subTitle!,
-                                          style:
-                                              textTheme.displayLarge!.copyWith(
+                                          provider.trainingFaultDetails.subTitle!,
+                                          style: textTheme.displayLarge!.copyWith(
                                             fontWeight: FontWeight.bold,
                                             color: ColorsPallete.blue80,
                                           ),
                                         ),
                                         Visibility(
-                                          visible: provider.trainingFaultDetails
-                                              .description!.isNotEmpty,
+                                          visible: provider.trainingFaultDetails.description!.isNotEmpty,
                                           child: Column(
                                             children: [
                                               const SizedBox(
                                                 height: 5,
                                               ),
                                               Text(
-                                                provider.trainingFaultDetails
-                                                    .description!,
+                                                provider.trainingFaultDetails.description!,
                                                 style: textTheme.displayMedium,
                                               ),
                                             ],
@@ -209,31 +202,23 @@ class _TrainingFaultDetailsScreenState
                                   ),
                                   ListView.builder(
                                     shrinkWrap: true,
-                                    physics:
-                                        const NeverScrollableScrollPhysics(),
-                                    itemCount: provider.trainingFaultDetails
-                                            .solutions?.length ??
-                                        0,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemCount: provider.trainingFaultDetails.solutions?.length ?? 0,
                                     itemBuilder: (context, index) {
-                                      final solution = provider
-                                          .trainingFaultDetails
-                                          .solutions![index];
+                                      final solution = provider.trainingFaultDetails.solutions![index];
                                       return Container(
                                         padding: const EdgeInsets.symmetric(
                                           horizontal: 16,
                                         ),
-                                        margin:
-                                            const EdgeInsets.only(bottom: 16),
+                                        margin: const EdgeInsets.only(bottom: 16),
                                         child: CorrectionListTile(
                                           title: solution.title,
-                                          onFavorite: (isFavorite) {
+                                          onFavorite: (isFavorite) async {
                                             setState(() {
-                                              solution.video.setFavorite =
-                                                  isFavorite;
+                                              solution.video.setFavorite = isFavorite;
                                             });
                                           },
-                                          trainingType:
-                                              TrainingType.trainingFaute,
+                                          trainingType: TrainingType.trainingFaute,
                                           videoUrl: solution.video.videoUrl!,
                                           videoUuid: solution.video.uuid,
                                           thumbnail: solution.video.thumbnail!,
@@ -244,10 +229,8 @@ class _TrainingFaultDetailsScreenState
                                             _betterPlayerController.pause();
                                             VideoUtils.displayVideo(
                                               context: context,
-                                              videoUrl:
-                                                  solution.video.videoUrl!,
-                                              defaultImageUrl:
-                                                  solution.video.thumbnail!,
+                                              videoUrl: solution.video.videoUrl!,
+                                              defaultImageUrl: solution.video.thumbnail!,
                                               videoModel: solution.video,
                                             );
                                           },

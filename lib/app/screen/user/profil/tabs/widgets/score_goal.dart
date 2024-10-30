@@ -29,8 +29,7 @@ class _ScoringGoalState extends State<ScoringGoal> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgressionProvider>(
-        builder: (context, progressionProvider, _) {
+    return Consumer<ProgressionProvider>(builder: (context, progressionProvider, _) {
       selectedIndex = (progressionProvider.objectiveModel.id! - 1);
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -69,7 +68,7 @@ class _ScoringGoalState extends State<ScoringGoal> {
                       isSelected: selectedIndex == index,
                       onPressed: () {
                         progressionProvider.changeObjective(
-                          id: selectedIndex + 1,
+                          idObjective: index + 1,
                           value: goalList[index],
                         );
                       },

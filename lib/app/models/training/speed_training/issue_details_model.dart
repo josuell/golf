@@ -23,9 +23,7 @@ class IssueDetailsModel {
       description: json["description"] ?? "",
       videoUrl: json["videoUrl"] ?? "",
       thumbnail: json["thumbnail"] ?? "",
-      solutions: (json["solutions"] as List)
-          .map((e) => IssueSolution.fromJson(e))
-          .toList(),
+      solutions: (json["solutions"] as List).map((e) => IssueSolution.fromJson(e)).toList(),
       uuid: json["uuid"] ?? "",
     );
   }

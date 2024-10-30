@@ -19,9 +19,7 @@ class SectorPlanModel {
 
   factory SectorPlanModel.fromJson(Map<String, dynamic> json) {
     var themeList = json['theme'] as List;
-    List<ThemePlanModel> themeObjects = themeList
-        .map((themeJson) => ThemePlanModel.fromJson(themeJson))
-        .toList();
+    List<ThemePlanModel> themeObjects = themeList.map((themeJson) => ThemePlanModel.fromJson(themeJson)).toList();
 
     return SectorPlanModel(
       id: json['id'],

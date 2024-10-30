@@ -24,15 +24,9 @@ class PercentPlanModel {
       totalDay: TotalPercentPlanModel.fromJson(json["totalDay"]),
       totalWeek: TotalPercentPlanModel.fromJson(json["totalWeek"]),
       totalMonth: TotalPercentPlanModel.fromJson(json["totalMonth"]),
-      daily: (json["data"]["daily"] as List)
-          .map((e) => PercentDayPlanModel.fromJson(e))
-          .toList(),
-      weekly: (json["data"]["weekly"] as List)
-          .map((e) => PercentWeekPlanModel.fromJson(e))
-          .toList(),
-      month: (json["data"]["monthly"] as List)
-          .map((e) => PercentMonthPlanModel.fromJson(e))
-          .toList(),
+      daily: (json["data"]["daily"] as List).map((e) => PercentDayPlanModel.fromJson(e)).toList(),
+      weekly: (json["data"]["weekly"] as List).map((e) => PercentWeekPlanModel.fromJson(e)).toList(),
+      month: (json["data"]["monthly"] as List).map((e) => PercentMonthPlanModel.fromJson(e)).toList(),
     );
   }
 }

@@ -26,8 +26,7 @@ class ShareWithFriendsButton extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         try {
-          var link = await Provider.of<HelperProvider>(context, listen: false)
-              .shareLink();
+          var link = await Provider.of<HelperProvider>(context, listen: false).shareLink();
           await Share.share(link);
         } catch (error) {
           if (context.mounted) {
@@ -42,8 +41,7 @@ class ShareWithFriendsButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(8),
         height: 59,
-        decoration: BoxDecoration(
-            color: ColorsPallete.blue, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: ColorsPallete.blue, borderRadius: BorderRadius.circular(16)),
         child: Row(
           children: [
             avatarsContainer(4),
@@ -105,9 +103,7 @@ class ShareWithFriendsButton extends StatelessWidget {
       child: Container(
         width: 43,
         height: 43,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(100),
-            color: ColorsPallete.blue),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(100), color: ColorsPallete.blue),
         child: Padding(
             padding: const EdgeInsets.all(3),
             child: CustomCircleAvatar(

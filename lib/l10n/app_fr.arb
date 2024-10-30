@@ -260,6 +260,8 @@
     "putting":"Putting",
     "autGreen":"Aut du Green",
     "attGreen":"Att du green",
+    "autGreenText":"Autour du Green",
+    "attGreenText":"Attaque du green",
     "faceOff":"Mise en jeu",
     "deleteEvent":"Supprimer l'événement {event}",
     "thisEvent":"Cet événement",

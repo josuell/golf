@@ -25,9 +25,7 @@ class StepPlanModel {
       thumbnail: json['thumbnail'],
       category: json['category'],
       informations: List<String>.from(json['informations']),
-      underSubTheme: (json['underSubTheme'] as List)
-          .map((e) => UnderSubThemeModel.fromJson(e))
-          .toList(),
+      underSubTheme: (json['underSubTheme'] as List).map((e) => UnderSubThemeModel.fromJson(e)).toList(),
     );
   }
 

@@ -36,8 +36,7 @@ class _IssueScreenState extends State<IssueScreen> {
   }
 
   Future<void> fetchIssues({bool refetch = false}) async {
-    await Provider.of<SpeedTrainingProvider>(context, listen: false)
-        .getIssues(subTheme: widget.subThemeModel);
+    await Provider.of<SpeedTrainingProvider>(context, listen: false).getIssues(subTheme: widget.subThemeModel);
   }
 
   @override
@@ -92,15 +91,12 @@ class _IssueScreenState extends State<IssueScreen> {
                             const double spacing = 16;
                             final aspecRatio = ((width - spacing) / 2) / height;
                             if (!provider.isLoading &&
-                                (widget.subThemeModel.issues == null ||
-                                    widget.subThemeModel.issues!.isEmpty)) {
+                                (widget.subThemeModel.issues == null || widget.subThemeModel.issues!.isEmpty)) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(
-                                itemCount:
-                                    widget.subThemeModel.issues?.length ?? 0,
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
+                                itemCount: widget.subThemeModel.issues?.length ?? 0,
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,
                                   crossAxisSpacing: spacing,
                                   mainAxisSpacing: spacing,
@@ -108,8 +104,7 @@ class _IssueScreenState extends State<IssueScreen> {
                                 ),
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
-                                  var issue =
-                                      widget.subThemeModel.issues![index];
+                                  var issue = widget.subThemeModel.issues![index];
                                   return GestureDetector(
                                     onTap: () {
                                       pushScreenWithNavBar(
@@ -123,8 +118,7 @@ class _IssueScreenState extends State<IssueScreen> {
                                         fit: StackFit.expand,
                                         children: [
                                           ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
+                                            borderRadius: BorderRadius.circular(8),
                                             child: CustomCachedImage(
                                               imageUrl: issue.imageUrl,
                                               onErrorWidget: Image.asset(
@@ -137,8 +131,7 @@ class _IssueScreenState extends State<IssueScreen> {
                                             child: Center(
                                               child: Text(
                                                 issue.title,
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
+                                                style: textTheme.titleSmall!.copyWith(
                                                   fontWeight: FontWeight.bold,
                                                   color: Colors.white,
                                                 ),

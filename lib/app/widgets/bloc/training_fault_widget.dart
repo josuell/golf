@@ -5,8 +5,7 @@ import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart
 class TrainingFaultWidget extends StatefulWidget {
   final TrainingFaultModel fault;
   final void Function() onFaultPressed;
-  const TrainingFaultWidget(
-      {super.key, required this.fault, required this.onFaultPressed});
+  const TrainingFaultWidget({super.key, required this.fault, required this.onFaultPressed});
 
   @override
   State<TrainingFaultWidget> createState() => _TrainingFaultWidgetState();

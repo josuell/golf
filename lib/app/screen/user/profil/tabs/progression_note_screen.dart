@@ -18,6 +18,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/string_utils.dart';
 import 'package:provider/provider.dart';
 
 class ProgressionNoteScreen extends StatefulWidget {
@@ -73,8 +74,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Future<void> getData() async {
     var planProvider = Provider.of<PlanProvider>(context, listen: false);
-    var progressionProvider =
-        Provider.of<ProgressionProvider>(context, listen: false);
+    var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     Future.wait([
       planProvider.getMenuImportList(),
       progressionProvider.getNote(widget.sector),
@@ -101,6 +101,115 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         _hasError = true;
       });
     });
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Scaffold(
+      body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
+        Future.delayed(const Duration(seconds: 3), () {
+          if (_hasError || progressionProvider.hasError) {
+            progressionProvider.setError(false);
+            setState(() {
+              _hasError = false;
+            });
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.unexpectedError,
+              primaryButtonText: AppLocalizations.of(context)!.reload,
+              primaryButtonColor: ColorsPallete.blue80,
+              secondaryButtonText: AppLocalizations.of(context)!.close,
+              dialogType: DialogType.error,
+              primaryButtonAction: (context) {
+                getData();
+              },
+            );
+          }
+        });
+        return LoaderWrapper(
+          isLoading: progressionProvider.isLoading && !_isLoading,
+          child: SafeArea(
+            child: Column(
+              children: [
+                Padding(
+                  padding: const EdgeInsets.only(bottom: 16),
+                  child: CustomAppBar(title: word.myTrainingNote),
+                ),
+                _isLoading
+                    ? const Expanded(
+                        child: Center(
+                          child: Loader(),
+                        ),
+                      )
+                    : Expanded(
+                        child: SingleChildScrollView(
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: ColorsPallete.blue,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          SizedBox(
+                                            height: 50,
+                                            child: Image.asset(
+                                              widget.imageUrl,
+                                            ),
+                                          ),
+                                          Text(
+                                            StringUtils.gameSectorText(
+                                              widget.sector,
+                                              word,
+                                            ),
+                                            style: textTheme.titleSmall,
+                                          ),
+                                        ],
+                                      ),
+                                      position(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      movement(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      exerciseAndDrill(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              const SizedBox(
+                                height: 30,
+                              ),
+                            ],
+                          ),
+                        ),
+                      ),
+              ],
+            ),
+          ),
+        );
+      }),
+    );
   }
 
   Widget videoImport(
@@ -190,119 +299,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     );
   }
 
-  @override
-  Widget build(BuildContext context) {
-    AppLocalizations word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: Consumer2<PlanProvider, ProgressionProvider>(
-          builder: (context, planProvider, progressionProvider, _) {
-        Future.delayed(const Duration(seconds: 3), () {
-          if (_hasError || progressionProvider.hasError) {
-            progressionProvider.setError(false);
-            setState(() {
-              _hasError = false;
-            });
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.unexpectedError,
-              primaryButtonText: AppLocalizations.of(context)!.reload,
-              primaryButtonColor: ColorsPallete.blue80,
-              secondaryButtonText: AppLocalizations.of(context)!.close,
-              dialogType: DialogType.error,
-              primaryButtonAction: (context) {
-                getData();
-              },
-            );
-          }
-        });
-        return LoaderWrapper(
-          isLoading: progressionProvider.isLoading && !_isLoading,
-          child: SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: CustomAppBar(title: word.myTrainingNote),
-                ),
-                _isLoading
-                    ? const Expanded(
-                        child: Center(
-                          child: Loader(),
-                        ),
-                      )
-                    : Expanded(
-                        child: SingleChildScrollView(
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 16),
-                                child: Container(
-                                  padding: const EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: ColorsPallete.blue,
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          SizedBox(
-                                            height: 50,
-                                            child: Image.asset(
-                                              widget.imageUrl,
-                                            ),
-                                          ),
-                                          Text(
-                                            widget.sector.name[0]
-                                                    .toUpperCase() +
-                                                widget.sector.name
-                                                    .substring(1)
-                                                    .toLowerCase(),
-                                            style: textTheme.titleSmall,
-                                          ),
-                                        ],
-                                      ),
-                                      position(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      movement(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      exerciseAndDrill(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                    ],
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 30,
-                              ),
-                            ],
-                          ),
-                        ),
-                      ),
-              ],
-            ),
-          ),
-        );
-      }),
-    );
-  }
-
   Map<String, dynamic> convertToFormData({
     required String key,
     required String audioPath,
@@ -328,12 +324,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     return data;
   }
 
-  Future<void> sendData(Map<String, dynamic> data,
-      ProgressionProvider progressionProvider) async {
+  Future<void> sendData(Map<String, dynamic> data, ProgressionProvider progressionProvider) async {
     var body = FormData.fromMap(data);
-    await progressionProvider
-        .sendNote(body, fetchError: false)
-        .catchError((value) {
+    await progressionProvider.sendNote(body, fetchError: false).catchError((value) {
       DialogUtils.showMessageDialog(
         context,
         text: AppLocalizations.of(context)!.unexpectedError,
@@ -484,8 +477,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                 onDelete: (value) async {
                   await progression.deleteAudioNote(value.uuid!);
                 },
-                onRecorded: (audioPath) async {
-                  _movement!.details!.audios.add(audioPath);
+                onRecorded: (audio) async {
+                  _movement!.details!.audios.add(audio);
                   Map<String, dynamic> data = {
                     "technicId2": 1,
                     "sectionId2": 2,
@@ -494,7 +487,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   data.addAll(
                     convertToFormData(
                       key: "audios2[]",
-                      audioPath: audioPath.localPath!,
+                      audioPath: audio.localPath!,
                     ),
                   );
 

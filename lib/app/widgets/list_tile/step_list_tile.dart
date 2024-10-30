@@ -69,8 +69,7 @@ class StepListTile extends StatelessWidget {
                       visible: !isEnabled!,
                       child: Container(
                         decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            color: ColorsPallete.blue80.withOpacity(.6)),
+                            borderRadius: BorderRadius.circular(8), color: ColorsPallete.blue80.withOpacity(.6)),
                         child: Center(
                           child: SvgPicture.asset(AppIconAssets.lockIcon2),
                         ),
@@ -107,13 +106,11 @@ class StepListTile extends StatelessWidget {
                                 Wrap(
                                   alignment: WrapAlignment.start,
                                   direction: Axis.horizontal,
-                                  children:
-                                      List.generate(checkList.length, (index) {
+                                  children: List.generate(checkList.length, (index) {
                                     return SizedBox(
                                       width: constraints.maxWidth / 2,
                                       child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           checkAll!
                                               ? Image.asset(
@@ -147,8 +144,7 @@ class StepListTile extends StatelessWidget {
                                 ),
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.center,
-                                  mainAxisAlignment:
-                                      MainAxisAlignment.spaceBetween,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                       child: Row(
@@ -193,8 +189,7 @@ class StepListTile extends StatelessWidget {
                                                 AppIconAssets.starIcon2,
                                                 fit: BoxFit.cover,
                                               ),
-                                        textStyle:
-                                            textTheme.displaySmall!.copyWith(
+                                        textStyle: textTheme.displaySmall!.copyWith(
                                           fontSize: 12.8,
                                         ),
                                         onPressed: () {

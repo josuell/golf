@@ -14,14 +14,7 @@ class QuestionProvider with ChangeNotifier {
   List<String> trainingDayResponse = [];
   Map<String, int> trainingTimeResponse = {};
   Map<String, int> trainingTimeHomeResponse = {"8": 32};
-  Map<String, int> gameSectorResponse = {
-    "1": 1,
-    "2": 1,
-    "3": 1,
-    "4": 1,
-    "5": 1,
-    "6": 1
-  };
+  Map<String, int> gameSectorResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1};
   List<int> technicResponse = [];
   List<int> tacticResponse = [];
   Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};

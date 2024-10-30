@@ -67,8 +67,7 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                       Container(
                         height: double.maxFinite,
                         width: 2,
-                        margin:
-                            index == 0 ? const EdgeInsets.only(top: 15) : null,
+                        margin: index == 0 ? const EdgeInsets.only(top: 15) : null,
                         color: ColorsPallete.gray,
                       ),
                       const SizedBox(
@@ -78,9 +77,8 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                         child: CustomLinearProgress(
                           lineHeight: 18,
                           value: widget.progressValue[index] ?? 0,
-                          textColor: widget.progressValue[index] == null
-                              ? ColorsPallete.gray20
-                              : ColorsPallete.orange60,
+                          textColor:
+                              widget.progressValue[index] == null ? ColorsPallete.gray20 : ColorsPallete.orange60,
                           text: widget.progressValue[index] != null
                               ? word.percentOfGoals(
                                   widget.progressValue[index]!,

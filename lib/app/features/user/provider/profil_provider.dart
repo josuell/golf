@@ -106,6 +106,7 @@ class ProfilProvider with ChangeNotifier {
       }
       notifyListeners();
     } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);
@@ -119,10 +120,7 @@ class ProfilProvider with ChangeNotifier {
   }) async {
     try {
       onLoading(true);
-      Map<String, dynamic> data = {
-        "uuid": uuidList,
-        "type": trainingType.trainingTypeString
-      };
+      Map<String, dynamic> data = {"uuid": uuidList, "type": trainingType.trainingTypeString};
       await _service.addToFavorite(data);
       notifyListeners();
     } catch (error) {

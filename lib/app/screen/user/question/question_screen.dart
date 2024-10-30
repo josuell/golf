@@ -28,8 +28,7 @@ class QuestionScreen extends StatefulWidget {
   State<QuestionScreen> createState() => _QuestionScreenState();
 }
 
-class _QuestionScreenState extends State<QuestionScreen>
-    with SingleTickerProviderStateMixin {
+class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
@@ -106,9 +105,7 @@ class _QuestionScreenState extends State<QuestionScreen>
               SizedBox(
                 width: MediaQuery.of(context).size.width,
                 child: CustomTextButton(
-                  text: questionIndex < ConstantValue.questionNumber - 1
-                      ? word.next
-                      : word.send,
+                  text: questionIndex < ConstantValue.questionNumber - 1 ? word.next : word.send,
                   backgroundColor: nextButtonColorStatus(userProvider),
                   onPressed: () async {
                     setState(() {
@@ -212,8 +209,7 @@ class _QuestionScreenState extends State<QuestionScreen>
         userProvider.mentalResponse.isNotEmpty);
   }
 
-  Widget currentQuestion(
-      QuestionProvider userProvider, QuestionModel questionModel) {
+  Widget currentQuestion(QuestionProvider userProvider, QuestionModel questionModel) {
     List<Widget> questionListScreen = [
       FirstQuestionForm(
         question: questionModel.questionParameters!.section1!.sectionQuestion!,

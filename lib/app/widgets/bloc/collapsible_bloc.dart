@@ -20,8 +20,7 @@ class CollapsibleBloc extends StatefulWidget {
   State<CollapsibleBloc> createState() => _CollapsiblePanelState();
 }
 
-class _CollapsiblePanelState extends State<CollapsibleBloc>
-    with TickerProviderStateMixin {
+class _CollapsiblePanelState extends State<CollapsibleBloc> with TickerProviderStateMixin {
   late AnimationController controller;
   late Animation<double> animation;
   late Animation<double> expandAnimation;
@@ -42,8 +41,7 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
   }
 
   void prepareAnimations() {
-    expandController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 500));
+    expandController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
     expandAnimation = CurvedAnimation(
       parent: expandController,
       curve: Curves.fastOutSlowIn,

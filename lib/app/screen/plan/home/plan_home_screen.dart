@@ -39,8 +39,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   }
 
   _getTrainingOfTheDay() {
-    Provider.of<PlanProvider>(context, listen: false)
-        .getTrainingsOfTheDay(date: selectedDate);
+    Provider.of<PlanProvider>(context, listen: false).getTrainingsOfTheDay(date: selectedDate);
   }
 
   @override
@@ -58,8 +57,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                 children: [
                   InlineCalendar(
                     selectedDate: selectedDate,
-                    onSelectedDate:
-                        (DateTime date, DateTime start, DateTime end) {
+                    onSelectedDate: (DateTime date, DateTime start, DateTime end) {
                       selectedDate = date;
                       startWeek = startWeek;
                       endWeek = end;

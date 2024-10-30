@@ -5,13 +5,10 @@ import 'package:dio/dio.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 
 class NotificationTemplate {
-  Future initialize(
-      FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
-    AndroidInitializationSettings androidInitialize =
-        const AndroidInitializationSettings('mipmap/launcher_icon');
+  Future initialize(FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
+    AndroidInitializationSettings androidInitialize = const AndroidInitializationSettings('mipmap/launcher_icon');
 
-    DarwinInitializationSettings initializationSettingsDarwin =
-        DarwinInitializationSettings(
+    DarwinInitializationSettings initializationSettingsDarwin = DarwinInitializationSettings(
       // ...
       notificationCategories: [
         DarwinNotificationCategory(
@@ -53,8 +50,7 @@ class NotificationTemplate {
       required body,
       var payload,
       required FlutterLocalNotificationsPlugin flutterNotification}) async {
-    AndroidNotificationDetails androidNotificationDetails =
-        const AndroidNotificationDetails(
+    AndroidNotificationDetails androidNotificationDetails = const AndroidNotificationDetails(
       'hello', 'inside_golf_channel',
       playSound: true,
       // sound: RawResourceAndroidNotificationSound('notification'),
@@ -63,8 +59,7 @@ class NotificationTemplate {
     );
 
     DarwinNotificationDetails iOSNotificationDetails =
-        const DarwinNotificationDetails(
-            presentAlert: true, presentBadge: true, presentSound: true);
+        const DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true);
 
     NotificationDetails notification = NotificationDetails(
       android: androidNotificationDetails,
@@ -76,8 +71,7 @@ class NotificationTemplate {
 
   Future<Uint8List> getImageBytes(String imageUrl) async {
     final dio = Dio();
-    final response = await dio.get(imageUrl,
-        options: Options(responseType: ResponseType.bytes));
+    final response = await dio.get(imageUrl, options: Options(responseType: ResponseType.bytes));
     return response.data;
   }
 
@@ -89,10 +83,8 @@ class NotificationTemplate {
       var payload,
       required FlutterLocalNotificationsPlugin fln}) {
     getImageBytes(url!).then((bodyBytes) async {
-      AndroidBitmap<Object> androidBitmap =
-          ByteArrayAndroidBitmap.fromBase64String(base64.encode(bodyBytes));
-      AndroidNotificationDetails androidNotificationDetails =
-          AndroidNotificationDetails(
+      AndroidBitmap<Object> androidBitmap = ByteArrayAndroidBitmap.fromBase64String(base64.encode(bodyBytes));
+      AndroidNotificationDetails androidNotificationDetails = AndroidNotificationDetails(
         'hello', 'inside_golf_channel',
         playSound: true,
         // sound: RawResourceAndroidNotificationSound('notification'),
@@ -102,8 +94,7 @@ class NotificationTemplate {
       );
 
       DarwinNotificationDetails iOSNotificationDetails =
-          const DarwinNotificationDetails(
-              presentAlert: true, presentBadge: true, presentSound: true);
+          const DarwinNotificationDetails(presentAlert: true, presentBadge: true, presentSound: true);
 
       NotificationDetails notif = NotificationDetails(
         android: androidNotificationDetails,

@@ -29,8 +29,7 @@ class PlanTabNav extends StatefulWidget {
   State<PlanTabNav> createState() => _PlanTabNavState();
 }
 
-class _PlanTabNavState extends State<PlanTabNav>
-    with SingleTickerProviderStateMixin {
+class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateMixin {
   late TabController tabController;
   PlanTrainingType? selectedTypePlan = PlanTrainingType.practice;
 
@@ -75,8 +74,7 @@ class _PlanTabNavState extends State<PlanTabNav>
               Visibility(
                 visible: widget.showSectorTitle!,
                 child: Padding(
-                  padding:
-                      const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
+                  padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 10),
                   child: Text(
                     word.chooseSectorGame,
                     style: textTheme.bodyLarge?.copyWith(
@@ -107,9 +105,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                     child: InkWell(
                       onTap: () {
                         hanldeTab(
-                            PlanTrainingType.practice,
-                            PlanTrainingType.values
-                                .indexOf(PlanTrainingType.practice));
+                            PlanTrainingType.practice, PlanTrainingType.values.indexOf(PlanTrainingType.practice));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -127,8 +123,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               word.practice,
                               style: textTheme.displaySmall?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: (selectedTypePlan ==
-                                        PlanTrainingType.practice)
+                                fontWeight: (selectedTypePlan == PlanTrainingType.practice)
                                     ? FontWeight.bold
                                     : FontWeight.normal,
                                 fontSize: 11,
@@ -140,10 +135,8 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(
-                                      PlanTrainingType.practice,
-                                      PlanTrainingType.values
-                                          .indexOf(PlanTrainingType.practice));
+                                  hanldeTab(PlanTrainingType.practice,
+                                      PlanTrainingType.values.indexOf(PlanTrainingType.practice));
                                 },
                               ),
                             )
@@ -157,9 +150,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                     child: InkWell(
                       onTap: () {
                         hanldeTab(
-                            PlanTrainingType.parcours,
-                            PlanTrainingType.values
-                                .indexOf(PlanTrainingType.parcours));
+                            PlanTrainingType.parcours, PlanTrainingType.values.indexOf(PlanTrainingType.parcours));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -177,8 +168,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               word.course,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: (selectedTypePlan ==
-                                        PlanTrainingType.parcours)
+                                fontWeight: (selectedTypePlan == PlanTrainingType.parcours)
                                     ? FontWeight.bold
                                     : FontWeight.normal,
                                 fontSize: 11,
@@ -190,10 +180,8 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(
-                                      PlanTrainingType.parcours,
-                                      PlanTrainingType.values
-                                          .indexOf(PlanTrainingType.parcours));
+                                  hanldeTab(PlanTrainingType.parcours,
+                                      PlanTrainingType.values.indexOf(PlanTrainingType.parcours));
                                 },
                               ),
                             )
@@ -206,10 +194,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        hanldeTab(
-                            PlanTrainingType.physics,
-                            PlanTrainingType.values
-                                .indexOf(PlanTrainingType.physics));
+                        hanldeTab(PlanTrainingType.physics, PlanTrainingType.values.indexOf(PlanTrainingType.physics));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -227,8 +212,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               word.physical,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
-                                fontWeight: (selectedTypePlan ==
-                                        PlanTrainingType.physics)
+                                fontWeight: (selectedTypePlan == PlanTrainingType.physics)
                                     ? FontWeight.bold
                                     : FontWeight.normal,
                                 fontSize: 11,
@@ -240,10 +224,8 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 groupValue: selectedTypePlan,
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
-                                  hanldeTab(
-                                      PlanTrainingType.physics,
-                                      PlanTrainingType.values
-                                          .indexOf(PlanTrainingType.physics));
+                                  hanldeTab(PlanTrainingType.physics,
+                                      PlanTrainingType.values.indexOf(PlanTrainingType.physics));
                                 },
                               ),
                             )
@@ -256,10 +238,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                     height: 110,
                     child: InkWell(
                       onTap: () {
-                        hanldeTab(
-                            PlanTrainingType.other,
-                            PlanTrainingType.values
-                                .indexOf(PlanTrainingType.other));
+                        hanldeTab(PlanTrainingType.other, PlanTrainingType.values.indexOf(PlanTrainingType.other));
                       },
                       child: Padding(
                         padding: const EdgeInsets.all(8.0),
@@ -279,9 +258,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
                                 fontWeight:
-                                    (selectedTypePlan == PlanTrainingType.other)
-                                        ? FontWeight.bold
-                                        : FontWeight.normal,
+                                    (selectedTypePlan == PlanTrainingType.other) ? FontWeight.bold : FontWeight.normal,
                                 fontSize: 11,
                               ),
                             ),
@@ -292,9 +269,7 @@ class _PlanTabNavState extends State<PlanTabNav>
                                 activeColor: ColorsPallete.blue80,
                                 onChanged: (value) {
                                   hanldeTab(
-                                      PlanTrainingType.other,
-                                      PlanTrainingType.values
-                                          .indexOf(PlanTrainingType.other));
+                                      PlanTrainingType.other, PlanTrainingType.values.indexOf(PlanTrainingType.other));
                                 },
                               ),
                             )

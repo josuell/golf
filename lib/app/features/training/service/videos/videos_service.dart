@@ -17,9 +17,7 @@ class VideosService {
               VideosEndpoint.top10,
             ),
           );
-      return (response.data["hydra:member"] as List)
-          .map((json) => VideoModel.fromJson(json))
-          .toList();
+      return (response.data["hydra:member"] as List).map((json) => VideoModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception(e);
     }
@@ -27,12 +25,8 @@ class VideosService {
 
   Future<List<FreeCategoryModel>> getFreeCategories() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(VideosEndpoint.freeCategories));
-      return (response.data["hydra:member"] as List)
-          .map((json) => FreeCategoryModel.fromJson(json))
-          .toList();
+      Response response = await _api.dio().then((value) => value.get(VideosEndpoint.freeCategories));
+      return (response.data["hydra:member"] as List).map((json) => FreeCategoryModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception();
     }
@@ -51,9 +45,7 @@ class VideosService {
               ),
             ),
           );
-      return (response.data["videos"] as List)
-          .map((json) => VideoModel.fromJson(json))
-          .toList();
+      return (response.data["videos"] as List).map((json) => VideoModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception();
     }
@@ -61,12 +53,8 @@ class VideosService {
 
   Future<List<CustomSectionModel>> getCustomSections() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(VideosEndpoint.customSectionList));
-      return (response.data["hydra:member"] as List)
-          .map((json) => CustomSectionModel.fromJson(json))
-          .toList();
+      Response response = await _api.dio().then((value) => value.get(VideosEndpoint.customSectionList));
+      return (response.data["hydra:member"] as List).map((json) => CustomSectionModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception(e);
     }
@@ -74,8 +62,7 @@ class VideosService {
 
   Future<List<CustomCategoryModel>> getCustomCategories(int videoCateId) async {
     try {
-      Response response = await _api.dio().then(
-          (value) => value.get(VideosEndpoint.customCategory(videoCateId)));
+      Response response = await _api.dio().then((value) => value.get(VideosEndpoint.customCategory(videoCateId)));
       return (response.data["trainingVideoCategories"] as List)
           .map((json) => CustomCategoryModel.fromJson(json))
           .toList();
@@ -95,9 +82,7 @@ class VideosService {
               ),
             ),
           );
-      return (response.data["videos"] as List)
-          .map((json) => VideoModel.fromJson(json))
-          .toList();
+      return (response.data["videos"] as List).map((json) => VideoModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception();
     }

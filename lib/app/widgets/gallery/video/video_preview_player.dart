@@ -68,16 +68,14 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
     );
 
     if (widget.video != null) {
-      _betterPlayerController.videoPlayerController!
-          .addListener(_durationChanged);
+      _betterPlayerController.videoPlayerController!.addListener(_durationChanged);
     }
     super.initState();
   }
 
   void disposeController() {
     if (widget.video != null) {
-      _betterPlayerController.videoPlayerController!
-          .removeListener(_durationChanged);
+      _betterPlayerController.videoPlayerController!.removeListener(_durationChanged);
     }
     _betterPlayerController.pause();
     _betterPlayerController.dispose();
@@ -90,13 +88,10 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
   }
 
   void _durationChanged() async {
-    final position =
-        _betterPlayerController.videoPlayerController?.value.position;
-    final totalDuration =
-        _betterPlayerController.videoPlayerController?.value.duration;
+    final position = _betterPlayerController.videoPlayerController?.value.position;
+    final totalDuration = _betterPlayerController.videoPlayerController?.value.duration;
     if (position != null && totalDuration != null) {
-      if (position.inSeconds == totalDuration.inSeconds - 6 &&
-          !widget.video!.isViewed!) {
+      if (position.inSeconds == totalDuration.inSeconds - 6 && !widget.video!.isViewed!) {
         await Provider.of<HelperProvider>(context, listen: false).viewedVideo(
           video: widget.video!,
         );

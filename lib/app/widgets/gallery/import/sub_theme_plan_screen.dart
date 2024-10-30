@@ -50,8 +50,7 @@ class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
     });
   }
 
-  Future<void> getListSubThemeVideoCategory(
-      String uuid, String category) async {
+  Future<void> getListSubThemeVideoCategory(String uuid, String category) async {
     final list = await _planService.getListSubThemeVideoCategory(
       uuid,
       category,
@@ -66,8 +65,7 @@ class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
     setState(() {
       videoCategoriesSearchList = videoCategoriesList
           .where(
-            (element) =>
-                element.title.toLowerCase().contains(text.toLowerCase()),
+            (element) => element.title.toLowerCase().contains(text.toLowerCase()),
           )
           .toList();
     });
@@ -111,8 +109,7 @@ class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
                 itemBuilder: (context, index) {
                   return Container(
                     margin: const EdgeInsets.only(bottom: 8),
-                    padding:
-                        const EdgeInsets.only(top: 23, bottom: 23, left: 24),
+                    padding: const EdgeInsets.only(top: 23, bottom: 23, left: 24),
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(
                         Radius.circular(16),

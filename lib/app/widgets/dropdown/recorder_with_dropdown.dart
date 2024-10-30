@@ -37,8 +37,7 @@ class RecorderWithDropdown extends StatefulWidget {
   State<RecorderWithDropdown> createState() => _RecorderWithDropdownState();
 }
 
-class _RecorderWithDropdownState extends State<RecorderWithDropdown>
-    with TickerProviderStateMixin {
+class _RecorderWithDropdownState extends State<RecorderWithDropdown> with TickerProviderStateMixin {
   int _currIndex = 0;
 
   OverlayEntry? _overlayEntry;
@@ -47,6 +46,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
   final List<AudioModel> _dropdownList = [];
 
   bool isRecording = false;
+  int countDowntimeRecordingValue = 0;
   int timeRecordingValue = 0;
 
   late AnimationController _animationController;
@@ -150,8 +150,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
       } else {
         _audioPlayer.play();
       }
-    } else if ((_audioIndexPlaying != null && _audioIndexPlaying != index) ||
-        (_audioIndexPlaying == null)) {
+    } else if ((_audioIndexPlaying != null && _audioIndexPlaying != index) || (_audioIndexPlaying == null)) {
       if (isPlaying) {
         _audioPlayer.stop();
       }
@@ -212,10 +211,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                           child: Text(
                             AppLocalizations.of(context)!.noData,
                             textAlign: TextAlign.center,
-                            style: Theme.of(context)
-                                .textTheme
-                                .displaySmall!
-                                .copyWith(
+                            style: Theme.of(context).textTheme.displaySmall!.copyWith(
                                   color: Colors.white,
                                 ),
                           ),
@@ -223,8 +219,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                       : ListView(
                           padding: EdgeInsets.zero,
                           shrinkWrap: true,
-                          children:
-                              List.generate(_dropdownList.length, (index) {
+                          children: List.generate(_dropdownList.length, (index) {
                             AudioModel item = _dropdownList[index];
                             return Container(
                               padding: const EdgeInsets.symmetric(
@@ -234,23 +229,19 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                               child: Column(
                                 children: [
                                   Row(
-                                    mainAxisAlignment:
-                                        MainAxisAlignment.spaceBetween,
+                                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       StreamBuilder<PlayerState>(
                                         stream: _audioPlayer.playerStateStream,
                                         builder: (context, playingSnapshot) {
-                                          bool isPlaying = playingSnapshot
-                                                  .hasData
-                                              ? playingSnapshot.data!.playing
-                                              : false;
+                                          bool isPlaying =
+                                              playingSnapshot.hasData ? playingSnapshot.data!.playing : false;
                                           return InkWell(
                                             onTap: () async {
-                                              String localPath = item.audioUrl!
-                                                  .split("/")
-                                                  .last;
-                                              var dir =
-                                                  await getTemporaryDirectory();
+                                              String localPath = item.localPath!.isNotEmpty
+                                                  ? item.localPath!
+                                                  : item.audioUrl!.split("/").last;
+                                              var dir = await getTemporaryDirectory();
 
                                               if (!File(
                                                 "${dir.path}/$localPath.wav",
@@ -260,8 +251,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                                                 });
                                                 await downloadAudio(
                                                   audioUrl: item.audioUrl!,
-                                                  savePath:
-                                                      "${dir.path}/$localPath.wav",
+                                                  savePath: "${dir.path}/$localPath.wav",
                                                 ).then((value) async {
                                                   state(() {
                                                     item.setLocalPath = value;
@@ -277,39 +267,30 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                                                 await playPause(
                                                   index: index,
                                                   isPlaying: isPlaying,
-                                                  localPath:
-                                                      "${dir.path}/$localPath.wav",
+                                                  localPath: "${dir.path}/$localPath.wav",
                                                 );
                                               }
                                               state(() {
                                                 _audioIndexPlaying = index;
                                               });
                                             },
-                                            child: isLoading &&
-                                                    _audioIndexPlaying !=
-                                                        null &&
-                                                    _audioIndexPlaying == index
-                                                ? const SizedBox(
-                                                    height: 5,
-                                                    width: 5,
-                                                    child:
-                                                        CircularProgressIndicator(
-                                                      color: Colors.white,
-                                                    ),
-                                                  )
-                                                : Icon(
-                                                    ((_audioIndexPlaying !=
-                                                                    null &&
-                                                                _audioIndexPlaying ==
-                                                                    index) &&
-                                                            isPlaying)
-                                                        ? FontAwesomeIcons
-                                                            .circlePause
-                                                        : FontAwesomeIcons
-                                                            .circlePlay,
-                                                    color: Colors.white,
-                                                    size: 28,
-                                                  ),
+                                            child:
+                                                isLoading && _audioIndexPlaying != null && _audioIndexPlaying == index
+                                                    ? const SizedBox(
+                                                        height: 5,
+                                                        width: 5,
+                                                        child: CircularProgressIndicator(
+                                                          color: Colors.white,
+                                                        ),
+                                                      )
+                                                    : Icon(
+                                                        ((_audioIndexPlaying != null && _audioIndexPlaying == index) &&
+                                                                isPlaying)
+                                                            ? FontAwesomeIcons.circlePause
+                                                            : FontAwesomeIcons.circlePlay,
+                                                        color: Colors.white,
+                                                        size: 28,
+                                                      ),
                                           );
                                         },
                                       ),
@@ -317,30 +298,21 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                                         width: 15,
                                       ),
                                       StreamBuilder<Duration>(
-                                        initialData:
-                                            const Duration(seconds: 10),
+                                        initialData: const Duration(seconds: 10),
                                         stream: _audioPlayer.positionStream,
                                         builder: (context, snapshotProgress) {
                                           final progress =
-                                              snapshotProgress.hasData
-                                                  ? snapshotProgress.data!
-                                                  : Duration.zero;
-                                          if (progress ==
-                                              _audioPlayer.duration) {
+                                              snapshotProgress.hasData ? snapshotProgress.data! : Duration.zero;
+                                          if (progress == _audioPlayer.duration) {
                                             _audioPlayer.stop();
                                             _audioIndexPlaying = null;
                                           }
                                           return Expanded(
                                             child: Text(
                                               FormatStringUtils.formatDuration(
-                                                _audioIndexPlaying != index
-                                                    ? item.duration!
-                                                    : progress.inSeconds,
+                                                _audioIndexPlaying != index ? item.duration! : progress.inSeconds,
                                               ),
-                                              style: Theme.of(context)
-                                                  .textTheme
-                                                  .displaySmall!
-                                                  .copyWith(
+                                              style: Theme.of(context).textTheme.displaySmall!.copyWith(
                                                     color: Colors.white,
                                                   ),
                                             ),
@@ -438,18 +410,15 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                     if (_isDropdownOpen) {
                       _removeDropdown();
                     }
-                    PermissionStatus audioPermission =
-                        await Permission.microphone.request();
-                    String filePath = await getTemporaryDirectory().then(
-                        (value) => '${value.path}/${_generateRandomId()}.wav');
+                    PermissionStatus audioPermission = await Permission.microphone.request();
+                    String filePath =
+                        await getTemporaryDirectory().then((value) => '${value.path}/${_generateRandomId()}.wav');
                     if (audioPermission != PermissionStatus.granted) {
                       DialogUtils.showMessageDialog(
                         context,
-                        text: AppLocalizations.of(context)!
-                            .permissionsSettingsMessage,
+                        text: AppLocalizations.of(context)!.permissionsSettingsMessage,
                         dialogType: DialogType.error,
-                        primaryButtonText:
-                            AppLocalizations.of(context)!.settings,
+                        primaryButtonText: AppLocalizations.of(context)!.settings,
                         autoCloseOnPrimaryButtonClicked: false,
                         primaryButtonAction: (context) {
                           openAppSettings();
@@ -457,7 +426,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                       );
                     } else {
                       setState(() {
-                        timeRecordingValue = 60;
+                        countDowntimeRecordingValue = 60;
                       });
                       if (!isRecording) {
                         isRecording = true;
@@ -470,10 +439,12 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                         timeRecording = Timer.periodic(
                           const Duration(seconds: 1),
                           (timer) {
-                            if (timeRecordingValue > 0) {
+                            if (countDowntimeRecordingValue > 0) {
                               setState(() {
-                                timeRecordingValue--;
+                                countDowntimeRecordingValue--;
+                                timeRecordingValue++;
                               });
+                              print(timeRecordingValue);
                             } else {
                               timer.cancel();
                             }
@@ -481,7 +452,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                         );
                       } else {
                         isRecording = false;
-                        timeRecordingValue = 0;
+                        countDowntimeRecordingValue = 0;
 
                         String? file = await _audioRecorder.stop();
                         bool exist = File(file!).existsSync();
@@ -490,28 +461,33 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown>
                           timeRecording!.cancel();
                         }
                         widget.onRecorded(
-                          AudioModel(localPath: file),
+                          AudioModel(
+                            localPath: file,
+                            duration: timeRecordingValue,
+                          ),
                         );
 
                         setState(() {
                           _dropdownList.add(
-                            AudioModel(localPath: file),
+                            AudioModel(
+                              localPath: file,
+                              duration: timeRecordingValue,
+                            ),
                           );
+                          timeRecordingValue = 0;
                         });
                       }
                     }
                   },
                   child: Icon(
                     FontAwesomeIcons.recordVinyl,
-                    color: isRecording
-                        ? ColorsPallete.red40
-                        : ColorsPallete.gray20,
+                    color: isRecording ? ColorsPallete.red40 : ColorsPallete.gray20,
                   ),
                 ),
               ),
               Expanded(
                 child: Text(
-                  FormatStringUtils.formatDuration(timeRecordingValue),
+                  FormatStringUtils.formatDuration(countDowntimeRecordingValue),
                   textAlign: TextAlign.center,
                   style: const TextStyle(
                     fontSize: 12,

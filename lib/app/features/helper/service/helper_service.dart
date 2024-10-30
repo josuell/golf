@@ -9,9 +9,8 @@ class UtilsService {
   Future<String> shareLink() async {
     try {
       Dio dio = await _client.dio();
-      final method = await dio
-          .get(HelperEndPoint.shareLink)
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      final method =
+          await dio.get(HelperEndPoint.shareLink).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return method.data["url"] ?? "";
     } on DioException catch (error) {
       throw Exception(error);

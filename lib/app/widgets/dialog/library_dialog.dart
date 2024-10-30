@@ -21,8 +21,7 @@ class LibraryDialog extends StatelessWidget {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
     return AlertDialog(
-      insetPadding: insetPadding ??
-          const EdgeInsets.symmetric(vertical: 140, horizontal: 16),
+      insetPadding: insetPadding ?? const EdgeInsets.symmetric(vertical: 140, horizontal: 16),
       backgroundColor: Colors.transparent,
       titlePadding: EdgeInsets.zero,
       title: Container(

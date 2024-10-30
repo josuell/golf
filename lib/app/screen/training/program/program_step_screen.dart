@@ -108,11 +108,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                 crossAxisAlignment: CrossAxisAlignment.start,
                                 children: [
                                   Text(
-                                    widget.completeProgramNstep
-                                        .stepPlanDescription,
+                                    widget.completeProgramNstep.stepPlanDescription,
                                     overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!
-                                        .copyWith(fontWeight: FontWeight.bold),
+                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                                   ),
                                   const SizedBox(
                                     height: 20,
@@ -120,8 +118,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                   Container(
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
-                                        borderRadius: BorderRadius.circular(16),
-                                        color: ColorsPallete.blue),
+                                        borderRadius: BorderRadius.circular(16), color: ColorsPallete.blue),
                                     child: Column(
                                       children: [
                                         Row(
@@ -129,9 +126,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                             SizedBox(
                                               height: 60,
                                               child: CoachContainer(
-                                                coaches: widget
-                                                    .completeProgramNstep
-                                                    .coaches!,
+                                                coaches: widget.completeProgramNstep.coaches!,
                                               ),
                                             ),
                                             verticalDivider(),
@@ -140,8 +135,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                             ),
                                             Text(
                                               "${word.lesson} : ${widget.completeProgramNstep.stepPlanList.length}",
-                                              style: textTheme.displayLarge!
-                                                  .copyWith(
+                                              style: textTheme.displayLarge!.copyWith(
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -163,11 +157,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                             ),
                                             Text(
                                               FormatStringUtils.formatDuration(
-                                                widget.completeProgramNstep
-                                                    .planDuration(),
+                                                widget.completeProgramNstep.planDuration(),
                                               ),
-                                              style: textTheme.displayLarge!
-                                                  .copyWith(
+                                              style: textTheme.displayLarge!.copyWith(
                                                 fontWeight: FontWeight.bold,
                                               ),
                                             ),
@@ -177,46 +169,31 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                           height: 8,
                                         ),
                                         Row(
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.end,
+                                          crossAxisAlignment: CrossAxisAlignment.end,
                                           children: [
-                                            Text(word.realize,
-                                                style: textTheme.displayLarge),
+                                            Text(word.realize, style: textTheme.displayLarge),
                                             Expanded(
                                               child: Column(
-                                                mainAxisAlignment:
-                                                    MainAxisAlignment.end,
+                                                mainAxisAlignment: MainAxisAlignment.end,
                                                 children: [
                                                   Text(
                                                     "${widget.completeProgramNstep.stepCompletedInPercent().toStringAsFixed(2)}%",
-                                                    style: textTheme
-                                                        .displayMedium!
-                                                        .copyWith(
-                                                      fontWeight:
-                                                          FontWeight.bold,
-                                                      color: ColorsPallete
-                                                          .orange60,
+                                                    style: textTheme.displayMedium!.copyWith(
+                                                      fontWeight: FontWeight.bold,
+                                                      color: ColorsPallete.orange60,
                                                     ),
                                                   ),
                                                   LinearPercentIndicator(
                                                     lineHeight: 15,
-                                                    backgroundColor:
-                                                        Colors.white,
-                                                    percent: widget
-                                                            .completeProgramNstep
-                                                            .stepCompletedInPercent() /
-                                                        100,
-                                                    barRadius:
-                                                        const Radius.circular(
-                                                            8),
-                                                    progressColor:
-                                                        ColorsPallete.orange60,
+                                                    backgroundColor: Colors.white,
+                                                    percent: widget.completeProgramNstep.stepCompletedInPercent() / 100,
+                                                    barRadius: const Radius.circular(8),
+                                                    progressColor: ColorsPallete.orange60,
                                                   )
                                                 ],
                                               ),
                                             ),
-                                            Text(word.realize2,
-                                                style: textTheme.displayLarge),
+                                            Text(word.realize2, style: textTheme.displayLarge),
                                           ],
                                         )
                                       ],
@@ -229,55 +206,32 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               padding: const EdgeInsets.all(16),
                               shrinkWrap: true,
                               physics: const NeverScrollableScrollPhysics(),
-                              itemCount: widget
-                                  .completeProgramNstep.stepPlanList.length,
+                              itemCount: widget.completeProgramNstep.stepPlanList.length,
                               itemBuilder: (context, index) {
-                                if (widget.completeProgramNstep.stepPlanList
-                                        .isEmpty &&
-                                    !programProvider.isLoading) {
+                                if (widget.completeProgramNstep.stepPlanList.isEmpty && !programProvider.isLoading) {
                                   return const NoDataBloc();
                                 }
                                 return Container(
                                   margin: const EdgeInsets.only(bottom: 16),
                                   child: ProgramStepPlanVideo(
-                                    stepPlan: widget.completeProgramNstep
-                                        .stepPlanList[index],
+                                    stepPlan: widget.completeProgramNstep.stepPlanList[index],
                                     isEnabled: widget.isEnabled,
                                     onFavorite: (isFavorite) {
                                       setState(() {
-                                        widget
-                                            .completeProgramNstep
-                                            .stepPlanList[index]
-                                            .video
-                                            .setFavorite = isFavorite;
+                                        widget.completeProgramNstep.stepPlanList[index].video.setFavorite = isFavorite;
                                       });
                                     },
                                     onCompleted: () async {
-                                      await Provider.of<ProgramProvider>(
-                                              context,
-                                              listen: false)
+                                      await Provider.of<ProgramProvider>(context, listen: false)
                                           .changeVideAcquiredValue(
-                                        video: widget.completeProgramNstep
-                                            .stepPlanList[index].video,
-                                        isAcquired: !widget
-                                            .completeProgramNstep
-                                            .stepPlanList[index]
-                                            .video
-                                            .isCompleted,
+                                        video: widget.completeProgramNstep.stepPlanList[index].video,
+                                        isAcquired: !widget.completeProgramNstep.stepPlanList[index].video.isCompleted,
                                       )
                                           .then(
                                         (value) {
                                           setState(() {
-                                            widget
-                                                    .completeProgramNstep
-                                                    .stepPlanList[index]
-                                                    .video
-                                                    .setComplete =
-                                                !widget
-                                                    .completeProgramNstep
-                                                    .stepPlanList[index]
-                                                    .video
-                                                    .isCompleted;
+                                            widget.completeProgramNstep.stepPlanList[index].video.setComplete =
+                                                !widget.completeProgramNstep.stepPlanList[index].video.isCompleted;
                                           });
                                         },
                                       );

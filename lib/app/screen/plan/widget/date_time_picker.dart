@@ -45,8 +45,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
       context: context,
       initialEntryMode: TimePickerEntryMode.inputOnly,
       initialTime: selectedDateTime != null
-          ? TimeOfDay(
-              hour: selectedDateTime!.hour, minute: selectedDateTime!.minute)
+          ? TimeOfDay(hour: selectedDateTime!.hour, minute: selectedDateTime!.minute)
           : TimeOfDay.now(),
     );
 
@@ -118,9 +117,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
                         : word.chooseDateTime,
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: selectedDateTime != null
-                          ? ColorsPallete.blue80
-                          : ColorsPallete.gray60,
+                      color: selectedDateTime != null ? ColorsPallete.blue80 : ColorsPallete.gray60,
                     ),
                   ),
                 ),

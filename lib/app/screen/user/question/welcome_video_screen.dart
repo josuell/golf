@@ -20,8 +20,7 @@ class WelcomeVideoScreen extends StatefulWidget {
   State<WelcomeVideoScreen> createState() => _WelcomeVideoScreenState();
 }
 
-class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
-    with SingleTickerProviderStateMixin {
+class _WelcomeVideoScreenState extends State<WelcomeVideoScreen> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<double> _scaleAnimation;
   late BetterPlayerController _betterPlayerController;
@@ -96,8 +95,7 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(16),
             ),
-            contentPadding:
-                const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+            contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
             content: SizedBox(
               height: 300,
               width: double.maxFinite,
@@ -110,8 +108,7 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen>
                         IconButton(
                           onPressed: () {
                             _animationController.reverse();
-                            Future.delayed(const Duration(milliseconds: 700),
-                                () {
+                            Future.delayed(const Duration(milliseconds: 700), () {
                               Navigator.of(context).pop();
                             });
                           },

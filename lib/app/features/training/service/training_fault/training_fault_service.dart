@@ -23,8 +23,7 @@ class FaultService {
     }
   }
 
-  Future<TrainingFaultDetailsModel> getTrainingFaultDetails(
-      {required String faultUuid}) async {
+  Future<TrainingFaultDetailsModel> getTrainingFaultDetails({required String faultUuid}) async {
     Response response = await _api
         .dio()
         .then((value) => value.get(FaultEndpoint.details(faultUuid: faultUuid)))

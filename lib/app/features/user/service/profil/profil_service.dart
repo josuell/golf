@@ -12,8 +12,7 @@ class ProfilService {
     try {
       Response res = await api
           .dio()
-          .then((onValue) => onValue
-              .put(ProfilEndPoint.sendTimezone, data: {"timezone": timezone}))
+          .then((onValue) => onValue.put(ProfilEndPoint.sendTimezone, data: {"timezone": timezone}))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return res;
     } on DioException catch (e) {
@@ -35,12 +34,10 @@ class ProfilService {
 
   Future<String> editProfilImage(String imagePath) async {
     try {
-      var formData =
-          FormData.fromMap({"image": await MultipartFile.fromFile(imagePath)});
+      var formData = FormData.fromMap({"image": await MultipartFile.fromFile(imagePath)});
       Response response = await api
           .dio()
-          .then((request) =>
-              request.post(ProfilEndPoint.editProfilImage, data: formData))
+          .then((request) => request.post(ProfilEndPoint.editProfilImage, data: formData))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return response.data["imageUrl"];
     } on DioException catch (error) {
@@ -53,15 +50,12 @@ class ProfilService {
       Response response = await api
           .dio()
           .then(
-            (method) =>
-                method.get(ProfilEndPoint.getFavorite, queryParameters: {
+            (method) => method.get(ProfilEndPoint.getFavorite, queryParameters: {
               "training": isTraining,
             }),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return (response.data as List)
-          .map((e) => FavoriteModel.fromJson(e))
-          .toList();
+      return (response.data as List).map((e) => FavoriteModel.fromJson(e)).toList();
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
@@ -88,6 +82,7 @@ class ProfilService {
             (method) => method.post(ProfilEndPoint.removeFavorite, data: data),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      print("Bonjour");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

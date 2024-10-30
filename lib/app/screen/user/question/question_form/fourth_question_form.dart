@@ -116,20 +116,14 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(
-                  dropdownList: List.generate(
-                      widget.gameSectorImprovementValue.length,
-                      (valueIndex) => widget.gameSectorImprovementValue.values
-                          .elementAt(valueIndex)),
-                  labelText: widget.gameSectorImprovement.values
-                      .elementAt(sectorIndex),
+                  dropdownList: List.generate(widget.gameSectorImprovementValue.length,
+                      (valueIndex) => widget.gameSectorImprovementValue.values.elementAt(valueIndex)),
+                  labelText: widget.gameSectorImprovement.values.elementAt(sectorIndex),
                   labelIndex: sectorIndex,
                   selectedValue: widget.gameSectorImprovementValue.values
-                      .elementAt((userProvider.gameSectorResponse.values
-                              .elementAt(sectorIndex)) -
-                          1),
+                      .elementAt((userProvider.gameSectorResponse.values.elementAt(sectorIndex)) - 1),
                   onChange: (dropIndex, labelIndex) {
-                    userProvider.setGameSectorResponse(
-                        labelIndex, (dropIndex + 1));
+                    userProvider.setGameSectorResponse(labelIndex, (dropIndex + 1));
                   },
                 ),
               );

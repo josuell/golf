@@ -29,8 +29,7 @@ class TrainingFaultsScreen extends StatefulWidget {
   State<TrainingFaultsScreen> createState() => _TrainingFaultsScreenState();
 }
 
-class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
-    with AutomaticKeepAliveClientMixin {
+class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with AutomaticKeepAliveClientMixin {
   List<SectionTrainingFaultModel>? fromSearch;
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -92,8 +91,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
 
   void _previousControllerListener(BetterPlayerEvent event) {
     if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType ==
-            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
         (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
@@ -138,9 +136,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
           child: Scaffold(
             key: _scaffoldKey,
             body: SafeArea(
-              child: !provider.isLoading &&
-                      provider.trainingFaultParams.videoUrl != null &&
-                      isInitialised
+              child: !provider.isLoading && provider.trainingFaultParams.videoUrl != null && isInitialised
                   ? Column(
                       children: [
                         CustomAppBar(
@@ -156,14 +152,11 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                           child: CustomTextField(
                             hintText: AppLocalizations.of(context)!.searchFault,
                             onChange: (value) {
-                              Provider.of<TrainingFaultProvider>(context,
-                                      listen: false)
-                                  .searchTrainingFault(value);
+                              Provider.of<TrainingFaultProvider>(context, listen: false).searchTrainingFault(value);
                             },
                             validator: (validator) => null,
                             prefixIcon: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 5),
+                              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
                               padding: const EdgeInsets.all(5),
                               height: 38,
                               width: 38,
@@ -200,9 +193,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                   child: Column(
                                     children: [
                                       Text(
-                                        provider.trainingFaultParams
-                                                .description ??
-                                            "",
+                                        provider.trainingFaultParams.description ?? "",
                                         style: textTheme.displayLarge!.copyWith(
                                           color: ColorsPallete.blue80,
                                           fontWeight: FontWeight.bold,
@@ -213,27 +204,20 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                       ),
                                       ListView.builder(
                                         shrinkWrap: true,
-                                        itemCount:
-                                            provider.trainingFromSearch.length,
-                                        physics:
-                                            const NeverScrollableScrollPhysics(),
+                                        itemCount: provider.trainingFromSearch.length,
+                                        physics: const NeverScrollableScrollPhysics(),
                                         itemBuilder: (context, index) {
-                                          var section = provider
-                                              .trainingFromSearch[index];
+                                          var section = provider.trainingFromSearch[index];
                                           return Container(
                                             margin: const EdgeInsets.symmetric(
                                               vertical: 8,
                                             ),
                                             child: Column(
-                                              crossAxisAlignment:
-                                                  CrossAxisAlignment.start,
+                                              crossAxisAlignment: CrossAxisAlignment.start,
                                               children: [
                                                 Text(
                                                   section.title,
-                                                  style: Theme.of(context)
-                                                      .textTheme
-                                                      .titleSmall!
-                                                      .copyWith(
+                                                  style: Theme.of(context).textTheme.titleSmall!.copyWith(
                                                         fontSize: 20,
                                                       ),
                                                 ),
@@ -243,34 +227,26 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen>
                                                 SizedBox(
                                                   height: 141,
                                                   child: ListView.builder(
-                                                    physics:
-                                                        const ClampingScrollPhysics(),
+                                                    physics: const ClampingScrollPhysics(),
                                                     shrinkWrap: true,
-                                                    itemCount:
-                                                        section.faults.length,
-                                                    scrollDirection:
-                                                        Axis.horizontal,
-                                                    itemBuilder:
-                                                        (context, index) {
-                                                      final fault =
-                                                          section.faults[index];
+                                                    itemCount: section.faults.length,
+                                                    scrollDirection: Axis.horizontal,
+                                                    itemBuilder: (context, index) {
+                                                      final fault = section.faults[index];
                                                       return TrainingFaultWidget(
                                                         fault: fault,
                                                         onFaultPressed: () {
-                                                          _betterPlayerController
-                                                              .pause();
+                                                          _betterPlayerController.pause();
                                                           pushWithNavBar(
-                                                              context,
-                                                              MaterialPageRoute(
-                                                                builder: (_) =>
-                                                                    TrainingFaultDetailsScreen(
-                                                                  fault: fault,
-                                                                  isFromHome:
-                                                                      false,
-                                                                  previousController:
-                                                                      _betterPlayerController,
-                                                                ),
-                                                              ));
+                                                            context,
+                                                            MaterialPageRoute(
+                                                              builder: (_) => TrainingFaultDetailsScreen(
+                                                                fault: fault,
+                                                                isFromHome: false,
+                                                                previousController: _betterPlayerController,
+                                                              ),
+                                                            ),
+                                                          );
                                                         },
                                                       );
                                                     },

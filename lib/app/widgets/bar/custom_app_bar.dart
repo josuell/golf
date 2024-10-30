@@ -45,12 +45,9 @@ class _CustomAppBarState extends State<CustomAppBar> {
           ),
           Expanded(
             child: Text(
-              
               widget.title,
               style: textTheme.titleSmall!.copyWith(
-                color: widget.isWhite == false
-                    ? ColorsPallete.blue80
-                    : Colors.white,
+                color: widget.isWhite == false ? ColorsPallete.blue80 : Colors.white,
                 fontSize: 20,
               ),
               overflow: TextOverflow.clip,
