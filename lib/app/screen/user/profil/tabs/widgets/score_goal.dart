@@ -53,28 +53,21 @@ class _ScoringGoalState extends State<ScoringGoal> {
           const SizedBox(
             height: 10,
           ),
-          SizedBox(
-            height: 42,
-            width: double.maxFinite,
-            child: ListView.builder(
-                scrollDirection: Axis.horizontal,
-                shrinkWrap: true,
-                itemCount: goalList.length,
-                itemBuilder: (context, index) {
-                  return Padding(
-                    padding: const EdgeInsets.only(right: 10.67),
-                    child: CircleTextTag(
-                      text: goalList[index],
-                      isSelected: selectedIndex == index,
-                      onPressed: () {
-                        progressionProvider.changeObjective(
-                          idObjective: index + 1,
-                          value: goalList[index],
-                        );
-                      },
-                    ),
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: List.generate(
+              goalList.length,
+              (index) => CircleTextTag(
+                text: goalList[index],
+                isSelected: selectedIndex == index,
+                onPressed: () {
+                  progressionProvider.changeObjective(
+                    idObjective: index + 1,
+                    value: goalList[index],
                   );
-                }),
+                },
+              ),
+            ),
           )
         ],
       );

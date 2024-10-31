@@ -231,6 +231,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         crossAxisSpacing: 16,
       ),
       shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
       children: [
         UploadVideoButton(
           height: 100,

@@ -20,8 +20,8 @@ class SquareImageButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: MediaQuery.of(context).size.width / 4.65,
-        width: MediaQuery.of(context).size.width / 4.65,
+        height: 84,
+        width: 84,
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(color: ColorsPallete.gray10, width: 1),

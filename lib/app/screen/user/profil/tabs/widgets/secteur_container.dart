@@ -52,40 +52,35 @@ class _SecteurContainerState extends State<SecteurContainer> {
         const SizedBox(
           height: 12,
         ),
-        SizedBox(
-          height: MediaQuery.of(context).size.width / 4.65,
-          child: ListView.builder(
-            scrollDirection: Axis.horizontal,
-            itemCount: gameSectorList.length > 4 ? 4 : gameSectorList.length,
-            shrinkWrap: true,
-            padding: EdgeInsets.zero,
-            physics: const AlwaysScrollableScrollPhysics(parent: BouncingScrollPhysics()),
-            itemBuilder: (context, index) {
-              return Padding(
-                padding: EdgeInsets.only(right: index == 3 ? 0 : 8),
-                child: SquareImageButton(
-                  text: StringUtils.gameSectorName(gameSectorList[index], word),
-                  isSelected: index == selectedNoteIndex,
-                  image: imageAssets[index],
-                  onPressed: () {
-                    setState(() {
-                      selectedNoteIndex = index;
-                    });
-                    pushWithNavBar(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => ProgressionNoteScreen(
-                          title: word.myTrainingNote,
-                          sector: gameSectorList[index],
-                          imageUrl: AppImageAssets.putter1,
-                        ),
-                      ),
-                    );
-                  },
-                ),
-              );
-            },
-          ),
+        GridView.builder(
+          itemCount: gameSectorList.length,
+          shrinkWrap: true,
+          padding: EdgeInsets.zero,
+          controller: ScrollController(keepScrollOffset: false),
+          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 4, childAspectRatio: 84 / 84, crossAxisSpacing: 10),
+          physics: const NeverScrollableScrollPhysics(),
+          itemBuilder: (context, index) {
+            return SquareImageButton(
+              text: StringUtils.gameSectorName(gameSectorList[index], word),
+              isSelected: index == selectedNoteIndex,
+              image: imageAssets[index],
+              onPressed: () {
+                setState(() {
+                  selectedNoteIndex = index;
+                });
+                pushWithNavBar(
+                  context,
+                  MaterialPageRoute(
+                    builder: (_) => ProgressionNoteScreen(
+                      title: word.myTrainingNote,
+                      sector: gameSectorList[index],
+                      imageUrl: AppImageAssets.putter1,
+                    ),
+                  ),
+                );
+              },
+            );
+          },
         ),
         // GridView.builder(
         //   shrinkWrap: true,
