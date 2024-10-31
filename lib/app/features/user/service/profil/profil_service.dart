@@ -72,12 +72,12 @@ class ProfilService {
     }
   }
 
-  Future<void> removeFavorite(Map<String, dynamic> data) async {
+  Future<void> removeFavorite(List<Map<String, dynamic>> data) async {
     try {
       await api
           .dio()
           .then(
-            (method) => method.post(ProfilEndPoint.removeFavorite, data: data),
+            (method) => method.post(ProfilEndPoint.removeFavorite, data: {"data": data}),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       print("Bonjour");

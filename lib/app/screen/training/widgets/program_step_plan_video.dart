@@ -254,7 +254,9 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                               var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
                               if (widget.stepPlan.video.isFavorite!) {
                                 profilProvider.removeFavorite(
-                                  uuidList: [widget.stepPlan.video.uuid],
+                                  data: [
+                                    {TrainingType.program: widget.stepPlan.video.uuid}
+                                  ],
                                 ).then((value) {
                                   if (widget.onFavorite != null) {
                                     widget.onFavorite!(false);

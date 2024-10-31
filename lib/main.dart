@@ -108,6 +108,9 @@ void main() async {
           create: (context) => AudioProvider(),
         ),
         ChangeNotifierProvider(
+          create: (context) => AudioProvider(),
+        ),
+        ChangeNotifierProvider(
           create: (context) => ProgramProvider(),
         ),
         ChangeNotifierProvider(

@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/recorder_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/area_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
@@ -74,11 +75,23 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Future<void> getData() async {
     var planProvider = Provider.of<PlanProvider>(context, listen: false);
-    var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     Future.wait([
       planProvider.getMenuImportList(),
-      progressionProvider.getNote(widget.sector),
+      getNote(),
     ]).then((value) {
+      setState(() {
+        _isLoading = false;
+      });
+    }).catchError((value) {
+      setState(() {
+        _hasError = true;
+      });
+    });
+  }
+
+  Future<void> getNote() async {
+    var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
+    await progressionProvider.getNote(widget.sector).then((value) {
       setState(() {
         for (var element in progressionProvider.progressionNoteList) {
           switch (element.noteType) {
@@ -94,11 +107,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             default:
           }
         }
-        _isLoading = false;
-      });
-    }).catchError((value) {
-      setState(() {
-        _hasError = true;
       });
     });
   }
@@ -327,7 +335,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Future<void> sendData(Map<String, dynamic> data, ProgressionProvider progressionProvider) async {
     var body = FormData.fromMap(data);
-    await progressionProvider.sendNote(body, fetchError: false).catchError((value) {
+    await progressionProvider.sendNote(body, fetchError: false).then((value) {
+      getNote();
+    }).catchError((value) {
       DialogUtils.showMessageDialog(
         context,
         text: AppLocalizations.of(context)!.unexpectedError,
@@ -377,8 +387,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   await progression.deleteAudioNote(value.uuid!);
                 },
                 onRecorded: (audioPath) async {
-                  _position!.details!.audios.add(audioPath);
-
                   Map<String, dynamic> data = {
                     "technicId1": 1,
                     "sectionId1": 1,
@@ -399,24 +407,41 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        _position!.details!.advices.length >= 2
-            ? Column(
-                children: [
-                  Text(
-                    _position!.details!.advices.first,
-                    style: textTheme.displaySmall!.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                  Text(
-                    _position!.details!.advices.last,
-                    style: textTheme.displaySmall!.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              )
-            : Container(),
+        Column(
+          children: [
+            AreaTextField(
+              label: "Note n°1",
+              initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
+              hintText: "Placeholder",
+              onSubmit: (value) async {
+                _position!.details!.advices.add(value);
+                Map<String, dynamic> data = {
+                  "technicId1": 1,
+                  "sectionId1": 1,
+                  "advices1[]": _position!.details!.advices,
+                };
+                await sendData(data, progression);
+              },
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            AreaTextField(
+              label: "Note n°2",
+              hintText: "Placeholder",
+              initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
+              onSubmit: (value) async {
+                _position!.details!.advices.add(value);
+                Map<String, dynamic> data = {
+                  "technicId1": 1,
+                  "sectionId1": 1,
+                  "advices1[]": _position!.details!.advices,
+                };
+                await sendData(data, progression);
+              },
+            ),
+          ],
+        ),
         const SizedBox(
           height: 10,
         ),
@@ -432,7 +457,11 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           },
           onSelectVideo: (videoList) async {
             _position!.details!.videos = videoList;
-            Map<String, dynamic> data = {"technicId1": 1, "sectionId1": 1, "videos1[]": videoList.map((value) => value.videoUuid).toList()};
+            Map<String, dynamic> data = {
+              "technicId1": 1,
+              "sectionId1": 1,
+              "videos1[]": videoList.map((value) => value.videoUuid).toList(),
+            };
             await sendData(data, progression);
           },
         ),
@@ -475,7 +504,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   await progression.deleteAudioNote(value.uuid!);
                 },
                 onRecorded: (audio) async {
-                  _movement!.details!.audios.add(audio);
                   Map<String, dynamic> data = {
                     "technicId2": 1,
                     "sectionId2": 2,
@@ -497,24 +525,41 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        _movement!.details!.advices.length >= 2
-            ? Column(
-                children: [
-                  Text(
-                    _movement!.details!.advices.first,
-                    style: textTheme.displaySmall!.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                  Text(
-                    _movement!.details!.advices.last,
-                    style: textTheme.displaySmall!.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              )
-            : Container(),
+        Column(
+          children: [
+            AreaTextField(
+              label: "Note n°1",
+              hintText: "Placeholder",
+              initialText: _movement!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
+              onSubmit: (value) async {
+                _movement!.details!.advices.add(value);
+                Map<String, dynamic> data = {
+                  "technicId2": 1,
+                  "sectionId2": 2,
+                  "advices2[]": _movement!.details!.advices,
+                };
+                await sendData(data, progression);
+              },
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            AreaTextField(
+              label: "Note n°2",
+              hintText: "Placeholder",
+              initialText: _movement!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
+              onSubmit: (value) async {
+                _movement!.details!.advices.add(value);
+                Map<String, dynamic> data = {
+                  "technicId2": 1,
+                  "sectionId2": 2,
+                  "advices2[]": _movement!.details!.advices,
+                };
+                await sendData(data, progression);
+              },
+            ),
+          ],
+        ),
         const SizedBox(
           height: 10,
         ),
@@ -529,7 +574,11 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             );
           },
           onSelectVideo: (videoList) async {
-            Map<String, dynamic> data = {"technicId2": 1, "sectionId2": 2, "videos2[]": videoList.map((value) => value.videoUuid).toList()};
+            Map<String, dynamic> data = {
+              "technicId2": 1,
+              "sectionId2": 2,
+              "videos2[]": videoList.map((value) => value.videoUuid).toList(),
+            };
             await sendData(data, progression);
           },
         ),
@@ -572,8 +621,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   await progression.deleteAudioNote(value.uuid!);
                 },
                 onRecorded: (audioPath) async {
-                  _exercise!.details!.audios.add(audioPath);
-
                   Map<String, dynamic> data = {
                     "technicId3": 1,
                     "sectionId3": 3,
@@ -595,24 +642,41 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        _exercise!.details!.advices.length >= 2
-            ? Column(
-                children: [
-                  Text(
-                    _exercise!.details!.advices.first,
-                    style: textTheme.displaySmall!.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                  Text(
-                    _exercise!.details!.advices.last,
-                    style: textTheme.displaySmall!.copyWith(
-                      fontSize: 14,
-                    ),
-                  ),
-                ],
-              )
-            : Container(),
+        Column(
+          children: [
+            AreaTextField(
+              label: "Note n°1",
+              hintText: "Placeholder",
+              initialText: _exercise!.details!.advices.isNotEmpty ? _exercise!.details!.advices.first : "",
+              onSubmit: (value) async {
+                _exercise!.details!.advices.add(value);
+                Map<String, dynamic> data = {
+                  "technicId3": 1,
+                  "sectionId3": 3,
+                  "advices3[]": _exercise!.details!.advices,
+                };
+                await sendData(data, progression);
+              },
+            ),
+            const SizedBox(
+              height: 16,
+            ),
+            AreaTextField(
+              label: "Note n°2",
+              hintText: "Placeholder",
+              initialText: _exercise!.details!.advices.length >= 2 ? _exercise!.details!.advices.last : "",
+              onSubmit: (value) async {
+                _exercise!.details!.advices.add(value);
+                Map<String, dynamic> data = {
+                  "technicId3": 1,
+                  "sectionId3": 3,
+                  "advices3[]": _exercise!.details!.advices,
+                };
+                await sendData(data, progression);
+              },
+            ),
+          ],
+        ),
         const SizedBox(
           height: 10,
         ),
@@ -627,7 +691,11 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             );
           },
           onSelectVideo: (videoList) async {
-            Map<String, dynamic> data = {"technicId3": 1, "sectionId3": 3, "videos3[]": videoList.map((value) => value.videoUuid).toList()};
+            Map<String, dynamic> data = {
+              "technicId3": 1,
+              "sectionId3": 3,
+              "videos3[]": videoList.map((value) => value.videoUuid).toList(),
+            };
             await sendData(data, progression);
           },
         ),

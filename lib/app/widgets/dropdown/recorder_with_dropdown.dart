@@ -186,10 +186,8 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                                 )
                                                     .then((value) async {
                                                   state(() {
-                                                    item.setLocalPath = value;
+                                                    item.setLocalPath = "${dir.path}/${item.audioKey}";
                                                   });
-                                                  audioProvider.setAudioSource("${dir.path}/${item.audioKey}", item.audioKey!);
-                                                  await audioProvider.playPause();
                                                 });
                                               } else {
                                                 if (audioProvider.audioKey != item.audioKey) {
@@ -303,6 +301,50 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
     }
   }
 
+  Future<void> _recordAudio(String filePath) async {
+    if (!isRecording) {
+      isRecording = true;
+      await _audioRecorder.start(
+        const RecordConfig(
+          encoder: AudioEncoder.wav,
+        ),
+        path: filePath,
+      );
+      timeRecording = Timer.periodic(
+        const Duration(seconds: 1),
+        (timer) {
+          if (countDowntimeRecordingValue > 0) {
+            setState(() {
+              countDowntimeRecordingValue--;
+              timeRecordingValue++;
+            });
+            print(timeRecordingValue);
+          } else {
+            timer.cancel();
+          }
+        },
+      );
+    } else {
+      isRecording = false;
+      countDowntimeRecordingValue = 0;
+
+      String? file = await _audioRecorder.stop();
+      if (timeRecording != null) {
+        timeRecording!.cancel();
+      }
+      widget.onRecorded(
+        AudioModel(
+          localPath: file,
+          audioKey: file!.split("/").last,
+          duration: timeRecordingValue,
+        ),
+      );
+      setState(() {
+        timeRecordingValue = 0;
+      });
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     // TextTheme textTheme = Theme.of(context).textTheme;
@@ -353,47 +395,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                       setState(() {
                         countDowntimeRecordingValue = 60;
                       });
-                      if (!isRecording) {
-                        isRecording = true;
-                        await _audioRecorder.start(
-                          const RecordConfig(
-                            encoder: AudioEncoder.wav,
-                          ),
-                          path: filePath,
-                        );
-                        timeRecording = Timer.periodic(
-                          const Duration(seconds: 1),
-                          (timer) {
-                            if (countDowntimeRecordingValue > 0) {
-                              setState(() {
-                                countDowntimeRecordingValue--;
-                                timeRecordingValue++;
-                              });
-                              print(timeRecordingValue);
-                            } else {
-                              timer.cancel();
-                            }
-                          },
-                        );
-                      } else {
-                        isRecording = false;
-                        countDowntimeRecordingValue = 0;
-
-                        String? file = await _audioRecorder.stop();
-                        if (timeRecording != null) {
-                          timeRecording!.cancel();
-                        }
-                        widget.onRecorded(
-                          AudioModel(
-                            localPath: file,
-                            audioKey: file!.split("/").last,
-                            duration: timeRecordingValue,
-                          ),
-                        );
-                        setState(() {
-                          timeRecordingValue = 0;
-                        });
-                      }
+                      _recordAudio(filePath);
                     }
                   },
                   child: Icon(

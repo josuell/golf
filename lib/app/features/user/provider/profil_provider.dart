@@ -136,15 +136,20 @@ class ProfilProvider with ChangeNotifier {
   }
 
   Future<void> removeFavorite({
-    required List<String> uuidList,
+    required List<Map<TrainingType, String>> data,
     bool fetchError = true,
   }) async {
     try {
       onLoading(true);
-      Map<String, dynamic> data = {
-        "uuid": uuidList,
-      };
-      await _service.removeFavorite(data);
+      List<Map<String, dynamic>> body = [];
+      body = data
+          .map((element) => {
+                "uuid": element.values.first,
+                "type": element.keys.first.trainingTypeKey,
+              })
+          .toList();
+
+      await _service.removeFavorite(body);
       notifyListeners();
     } catch (error) {
       if (fetchError) {

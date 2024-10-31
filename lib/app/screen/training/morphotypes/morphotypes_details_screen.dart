@@ -233,7 +233,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                             var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
                                             if (widget.trajectory.details!.video!.isFavorite!) {
                                               profilProvider.removeFavorite(
-                                                uuidList: [widget.trajectory.details!.video!.uuid],
+                                                data: [
+                                                  {TrainingType.morphotype: widget.trajectory.details!.video!.uuid}
+                                                ],
                                               ).then((value) {
                                                 setState(() {
                                                   widget.trajectory.details!.video!.setFavorite = false;

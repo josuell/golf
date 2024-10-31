@@ -172,28 +172,30 @@ class _PercentPlanScreenState extends State<PercentPlanScreen> with SingleTicker
                       controller: _tabController,
                       marginTop: 60,
                       topWidget: Container(
-                        height: 80,
-                        margin: const EdgeInsets.only(top: 24, bottom: 10),
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: tagList.length,
+                        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                        child: GridView.builder(
+                          itemCount: tagImageList.length,
                           shrinkWrap: true,
                           padding: EdgeInsets.zero,
+                          controller: ScrollController(keepScrollOffset: false),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            childAspectRatio: 80 / 80,
+                            crossAxisSpacing: 10,
+                          ),
+                          physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
-                            return Container(
-                              margin: const EdgeInsets.only(right: 8),
-                              child: SquareImageButton(
-                                text: StringUtils.gameSectorName(tagList[index], word),
-                                isSelected: currentTagIndex == index,
-                                image: tagImageList[index],
-                                onPressed: () {
-                                  setState(() {
-                                    currentTagIndex = index;
-                                    gameSectorSelected = tagList[index];
-                                  });
-                                  getStats(tagList[index]);
-                                },
-                              ),
+                            return SquareImageButton(
+                              text: StringUtils.gameSectorName(tagList[index], word),
+                              isSelected: currentTagIndex == index,
+                              image: tagImageList[index],
+                              onPressed: () {
+                                setState(() {
+                                  currentTagIndex = index;
+                                  gameSectorSelected = tagList[index];
+                                });
+                                getStats(tagList[index]);
+                              },
                             );
                           },
                         ),

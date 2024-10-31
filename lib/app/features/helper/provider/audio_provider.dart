@@ -46,7 +46,7 @@ class AudioProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<String> downloadAudio(
+  Future<void> downloadAudio(
     BuildContext context, {
     required String audioUrl,
     required String savePath,
@@ -59,7 +59,8 @@ class AudioProvider with ChangeNotifier {
         audioUrl,
         savePath,
       );
-      return savePath;
+      setAudioSource(savePath, audioKey);
+      await playPause();
     } catch (e) {
       ScaffoldMessenger.maybeOf(context)!.showSnackBar(
         SnackBar(

@@ -171,7 +171,9 @@ class CorrectionListTile extends StatelessWidget {
 
                   if (isFavorite!) {
                     profilProvider.removeFavorite(
-                      uuidList: [videoUuid],
+                      data: [
+                        {trainingType: videoUuid}
+                      ],
                     ).then((value) {
                       if (onFavorite != null) {
                         onFavorite!(false);

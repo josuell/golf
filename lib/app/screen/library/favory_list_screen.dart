@@ -31,7 +31,7 @@ class FavoriteListScreen extends StatefulWidget {
 class _FavoriteListScreenState extends State<FavoriteListScreen> {
   bool showDeleting = false;
 
-  final List<VideoModel> _selectedVideos = [];
+  final List<Map<TrainingType, VideoModel>> _selectedVideos = [];
   List<bool> _sectionSelectedList = [];
   List<FavoriteModel> _favoriteList = [];
   List<FavoriteModel> _searchList = [];
@@ -95,16 +95,24 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
     List<FavoriteModel> tempList = [];
     tempList.addAll(_favoriteList);
     for (var index = 0; index < tempList.length; index++) {
-      _searchList[index].items!.removeWhere((element) => _selectedVideos.contains(element));
+      _searchList[index].items!.removeWhere(
+            (element) => _selectedVideos.map((element) => element.values.first).contains(element),
+          );
     }
     _searchList.removeWhere((element) => element.items!.isEmpty);
   }
 
-  void _singleToggleChecked(bool isChecked, VideoModel video) {
+  void _singleToggleChecked(bool isChecked, VideoModel video, TrainingType type) {
     if (isChecked) {
-      _selectedVideos.add(video);
+      _selectedVideos.add({
+        type: video,
+      });
     } else {
-      _selectedVideos.remove(video);
+      for (var i = 0; i < _selectedVideos.length; i++) {
+        if (_selectedVideos[i].containsValue(video)) {
+          _selectedVideos.removeAt(i);
+        }
+      }
     }
   }
 
@@ -112,14 +120,18 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
     _sectionSelectedList[index] = !_sectionSelectedList[index];
     if (_sectionSelectedList[index]) {
       for (var element in favorite.items!) {
-        if (!_selectedVideos.contains(element)) {
-          _selectedVideos.add(element);
+        if (!_selectedVideos.map((element) => element.values.first).toList().contains(element)) {
+          _selectedVideos.add({
+            favorite.type!: element,
+          });
         }
       }
     } else {
       for (var element in favorite.items!) {
-        if (_selectedVideos.contains(element)) {
-          _selectedVideos.remove(element);
+        for (var i = 0; i < _selectedVideos.length; i++) {
+          if (_selectedVideos[i].containsValue(element)) {
+            _selectedVideos.removeAt(i);
+          }
         }
       }
     }
@@ -248,7 +260,10 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                               child: InkWell(
                                                 onTap: () async {
                                                   await profilProvider
-                                                      .removeFavorite(uuidList: _selectedVideos.map((element) => element.uuid).toList())
+                                                      .removeFavorite(
+                                                          data: _selectedVideos
+                                                              .map((element) => {element.keys.first: element.values.first.uuid})
+                                                              .toList())
                                                       .then((value) {
                                                     setState(() {
                                                       _deleteVideos();
@@ -347,7 +362,11 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                                             child: Transform.scale(
                                                                               scale: 1.5,
                                                                               child: Checkbox(
-                                                                                value: _sectionSelectedList[index],
+                                                                                value: _selectedVideos
+                                                                                    .map((element) => element.values.first)
+                                                                                    .toList()
+                                                                                    .toSet()
+                                                                                    .containsAll(favorite.items!),
                                                                                 activeColor: ColorsPallete.blue80,
                                                                                 tristate: true,
                                                                                 fillColor: const WidgetStatePropertyAll(
@@ -395,12 +414,16 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                                     duration: video.duration,
                                                                     createdDate: video.dateTimeZoneModel!.dateTime!,
                                                                     showCheckbox: showDeleting,
-                                                                    isChecked: _selectedVideos.contains(video),
+                                                                    isChecked: _selectedVideos
+                                                                        .map((element) => element.values.first)
+                                                                        .toList()
+                                                                        .contains(video),
                                                                     onChange: (isChecked) {
                                                                       setState(() {
                                                                         _singleToggleChecked(
                                                                           isChecked,
                                                                           video,
+                                                                          favorite.type!,
                                                                         );
                                                                       });
                                                                     },

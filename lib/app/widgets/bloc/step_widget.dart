@@ -48,7 +48,7 @@ class _StepWidgetState extends State<StepWidget> {
         if (isFavorite) {
           await profilProvider
               .removeFavorite(
-            uuidList: widget.plan.stepPlanList.map((element) => element.video.uuid).toList(),
+            data: widget.plan.stepPlanList.map((element) => {TrainingType.program: element.video.uuid}).toList(),
           )
               .then((value) {
             if (widget.onFavorite != null) {
