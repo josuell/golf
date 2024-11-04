@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -45,24 +46,25 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.resetError();
-          showDialog(
-            context: context,
-            builder: (_) => MessageDialog(
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              primaryButtonAction: () {
-                fetchMorphotypes();
-              },
-            ),
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonText: word.yes,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            primaryButtonAction: (ctx) {
+              fetchMorphotypes();
+            },
           );
         }
       });
       return LoaderWrapper(
         isLoading: provider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [
@@ -85,21 +87,15 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                         const height = 162;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing)) / height;
-                        if (!provider.isLoading &&
-                            (widget.category.morphotypes == null ||
-                                widget.category.morphotypes!.isEmpty)) {
+                        if (!provider.isLoading && (widget.category.morphotypes == null || widget.category.morphotypes!.isEmpty)) {
                           return const NoDataBloc();
                         }
                         return GridView.builder(
                             itemCount: widget.category.morphotypes?.length ?? 0,
                             gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 1,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspectRatio),
+                                SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 1, mainAxisSpacing: spacing, childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
-                              var morphotype =
-                                  widget.category.morphotypes![index];
+                              var morphotype = widget.category.morphotypes![index];
                               return InsertWidget(
                                   background: CustomCachedImage(
                                     imageUrl: morphotype.imageUrl,
@@ -114,16 +110,12 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width /
-                                              2,
+                                          width: MediaQuery.of(context).size.width / 2,
                                           child: Text(
                                             morphotype.title,
                                             textAlign: TextAlign.center,
                                             overflow: TextOverflow.clip,
-                                            style:
-                                                textTheme.titleSmall!.copyWith(
+                                            style: textTheme.titleSmall!.copyWith(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                             ),

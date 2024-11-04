@@ -1,10 +1,10 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class ThirdQuestionForm extends StatefulWidget {
@@ -12,14 +12,14 @@ class ThirdQuestionForm extends StatefulWidget {
   final Map<String, dynamic> trainingTimeValue;
   final Map<String, dynamic> trainingDay;
   final List<String> trainingTimeResponse;
-  final String? videoID;
+  final String? videoUrl;
   const ThirdQuestionForm({
     super.key,
     required this.question,
     required this.trainingTimeValue,
     required this.trainingDay,
     required this.trainingTimeResponse,
-    this.videoID = "",
+    this.videoUrl = "",
   });
 
   @override
@@ -27,46 +27,58 @@ class ThirdQuestionForm extends StatefulWidget {
 }
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
-  late final PodPlayerController _controller;
-  final Map<String, String> headers = {};
+  late BetterPlayerController _betterPlayerController;
   List trainingTimeHome = [];
   Map<String, dynamic> trainingTimeValue = {};
 
-  Map<String, String> initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
-    return headers;
-  }
-
   @override
   void initState() {
-    initVimeoHeadersAutorization();
-    if (widget.videoID!.isNotEmpty) {
-      _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-          widget.videoID!,
-          httpHeaders: headers,
-        ),
-        podPlayerConfig: const PodPlayerConfig(
-          autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
-        ),
-      )..initialise();
-    }
     trainingTimeValue.addAll(widget.trainingTimeValue);
     trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
     trainingTimeValue.remove(
       widget.trainingTimeValue.keys.last,
     );
     super.initState();
-  }
+    if (widget.videoUrl!.isNotEmpty) {
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        widget.videoUrl!,
+        videoFormat: BetterPlayerVideoFormat.hls,
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
 
-  @override
-  void dispose() {
-    if (widget.videoID!.isNotEmpty) {
-      _controller.dispose();
+        //   ///Android only option to use cached video between app sessions
+        //   key: widget.videoUrl,
+        // ),
+      );
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
+          autoPlay: true,
+          autoDetectFullscreenDeviceOrientation: true,
+          autoDetectFullscreenAspectRatio: true,
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ],
+          deviceOrientationsOnFullScreen: [
+            DeviceOrientation.landscapeLeft,
+            DeviceOrientation.landscapeRight,
+          ],
+        ),
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
-    super.dispose();
   }
 
   @override
@@ -78,15 +90,13 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
       return Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          if (widget.videoID!.isNotEmpty) ...[
-            PodVideoPlayer(
-              controller: _controller,
-              matchVideoAspectRatioToFrame: true,
-              matchFrameAspectRatioToVideo: true,
+          if (widget.videoUrl!.isNotEmpty) ...[
+            BetterPlayer(
+              controller: _betterPlayerController,
             ),
           ],
           Visibility(
-            visible: widget.videoID!.isNotEmpty,
+            visible: widget.videoUrl!.isNotEmpty,
             child: const SizedBox(
               height: 16,
             ),
@@ -100,6 +110,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               color: ColorsPallete.blue80,
             ),
@@ -122,21 +133,12 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
-                  dropdownList: List.generate(
-                      trainingTimeValue.length,
-                      (valueTimeIndex) =>
-                          trainingTimeValue.values.elementAt(valueTimeIndex)),
-                  labelText: widget.trainingDay[(userProvider
-                      .trainingTimeResponse.keys
-                      .elementAt(trainingIndex))],
+                  dropdownList: List.generate(trainingTimeValue.length, (valueTimeIndex) => trainingTimeValue.values.elementAt(valueTimeIndex)),
+                  labelText: widget.trainingDay[(userProvider.trainingTimeResponse.keys.elementAt(trainingIndex))],
                   labelIndex: trainingIndex,
-                  selectedValue: trainingTimeValue.values.elementAt(
-                      (userProvider.trainingTimeResponse.values
-                              .elementAt(trainingIndex)) -
-                          1),
+                  selectedValue: trainingTimeValue.values.elementAt((userProvider.trainingTimeResponse.values.elementAt(trainingIndex)) - 1),
                   onChange: (dropIndex, labelIndex) {
-                    userProvider.setTrainingTimeResponse(
-                        labelIndex, (dropIndex + 1));
+                    userProvider.setTrainingTimeResponse(labelIndex, (dropIndex + 1));
                   },
                 ),
               );
@@ -156,10 +158,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(trainingTimeHome.length,
-                (index) => trainingTimeHome[index].toString()),
-            selectedValue:
-                trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
+            dropdownList: List.generate(trainingTimeHome.length, (index) => trainingTimeHome[index].toString()),
+            selectedValue: trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
             autoSelectLastIndex: true,
             onChange: (dropIndex, value) {
               userProvider.setTrainingTimeHomeResponse(dropIndex);

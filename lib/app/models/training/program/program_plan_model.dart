@@ -1,5 +1,5 @@
 import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
 
 class ProgramPlanModel {
   final int id;
@@ -9,7 +9,7 @@ class ProgramPlanModel {
   final String? imageUrl;
   final String stepPlanDescription;
   final List<CoachModel>? coaches;
-  final List<StepPlanModel> stepPlanList;
+  final List<ProgramStepPlanModel> stepPlanList;
 
   ProgramPlanModel({
     required this.id,
@@ -30,11 +30,8 @@ class ProgramPlanModel {
       improvements: List<String>.from(json["improvements"] as List),
       imageUrl: json["imageUrl"] ?? "",
       stepPlanDescription: json["description"],
-      coaches:
-          (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
-      stepPlanList: (json["stepPlans"] as List)
-          .map((e) => StepPlanModel.fromJson(e))
-          .toList(),
+      coaches: (json["coaches"] as List).map((e) => CoachModel.fromJson(e)).toList(),
+      stepPlanList: (json["stepPlans"] as List).map((e) => ProgramStepPlanModel.fromJson(e)).toList(),
     );
   }
 
@@ -47,8 +44,7 @@ class ProgramPlanModel {
   }
 
   double stepCompletedInPercent() {
-    var completed =
-        stepPlanList.where((element) => element.video.isViewed!).length;
+    var completed = stepPlanList.where((element) => element.video.isViewed!).length;
     return (completed / (stepPlanList.isEmpty ? 1 : stepPlanList.length)) * 100;
   }
 }

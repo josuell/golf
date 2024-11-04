@@ -21,7 +21,7 @@ class CustomCircularProgress extends StatefulWidget {
     this.labelIndicator,
     this.color = ColorsPallete.blue60,
     this.title,
-    this.backgroundColor = ColorsPallete.grey10,
+    this.backgroundColor = ColorsPallete.gray10,
     this.textPadding,
     this.labelValueStyle,
     this.titleStyle,
@@ -80,6 +80,7 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
               padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
               child: Text(
                 widget.title!,
+                textAlign: TextAlign.center,
                 style: widget.titleStyle ??
                     textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,

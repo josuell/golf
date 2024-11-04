@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 class EncartMiddle extends StatefulWidget {
   final String name;
@@ -42,9 +43,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
           opacity: showInfo ? 1 : 0,
           duration: const Duration(milliseconds: 200),
           child: Container(
-            decoration: BoxDecoration(
-                color: ColorsPallete.blue80.withOpacity(.6),
-                borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: ColorsPallete.blue80.withOpacity(.6), borderRadius: BorderRadius.circular(16)),
           ),
         )),
         Positioned.fill(
@@ -65,7 +64,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                         children: widget.infoList!.isEmpty
                             ? [
                                 Text(
-                                  "·\t\t Aucune description",
+                                  "·\t\t ${AppLocalizations.of(context)!.noDescription}",
                                   style: textTheme.displayMedium!.copyWith(
                                     color: ColorsPallete.white,
                                     fontWeight: FontWeight.bold,
@@ -92,8 +91,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                     Expanded(
                       child: CustomTextButton(
                         text: widget.name,
-                        textStyle:
-                            textTheme.displaySmall!.copyWith(fontSize: 11),
+                        textStyle: textTheme.displaySmall!.copyWith(fontSize: 11),
                         onPressed: () {
                           if (widget.onPressed != null) {
                             widget.onPressed!();
@@ -107,9 +105,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                     Container(
                       height: 40,
                       width: 40,
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20)),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                       child: IconButton(
                         onPressed: () {
                           setState(() {
@@ -117,9 +113,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                           });
                         },
                         icon: Image.asset(
-                          showInfo
-                              ? AppIconAssets.eyeSlashIcon
-                              : AppIconAssets.eyeIcon,
+                          showInfo ? AppIconAssets.eyeSlashIcon : AppIconAssets.eyeIcon,
                           width: 15,
                           height: 15,
                           fit: BoxFit.cover,

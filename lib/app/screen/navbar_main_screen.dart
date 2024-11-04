@@ -1,10 +1,12 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
-import 'package:inside_golf_mobile/app/screen/plan/plan_home_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
@@ -13,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -36,8 +39,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
   @override
   void initState() {
     controller = PersistentTabController(initialIndex: tabIndex);
-    HelperProvider provider =
-        Provider.of<HelperProvider>(context, listen: false);
+    HelperProvider provider = Provider.of<HelperProvider>(context, listen: false);
 
     provider.setPersistenNavbarConfig(
       controller: controller,
@@ -62,7 +64,6 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
 
   @override
   void dispose() {
-    controller.dispose();
     super.dispose();
   }
 
@@ -71,24 +72,21 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Consumer2<ProfilProvider, HelperProvider>(
-        builder: (context, profilProvider, helperProvider, _) {
+    return Consumer2<ProfilProvider, HelperProvider>(builder: (context, profilProvider, helperProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onProfilError) {
-          showDialog(
-            context: context,
-            barrierDismissible: true,
-            builder: (_) {
-              return MessageDialog(
-                text: word.errorOnLoadingProfile,
-                dialogType: DialogType.error,
-                primaryButtonAction: () {
-                  setState(() {
-                    onProfilError = false;
-                  });
-                  fetchProfile();
-                },
-              );
+          setState(() {
+            onProfilError = false;
+          });
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingProfile,
+            dialogType: DialogType.error,
+            primaryButtonAction: (ctx) {
+              setState(() {
+                onProfilError = false;
+              });
+              fetchProfile();
             },
           );
         }
@@ -105,6 +103,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             onTabChanged: (value) {
               setState(() {
                 tabIndex = value;
+                ConstantValue.currentTabIndex = tabIndex;
               });
             },
             tabs: [
@@ -113,16 +112,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.calendarIcon,
-                    color: tabIndex == 0
-                        ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                    color: tabIndex == 0 ? ColorsPallete.green60 : ColorsPallete.gray60,
                   ),
                   title: word.myPlan,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -130,16 +127,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.testingIcon,
-                    color: tabIndex == 1
-                        ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                    color: tabIndex == 1 ? ColorsPallete.green60 : ColorsPallete.gray60,
                   ),
                   title: word.testing,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -147,16 +142,14 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: SvgPicture.asset(
                     AppIconAssets.trainingIcon,
-                    color: tabIndex == 2
-                        ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                    color: tabIndex == 2 ? ColorsPallete.green60 : ColorsPallete.gray60,
                   ),
                   title: word.training,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
@@ -164,20 +157,18 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.videoIcon,
-                    color: tabIndex == 3
-                        ? ColorsPallete.green60
-                        : ColorsPallete.grey60,
+                    color: tabIndex == 3 ? ColorsPallete.green60 : ColorsPallete.gray60,
                   ),
                   title: word.video,
                   textStyle: textTheme.displayMedium!.copyWith(
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
               PersistentTabConfig(
-                screen: const ProfilScreen(),
+                screen: const ProfilTabsScreen(),
                 item: ItemConfig(
                   icon: NetworkCircleAvatar(
                     imageUrl: profilProvider.profil.imageUrl,
@@ -188,7 +179,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                     fontWeight: FontWeight.bold,
                   ),
                   activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.grey60,
+                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
               ),
             ],

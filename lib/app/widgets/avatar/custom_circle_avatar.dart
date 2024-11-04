@@ -39,11 +39,7 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(50),
                     border: Border.all(
-                      color: widget.borderColor != null
-                          ? widget.borderColor!
-                          : (widget.isActivate!
-                              ? ColorsPallete.green60
-                              : ColorsPallete.grey60),
+                      color: widget.borderColor != null ? widget.borderColor! : (widget.isActivate! ? ColorsPallete.green60 : ColorsPallete.gray60),
                       width: 2,
                     ),
                   ),
@@ -53,18 +49,14 @@ class _CustomCircleAvatarState extends State<CustomCircleAvatar> {
                 backgroundImage: image!,
                 onBackgroundImageError: (error, stackStrage) {
                   setState(() {
-                    image = AssetImage(AppImageAssets.photo);
+                    image = const AssetImage(AppImageAssets.photo);
                   });
                 },
                 child: Container(
                   decoration: BoxDecoration(
                     borderRadius: BorderRadius.circular(50),
                     border: Border.all(
-                      color: widget.borderColor != null
-                          ? widget.borderColor!
-                          : (widget.isActivate!
-                              ? ColorsPallete.green60
-                              : ColorsPallete.grey60),
+                      color: widget.borderColor != null ? widget.borderColor! : (widget.isActivate! ? ColorsPallete.green60 : ColorsPallete.gray60),
                       width: 2,
                     ),
                   ),

@@ -3,7 +3,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
+import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -13,10 +15,13 @@ class StepListTile extends StatelessWidget {
   final String imageUrl;
   final String title;
   final bool? checkAll;
+  final String videoUuid;
   final List<String> checkList;
   final void Function()? onTap;
+  final void Function()? onChangeFavorite;
   final int? duration;
-  final bool? showFavorite;
+  final bool isFavorite;
+  final TrainingType trainingType;
 
   const StepListTile({
     super.key,
@@ -27,7 +32,10 @@ class StepListTile extends StatelessWidget {
     required this.checkList,
     this.onTap,
     this.duration = 0,
-    this.showFavorite = true,
+    this.isFavorite = true,
+    required this.videoUuid,
+    required this.trainingType,
+    this.onChangeFavorite,
   });
 
   @override
@@ -60,9 +68,7 @@ class StepListTile extends StatelessWidget {
                     child: Visibility(
                       visible: !isEnabled!,
                       child: Container(
-                        decoration: BoxDecoration(
-                            borderRadius: BorderRadius.circular(8),
-                            color: ColorsPallete.blue80.withOpacity(.6)),
+                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(8), color: ColorsPallete.blue80.withOpacity(.6)),
                         child: Center(
                           child: SvgPicture.asset(AppIconAssets.lockIcon2),
                         ),
@@ -99,13 +105,11 @@ class StepListTile extends StatelessWidget {
                                 Wrap(
                                   alignment: WrapAlignment.start,
                                   direction: Axis.horizontal,
-                                  children:
-                                      List.generate(checkList.length, (index) {
+                                  children: List.generate(checkList.length, (index) {
                                     return SizedBox(
                                       width: constraints.maxWidth / 2,
                                       child: Row(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.center,
+                                        crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
                                           checkAll!
                                               ? Image.asset(
@@ -117,7 +121,7 @@ class StepListTile extends StatelessWidget {
                                               : const Icon(
                                                   FontAwesomeIcons.circleCheck,
                                                   size: 8,
-                                                  color: ColorsPallete.grey60,
+                                                  color: ColorsPallete.gray60,
                                                 ),
                                           const SizedBox(
                                             width: 5,
@@ -125,7 +129,7 @@ class StepListTile extends StatelessWidget {
                                           Expanded(
                                             child: Text(
                                               checkList[index],
-                                              style: textTheme.displayMedium,
+                                              style: textTheme.displaySmall,
                                               overflow: TextOverflow.ellipsis,
                                             ),
                                           )
@@ -134,8 +138,12 @@ class StepListTile extends StatelessWidget {
                                     );
                                   }),
                                 ),
+                                SizedBox(
+                                  height: checkList.length <= 6 ? 10 : 5,
+                                ),
                                 Row(
                                   crossAxisAlignment: CrossAxisAlignment.center,
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                   children: [
                                     Expanded(
                                       child: Row(
@@ -157,34 +165,38 @@ class StepListTile extends StatelessWidget {
                                       ),
                                     ),
                                     Visibility(
-                                      visible: showFavorite!,
-                                      child: Expanded(
-                                        child: GestureDetector(
-                                          child: Row(
-                                            children: [
-                                              SvgPicture.asset(
+                                      visible: isEnabled!,
+                                      child: IconTextButton(
+                                        width: 60,
+                                        height: 20,
+                                        backgroundColor: Colors.transparent,
+                                        foregroundColor: ColorsPallete.gray60,
+                                        iconHeight: 12,
+                                        isRounded: false,
+                                        isUpperCase: false,
+                                        isExpanded: false,
+                                        textAlign: TextAlign.start,
+                                        alignment: MainAxisAlignment.start,
+                                        text: word.favorite,
+                                        fontWeight: FontWeight.normal,
+                                        icon: isFavorite
+                                            ? SvgPicture.asset(
+                                                AppIconAssets.starIcon3,
+                                                fit: BoxFit.cover,
+                                              )
+                                            : SvgPicture.asset(
                                                 AppIconAssets.starIcon2,
-                                                width: 12,
-                                                height: 12,
                                                 fit: BoxFit.cover,
                                               ),
-                                              const SizedBox(
-                                                width: 8,
-                                              ),
-                                              Expanded(
-                                                child: Text(
-                                                  word.addToFavorites,
-                                                  overflow: TextOverflow.clip,
-                                                  style: textTheme
-                                                      .displayMedium!
-                                                      .copyWith(
-                                                    color: ColorsPallete.grey60,
-                                                  ),
-                                                ),
-                                              )
-                                            ],
-                                          ),
+                                        textStyle: textTheme.displaySmall!.copyWith(
+                                          fontSize: 12.8,
                                         ),
+                                        onPressed: () {
+                                          if (onChangeFavorite != null) {
+                                            onChangeFavorite!();
+                                          }
+                                        },
+                                        padding: EdgeInsets.zero,
                                       ),
                                     )
                                   ],

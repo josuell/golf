@@ -12,9 +12,7 @@ class SubscriptionTabScreen extends StatefulWidget {
     required this.subscription,
     this.offerSelected,
   }) {
-    if (subscription.offers != null &&
-        subscription.offers!.isNotEmpty &&
-        !subscription.fixedPrice) {
+    if (subscription.offers != null && subscription.offers!.isNotEmpty && !subscription.fixedPrice) {
       _defaultSelected = subscription.offers![0];
       offerSelected!(_defaultSelected!);
     }
@@ -29,7 +27,6 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
 
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     setState(() {
       selectedOffer = SubscriptionTabScreen._defaultSelected;
@@ -43,22 +40,18 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
     return Container(
       margin: const EdgeInsets.all(12),
       padding: const EdgeInsets.all(20),
-      decoration: BoxDecoration(
-          color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(18)),
+      decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(18)),
       child: Column(
         children: [
           Container(
             padding: const EdgeInsets.all(12),
             width: double.maxFinite,
             decoration: BoxDecoration(
-                color: Colors.white,
-                border: Border.all(color: ColorsPallete.green60, width: 2),
-                borderRadius: BorderRadius.circular(16)),
+                color: Colors.white, border: Border.all(color: ColorsPallete.green60, width: 2), borderRadius: BorderRadius.circular(16)),
             child: Column(
               children: [
                 Text(
-                  "${word.subscription} ${widget.subscription.name}"
-                      .toUpperCase(),
+                  "${word.subscription} ${widget.subscription.name}".toUpperCase(),
                   style: theme.titleSmall!.copyWith(fontSize: 18),
                 ),
                 const SizedBox(
@@ -70,14 +63,11 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                           children: [
                             Text(
                               "${widget.subscription.crossedOutPrice}\$/mois",
-                              style: theme.titleSmall!.copyWith(
-                                  fontSize: 18,
-                                  decoration: TextDecoration.lineThrough),
+                              style: theme.titleSmall!.copyWith(fontSize: 18, decoration: TextDecoration.lineThrough),
                             ),
                             Text(
                               "${widget.subscription.price}\$/mois",
-                              style: theme.titleSmall!.copyWith(
-                                  fontSize: 18, color: ColorsPallete.red40),
+                              style: theme.titleSmall!.copyWith(fontSize: 18, color: ColorsPallete.red40),
                             ),
                             Text(
                               "soit ${widget.subscription.price! * 12} pour 1 ans",
@@ -85,21 +75,17 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                             ),
                             Text(
                               "${widget.subscription.promotionalOffer}",
-                              style: theme.labelMedium!.copyWith(
-                                  color: ColorsPallete.red40, fontSize: 8),
+                              style: theme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
                             ),
                             Text(
                               "${widget.subscription.promotionalOfferDescription}",
-                              style: theme.labelLarge!
-                                  .copyWith(fontWeight: FontWeight.bold),
+                              style: theme.labelLarge!.copyWith(fontWeight: FontWeight.bold),
                             )
                           ],
                         )
                       : Column(
-                          children: List.generate(
-                              widget.subscription.offers!.length, (index) {
-                            SubscriptionOfferModel offer =
-                                widget.subscription.offers![index];
+                          children: List.generate(widget.subscription.offers!.length, (index) {
+                            SubscriptionOfferModel offer = widget.subscription.offers![index];
                             return RadioListTile<SubscriptionOfferModel>(
                               value: offer,
                               groupValue: selectedOffer,
@@ -116,8 +102,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                 children: [
                                   Text(
                                     offer.title,
-                                    style: theme.titleSmall!
-                                        .copyWith(fontSize: 16),
+                                    style: theme.titleSmall!.copyWith(fontSize: 16),
                                   ),
                                   Text(
                                     offer.description,
@@ -158,9 +143,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                   children: [
                                     Icon(
                                       plan.include ? Icons.check : Icons.close,
-                                      color: plan.include
-                                          ? ColorsPallete.green60
-                                          : ColorsPallete.red70,
+                                      color: plan.include ? ColorsPallete.green60 : ColorsPallete.red70,
                                     ),
                                     const SizedBox(
                                       width: 10,
@@ -169,27 +152,21 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                       child: Text(
                                         "${plan.title} :",
                                         overflow: TextOverflow.clip,
-                                        style: theme.displayMedium!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white),
+                                        style: theme.displayMedium!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                                       ),
                                     ),
                                   ],
                                 ),
                               ),
                               SizedBox(
-                                width: (MediaQuery.of(context).size.width / 2) -
-                                    50,
+                                width: (MediaQuery.of(context).size.width / 2) - 50,
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.end,
-                                  children: List.generate(
-                                      plan.descriptions.length, (index) {
+                                  children: List.generate(plan.descriptions.length, (index) {
                                     return Text(
                                       plan.descriptions[index],
                                       textAlign: TextAlign.end,
-                                      style: theme.labelSmall!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: Colors.white),
+                                      style: theme.labelSmall!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                                     );
                                   }),
                                 ),

@@ -1,3 +1,5 @@
+import 'package:inside_golf_mobile/app/models/helper/date_time_zone_model.dart';
+
 class VideoModel {
   final String? title;
   final String? videoUrl;
@@ -6,6 +8,10 @@ class VideoModel {
   final int? duration;
   bool isPlaying = false;
   bool? isViewed;
+  final String? drill;
+  final String? goal;
+  final DateTimeZoneModel? dateTimeZoneModel;
+  bool? isFavorite;
 
   VideoModel({
     this.title,
@@ -13,8 +19,16 @@ class VideoModel {
     this.thumbnail,
     required this.uuid,
     this.duration,
-    this.isViewed,
+    this.isViewed = false,
+    this.drill,
+    this.goal,
+    this.dateTimeZoneModel,
+    this.isFavorite = false,
   });
+
+  set setFavorite(bool isFavorite) {
+    this.isFavorite = isFavorite;
+  }
 
   factory VideoModel.fromJson(Map<String, dynamic>? json) {
     if (json == null) {
@@ -24,6 +38,10 @@ class VideoModel {
         thumbnail: "",
         uuid: "",
         duration: 0,
+        goal: "",
+        drill: "",
+        dateTimeZoneModel: DateTimeZoneModel.fromJson(null),
+        isFavorite: false,
       );
     }
     return VideoModel(
@@ -32,6 +50,10 @@ class VideoModel {
       thumbnail: json["thumbnail"] ?? "",
       uuid: json["uuid"] ?? "",
       duration: json["duration"] ?? 0,
+      drill: json["drill"] ?? "",
+      goal: json["objectif"] ?? "",
+      isFavorite: json["isFavorite"] ?? false,
+      dateTimeZoneModel: DateTimeZoneModel.fromJson(json["createdAt"]),
     );
   }
 }

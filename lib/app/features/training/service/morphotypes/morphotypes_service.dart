@@ -18,47 +18,37 @@ class MorphotypesService {
             (value) => value.get(MorphotypesEndpoint.categories),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return (response.data["hydra:member"] as List<dynamic>)
-          .map((e) => MorphotypeCategoryModel.fromJson(e))
-          .toList();
+      return (response.data["hydra:member"] as List<dynamic>).map((e) => MorphotypeCategoryModel.fromJson(e)).toList();
     } catch (e) {
       throw Exception();
     }
   }
 
-  Future<List<MorphotypeModel>> getMorphotypes(
-      {required int categoryId}) async {
+  Future<List<MorphotypeModel>> getMorphotypes({required int categoryId}) async {
     try {
       Response response = await _api
           .dio()
           .then(
-            (value) => value
-                .get(MorphotypesEndpoint.morphotypes(categoryId: categoryId)),
+            (value) => value.get(MorphotypesEndpoint.morphotypes(categoryId: categoryId)),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return response.data["morphotypes"] != null
-          ? (response.data["morphotypes"] as List<dynamic>)
-              .map((e) => MorphotypeModel.fromJson(e))
-              .toList()
+          ? (response.data["morphotypes"] as List<dynamic>).map((e) => MorphotypeModel.fromJson(e)).toList()
           : [];
     } catch (e) {
       throw Exception();
     }
   }
 
-  Future<List<TrajectoryModel>> getTrajectories(
-      {required int morphotypeId}) async {
+  Future<List<TrajectoryModel>> getTrajectories({required int morphotypeId}) async {
     try {
       Response response = await _api
           .dio()
           .then(
-            (value) => value.get(
-                MorphotypesEndpoint.trajectories(morphotypeId: morphotypeId)),
+            (value) => value.get(MorphotypesEndpoint.trajectories(morphotypeId: morphotypeId)),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return (response.data["hydra:member"] as List<dynamic>)
-          .map((e) => TrajectoryModel.fromJson(e))
-          .toList();
+      return (response.data["hydra:member"] as List<dynamic>).map((e) => TrajectoryModel.fromJson(e)).toList();
     } catch (e) {
       throw Exception();
     }
@@ -69,8 +59,7 @@ class MorphotypesService {
       Response response = await _api
           .dio()
           .then(
-            (value) => value
-                .get(MorphotypesEndpoint.details(trajectoryId: trajectoryId)),
+            (value) => value.get(MorphotypesEndpoint.details(trajectoryId: trajectoryId)),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return MorphotypeDetails.fromJson(response.data);

@@ -3,8 +3,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 class SharedPreferencesUtils {
   SharedPreferencesUtils._privateConstructor();
 
-  static final SharedPreferencesUtils instance =
-      SharedPreferencesUtils._privateConstructor();
+  static final SharedPreferencesUtils instance = SharedPreferencesUtils._privateConstructor();
 
   setBooleanValue(String key, bool value) async {
     SharedPreferences preferences = await SharedPreferences.getInstance();

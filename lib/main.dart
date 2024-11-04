@@ -16,6 +16,7 @@ import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/audio_provider.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
@@ -25,6 +26,7 @@ import 'package:inside_golf_mobile/app/features/training/provider/speed_training
 import 'package:inside_golf_mobile/app/features/training/provider/videos_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/progression_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
@@ -34,8 +36,8 @@ import 'package:inside_golf_mobile/services/notification/notification_service.da
 import 'package:inside_golf_mobile/services/notification/notification_template.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
 
@@ -43,27 +45,28 @@ Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
 }
 
+final GlobalKey<NavigatorState> navigatorKey = GlobalKey();
+
 void main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
   dotenv.load(fileName: ".env");
   SystemChrome.setPreferredOrientations([
     DeviceOrientation.portraitUp,
-    // DeviceOrientation.portraitDown,
+    DeviceOrientation.portraitDown,
     DeviceOrientation.landscapeLeft,
-    // DeviceOrientation.landscapeRight,
+    DeviceOrientation.landscapeRight,
   ]);
   await init();
 
   Stripe.publishableKey = ConstantValue.stripePublishKey;
   await Stripe.instance.applySettings();
 
-  PodVideoPlayer.enableLogs = true;
   await Firebase.initializeApp(
     options: FirebaseConfiguration.currentPlatform,
   );
 
-  final FlutterLocalNotificationsPlugin notificationsPlugin =
-      FlutterLocalNotificationsPlugin();
+  final FlutterLocalNotificationsPlugin notificationsPlugin = FlutterLocalNotificationsPlugin();
   final NotificationTemplate notificationTemplate = NotificationTemplate();
   final NotificationService notificationService = NotificationService();
 
@@ -96,7 +99,16 @@ void main() async {
           create: (context) => ProfilProvider(),
         ),
         ChangeNotifierProvider(
+          create: (context) => ProgressionProvider(),
+        ),
+        ChangeNotifierProvider(
           create: (context) => HelperProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => AudioProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => AudioProvider(),
         ),
         ChangeNotifierProvider(
           create: (context) => ProgramProvider(),
@@ -136,7 +148,6 @@ class InsideGolfApp extends StatefulWidget {
 }
 
 class _InsideGolfAppState extends State<InsideGolfApp> {
-  final navigatorKey = GlobalKey<NavigatorState>();
   String word = "";
   String defaultLocale = "";
 
@@ -149,6 +160,10 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   void changeStatusBarColor() {
     // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
     FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
+    SystemChrome.setPreferredOrientations([
+      DeviceOrientation.portraitDown,
+      DeviceOrientation.portraitUp,
+    ]);
     SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge, overlays: [
       SystemUiOverlay.top,
     ]);
@@ -163,9 +178,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   }
 
   getConnectivity() {
-    subscription = Connectivity()
-        .onConnectivityChanged
-        .listen((ConnectivityResult result) async {
+    subscription = Connectivity().onConnectivityChanged.listen((ConnectivityResult result) async {
       isDeviceConnected = await InternetConnectionChecker().hasConnection;
       if (!isDeviceConnected && !isAlertSet) {
         setState(() => isAlertSet = true);
@@ -181,13 +194,10 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         if ((deepLink != null) && (deepLink.path == "/share")) {
           Map<String, String> query = deepLink.queryParameters;
           // ignore: use_build_context_synchronously
-          bool hasToken =
-              await Provider.of<AuthProvider>(context, listen: false)
-                  .hasToken();
+          bool hasToken = await Provider.of<AuthProvider>(context, listen: false).hasToken();
           if (hasToken) {
             // ignore: use_build_context_synchronously
-            HelperProvider helperProvider =
-                Provider.of<HelperProvider>(context, listen: false);
+            HelperProvider helperProvider = Provider.of<HelperProvider>(context, listen: false);
             helperProvider.redirectionTo(
               ProgramDetailsScreen(
                 subProgramTitle: query["program_title"]!,
@@ -207,30 +217,21 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
 
   isNotConnectedDialog() {
     final context = navigatorKey.currentState!.overlay!.context;
-    showDialog(
-      barrierDismissible: false,
-      context: context,
-      builder: (ctx) => MessageDialog(
-        text: AppLocalizations.of(context)!.noInternet,
-        dialogType: DialogType.error,
-        autoCloseOnPrimaryButtonClicked: false,
-        primaryButtonAction: () async {
+    DialogUtils.showMessageDialog(
+      context,
+      text: AppLocalizations.of(context)!.noInternet,
+      dialogType: DialogType.error,
+      autoCloseOnPrimaryButtonClicked: true,
+      primaryButtonAction: (ctx) async {
+        setState(() => isAlertSet = false);
+        isDeviceConnected = await InternetConnectionChecker().hasConnection;
+        if (!isDeviceConnected) {
+          isNotConnectedDialog();
+          setState(() => isAlertSet = true);
+        } else {
           setState(() => isAlertSet = false);
-          isDeviceConnected = await InternetConnectionChecker().hasConnection;
-          if (!isDeviceConnected) {
-            Future.delayed(const Duration(milliseconds: 700), () {
-              Navigator.of(context).pop();
-              isNotConnectedDialog();
-              setState(() => isAlertSet = true);
-            });
-          } else {
-            Future.delayed(const Duration(milliseconds: 700), () {
-              Navigator.of(context).pop();
-              setState(() => isAlertSet = false);
-            });
-          }
-        },
-      ),
+        }
+      },
     );
   }
 

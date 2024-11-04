@@ -11,9 +11,9 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
-
 import '../features/auth/provider/auth_provider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -30,79 +30,54 @@ class _SplashScreenState extends State<SplashScreen> {
   @override
   void initState() {
     super.initState();
+
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await loadAsync();
     });
   }
 
   Future<void> loadAsync() async {
-    HelperProvider utilsProvider =
-        Provider.of<HelperProvider>(context, listen: false);
+    HelperProvider utilsProvider = Provider.of<HelperProvider>(context, listen: false);
 
-    AuthProvider authProvider =
-        Provider.of<AuthProvider>(context, listen: false);
+    AuthProvider authProvider = Provider.of<AuthProvider>(context, listen: false);
     bool hasToken = await authProvider.hasToken();
 
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
-      try {
-        await utilsProvider.onBoarding().then((value) {
-          if (mounted) {
-            if (!hasToken) {
-              Navigator.pushAndRemoveUntil(
-                context,
-                MaterialPageRoute(
-                    builder: (context) => const OnBoardingScreen()),
-                (Route<dynamic> route) => false,
-              );
-            } else {
-              Navigator.of(context).pushReplacement(
-                MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-              );
-            }
+      await utilsProvider.onBoarding().then((value) async {
+        await utilsProvider.downloadMedia(
+          utilsProvider.onBoardingParameter.videoUrl,
+          utilsProvider.onBoardingParameter.imageUrl,
+        );
+        if (mounted) {
+          if (!hasToken) {
+            Navigator.pushAndRemoveUntil(
+              context,
+              MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+              (Route<dynamic> route) => false,
+            );
+          } else {
+            Navigator.of(context).pushReplacement(
+              MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
+            );
           }
-        });
-      } catch (e) {
-        setState(() {
-          hasError = true;
-        });
+        }
+      }).catchError((onError) {
         if (mounted) {
           setState(() {
             hasError = true;
           });
-          // ScaffoldMessenger.of(context).showSnackBar(
-          //   SnackBar(
-          //     content: Text(AppLocalizations.of(context)!.unexpectedError),
-          //     backgroundColor: ColorsPallete.red70,
-          //   ),
-          // );
-          // if (!hasToken) {
-          //   Navigator.pushAndRemoveUntil(
-          //     context,
-          //     MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
-          //     (Route<dynamic> route) => false,
-          //   );
-          // } else {
-          //   Navigator.of(context).pushReplacement(
-          //     MaterialPageRoute(builder: (_) => const NavbarMainScreen()),
-          //   );
-          // }
         }
-        authProvider.deleteAuthToken();
-        throw Exception(e);
-      }
+      });
     } else {
-      showDialog(
-          context: context,
-          builder: (_) {
-            return MessageDialog(
-              text: AppLocalizations.of(context)!.permissionsSettingsMessage,
-              primaryButtonAction: () {
-                openAppSettings();
-                loadAsync();
-              },
-            );
-          });
+      DialogUtils.showMessageDialog(
+        context,
+        text: AppLocalizations.of(context)!.permissionsSettingsMessage,
+        primaryButtonAction: (ctx) {
+          openAppSettings();
+          loadAsync();
+        },
+      );
     }
   }
 
@@ -114,28 +89,25 @@ class _SplashScreenState extends State<SplashScreen> {
           hasError = false;
           isLoading = false;
         });
-        showDialog(
-            context: context,
-            builder: (_) {
-              return MessageDialog(
-                text: AppLocalizations.of(context)!.unexpectedError,
-                dialogType: DialogType.error,
-                primaryButtonText: AppLocalizations.of(context)!.reload,
-                primaryButtonColor: ColorsPallete.blue80,
-                autoCloseOnPrimaryButtonClicked: false,
-                primaryButtonAction: () {
-                  setState(() {
-                    isLoading = true;
-                  });
-                  loadAsync();
-                  Navigator.of(context).pop();
-                },
-                secondaryButtonText: AppLocalizations.of(context)!.exit,
-                secondaryButtonAction: () {
-                  exit(0);
-                },
-              );
+        DialogUtils.showMessageDialog(
+          context,
+          text: AppLocalizations.of(context)!.unexpectedError,
+          dialogType: DialogType.error,
+          primaryButtonText: AppLocalizations.of(context)!.reload,
+          primaryButtonColor: ColorsPallete.blue80,
+          autoCloseOnPrimaryButtonClicked: false,
+          primaryButtonAction: (ctx) {
+            setState(() {
+              isLoading = true;
             });
+            loadAsync();
+            Navigator.of(context).pop();
+          },
+          secondaryButtonText: AppLocalizations.of(context)!.exit,
+          secondaryButtonAction: (ctx) {
+            exit(0);
+          },
+        );
       });
     }
     return Scaffold(

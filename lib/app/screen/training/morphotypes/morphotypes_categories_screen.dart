@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -18,15 +19,12 @@ class MorphotypesCategoriesScreen extends StatefulWidget {
   const MorphotypesCategoriesScreen({super.key});
 
   @override
-  State<MorphotypesCategoriesScreen> createState() =>
-      _MorphotypesCategoriesScreenState();
+  State<MorphotypesCategoriesScreen> createState() => _MorphotypesCategoriesScreenState();
 }
 
-class _MorphotypesCategoriesScreenState
-    extends State<MorphotypesCategoriesScreen> {
+class _MorphotypesCategoriesScreenState extends State<MorphotypesCategoriesScreen> {
   @override
   void initState() {
-    // TODO: implement initState
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchCategories();
@@ -46,24 +44,25 @@ class _MorphotypesCategoriesScreenState
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.resetError();
-          showDialog(
-            context: context,
-            builder: (_) => MessageDialog(
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              primaryButtonAction: () {
-                fetchCategories();
-              },
-            ),
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonText: word.yes,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            primaryButtonAction: (ctx) {
+              fetchCategories();
+            },
           );
         }
       });
       return LoaderWrapper(
         isLoading: provider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [
@@ -82,18 +81,13 @@ class _MorphotypesCategoriesScreenState
                         const height = 214;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing) / 2) / height;
-                        if (provider.categories.isEmpty &&
-                            !provider.isLoading) {
+                        if (provider.categories.isEmpty && !provider.isLoading) {
                           return const NoDataBloc();
                         }
                         return GridView.builder(
                             itemCount: provider.categories.length,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    mainAxisSpacing: spacing,
-                                    crossAxisSpacing: spacing,
-                                    childAspectRatio: aspectRatio),
+                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: 2, mainAxisSpacing: spacing, crossAxisSpacing: spacing, childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
                               var category = provider.categories[index];
                               return InsertWidget(

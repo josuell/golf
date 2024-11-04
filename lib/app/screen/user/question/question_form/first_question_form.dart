@@ -1,25 +1,24 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:pod_player/pod_player.dart';
 import 'package:provider/provider.dart';
 
 class FirstQuestionForm extends StatefulWidget {
   final String question;
   final Map<String, dynamic> objectives;
   final List<double> hcp;
-  final String? videoID;
+  final String? videoUrl;
   const FirstQuestionForm({
     super.key,
     required this.question,
     required this.objectives,
     required this.hcp,
-    this.videoID = "",
+    this.videoUrl = "",
   });
 
   @override
@@ -31,38 +30,52 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
   bool isValidate = false;
   Map<String, dynamic>? data = {};
   double hcp = 0;
-  late final PodPlayerController _controller;
-  final Map<String, String> headers = {};
 
-  void initVimeoHeadersAutorization() {
-    headers['Authorization'] = 'Bearer ${ConstantValue.vimeoCredential}';
-  }
+  late BetterPlayerController _betterPlayerController;
 
   @override
   void initState() {
-    initVimeoHeadersAutorization();
-    if (widget.videoID!.isNotEmpty) {
-      _controller = PodPlayerController(
-        playVideoFrom: PlayVideoFrom.vimeoPrivateVideos(
-          widget.videoID!,
-          httpHeaders: headers,
-        ),
-        podPlayerConfig: const PodPlayerConfig(
-          autoPlay: true,
-          isLooping: true,
-          videoQualityPriority: [1080, 720, 480, 360],
-        ),
-      )..initialise();
-      super.initState();
-    }
-  }
+    super.initState();
+    if (widget.videoUrl!.isNotEmpty) {
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        widget.videoUrl!,
+        videoFormat: BetterPlayerVideoFormat.hls,
+        // cacheConfiguration: BetterPlayerCacheConfiguration(
+        //   useCache: true,
+        //   preCacheSize: 10 * 1024 * 1024,
+        //   maxCacheSize: 10 * 1024 * 1024,
+        //   maxCacheFileSize: 10 * 1024 * 1024,
 
-  @override
-  void dispose() {
-    if (widget.videoID!.isNotEmpty) {
-      _controller.dispose();
+        //   ///Android only option to use cached video between app sessions
+        //   key: widget.videoUrl!,
+        // ),
+      );
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
+          autoPlay: true,
+          autoDetectFullscreenDeviceOrientation: true,
+          autoDetectFullscreenAspectRatio: true,
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ],
+          deviceOrientationsOnFullScreen: [
+            DeviceOrientation.landscapeLeft,
+            DeviceOrientation.landscapeRight,
+          ],
+        ),
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
-    super.dispose();
   }
 
   @override
@@ -72,15 +85,13 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
     return Consumer<QuestionProvider>(builder: (context, userProvider, _) {
       return Column(
         children: [
-          if (widget.videoID!.isNotEmpty) ...[
-            PodVideoPlayer(
-              controller: _controller,
-              matchVideoAspectRatioToFrame: true,
-              matchFrameAspectRatioToVideo: true,
+          if (widget.videoUrl!.isNotEmpty) ...[
+            BetterPlayer(
+              controller: _betterPlayerController,
             ),
           ],
           Visibility(
-            visible: widget.videoID!.isNotEmpty,
+            visible: widget.videoUrl!.isNotEmpty,
             child: const SizedBox(
               height: 16,
             ),
@@ -94,6 +105,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displaySmall!.copyWith(
               color: ColorsPallete.blue80,
             ),
@@ -102,9 +114,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           GridView.builder(
-            itemCount: widget.objectives.length.isOdd
-                ? widget.objectives.length - 1
-                : widget.objectives.length,
+            itemCount: widget.objectives.length.isOdd ? widget.objectives.length - 1 : widget.objectives.length,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -129,8 +139,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           Visibility(
             visible: widget.objectives.length.isOdd,
             child: SelectionTag(
-              isSelected:
-                  userProvider.objectifResponse == widget.objectives.length,
+              isSelected: userProvider.objectifResponse == widget.objectives.length,
               onTap: () {
                 userProvider.setObjectifResponse(widget.objectives.length);
               },
@@ -141,14 +150,13 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           const Divider(
-            color: ColorsPallete.grey,
+            color: ColorsPallete.gray,
           ),
           const SizedBox(
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(
-                widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
+            dropdownList: List.generate(widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
             labelText: word.question1Index,
             selectedValue: "${userProvider.hcpResponse.toString()} HPC",
             onChange: (dropIndex, value) {

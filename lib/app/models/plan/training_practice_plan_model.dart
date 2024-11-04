@@ -1,3 +1,1 @@
-class TrainingPracticePlanModel{
-  
-}
+class TrainingPracticePlanModel {}

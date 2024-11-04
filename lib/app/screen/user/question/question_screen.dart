@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/app/screen/user/question/question_form/second
 import 'package:inside_golf_mobile/app/screen/user/question/question_form/third_question_form.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
 class QuestionScreen extends StatefulWidget {
@@ -27,8 +28,7 @@ class QuestionScreen extends StatefulWidget {
   State<QuestionScreen> createState() => _QuestionScreenState();
 }
 
-class _QuestionScreenState extends State<QuestionScreen>
-    with SingleTickerProviderStateMixin {
+class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
@@ -83,20 +83,29 @@ class _QuestionScreenState extends State<QuestionScreen>
                 ),
               ),
             ),
+            contentPadding: EdgeInsets.zero,
+            surfaceTintColor: Colors.white,
+            elevation: 0,
             content: SizedBox(
               height: double.maxFinite,
               width: double.maxFinite,
-              child: SingleChildScrollView(
-                child: currentQuestion(userProvider, widget.questionModel),
+              child: RawScrollbar(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: 16,
+                  ),
+                  child: SingleChildScrollView(
+                    child: currentQuestion(userProvider, widget.questionModel),
+                  ),
+                ),
               ),
             ),
             actions: [
               SizedBox(
                 width: MediaQuery.of(context).size.width,
                 child: CustomTextButton(
-                  text: questionIndex < ConstantValue.questionNumber - 1
-                      ? word.next
-                      : word.send,
+                  text: questionIndex < ConstantValue.questionNumber - 1 ? word.next : word.send,
                   backgroundColor: nextButtonColorStatus(userProvider),
                   onPressed: () async {
                     setState(() {
@@ -109,12 +118,10 @@ class _QuestionScreenState extends State<QuestionScreen>
                             Navigator.of(context).pop();
                             widget.onCallback();
                           }).onError((error, stackTrace) {
-                            showDialog(
-                              context: context,
-                              builder: (_) => MessageDialog(
-                                text: word.unexpectedError,
-                                dialogType: DialogType.error,
-                              ),
+                            DialogUtils.showMessageDialog(
+                              context,
+                              text: word.unexpectedError,
+                              dialogType: DialogType.error,
                             );
                           });
                         }
@@ -132,7 +139,7 @@ class _QuestionScreenState extends State<QuestionScreen>
                   width: MediaQuery.of(context).size.width,
                   child: CustomTextButton(
                     text: word.previous,
-                    backgroundColor: ColorsPallete.grey40,
+                    backgroundColor: ColorsPallete.gray40,
                     onPressed: () {
                       setState(() {
                         if (questionIndex > 0) {
@@ -160,9 +167,7 @@ class _QuestionScreenState extends State<QuestionScreen>
         questionIndex++;
       }
     } else if (questionIndex == 4) {
-      if (userProvider.technicResponse.isNotEmpty &&
-          userProvider.tacticResponse.isNotEmpty &&
-          userProvider.mentalResponse.isNotEmpty) {
+      if (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty) {
         questionIndex++;
       }
     } else {
@@ -175,21 +180,19 @@ class _QuestionScreenState extends State<QuestionScreen>
       if (userProvider.objectifResponse > 0) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else if (questionIndex == 1) {
       if (userProvider.trainingDayResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else if (questionIndex == 4) {
-      if (userProvider.technicResponse.isNotEmpty &&
-          userProvider.tacticResponse.isNotEmpty &&
-          userProvider.mentalResponse.isNotEmpty) {
+      if (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else {
       return ColorsPallete.green60;
@@ -197,37 +200,34 @@ class _QuestionScreenState extends State<QuestionScreen>
   }
 
   bool activeSendResponseButton(QuestionProvider userProvider) {
-    return (userProvider.technicResponse.isNotEmpty &&
-        userProvider.tacticResponse.isNotEmpty &&
-        userProvider.mentalResponse.isNotEmpty);
+    return (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty);
   }
 
-  Widget currentQuestion(
-      QuestionProvider userProvider, QuestionModel questionModel) {
+  Widget currentQuestion(QuestionProvider userProvider, QuestionModel questionModel) {
     List<Widget> questionListScreen = [
       FirstQuestionForm(
         question: questionModel.questionParameters!.section1!.sectionQuestion!,
         objectives: questionModel.objectives!,
         hcp: questionModel.hcp!,
-        videoID: questionModel.questionParameters!.section1!.sectionVideoUrl,
+        videoUrl: questionModel.questionParameters!.section1!.sectionVideoUrl,
       ),
       SecondQuestionForm(
         question: questionModel.questionParameters!.section2!.sectionQuestion!,
         trainingDayTime: questionModel.trainingDay!,
-        videoID: questionModel.questionParameters!.section2!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section2!.sectionVideoUrl!,
       ),
       ThirdQuestionForm(
         question: questionModel.questionParameters!.section3!.sectionQuestion!,
         trainingTimeValue: questionModel.trainingTimeValue!,
         trainingDay: questionModel.trainingDay!,
         trainingTimeResponse: userProvider.trainingDayResponse,
-        videoID: questionModel.questionParameters!.section3!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section3!.sectionVideoUrl!,
       ),
       FourthQuestionForm(
         question: questionModel.questionParameters!.section4!.sectionQuestion!,
         gameSectorImprovement: questionModel.gameSectorImprovement!,
         gameSectorImprovementValue: questionModel.gameSectorImprovementValue!,
-        videoID: questionModel.questionParameters!.section4!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section4!.sectionVideoUrl!,
       ),
       FifthQuestionForm(
         question: questionModel.questionParameters!.section5!.sectionQuestion!,
@@ -236,7 +236,7 @@ class _QuestionScreenState extends State<QuestionScreen>
         improvementPhysicValue: questionModel.improvementPhysicValue!,
         improvementTactic: questionModel.improvementTactic!,
         improvementMental: questionModel.improvementMental!,
-        videoID: questionModel.questionParameters!.section5!.sectionVideoUrl!,
+        videoUrl: questionModel.questionParameters!.section5!.sectionVideoUrl!,
       )
     ];
 

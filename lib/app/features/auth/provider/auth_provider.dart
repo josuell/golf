@@ -104,8 +104,7 @@ class AuthProvider with ChangeNotifier {
     final prefs = SharedPreferencesUtils.instance;
     await prefs.setStringValue(SharedPreferenceKey.accessToken, accessToken);
     await prefs.setStringValue(SharedPreferenceKey.refreshToken, refreshToken);
-    await prefs.setStringValue(
-        SharedPreferenceKey.firebaseToken, firebaseToken);
+    await prefs.setStringValue(SharedPreferenceKey.firebaseToken, firebaseToken);
   }
 
   Future<void> deleteAuthToken() async {
@@ -119,8 +118,7 @@ class AuthProvider with ChangeNotifier {
   Future<void> logOut() async {
     try {
       final prefs = SharedPreferencesUtils.instance;
-      String token =
-          await prefs.getStringValue(SharedPreferenceKey.firebaseToken);
+      String token = await prefs.getStringValue(SharedPreferenceKey.firebaseToken);
       if (token.isNotEmpty) {
         await authService.deleteFirebaseToken(token);
       }
@@ -174,8 +172,7 @@ class AuthProvider with ChangeNotifier {
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      String error =
-          e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
+      String error = e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
       throw Exception(error);
     } finally {
       onLoading(false);
@@ -190,8 +187,7 @@ class AuthProvider with ChangeNotifier {
       onLoading(true);
       googleUser = await googleAuth.signIn();
       if (googleUser != null) {
-        Map<String, String> displayName =
-            FormatStringUtils.formatFullName(googleUser.displayName);
+        Map<String, String> displayName = FormatStringUtils.formatFullName(googleUser.displayName);
         userParams = {
           'email': googleUser.email,
           'firstname': displayName['firstName'] ?? "",
@@ -228,8 +224,7 @@ class AuthProvider with ChangeNotifier {
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      String error =
-          e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
+      String error = e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
       throw Exception(error);
     } finally {
       onLoading(false);
@@ -250,9 +245,7 @@ class AuthProvider with ChangeNotifier {
         "accessToken": credential.authorizationCode,
         "userIdentifier": credential.userIdentifier!,
       };
-      if ((credential.givenName != null) ||
-          (credential.familyName != null) ||
-          (credential.email != null)) {
+      if ((credential.givenName != null) || (credential.familyName != null) || (credential.email != null)) {
         userParams.addAll({
           "firstname": credential.givenName!,
           "lastname": credential.familyName!,
@@ -296,8 +289,7 @@ class AuthProvider with ChangeNotifier {
     await googleAuth.signOut();
   }
 
-  Future<void> sendMailToResetPassword(
-      BuildContext context, Map<String, String> data) async {
+  Future<void> sendMailToResetPassword(BuildContext context, Map<String, String> data) async {
     try {
       onLoading(true);
       await authService.sendMailToResetPassword(data);
@@ -318,8 +310,7 @@ class AuthProvider with ChangeNotifier {
     }
   }
 
-  Future<void> resetPassword(BuildContext context,
-      {required Map<String, String> data, required String token}) async {
+  Future<void> resetPassword(BuildContext context, {required Map<String, String> data, required String token}) async {
     try {
       onLoading(true);
       await authService.resetPassword(data, token);

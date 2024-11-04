@@ -20,8 +20,7 @@ class CollapsibleBloc extends StatefulWidget {
   State<CollapsibleBloc> createState() => _CollapsiblePanelState();
 }
 
-class _CollapsiblePanelState extends State<CollapsibleBloc>
-    with TickerProviderStateMixin {
+class _CollapsiblePanelState extends State<CollapsibleBloc> with TickerProviderStateMixin {
   late AnimationController controller;
   late Animation<double> animation;
   late Animation<double> expandAnimation;
@@ -39,16 +38,16 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
     );
     animation = Tween<double>(begin: 0.0, end: 1.0).animate(controller);
     prepareAnimations();
-    _runExpandCheck();
   }
 
   void prepareAnimations() {
-    expandController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 500));
+    expandController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
     expandAnimation = CurvedAnimation(
       parent: expandController,
       curve: Curves.fastOutSlowIn,
     );
+
+    expandController.value = 1.0;
   }
 
   void _runExpandCheck() {
@@ -108,10 +107,10 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
                   ),
                 )
               : Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
                   crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
-                    widget.heading!,
+                    Expanded(child: widget.heading!),
+                    // const Spacer(),
                     IconButton(
                       icon: AnimatedSwitcher(
                         duration: const Duration(milliseconds: 300),
@@ -125,13 +124,13 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
                             ? Icon(
                                 FontAwesomeIcons.chevronDown,
                                 key: const ValueKey('icon1'),
-                                size: widget.iconSize ?? 14,
+                                size: widget.iconSize ?? 16,
                                 color: widget.iconColor ?? ColorsPallete.blue80,
                               )
                             : Icon(
                                 FontAwesomeIcons.chevronUp,
                                 key: const ValueKey('icon2'),
-                                size: widget.iconSize ?? 14,
+                                size: widget.iconSize ?? 16,
                                 color: widget.iconColor ?? ColorsPallete.blue80,
                               ),
                       ),
@@ -150,6 +149,10 @@ class _CollapsiblePanelState extends State<CollapsibleBloc>
             sizeFactor: expandAnimation,
             child: widget.content,
           ),
+          AnimatedContainer(
+            height: _isVisible ? 10 : 0,
+            duration: const Duration(milliseconds: 300),
+          )
         ],
       ),
     );

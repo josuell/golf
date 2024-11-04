@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -35,8 +36,7 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
-      VideosProvider videoProvider =
-          Provider.of<VideosProvider>(context, listen: false);
+      VideosProvider videoProvider = Provider.of<VideosProvider>(context, listen: false);
 
       videoProvider.getCustomVideoCategories(sectionId: widget.sectionID!);
     });
@@ -50,32 +50,31 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (videoProvider.hasError) {
             videoProvider.resetError();
-            showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                text: word.errorOnLoadingPrograms,
-                dialogType: DialogType.error,
-                primaryButtonText: word.yes,
-                primaryButtonColor: ColorsPallete.green60,
-                secondaryButtonText: word.no,
-                autoCloseOnSencondButtonClicked: true,
-                primaryButtonAction: () {
-                  videoProvider.getCustomVideoCategories(
-                      sectionId: widget.sectionID!);
-                },
-              ),
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.errorOnLoadingPrograms,
+              dialogType: DialogType.error,
+              primaryButtonText: word.yes,
+              primaryButtonColor: ColorsPallete.green60,
+              secondaryButtonText: word.no,
+              autoCloseOnSencondButtonClicked: true,
+              primaryButtonAction: (ctx) {
+                videoProvider.getCustomVideoCategories(sectionId: widget.sectionID!);
+              },
             );
           }
         });
         return LoaderWrapper(
           isLoading: videoProvider.isLoading,
           child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
               child: Column(
                 children: [
                   CustomAppBar(
-                    title:
-                        "${word.video} ${widget.appBarTitle[0].toUpperCase() + widget.appBarTitle.substring(1).toLowerCase()}",
+                    title: "${word.video} ${widget.appBarTitle[0].toUpperCase() + widget.appBarTitle.substring(1).toLowerCase()}",
                   ),
                   const SizedBox(
                     height: 16,
@@ -92,8 +91,7 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
                             },
                             validator: (validator) => null,
                             prefixIcon: Container(
-                              margin: const EdgeInsets.symmetric(
-                                  horizontal: 16, vertical: 5),
+                              margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
                               padding: const EdgeInsets.all(5),
                               height: 38,
                               width: 38,
@@ -117,69 +115,48 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
                               backgroundColor: ColorsPallete.green60,
                               displacement: 0,
                               edgeOffset: 10,
-                              child: (videoProvider
-                                          .customCategorySearch.isEmpty &&
-                                      !videoProvider.isLoading)
+                              child: (videoProvider.customCategorySearch.isEmpty && !videoProvider.isLoading)
                                   ? const NoDataBloc()
                                   : ListView.builder(
-                                      itemCount: videoProvider
-                                          .customCategorySearch.length,
+                                      itemCount: videoProvider.customCategorySearch.length,
                                       itemBuilder: ((context, index) {
-                                        var element = videoProvider
-                                            .customCategorySearch[index];
-                                        element.setCategoryType(
-                                            CategoryType.custom);
+                                        var element = videoProvider.customCategorySearch[index];
+                                        element.setCategoryType(CategoryType.custom);
                                         return GestureDetector(
                                           onTap: () {
-                                            videoProvider
-                                                .setCustomVideoList(element);
+                                            videoProvider.setCustomVideoList(element);
                                             pushScreenWithNavBar(
                                               context,
                                               ListVideosScreen(
                                                 customCategoryModel: element,
                                                 title: element.title,
                                                 addPrefix: true,
-                                                categoryType:
-                                                    CategoryType.custom,
+                                                categoryType: CategoryType.custom,
                                               ),
                                             );
                                           },
                                           child: Container(
-                                              margin:
-                                                  const EdgeInsets.symmetric(
-                                                      vertical: 8),
+                                              margin: const EdgeInsets.symmetric(vertical: 8),
                                               height: 162,
                                               child: Stack(
                                                 fit: StackFit.expand,
                                                 children: [
                                                   ClipRRect(
-                                                    borderRadius:
-                                                        BorderRadius.circular(
-                                                            16),
+                                                    borderRadius: BorderRadius.circular(16),
                                                     child: CustomCachedImage(
-                                                      imageUrl:
-                                                          element.imageUrl,
+                                                      imageUrl: element.imageUrl,
                                                     ),
                                                   ),
                                                   Padding(
-                                                    padding:
-                                                        const EdgeInsets.only(
-                                                            bottom: 16),
+                                                    padding: const EdgeInsets.only(bottom: 16),
                                                     child: Column(
-                                                      mainAxisAlignment:
-                                                          MainAxisAlignment.end,
+                                                      mainAxisAlignment: MainAxisAlignment.end,
                                                       children: [
                                                         Text(
-                                                          element.title
-                                                              .toUpperCase(),
-                                                          style:
-                                                              Theme.of(context)
-                                                                  .textTheme
-                                                                  .titleMedium!
-                                                                  .copyWith(
-                                                                    color: Colors
-                                                                        .white,
-                                                                  ),
+                                                          element.title.toUpperCase(),
+                                                          style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                                                                color: Colors.white,
+                                                              ),
                                                         ),
                                                         const SizedBox(
                                                           height: 10,

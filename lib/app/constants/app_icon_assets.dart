@@ -9,6 +9,7 @@ class AppIconAssets {
   static String errorIcon = "$iconBasePath/error_icon.png";
   static String questionIcon = "$iconBasePath/question_icon.png";
   static String calendarIcon = "$iconBasePath/calendar_icon.png";
+  static String calendarIcon2 = "$iconBasePath/cal.svg";
   static String testingIcon = "$iconBasePath/testing_icon.png";
   static String trainingIcon = "$iconBasePath/training_icon.svg";
   static String videoIcon = "$iconBasePath/video_icon.png";
@@ -28,7 +29,6 @@ class AppIconAssets {
   static String lockBadgeIcon = "$iconBasePath/lock_badge.svg";
   static String backButton = "$iconBasePath/back-button.svg";
   static String backButtonWhite = "$iconBasePath/back-button-white.svg";
-  static String whiteCalendar = "$iconBasePath/cal.svg";
   static String practiceIcon = "$iconBasePath/practiceIcon.svg";
   static String parcourIcon = "$iconBasePath/parcourIcon.svg";
   static String physicIcon = "$iconBasePath/physiqueIcon.svg";
@@ -36,5 +36,12 @@ class AppIconAssets {
   static String others = "$iconBasePath/others.png";
   static String rightArrow = "$iconBasePath/right_arrow.svg";
   static String videoSvgIcon = "$iconBasePath/videoIcon.svg";
-  
+  static String editIcon = "$iconBasePath/editIcon.svg";
+  static String deleteIcon = "$iconBasePath/delete_icon.svg";
+  static String deleteIconDisable = "$iconBasePath/delete_icon_disable.svg";
+  static String chevronUp = "$iconBasePath/chevron-up.svg";
+  static String chevronDown = "$iconBasePath/chevron-down.svg";
+  static String calreal = "$iconBasePath/calreal.svg";
+  static String microphone = "$iconBasePath/microphone.svg";
+  static String downloadIcon = "$iconBasePath/download.svg";
 }

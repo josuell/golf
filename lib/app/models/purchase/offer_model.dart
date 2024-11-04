@@ -30,8 +30,7 @@ class OfferModel {
       stripeProductId: json["stripeProductId"] ?? "",
       expireAt: json["expireAt"] ?? "",
       customerID: json["customerId"] ?? "",
-      prices:
-          (json["prices"] as List).map((e) => PriceModel.fromJson(e)).toList(),
+      prices: (json["prices"] as List).map((e) => PriceModel.fromJson(e)).toList(),
     );
   }
 }

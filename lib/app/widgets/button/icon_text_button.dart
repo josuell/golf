@@ -14,7 +14,7 @@ class IconTextButton extends StatelessWidget {
   final double? iconHeight;
   final bool? isUpperCase;
   final TextAlign? textAlign;
-  final TextStyle? style;
+  final TextStyle? textStyle;
   final TextOverflow? overflow;
   final EdgeInsets? padding;
   final MainAxisAlignment? alignment;
@@ -22,6 +22,7 @@ class IconTextButton extends StatelessWidget {
   final FontWeight? fontWeight;
   final bool? isRounded;
   final bool? isWidthExpanded;
+  final double? iconSpacer;
   const IconTextButton({
     super.key,
     required this.text,
@@ -33,8 +34,9 @@ class IconTextButton extends StatelessWidget {
     this.height = 48,
     this.iconHeight = 24,
     this.isUpperCase = true,
+    this.iconSpacer = 5,
     this.textAlign = TextAlign.center,
-    this.style,
+    this.textStyle,
     this.overflow,
     this.padding,
     this.alignment,
@@ -51,12 +53,12 @@ class IconTextButton extends StatelessWidget {
     return SizedBox(
       height: height ?? 48,
       width: width ?? (isWidthExpanded == true ? double.maxFinite : null),
-      child: ElevatedButton(
+      child: TextButton(
           onPressed: () => onPressed(),
-          style: ElevatedButton.styleFrom(
+          style: TextButton.styleFrom(
             elevation: 0,
             backgroundColor: backgroundColor,
-            padding: padding ?? const EdgeInsets.symmetric(horizontal: 16),
+            padding: padding ?? const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 isRounded == true ? 25 : 0,
@@ -64,9 +66,7 @@ class IconTextButton extends StatelessWidget {
               side: BorderSide(color: borderColor!, width: 1),
             ),
           ),
-          child: isExpanded!
-              ? buttonExpanded(context)
-              : buttonUnexpanded(context)),
+          child: isExpanded! ? buttonExpanded(context) : buttonUnexpanded(context)),
     );
   }
 
@@ -75,22 +75,24 @@ class IconTextButton extends StatelessWidget {
       mainAxisAlignment: alignment ?? MainAxisAlignment.center,
       children: [
         Padding(
-          padding: padding ?? const EdgeInsets.symmetric(horizontal: 8),
+          padding: padding ??
+              const EdgeInsets.symmetric(
+                horizontal: 8,
+              ),
           child: SizedBox(
             height: iconHeight ?? 24,
-            width: iconHeight ?? 24,
             child: icon,
           ),
         ),
-        const SizedBox(
-          width: 5,
+        SizedBox(
+          width: iconSpacer,
         ),
         Text(
           overflow: overflow,
           softWrap: softWrap,
           isUpperCase! ? text.toUpperCase() : text,
           textAlign: textAlign,
-          style: (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+          style: (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
             fontWeight: fontWeight ?? FontWeight.bold,
             color: foregroundColor,
           ),
@@ -106,20 +108,18 @@ class IconTextButton extends StatelessWidget {
       children: [
         SizedBox(
           height: iconHeight ?? 24,
-          width: iconHeight ?? 24,
           child: icon,
         ),
-        const SizedBox(
-          width: 5,
+        SizedBox(
+          width: iconSpacer,
         ),
         Expanded(
           child: Text(
+            isUpperCase! ? text.toUpperCase() : text,
             overflow: overflow,
             softWrap: softWrap,
-            isUpperCase! ? text.toUpperCase() : text,
             textAlign: TextAlign.center,
-            style:
-                (style ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
               fontWeight: fontWeight ?? FontWeight.bold,
               color: foregroundColor,
             ),

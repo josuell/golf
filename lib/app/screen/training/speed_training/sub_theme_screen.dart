@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart'
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -36,8 +37,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
 
   fetchSubThemes({bool refetch = false}) async {
     if (widget.speedTraining.subThemes == null || refetch) {
-      await Provider.of<SpeedTrainingProvider>(context, listen: false)
-          .getSubThemes(
+      await Provider.of<SpeedTrainingProvider>(context, listen: false).getSubThemes(
         speedTraining: widget.speedTraining,
       );
     }
@@ -51,114 +51,106 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.resetError();
-          showDialog(
-              context: context,
-              builder: (_) => MessageDialog(
-                    text: word.errorOnLoadingPrograms,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.yes,
-                    primaryButtonColor: ColorsPallete.green60,
-                    secondaryButtonText: word.no,
-                    autoCloseOnPrimaryButtonClicked: true,
-                    autoCloseOnSencondButtonClicked: true,
-                    primaryButtonAction: () {
-                      fetchSubThemes(refetch: true);
-                    },
-                  ));
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonText: word.yes,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            autoCloseOnPrimaryButtonClicked: true,
+            autoCloseOnSencondButtonClicked: true,
+            primaryButtonAction: (ctx) {
+              fetchSubThemes(refetch: true);
+            },
+          );
         }
       });
       return LoaderWrapper(
         isLoading: provider.isLoading,
         child: Scaffold(
+            appBar: AppBar(
+              toolbarHeight: 0,
+            ),
             body: SafeArea(
-          child: Column(
-            children: [
-              CustomAppBar(title: widget.speedTraining.title),
-              Padding(
-                padding: const EdgeInsets.only(bottom: 100),
-                child: SingleChildScrollView(
-                  child: RefreshIndicator(
-                    onRefresh: () async {
-                      fetchSubThemes(refetch: true);
-                    },
-                    color: Colors.white,
-                    backgroundColor: ColorsPallete.green60,
-                    displacement: 0,
-                    edgeOffset: 10,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Builder(builder: (context) {
-                        final width = MediaQuery.of(context).size.width;
-                        const height = 214;
-                        const double spacing = 16;
-                        final aspecRatio = ((width - spacing) / 2) / height;
-                        if (!provider.isLoading &&
-                            (widget.speedTraining.subThemes == null ||
-                                widget.speedTraining.subThemes!.isEmpty)) {
-                          return const NoDataBloc();
-                        }
-                        return GridView.builder(
-                            itemCount:
-                                widget.speedTraining.subThemes?.length ?? 0,
-                            gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2,
-                                    crossAxisSpacing: spacing,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspecRatio),
-                            shrinkWrap: true,
-                            itemBuilder: (context, index) {
-                              var subTheme =
-                                  widget.speedTraining.subThemes![index];
-                              return GestureDetector(
-                                onTap: () {
-                                  pushScreenWithNavBar(
-                                      context,
-                                      IssueScreen(
-                                        subThemeModel: widget
-                                            .speedTraining.subThemes![index],
-                                      ));
-                                },
-                                child: SizedBox(
-                                  height: 214,
-                                  child: Stack(
-                                    fit: StackFit.expand,
-                                    children: [
-                                      ClipRRect(
-                                        borderRadius: BorderRadius.circular(8),
-                                        child: CustomCachedImage(
-                                          imageUrl: subTheme.imageUrl,
-                                          onErrorWidget: Image.asset(
-                                            AppImageAssets.photo2,
-                                            fit: BoxFit.cover,
-                                          ),
-                                        ),
-                                      ),
-                                      Positioned.fill(
-                                        child: Center(
-                                          child: Text(
-                                            subTheme.title,
-                                            style:
-                                                textTheme.titleSmall!.copyWith(
-                                              fontWeight: FontWeight.bold,
-                                              color: Colors.white,
+              child: Column(
+                children: [
+                  CustomAppBar(title: widget.speedTraining.title),
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 100),
+                    child: SingleChildScrollView(
+                      child: RefreshIndicator(
+                        onRefresh: () async {
+                          fetchSubThemes(refetch: true);
+                        },
+                        color: Colors.white,
+                        backgroundColor: ColorsPallete.green60,
+                        displacement: 0,
+                        edgeOffset: 10,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Builder(builder: (context) {
+                            final width = MediaQuery.of(context).size.width;
+                            const height = 214;
+                            const double spacing = 16;
+                            final aspecRatio = ((width - spacing) / 2) / height;
+                            if (!provider.isLoading && (widget.speedTraining.subThemes == null || widget.speedTraining.subThemes!.isEmpty)) {
+                              return const NoDataBloc();
+                            }
+                            return GridView.builder(
+                                itemCount: widget.speedTraining.subThemes?.length ?? 0,
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2, crossAxisSpacing: spacing, mainAxisSpacing: spacing, childAspectRatio: aspecRatio),
+                                shrinkWrap: true,
+                                itemBuilder: (context, index) {
+                                  var subTheme = widget.speedTraining.subThemes![index];
+                                  return GestureDetector(
+                                    onTap: () {
+                                      pushScreenWithNavBar(
+                                          context,
+                                          IssueScreen(
+                                            subThemeModel: widget.speedTraining.subThemes![index],
+                                          ));
+                                    },
+                                    child: SizedBox(
+                                      height: 214,
+                                      child: Stack(
+                                        fit: StackFit.expand,
+                                        children: [
+                                          ClipRRect(
+                                            borderRadius: BorderRadius.circular(8),
+                                            child: CustomCachedImage(
+                                              imageUrl: subTheme.imageUrl,
+                                              onErrorWidget: Image.asset(
+                                                AppImageAssets.photo2,
+                                                fit: BoxFit.cover,
+                                              ),
                                             ),
                                           ),
-                                        ),
-                                      )
-                                    ],
-                                  ),
-                                ),
-                              );
-                            });
-                      }),
+                                          Positioned.fill(
+                                            child: Center(
+                                              child: Text(
+                                                subTheme.title,
+                                                style: textTheme.titleSmall!.copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: Colors.white,
+                                                ),
+                                              ),
+                                            ),
+                                          )
+                                        ],
+                                      ),
+                                    ),
+                                  );
+                                });
+                          }),
+                        ),
+                      ),
                     ),
                   ),
-                ),
+                ],
               ),
-            ],
-          ),
-        )),
+            )),
       );
     });
   }

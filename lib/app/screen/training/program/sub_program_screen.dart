@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -47,39 +48,35 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProgramProvider>(
-        builder: (context, programProvider, child) {
+    return Consumer<ProgramProvider>(builder: (context, programProvider, child) {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
-          showDialog(
-            context: context,
-            builder: (_) => MessageDialog(
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: () {
-                fetchSubPrograms();
-              },
-            ),
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonText: word.yes,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            autoCloseOnSencondButtonClicked: true,
+            primaryButtonAction: (ctx) {
+              fetchSubPrograms();
+            },
           );
         }
       });
       return LoaderWrapper(
         isLoading: programProvider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [
                 CustomAppBar(
-                  title: widget.program.name[0].toUpperCase() +
-                      widget.program.name.substring(1).toLowerCase(),
-                ),
-                const SizedBox(
-                  height: 16,
+                  title: widget.program.name[0].toUpperCase() + widget.program.name.substring(1).toLowerCase(),
                 ),
                 Expanded(
                   child: Padding(
@@ -90,13 +87,11 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                           controller: searchController,
                           hintText: word.programsHint,
                           onChange: (value) {
-                            programProvider
-                                .searchSubPrograms(searchController.text);
+                            programProvider.searchSubPrograms(searchController.text);
                           },
                           validator: (validator) => null,
                           prefixIcon: Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 16, vertical: 5),
+                            margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 5),
                             padding: const EdgeInsets.all(5),
                             height: 38,
                             width: 38,
@@ -125,50 +120,40 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                             backgroundColor: ColorsPallete.green60,
                             displacement: 0,
                             edgeOffset: 10,
-                            child: Builder(builder: (context) {
-                              if (!programProvider.isLoading &&
-                                  programProvider
-                                      .subProgramsFromSearch.isEmpty) {
-                                return const NoDataBloc();
-                              }
-                              return ListView.builder(
-                                  itemCount: programProvider
-                                      .subProgramsFromSearch.length,
-                                  itemBuilder: ((context, index) {
-                                    final subProgram = programProvider
-                                            .subProgramsFromSearch.isNotEmpty
-                                        ? programProvider
-                                            .subProgramsFromSearch[index]
-                                        : programProvider.subPrograms[index];
-                                    return GestureDetector(
-                                      onTap: () {
-                                        pushWithNavBar(
-                                          context,
-                                          MaterialPageRoute(
-                                            builder: (_) =>
-                                                ProgramDetailsScreen(
-                                              subProgramTitle: subProgram.name,
-                                              subProgramID: subProgram.id,
-                                              subProgramUuid: subProgram.uuid,
+                            child: (!programProvider.isLoading && programProvider.subProgramsFromSearch.isEmpty)
+                                ? const NoDataBloc()
+                                : ListView.builder(
+                                    itemCount: programProvider.subProgramsFromSearch.length,
+                                    itemBuilder: ((context, index) {
+                                      final subProgram = programProvider.subProgramsFromSearch.isNotEmpty
+                                          ? programProvider.subProgramsFromSearch[index]
+                                          : programProvider.subPrograms[index];
+                                      return GestureDetector(
+                                        onTap: () {
+                                          pushWithNavBar(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) => ProgramDetailsScreen(
+                                                subProgramTitle: subProgram.name,
+                                                subProgramID: subProgram.id,
+                                                subProgramUuid: subProgram.uuid,
+                                              ),
+                                            ),
+                                          );
+                                        },
+                                        child: Container(
+                                          margin: const EdgeInsets.symmetric(vertical: 8),
+                                          height: 162,
+                                          child: ClipRRect(
+                                            borderRadius: BorderRadius.circular(16),
+                                            child: CustomCachedImage(
+                                              imageUrl: subProgram.imageUrl,
                                             ),
                                           ),
-                                        );
-                                      },
-                                      child: Container(
-                                        margin: const EdgeInsets.symmetric(
-                                            vertical: 8),
-                                        height: 162,
-                                        child: ClipRRect(
-                                          borderRadius:
-                                              BorderRadius.circular(16),
-                                          child: CustomCachedImage(
-                                            imageUrl: subProgram.imageUrl,
-                                          ),
                                         ),
-                                      ),
-                                    );
-                                  }));
-                            }),
+                                      );
+                                    }),
+                                  ),
                           ),
                         )
                       ],

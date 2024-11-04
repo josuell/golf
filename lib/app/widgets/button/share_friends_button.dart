@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/custom_circle_avatar.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
@@ -25,23 +26,14 @@ class ShareWithFriendsButton extends StatelessWidget {
     return GestureDetector(
       onTap: () async {
         try {
-          var link = await Provider.of<HelperProvider>(context, listen: false)
-              .shareLink();
+          var link = await Provider.of<HelperProvider>(context, listen: false).shareLink();
           await Share.share(link);
         } catch (error) {
           if (context.mounted) {
-            showDialog(
-              context: context,
-              barrierDismissible: true,
-              builder: (_) {
-                return PopScope(
-                  canPop: true,
-                  child: MessageDialog(
-                    text: word.shareLinkError,
-                    dialogType: DialogType.error,
-                  ),
-                );
-              },
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.shareLinkError,
+              dialogType: DialogType.error,
             );
           }
         }
@@ -49,8 +41,7 @@ class ShareWithFriendsButton extends StatelessWidget {
       child: Container(
         padding: const EdgeInsets.all(8),
         height: 59,
-        decoration: BoxDecoration(
-            color: ColorsPallete.blue, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: ColorsPallete.blue, borderRadius: BorderRadius.circular(16)),
         child: Row(
           children: [
             avatarsContainer(4),
@@ -112,9 +103,7 @@ class ShareWithFriendsButton extends StatelessWidget {
       child: Container(
         width: 43,
         height: 43,
-        decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(100),
-            color: ColorsPallete.blue),
+        decoration: BoxDecoration(borderRadius: BorderRadius.circular(100), color: ColorsPallete.blue),
         child: Padding(
             padding: const EdgeInsets.all(3),
             child: CustomCircleAvatar(

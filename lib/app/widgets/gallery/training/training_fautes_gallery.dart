@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
@@ -29,6 +28,7 @@ class TrainingFautesGallery extends StatelessWidget {
     return GestureDetector(
       onTap: onTap,
       child: Container(
+        color: backgroundColor,
         margin: const EdgeInsets.only(
           left: 16,
         ),
@@ -37,20 +37,10 @@ class TrainingFautesGallery extends StatelessWidget {
           children: [
             Skeletonizer(
               enabled: isLoading!,
-              child: Container(
-                width: size,
-                height: size,
-                decoration: BoxDecoration(
-                  borderRadius: BorderRadius.circular(100),
-                  color: backgroundColor,
-                ),
-                padding: const EdgeInsets.all(15),
-                child: SvgPicture.network(
-                  imageUrl,
-                  placeholderBuilder: (context) => SvgPicture.asset(
-                    AppImageAssets.trainingFauteSilohette,
-                  ),
-                ),
+              child: NetworkCircleAvatar(
+                size: size,
+                borderColor: Colors.transparent,
+                imageUrl: imageUrl,
               ),
             ),
             Skeletonizer(

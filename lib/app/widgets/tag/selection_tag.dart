@@ -22,9 +22,9 @@ class SelectionTag extends StatelessWidget {
         decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color: isSelected! ? ColorsPallete.blue80 : ColorsPallete.grey,
+            color: isSelected! ? ColorsPallete.blue80 : ColorsPallete.gray,
           ),
-          color: isSelected! ? ColorsPallete.grey : Colors.white,
+          color: isSelected! ? ColorsPallete.gray : Colors.white,
         ),
         child: Center(
           child: Text(

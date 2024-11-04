@@ -63,14 +63,11 @@ class _CustomTabViewState extends State<CustomTabView> {
               bottom: 0,
               child: Column(
                 children: [
-                  widget.topWidget != null
-                      ? widget.topWidget!
-                      : const SizedBox(),
+                  widget.topWidget != null ? widget.topWidget! : const SizedBox(),
                   Expanded(
                     child: TabBarView(
                       controller: widget.controller,
-                      children:
-                          widget.items.map((item) => item.widget).toList(),
+                      children: widget.items.map((item) => item.widget).toList(),
                     ),
                   ),
                 ],
@@ -98,7 +95,7 @@ class _CustomTabViewState extends State<CustomTabView> {
       padding: const EdgeInsets.all(8),
       decoration: BoxDecoration(
         borderRadius: BorderRadius.circular(16),
-        color: ColorsPallete.grey,
+        color: ColorsPallete.gray,
       ),
       child: TabBar(
         controller: widget.controller,
@@ -116,7 +113,7 @@ class _CustomTabViewState extends State<CustomTabView> {
             )
           ],
         ),
-        unselectedLabelColor: ColorsPallete.grey70,
+        unselectedLabelColor: ColorsPallete.gray70,
         labelColor: ColorsPallete.green60,
         labelStyle: textTheme.displaySmall!.copyWith(
           fontSize: 11,
@@ -126,9 +123,15 @@ class _CustomTabViewState extends State<CustomTabView> {
         tabAlignment: TabAlignment.fill,
         tabs: widget.items
             .map(
-              (item) => Text(
-                item.text.toUpperCase(),
-                textAlign: TextAlign.center,
+              (item) => SizedBox(
+                width: double.maxFinite,
+                height: double.maxFinite,
+                child: Center(
+                  child: Text(
+                    item.text.toUpperCase(),
+                    textAlign: TextAlign.center,
+                  ),
+                ),
               ),
             )
             .toList(),

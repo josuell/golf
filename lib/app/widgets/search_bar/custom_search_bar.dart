@@ -10,7 +10,7 @@ class CustomSearchBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-     AppLocalizations word = AppLocalizations.of(context)!;
+    AppLocalizations word = AppLocalizations.of(context)!;
 
     return Padding(
       padding: const EdgeInsets.all(16.0),

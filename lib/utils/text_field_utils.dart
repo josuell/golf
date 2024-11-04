@@ -3,8 +3,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TextFieldUtils {
-  static RegExp passwordRegExp =
-      RegExp(r"^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$");
+  static RegExp passwordRegExp = RegExp(r"^(?=.*[A-Z])(?=.*\d)(?=.*[\W_]).{8,}$");
 
   static Color inputFormColor(InputFormType type) {
     switch (type) {
@@ -15,7 +14,7 @@ class TextFieldUtils {
       case InputFormType.success:
         return ColorsPallete.green60;
       case InputFormType.normal:
-        return ColorsPallete.grey;
+        return ColorsPallete.gray;
     }
   }
 

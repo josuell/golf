@@ -1,6 +1,5 @@
 import 'dart:async';
 import 'dart:io';
-
 import 'package:device_info_plus/device_info_plus.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/helper/service/helper_service.dart';
@@ -29,15 +28,14 @@ class HelperProvider with ChangeNotifier {
   );
 
   bool isAllPermissionAccepted = true;
+  int? defaultTabIndex;
 
   void setBottomNavbarVisibility(bool hide) {
     hideBottomNavbar = hide;
     notifyListeners();
   }
 
-  void setPersistenNavbarConfig(
-      {required PersistentTabController controller,
-      required GlobalKey<NavigatorState> key}) {
+  void setPersistenNavbarConfig({required PersistentTabController controller, required GlobalKey<NavigatorState> key}) {
     persistentTabController = controller;
     navigatorKey = key;
   }
@@ -86,10 +84,6 @@ class HelperProvider with ChangeNotifier {
     try {
       onLoading(true);
       onBoardingParameter = await _service.getParameters();
-      await downloadMedia(
-        onBoardingParameter.videoUrl,
-        onBoardingParameter.imageUrl,
-      );
     } catch (error) {
       throw Exception(error);
     } finally {
@@ -124,11 +118,6 @@ class HelperProvider with ChangeNotifier {
     });
 
     return isAllAccepted;
-  }
-
-  void setAllPermissionAcceptedValue(bool isAccepted) {
-    isAllPermissionAccepted = isAccepted;
-    notifyListeners();
   }
 
   Future<void> downloadMedia(String backgroundUrl, String logoUrl) async {
@@ -194,8 +183,11 @@ class HelperProvider with ChangeNotifier {
 
   jumpToTab(int index) {
     if (tabController != null) {
+      defaultTabIndex = null;
       tabController!.index = index;
-      notifyListeners();
+    } else {
+      defaultTabIndex = index;
     }
+    notifyListeners();
   }
 }

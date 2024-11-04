@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -18,6 +19,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -28,6 +30,7 @@ class PurchaseScreen extends StatefulWidget {
   final String? title;
   final bool? isOffer;
   final String? imageUrl;
+  final BetterPlayerController? previousController;
   const PurchaseScreen({
     super.key,
     required this.offerModel,
@@ -35,6 +38,7 @@ class PurchaseScreen extends StatefulWidget {
     this.imageUrl,
     this.subProgramDetails,
     this.title,
+    this.previousController,
   });
 
   @override
@@ -51,6 +55,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   final _formKey = GlobalKey<FormState>();
 
   bool wrongPromoCode = false;
+  BetterPlayerController? _previousController;
 
   @override
   void initState() {
@@ -62,6 +67,24 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             interval: 3,
             promoReductionRate: 10,
           );
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
+    super.dispose();
   }
 
   double currencyWithPromo(PriceModel price) {
@@ -72,15 +95,34 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<SubscriptionProvider, ProfilProvider>(
-        builder: (context, subscriptionProvider, profilProvider, _) {
+    return Consumer2<SubscriptionProvider, ProfilProvider>(builder: (context, subscriptionProvider, profilProvider, _) {
       return LoaderWrapper(
         isLoading: subscriptionProvider.isLoading,
         child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(title: word.confirmOffer),
+                CustomAppBar(
+                  title: word.confirmOffer,
+                  // autoPop: widget.isOffer,
+                  // onPressed: () {
+                  //   if (!widget.isOffer!) {
+                  //     pushReplacementWithNavBar(
+                  //       context,
+                  //       MaterialPageRoute(
+                  //         builder: (_) => ProgramDetailsScreen(
+                  //           subProgramTitle: widget.title!,
+                  //           subProgramID: widget.subProgramDetails!.id!,
+                  //           subProgramUuid: widget.subProgramDetails!.uuid!,
+                  //         ),
+                  //       ),
+                  //     );
+                  //   }
+                  // },
+                ),
                 Expanded(
                   child: ListView(
                     children: [
@@ -102,8 +144,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                     ),
                                   ],
                               isOffer: widget.isOffer,
-                              isPromo: promoCode.text.isNotEmpty &&
-                                  (code == _selectedValue!.promoCode),
+                              isPromo: promoCode.text.isNotEmpty && (code == _selectedValue!.promoCode),
                               imageUrl: widget.imageUrl,
                               onCallback: (price) {
                                 setState(() {
@@ -126,8 +167,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                       labelText: word.reductionCode,
                                       tooltipMessage: "Misy tooltip",
                                       showInfoIcon: false,
-                                      enableInput:
-                                          !(code == _selectedValue!.promoCode),
+                                      enableInput: !(code == _selectedValue!.promoCode),
                                       onChange: (value) {
                                         setState(() {
                                           promoCode.text = value;
@@ -166,25 +206,17 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                             height: 16,
                                           ),
                                           IgnorePointer(
-                                            ignoring: (code ==
-                                                _selectedValue!.promoCode),
+                                            ignoring: (code == _selectedValue!.promoCode),
                                             child: CustomTextButton(
                                               text: word.validate,
-                                              backgroundColor: isPromo &&
-                                                      (code ==
-                                                          _selectedValue!
-                                                              .promoCode)
-                                                  ? ColorsPallete.grey40
-                                                  : ColorsPallete.green60,
+                                              backgroundColor:
+                                                  isPromo && (code == _selectedValue!.promoCode) ? ColorsPallete.gray40 : ColorsPallete.green60,
                                               onPressed: () {
                                                 code = promoCode.text;
 
-                                                bool isValidate = (code ==
-                                                    _selectedValue!.promoCode);
+                                                bool isValidate = (code == _selectedValue!.promoCode);
 
-                                                if (_formKey.currentState!
-                                                        .validate() &&
-                                                    isValidate) {
+                                                if (_formKey.currentState!.validate() && isValidate) {
                                                   setState(() {
                                                     isPromo = true;
                                                   });
@@ -217,8 +249,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                 ),
                                 Text(
                                   word.paymentMethodDescription,
-                                  style: textTheme.displayMedium!
-                                      .copyWith(fontWeight: FontWeight.bold),
+                                  style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(
                                   height: 24,
@@ -327,10 +358,9 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     ProgramProvider programProvider,
   ) async {
     try {
-      double priceF =
-          (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
-              ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
-              : _selectedValue!.price;
+      double priceF = (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
+          ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
+          : _selectedValue!.price;
       await subscriptionProvider.initPaymentSheet(
         currency: "eur",
         amount: priceF,
@@ -339,8 +369,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         customerID: widget.offerModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider
-          .activateProgram(widget.subProgramDetails!.uuid!);
+      await subscriptionProvider.activateProgram(widget.subProgramDetails!.uuid!);
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
@@ -348,17 +377,11 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             widget.subProgramDetails!.uuid!,
           );
           subscriptionProvider.onLoading(false);
-          Provider.of<ProgramProvider>(context, listen: false)
-              .subProgramDetails!
-              .enabled();
+          Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!.enabled();
           navigateTo(
             CompleteProgram(
-              subProgramTitle: widget.title!.isNotEmpty
-                  ? widget.title!
-                  : widget.offerModel.title,
-              subProgramDetails:
-                  Provider.of<ProgramProvider>(context, listen: false)
-                      .subProgramDetails!,
+              subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
+              subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
             ),
           );
         },
@@ -407,20 +430,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
               successDialog(
                 word.paymentSucces,
                 onCallback: (ctx) async {
-                  await programProvider
-                      .getSubProgramDetails(widget.subProgramDetails!.uuid!);
+                  await programProvider.getSubProgramDetails(widget.subProgramDetails!.uuid!);
                   subscriptionProvider.onLoading(false);
-                  Provider.of<ProgramProvider>(context, listen: false)
-                      .subProgramDetails!
-                      .enabled();
+                  Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!.enabled();
                   navigateTo(
                     CompleteProgram(
-                      subProgramTitle: widget.title!.isNotEmpty
-                          ? widget.title!
-                          : widget.offerModel.title,
-                      subProgramDetails:
-                          Provider.of<ProgramProvider>(context, listen: false)
-                              .subProgramDetails!,
+                      subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
+                      subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
                     ),
                   );
                 },
@@ -441,21 +457,12 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     bool autoClosed = true,
     String? buttonText,
   }) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (ctx) {
-        return PopScope(
-          canPop: canPop,
-          child: MessageDialog(
-            text: message,
-            autoCloseOnPrimaryButtonClicked: autoClosed,
-            primaryButtonText: buttonText ?? "OK",
-            dialogType: DialogType.success,
-            primaryButtonAction: () => onCallback!(ctx),
-          ),
-        );
-      },
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      primaryButtonText: buttonText ?? "OK",
+      dialogType: DialogType.success,
+      primaryButtonAction: (ctx) => onCallback!(ctx),
     );
   }
 
@@ -464,23 +471,15 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     void Function()? onCallback,
     String? textButton,
   }) {
-    showDialog(
-      context: context,
-      barrierDismissible: true,
-      builder: (_) {
-        return PopScope(
-          canPop: false,
-          child: MessageDialog(
-            text: message,
-            primaryButtonText: textButton,
-            dialogType: DialogType.error,
-            primaryButtonAction: () {
-              if (onCallback != null) {
-                onCallback();
-              }
-            },
-          ),
-        );
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      primaryButtonText: textButton,
+      dialogType: DialogType.error,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
       },
     );
   }

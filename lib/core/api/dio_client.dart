@@ -1,6 +1,9 @@
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
+import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/main.dart';
 import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class DioClient {
@@ -20,17 +23,14 @@ class DioClient {
       await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
     }
     _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
-    _refreshToken =
-        await prefs.getStringValue(SharedPreferenceKey.refreshToken);
+    _refreshToken = await prefs.getStringValue(SharedPreferenceKey.refreshToken);
   }
 
   Future<void> updateToken(newToken, newRefreshToken) async {
     await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
-    await prefs.setStringValue(
-        SharedPreferenceKey.refreshToken, newRefreshToken);
+    await prefs.setStringValue(SharedPreferenceKey.refreshToken, newRefreshToken);
     _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
-    _refreshToken =
-        await prefs.getStringValue(SharedPreferenceKey.refreshToken);
+    _refreshToken = await prefs.getStringValue(SharedPreferenceKey.refreshToken);
   }
 
   Future<void> deleteToken() async {
@@ -38,13 +38,11 @@ class DioClient {
     await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
   }
 
-  Future<Dio> dio(
-      {String? resetPasswordToken = "", String? contentType}) async {
+  Future<Dio> dio({String? resetPasswordToken = "", String? contentType}) async {
     await accessToken();
     // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
 
-    api.interceptors
-        .add(InterceptorsWrapper(onRequest: (options, handler) async {
+    api.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) async {
       if (!options.path.contains('https')) {
         options.path = options.path;
       }
@@ -53,32 +51,26 @@ class DioClient {
       options.headers['Content-Type'] = contentType ?? "application/json";
 
       if (_token!.isNotEmpty || resetPasswordToken!.isNotEmpty) {
-        options.headers['Authorization'] = resetPasswordToken!.isNotEmpty
-            ? resetPasswordToken
-            : "Bearer $_token";
+        options.headers['Authorization'] = resetPasswordToken!.isNotEmpty ? resetPasswordToken : "Bearer $_token";
       }
 
       return handler.next(options);
     }, onError: (DioException error, handler) async {
-      if (error.response?.statusCode == 401 &&
-          (error.response?.data['message'] == "Expired JWT Token")) {
+      if (error.response?.statusCode == 401 && (error.response?.data['message'] == "Expired JWT Token")) {
         if (_refreshToken!.isNotEmpty) {
           isRefreshing = true;
           await refreshToken();
           return handler.resolve(await _retry(error.requestOptions));
         }
-      } else if (error.response?.statusCode == 401 &&
-          (error.response?.data['errorCode'] == 2)) {
-      } else if (error.response?.statusCode == 401 &&
-          (error.response?.data['errorCode'] == 3)) {}
+      } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 2)) {
+      } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 3)) {}
       return handler.next(error);
     }));
     return api;
   }
 
   Future<Response<dynamic>> _retry(RequestOptions requestOptions) async {
-    final options =
-        Options(method: requestOptions.method, headers: requestOptions.headers);
+    final options = Options(method: requestOptions.method, headers: requestOptions.headers);
     return dio().then(
       (method) => method.request<dynamic>(
         requestOptions.path,
@@ -105,6 +97,10 @@ class DioClient {
     } catch (e) {
       _token = null;
       await deleteToken();
+      navigatorKey.currentState!.pushAndRemoveUntil(
+        MaterialPageRoute(builder: (context) => const OnBoardingScreen()),
+        (route) => false,
+      );
       throw Exception();
     }
   }

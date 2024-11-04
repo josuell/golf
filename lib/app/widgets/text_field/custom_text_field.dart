@@ -90,14 +90,12 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 child: Expanded(
                   child: Text(
                     widget.labelText!,
-                    style: textTheme.displayMedium!
-                        .copyWith(color: ColorsPallete.blue80),
+                    style: textTheme.displayMedium!.copyWith(color: ColorsPallete.blue80),
                   ),
                 ),
               ),
               Visibility(
-                visible:
-                    widget.showInfoIcon! && widget.tooltipMessage!.isNotEmpty,
+                visible: widget.showInfoIcon! && widget.tooltipMessage!.isNotEmpty,
                 child: Tooltip(
                   message: widget.tooltipMessage,
                   triggerMode: TooltipTriggerMode.tap,
@@ -113,9 +111,6 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
             ],
           ),
-        ),
-        const SizedBox(
-          height: 5,
         ),
         TextFormField(
           controller: widget.controller,
@@ -135,8 +130,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
             validator(value);
           },
           keyboardType: widget.inputType ?? TextInputType.text,
-          obscureText:
-              widget.obscureText! ? passwordVisible : widget.obscureText!,
+          obscureText: widget.obscureText! ? passwordVisible : widget.obscureText!,
           enabled: widget.enableInput,
           style: textTheme.displayMedium!.copyWith(
             color: ColorsPallete.blue80,
@@ -167,7 +161,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                 : (widget.suffixIcon),
             hintText: widget.hintText,
             hintStyle: textTheme.displayMedium!.copyWith(
-              color: widget.hintColor ?? ColorsPallete.grey70,
+              color: widget.hintColor ?? ColorsPallete.gray70,
               fontSize: 12,
             ),
             border: OutlineInputBorder(
@@ -202,8 +196,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
               ),
               borderRadius: BorderRadius.circular(16),
             ),
-            error: ((inputFormType != InputFormType.normal) &&
-                    !widget.activateErrorBorder!)
+            error: ((inputFormType != InputFormType.normal) && !widget.activateErrorBorder!)
                 ? Visibility(
                     visible: errorMessage.isNotEmpty,
                     child: Row(
@@ -211,10 +204,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                         Icon(
                           TextFieldUtils.inputFormIcon(inputFormType),
                           size: 12.8,
-                          color: TextFieldUtils.inputFormColor(
-                              widget.activateErrorBorder!
-                                  ? InputFormType.error
-                                  : inputFormType),
+                          color: TextFieldUtils.inputFormColor(widget.activateErrorBorder! ? InputFormType.error : inputFormType),
                         ),
                         const SizedBox(
                           width: 8,
@@ -223,10 +213,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
                           child: Text(
                             errorMessage,
                             style: textTheme.displaySmall!.copyWith(
-                              color: TextFieldUtils.inputFormColor(
-                                  widget.activateErrorBorder!
-                                      ? InputFormType.error
-                                      : inputFormType),
+                              color: TextFieldUtils.inputFormColor(widget.activateErrorBorder! ? InputFormType.error : inputFormType),
                             ),
                           ),
                         ),
@@ -267,8 +254,7 @@ class _CustomTextFieldState extends State<CustomTextField> {
         inputFormType = validatorValue!.keys.first;
         errorMessage = validatorValue!.values.first;
       });
-      if ((inputFormType == InputFormType.error) ||
-          (inputFormType == InputFormType.warning)) {
+      if ((inputFormType == InputFormType.error) || (inputFormType == InputFormType.warning)) {
         if (widget.fieldValidatorStatus != null) {
           widget.fieldValidatorStatus!(false);
         }

@@ -8,7 +8,7 @@ class DefaultDivider extends StatelessWidget {
   Widget build(BuildContext context) {
     return const Divider(
       height: 1,
-      color: ColorsPallete.grey30,
+      color: ColorsPallete.gray30,
     );
   }
 }

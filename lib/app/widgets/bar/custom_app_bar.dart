@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-class CustomAppBar extends StatelessWidget {
+class CustomAppBar extends StatefulWidget {
   final String title;
   final bool? isWhite;
   final void Function()? onPressed;
@@ -16,38 +16,47 @@ class CustomAppBar extends StatelessWidget {
   });
 
   @override
+  State<CustomAppBar> createState() => _CustomAppBarState();
+}
+
+class _CustomAppBarState extends State<CustomAppBar> {
+  @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
+      // margin: const EdgeInsets.only(top: 15),
       padding: const EdgeInsets.symmetric(horizontal: 18),
       child: Row(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           CustomBackButton(
-            isWhite: isWhite,
+            isWhite: widget.isWhite,
             onPressed: () {
-              if (onPressed != null) {
-                onPressed!();
+              if (widget.onPressed != null) {
+                widget.onPressed!();
               }
-              if (autoPop!) {
+              if (widget.autoPop!) {
                 Navigator.pop(context);
               }
             },
           ),
+          const SizedBox(
+            width: 7,
+          ),
           Expanded(
             child: Text(
-              title,
+              widget.title,
               style: textTheme.titleSmall!.copyWith(
-                color: isWhite == false ? ColorsPallete.blue80 : Colors.white,
+                color: widget.isWhite == false ? ColorsPallete.blue80 : Colors.white,
                 fontSize: 20,
               ),
               overflow: TextOverflow.clip,
               textAlign: TextAlign.center,
             ),
           ),
-          // const SizedBox(
-          //   width: 38,
-          // )
+          const SizedBox(
+            width: 45,
+          )
         ],
       ),
     );
