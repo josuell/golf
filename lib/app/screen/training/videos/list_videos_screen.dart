@@ -321,9 +321,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                 if (video.isFavorite!) {
                                                   profilProvider.removeFavorite(
                                                     data: [
-                                                      {
-                                                        trainingType: video.uuid,
-                                                      }
+                                                      {trainingType: video.uuid}
                                                     ],
                                                   ).then((value) {
                                                     setState(() {
