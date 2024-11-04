@@ -8,6 +8,7 @@ class LabelWithDropdown extends StatefulWidget {
   final int? labelIndex;
   final String? preffixText;
   final List<String> dropdownList;
+  final MainAxisAlignment? alignment;
   final void Function(int index, int labelIndex) onChange;
   final String? selectedValue;
   final bool? autoSelectLastIndex;
@@ -26,6 +27,7 @@ class LabelWithDropdown extends StatefulWidget {
     this.direction = Axis.horizontal,
     this.isExpanded = true,
     this.hintText = "",
+    this.alignment
   });
 
   @override
@@ -64,7 +66,7 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
               Visibility(
                 visible: widget.labelText!.isNotEmpty,
                 child: Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  mainAxisAlignment: (widget.alignment!=null)?widget.alignment!:MainAxisAlignment.spaceBetween,
                   children: [
                     Text(
                       widget.labelText!,
