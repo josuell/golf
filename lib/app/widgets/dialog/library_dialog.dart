@@ -21,8 +21,7 @@ class LibraryDialog extends StatelessWidget {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
     return AlertDialog(
-      insetPadding: insetPadding ??
-          const EdgeInsets.symmetric(vertical: 140, horizontal: 16),
+      insetPadding: insetPadding ?? const EdgeInsets.symmetric(vertical: 140, horizontal: 16),
       backgroundColor: Colors.transparent,
       titlePadding: EdgeInsets.zero,
       title: Container(
@@ -59,7 +58,7 @@ class LibraryDialog extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.symmetric(horizontal: 0),
               child: Divider(
-                color: ColorsPallete.grey10,
+                color: ColorsPallete.gray10,
                 height: 2,
                 thickness: 0.5,
               ),
@@ -67,7 +66,7 @@ class LibraryDialog extends StatelessWidget {
             Flexible(
               child: ListView.separated(
                 separatorBuilder: (context, index) => const Divider(
-                  color: ColorsPallete.grey10,
+                  color: ColorsPallete.gray10,
                   height: 2,
                   thickness: 0.5,
                 ),

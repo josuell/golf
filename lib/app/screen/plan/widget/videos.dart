@@ -35,7 +35,7 @@ class _VideosState extends State<Videos> {
             onThumbnailClicked: () {
               VideoUtils.displayVideo(
                 context: context,
-                videoId: widget.videoData.videoUrl,
+                videoUrl: widget.videoData.videoUrl,
                 defaultImageUrl: widget.videoData.videoThumbnail,
               );
             },
@@ -51,9 +51,7 @@ class _VideosState extends State<Videos> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  widget.videoData.title.isNotEmpty
-                      ? widget.videoData.title
-                      : widget.videoData.videoTitle,
+                  widget.videoData.title.isNotEmpty ? widget.videoData.title : widget.videoData.videoTitle,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.displayLarge!.copyWith(

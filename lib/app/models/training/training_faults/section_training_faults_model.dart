@@ -12,9 +12,7 @@ class SectionTrainingFaultModel {
   factory SectionTrainingFaultModel.fromJson(Map<String, dynamic> json) {
     return SectionTrainingFaultModel(
       title: json["title"],
-      faults: (json["faults"] as List)
-          .map((e) => TrainingFaultModel.fromJson(e))
-          .toList(),
+      faults: (json["faults"] as List).map((e) => TrainingFaultModel.fromJson(e)).toList(),
     );
   }
 }

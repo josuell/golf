@@ -58,8 +58,7 @@ class IconTextButton extends StatelessWidget {
           style: TextButton.styleFrom(
             elevation: 0,
             backgroundColor: backgroundColor,
-            padding: padding ??
-                const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
+            padding: padding ?? const EdgeInsets.symmetric(horizontal: 15, vertical: 0),
             shape: RoundedRectangleBorder(
               borderRadius: BorderRadius.circular(
                 isRounded == true ? 25 : 0,
@@ -67,9 +66,7 @@ class IconTextButton extends StatelessWidget {
               side: BorderSide(color: borderColor!, width: 1),
             ),
           ),
-          child: isExpanded!
-              ? buttonExpanded(context)
-              : buttonUnexpanded(context)),
+          child: isExpanded! ? buttonExpanded(context) : buttonUnexpanded(context)),
     );
   }
 
@@ -78,7 +75,10 @@ class IconTextButton extends StatelessWidget {
       mainAxisAlignment: alignment ?? MainAxisAlignment.center,
       children: [
         Padding(
-          padding: padding ?? const EdgeInsets.symmetric(horizontal: 8,),
+          padding: padding ??
+              const EdgeInsets.symmetric(
+                horizontal: 8,
+              ),
           child: SizedBox(
             height: iconHeight ?? 24,
             child: icon,
@@ -92,8 +92,7 @@ class IconTextButton extends StatelessWidget {
           softWrap: softWrap,
           isUpperCase! ? text.toUpperCase() : text,
           textAlign: textAlign,
-          style:
-              (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
+          style: (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
             fontWeight: fontWeight ?? FontWeight.bold,
             color: foregroundColor,
           ),
@@ -120,8 +119,7 @@ class IconTextButton extends StatelessWidget {
             overflow: overflow,
             softWrap: softWrap,
             textAlign: TextAlign.center,
-            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!)
-                .copyWith(
+            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
               fontWeight: fontWeight ?? FontWeight.bold,
               color: foregroundColor,
             ),

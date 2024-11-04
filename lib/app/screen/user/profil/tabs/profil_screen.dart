@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/library/favorite_tab_screen.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -25,18 +26,18 @@ import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class ProfilTab extends StatefulWidget {
-  const ProfilTab({super.key});
+class ProfilScreen extends StatefulWidget {
+  const ProfilScreen({super.key});
 
   @override
-  State<ProfilTab> createState() => _ProfilTabState();
+  State<ProfilScreen> createState() => _ProfilScreenState();
 }
 
-class _ProfilTabState extends State<ProfilTab> {
+class _ProfilScreenState extends State<ProfilScreen> {
   bool isLoading = true;
   File? pickedImage;
   bool onEditError = false;
-  ImagePicker _picker = ImagePicker();
+  final ImagePicker _picker = ImagePicker();
 
   @override
   void initState() {
@@ -47,8 +48,7 @@ class _ProfilTabState extends State<ProfilTab> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<ProfilProvider, HelperProvider>(
-        builder: (context, profilProvider, utilsProvider, _) {
+    return Consumer2<ProfilProvider, HelperProvider>(builder: (context, profilProvider, utilsProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onEditError) {
           setState(() {
@@ -117,8 +117,7 @@ class _ProfilTabState extends State<ProfilTab> {
                             Stack(fit: StackFit.expand, children: [
                               CustomCachedImage(
                                 imageUrl: profilProvider.profil.imageUrl,
-                                onErrorWidget:
-                                    Image.asset(AppImageAssets.photo),
+                                onErrorWidget: Image.asset(AppImageAssets.photo),
                                 defaultImageErrorPath: AppImageAssets.photo,
                               ),
                               Container(
@@ -126,17 +125,13 @@ class _ProfilTabState extends State<ProfilTab> {
                                     gradient: LinearGradient(
                                         end: Alignment.bottomCenter,
                                         begin: Alignment.topCenter,
-                                        colors: [
-                                      Colors.transparent,
-                                      Colors.white.withOpacity(.9)
-                                    ])),
+                                        colors: [Colors.transparent, Colors.white.withOpacity(.9)])),
                               )
                             ]),
                             Positioned(
                               bottom: 0,
                               child: Padding(
-                                padding:
-                                    const EdgeInsets.symmetric(horizontal: 12),
+                                padding: const EdgeInsets.symmetric(horizontal: 12),
                                 child: Column(
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
@@ -148,9 +143,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                       height: 10,
                                     ),
                                     Visibility(
-                                        visible:
-                                            profilProvider.profil.createdAt !=
-                                                null,
+                                        visible: profilProvider.profil.createdAt != null,
                                         child: Text(
                                           "${word.membership} ${profilProvider.profil.formattedDate()}",
                                           style: textTheme.labelLarge,
@@ -168,6 +161,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                     context,
                                     text: word.choosePhoto,
                                     dialogType: DialogType.custom,
+                                    barrierDismissible: true,
                                     customIcon: const Icon(
                                       FontAwesomeIcons.camera,
                                       size: 100,
@@ -177,11 +171,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                     primaryButtonColor: ColorsPallete.blue80,
                                     secondaryButtonText: word.fromCamera,
                                     secondaryButtonColor: ColorsPallete.blue80,
-                                    primaryButtonAction: (ctx) => editImage(
-                                        source: ImageSource.gallery,
-                                        profilProvider: profilProvider,
-                                        word: word,
-                                        context: context),
+                                    primaryButtonAction: (ctx) =>
+                                        editImage(source: ImageSource.gallery, profilProvider: profilProvider, word: word, context: context),
                                     secondaryButtonAction: (ctx) => editImage(
                                       source: ImageSource.camera,
                                       profilProvider: profilProvider,
@@ -193,9 +184,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                 child: Container(
                                   width: 50,
                                   height: 50,
-                                  decoration: BoxDecoration(
-                                      color: ColorsPallete.blue80,
-                                      borderRadius: BorderRadius.circular(30)),
+                                  decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(30)),
                                   child: const Center(
                                     child: Icon(
                                       FontAwesomeIcons.pen,
@@ -220,11 +209,7 @@ class _ProfilTabState extends State<ProfilTab> {
                               Column(
                                 children: [
                                   Text(
-                                    (double.tryParse(profilProvider
-                                                .profil.userParameters["hcp"]
-                                                .toString()) ??
-                                            0)
-                                        .toString(),
+                                    (double.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0).toString(),
                                     style: textTheme.titleSmall,
                                   ),
                                   Text(
@@ -237,12 +222,11 @@ class _ProfilTabState extends State<ProfilTab> {
                               Container(
                                 height: 40,
                                 width: 1,
-                                color: ColorsPallete.grey20,
+                                color: ColorsPallete.gray20,
                               ),
                               const Spacer(),
                               Container(
-                                margin:
-                                    const EdgeInsets.symmetric(horizontal: 20),
+                                margin: const EdgeInsets.symmetric(horizontal: 20),
                                 child: Column(
                                   children: [
                                     Text(
@@ -260,7 +244,7 @@ class _ProfilTabState extends State<ProfilTab> {
                               Container(
                                 height: 40,
                                 width: 1,
-                                color: ColorsPallete.grey20,
+                                color: ColorsPallete.gray20,
                               ),
                               const Spacer(),
                               Container(
@@ -286,7 +270,16 @@ class _ProfilTabState extends State<ProfilTab> {
                             child: IconTextButton(
                               text: word.myFavorites,
                               isExpanded: false,
-                              onPressed: () {},
+                              onPressed: () {
+                                pushWithoutNavBar(
+                                  context,
+                                  MaterialPageRoute(
+                                    builder: (_) => const FavoriteTabScreen(
+                                      isFromTraining: true,
+                                    ),
+                                  ),
+                                );
+                              },
                               icon: const Icon(
                                 Icons.star,
                                 color: ColorsPallete.orange60,
@@ -388,12 +381,8 @@ class _ProfilTabState extends State<ProfilTab> {
                                   autoCloseOnSencondButtonClicked: true,
                                   secondaryButtonAction: (ctx) async {
                                     profilProvider.onLoading(true);
-                                    final authProvider =
-                                        Provider.of<AuthProvider>(context,
-                                            listen: false);
-                                    final helperProvider =
-                                        Provider.of<HelperProvider>(context,
-                                            listen: false);
+                                    final authProvider = Provider.of<AuthProvider>(context, listen: false);
+                                    final helperProvider = Provider.of<HelperProvider>(context, listen: false);
                                     helperProvider.tabController = null;
                                     await authProvider.logOut().then((value) {
                                       // profilProvider.resetProfil();
@@ -401,8 +390,7 @@ class _ProfilTabState extends State<ProfilTab> {
                                       pushReplacementWithoutNavBar(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (_) =>
-                                              const OnBoardingScreen(),
+                                          builder: (_) => const OnBoardingScreen(),
                                         ),
                                       );
                                     }).onError(
@@ -448,10 +436,7 @@ class _ProfilTabState extends State<ProfilTab> {
   }
 
   editImage(
-      {required ImageSource source,
-      required ProfilProvider profilProvider,
-      required AppLocalizations word,
-      required BuildContext context}) async {
+      {required ImageSource source, required ProfilProvider profilProvider, required AppLocalizations word, required BuildContext context}) async {
     final XFile? image = await _picker.pickImage(source: source);
     if (image != null) {
       final file = File(image.path);
@@ -472,9 +457,7 @@ class _ProfilTabState extends State<ProfilTab> {
         var croppedImage = await imageCropper.cropImage(
           sourcePath: image.path,
           cropStyle: CropStyle.rectangle,
-          aspectRatio: CropAspectRatio(
-              ratioX: MediaQuery.of(context).size.width,
-              ratioY: MediaQuery.of(context).size.height / 3),
+          aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
         );
 
         if (croppedImage != null) {

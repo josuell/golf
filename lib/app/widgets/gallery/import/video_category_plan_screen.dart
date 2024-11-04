@@ -9,40 +9,40 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class SubThemePlanScreen extends StatefulWidget {
-  final String stepUuid;
-  final String stepCategory;
-  final void Function(String stepUuid, String stepCategory) onTap;
+class VideoCategoryPlanScreen extends StatefulWidget {
+  final String importUuid;
+  final void Function(
+    String stepUuid,
+    String stepCategory,
+    VideoCategoryModel videoCategoryModel,
+  ) onTap;
 
-  const SubThemePlanScreen({
+  const VideoCategoryPlanScreen({
     super.key,
+    required this.importUuid,
     required this.onTap,
-    required this.stepUuid,
-    required this.stepCategory,
   });
 
   @override
-  State<SubThemePlanScreen> createState() => _SubThemePlanScreenState();
+  State<VideoCategoryPlanScreen> createState() => _VideoCategoryPlanScreenState();
 }
 
-class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
+class _VideoCategoryPlanScreenState extends State<VideoCategoryPlanScreen> {
   final PlanService _planService = PlanService();
   List<VideoCategoryModel> videoCategoriesList = [];
-  bool isLoading = false;
   List<VideoCategoryModel> videoCategoriesSearchList = [];
+  bool isLoading = false;
   TextEditingController searchController = TextEditingController();
 
   @override
   void initState() {
     super.initState();
+
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       setState(() {
         isLoading = true;
       });
-      await getListSubThemeVideoCategory(
-        widget.stepUuid,
-        widget.stepCategory,
-      ).then((onValue) {
+      await getListVideoCategory(widget.importUuid).then((value) {
         setState(() {
           isLoading = false;
         });
@@ -50,12 +50,8 @@ class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
     });
   }
 
-  Future<void> getListSubThemeVideoCategory(
-      String uuid, String category) async {
-    final list = await _planService.getListSubThemeVideoCategory(
-      uuid,
-      category,
-    );
+  Future<void> getListVideoCategory(String uuid) async {
+    final list = await _planService.getListVideoCategory(uuid);
     setState(() {
       videoCategoriesList = list;
       videoCategoriesSearchList = list;
@@ -66,8 +62,7 @@ class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
     setState(() {
       videoCategoriesSearchList = videoCategoriesList
           .where(
-            (element) =>
-                element.title.toLowerCase().contains(text.toLowerCase()),
+            (element) => element.title.toLowerCase().contains(text.toLowerCase()),
           )
           .toList();
     });
@@ -110,20 +105,21 @@ class _SubThemePlanScreenState extends State<SubThemePlanScreen> {
                 itemCount: videoCategoriesSearchList.length,
                 itemBuilder: (context, index) {
                   return Container(
+                    height: 72,
                     margin: const EdgeInsets.only(bottom: 8),
-                    padding:
-                        const EdgeInsets.only(top: 23, bottom: 23, left: 24),
+                    padding: const EdgeInsets.symmetric(horizontal: 24),
                     decoration: BoxDecoration(
                       borderRadius: const BorderRadius.all(
                         Radius.circular(16),
                       ),
-                      border: Border.all(color: ColorsPallete.grey),
+                      border: Border.all(color: ColorsPallete.gray),
                     ),
                     child: InkWell(
                       onTap: () {
                         widget.onTap(
                           videoCategoriesSearchList[index].uuid,
                           videoCategoriesSearchList[index].category,
+                          videoCategoriesSearchList[index],
                         );
                       },
                       child: Row(

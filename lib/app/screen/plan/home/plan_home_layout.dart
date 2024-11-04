@@ -4,7 +4,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
-import 'package:inside_golf_mobile/app/screen/plan/add_plan/add_plan_screen.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/plan/plan_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/plan_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_plan_bloc.dart';
@@ -87,6 +87,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               context,
                               MaterialPageRoute(
                                 builder: (_) => AddPlanScreen(
+                                  selectVideo: null,
                                   start: widget.start,
                                   end: widget.end,
                                 ),
@@ -102,12 +103,8 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                       ),
                       Expanded(
                         child: CustomButton(
-                          borderColor: planProvider.trainingOfTheDay.isEmpty
-                              ? ColorsPallete.grey40
-                              : ColorsPallete.red70,
-                          backgroundColor: planProvider.trainingOfTheDay.isEmpty
-                              ? ColorsPallete.grey40
-                              : ColorsPallete.red70,
+                          borderColor: planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
+                          backgroundColor: planProvider.trainingOfTheDay.isEmpty ? ColorsPallete.gray40 : ColorsPallete.red70,
                           radius: 50,
                           text: Text(
                             word.deleteTraining.toUpperCase(),
@@ -144,7 +141,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                         showDeleting = false;
                       });
                     },
-                    backgroundColor: ColorsPallete.grey20,
+                    backgroundColor: ColorsPallete.gray20,
                   ),
                 ),
                 const SizedBox(
@@ -158,8 +155,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             itemCount: planProvider.trainingOfTheDay.length,
                             itemBuilder: (context, index) {
                               final plan = planProvider.trainingOfTheDay[index];
-                              final DateFormat dateFormat =
-                                  DateFormat("HH'h'mm");
+                              final DateFormat dateFormat = DateFormat("HH'h'mm");
                               return Container(
                                 margin: const EdgeInsets.symmetric(
                                   vertical: 12,
@@ -179,8 +175,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                     ),
                                     TrainingPlanBloc(
                                       showDeleteing: showDeleting,
-                                      title:
-                                          "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
+                                      title: "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
                                       content: PlanBloc(
                                         showOnDeleting: showDeleting,
                                         details: plan,
@@ -244,8 +239,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                               Text(
                                 textAlign: TextAlign.center,
                                 word.emptyData,
-                                style: textTheme.titleSmall!
-                                    .copyWith(color: ColorsPallete.white),
+                                style: textTheme.titleSmall!.copyWith(color: ColorsPallete.white),
                               )
                             ],
                           ),
@@ -259,15 +253,15 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
     );
   }
 
-  String trainingType(AppLocalizations word, TrainingType trainingType) {
+  String trainingType(AppLocalizations word, PlanTrainingType trainingType) {
     switch (trainingType) {
-      case TrainingType.practice:
+      case PlanTrainingType.practice:
         return word.practice;
-      case TrainingType.parcours:
+      case PlanTrainingType.parcours:
         return word.course;
-      case TrainingType.physics:
+      case PlanTrainingType.physics:
         return word.physical;
-      case TrainingType.other:
+      case PlanTrainingType.other:
         return word.others;
       default:
         return word.practice;
@@ -280,7 +274,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       text: "${word.deletePlansConfirmation}\"${plan.navigation}\"",
       dialogType: DialogType.info,
       primaryButtonColor: ColorsPallete.red70,
-      secondaryButtonColor: ColorsPallete.grey30,
+      secondaryButtonColor: ColorsPallete.gray30,
       tertiaryButtonColor: ColorsPallete.white,
       tertiaryTextColor: ColorsPallete.red70,
       tertiaryBorderColor: ColorsPallete.red70,
@@ -290,16 +284,14 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       autoCloseOnPrimaryButtonClicked: true,
       autoCloseOnTertiaryButtonClicked: true,
       primaryButtonAction: (ctx) async {
-        Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: false).then((onValue) {
+        Provider.of<PlanProvider>(context, listen: false).deletePlans(plans: [plan], isWeekly: false).then((onValue) {
           setState(() {
             showDeleting = false;
           });
         });
       },
       tertiaryButtonAction: (ctx) async {
-        Provider.of<PlanProvider>(context, listen: false)
-            .deletePlans(plans: [plan], isWeekly: true).then((onValue) {
+        Provider.of<PlanProvider>(context, listen: false).deletePlans(plans: [plan], isWeekly: true).then((onValue) {
           setState(() {
             showDeleting = false;
           });

@@ -33,8 +33,7 @@ class DynamicTabNav extends StatefulWidget {
   State<DynamicTabNav> createState() => _DynamicTabNavState();
 }
 
-class _DynamicTabNavState extends State<DynamicTabNav>
-    with SingleTickerProviderStateMixin {
+class _DynamicTabNavState extends State<DynamicTabNav> with SingleTickerProviderStateMixin {
   late TabController tabController;
   List<Widget> tabs = [];
 

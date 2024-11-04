@@ -39,7 +39,7 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                       Expanded(
                         child: Container(
                           height: 2,
-                          color: ColorsPallete.grey,
+                          color: ColorsPallete.gray,
                         ),
                       ),
                     ],
@@ -57,7 +57,7 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                           textAlign: TextAlign.center,
                           style: textTheme.displaySmall!.copyWith(
                             fontSize: 10,
-                            color: ColorsPallete.grey60,
+                            color: ColorsPallete.gray60,
                           ),
                         ),
                       ),
@@ -67,9 +67,8 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                       Container(
                         height: double.maxFinite,
                         width: 2,
-                        margin:
-                            index == 0 ? const EdgeInsets.only(top: 15) : null,
-                        color: ColorsPallete.grey,
+                        margin: index == 0 ? const EdgeInsets.only(top: 15) : null,
+                        color: ColorsPallete.gray,
                       ),
                       const SizedBox(
                         width: 5,
@@ -78,9 +77,7 @@ class _YAxisProgressChartState extends State<YAxisProgressChart> {
                         child: CustomLinearProgress(
                           lineHeight: 18,
                           value: widget.progressValue[index] ?? 0,
-                          textColor: widget.progressValue[index] == null
-                              ? ColorsPallete.grey20
-                              : ColorsPallete.orange60,
+                          textColor: widget.progressValue[index] == null ? ColorsPallete.gray20 : ColorsPallete.orange60,
                           text: widget.progressValue[index] != null
                               ? word.percentOfGoals(
                                   widget.progressValue[index]!,

@@ -58,8 +58,7 @@ class _FullNameTextFieldState extends State<FullNameTextField> {
                   }
                 },
                 fieldValidatorStatus: (hasError) {
-                  widget.fieldValidatorStatus!(
-                      firstNameFieldValidate && nameFieldValidate);
+                  widget.fieldValidatorStatus!(firstNameFieldValidate && nameFieldValidate);
                 },
               ),
             ),
@@ -87,8 +86,7 @@ class _FullNameTextFieldState extends State<FullNameTextField> {
                   }
                 },
                 fieldValidatorStatus: (hasError) {
-                  widget.fieldValidatorStatus!(
-                      firstNameFieldValidate && nameFieldValidate);
+                  widget.fieldValidatorStatus!(firstNameFieldValidate && nameFieldValidate);
                 },
               ),
             ),

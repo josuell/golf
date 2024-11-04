@@ -329,8 +329,7 @@ class _SignupScreenState extends State<SignupScreen> {
     );
   }
 
-  Future<void> register(
-      AppLocalizations word, AuthProvider authProvider) async {
+  Future<void> register(AppLocalizations word, AuthProvider authProvider) async {
     try {
       await authProvider.register(context, {
         'email': email.trim(),

@@ -65,16 +65,13 @@ class _PurchaseCardState extends State<PurchaseCard> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Container(
       width: MediaQuery.of(context).size.width,
-      decoration: BoxDecoration(
-          color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
+      decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(16)),
       padding: const EdgeInsets.only(top: 16, left: 16, right: 16, bottom: 5),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.isOffer!
-                ? "${word.subscription} ${widget.title.toUpperCase()}"
-                : widget.title,
+            widget.isOffer! ? "${word.subscription} ${widget.title.toUpperCase()}" : widget.title,
             style: textTheme.titleSmall!.copyWith(
               fontSize: 18,
               color: Colors.white,
@@ -152,8 +149,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                                       });
                                       widget.onCallback(_selectedValue);
                                     },
-                                    materialTapTargetSize:
-                                        MaterialTapTargetSize.shrinkWrap,
+                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
                                     activeColor: ColorsPallete.green60,
                                     autofocus: true,
                                   ),
@@ -162,8 +158,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                                       priceText(
                                         price: widget.priceList[index].price,
                                         index: index,
-                                        interval:
-                                            widget.priceList[index].interval!,
+                                        interval: widget.priceList[index].interval!,
                                       ),
                                       style: textTheme.displaySmall!.copyWith(
                                         fontWeight: FontWeight.bold,
@@ -227,9 +222,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                       color: Colors.white,
                       decorationColor: ColorsPallete.white,
                       decorationThickness: 2,
-                      decoration: widget.isPromo!
-                          ? TextDecoration.lineThrough
-                          : TextDecoration.none,
+                      decoration: widget.isPromo! ? TextDecoration.lineThrough : TextDecoration.none,
                     ),
                   ),
                 ),
@@ -352,8 +345,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
     );
   }
 
-  String priceText(
-      {required double price, required int index, required int interval}) {
+  String priceText({required double price, required int index, required int interval}) {
     if (widget.priceList.length <= 1) {
       if (widget.isOffer!) {
         return AppLocalizations.of(context)!.subscriptionPayFor(

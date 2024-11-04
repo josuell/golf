@@ -35,9 +35,7 @@ class HelperProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setPersistenNavbarConfig(
-      {required PersistentTabController controller,
-      required GlobalKey<NavigatorState> key}) {
+  void setPersistenNavbarConfig({required PersistentTabController controller, required GlobalKey<NavigatorState> key}) {
     persistentTabController = controller;
     navigatorKey = key;
   }
@@ -86,10 +84,6 @@ class HelperProvider with ChangeNotifier {
     try {
       onLoading(true);
       onBoardingParameter = await _service.getParameters();
-      await downloadMedia(
-        onBoardingParameter.videoUrl,
-        onBoardingParameter.imageUrl,
-      );
     } catch (error) {
       throw Exception(error);
     } finally {
@@ -124,11 +118,6 @@ class HelperProvider with ChangeNotifier {
     });
 
     return isAllAccepted;
-  }
-
-  void setAllPermissionAcceptedValue(bool isAccepted) {
-    isAllPermissionAccepted = isAccepted;
-    notifyListeners();
   }
 
   Future<void> downloadMedia(String backgroundUrl, String logoUrl) async {

@@ -220,9 +220,7 @@ class _LoginScreenState extends State<LoginScreen> {
                   ),
                   Text(
                     word.or,
-                    style: textTheme.displayLarge!.copyWith(
-                        fontWeight: FontWeight.bold,
-                        color: ColorsPallete.blue80),
+                    style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: ColorsPallete.blue80),
                   ),
                   const SizedBox(
                     width: 16,
@@ -253,7 +251,7 @@ class _LoginScreenState extends State<LoginScreen> {
                 borderColor: ColorsPallete.blue80,
                 text: word.signInWithGoogle,
                 backgroundColor: Colors.white,
-                foregroundColor: ColorsPallete.grey80,
+                foregroundColor: ColorsPallete.gray80,
                 icon: Image.asset(
                   AppImageAssets.google,
                 ),

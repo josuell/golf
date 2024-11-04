@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
@@ -10,6 +9,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/calendar/inline_calendar.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -30,7 +30,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   @override
   void initState() {
     super.initState();
-    final (start, end) = weekCorners();
+    final (start, end) = DateTimeUtils.weekCorners();
     startWeek = start;
     endWeek = end;
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -39,20 +39,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
   }
 
   _getTrainingOfTheDay() {
-    Provider.of<PlanProvider>(context, listen: false)
-        .getTrainingsOfTheDay(date: selectedDate);
-  }
-
-  (DateTime start, DateTime end) weekCorners() {
-    DateTime startWeek = selectedDate;
-    DateTime endWeek = selectedDate;
-    while (startWeek.weekday != 1) {
-      startWeek = startWeek.subtract(const Duration(days: 1));
-    }
-    while (endWeek.weekday != 7) {
-      endWeek = endWeek.add(const Duration(days: 1));
-    }
-    return (startWeek, endWeek);
+    Provider.of<PlanProvider>(context, listen: false).getTrainingsOfTheDay(date: selectedDate);
   }
 
   @override
@@ -70,8 +57,7 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                 children: [
                   InlineCalendar(
                     selectedDate: selectedDate,
-                    onSelectedDate:
-                        (DateTime date, DateTime start, DateTime end) {
+                    onSelectedDate: (DateTime date, DateTime start, DateTime end) {
                       selectedDate = date;
                       startWeek = startWeek;
                       endWeek = end;

@@ -18,30 +18,18 @@ class PlanDayWeekModel {
   }
 
   List<PlanDetailsModel> get practiceList {
-    return planDays
-        .expand<PlanDetailsModel>((p) => [...p.details!])
-        .where((plan) => plan.trainingType == TrainingType.practice)
-        .toList();
+    return planDays.expand<PlanDetailsModel>((p) => [...p.details!]).where((plan) => plan.trainingType == PlanTrainingType.practice).toList();
   }
 
   List<PlanDetailsModel> get parcoursList {
-    return planDays
-        .expand<PlanDetailsModel>((p) => [...p.details!])
-        .where((plan) => plan.trainingType == TrainingType.parcours)
-        .toList();
+    return planDays.expand<PlanDetailsModel>((p) => [...p.details!]).where((plan) => plan.trainingType == PlanTrainingType.parcours).toList();
   }
 
   List<PlanDetailsModel> get physicList {
-    return planDays
-        .expand<PlanDetailsModel>((p) => [...p.details!])
-        .where((plan) => plan.trainingType == TrainingType.physics)
-        .toList();
+    return planDays.expand<PlanDetailsModel>((p) => [...p.details!]).where((plan) => plan.trainingType == PlanTrainingType.physics).toList();
   }
 
   List<PlanDetailsModel> get othersList {
-    return planDays
-        .expand<PlanDetailsModel>((p) => [...p.details!])
-        .where((plan) => plan.trainingType == TrainingType.other)
-        .toList();
+    return planDays.expand<PlanDetailsModel>((p) => [...p.details!]).where((plan) => plan.trainingType == PlanTrainingType.other).toList();
   }
 }

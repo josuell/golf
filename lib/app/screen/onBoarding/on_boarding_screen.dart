@@ -83,17 +83,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
               alignment: Alignment.center,
               children: [
                 Positioned.fill(
-                  child: utilsProvider
-                          .onBoardingParameter.localBackgroundImagePath!.isEmpty
+                  child: utilsProvider.onBoardingParameter.localBackgroundImagePath!.isEmpty
                       ? Image.asset(
                           AppImageAssets.backgroundGif,
                           fit: BoxFit.cover,
                         )
                       : Image.file(
-                          File(utilsProvider
-                              .onBoardingParameter.localBackgroundImagePath!),
-                          errorBuilder: (context, error, stackTrace) =>
-                              Image.asset(
+                          File(utilsProvider.onBoardingParameter.localBackgroundImagePath!),
+                          errorBuilder: (context, error, stackTrace) => Image.asset(
                             AppImageAssets.backgroundGif,
                             fit: BoxFit.cover,
                           ),
@@ -106,6 +103,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                   ),
                 ),
                 SafeArea(
+                  bottom: false,
                   child: SingleChildScrollView(
                     child: Padding(
                       padding: const EdgeInsets.symmetric(
@@ -118,18 +116,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             padding: const EdgeInsets.symmetric(
                               horizontal: 40,
                             ),
-                            child: utilsProvider.onBoardingParameter
-                                    .localLogoImagePath!.isEmpty
+                            child: utilsProvider.onBoardingParameter.localLogoImagePath!.isEmpty
                                 ? Image.asset(
                                     AppImageAssets.logo,
                                     fit: BoxFit.cover,
                                   )
                                 : Image.file(
-                                    File(utilsProvider.onBoardingParameter
-                                        .localLogoImagePath!),
-                                    errorBuilder:
-                                        (context, error, stackTrace) =>
-                                            Image.asset(
+                                    File(utilsProvider.onBoardingParameter.localLogoImagePath!),
+                                    errorBuilder: (context, error, stackTrace) => Image.asset(
                                       AppImageAssets.logo,
                                       fit: BoxFit.cover,
                                     ),
@@ -144,8 +138,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             child: Column(
                               children: [
                                 Text(
-                                  utilsProvider.onBoardingParameter.title ??
-                                      word.onBoardingMotivation,
+                                  utilsProvider.onBoardingParameter.title ?? word.onBoardingMotivation,
                                   textAlign: TextAlign.center,
                                   style: textTheme.titleLarge!.copyWith(
                                     color: Colors.white,
@@ -163,19 +156,13 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                         instructionIndex = value;
                                       });
                                     },
-                                    children: utilsProvider.onBoardingParameter
-                                            .description.isNotEmpty
-                                        ? List.generate(
-                                            utilsProvider.onBoardingParameter
-                                                .description.length, (index) {
+                                    children: utilsProvider.onBoardingParameter.description.isNotEmpty
+                                        ? List.generate(utilsProvider.onBoardingParameter.description.length, (index) {
                                             return Center(
                                               child: Text(
-                                                utilsProvider
-                                                    .onBoardingParameter
-                                                    .description[index],
+                                                utilsProvider.onBoardingParameter.description[index],
                                                 textAlign: TextAlign.center,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
+                                                style: textTheme.displayMedium!.copyWith(
                                                   color: Colors.white,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -187,8 +174,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                               child: Text(
                                                 word.onBoardingInformation,
                                                 textAlign: TextAlign.center,
-                                                style: textTheme.displayMedium!
-                                                    .copyWith(
+                                                style: textTheme.displayMedium!.copyWith(
                                                   color: Colors.white,
                                                   fontWeight: FontWeight.bold,
                                                 ),
@@ -205,11 +191,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           ),
                           AnimatedSmoothIndicator(
                             activeIndex: instructionIndex,
-                            count: utilsProvider
-                                    .onBoardingParameter.description.isNotEmpty
-                                ? utilsProvider
-                                    .onBoardingParameter.description.length
-                                : 1,
+                            count:
+                                utilsProvider.onBoardingParameter.description.isNotEmpty ? utilsProvider.onBoardingParameter.description.length : 1,
                             effect: const ExpandingDotsEffect(
                               expansionFactor: 3,
                               dotHeight: 10,
@@ -243,9 +226,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                               ),
                               Text(
                                 word.or,
-                                style: textTheme.displayLarge!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: Colors.white),
+                                style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                               ),
                               const SizedBox(
                                 width: 16,
@@ -263,7 +244,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           ),
                           CustomTextButton(
                             text: word.createAccount,
-                            backgroundColor: ColorsPallete.grey,
+                            backgroundColor: ColorsPallete.gray,
                             foregroundColor: ColorsPallete.blue80,
                             onPressed: () {
                               signupModalBottomSheet();
@@ -288,7 +269,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                           IconTextButton(
                             text: word.signInWithGoogle,
                             backgroundColor: Colors.white,
-                            foregroundColor: ColorsPallete.grey80,
+                            foregroundColor: ColorsPallete.gray80,
                             icon: Image.asset(
                               AppImageAssets.google,
                             ),

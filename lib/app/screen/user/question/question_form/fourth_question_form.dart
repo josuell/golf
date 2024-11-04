@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -62,6 +61,14 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
   }
 
@@ -73,7 +80,7 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
       return Column(
         children: [
           if (widget.videoUrl!.isNotEmpty) ...[
-            CustomBetterPlayer(
+            BetterPlayer(
               controller: _betterPlayerController,
             ),
           ],
@@ -92,6 +99,7 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               color: ColorsPallete.blue80,
             ),
@@ -109,19 +117,13 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(
                   dropdownList: List.generate(
-                      widget.gameSectorImprovementValue.length,
-                      (valueIndex) => widget.gameSectorImprovementValue.values
-                          .elementAt(valueIndex)),
-                  labelText: widget.gameSectorImprovement.values
-                      .elementAt(sectorIndex),
+                      widget.gameSectorImprovementValue.length, (valueIndex) => widget.gameSectorImprovementValue.values.elementAt(valueIndex)),
+                  labelText: widget.gameSectorImprovement.values.elementAt(sectorIndex),
                   labelIndex: sectorIndex,
-                  selectedValue: widget.gameSectorImprovementValue.values
-                      .elementAt((userProvider.gameSectorResponse.values
-                              .elementAt(sectorIndex)) -
-                          1),
+                  selectedValue:
+                      widget.gameSectorImprovementValue.values.elementAt((userProvider.gameSectorResponse.values.elementAt(sectorIndex)) - 1),
                   onChange: (dropIndex, labelIndex) {
-                    userProvider.setGameSectorResponse(
-                        labelIndex, (dropIndex + 1));
+                    userProvider.setGameSectorResponse(labelIndex, (dropIndex + 1));
                   },
                 ),
               );

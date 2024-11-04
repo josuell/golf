@@ -43,9 +43,7 @@ class PlanBloc extends StatelessWidget {
         }
       },
       child: Container(
-        decoration: BoxDecoration(
-            color: ColorsPallete.white,
-            borderRadius: BorderRadius.circular(10.0)),
+        decoration: BoxDecoration(color: ColorsPallete.white, borderRadius: BorderRadius.circular(10.0)),
         padding: const EdgeInsets.symmetric(
           horizontal: 10,
           vertical: 16,
@@ -151,17 +149,13 @@ class PlanBloc extends StatelessWidget {
                     ),
                     Visibility(
                       visible: (differenceDay < 0 && details.hasBegan!) ||
-                          (differenceDay == 0 &&
-                              details.successfulStatus !=
-                                  TrainingSuccessfulStatus.uncompleted),
+                          (differenceDay == 0 && details.successfulStatus != TrainingSuccessfulStatus.uncompleted),
                       child: SuccessfulStatusTag(
                         trainingSuccessfulStatus: details.successfulStatus!,
                       ),
                     ),
                     Visibility(
-                      visible: differenceDay == 0 &&
-                          (details.successfulStatus! ==
-                              TrainingSuccessfulStatus.uncompleted),
+                      visible: differenceDay == 0 && (details.successfulStatus! == TrainingSuccessfulStatus.uncompleted),
                       child: SizedBox(
                         width: 132,
                         child: CustomButton(

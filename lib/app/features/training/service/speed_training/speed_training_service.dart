@@ -17,9 +17,7 @@ class SpeedTrainingService {
           (value) => value.get(SpeedTrainingEndPoint.speedTrainings),
         )
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    return (response.data["hydra:member"] as List)
-        .map((e) => SpeedTrainingModel.fromJson(e))
-        .toList();
+    return (response.data["hydra:member"] as List).map((e) => SpeedTrainingModel.fromJson(e)).toList();
   }
 
   Future<List<SpeedTrainingModel>> getSpeedTrainings() async {
@@ -35,8 +33,7 @@ class SpeedTrainingService {
     }
   }
 
-  Future<List<SpeedTrainingSubThemeModel>> getSubThemes(
-      {required String speedTrainingUuid}) async {
+  Future<List<SpeedTrainingSubThemeModel>> getSubThemes({required String speedTrainingUuid}) async {
     try {
       Response response = await _api
           .dio()
@@ -56,8 +53,7 @@ class SpeedTrainingService {
   Future<List<IssueModel>> getIssues({required String subThemeUuid}) async {
     Response response = await _api
         .dio()
-        .then((value) =>
-            value.get(SpeedTrainingEndPoint.issues(subTheme: subThemeUuid)))
+        .then((value) => value.get(SpeedTrainingEndPoint.issues(subTheme: subThemeUuid)))
         .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     var list = response.data["hydra:member"] as List<dynamic>;
     return list.map((e) => IssueModel.fromJson(e)).toList();
@@ -67,8 +63,7 @@ class SpeedTrainingService {
     try {
       Response response = await _api
           .dio()
-          .then((value) =>
-              value.get(SpeedTrainingEndPoint.issueDetails(issue: issueUuid)))
+          .then((value) => value.get(SpeedTrainingEndPoint.issueDetails(issue: issueUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return IssueDetailsModel.fromJson(response.data);
     } catch (e) {

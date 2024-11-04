@@ -23,7 +23,7 @@ class PlanDetailsModel {
   int? trainingRemainingDuration;
   bool? isWeekly;
   String? navigation;
-  TrainingType? trainingType;
+  PlanTrainingType? trainingType;
 
   PlanDetailsModel({
     this.id,
@@ -94,18 +94,18 @@ class PlanDetailsModel {
     }
   }
 
-  TrainingType navigationType(int navigationIndex) {
+  PlanTrainingType navigationType(int navigationIndex) {
     switch (navigationIndex) {
       case 1:
-        return TrainingType.practice;
+        return PlanTrainingType.practice;
       case 2:
-        return TrainingType.parcours;
+        return PlanTrainingType.parcours;
       case 3:
-        return TrainingType.physics;
+        return PlanTrainingType.physics;
       case 4:
-        return TrainingType.other;
+        return PlanTrainingType.other;
       default:
-        return TrainingType.practice;
+        return PlanTrainingType.practice;
     }
   }
 

@@ -25,7 +25,7 @@ class CustomCachedImage extends StatelessWidget {
       progressIndicatorBuilder: (context, url, progress) => Container(
         height: double.maxFinite,
         width: double.maxFinite,
-        color: ColorsPallete.grey,
+        color: ColorsPallete.gray,
       ),
       errorWidget: (context, url, error) =>
           onErrorWidget ??

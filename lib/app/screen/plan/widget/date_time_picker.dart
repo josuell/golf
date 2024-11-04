@@ -43,10 +43,8 @@ class _DateTimePickerState extends State<DateTimePicker> {
   Future<void> timePickerHandler(DateTime date) async {
     TimeOfDay? picked = await showTimePicker(
       context: context,
-      initialTime: selectedDateTime != null
-          ? TimeOfDay(
-              hour: selectedDateTime!.hour, minute: selectedDateTime!.minute)
-          : TimeOfDay.now(),
+      initialEntryMode: TimePickerEntryMode.inputOnly,
+      initialTime: selectedDateTime != null ? TimeOfDay(hour: selectedDateTime!.hour, minute: selectedDateTime!.minute) : TimeOfDay.now(),
     );
 
     if (picked != null) {
@@ -100,7 +98,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
               color: ColorsPallete.white,
               borderRadius: BorderRadius.circular(16),
               border: Border.all(
-                color: ColorsPallete.grey,
+                color: ColorsPallete.gray,
               ),
             ),
             child: Row(
@@ -117,9 +115,7 @@ class _DateTimePickerState extends State<DateTimePicker> {
                         : word.chooseDateTime,
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
-                      color: selectedDateTime != null
-                          ? ColorsPallete.blue80
-                          : ColorsPallete.grey60,
+                      color: selectedDateTime != null ? ColorsPallete.blue80 : ColorsPallete.gray60,
                     ),
                   ),
                 ),

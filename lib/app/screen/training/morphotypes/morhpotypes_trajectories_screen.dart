@@ -24,12 +24,10 @@ class MorphotypesTrajectoriesScreen extends StatefulWidget {
   });
 
   @override
-  State<MorphotypesTrajectoriesScreen> createState() =>
-      _MorphotypesTrajectoriesScreenState();
+  State<MorphotypesTrajectoriesScreen> createState() => _MorphotypesTrajectoriesScreenState();
 }
 
-class _MorphotypesTrajectoriesScreenState
-    extends State<MorphotypesTrajectoriesScreen> {
+class _MorphotypesTrajectoriesScreenState extends State<MorphotypesTrajectoriesScreen> {
   @override
   void initState() {
     super.initState();
@@ -87,22 +85,15 @@ class _MorphotypesTrajectoriesScreenState
                             const height = 162;
                             const double spacing = 16;
                             final aspectRatio = ((width - spacing)) / height;
-                            if (!provider.isLoading &&
-                                (widget.morphotype.trajectories!.isEmpty ||
-                                    widget.morphotype.trajectories == null)) {
+                            if (!provider.isLoading && (widget.morphotype.trajectories!.isEmpty || widget.morphotype.trajectories == null)) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(
-                              itemCount:
-                                  widget.morphotype.trajectories?.length ?? 0,
-                              gridDelegate:
-                                  SliverGridDelegateWithFixedCrossAxisCount(
-                                      crossAxisCount: 1,
-                                      mainAxisSpacing: spacing,
-                                      childAspectRatio: aspectRatio),
+                              itemCount: widget.morphotype.trajectories?.length ?? 0,
+                              gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 1, mainAxisSpacing: spacing, childAspectRatio: aspectRatio),
                               itemBuilder: (context, index) {
-                                var trajectory =
-                                    widget.morphotype.trajectories![index];
+                                var trajectory = widget.morphotype.trajectories![index];
                                 return InsertWidget(
                                   background: CustomCachedImage(
                                     imageUrl: trajectory.imageUrl,
@@ -126,11 +117,12 @@ class _MorphotypesTrajectoriesScreenState
                                     ),
                                   ),
                                   onInsertPressed: () => pushScreenWithNavBar(
-                                      context,
-                                      MorphotypesDetailsScreen(
-                                        trajectory: trajectory,
-                                        title: widget.morphotype.title,
-                                      )),
+                                    context,
+                                    MorphotypesDetailsScreen(
+                                      trajectory: trajectory,
+                                      title: widget.morphotype.title,
+                                    ),
+                                  ),
                                   value: null,
                                 );
                               },

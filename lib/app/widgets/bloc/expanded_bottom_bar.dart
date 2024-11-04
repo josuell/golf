@@ -17,8 +17,7 @@ class ExpandedBottomBar extends StatefulWidget {
   State<ExpandedBottomBar> createState() => _ExpandedBottomBarState();
 }
 
-class _ExpandedBottomBarState extends State<ExpandedBottomBar>
-    with TickerProviderStateMixin {
+class _ExpandedBottomBarState extends State<ExpandedBottomBar> with TickerProviderStateMixin {
   late Animation<double> expandAnimation;
   late AnimationController expandController;
 

@@ -66,8 +66,7 @@ class VideosProvider with ChangeNotifier {
   void searchFreeCategory(String value) {
     freeCategorySearch = freeCategoryList
         .where(
-          (element) =>
-              element.title!.toLowerCase().contains(value.toLowerCase()),
+          (element) => element.title!.toLowerCase().contains(value.toLowerCase()),
         )
         .toList();
     notifyListeners();
@@ -89,8 +88,7 @@ class VideosProvider with ChangeNotifier {
   }) async {
     try {
       changeLoading(true);
-      List<CustomCategoryModel> list =
-          await _service.getCustomCategories(sectionId);
+      List<CustomCategoryModel> list = await _service.getCustomCategories(sectionId);
       customCategoryList.clear();
       customCategoryList = list;
       customCategorySearch.clear();
@@ -105,8 +103,7 @@ class VideosProvider with ChangeNotifier {
   void searchCustomCategory(String value) {
     customCategorySearch = customCategoryList
         .where(
-          (element) =>
-              element.title.toLowerCase().contains(value.toLowerCase()),
+          (element) => element.title.toLowerCase().contains(value.toLowerCase()),
         )
         .toList();
     notifyListeners();

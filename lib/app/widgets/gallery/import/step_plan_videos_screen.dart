@@ -4,47 +4,56 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/plan/service/plan_service.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
-import 'package:inside_golf_mobile/app/widgets/list_tile/step_list_tile.dart';
+import 'package:inside_golf_mobile/app/screen/plan/widget/videos.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
-class StepPlanScreen extends StatefulWidget {
+class StepPlanVideosScreen extends StatefulWidget {
+  final List<UnderSubThemeModel> videoData;
+  final void Function(UnderSubThemeModel video) onTap;
+  final bool? hasUnderSubTheme;
   final String stepuuid;
   final String stepCategory;
-  final void Function(List<UnderSubThemeModel> videoData) onTap;
-
-  const StepPlanScreen({
+  const StepPlanVideosScreen({
     super.key,
+    required this.videoData,
+    required this.onTap,
     required this.stepuuid,
     required this.stepCategory,
-    required this.onTap,
+    this.hasUnderSubTheme = true,
   });
 
   @override
-  State<StepPlanScreen> createState() => _StepPlanScreenState();
+  State<StepPlanVideosScreen> createState() => _StepPlanVideosScreenState();
 }
 
-class _StepPlanScreenState extends State<StepPlanScreen> {
-  final PlanService _planService = PlanService();
-  List<StepPlanModel> stepPlanList = [];
-  List<StepPlanModel> stepPlanSearchList = [];
-  bool isLoading = false;
+class _StepPlanVideosScreenState extends State<StepPlanVideosScreen> {
+  List<UnderSubThemeModel> videoData = [];
+  List<UnderSubThemeModel> videoDataSearch = [];
   TextEditingController searchController = TextEditingController();
+  final PlanService _planService = PlanService();
+
+  bool isLoading = false;
 
   @override
   void initState() {
     super.initState();
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      setState(() {
-        isLoading = true;
-      });
-      await getStepPlanList().then((onValue) {
+    if (widget.hasUnderSubTheme!) {
+      videoData = widget.videoData;
+      videoDataSearch = widget.videoData;
+    } else {
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
         setState(() {
-          isLoading = false;
+          isLoading = true;
+        });
+        await getStepPlanList().then((onValue) {
+          setState(() {
+            isLoading = false;
+          });
         });
       });
-    });
+    }
   }
 
   Future<void> getStepPlanList() async {
@@ -53,17 +62,16 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
       widget.stepCategory,
     );
     setState(() {
-      stepPlanList = list;
-      stepPlanSearchList = list;
+      videoData = list.first.underSubTheme;
+      videoDataSearch = list.first.underSubTheme;
     });
   }
 
   void search(String text) {
     setState(() {
-      stepPlanSearchList = stepPlanList
+      videoDataSearch = videoData
           .where(
-            (element) =>
-                element.title.toLowerCase().contains(text.toLowerCase()),
+            (element) => element.title.toLowerCase().contains(text.toLowerCase()),
           )
           .toList();
     });
@@ -101,23 +109,25 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
             ),
             Expanded(
               child: ListView.builder(
-                itemCount: stepPlanSearchList.length,
+                itemCount: videoDataSearch.length,
                 itemBuilder: (context, index) {
-                  final stepPlan = stepPlanSearchList[index];
                   return Container(
                     margin: const EdgeInsets.only(bottom: 16),
-                    child: StepListTile(
+                    child: InkWell(
                       onTap: () {
-                        widget.onTap(stepPlan.underSubTheme);
-                        print("stepplan: ${stepPlan.uuid}");
+                        if (videoDataSearch[index].isEnabled!) {
+                          widget.onTap(
+                            videoDataSearch[index],
+                          );
+                        }
                       },
-                      imageUrl: stepPlan.thumbnail,
-                      title: stepPlan.title,
-                      checkList: stepPlan.informations,
-                      checkAll: true,
-                      showFavorite: false,
-                      duration: stepPlan.totalVideoDuration,
-                      isEnabled: true,
+                      child: Container(
+                        height: 120,
+                        margin: const EdgeInsets.only(bottom: 16),
+                        child: Videos(
+                          videoData: videoDataSearch[index],
+                        ),
+                      ),
                     ),
                   );
                 },

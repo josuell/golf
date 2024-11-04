@@ -7,9 +7,12 @@ import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/morphotype_metadata_model.dart';
 import 'package:inside_golf_mobile/app/models/training/morphotypes/trajectory_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
@@ -20,7 +23,9 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_playe
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class MorphotypesDetailsScreen extends StatefulWidget {
@@ -33,8 +38,7 @@ class MorphotypesDetailsScreen extends StatefulWidget {
   });
 
   @override
-  State<MorphotypesDetailsScreen> createState() =>
-      _MorphotypesDetailsScreenState();
+  State<MorphotypesDetailsScreen> createState() => _MorphotypesDetailsScreenState();
 }
 
 class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
@@ -92,8 +96,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
 
   void _previousControllerListener(BetterPlayerEvent event) {
     if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType ==
-            BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
         (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
@@ -160,15 +163,13 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                 controller: _betterPlayerController,
                               ),
                               Container(
-                                padding: const EdgeInsets.symmetric(
-                                    horizontal: 12, vertical: 16),
+                                padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
                                 child: Column(
                                   mainAxisAlignment: MainAxisAlignment.start,
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Row(
-                                      mainAxisAlignment:
-                                          MainAxisAlignment.spaceBetween,
+                                      mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                       children: [
                                         IconTextButton(
                                           height: 26,
@@ -188,7 +189,18 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           alignment: MainAxisAlignment.start,
                                           text: word.addToMyPlan,
                                           textStyle: textTheme.displaySmall!,
-                                          onPressed: () {},
+                                          onPressed: () {
+                                            pushWithoutNavBar(
+                                              context,
+                                              MaterialPageRoute(
+                                                builder: (_) => AddPlanScreen(
+                                                  start: DateTimeUtils.weekCorners().$1,
+                                                  end: DateTimeUtils.weekCorners().$2,
+                                                  selectVideo: widget.trajectory.details!.video,
+                                                ),
+                                              ),
+                                            );
+                                          },
                                           padding: const EdgeInsets.symmetric(
                                             horizontal: 0,
                                           ),
@@ -199,20 +211,47 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           isWidthExpanded: false,
                                           isRounded: false,
                                           iconHeight: 12,
-                                          icon: SvgPicture.asset(
-                                            AppIconAssets.starIcon2,
-                                            fit: BoxFit.cover,
-                                          ),
+                                          icon: widget.trajectory.details!.video!.isFavorite!
+                                              ? SvgPicture.asset(
+                                                  AppIconAssets.starIcon3,
+                                                  fit: BoxFit.cover,
+                                                )
+                                              : SvgPicture.asset(
+                                                  AppIconAssets.starIcon2,
+                                                  fit: BoxFit.cover,
+                                                ),
                                           padding: EdgeInsets.zero,
                                           isUpperCase: false,
                                           isExpanded: false,
                                           textAlign: TextAlign.end,
                                           alignment: MainAxisAlignment.end,
-                                          text: word.addToFavorites,
+                                          text: widget.trajectory.details!.video!.isFavorite! ? word.removeFromFavorites : word.addToFavorites,
                                           fontWeight: FontWeight.normal,
                                           textStyle: textTheme.displaySmall!,
                                           backgroundColor: Colors.transparent,
-                                          onPressed: () {},
+                                          onPressed: () {
+                                            var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+                                            if (widget.trajectory.details!.video!.isFavorite!) {
+                                              profilProvider.removeFavorite(
+                                                data: [
+                                                  {TrainingType.morphotype: widget.trajectory.details!.video!.uuid}
+                                                ],
+                                              ).then((value) {
+                                                setState(() {
+                                                  widget.trajectory.details!.video!.setFavorite = false;
+                                                });
+                                              });
+                                            } else {
+                                              profilProvider.addToFavorite(
+                                                uuidList: [widget.trajectory.details!.video!.uuid],
+                                                trainingType: TrainingType.morphotype,
+                                              ).then((value) {
+                                                setState(() {
+                                                  widget.trajectory.details!.video!.setFavorite = true;
+                                                });
+                                              });
+                                            }
+                                          },
                                         )
                                       ],
                                     ),
@@ -222,9 +261,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                     Row(
                                       children: [
                                         NetworkCircleAvatar(
-                                          imageUrl: widget.trajectory.details
-                                                  ?.professionalImageUrl ??
-                                              "",
+                                          imageUrl: widget.trajectory.details?.professionalImageUrl ?? "",
                                           borderColor: Colors.transparent,
                                           size: 50,
                                         ),
@@ -232,15 +269,12 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           width: 10,
                                         ),
                                         Column(
-                                          mainAxisAlignment:
-                                              MainAxisAlignment.start,
-                                          crossAxisAlignment:
-                                              CrossAxisAlignment.start,
+                                          mainAxisAlignment: MainAxisAlignment.start,
+                                          crossAxisAlignment: CrossAxisAlignment.start,
                                           children: [
                                             Text(
                                               word.pro,
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
+                                              style: textTheme.displayMedium!.copyWith(
                                                 color: Colors.white,
                                               ),
                                             ),
@@ -248,11 +282,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                               height: 5,
                                             ),
                                             Text(
-                                              widget.trajectory.details
-                                                      ?.professionalName ??
-                                                  "",
-                                              style: textTheme.displayMedium!
-                                                  .copyWith(
+                                              widget.trajectory.details?.professionalName ?? "",
+                                              style: textTheme.displayMedium!.copyWith(
                                                 color: Colors.white,
                                                 fontWeight: FontWeight.bold,
                                               ),
@@ -265,15 +296,10 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       height: 16,
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 2),
+                                      padding: const EdgeInsets.symmetric(horizontal: 2),
                                       child: Column(
-                                        children: List.generate(
-                                            widget.trajectory.details?.metadata
-                                                    ?.length ??
-                                                0, (index) {
-                                          var metadata = widget.trajectory
-                                              .details!.metadata![index];
+                                        children: List.generate(widget.trajectory.details?.metadata?.length ?? 0, (index) {
+                                          var metadata = widget.trajectory.details!.metadata![index];
                                           return Container(
                                             margin: const EdgeInsets.only(
                                               bottom: 5,
@@ -283,8 +309,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                                 children: [
                                                   const Icon(
                                                     FontAwesomeIcons.check,
-                                                    color:
-                                                        ColorsPallete.green60,
+                                                    color: ColorsPallete.green60,
                                                     size: 12,
                                                   ),
                                                   const SizedBox(
@@ -292,12 +317,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                                   ),
                                                   Text(
                                                     "${metadata.title} :",
-                                                    style: textTheme
-                                                        .displayLarge!
-                                                        .copyWith(
+                                                    style: textTheme.displayLarge!.copyWith(
                                                       color: Colors.white,
-                                                      fontWeight:
-                                                          FontWeight.bold,
+                                                      fontWeight: FontWeight.bold,
                                                     ),
                                                   )
                                                 ],
@@ -313,11 +335,9 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                       ),
                                     ),
                                     Padding(
-                                      padding: const EdgeInsets.symmetric(
-                                          horizontal: 4),
+                                      padding: const EdgeInsets.symmetric(horizontal: 4),
                                       child: Column(
-                                        crossAxisAlignment:
-                                            CrossAxisAlignment.start,
+                                        crossAxisAlignment: CrossAxisAlignment.start,
                                         children: [
                                           const SizedBox(
                                             height: 20,
@@ -330,8 +350,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                           ),
                                           Text(
                                             "${word.description} :",
-                                            style: textTheme.displayLarge!
-                                                .copyWith(
+                                            style: textTheme.displayLarge!.copyWith(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                             ),
@@ -340,11 +359,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                                             height: 8,
                                           ),
                                           Text(
-                                            widget.trajectory.details
-                                                    ?.description ??
-                                                "",
-                                            style: textTheme.displayMedium!
-                                                .copyWith(color: Colors.white),
+                                            widget.trajectory.details?.description ?? "",
+                                            style: textTheme.displayMedium!.copyWith(color: Colors.white),
                                           )
                                         ],
                                       ),
@@ -392,8 +408,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
           maxValue: 5,
           starSpacing: 2,
           animationDuration: const Duration(milliseconds: 1000),
-          valueLabelPadding:
-              const EdgeInsets.symmetric(vertical: 1, horizontal: 8),
+          valueLabelPadding: const EdgeInsets.symmetric(vertical: 1, horizontal: 8),
           valueLabelMargin: const EdgeInsets.only(right: 8),
           starOffColor: Colors.white,
           starColor: ColorsPallete.orange30,
@@ -402,10 +417,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       case MorphotypeMetaDataType.text:
         widget = Text(
           value.toString(),
-          style: Theme.of(context)
-              .textTheme
-              .displayMedium!
-              .copyWith(color: Colors.white),
+          style: Theme.of(context).textTheme.displayMedium!.copyWith(color: Colors.white),
         );
         break;
     }

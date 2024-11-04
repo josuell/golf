@@ -11,9 +11,6 @@ class MorphotypeCategoryModel {
     required this.imageUrl,
   });
   factory MorphotypeCategoryModel.fromJson(Map<String, dynamic> json) {
-    return MorphotypeCategoryModel(
-        id: json["id"] ?? 0,
-        title: json["title"] ?? "",
-        imageUrl: json["imageUrl"] ?? "");
+    return MorphotypeCategoryModel(id: json["id"] ?? 0, title: json["title"] ?? "", imageUrl: json["imageUrl"] ?? "");
   }
 }

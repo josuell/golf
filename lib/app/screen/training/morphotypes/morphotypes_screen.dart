@@ -87,21 +87,15 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                         const height = 162;
                         const double spacing = 16;
                         final aspectRatio = ((width - spacing)) / height;
-                        if (!provider.isLoading &&
-                            (widget.category.morphotypes == null ||
-                                widget.category.morphotypes!.isEmpty)) {
+                        if (!provider.isLoading && (widget.category.morphotypes == null || widget.category.morphotypes!.isEmpty)) {
                           return const NoDataBloc();
                         }
                         return GridView.builder(
                             itemCount: widget.category.morphotypes?.length ?? 0,
                             gridDelegate:
-                                SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 1,
-                                    mainAxisSpacing: spacing,
-                                    childAspectRatio: aspectRatio),
+                                SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 1, mainAxisSpacing: spacing, childAspectRatio: aspectRatio),
                             itemBuilder: (context, index) {
-                              var morphotype =
-                                  widget.category.morphotypes![index];
+                              var morphotype = widget.category.morphotypes![index];
                               return InsertWidget(
                                   background: CustomCachedImage(
                                     imageUrl: morphotype.imageUrl,
@@ -116,16 +110,12 @@ class _MorphotypesScreenState extends State<MorphotypesScreen> {
                                       mainAxisAlignment: MainAxisAlignment.end,
                                       children: [
                                         SizedBox(
-                                          width: MediaQuery.of(context)
-                                                  .size
-                                                  .width /
-                                              2,
+                                          width: MediaQuery.of(context).size.width / 2,
                                           child: Text(
                                             morphotype.title,
                                             textAlign: TextAlign.center,
                                             overflow: TextOverflow.clip,
-                                            style:
-                                                textTheme.titleSmall!.copyWith(
+                                            style: textTheme.titleSmall!.copyWith(
                                               color: Colors.white,
                                               fontWeight: FontWeight.bold,
                                             ),

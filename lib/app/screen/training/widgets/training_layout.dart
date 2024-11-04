@@ -47,9 +47,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
 
     return Container(
       decoration: BoxDecoration(
-        color: widget.isBackgroundDark
-            ? ColorsPallete.blue80
-            : ColorsPallete.white,
+        color: widget.isBackgroundDark ? ColorsPallete.blue80 : ColorsPallete.white,
       ),
       child: Padding(
         padding: const EdgeInsets.only(top: 16, bottom: 32),
@@ -64,9 +62,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
                     child: Text(
                       widget.title,
                       style: textTheme.titleSmall!.copyWith(
-                        color: !widget.isBackgroundDark
-                            ? ColorsPallete.blue80
-                            : ColorsPallete.white,
+                        color: !widget.isBackgroundDark ? ColorsPallete.blue80 : ColorsPallete.white,
                         fontSize: 20,
                       ),
                     ),
@@ -89,9 +85,7 @@ class _TrainingLayoutState extends State<TrainingLayout> {
                           widget.onButtonPressed!();
                         }
                       },
-                      backgroundColor: !widget.isBackgroundDark
-                          ? ColorsPallete.blue
-                          : ColorsPallete.white,
+                      backgroundColor: !widget.isBackgroundDark ? ColorsPallete.blue : ColorsPallete.white,
                     ),
                   ),
                 ],

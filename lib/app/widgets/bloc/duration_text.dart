@@ -3,7 +3,14 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class DurationText extends StatelessWidget {
   final int duration;
-  const DurationText({super.key, required this.duration});
+  final Color? color;
+  final bool? showMinuteLabel;
+  const DurationText({
+    super.key,
+    required this.duration,
+    this.color,
+    this.showMinuteLabel = true,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -12,14 +19,18 @@ class DurationText extends StatelessWidget {
         text: FormatStringUtils.formatDuration(duration),
         style: Theme.of(context).textTheme.displayMedium!.copyWith(
               fontWeight: FontWeight.w600,
+              color: color,
             ),
         children: [
-          TextSpan(
-            text: "\tmin",
-            style: Theme.of(context).textTheme.displaySmall!.copyWith(
-                  fontWeight: FontWeight.w600,
-                ),
-          ),
+          showMinuteLabel!
+              ? TextSpan(
+                  text: "\tmin",
+                  style: Theme.of(context).textTheme.displaySmall!.copyWith(
+                        fontWeight: FontWeight.w600,
+                        color: color,
+                      ),
+                )
+              : const TextSpan(),
         ],
       ),
     );

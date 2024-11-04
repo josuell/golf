@@ -2,7 +2,6 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -71,6 +70,14 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
   }
 
@@ -84,7 +91,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.videoUrl!.isNotEmpty) ...[
-            CustomBetterPlayer(
+            BetterPlayer(
               controller: _betterPlayerController,
             ),
           ],
@@ -103,6 +110,7 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               color: ColorsPallete.blue80,
             ),
@@ -125,21 +133,12 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
               return Container(
                 margin: const EdgeInsets.only(bottom: 16),
                 child: LabelWithDropdown(
-                  dropdownList: List.generate(
-                      trainingTimeValue.length,
-                      (valueTimeIndex) =>
-                          trainingTimeValue.values.elementAt(valueTimeIndex)),
-                  labelText: widget.trainingDay[(userProvider
-                      .trainingTimeResponse.keys
-                      .elementAt(trainingIndex))],
+                  dropdownList: List.generate(trainingTimeValue.length, (valueTimeIndex) => trainingTimeValue.values.elementAt(valueTimeIndex)),
+                  labelText: widget.trainingDay[(userProvider.trainingTimeResponse.keys.elementAt(trainingIndex))],
                   labelIndex: trainingIndex,
-                  selectedValue: trainingTimeValue.values.elementAt(
-                      (userProvider.trainingTimeResponse.values
-                              .elementAt(trainingIndex)) -
-                          1),
+                  selectedValue: trainingTimeValue.values.elementAt((userProvider.trainingTimeResponse.values.elementAt(trainingIndex)) - 1),
                   onChange: (dropIndex, labelIndex) {
-                    userProvider.setTrainingTimeResponse(
-                        labelIndex, (dropIndex + 1));
+                    userProvider.setTrainingTimeResponse(labelIndex, (dropIndex + 1));
                   },
                 ),
               );
@@ -159,10 +158,8 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(trainingTimeHome.length,
-                (index) => trainingTimeHome[index].toString()),
-            selectedValue:
-                trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
+            dropdownList: List.generate(trainingTimeHome.length, (index) => trainingTimeHome[index].toString()),
+            selectedValue: trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
             autoSelectLastIndex: true,
             onChange: (dropIndex, value) {
               userProvider.setTrainingTimeHomeResponse(dropIndex);

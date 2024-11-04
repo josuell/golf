@@ -76,8 +76,7 @@ class ProgramProvider with ChangeNotifier {
   Future<void> getSubPrograms(ProgramModel programModel) async {
     try {
       changeLoading(true);
-      subPrograms =
-          await _service.getSubProgram(programUuid: programModel.uuid);
+      subPrograms = await _service.getSubProgram(programUuid: programModel.uuid);
       programModel.subPrograms = subPrograms;
       subProgramsFromSearch.clear();
       subProgramsFromSearch = subPrograms;
@@ -100,8 +99,7 @@ class ProgramProvider with ChangeNotifier {
   Future<void> getSubProgramDetails(String uuid) async {
     try {
       changeLoading(true);
-      subProgramDetails =
-          await _service.getSubProgramDetails(subProgramUuid: uuid);
+      subProgramDetails = await _service.getSubProgramDetails(subProgramUuid: uuid);
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -112,8 +110,7 @@ class ProgramProvider with ChangeNotifier {
   Future<void> getCompletePlan(SubProgramDetailsModel details) async {
     try {
       changeLoading(true);
-      details.plans =
-          await _service.getCompletePlan(programUuid: details.uuid!);
+      details.plans = await _service.getCompletePlan(programUuid: details.uuid!);
     } catch (error) {
       setErrorValue(hasError: true);
     } finally {
@@ -124,8 +121,7 @@ class ProgramProvider with ChangeNotifier {
   Future<dynamic> patchVideoStep(StepVideoModel videoPlan) async {
     try {
       changeLoading(true);
-      videoPlan =
-          await _service.patchVideoToCompleted(videoUuId: videoPlan.uuid);
+      videoPlan = await _service.patchVideoToCompleted(videoUuId: videoPlan.uuid);
     } catch (error) {
       setErrorValue(hasError: true);
       throw Exception(error);
@@ -163,8 +159,7 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> changeVideAcquiredValue(
-      {required StepVideoModel video, bool? isAcquired = false}) async {
+  Future<void> changeVideAcquiredValue({required StepVideoModel video, bool? isAcquired = false}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(

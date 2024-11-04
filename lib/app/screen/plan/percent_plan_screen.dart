@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/string_utils.dart';
 import 'package:provider/provider.dart';
 
 class PercentPlanScreen extends StatefulWidget {
@@ -30,8 +31,7 @@ class PercentPlanScreen extends StatefulWidget {
   State<PercentPlanScreen> createState() => _PercentPlanScreenState();
 }
 
-class _PercentPlanScreenState extends State<PercentPlanScreen>
-    with SingleTickerProviderStateMixin {
+class _PercentPlanScreenState extends State<PercentPlanScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
   int currentTagIndex = 0;
   GameSector gameSectorSelected = GameSector.putting;
@@ -68,14 +68,12 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   }
 
   List<double?> percentDay() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     List<double?> percent = [];
 
     for (var index = 0; index < 7; index++) {
       double? percentValue;
-      if (planProvider.percentPlan.daily != null &&
-          planProvider.percentPlan.daily!.isNotEmpty) {
+      if (planProvider.percentPlan.daily != null && planProvider.percentPlan.daily!.isNotEmpty) {
         for (var element in planProvider.percentPlan.daily!) {
           if (index == (element.dayIndex! - 1)) {
             percentValue = element.data!.totalProgressPercentage!;
@@ -91,14 +89,12 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   }
 
   List<double?> percentWeek() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     List<double?> percent = [];
 
     for (var index = 0; index < 4; index++) {
       double? percentValue;
-      if (planProvider.percentPlan.weekly != null &&
-          planProvider.percentPlan.weekly!.isNotEmpty) {
+      if (planProvider.percentPlan.weekly != null && planProvider.percentPlan.weekly!.isNotEmpty) {
         for (var element in planProvider.percentPlan.weekly!) {
           if (index == (element.weekIndex! - 1)) {
             percentValue = element.data!.totalProgressPercentage!;
@@ -114,14 +110,12 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
   }
 
   List<double?> percentMonth() {
-    PlanProvider planProvider =
-        Provider.of<PlanProvider>(context, listen: false);
+    PlanProvider planProvider = Provider.of<PlanProvider>(context, listen: false);
     List<double?> percent = [];
 
     for (var index = 0; index < 12; index++) {
       double? percentValue;
-      if (planProvider.percentPlan.month != null &&
-          planProvider.percentPlan.month!.isNotEmpty) {
+      if (planProvider.percentPlan.month != null && planProvider.percentPlan.month!.isNotEmpty) {
         for (var element in planProvider.percentPlan.month!) {
           if (index == (element.monthIndex! - 1)) {
             percentValue = element.data!.totalProgressPercentage!;
@@ -134,21 +128,6 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
       percent.add(percentValue);
     }
     return percent;
-  }
-
-  String gameSectorName(GameSector gameSector, AppLocalizations word) {
-    switch (gameSector) {
-      case GameSector.putting:
-        return word.putting;
-      case GameSector.autGreen:
-        return word.autGreen;
-      case GameSector.attGreen:
-        return word.attGreen;
-      case GameSector.faceoff:
-        return word.faceOff;
-      default:
-        return word.putting;
-    }
   }
 
   @override
@@ -193,28 +172,30 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                       controller: _tabController,
                       marginTop: 60,
                       topWidget: Container(
-                        height: 80,
-                        margin: const EdgeInsets.only(top: 24, bottom: 10),
-                        child: ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: tagList.length,
+                        margin: const EdgeInsets.symmetric(horizontal: 16, vertical: 20),
+                        child: GridView.builder(
+                          itemCount: tagImageList.length,
                           shrinkWrap: true,
                           padding: EdgeInsets.zero,
+                          controller: ScrollController(keepScrollOffset: false),
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 4,
+                            childAspectRatio: 80 / 80,
+                            crossAxisSpacing: 10,
+                          ),
+                          physics: const NeverScrollableScrollPhysics(),
                           itemBuilder: (context, index) {
-                            return Container(
-                              margin: const EdgeInsets.only(left: 8, right: 4),
-                              child: SquareImageButton(
-                                text: gameSectorName(tagList[index], word),
-                                isSelected: currentTagIndex == index,
-                                image: tagImageList[index],
-                                onPressed: () {
-                                  setState(() {
-                                    currentTagIndex = index;
-                                    gameSectorSelected = tagList[index];
-                                  });
-                                  getStats(tagList[index]);
-                                },
-                              ),
+                            return SquareImageButton(
+                              text: StringUtils.gameSectorName(tagList[index], word),
+                              isSelected: currentTagIndex == index,
+                              image: tagImageList[index],
+                              onPressed: () {
+                                setState(() {
+                                  currentTagIndex = index;
+                                  gameSectorSelected = tagList[index];
+                                });
+                                getStats(tagList[index]);
+                              },
                             );
                           },
                         ),
@@ -232,8 +213,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                 totalStatisticsValue(
                                   word,
                                   textTheme,
-                                  planProvider.percentPlan.totalDay ??
-                                      TotalPercentPlanModel(),
+                                  planProvider.percentPlan.totalDay ?? TotalPercentPlanModel(),
                                 ),
                               ],
                             ),
@@ -251,8 +231,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                 totalStatisticsValue(
                                   word,
                                   textTheme,
-                                  planProvider.percentPlan.totalDay ??
-                                      TotalPercentPlanModel(),
+                                  planProvider.percentPlan.totalDay ?? TotalPercentPlanModel(),
                                 ),
                               ],
                             ),
@@ -270,8 +249,7 @@ class _PercentPlanScreenState extends State<PercentPlanScreen>
                                 totalStatisticsValue(
                                   word,
                                   textTheme,
-                                  planProvider.percentPlan.totalDay ??
-                                      TotalPercentPlanModel(),
+                                  planProvider.percentPlan.totalDay ?? TotalPercentPlanModel(),
                                 ),
                               ],
                             ),

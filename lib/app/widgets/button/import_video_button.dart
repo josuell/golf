@@ -14,8 +14,7 @@ class ImportVideoButton extends StatelessWidget {
         child: Container(
       width: MediaQuery.of(context).size.width / 2 - 20,
       height: MediaQuery.of(context).size.width / 2 - 20,
-      decoration: BoxDecoration(
-          borderRadius: BorderRadius.circular(16), color: ColorsPallete.blue80),
+      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.blue80),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.center,
         children: [
@@ -39,8 +38,7 @@ class ImportVideoButton extends StatelessWidget {
             textAlign: TextAlign.center,
             overflow: TextOverflow.ellipsis,
             maxLines: 2,
-            style: theme.labelLarge!
-                .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+            style: theme.labelLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
           )
         ],
       ),

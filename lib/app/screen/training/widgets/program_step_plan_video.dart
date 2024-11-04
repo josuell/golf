@@ -1,36 +1,47 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/models/training/program/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
+import 'package:inside_golf_mobile/app/screen/plan/add_plan_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/training_sheet.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class StepPlanVideo extends StatelessWidget {
-  final StepPlanModel stepPlan;
+class ProgramStepPlanVideo extends StatefulWidget {
+  final ProgramStepPlanModel stepPlan;
   final bool? isEnabled;
   final void Function()? onCompleted;
-  const StepPlanVideo({
+  final void Function(bool isFavorite)? onFavorite;
+  const ProgramStepPlanVideo({
     super.key,
     required this.stepPlan,
     this.isEnabled = false,
     this.onCompleted,
+    this.onFavorite,
   });
 
+  @override
+  State<ProgramStepPlanVideo> createState() => _ProgramStepPlanVideoState();
+}
+
+class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Consumer2<HelperProvider, ProgramProvider>(
-        builder: (context, provider, child, programProvider) {
+    return Consumer2<HelperProvider, ProgramProvider>(builder: (context, provider, child, programProvider) {
       return SizedBox(
         height: 104,
         child: Row(
@@ -40,15 +51,15 @@ class StepPlanVideo extends StatelessWidget {
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: VideoDetailsPreview(
-                  defaultImageUrl: stepPlan.video.thumbnail!,
-                  isLocked: !isEnabled!,
+                  defaultImageUrl: widget.stepPlan.video.thumbnail!,
+                  isLocked: !widget.isEnabled!,
                   lockIconSize: 25,
                   onThumbnailClicked: () {
                     VideoUtils.displayVideo(
                       context: context,
-                      videoId: stepPlan.video.videoUrl!,
-                      defaultImageUrl: stepPlan.video.thumbnail!,
-                      videoModel: stepPlan.video,
+                      videoUrl: widget.stepPlan.video.videoUrl!,
+                      defaultImageUrl: widget.stepPlan.video.thumbnail!,
+                      videoModel: widget.stepPlan.video,
                     );
                   },
                 ),
@@ -61,9 +72,8 @@ class StepPlanVideo extends StatelessWidget {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      stepPlan.name,
-                      style: textTheme.displayMedium!
-                          .copyWith(fontWeight: FontWeight.bold),
+                      widget.stepPlan.name,
+                      style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                       overflow: TextOverflow.clip,
                     ),
                     const SizedBox(
@@ -80,10 +90,8 @@ class StepPlanVideo extends StatelessWidget {
                                 child: Transform.scale(
                                   scale: 0.9,
                                   child: Checkbox(
-                                      side: const BorderSide(
-                                          color: ColorsPallete.grey60,
-                                          width: 1),
-                                      value: stepPlan.video.isViewed,
+                                      side: const BorderSide(color: ColorsPallete.gray60, width: 1),
+                                      value: widget.stepPlan.video.isViewed,
                                       activeColor: ColorsPallete.green60,
                                       onChanged: (value) async {
                                         //here
@@ -104,10 +112,9 @@ class StepPlanVideo extends StatelessWidget {
                         //   width: 30,
                         // ),
                         InkWell(
-                          onTap: onCompleted,
+                          onTap: widget.onCompleted,
                           child: Container(
-                            margin: const EdgeInsets.symmetric(
-                                horizontal: 30, vertical: 0),
+                            margin: const EdgeInsets.symmetric(horizontal: 30, vertical: 0),
                             child: Row(
                               children: [
                                 SizedBox(
@@ -116,10 +123,8 @@ class StepPlanVideo extends StatelessWidget {
                                   child: Transform.scale(
                                     scale: 0.9,
                                     child: Checkbox(
-                                        side: const BorderSide(
-                                            color: ColorsPallete.grey60,
-                                            width: 1),
-                                        value: stepPlan.video.isCompleted,
+                                        side: const BorderSide(color: ColorsPallete.gray60, width: 1),
+                                        value: widget.stepPlan.video.isCompleted,
                                         activeColor: ColorsPallete.green60,
                                         onChanged: (value) async {}),
                                   ),
@@ -154,12 +159,12 @@ class StepPlanVideo extends StatelessWidget {
                               width: 8,
                             ),
                             DurationText(
-                              duration: stepPlan.video.duration!,
+                              duration: widget.stepPlan.video.duration!,
                             )
                           ],
                         ),
                         Visibility(
-                          visible: stepPlan.form!.isNotEmpty,
+                          visible: widget.stepPlan.form!.isNotEmpty,
                           child: InkWell(
                             onTap: () {
                               showDialog(
@@ -171,10 +176,8 @@ class StepPlanVideo extends StatelessWidget {
                                       borderRadius: BorderRadius.circular(15),
                                     ),
                                     contentPadding: EdgeInsets.zero,
-                                    insetPadding: const EdgeInsets.symmetric(
-                                        vertical: 10, horizontal: 0),
-                                    content:
-                                        TrainingSheet(stepPlanId: stepPlan.id),
+                                    insetPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
+                                    content: TrainingSheet(stepPlanId: widget.stepPlan.id),
                                   );
                                 },
                               );
@@ -213,7 +216,18 @@ class StepPlanVideo extends StatelessWidget {
                             foregroundColor: ColorsPallete.blue80,
                             iconSpacer: 5,
                             text: word.addToMyPlan,
-                            onPressed: () {},
+                            onPressed: () {
+                              pushWithoutNavBar(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (_) => AddPlanScreen(
+                                    start: DateTimeUtils.weekCorners().$1,
+                                    end: DateTimeUtils.weekCorners().$2,
+                                    selectVideo: widget.stepPlan.video,
+                                  ),
+                                ),
+                              );
+                            },
                             isRounded: false,
                             isWidthExpanded: false,
                             isUpperCase: false,
@@ -236,7 +250,29 @@ class StepPlanVideo extends StatelessWidget {
                             foregroundColor: ColorsPallete.blue80,
                             iconSpacer: 5,
                             text: word.favorite,
-                            onPressed: () {},
+                            onPressed: () {
+                              var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+                              if (widget.stepPlan.video.isFavorite!) {
+                                profilProvider.removeFavorite(
+                                  data: [
+                                    {TrainingType.program: widget.stepPlan.video.uuid}
+                                  ],
+                                ).then((value) {
+                                  if (widget.onFavorite != null) {
+                                    widget.onFavorite!(false);
+                                  }
+                                });
+                              } else {
+                                profilProvider.addToFavorite(
+                                  uuidList: [widget.stepPlan.video.uuid],
+                                  trainingType: TrainingType.program,
+                                ).then((value) {
+                                  if (widget.onFavorite != null) {
+                                    widget.onFavorite!(true);
+                                  }
+                                });
+                              }
+                            },
                             isRounded: false,
                             isWidthExpanded: false,
                             isUpperCase: false,
@@ -248,10 +284,15 @@ class StepPlanVideo extends StatelessWidget {
                             textStyle: textTheme.displaySmall!.copyWith(
                               fontSize: 12.8,
                             ),
-                            icon: SvgPicture.asset(
-                              AppIconAssets.starIcon2,
-                              fit: BoxFit.none,
-                            ),
+                            icon: widget.stepPlan.video.isFavorite!
+                                ? SvgPicture.asset(
+                                    AppIconAssets.starIcon3,
+                                    fit: BoxFit.none,
+                                  )
+                                : SvgPicture.asset(
+                                    AppIconAssets.starIcon2,
+                                    fit: BoxFit.none,
+                                  ),
                           )
                         ],
                       ),

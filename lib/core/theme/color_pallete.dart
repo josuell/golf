@@ -29,17 +29,17 @@ class ColorsPallete {
   static const Color uploadDialogBackground = Color.fromARGB(191, 11, 29, 55);
 
   // Grey
-  static const Color grey = Color(0xffE6EDF8);
-  static const Color grey10 = Color(0xffD9E2F0);
-  static const Color grey20 = Color(0xffC9D6EA);
-  static const Color grey30 = Color(0xffB2C5E1);
-  static const Color grey40 = Color(0xffA6B7D2);
-  static const Color grey50 = Color(0xffA6B6CE);
-  static const Color grey60 = Color(0xff94A3BA);
-  static const Color grey70 = Color(0xff808DA1);
-  static const Color grey80 = Color(0xff606876);
-  static const Color grey90 = Color(0xff363B43);
-  static const Color grey100 = Color(0xff111215);
+  static const Color gray = Color(0xffE6EDF8);
+  static const Color gray10 = Color(0xffD9E2F0);
+  static const Color gray20 = Color(0xffC9D6EA);
+  static const Color gray30 = Color(0xffB2C5E1);
+  static const Color gray40 = Color(0xffA6B7D2);
+  static const Color gray50 = Color(0xffA6B6CE);
+  static const Color gray60 = Color(0xff94A3BA);
+  static const Color gray70 = Color(0xff808DA1);
+  static const Color gray80 = Color(0xff606876);
+  static const Color gray90 = Color(0xff363B43);
+  static const Color gray100 = Color(0xff111215);
 
   // Red
   static const Color red40 = Color(0xffEA3F5E);

@@ -37,8 +37,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
 
   fetchSubThemes({bool refetch = false}) async {
     if (widget.speedTraining.subThemes == null || refetch) {
-      await Provider.of<SpeedTrainingProvider>(context, listen: false)
-          .getSubThemes(
+      await Provider.of<SpeedTrainingProvider>(context, listen: false).getSubThemes(
         speedTraining: widget.speedTraining,
       );
     }
@@ -95,31 +94,22 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                             const height = 214;
                             const double spacing = 16;
                             final aspecRatio = ((width - spacing) / 2) / height;
-                            if (!provider.isLoading &&
-                                (widget.speedTraining.subThemes == null ||
-                                    widget.speedTraining.subThemes!.isEmpty)) {
+                            if (!provider.isLoading && (widget.speedTraining.subThemes == null || widget.speedTraining.subThemes!.isEmpty)) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(
-                                itemCount:
-                                    widget.speedTraining.subThemes?.length ?? 0,
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                        crossAxisCount: 2,
-                                        crossAxisSpacing: spacing,
-                                        mainAxisSpacing: spacing,
-                                        childAspectRatio: aspecRatio),
+                                itemCount: widget.speedTraining.subThemes?.length ?? 0,
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2, crossAxisSpacing: spacing, mainAxisSpacing: spacing, childAspectRatio: aspecRatio),
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
-                                  var subTheme =
-                                      widget.speedTraining.subThemes![index];
+                                  var subTheme = widget.speedTraining.subThemes![index];
                                   return GestureDetector(
                                     onTap: () {
                                       pushScreenWithNavBar(
                                           context,
                                           IssueScreen(
-                                            subThemeModel: widget.speedTraining
-                                                .subThemes![index],
+                                            subThemeModel: widget.speedTraining.subThemes![index],
                                           ));
                                     },
                                     child: SizedBox(
@@ -128,8 +118,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                                         fit: StackFit.expand,
                                         children: [
                                           ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
+                                            borderRadius: BorderRadius.circular(8),
                                             child: CustomCachedImage(
                                               imageUrl: subTheme.imageUrl,
                                               onErrorWidget: Image.asset(
@@ -142,8 +131,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                                             child: Center(
                                               child: Text(
                                                 subTheme.title,
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
+                                                style: textTheme.titleSmall!.copyWith(
                                                   fontWeight: FontWeight.bold,
                                                   color: Colors.white,
                                                 ),

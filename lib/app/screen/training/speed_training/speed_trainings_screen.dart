@@ -32,8 +32,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
 
   Future<void> fetchSpeedTrainings({bool refetch = false}) async {
     if (refetch) {
-      await Provider.of<SpeedTrainingProvider>(context, listen: false)
-          .getSpeedTrainings();
+      await Provider.of<SpeedTrainingProvider>(context, listen: false).getSpeedTrainings();
     }
   }
 
@@ -88,29 +87,22 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                             const height = 214;
                             const double spacing = 16;
                             final aspecRatio = ((width - spacing) / 2) / height;
-                            if (!provider.isLoading &&
-                                provider.speedTrainings.isEmpty) {
+                            if (!provider.isLoading && provider.speedTrainings.isEmpty) {
                               return const NoDataBloc();
                             }
                             return GridView.builder(
                                 itemCount: provider.speedTrainings.length,
-                                gridDelegate:
-                                    SliverGridDelegateWithFixedCrossAxisCount(
-                                        crossAxisCount: 2,
-                                        crossAxisSpacing: spacing,
-                                        mainAxisSpacing: spacing,
-                                        childAspectRatio: aspecRatio),
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2, crossAxisSpacing: spacing, mainAxisSpacing: spacing, childAspectRatio: aspecRatio),
                                 shrinkWrap: true,
                                 itemBuilder: (context, index) {
-                                  var speedTraining =
-                                      provider.speedTrainings[index];
+                                  var speedTraining = provider.speedTrainings[index];
                                   return GestureDetector(
                                     onTap: () {
                                       pushScreenWithNavBar(
                                         context,
                                         SubThemeScreen(
-                                          speedTraining:
-                                              provider.speedTrainings[index],
+                                          speedTraining: provider.speedTrainings[index],
                                         ),
                                       );
                                     },
@@ -120,8 +112,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                                         fit: StackFit.expand,
                                         children: [
                                           ClipRRect(
-                                            borderRadius:
-                                                BorderRadius.circular(8),
+                                            borderRadius: BorderRadius.circular(8),
                                             child: CustomCachedImage(
                                               imageUrl: speedTraining.imageUrl,
                                               onErrorWidget: Image.asset(
@@ -134,8 +125,7 @@ class _SpeedTrainingsScreenState extends State<SpeedTrainingsScreen> {
                                             child: Center(
                                               child: Text(
                                                 speedTraining.title,
-                                                style: textTheme.titleSmall!
-                                                    .copyWith(
+                                                style: textTheme.titleSmall!.copyWith(
                                                   fontWeight: FontWeight.bold,
                                                   color: Colors.white,
                                                 ),

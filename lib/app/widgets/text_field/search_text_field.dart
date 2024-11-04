@@ -29,8 +29,7 @@ class _SearchTextFieldState extends State<SearchTextField> {
       decoration: BoxDecoration(
           borderRadius: BorderRadius.circular(16),
           border: Border.all(
-            color:
-                isFocused == true ? ColorsPallete.blue80 : ColorsPallete.grey10,
+            color: isFocused == true ? ColorsPallete.blue80 : ColorsPallete.gray10,
             width: 1,
           )),
       padding: const EdgeInsets.symmetric(

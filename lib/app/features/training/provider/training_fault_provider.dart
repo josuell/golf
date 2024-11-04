@@ -74,8 +74,7 @@ class TrainingFaultProvider with ChangeNotifier {
             )
             .toList();
         if (searchResult.isNotEmpty) {
-          final newSection = SectionTrainingFaultModel(
-              title: section.title, faults: searchResult);
+          final newSection = SectionTrainingFaultModel(title: section.title, faults: searchResult);
           trainingFromSearch.add(newSection);
         }
       }
@@ -85,12 +84,10 @@ class TrainingFaultProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getTrainingFaultDetails(
-      {required TrainingFaultModel faultId}) async {
+  Future<void> getTrainingFaultDetails({required TrainingFaultModel faultId}) async {
     try {
       changeLoading(true);
-      trainingFaultDetails =
-          await _service.getTrainingFaultDetails(faultUuid: faultId.uuid!);
+      trainingFaultDetails = await _service.getTrainingFaultDetails(faultUuid: faultId.uuid!);
     } catch (error) {
       setErrorValue(hasError: true);
       throw Exception(error);

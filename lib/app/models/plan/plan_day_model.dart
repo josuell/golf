@@ -12,9 +12,7 @@ class PlanDayModel {
   factory PlanDayModel.fromJson(Map<String, dynamic> json) {
     return PlanDayModel(
       trainingDate: json["trainingDate"],
-      details: (json["details"] as List)
-          .map((detail) => PlanDetailsModel.fromJson(detail))
-          .toList(),
+      details: (json["details"] as List).map((detail) => PlanDetailsModel.fromJson(detail)).toList(),
     );
   }
 }

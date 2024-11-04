@@ -32,16 +32,13 @@ class CustomTextButton extends StatelessWidget {
         onPressed: onPressed,
         style: TextButton.styleFrom(
           backgroundColor: backgroundColor,
-          shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(25),
-              side: BorderSide(color: tertiaryBorderColor!,width: 2)),
+          shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(25), side: BorderSide(color: tertiaryBorderColor!, width: 2)),
         ),
         child: Center(
           child: Text(
             isUpperCase! ? text.toUpperCase() : text,
             textAlign: TextAlign.center,
-            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!)
-                .copyWith(
+            style: (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
               fontWeight: FontWeight.bold,
               color: foregroundColor,
             ),

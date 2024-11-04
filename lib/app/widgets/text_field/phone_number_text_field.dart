@@ -85,9 +85,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 height: 48,
                 decoration: BoxDecoration(
                   border: Border.all(
-                    color: phoneNumberValidate
-                        ? ColorsPallete.grey
-                        : ColorsPallete.red40,
+                    color: phoneNumberValidate ? ColorsPallete.gray : ColorsPallete.red40,
                     width: 0.8,
                   ),
                   borderRadius: BorderRadius.circular(16),

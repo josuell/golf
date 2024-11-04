@@ -3,7 +3,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
+import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/add_training_form.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_added_card.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_tab_nav.dart';
@@ -22,29 +24,43 @@ class AddPlanScreen extends StatefulWidget {
   final String navigationType;
   final DateTime start;
   final DateTime end;
+  final VideoModel? selectVideo;
 
   const AddPlanScreen({
     super.key,
     this.navigationType = '',
     required this.start,
     required this.end,
+    required this.selectVideo,
   });
 
   @override
   State<AddPlanScreen> createState() => _AddPlanScreenState();
 }
 
-class _AddPlanScreenState extends State<AddPlanScreen>
-    with SingleTickerProviderStateMixin {
+class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProviderStateMixin {
   TabController? tabController;
   late List<PlanCreatedModel> planList;
-  bool showForm = false;
+  bool showForm = true;
   bool isGetInfoLoading = true;
+  UnderSubThemeModel? _underSubThemeModel;
 
   @override
   void initState() {
     super.initState();
     tabController = TabController(length: 3, vsync: this);
+    if (widget.selectVideo != null) {
+      _underSubThemeModel = UnderSubThemeModel(
+        id: 0,
+        uuid: "",
+        title: widget.selectVideo!.title!,
+        videoUuid: widget.selectVideo!.uuid,
+        videoTitle: widget.selectVideo!.title!,
+        videoUrl: widget.selectVideo!.videoUrl!,
+        videoThumbnail: widget.selectVideo!.thumbnail!,
+        videoDuration: widget.selectVideo!.duration!,
+      );
+    }
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       Future.wait([
         getMenuImportList(),
@@ -102,9 +118,6 @@ class _AddPlanScreenState extends State<AddPlanScreen>
           },
         );
         return Scaffold(
-          appBar: AppBar(
-            toolbarHeight: 0,
-          ),
           body: isGetInfoLoading
               ? const Center(
                   child: Loader(),
@@ -117,44 +130,41 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                         Positioned.fill(
                           child: Column(
                             children: [
-                              CustomAppBar(
-                                title: word.addTrainingPlural,
-                                onPressed: () {
-                                  planProvider.clearPreCreatedPlanData();
-                                },
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 16),
+                                child: CustomAppBar(
+                                  title: word.addTrainingPlural,
+                                  onPressed: () {
+                                    planProvider.clearPreCreatedPlanData();
+                                  },
+                                ),
                               ),
                               Expanded(
                                 child: SingleChildScrollView(
                                   child: Column(
                                     children: [
                                       Visibility(
-                                        visible: planProvider
-                                            .preCreatedPlanData.isNotEmpty,
+                                        visible: planProvider.preCreatedPlanData.isNotEmpty,
                                         child: ListView.builder(
-                                          physics:
-                                              const NeverScrollableScrollPhysics(),
+                                          physics: const NeverScrollableScrollPhysics(),
                                           shrinkWrap: true,
-                                          itemCount: planProvider
-                                              .preCreatedPlanData.length,
+                                          itemCount: planProvider.preCreatedPlanData.length,
                                           itemBuilder: (context, index) {
                                             return Container(
                                               margin: const EdgeInsets.only(
                                                 bottom: 24,
                                               ),
                                               child: PlanAddedCard(
-                                                planCreatedModel: planProvider
-                                                    .preCreatedPlanData[index],
+                                                video: _underSubThemeModel,
+                                                planCreatedModel: planProvider.preCreatedPlanData[index],
                                                 onEdit: () {
                                                   planProvider.setEditingPlan(
                                                     index,
-                                                    planProvider
-                                                            .preCreatedPlanData[
-                                                        index],
+                                                    planProvider.preCreatedPlanData[index],
                                                   );
                                                 },
                                                 onDelete: () {
-                                                  planProvider
-                                                      .deletePresavedPlan(
+                                                  planProvider.deletePresavedPlan(
                                                     index,
                                                   );
                                                 },
@@ -170,34 +180,19 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                             horizontal: 16,
                                           ),
                                           child: Column(
-                                            crossAxisAlignment:
-                                                CrossAxisAlignment.start,
+                                            crossAxisAlignment: CrossAxisAlignment.start,
                                             children: [
-                                              const SizedBox(height: 24),
                                               PlanTabNav(
                                                 onInitialized: (controller) {
-                                                  if (planProvider
-                                                          .selectedPlan !=
-                                                      null) {
-                                                    controller.animateTo(
-                                                        (planProvider
-                                                                .selectedPlan!
-                                                                .navigation
-                                                                .trainingIndex) -
-                                                            1);
+                                                  if (planProvider.selectedPlan != null) {
+                                                    controller.animateTo((planProvider.selectedPlan!.navigation.trainingIndex) - 1);
                                                   }
                                                 },
                                                 tabBarViewContent: [
-                                                  planProvider
-                                                          .trainingDataPlan
-                                                          .practice!
-                                                          .first
-                                                          .theme!
-                                                          .isNotEmpty
+                                                  planProvider.trainingDataPlan.practice!.first.theme!.isNotEmpty
                                                       ? AddTrainingForm(
-                                                          navigationType:
-                                                              TrainingType
-                                                                  .practice,
+                                                          video: _underSubThemeModel,
+                                                          navigationType: PlanTrainingType.practice,
                                                           onCallback: () {
                                                             setState(() {
                                                               showForm = false;
@@ -205,19 +200,12 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           },
                                                         )
                                                       : Center(
-                                                          child:
-                                                              Text(word.noData),
+                                                          child: Text(word.noData),
                                                         ),
-                                                  planProvider
-                                                          .trainingDataPlan
-                                                          .parcours!
-                                                          .first
-                                                          .theme!
-                                                          .isNotEmpty
+                                                  planProvider.trainingDataPlan.parcours!.first.theme!.isNotEmpty
                                                       ? AddTrainingForm(
-                                                          navigationType:
-                                                              TrainingType
-                                                                  .parcours,
+                                                          video: _underSubThemeModel,
+                                                          navigationType: PlanTrainingType.parcours,
                                                           onCallback: () {
                                                             setState(() {
                                                               showForm = false;
@@ -225,19 +213,12 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           },
                                                         )
                                                       : Center(
-                                                          child:
-                                                              Text(word.noData),
+                                                          child: Text(word.noData),
                                                         ),
-                                                  planProvider
-                                                          .trainingDataPlan
-                                                          .physics!
-                                                          .first
-                                                          .theme!
-                                                          .isNotEmpty
+                                                  planProvider.trainingDataPlan.physics!.first.theme!.isNotEmpty
                                                       ? AddTrainingForm(
-                                                          navigationType:
-                                                              TrainingType
-                                                                  .physics,
+                                                          video: _underSubThemeModel,
+                                                          navigationType: PlanTrainingType.physics,
                                                           onCallback: () {
                                                             setState(() {
                                                               showForm = false;
@@ -245,19 +226,12 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           },
                                                         )
                                                       : Center(
-                                                          child:
-                                                              Text(word.noData),
+                                                          child: Text(word.noData),
                                                         ),
-                                                  planProvider
-                                                          .trainingDataPlan
-                                                          .other!
-                                                          .first
-                                                          .theme!
-                                                          .isNotEmpty
+                                                  planProvider.trainingDataPlan.other!.first.theme!.isNotEmpty
                                                       ? AddTrainingForm(
-                                                          navigationType:
-                                                              TrainingType
-                                                                  .other,
+                                                          video: _underSubThemeModel,
+                                                          navigationType: PlanTrainingType.other,
                                                           onCallback: () {
                                                             setState(() {
                                                               showForm = false;
@@ -265,17 +239,13 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                                           },
                                                         )
                                                       : Center(
-                                                          child:
-                                                              Text(word.noData),
+                                                          child: Text(word.noData),
                                                         ),
                                                 ],
                                               ),
                                             ],
                                           ),
                                         ),
-                                      ),
-                                      const SizedBox(
-                                        height: 24,
                                       ),
                                       Visibility(
                                         visible: !showForm,
@@ -285,8 +255,7 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                           ),
                                           child: IconTextButton(
                                             text: word.addTraining,
-                                            backgroundColor:
-                                                ColorsPallete.blue60,
+                                            backgroundColor: ColorsPallete.blue60,
                                             isExpanded: false,
                                             onPressed: () {
                                               setState(() {
@@ -304,6 +273,9 @@ class _AddPlanScreenState extends State<AddPlanScreen>
                                           ),
                                         ),
                                       ),
+                                      const SizedBox(
+                                        height: 100,
+                                      )
                                     ],
                                   ),
                                 ),

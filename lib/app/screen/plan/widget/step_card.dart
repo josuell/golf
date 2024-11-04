@@ -46,7 +46,9 @@ class _StepCardState extends State<StepCard> {
                   return Row(
                     children: [
                       Text(items[index]),
-                      const SizedBox(width: 9,),
+                      const SizedBox(
+                        width: 9,
+                      ),
                       SvgPicture.asset(AppIconAssets.checkIcon)
                     ],
                   );

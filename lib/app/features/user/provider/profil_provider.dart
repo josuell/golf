@@ -1,11 +1,18 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/profil/profil_service.dart';
+import 'package:inside_golf_mobile/app/models/profil/favorite_model.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 
 class ProfilProvider with ChangeNotifier {
   bool isLoading = false;
   String errorMessage = "";
   String connectedEmail = "";
+  bool hasError = false;
+
+  bool loadingTraining = false;
+  bool loadingAnalyse = false;
 
   ProfilModel profil = ProfilModel(
       email: "",
@@ -21,12 +28,21 @@ class ProfilProvider with ChangeNotifier {
       userParameters: {"hcp": 0});
   final ProfilService _service = ProfilService();
 
+  List<ProgressionNoteModel> progressionNoteList = [];
+  void setError(bool hasError) {
+    this.hasError = hasError;
+    notifyListeners();
+  }
+
+  List<FavoriteModel> trainingFavoriteList = [];
+  List<FavoriteModel> videoAnalyzerFavoriteList = [];
+
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
     notifyListeners();
   }
 
-  Future<void> sendTimezone(String timezone) async{
+  Future<void> sendTimezone(String timezone) async {
     try {
       await _service.sendTimezone(timezone);
     } catch (e) {
@@ -69,6 +85,76 @@ class ProfilProvider with ChangeNotifier {
       profil.imageUrl = imageUrl;
       notifyListeners();
     } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> getFavorites({required bool isTraining}) async {
+    try {
+      loadingTraining = isTraining;
+      loadingAnalyse = !isTraining;
+      trainingFavoriteList.clear();
+      videoAnalyzerFavoriteList.clear();
+      onLoading(true);
+      var favorites = await _service.getFavorite(isTraining: isTraining);
+      if (isTraining) {
+        trainingFavoriteList = favorites;
+        loadingTraining = false;
+      } else {
+        videoAnalyzerFavoriteList = favorites;
+        loadingAnalyse = false;
+      }
+      notifyListeners();
+    } catch (error) {
+      hasError = true;
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> addToFavorite({
+    required List<String> uuidList,
+    required TrainingType trainingType,
+    bool fetchError = true,
+  }) async {
+    try {
+      onLoading(true);
+      Map<String, dynamic> data = {"uuid": uuidList, "type": trainingType.trainingTypeKey};
+      await _service.addToFavorite(data);
+      notifyListeners();
+    } catch (error) {
+      if (fetchError) {
+        hasError = true;
+      }
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> removeFavorite({
+    required List<Map<TrainingType, String>> data,
+    bool fetchError = true,
+  }) async {
+    try {
+      onLoading(true);
+      List<Map<String, dynamic>> body = [];
+      body = data
+          .map((element) => {
+                "uuid": element.values.first,
+                "type": element.keys.first.trainingTypeKey,
+              })
+          .toList();
+
+      await _service.removeFavorite(body);
+      notifyListeners();
+    } catch (error) {
+      if (fetchError) {
+        hasError = true;
+      }
       throw Exception(error);
     } finally {
       onLoading(false);

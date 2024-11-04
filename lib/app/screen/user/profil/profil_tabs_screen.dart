@@ -10,16 +10,15 @@ import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
-class ProfilScreen extends StatefulWidget {
+class ProfilTabsScreen extends StatefulWidget {
   final int? tabIndex;
-  const ProfilScreen({super.key, this.tabIndex});
+  const ProfilTabsScreen({super.key, this.tabIndex});
 
   @override
-  State<ProfilScreen> createState() => _ProfilScreenState();
+  State<ProfilTabsScreen> createState() => _ProfilTabsScreenState();
 }
 
-class _ProfilScreenState extends State<ProfilScreen>
-    with SingleTickerProviderStateMixin {
+class _ProfilTabsScreenState extends State<ProfilTabsScreen> with SingleTickerProviderStateMixin {
   bool tabIsStack = false;
   late TabController _controller;
 
@@ -57,11 +56,11 @@ class _ProfilScreenState extends State<ProfilScreen>
           items: [
             TabItem(
               text: word.profil,
-              widget: const ProfilTab(),
+              widget: const ProfilScreen(),
             ),
             TabItem(
               text: word.progression,
-              widget: const ProgressionTab(),
+              widget: const ProgressionScreen(),
             ),
             TabItem(
               text: word.subscription,

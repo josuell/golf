@@ -18,9 +18,7 @@ class CustomBackButton extends StatelessWidget {
         onPressed();
       },
       child: SvgPicture.asset(
-        isWhite == true
-            ? AppIconAssets.backButtonWhite
-            : AppIconAssets.backButton,
+        isWhite == true ? AppIconAssets.backButtonWhite : AppIconAssets.backButton,
         height: 38,
         width: 38,
         fit: BoxFit.cover,

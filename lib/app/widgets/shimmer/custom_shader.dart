@@ -14,8 +14,7 @@ class CustomShader extends StatefulWidget {
   State<CustomShader> createState() => _CustomShaderState();
 }
 
-class _CustomShaderState extends State<CustomShader>
-    with SingleTickerProviderStateMixin {
+class _CustomShaderState extends State<CustomShader> with SingleTickerProviderStateMixin {
   late AnimationController _animationController;
   late Animation<Color?> _animation1;
   late Animation<Color?> _animation2;
@@ -23,15 +22,10 @@ class _CustomShaderState extends State<CustomShader>
   @override
   void initState() {
     super.initState();
-    _animationController = AnimationController(
-        vsync: this, duration: const Duration(milliseconds: 500));
+    _animationController = AnimationController(vsync: this, duration: const Duration(milliseconds: 500));
 
-    _animation1 =
-        ColorTween(begin: ColorsPallete.blue50, end: ColorsPallete.blue)
-            .animate(_animationController);
-    _animation2 =
-        ColorTween(begin: ColorsPallete.blue50, end: ColorsPallete.blue)
-            .animate(_animationController);
+    _animation1 = ColorTween(begin: ColorsPallete.blue50, end: ColorsPallete.blue).animate(_animationController);
+    _animation2 = ColorTween(begin: ColorsPallete.blue50, end: ColorsPallete.blue).animate(_animationController);
 
     _animationController.repeat();
   }

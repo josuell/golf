@@ -20,10 +20,8 @@ class PlanService {
 
   Future<List<TrainingTimePlanModel>> getTimePlanDuration() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(PlanEndpoint.planDuration))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await _api.dio().then((value) => value.get(PlanEndpoint.planDuration)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       Map<String, dynamic> data = Map<String, dynamic>.from(response.data);
       List<TrainingTimePlanModel> durations = data.entries
           .map(
@@ -43,10 +41,8 @@ class PlanService {
 
   Future<TrainingDataTypeModel> getSectorThemePlan() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(PlanEndpoint.sectornThemePlan))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await _api.dio().then((value) => value.get(PlanEndpoint.sectornThemePlan)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return TrainingDataTypeModel.fromJson(response.data);
     } catch (e) {
       throw Exception();
@@ -55,14 +51,10 @@ class PlanService {
 
   Future<List<MenuImportListModel>> getMenuImportList() async {
     try {
-      Response response = await _api
-          .dio()
-          .then((value) => value.get(PlanEndpoint.listImportVideo))
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response =
+          await _api.dio().then((value) => value.get(PlanEndpoint.listImportVideo)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       if (response.statusCode == 200) {
-        var jsonData = (response.data["hydra:member"] as List<dynamic>)
-            .map((value) => MenuImportListModel.fromJson(value))
-            .toList();
+        var jsonData = (response.data["hydra:member"] as List<dynamic>).map((value) => MenuImportListModel.fromJson(value)).toList();
         return jsonData;
       } else {
         return [];
@@ -87,10 +79,7 @@ class PlanService {
               },
             ),
           );
-      final groupedData = (response.data as List)
-          .map((json) => PlanDayModel.fromJson(json))
-          .toList()
-          .groupBy((plan) => plan.trainingDate);
+      final groupedData = (response.data as List).map((json) => PlanDayModel.fromJson(json)).toList().groupBy((plan) => plan.trainingDate);
 
       final result = groupedData.keys.map((key) {
         final date = DateTime.parse(key!);
@@ -107,8 +96,7 @@ class PlanService {
     }
   }
 
-  Future<List<PlanDetailsModel>> getTrainingOfTheDay(
-      {required DateTime date}) async {
+  Future<List<PlanDetailsModel>> getTrainingOfTheDay({required DateTime date}) async {
     try {
       final String dateFormatted = DateFormat("yyyy-MM-dd").format(date);
       Response response = await _api.dio().then(
@@ -117,16 +105,13 @@ class PlanService {
               queryParameters: {"date": dateFormatted},
             ),
           );
-      return (response.data as List)
-          .map((json) => PlanDetailsModel.fromJson(json))
-          .toList();
+      return (response.data as List).map((json) => PlanDetailsModel.fromJson(json)).toList();
     } catch (e) {
       throw Exception();
     }
   }
 
-  Future<void> deleteTrainingPlans(
-      {required List<Map<String, dynamic>> plans}) async {
+  Future<void> deleteTrainingPlans({required List<Map<String, dynamic>> plans}) async {
     try {
       await _api.dio().then(
             (value) => value.delete(
@@ -139,51 +124,42 @@ class PlanService {
     }
   }
 
-  Future<List<VideoCategoryModel>> getListVideoCategory(
-      String videoTypeUuid) async {
+  Future<List<VideoCategoryModel>> getListVideoCategory(String videoTypeUuid) async {
     try {
       Response response = await _api
           .dio()
-          .then((value) => value.get(
-              PlanEndpoint.listVideoCategory(videoTypeUuid: videoTypeUuid)))
+          .then((value) => value.get(PlanEndpoint.listVideoCategory(videoTypeUuid: videoTypeUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       List<dynamic> data = response.data;
-      List<VideoCategoryModel> videoCategories =
-          data.map((value) => VideoCategoryModel.fromJson(value)).toList();
+      List<VideoCategoryModel> videoCategories = data.map((value) => VideoCategoryModel.fromJson(value)).toList();
       return videoCategories;
     } catch (e) {
       throw Exception(e);
     }
   }
 
-  Future<List<VideoCategoryModel>> getListSubThemeVideoCategory(
-      String uuid, String category) async {
+  Future<List<VideoCategoryModel>> getListSubThemeVideoCategory(String uuid, String category) async {
     try {
       Response response = await _api
           .dio()
-          .then((value) => value.get(PlanEndpoint.listSubThemeVideoCategory(
-              category: category, uuid: uuid)))
+          .then((value) => value.get(PlanEndpoint.listSubThemeVideoCategory(category: category, uuid: uuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       List<dynamic> data = response.data;
-      List<VideoCategoryModel> videoCategories =
-          data.map((value) => VideoCategoryModel.fromJson(value)).toList();
+      List<VideoCategoryModel> videoCategories = data.map((value) => VideoCategoryModel.fromJson(value)).toList();
       return videoCategories;
     } catch (e) {
       throw Exception(e);
     }
   }
 
-  Future<List<StepPlanModel>> getStepPlanList(
-      String uuid, String category) async {
+  Future<List<StepPlanModel>> getStepPlanList(String uuid, String category) async {
     try {
       Response response = await _api
           .dio()
-          .then((value) => value
-              .get(PlanEndpoint.listStepPlan(uuid: uuid, category: category)))
+          .then((value) => value.get(PlanEndpoint.listStepPlan(uuid: uuid, category: category)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       var data = response.data as List;
-      List<StepPlanModel> stepPlanList =
-          data.map((value) => StepPlanModel.fromJson(value)).toList();
+      List<StepPlanModel> stepPlanList = data.map((value) => StepPlanModel.fromJson(value)).toList();
       return stepPlanList;
     } catch (e) {
       throw Exception(e);
@@ -202,8 +178,7 @@ class PlanService {
     }
   }
 
-  Future<void> updateSuccessFull(
-      {required String uuid, required bool isSuccessFul}) async {
+  Future<void> updateSuccessFull({required String uuid, required bool isSuccessFul}) async {
     await _api
         .dio()
         .then((value) => value.post(
@@ -218,8 +193,7 @@ class PlanService {
         );
   }
 
-  Future<void> updateProgress(
-      {required String uuid, required int countDown}) async {
+  Future<void> updateProgress({required String uuid, required int countDown}) async {
     await _api
         .dio()
         .then(

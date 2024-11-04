@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/plan_created_model.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/add_training_form.dart';
 import 'package:inside_golf_mobile/app/screen/plan/widget/plan_tab_nav.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
@@ -16,6 +17,7 @@ class PlanAddedCard extends StatefulWidget {
   final bool? isEditable;
   final void Function()? onEdit;
   final void Function()? onDelete;
+  final UnderSubThemeModel? video;
 
   const PlanAddedCard({
     super.key,
@@ -23,6 +25,7 @@ class PlanAddedCard extends StatefulWidget {
     this.isEditable = true,
     this.onEdit,
     this.onDelete,
+    required this.video,
   });
 
   @override
@@ -44,13 +47,13 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
 
     String getNavigationString() {
       switch (widget.planCreatedModel.navigation) {
-        case TrainingType.practice:
+        case PlanTrainingType.practice:
           return AppLocalizations.of(context)!.practice;
-        case TrainingType.parcours:
+        case PlanTrainingType.parcours:
           return AppLocalizations.of(context)!.course;
-        case TrainingType.physics:
+        case PlanTrainingType.physics:
           return AppLocalizations.of(context)!.physical;
-        case TrainingType.other:
+        case PlanTrainingType.other:
           return AppLocalizations.of(context)!.others;
         default:
           return AppLocalizations.of(context)!.practice;
@@ -68,16 +71,13 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                 const SizedBox(height: 24),
                 PlanTabNav(
                   onInitialized: (controller) {
-                    controller.animateTo(
-                        (widget.planCreatedModel.navigation.trainingIndex) - 1);
+                    controller.animateTo((widget.planCreatedModel.navigation.trainingIndex) - 1);
                   },
                   tabBarViewContent: [
                     AddTrainingForm(
-                      navigationType: TrainingType.practice,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.practice
-                          ? widget.planCreatedModel
-                          : null,
+                      video: widget.video,
+                      navigationType: PlanTrainingType.practice,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.practice ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -85,11 +85,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
-                      navigationType: TrainingType.parcours,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.parcours
-                          ? widget.planCreatedModel
-                          : null,
+                      video: widget.video,
+                      navigationType: PlanTrainingType.parcours,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.parcours ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -97,11 +95,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
-                      navigationType: TrainingType.physics,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.physics
-                          ? widget.planCreatedModel
-                          : null,
+                      video: widget.video,
+                      navigationType: PlanTrainingType.physics,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.physics ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -109,11 +105,9 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       },
                     ),
                     AddTrainingForm(
-                      navigationType: TrainingType.other,
-                      planCreatedModel: widget.planCreatedModel.navigation ==
-                              TrainingType.other
-                          ? widget.planCreatedModel
-                          : null,
+                      video: widget.video,
+                      navigationType: PlanTrainingType.other,
+                      planCreatedModel: widget.planCreatedModel.navigation == PlanTrainingType.other ? widget.planCreatedModel : null,
                       onCallback: () {
                         setState(() {
                           isEditing = false;
@@ -162,15 +156,13 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       height: 90,
                       width: 90,
                       child: VideoDetailsPreview(
-                        defaultImageUrl:
-                            widget.planCreatedModel.video!.videoThumbnail,
+                        defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail,
                         playIconSize: 30,
                         onThumbnailClicked: () {
                           VideoUtils.displayVideo(
                             context: context,
-                            videoId: widget.planCreatedModel.video!.videoUrl,
-                            defaultImageUrl:
-                                widget.planCreatedModel.video!.videoThumbnail,
+                            videoUrl: widget.planCreatedModel.video!.videoUrl,
+                            defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail,
                           );
                         },
                       ),
@@ -204,9 +196,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                             height: 4,
                           ),
                           Visibility(
-                            visible: widget
-                                    .planCreatedModel.sectorPlanModel!.sector !=
-                                null,
+                            visible: widget.planCreatedModel.sectorPlanModel!.sector != null,
                             child: Column(
                               children: [
                                 Text(

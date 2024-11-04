@@ -2,7 +2,6 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/tag_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/selection_tag.dart';
@@ -68,6 +67,14 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
   }
 
@@ -80,7 +87,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           if (widget.videoUrl!.isNotEmpty) ...[
-            CustomBetterPlayer(
+            BetterPlayer(
               controller: _betterPlayerController,
             ),
           ],
@@ -99,6 +106,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displayMedium!.copyWith(
               color: ColorsPallete.blue80,
             ),
@@ -130,8 +138,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 ),
                 itemBuilder: (context, index) {
                   return SelectionTag(
-                    isSelected:
-                        userProvider.technicResponse.contains(index + 1),
+                    isSelected: userProvider.technicResponse.contains(index + 1),
                     onTap: () {
                       userProvider.setTechnicResponse(index + 1);
                     },
@@ -160,12 +167,11 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    word.improvementPhysicDescription(
-                        1, widget.improvementPhysicValue.length),
+                    word.improvementPhysicDescription(1, widget.improvementPhysicValue.length),
                     style: textTheme.displaySmall!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 12,
-                      color: ColorsPallete.grey80,
+                      color: ColorsPallete.gray80,
                     ),
                   ),
                   Text(
@@ -173,7 +179,7 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     style: textTheme.displayMedium!.copyWith(
                       fontWeight: FontWeight.bold,
                       fontSize: 8,
-                      color: ColorsPallete.grey70,
+                      color: ColorsPallete.gray70,
                     ),
                   ),
                 ],
@@ -191,19 +197,14 @@ class _FifthQuestionFormState extends State<FifthQuestionForm> {
                     child: TagWithDropdown(
                       dropdownList: List.generate(
                         widget.improvementPhysicValue.length,
-                        (impValuePhysicIndex) =>
-                            (impValuePhysicIndex + 1).toString(),
+                        (impValuePhysicIndex) => (impValuePhysicIndex + 1).toString(),
                       ),
-                      tagText: widget.improvementPhysic.values
-                          .elementAt(impPhysicIndex),
+                      tagText: widget.improvementPhysic.values.elementAt(impPhysicIndex),
                       tagIndex: impPhysicIndex,
-                      selectedValue: userProvider.physicResponse.values
-                          .elementAt(impPhysicIndex)
-                          .toString(),
+                      selectedValue: userProvider.physicResponse.values.elementAt(impPhysicIndex).toString(),
                       preffixText: "/${widget.improvementPhysicValue.length}",
                       onCallback: (dropIndex, tagIndex) {
-                        userProvider.setPhysicResponse(
-                            tagIndex, (dropIndex + 1));
+                        userProvider.setPhysicResponse(tagIndex, (dropIndex + 1));
                       },
                     ),
                   );

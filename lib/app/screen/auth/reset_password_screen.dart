@@ -75,9 +75,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.isEmailScreen
-                                  ? word.resetMyPassword
-                                  : word.createYourNewPassword,
+                              widget.isEmailScreen ? word.resetMyPassword : word.createYourNewPassword,
                               style: textTheme.titleSmall!,
                             ),
                             const SizedBox(
@@ -96,8 +94,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 TextSpan(
                                   children: [
                                     TextSpan(
-                                      text:
-                                          word.createYourNewPasswordInstruction,
+                                      text: word.createYourNewPasswordInstruction,
                                       style: textTheme.displayLarge,
                                     ),
                                     TextSpan(
@@ -110,10 +107,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                                 ),
                               ),
                             ),
-                            widget.isEmailScreen
-                                ? sendMailForm(word, textTheme, authProvider)
-                                : resetPasswordForm(
-                                    word, textTheme, authProvider),
+                            widget.isEmailScreen ? sendMailForm(word, textTheme, authProvider) : resetPasswordForm(word, textTheme, authProvider),
                             const SizedBox(
                               height: 20,
                             ),
@@ -131,8 +125,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
     });
   }
 
-  Widget sendMailForm(
-      AppLocalizations word, TextTheme textTheme, AuthProvider authProvider) {
+  Widget sendMailForm(AppLocalizations word, TextTheme textTheme, AuthProvider authProvider) {
     return SingleChildScrollView(
       child: Form(
         key: _formEmailKey,
@@ -173,8 +166,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
                 onPressed: () async {
-                  if (_formEmailKey.currentState!.validate() &&
-                      isEmailFieldValidate) {
+                  if (_formEmailKey.currentState!.validate() && isEmailFieldValidate) {
                     await authProvider
                         .sendMailToResetPassword(context, {
                           "email": email,
@@ -183,8 +175,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           (value) => successDialog(
                             word.emailSendedSuccess,
                             onCallback: () {
-                              Future.delayed(const Duration(milliseconds: 700),
-                                  () {
+                              Future.delayed(const Duration(milliseconds: 700), () {
                                 Navigator.of(context).pop();
                               });
                             },
@@ -300,10 +291,8 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
                 onPressed: () async {
-                  bool isFormFieldValidate =
-                      isPasswordFieldValidate && isConfirmPasswordFieldValidate;
-                  if (_formPasswordKey.currentState!.validate() &&
-                      isFormFieldValidate) {
+                  bool isFormFieldValidate = isPasswordFieldValidate && isConfirmPasswordFieldValidate;
+                  if (_formPasswordKey.currentState!.validate() && isFormFieldValidate) {
                     await authProvider
                         .resetPassword(
                           context,
@@ -314,8 +303,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           (value) => successDialog(
                             word.resetNewPasswordSuccess,
                             onCallback: () {
-                              Future.delayed(const Duration(milliseconds: 700),
-                                  () {
+                              Future.delayed(const Duration(milliseconds: 700), () {
                                 Navigator.of(context).pop();
                               });
                             },

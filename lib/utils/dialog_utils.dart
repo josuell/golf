@@ -3,7 +3,8 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/utils/common.dart';
+
+import 'common.dart';
 
 class DialogUtils {
   static String dialogIconPath(DialogType dialogType) {
@@ -54,12 +55,14 @@ class DialogUtils {
     final Color? tertiaryButtonColor = ColorsPallete.blue80,
     final DialogType? dialogType = DialogType.success,
     final Widget? customIcon,
+    final bool? barrierDismissible = false,
   }) {
     bool ignoring = false;
     showGeneralDialog(
       context: context,
       transitionDuration: const Duration(milliseconds: 700),
-      barrierDismissible: false,
+      barrierDismissible: barrierDismissible!,
+      barrierLabel: "Bonjour",
       transitionBuilder: (ctx, animation, secondaryAnimation, child) {
         return ScaleTransition(
           scale: Tween<double>(begin: 0.0, end: 1.0).animate(
@@ -72,9 +75,7 @@ class DialogUtils {
             icon: SizedBox(
               height: 120,
               width: 120,
-              child: (dialogType! == DialogType.custom && customIcon != null)
-                  ? customIcon
-                  : Image.asset(dialogIconPath(dialogType)),
+              child: (dialogType! == DialogType.custom && customIcon != null) ? customIcon : Image.asset(dialogIconPath(dialogType)),
             ),
             insetPadding: const EdgeInsets.symmetric(horizontal: 16),
             content: SizedBox(
@@ -104,8 +105,7 @@ class DialogUtils {
                         ignoring: ignoring,
                         child: CustomTextButton(
                           text: primaryButtonText ?? "OK",
-                          backgroundColor:
-                              primaryButtonColor ?? dialogColor(dialogType),
+                          backgroundColor: primaryButtonColor ?? dialogColor(dialogType),
                           onPressed: () {
                             ignoring = true;
                             if (primaryButtonAction != null) {
@@ -147,14 +147,11 @@ class DialogUtils {
                     height: 15,
                   ),
                   Visibility(
-                    visible:
-                        secondaryButtonText!.isNotEmpty || addCancelButton!,
+                    visible: secondaryButtonText!.isNotEmpty || addCancelButton!,
                     child: IgnorePointer(
                       ignoring: ignoring,
                       child: CustomTextButton(
-                        text: addCancelButton!
-                            ? AppLocalizations.of(context)!.cancel
-                            : secondaryButtonText,
+                        text: addCancelButton! ? AppLocalizations.of(context)!.cancel : secondaryButtonText,
                         backgroundColor: secondaryButtonColor,
                         onPressed: () {
                           ignoring = true;

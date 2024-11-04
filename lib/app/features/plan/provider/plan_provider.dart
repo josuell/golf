@@ -106,8 +106,7 @@ class PlanProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> getPlans(
-      {required DateTime startDate, required DateTime endDate}) async {
+  Future<void> getPlans({required DateTime startDate, required DateTime endDate}) async {
     try {
       changeLoading(true);
       List<PlanDayWeekModel> result = await _planService.getWeekPlans(
@@ -135,8 +134,7 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> deletePlans(
-      {required List<PlanDetailsModel> plans, bool? isWeekly = false}) async {
+  Future<void> deletePlans({required List<PlanDetailsModel> plans, bool? isWeekly = false}) async {
     try {
       changeLoading(true);
       List<Map<String, dynamic>> planList = [];
@@ -158,8 +156,7 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> deletePlansByWeekDay(
-      {required PlanDayWeekModel weekPlan, bool? isWeekly = false}) async {
+  Future<void> deletePlansByWeekDay({required PlanDayWeekModel weekPlan, bool? isWeekly = false}) async {
     try {
       changeLoading(true);
       final plansToDelete = weekPlan.allPlans;
@@ -205,8 +202,7 @@ class PlanProvider with ChangeNotifier {
   Future<void> getListVideoCategory(String videoTypeUuid) async {
     try {
       changeLoading(true);
-      videoCategoriesList =
-          await _planService.getListVideoCategory(videoTypeUuid);
+      videoCategoriesList = await _planService.getListVideoCategory(videoTypeUuid);
     } catch (e) {
       hasError = true;
     } finally {
@@ -214,12 +210,10 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getListSubThemeVideoCategory(
-      String uuid, String category) async {
+  Future<void> getListSubThemeVideoCategory(String uuid, String category) async {
     try {
       changeLoading(true);
-      subthemeVideoCategoryList =
-          await _planService.getListSubThemeVideoCategory(uuid, category);
+      subthemeVideoCategoryList = await _planService.getListSubThemeVideoCategory(uuid, category);
     } catch (e) {
       hasError = true;
     } finally {
@@ -267,8 +261,7 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> updateSuccessPlan(
-      {required PlanDetailsModel plan, required bool isSuccessful}) async {
+  Future<void> updateSuccessPlan({required PlanDetailsModel plan, required bool isSuccessful}) async {
     try {
       changeLoading(true);
       await _planService.updateSuccessFull(
@@ -283,8 +276,7 @@ class PlanProvider with ChangeNotifier {
     }
   }
 
-  Future<void> updateProgress(
-      {required PlanDetailsModel plan, required int countDown}) async {
+  Future<void> updateProgress({required PlanDetailsModel plan, required int countDown}) async {
     try {
       changeLoading(true);
       await _planService.updateProgress(uuid: plan.uuid!, countDown: countDown);
@@ -338,9 +330,7 @@ class PlanProvider with ChangeNotifier {
         }
 
         List<PlanDetailsModel> tempTrainingTodo = finalList.where((plan) {
-          return ((plan.successfulStatus! ==
-                  TrainingSuccessfulStatus.uncompleted) &&
-              plan != planToPlay);
+          return ((plan.successfulStatus! == TrainingSuccessfulStatus.uncompleted) && plan != planToPlay);
         }).toList();
 
         trainingToDo.addAll(tempTrainingTodo);
@@ -348,16 +338,12 @@ class PlanProvider with ChangeNotifier {
         List tempTrainingTodo = planDayWeekList
             .where((plan) {
               final date = plan.date;
-              return (date.year == now.year &&
-                  date.month == now.month &&
-                  date.day == now.day);
+              return (date.year == now.year && date.month == now.month && date.day == now.day);
             })
             .expand((plan) => plan.allPlans)
             .toList();
         for (var i = planIndex; i < tempTrainingTodo.length; i++) {
-          if ((tempTrainingTodo[i].successfulStatus! ==
-                  TrainingSuccessfulStatus.uncompleted) &&
-              tempTrainingTodo[i] != planToPlay) {
+          if ((tempTrainingTodo[i].successfulStatus! == TrainingSuccessfulStatus.uncompleted) && tempTrainingTodo[i] != planToPlay) {
             trainingToDo.add(tempTrainingTodo[i]);
           }
         }

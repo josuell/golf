@@ -1,6 +1,4 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
-import 'package:flutter/widgets.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class SquareImageButton extends StatelessWidget {
@@ -8,12 +6,13 @@ class SquareImageButton extends StatelessWidget {
   final bool isSelected;
   final String image;
   final Function() onPressed;
-  const SquareImageButton(
-      {super.key,
-      required this.text,
-      required this.isSelected,
-      required this.image,
-      required this.onPressed});
+  const SquareImageButton({
+    super.key,
+    required this.text,
+    required this.isSelected,
+    required this.image,
+    required this.onPressed,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -21,12 +20,13 @@ class SquareImageButton extends StatelessWidget {
     return GestureDetector(
       onTap: onPressed,
       child: Container(
-        height: 83,
-        width: 83,
+        height: 84,
+        width: 84,
         decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            border: Border.all(color: ColorsPallete.grey10, width: 1),
-            color: isSelected ? ColorsPallete.blue : Colors.transparent),
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: ColorsPallete.gray10, width: 1),
+          color: isSelected ? ColorsPallete.blue : Colors.transparent,
+        ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           crossAxisAlignment: CrossAxisAlignment.center,
@@ -47,9 +47,7 @@ class SquareImageButton extends StatelessWidget {
                   maxLines: 1,
                   overflow: TextOverflow.ellipsis,
                   textAlign: TextAlign.center,
-                  style: theme.labelMedium!.copyWith(
-                      fontWeight:
-                          isSelected ? FontWeight.bold : FontWeight.normal),
+                  style: theme.labelMedium!.copyWith(fontWeight: isSelected ? FontWeight.bold : FontWeight.normal),
                 ),
               ),
             )

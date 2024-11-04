@@ -1,7 +1,6 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
@@ -68,6 +67,14 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      _betterPlayerController.setOverriddenFit(BoxFit.contain);
+      _betterPlayerController.setBetterPlayerControlsConfiguration(
+        const BetterPlayerControlsConfiguration(
+          enableQualities: true,
+          playerTheme: BetterPlayerTheme.material,
+          enablePip: false,
+        ),
+      );
     }
   }
 
@@ -79,7 +86,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
       return Column(
         children: [
           if (widget.videoUrl!.isNotEmpty) ...[
-            CustomBetterPlayer(
+            BetterPlayer(
               controller: _betterPlayerController,
             ),
           ],
@@ -98,6 +105,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           ),
           Text(
             word.questionRequired,
+            textAlign: TextAlign.center,
             style: textTheme.displaySmall!.copyWith(
               color: ColorsPallete.blue80,
             ),
@@ -106,9 +114,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           GridView.builder(
-            itemCount: widget.objectives.length.isOdd
-                ? widget.objectives.length - 1
-                : widget.objectives.length,
+            itemCount: widget.objectives.length.isOdd ? widget.objectives.length - 1 : widget.objectives.length,
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
             gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
@@ -133,8 +139,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           Visibility(
             visible: widget.objectives.length.isOdd,
             child: SelectionTag(
-              isSelected:
-                  userProvider.objectifResponse == widget.objectives.length,
+              isSelected: userProvider.objectifResponse == widget.objectives.length,
               onTap: () {
                 userProvider.setObjectifResponse(widget.objectives.length);
               },
@@ -145,14 +150,13 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             height: 20,
           ),
           const Divider(
-            color: ColorsPallete.grey,
+            color: ColorsPallete.gray,
           ),
           const SizedBox(
             height: 20,
           ),
           LabelWithDropdown(
-            dropdownList: List.generate(
-                widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
+            dropdownList: List.generate(widget.hcp.length, (index) => "${widget.hcp[index]} HPC"),
             labelText: word.question1Index,
             selectedValue: "${userProvider.hcpResponse.toString()} HPC",
             onChange: (dropIndex, value) {

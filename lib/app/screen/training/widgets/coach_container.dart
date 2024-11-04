@@ -47,7 +47,12 @@ class CoachContainer extends StatelessWidget {
               width: 2,
             ),
           ),
-          child: ClipRRect(borderRadius: BorderRadius.circular(100),child: CustomCachedImage(imageUrl: imageUrl,),),
+          child: ClipRRect(
+            borderRadius: BorderRadius.circular(100),
+            child: CustomCachedImage(
+              imageUrl: imageUrl,
+            ),
+          ),
         ),
         Text(
           name,

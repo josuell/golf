@@ -55,8 +55,7 @@ class SubProgramDetailsModel {
       learning: json["learning"] ?? "",
       needsAndMaterials: List<String>.from(json["needsAndMaterials"] as List),
       offer: OfferModel.fromJson(json["offer"]),
-      coachs:
-          (json["coachs"] as List).map((e) => CoachModel.fromJson(e)).toList(),
+      coachs: (json["coachs"] as List).map((e) => CoachModel.fromJson(e)).toList(),
       isEnabled: json["enabled"] ?? false,
       video: json["video"] != null
           ? VideoModel.fromJson(

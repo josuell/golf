@@ -28,8 +28,7 @@ class QuestionScreen extends StatefulWidget {
   State<QuestionScreen> createState() => _QuestionScreenState();
 }
 
-class _QuestionScreenState extends State<QuestionScreen>
-    with SingleTickerProviderStateMixin {
+class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
 
@@ -84,20 +83,29 @@ class _QuestionScreenState extends State<QuestionScreen>
                 ),
               ),
             ),
+            contentPadding: EdgeInsets.zero,
+            surfaceTintColor: Colors.white,
+            elevation: 0,
             content: SizedBox(
               height: double.maxFinite,
               width: double.maxFinite,
-              child: SingleChildScrollView(
-                child: currentQuestion(userProvider, widget.questionModel),
+              child: RawScrollbar(
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(
+                    horizontal: 25,
+                    vertical: 16,
+                  ),
+                  child: SingleChildScrollView(
+                    child: currentQuestion(userProvider, widget.questionModel),
+                  ),
+                ),
               ),
             ),
             actions: [
               SizedBox(
                 width: MediaQuery.of(context).size.width,
                 child: CustomTextButton(
-                  text: questionIndex < ConstantValue.questionNumber - 1
-                      ? word.next
-                      : word.send,
+                  text: questionIndex < ConstantValue.questionNumber - 1 ? word.next : word.send,
                   backgroundColor: nextButtonColorStatus(userProvider),
                   onPressed: () async {
                     setState(() {
@@ -131,7 +139,7 @@ class _QuestionScreenState extends State<QuestionScreen>
                   width: MediaQuery.of(context).size.width,
                   child: CustomTextButton(
                     text: word.previous,
-                    backgroundColor: ColorsPallete.grey40,
+                    backgroundColor: ColorsPallete.gray40,
                     onPressed: () {
                       setState(() {
                         if (questionIndex > 0) {
@@ -159,9 +167,7 @@ class _QuestionScreenState extends State<QuestionScreen>
         questionIndex++;
       }
     } else if (questionIndex == 4) {
-      if (userProvider.technicResponse.isNotEmpty &&
-          userProvider.tacticResponse.isNotEmpty &&
-          userProvider.mentalResponse.isNotEmpty) {
+      if (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty) {
         questionIndex++;
       }
     } else {
@@ -174,21 +180,19 @@ class _QuestionScreenState extends State<QuestionScreen>
       if (userProvider.objectifResponse > 0) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else if (questionIndex == 1) {
       if (userProvider.trainingDayResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else if (questionIndex == 4) {
-      if (userProvider.technicResponse.isNotEmpty &&
-          userProvider.tacticResponse.isNotEmpty &&
-          userProvider.mentalResponse.isNotEmpty) {
+      if (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty) {
         return ColorsPallete.green60;
       } else {
-        return ColorsPallete.grey60;
+        return ColorsPallete.gray60;
       }
     } else {
       return ColorsPallete.green60;
@@ -196,13 +200,10 @@ class _QuestionScreenState extends State<QuestionScreen>
   }
 
   bool activeSendResponseButton(QuestionProvider userProvider) {
-    return (userProvider.technicResponse.isNotEmpty &&
-        userProvider.tacticResponse.isNotEmpty &&
-        userProvider.mentalResponse.isNotEmpty);
+    return (userProvider.technicResponse.isNotEmpty && userProvider.tacticResponse.isNotEmpty && userProvider.mentalResponse.isNotEmpty);
   }
 
-  Widget currentQuestion(
-      QuestionProvider userProvider, QuestionModel questionModel) {
+  Widget currentQuestion(QuestionProvider userProvider, QuestionModel questionModel) {
     List<Widget> questionListScreen = [
       FirstQuestionForm(
         question: questionModel.questionParameters!.section1!.sectionQuestion!,

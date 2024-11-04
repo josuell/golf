@@ -8,11 +8,7 @@ class CustomBetterPlayer extends StatefulWidget {
   final GlobalKey? widgetKey;
   final BetterPlayerController controller;
   final bool? isDisposed;
-  const CustomBetterPlayer(
-      {super.key,
-      required this.controller,
-      this.isDisposed = false,
-      this.widgetKey});
+  const CustomBetterPlayer({super.key, required this.controller, this.isDisposed = false, this.widgetKey});
 
   @override
   State<CustomBetterPlayer> createState() => _CustomBetterPlayerState();
@@ -37,8 +33,7 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return BetterPlayer(
-        key: widget.widgetKey, controller: _betterPlayerController);
+    return BetterPlayer(key: widget.widgetKey, controller: _betterPlayerController);
   }
 }
 
@@ -93,8 +88,7 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
         _isPlaying = false;
       });
     } else {
-      if (_betterPlayerController.videoPlayerController!.value.position ==
-          _betterPlayerController.videoPlayerController!.value.duration) {
+      if (_betterPlayerController.videoPlayerController!.value.position == _betterPlayerController.videoPlayerController!.value.duration) {
         _betterPlayerController.seekTo(Duration.zero);
       }
       _betterPlayerController.play();
@@ -106,16 +100,13 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
   }
 
   void _seekForward() {
-    final currentPosition =
-        _betterPlayerController.videoPlayerController?.value.position;
+    final currentPosition = _betterPlayerController.videoPlayerController?.value.position;
     _betterPlayerController.pause();
     setState(() {
       _isPlaying = false;
     });
     if (currentPosition != null) {
-      _betterPlayerController
-          .seekTo(currentPosition + const Duration(seconds: 10))
-          .then((_) {
+      _betterPlayerController.seekTo(currentPosition + const Duration(seconds: 10)).then((_) {
         _betterPlayerController.play();
         setState(() {
           _isPlaying = true;
@@ -126,16 +117,13 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
   }
 
   void _seekBackward() {
-    final currentPosition =
-        _betterPlayerController.videoPlayerController?.value.position;
+    final currentPosition = _betterPlayerController.videoPlayerController?.value.position;
     _betterPlayerController.pause();
     setState(() {
       _isPlaying = false;
     });
     if (currentPosition != null) {
-      _betterPlayerController
-          .seekTo(currentPosition - const Duration(seconds: 10))
-          .then((_) {
+      _betterPlayerController.seekTo(currentPosition - const Duration(seconds: 10)).then((_) {
         _betterPlayerController.play();
         setState(() {
           _isPlaying = true;
@@ -167,12 +155,8 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
   }
 
   void _showQualitySelection() {
-    List<BetterPlayerAsmsTrack> tracks = [
-      _betterPlayerController.betterPlayerAsmsTracks.first
-    ];
-    final tracksAvailable = _betterPlayerController.betterPlayerAsmsTracks
-        .where((element) => element.height! > 0)
-        .toList();
+    List<BetterPlayerAsmsTrack> tracks = [_betterPlayerController.betterPlayerAsmsTracks.first];
+    final tracksAvailable = _betterPlayerController.betterPlayerAsmsTracks.where((element) => element.height! > 0).toList();
     tracksAvailable.sort((b, a) => a.height!.compareTo(b.height!));
     tracks.addAll(tracksAvailable);
     _resetHideControlsTimer();
@@ -188,9 +172,7 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
                 final track = tracks[index];
                 return ListTile(
                   title: Text(
-                    index == 0
-                        ? "Auto"
-                        : "${track.height}p - ${track.bitrate! ~/ 1000} kbps",
+                    index == 0 ? "Auto" : "${track.height}p - ${track.bitrate! ~/ 1000} kbps",
                     style: Theme.of(context).textTheme.displayMedium!.copyWith(
                           fontWeight: fontWeight(index, track),
                           color: ColorsPallete.blue80,
@@ -279,10 +261,7 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
                             // Play/Pause button
                             IconButton(
                               icon: Icon(
-                                _isPlaying &&
-                                        _betterPlayerController.isPlaying()!
-                                    ? Icons.pause
-                                    : Icons.play_arrow,
+                                _isPlaying && _betterPlayerController.isPlaying()! ? Icons.pause : Icons.play_arrow,
                                 color: Colors.white,
                                 size: 50,
                               ),
@@ -300,16 +279,13 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
                           ],
                         ),
                         ValueListenableBuilder(
-                            valueListenable:
-                                _betterPlayerController.videoPlayerController!,
+                            valueListenable: _betterPlayerController.videoPlayerController!,
                             builder: (context, value, _) {
                               return Row(
                                 children: [
                                   IconButton(
                                     icon: Icon(
-                                      _isMuted
-                                          ? Icons.volume_off
-                                          : Icons.volume_up,
+                                      _isMuted ? Icons.volume_off : Icons.volume_up,
                                       color: Colors.white,
                                       size: 30,
                                     ),
@@ -319,8 +295,7 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
                                     width: 45,
                                     child: Text(
                                       _formatDuration(value.position),
-                                      style:
-                                          const TextStyle(color: Colors.white),
+                                      style: const TextStyle(color: Colors.white),
                                     ),
                                   ),
                                   Expanded(
@@ -335,10 +310,8 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
                                   SizedBox(
                                     width: 50,
                                     child: Text(
-                                      _formatDuration(
-                                          value.duration ?? Duration.zero),
-                                      style:
-                                          const TextStyle(color: Colors.white),
+                                      _formatDuration(value.duration ?? Duration.zero),
+                                      style: const TextStyle(color: Colors.white),
                                     ),
                                   ),
                                   IconButton(
@@ -360,9 +333,8 @@ class _CustomPlayerControlState extends State<CustomPlayerControl> {
         ),
         Positioned.fill(
           child: Visibility(
-            visible: !_betterPlayerController.isVideoInitialized()! ||
-                (_betterPlayerController.isPlaying()! &&
-                    _betterPlayerController.isBuffering()!),
+            visible:
+                !_betterPlayerController.isVideoInitialized()! || (_betterPlayerController.isPlaying()! && _betterPlayerController.isBuffering()!),
             child: const Center(
               child: CircularProgressIndicator(
                 color: Colors.white,
@@ -408,14 +380,12 @@ class VideoScrubberState extends State<VideoScrubber> {
   Widget build(BuildContext context) {
     return SfSlider(
       min: 0.0,
-      max: widget.playerValue.duration != null
-          ? widget.playerValue.duration!.inSeconds.toDouble()
-          : 1.0,
+      max: widget.playerValue.duration != null ? widget.playerValue.duration!.inSeconds.toDouble() : 1.0,
       value: isChanging ? _pValue : _value,
       showTicks: false,
       showLabels: false,
       activeColor: Colors.white,
-      inactiveColor: ColorsPallete.grey40,
+      inactiveColor: ColorsPallete.gray40,
       enableTooltip: false,
       minorTicksPerInterval: 1,
       onChangeStart: (newValue) {

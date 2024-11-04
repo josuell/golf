@@ -24,9 +24,7 @@ class TrainingFaultParamsModel {
       videoUrl: json["videoUrl"] ?? "",
       thumbnail: json["thumbnail"] ?? "",
       description: json["description"] ?? "",
-      sections: (json["sections"] as List)
-          .map((e) => SectionTrainingFaultModel.fromJson(e))
-          .toList(),
+      sections: (json["sections"] as List).map((e) => SectionTrainingFaultModel.fromJson(e)).toList(),
     );
   }
 }

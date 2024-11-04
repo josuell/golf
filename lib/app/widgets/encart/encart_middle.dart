@@ -43,9 +43,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
           opacity: showInfo ? 1 : 0,
           duration: const Duration(milliseconds: 200),
           child: Container(
-            decoration: BoxDecoration(
-                color: ColorsPallete.blue80.withOpacity(.6),
-                borderRadius: BorderRadius.circular(16)),
+            decoration: BoxDecoration(color: ColorsPallete.blue80.withOpacity(.6), borderRadius: BorderRadius.circular(16)),
           ),
         )),
         Positioned.fill(
@@ -93,8 +91,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                     Expanded(
                       child: CustomTextButton(
                         text: widget.name,
-                        textStyle:
-                            textTheme.displaySmall!.copyWith(fontSize: 11),
+                        textStyle: textTheme.displaySmall!.copyWith(fontSize: 11),
                         onPressed: () {
                           if (widget.onPressed != null) {
                             widget.onPressed!();
@@ -108,9 +105,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                     Container(
                       height: 40,
                       width: 40,
-                      decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(20)),
+                      decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(20)),
                       child: IconButton(
                         onPressed: () {
                           setState(() {
@@ -118,9 +113,7 @@ class _EncartMiddleState extends State<EncartMiddle> {
                           });
                         },
                         icon: Image.asset(
-                          showInfo
-                              ? AppIconAssets.eyeSlashIcon
-                              : AppIconAssets.eyeIcon,
+                          showInfo ? AppIconAssets.eyeSlashIcon : AppIconAssets.eyeIcon,
                           width: 15,
                           height: 15,
                           fit: BoxFit.cover,

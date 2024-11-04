@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/training_faults/training_fault_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -30,23 +31,27 @@ class TrainingFaultDetailsScreen extends StatefulWidget {
   });
 
   @override
-  State<TrainingFaultDetailsScreen> createState() =>
-      _TrainingFaultDetailsScreenState();
+  State<TrainingFaultDetailsScreen> createState() => _TrainingFaultDetailsScreenState();
 }
 
-class _TrainingFaultDetailsScreenState
-    extends State<TrainingFaultDetailsScreen> {
+class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
+  late BetterPlayerController? _previousPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final int currentTabIndex = ConstantValue.trainingIndex;
   bool isInitialised = false;
 
   @override
   void initState() {
+    super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await getFaultDetails();
     });
-    super.initState();
+    _previousPlayerController = widget.previousController;
+
+    if (_previousPlayerController != null) {
+      _previousPlayerController!.addEventsListener(_previousControllerListener);
+    }
   }
 
   getFaultDetails() async {
@@ -85,26 +90,22 @@ class _TrainingFaultDetailsScreenState
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-    _betterPlayerController.addEventsListener(_previousControllerListener);
     setState(() {
       isInitialised = true;
     });
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType ==
-            BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
-      if (currentTabIndex != ConstantValue.currentTabIndex) {
-        _betterPlayerController.pause();
-      }
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousPlayerController!.pause();
     }
   }
 
   @override
   void dispose() {
-    _betterPlayerController.removeEventsListener(_previousControllerListener);
+    if (_previousPlayerController != null) {
+      _previousPlayerController!.removeEventsListener(_previousControllerListener);
+    }
     super.dispose();
   }
 
@@ -139,9 +140,7 @@ class _TrainingFaultDetailsScreenState
           child: Scaffold(
             key: _scaffoldKey,
             body: SafeArea(
-              child: !provider.isLoading &&
-                      provider.trainingFaultDetails.videoUrl != null &&
-                      isInitialised
+              child: !provider.isLoading && provider.trainingFaultDetails.videoUrl != null && isInitialised
                   ? Column(
                       children: [
                         CustomAppBar(
@@ -151,85 +150,96 @@ class _TrainingFaultDetailsScreenState
                           height: 24,
                         ),
                         Expanded(
-                          child: SingleChildScrollView(
-                            child: Column(
-                              children: [
-                                CustomBetterPlayer(
-                                  controller: _betterPlayerController,
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(
-                                    horizontal: 16,
+                          child: RefreshIndicator(
+                            onRefresh: () async {
+                              getFaultDetails();
+                            },
+                            child: SingleChildScrollView(
+                              physics: const AlwaysScrollableScrollPhysics(
+                                parent: BouncingScrollPhysics(),
+                              ),
+                              child: Column(
+                                children: [
+                                  CustomBetterPlayer(
+                                    controller: _betterPlayerController,
                                   ),
-                                  child: Column(
-                                    crossAxisAlignment:
-                                        CrossAxisAlignment.start,
-                                    children: [
-                                      Text(
-                                        provider.trainingFaultDetails.subTitle!,
-                                        style: textTheme.displayLarge!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: ColorsPallete.blue80,
-                                        ),
-                                      ),
-                                      Visibility(
-                                        visible: provider.trainingFaultDetails
-                                            .description!.isNotEmpty,
-                                        child: Column(
-                                          children: [
-                                            const SizedBox(
-                                              height: 5,
-                                            ),
-                                            Text(
-                                              provider.trainingFaultDetails
-                                                  .description!,
-                                              style: textTheme.displayMedium,
-                                            ),
-                                          ],
-                                        ),
-                                      ),
-                                    ],
+                                  const SizedBox(
+                                    height: 16,
                                   ),
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                ListView.builder(
-                                  shrinkWrap: true,
-                                  itemCount: provider.trainingFaultDetails
-                                          .solutions?.length ??
-                                      0,
-                                  itemBuilder: (context, index) {
-                                    final solution = provider
-                                        .trainingFaultDetails.solutions![index];
-                                    return Container(
-                                      padding: const EdgeInsets.symmetric(
-                                        horizontal: 16,
-                                      ),
-                                      margin: const EdgeInsets.only(bottom: 16),
-                                      child: CorrectionListTile(
-                                        title: solution.title,
-                                        videoUrl: solution.video.videoUrl!,
-                                        thumbnail: solution.video.thumbnail!,
-                                        description: solution.description,
-                                        onThumbnailClicked: () {
-                                          _betterPlayerController.pause();
-                                          VideoUtils.displayVideo(
-                                            context: context,
-                                            videoId: solution.video.videoUrl!,
-                                            defaultImageUrl:
-                                                solution.video.thumbnail!,
-                                            videoModel: solution.video,
-                                          );
-                                        },
-                                      ),
-                                    );
-                                  },
-                                ),
-                              ],
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 16,
+                                    ),
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          provider.trainingFaultDetails.subTitle!,
+                                          style: textTheme.displayLarge!.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: ColorsPallete.blue80,
+                                          ),
+                                        ),
+                                        Visibility(
+                                          visible: provider.trainingFaultDetails.description!.isNotEmpty,
+                                          child: Column(
+                                            children: [
+                                              const SizedBox(
+                                                height: 5,
+                                              ),
+                                              Text(
+                                                provider.trainingFaultDetails.description!,
+                                                style: textTheme.displayMedium,
+                                              ),
+                                            ],
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  ListView.builder(
+                                    shrinkWrap: true,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemCount: provider.trainingFaultDetails.solutions?.length ?? 0,
+                                    itemBuilder: (context, index) {
+                                      final solution = provider.trainingFaultDetails.solutions![index];
+                                      return Container(
+                                        padding: const EdgeInsets.symmetric(
+                                          horizontal: 16,
+                                        ),
+                                        margin: const EdgeInsets.only(bottom: 16),
+                                        child: CorrectionListTile(
+                                          title: solution.title,
+                                          onFavorite: (isFavorite) async {
+                                            setState(() {
+                                              solution.video.setFavorite = isFavorite;
+                                            });
+                                          },
+                                          trainingType: TrainingType.trainingFaute,
+                                          videoUrl: solution.video.videoUrl!,
+                                          videoUuid: solution.video.uuid,
+                                          thumbnail: solution.video.thumbnail!,
+                                          description: solution.description,
+                                          isFavorite: solution.video.isFavorite,
+                                          duration: solution.video.duration!,
+                                          onThumbnailClicked: () {
+                                            _betterPlayerController.pause();
+                                            VideoUtils.displayVideo(
+                                              context: context,
+                                              videoUrl: solution.video.videoUrl!,
+                                              defaultImageUrl: solution.video.thumbnail!,
+                                              videoModel: solution.video,
+                                            );
+                                          },
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                ],
+                              ),
                             ),
                           ),
                         )
