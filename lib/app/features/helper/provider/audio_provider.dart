@@ -1,8 +1,9 @@
+import 'package:audioplayers/audioplayers.dart';
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:just_audio/just_audio.dart';
+import 'package:path_provider/path_provider.dart';
 
 class AudioProvider with ChangeNotifier {
   AudioPlayer audioPlayer = AudioPlayer();
@@ -16,16 +17,11 @@ class AudioProvider with ChangeNotifier {
 
   Future<void> setAudioSource(String path, String audioKey) async {
     setAudioKey(audioKey);
-    audioPlayer.setAudioSource(
-      AudioSource.file(
-        path,
-      ),
-    );
     notifyListeners();
   }
 
   Future<void> playPause() async {
-    if (audioPlayer.playing) {
+    if (audioPlayer.state == PlayerState.playing) {
       await pause();
     } else {
       await play();
@@ -33,7 +29,10 @@ class AudioProvider with ChangeNotifier {
   }
 
   Future<void> play() async {
-    await audioPlayer.play();
+    var temp = await getTemporaryDirectory();
+    await audioPlayer.play(
+      DeviceFileSource("${temp.path}/$audioKey"),
+    );
   }
 
   Future<void> pause() async {

@@ -1,6 +1,7 @@
 import 'dart:async';
 import 'dart:io';
 import 'dart:math';
+import 'package:audioplayers/audioplayers.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -10,9 +11,9 @@ import 'package:inside_golf_mobile/app/models/helper/audio_model.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
-import 'package:just_audio/just_audio.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
@@ -114,7 +115,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
     final renderBox = context.findRenderObject() as RenderBox;
     final size = renderBox.size;
     AudioProvider audioProvider = Provider.of<AudioProvider>(context, listen: false);
-    if (audioProvider.audioPlayer.playing) {
+    if (audioProvider.audioPlayer.state == PlayerState.playing) {
       audioProvider.stop();
     }
 
@@ -167,9 +168,10 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                                     children: [
                                       StreamBuilder<PlayerState>(
-                                        stream: audioProvider.audioPlayer.playerStateStream,
+                                        stream: audioProvider.audioPlayer.onPlayerStateChanged,
                                         builder: (context, playingSnapshot) {
-                                          bool isPlaying = playingSnapshot.hasData ? playingSnapshot.data!.playing : false;
+                                          bool isPlaying =
+                                              playingSnapshot.hasData ? ((playingSnapshot.data! == PlayerState.playing) ? true : false) : false;
                                           return InkWell(
                                             onTap: () async {
                                               var dir = await getTemporaryDirectory();
@@ -220,16 +222,16 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                       ),
                                       StreamBuilder<Duration>(
                                         initialData: const Duration(seconds: 10),
-                                        stream: audioProvider.audioPlayer.positionStream,
+                                        stream: audioProvider.audioPlayer.onPositionChanged,
                                         builder: (context, snapshotProgress) {
                                           final progress = snapshotProgress.hasData ? snapshotProgress.data! : Duration.zero;
-                                          if (progress == audioProvider.audioPlayer.duration) {
+                                          if (progress == DateTimeUtils.formatIntToDuration(item.duration!)) {
                                             audioProvider.audioPlayer.stop();
                                           }
                                           return Expanded(
                                             child: Text(
                                               FormatStringUtils.formatDuration(
-                                                (!audioProvider.audioPlayer.playing)
+                                                (audioProvider.audioPlayer.state != PlayerState.playing)
                                                     ? item.duration!
                                                     : (audioProvider.audioKey == item.audioKey)
                                                         ? progress.inSeconds
@@ -242,7 +244,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                       ),
                                       InkWell(
                                         onTap: () {
-                                          if (audioProvider.audioPlayer.playing) {
+                                          if (audioProvider.audioPlayer.state == PlayerState.playing) {
                                             audioProvider.audioPlayer.stop();
                                           }
                                           if (widget.onDelete != null) {
@@ -294,7 +296,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
         setState(() {
           _isDropdownOpen = false;
         });
-        if (audioProvider.audioPlayer.playing) {
+        if (audioProvider.audioPlayer.state == PlayerState.playing) {
           audioProvider.stop();
         }
       });

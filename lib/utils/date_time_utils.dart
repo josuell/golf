@@ -11,4 +11,11 @@ class DateTimeUtils {
     }
     return (startWeek, endWeek);
   }
+
+  static Duration formatIntToDuration(int totalSeconds) {
+    var minutes = totalSeconds ~/ 60;
+    final seconds = totalSeconds % 60;
+
+    return Duration(minutes: minutes, seconds: seconds);
+  }
 }

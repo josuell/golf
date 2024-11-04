@@ -325,7 +325,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                     ],
                                                   ).then((value) {
                                                     setState(() {
-                                                      video.setFavorite = true;
+                                                      video.setFavorite = false;
                                                     });
                                                   });
                                                 } else {

@@ -18,6 +18,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart'
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -189,7 +190,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 children: [
                                   SafeArea(
                                     bottom: false,
-                                    child: BetterPlayer(
+                                    child: CustomBetterPlayer(
                                       controller: _betterPlayerController!,
                                     ),
                                   ),
