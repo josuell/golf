@@ -15,11 +15,6 @@ class AudioProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> setAudioSource(String path, String audioKey) async {
-    setAudioKey(audioKey);
-    notifyListeners();
-  }
-
   Future<void> playPause() async {
     if (audioPlayer.state == PlayerState.playing) {
       await pause();
@@ -52,14 +47,17 @@ class AudioProvider with ChangeNotifier {
   }) async {
     Dio dio = Dio();
     try {
+      print("true");
       isDownloading = true;
       notifyListeners();
       await dio.download(
         audioUrl,
         savePath,
       );
-      setAudioSource(savePath, audioKey);
+      setAudioKey(audioKey);
       await playPause();
+      isDownloading = false;
+      notifyListeners();
     } catch (e) {
       ScaffoldMessenger.maybeOf(context)!.showSnackBar(
         SnackBar(
@@ -73,10 +71,9 @@ class AudioProvider with ChangeNotifier {
           backgroundColor: ColorsPallete.red70,
         ),
       );
-      throw Exception();
-    } finally {
       isDownloading = false;
       notifyListeners();
+      throw Exception();
     }
   }
 }

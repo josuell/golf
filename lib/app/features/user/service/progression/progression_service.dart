@@ -43,7 +43,12 @@ class ProgressionService {
       await api
           .dio()
           .then(
-            (method) => method.put(ProgressionEndPoint.deleteAudioNotes(uuid)),
+            (method) => method.put(
+              ProgressionEndPoint.deleteAudioNotes,
+              queryParameters: {
+                "uuid": uuid,
+              },
+            ),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
     } catch (error, stacktrace) {
@@ -57,7 +62,11 @@ class ProgressionService {
           .dio()
           .then(
             (method) => method.put(
-              ProgressionEndPoint.deleteVideoNotes(uuid, noteUuid),
+              ProgressionEndPoint.deleteVideoNotes,
+              queryParameters: {
+                "uuid": uuid,
+                "noteUuid": noteUuid,
+              },
             ),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
@@ -85,11 +94,12 @@ class ProgressionService {
       await api
           .dio()
           .then(
-            (method) => method.post(ProgressionEndPoint.sendNotes, data: {
+            (method) => method.post(ProgressionEndPoint.sendObjective, data: {
               "objectifId": id,
             }),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+
       print('lasa');
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");

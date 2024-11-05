@@ -74,7 +74,7 @@ class _SecteurContainerState extends State<SecteurContainer> {
                     builder: (_) => ProgressionNoteScreen(
                       title: word.myTrainingNote,
                       sector: gameSectorList[index],
-                      imageUrl: AppImageAssets.putter1,
+                      imageUrl: imageAssets[index],
                     ),
                   ),
                 );
@@ -82,38 +82,6 @@ class _SecteurContainerState extends State<SecteurContainer> {
             );
           },
         ),
-        // GridView.builder(
-        //   shrinkWrap: true,
-        //   itemCount: gameSectorList.length,
-        //   physics: const NeverScrollableScrollPhysics(),
-        //   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        //     crossAxisCount: 4,
-        //     childAspectRatio: 1.05,
-        //     crossAxisSpacing: 10,
-        //   ),
-        //   itemBuilder: (BuildContext context, int index) {
-        // return SquareImageButton(
-        //   text: StringUtils.gameSectorName(gameSectorList[index], word),
-        //   isSelected: index == selectedNoteIndex,
-        //   image: imageAssets[index],
-        //   onPressed: () {
-        //     setState(() {
-        //       selectedNoteIndex = index;
-        //     });
-        //     pushWithNavBar(
-        //       context,
-        //       MaterialPageRoute(
-        //         builder: (_) => ProgressionNoteScreen(
-        //           title: word.myTrainingNote,
-        //           sector: gameSectorList[index],
-        //           imageUrl: AppImageAssets.putter1,
-        //         ),
-        //       ),
-        //     );
-        //   },
-        // );
-        //   },
-        // )
       ],
     );
   }
