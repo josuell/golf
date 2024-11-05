@@ -27,41 +27,6 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
 
   @override
   Widget build(BuildContext context) {
-    List<Widget> textWidgets = [];
-
-    for (var entry in theQuestions) {
-      int key = entry.type;
-
-      double fontSize = 18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
-
-      fontSize = fontSize < 10 ? 10 : fontSize;
-
-      textWidgets.add(
-        Column(
-          crossAxisAlignment: CrossAxisAlignment.start,
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(8.0),
-              child: Text(
-                entry.title,
-                maxLines: 2,
-                overflow: TextOverflow.ellipsis,
-                style: TextStyle(
-                  color: Colors.white,
-                  fontWeight: FontWeight.bold,
-                  fontSize: fontSize,
-                ),
-              ),
-            ),
-            Container(
-              height: 1,
-              color: ColorsPallete.blue60,
-              margin: const EdgeInsets.symmetric(horizontal: 16),
-            ),
-          ],
-        ),
-      );
-    }
 
     return Padding(
       padding: const EdgeInsets.all(8.0),
@@ -119,13 +84,6 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
                   }),
             )
           ]
-          // [  Padding(
-          //   padding: const EdgeInsets.only(left:16.0),
-          //   child: Column(
-          //     crossAxisAlignment: CrossAxisAlignment.start,
-          //     children: textWidgets,
-          //   ),
-          // ),]
           ),
     );
   }
