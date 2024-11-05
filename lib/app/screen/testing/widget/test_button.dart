@@ -6,13 +6,14 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../models/test/Test.dart';
 import '../../../widgets/dropdown/label_with_dropdown.dart';
 
 class TestButton extends StatefulWidget {
-  final String title;
-  final List<String>? typeTest;
+  final Test test;
+  final Function()? onStartTest;
 
-  const TestButton(this.title, {this.typeTest, super.key});
+  const TestButton(this.test, {this.onStartTest, super.key});
 
   @override
   State<TestButton> createState() => _TestButtonState();
@@ -25,9 +26,9 @@ class _TestButtonState extends State<TestButton> {
   @override
   void initState() {
     super.initState();
-    title = widget.title;
-    if (widget.typeTest != null) {
-      allTest = widget.typeTest;
+    title = widget.test.titleTest;
+    if (widget.test.levelType != null) {
+      allTest = widget.test.levelType;
     }
   }
 
@@ -39,36 +40,40 @@ class _TestButtonState extends State<TestButton> {
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Padding(
-            padding: const EdgeInsets.all(8.0),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: [
-                Text(
-                  title,
-                  style: const TextStyle(fontWeight: FontWeight.bold,color: ColorsPallete.blue80),
-                ),
-                const Tooltip(
+          Row(
+            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            children: [
+              Text(
+                title,
+                maxLines: 1,
+                overflow: TextOverflow.ellipsis,
+                style: const TextStyle(fontWeight: FontWeight.bold,color: ColorsPallete.blue80),
+              ),
+              const Padding(
+                padding: EdgeInsets.only(bottom: 8.0),
+                child: Tooltip(
                   message: "test test",
                   triggerMode: TooltipTriggerMode.tap,
                   child: SizedBox(
                     width: 20,
                     child: Icon(
                       FontAwesomeIcons.circleQuestion,
-                      size: 22,
+                      size: 16,
                       color: ColorsPallete.blue80,
                     ),
                   ),
                 ),
-              ],
-            ),
+              ),
+            ],
           ),
           if (allTest != null)
             LabelWithDropdown(
               direction: Axis.horizontal,
               dropdownList: allTest!,
-              onChange: (int index, int labelIndex) {},
-              alignmentCenter: true,
+              onChange: (int index, int labelIndex) {
+
+              },
+              notAlignmentCenter: true,
             ),
           const Gap(9),
           CustomButton(
@@ -78,7 +83,7 @@ class _TestButtonState extends State<TestButton> {
                 style: const TextStyle(
                     fontWeight: FontWeight.bold, color: Colors.white),
               ),
-              onPressed: () {})
+              onPressed: widget.onStartTest!)
         ],
       ),
     );
