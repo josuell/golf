@@ -1,6 +1,8 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/type_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/test_button.dart';
 
@@ -89,9 +91,30 @@ class _HomePuttingScreenState extends State<HomePuttingScreen> {
                   ),
                 ],
               ),
-              const ExpansionTileQuestion(
-                  "Connaissez vous votre niveau de jeu au Putting?", []),
-              TestButton("Test puting - Distance", ["1m","3m"])
+              Padding(
+                padding: const EdgeInsets.all(8.0),
+                child: Column(
+                  children: [
+                    ExpansionTileQuestion(
+                        "Connaissez vous votre niveau de jeu au Putting?", [
+                      TypeQuestion.new(1, '1. Choisir un test'),
+                      TypeQuestion.new(1, '2. Réaliser et noter vos scores en quelques instant'),
+                      TypeQuestion.new(1, '3. Profitez des corrections personnalisés'),
+                      TypeQuestion.new(1, '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
+                    ]),
+                    const Gap(17),
+                    const TestButton("Test puting - Distance",
+                        typeTest: ["1m", "3m"]),
+                    // const SizedBox(height: 41,),
+                    const Gap(41),
+                    const TestButton(
+                        "Test puting - circuit 9T ou 18T sur un green",
+                        typeTest: ["Circuit 9T", "Circuit 18T"]),
+                    const Gap(50,),
+                    const TestButton("Test puting - Stroke gained"),
+                  ],
+                ),
+              )
             ],
           ),
         ),
