@@ -1,5 +1,6 @@
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
@@ -17,6 +18,7 @@ class UploadVideoButton extends StatefulWidget {
   final UnderSubThemeModel? video;
   final void Function(FilePickerResult?)? onHandleUpload;
   final void Function(UnderSubThemeModel? video) onSelectVideo;
+  final void Function(UnderSubThemeModel? video)? onDelete;
   final void Function(UnderSubThemeModel? video)? onLongPress;
   final void Function()? onTap;
   final double? height;
@@ -24,13 +26,14 @@ class UploadVideoButton extends StatefulWidget {
   final TextStyle? textStyle;
   final double? iconSized;
   final bool? enableThumbnailClicked;
+  final bool? modeSelection;
 
   const UploadVideoButton({
     super.key,
     this.onHandleUpload,
     required this.menuImportData,
     required this.onSelectVideo,
-    this.onLongPress,
+    this.onDelete,
     this.height = 160,
     this.width = double.maxFinite,
     this.onTap,
@@ -38,6 +41,8 @@ class UploadVideoButton extends StatefulWidget {
     this.textStyle,
     this.iconSized,
     this.enableThumbnailClicked = false,
+    this.modeSelection = false,
+    this.onLongPress,
   });
 
   @override
@@ -46,6 +51,7 @@ class UploadVideoButton extends StatefulWidget {
 
 class _UploadVideoButtonState extends State<UploadVideoButton> {
   UnderSubThemeModel? video;
+  bool modeSelection = false;
 
   @override
   void initState() {
@@ -53,6 +59,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     if (widget.video != null) {
       video = widget.video;
     }
+    modeSelection = widget.modeSelection!;
   }
 
   @override
@@ -69,86 +76,140 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
         },
         onLongPress: () {
           if (widget.onLongPress != null) {
-            widget.onLongPress!(video!);
+            widget.onLongPress!(video);
+          }
+          if (video != null) {
             setState(() {
-              video = null;
+              modeSelection = true;
             });
           }
         },
-        child: (widget.enableThumbnailClicked! && video != null)
-            ? SizedBox(
-                width: widget.width,
-                height: widget.height,
-                child: ClipRRect(
-                  borderRadius: BorderRadius.circular(8),
-                  child: VideoDetailsPreview(
-                    defaultImageUrl: video!.videoThumbnail,
-                    onThumbnailClicked: () {
-                      VideoUtils.displayVideo(
-                        context: context,
-                        videoUrl: video!.videoUrl,
-                        defaultImageUrl: video!.videoThumbnail,
-                      );
-                    },
-                  ),
-                ),
-              )
-            : SizedBox(
-                width: widget.width,
-                height: widget.height,
-                child: Stack(
-                  children: [
-                    Positioned.fill(
-                      child: video != null
-                          ? ClipRRect(
-                              borderRadius: BorderRadius.circular(16),
-                              child: CustomCachedImage(
-                                imageUrl: video!.videoThumbnail,
-                              ),
-                            )
-                          : Container(
-                              decoration: BoxDecoration(
-                                color: ColorsPallete.blue80,
-                                borderRadius: BorderRadius.circular(16),
-                              ),
-                            ),
-                    ),
-                    Positioned.fill(
-                      child: Column(
-                        mainAxisAlignment: MainAxisAlignment.center,
+        child: Container(
+          width: widget.width,
+          height: widget.height,
+          decoration: BoxDecoration(
+            borderRadius: BorderRadius.circular(8),
+          ),
+          child: Stack(
+            children: [
+              (widget.enableThumbnailClicked! && video != null)
+                  ? Positioned.fill(
+                      child: ClipRRect(
+                        borderRadius: BorderRadius.circular(8),
+                        child: VideoDetailsPreview(
+                          defaultImageUrl: video!.videoThumbnail,
+                          onThumbnailClicked: () {
+                            VideoUtils.displayVideo(
+                              context: context,
+                              videoUrl: video!.videoUrl,
+                              defaultImageUrl: video!.videoThumbnail,
+                            );
+                          },
+                        ),
+                      ),
+                    )
+                  : Positioned.fill(
+                      child: Stack(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: const BoxDecoration(
-                              color: Colors.green,
-                              shape: BoxShape.circle,
-                            ),
-                            child: Icon(
-                              Icons.add,
-                              color: Colors.black,
-                              size: widget.iconSized,
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 5,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 5),
-                            child: Text(
-                              word.importVideo,
-                              textAlign: TextAlign.center,
-                              style: widget.textStyle ??
-                                  textTheme.labelLarge?.copyWith(
-                                    color: ColorsPallete.white,
+                          Positioned.fill(
+                            child: video != null
+                                ? ClipRRect(
+                                    borderRadius: BorderRadius.circular(16),
+                                    child: CustomCachedImage(
+                                      imageUrl: video!.videoThumbnail,
+                                    ),
+                                  )
+                                : Container(
+                                    decoration: BoxDecoration(
+                                      color: ColorsPallete.blue80,
+                                      borderRadius: BorderRadius.circular(16),
+                                    ),
                                   ),
+                          ),
+                          Positioned.fill(
+                            child: Column(
+                              mainAxisAlignment: MainAxisAlignment.center,
+                              children: [
+                                Container(
+                                  padding: const EdgeInsets.all(8),
+                                  decoration: const BoxDecoration(
+                                    color: Colors.green,
+                                    shape: BoxShape.circle,
+                                  ),
+                                  child: Icon(
+                                    Icons.add,
+                                    color: Colors.black,
+                                    size: widget.iconSized,
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 5,
+                                ),
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 5),
+                                  child: Text(
+                                    word.importVideo,
+                                    textAlign: TextAlign.center,
+                                    style: widget.textStyle ??
+                                        textTheme.labelLarge?.copyWith(
+                                          color: ColorsPallete.white,
+                                        ),
+                                  ),
+                                ),
+                              ],
                             ),
                           ),
                         ],
                       ),
                     ),
-                  ],
+              Visibility(
+                visible: modeSelection && widget.enableThumbnailClicked!,
+                child: Positioned.fill(
+                  child: Container(
+                    clipBehavior: Clip.antiAlias,
+                    decoration: BoxDecoration(
+                      color: Colors.white.withOpacity(.5),
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                  ),
                 ),
               ),
+              Visibility(
+                visible: modeSelection && widget.enableThumbnailClicked!,
+                child: Positioned(
+                  top: 5,
+                  right: 5,
+                  child: SizedBox(
+                    height: 20,
+                    width: 20,
+                    child: IconButton(
+                      onPressed: () {
+                        if (widget.onDelete != null) {
+                          widget.onDelete!(video);
+                          setState(() {
+                            video = null;
+                          });
+                        }
+                        setState(() {
+                          modeSelection = false;
+                        });
+                      },
+                      style: IconButton.styleFrom(
+                        backgroundColor: ColorsPallete.red40,
+                      ),
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(
+                        FontAwesomeIcons.xmark,
+                        color: Colors.white,
+                        size: 15,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          ),
+        ),
       );
     });
   }

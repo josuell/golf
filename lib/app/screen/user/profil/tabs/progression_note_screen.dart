@@ -38,6 +38,7 @@ class ProgressionNoteScreen extends StatefulWidget {
 }
 
 class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
+  bool modeSelection = false;
   ProgressionNoteModel? _position = ProgressionNoteModel(
     noteType: ProgressionNoteType.position,
     details: NoteModel(
@@ -63,7 +64,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     ),
   );
   bool _isLoading = true;
-  bool _hasError = false;
 
   @override
   void initState() {
@@ -81,10 +81,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     ]).then((value) {
       setState(() {
         _isLoading = false;
-      });
-    }).catchError((value) {
-      setState(() {
-        _hasError = true;
       });
     });
   }
@@ -111,6 +107,17 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     });
   }
 
+  void _videoAlreadyAddedDialog() {
+    DialogUtils.showMessageDialog(
+      context,
+      text: AppLocalizations.of(context)!.videoAlreadyAdded,
+      dialogType: DialogType.error,
+      primaryButtonAction: (context) {
+        getData();
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -118,11 +125,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     return Scaffold(
       body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
         Future.delayed(const Duration(seconds: 3), () {
-          if (_hasError || progressionProvider.hasError) {
+          if (planProvider.hasError || progressionProvider.hasError) {
+            planProvider.resetError();
             progressionProvider.setError(false);
-            setState(() {
-              _hasError = false;
-            });
             DialogUtils.showMessageDialog(
               context,
               text: word.unexpectedError,
@@ -153,6 +158,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                       )
                     : Expanded(
                         child: SingleChildScrollView(
+                          key: const PageStorageKey("scrol-key"),
                           child: Column(
                             children: [
                               Padding(
@@ -223,6 +229,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   Widget videoImport(
     PlanProvider planProvider,
     ProgressionProvider progression, {
+    required String key,
     required List<UnderSubThemeModel> videoData,
     required void Function(List<UnderSubThemeModel> video) onSelectVideo,
     required void Function(UnderSubThemeModel video) onLongPress,
@@ -238,6 +245,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         crossAxisCount: 3,
         crossAxisSpacing: 16,
       ),
+      key: PageStorageKey("scrol-key-$key"),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       children: [
@@ -247,19 +255,24 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           iconSized: 20,
           video: videoList.isNotEmpty ? videoList[0] : null,
           textStyle: textStyle,
+          modeSelection: modeSelection,
           menuImportData: planProvider.menuImportList,
           enableThumbnailClicked: true,
-          onLongPress: (video) {
+          onDelete: (video) {
             videoList.removeAt(0);
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList.isNotEmpty) {
-              videoList[0] = video!;
+            if (videoList.contains(video)) {
+              _videoAlreadyAddedDialog();
             } else {
-              videoList.add(video!);
+              if (videoList.isNotEmpty) {
+                videoList[0] = video!;
+              } else {
+                videoList.add(video!);
+              }
+              onSelectVideo(videoList);
             }
-            onSelectVideo(videoList);
           },
         ),
         UploadVideoButton(
@@ -269,18 +282,23 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           textStyle: textStyle,
           video: videoList.length >= 2 ? videoList[1] : null,
           enableThumbnailClicked: true,
+          modeSelection: modeSelection,
           menuImportData: planProvider.menuImportList,
-          onLongPress: (video) {
+          onDelete: (video) {
             videoList.removeAt(1);
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList.length >= 2) {
-              videoList[1] = video!;
+            if (videoList.map((element) => element.videoUuid).contains(video!.videoUuid)) {
+              _videoAlreadyAddedDialog();
             } else {
-              videoList.add(video!);
+              if (videoList.length >= 2) {
+                videoList[1] = video;
+              } else {
+                videoList.add(video);
+              }
+              onSelectVideo(videoList);
             }
-            onSelectVideo(videoList);
           },
         ),
         UploadVideoButton(
@@ -291,17 +309,22 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           video: videoList.length >= 3 ? videoList[2] : null,
           enableThumbnailClicked: true,
           menuImportData: planProvider.menuImportList,
-          onLongPress: (video) {
+          modeSelection: modeSelection,
+          onDelete: (video) {
             videoList.removeAt(2);
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList.length >= 3) {
-              videoList[2] = video!;
+            if (videoList.map((element) => element.videoUuid).contains(video!.videoUuid)) {
+              _videoAlreadyAddedDialog();
             } else {
-              videoList.add(video!);
+              if (videoList.length >= 3) {
+                videoList[2] = video;
+              } else {
+                videoList.add(video);
+              }
+              onSelectVideo(videoList);
             }
-            onSelectVideo(videoList);
           },
         ),
       ],
@@ -352,6 +375,24 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     });
   }
 
+  void _addAdvicesText({
+    required NoteModel note,
+    required int index,
+    required String text,
+  }) {
+    setState(() {
+      if (note.advices.length <= 1) {
+        if (note.advices.isEmpty) {
+          note.advices.add(text);
+        } else {
+          note.advices[index] = text;
+        }
+      } else {
+        note.advices[index] = text;
+      }
+    });
+  }
+
   Widget position(
     PlanProvider planProvider,
     ProgressionProvider progression,
@@ -384,21 +425,25 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               child: RecorderWithDropdown(
                 dropdownList: _position!.details!.audios,
                 onDelete: (value) async {
-                  await progression.deleteAudioNote(value.uuid!);
+                  await progression.deleteAudioNote(value.uuid!).then((value) {
+                    getNote();
+                  });
                 },
-                onRecorded: (audioPath) async {
+                onRecorded: (audio) async {
                   Map<String, dynamic> data = {
-                    "technicId1": 1,
+                    "technicId1": widget.sector.gameSectorIndex,
                     "sectionId1": 1,
                   };
 
                   data.addAll(
                     convertToFormData(
                       key: "audios1[]",
-                      audioPath: audioPath.localPath!,
+                      audioPath: audio.localPath!,
                     ),
                   );
-                  await sendData(data, progression);
+                  await sendData(data, progression).then((value) {
+                    _position!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
+                  });
                 },
               ),
             )
@@ -412,11 +457,14 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             AreaTextField(
               label: "Note n°1",
               initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
-              hintText: "Placeholder",
               onSubmit: (value) async {
-                _position!.details!.advices.add(value);
+                _addAdvicesText(
+                  note: _position!.details!,
+                  index: 0,
+                  text: value,
+                );
                 Map<String, dynamic> data = {
-                  "technicId1": 1,
+                  "technicId1": widget.sector.gameSectorIndex,
                   "sectionId1": 1,
                   "advices1[]": _position!.details!.advices,
                 };
@@ -428,12 +476,15 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              hintText: "Placeholder",
               initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
               onSubmit: (value) async {
-                _position!.details!.advices.add(value);
+                _addAdvicesText(
+                  note: _position!.details!,
+                  index: 1,
+                  text: value,
+                );
                 Map<String, dynamic> data = {
-                  "technicId1": 1,
+                  "technicId1": widget.sector.gameSectorIndex,
                   "sectionId1": 1,
                   "advices1[]": _position!.details!.advices,
                 };
@@ -448,6 +499,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         videoImport(
           planProvider,
           progression,
+          key: "position",
           videoData: _position!.details!.videos,
           onLongPress: (value) async {
             await progression.deleteVideoNote(
@@ -458,7 +510,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           onSelectVideo: (videoList) async {
             _position!.details!.videos = videoList;
             Map<String, dynamic> data = {
-              "technicId1": 1,
+              "technicId1": widget.sector.gameSectorIndex,
               "sectionId1": 1,
               "videos1[]": videoList.map((value) => value.videoUuid).toList(),
             };
@@ -501,11 +553,13 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               child: RecorderWithDropdown(
                 dropdownList: _movement!.details!.audios,
                 onDelete: (value) async {
-                  await progression.deleteAudioNote(value.uuid!);
+                  await progression.deleteAudioNote(value.uuid!).then((value) {
+                    getNote();
+                  });
                 },
                 onRecorded: (audio) async {
                   Map<String, dynamic> data = {
-                    "technicId2": 1,
+                    "technicId2": widget.sector.gameSectorIndex,
                     "sectionId2": 2,
                   };
 
@@ -516,7 +570,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     ),
                   );
 
-                  await sendData(data, progression);
+                  await sendData(data, progression).then((value) {
+                    _movement!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
+                  });
                 },
               ),
             )
@@ -529,12 +585,15 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              hintText: "Placeholder",
-              initialText: _movement!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
+              initialText: _movement!.details!.advices.isNotEmpty ? _movement!.details!.advices.first : "",
               onSubmit: (value) async {
-                _movement!.details!.advices.add(value);
+                _addAdvicesText(
+                  note: _movement!.details!,
+                  index: 0,
+                  text: value,
+                );
                 Map<String, dynamic> data = {
-                  "technicId2": 1,
+                  "technicId2": widget.sector.gameSectorIndex,
                   "sectionId2": 2,
                   "advices2[]": _movement!.details!.advices,
                 };
@@ -546,12 +605,15 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              hintText: "Placeholder",
-              initialText: _movement!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
+              initialText: _movement!.details!.advices.length >= 2 ? _movement!.details!.advices.last : "",
               onSubmit: (value) async {
-                _movement!.details!.advices.add(value);
+                _addAdvicesText(
+                  note: _movement!.details!,
+                  index: 1,
+                  text: value,
+                );
                 Map<String, dynamic> data = {
-                  "technicId2": 1,
+                  "technicId2": widget.sector.gameSectorIndex,
                   "sectionId2": 2,
                   "advices2[]": _movement!.details!.advices,
                 };
@@ -566,6 +628,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         videoImport(
           planProvider,
           progression,
+          key: "movement",
           videoData: _movement!.details!.videos,
           onLongPress: (value) async {
             await progression.deleteVideoNote(
@@ -575,7 +638,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           },
           onSelectVideo: (videoList) async {
             Map<String, dynamic> data = {
-              "technicId2": 1,
+              "technicId2": widget.sector.gameSectorIndex,
               "sectionId2": 2,
               "videos2[]": videoList.map((value) => value.videoUuid).toList(),
             };
@@ -618,22 +681,26 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
               child: RecorderWithDropdown(
                 dropdownList: _exercise!.details!.audios,
                 onDelete: (value) async {
-                  await progression.deleteAudioNote(value.uuid!);
+                  await progression.deleteAudioNote(value.uuid!).then((value) {
+                    getNote();
+                  });
                 },
-                onRecorded: (audioPath) async {
+                onRecorded: (audio) async {
                   Map<String, dynamic> data = {
-                    "technicId3": 1,
+                    "technicId3": widget.sector.gameSectorIndex,
                     "sectionId3": 3,
                   };
 
                   data.addAll(
                     convertToFormData(
                       key: "audios3[]",
-                      audioPath: audioPath.localPath!,
+                      audioPath: audio.localPath!,
                     ),
                   );
 
-                  await sendData(data, progression);
+                  await sendData(data, progression).then((value) {
+                    _exercise!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
+                  });
                 },
               ),
             )
@@ -646,12 +713,15 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              hintText: "Placeholder",
               initialText: _exercise!.details!.advices.isNotEmpty ? _exercise!.details!.advices.first : "",
               onSubmit: (value) async {
-                _exercise!.details!.advices.add(value);
+                _addAdvicesText(
+                  note: _exercise!.details!,
+                  index: 0,
+                  text: value,
+                );
                 Map<String, dynamic> data = {
-                  "technicId3": 1,
+                  "technicId3": widget.sector.gameSectorIndex,
                   "sectionId3": 3,
                   "advices3[]": _exercise!.details!.advices,
                 };
@@ -663,12 +733,15 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              hintText: "Placeholder",
               initialText: _exercise!.details!.advices.length >= 2 ? _exercise!.details!.advices.last : "",
               onSubmit: (value) async {
-                _exercise!.details!.advices.add(value);
+                _addAdvicesText(
+                  note: _exercise!.details!,
+                  index: 1,
+                  text: value,
+                );
                 Map<String, dynamic> data = {
-                  "technicId3": 1,
+                  "technicId3": widget.sector.gameSectorIndex,
                   "sectionId3": 3,
                   "advices3[]": _exercise!.details!.advices,
                 };
@@ -683,6 +756,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         videoImport(
           planProvider,
           progression,
+          key: "exercice",
           videoData: _exercise!.details!.videos,
           onLongPress: (value) async {
             await progression.deleteVideoNote(
@@ -692,7 +766,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           },
           onSelectVideo: (videoList) async {
             Map<String, dynamic> data = {
-              "technicId3": 1,
+              "technicId3": widget.sector.gameSectorIndex,
               "sectionId3": 3,
               "videos3[]": videoList.map((value) => value.videoUuid).toList(),
             };

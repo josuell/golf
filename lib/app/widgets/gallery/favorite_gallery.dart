@@ -63,14 +63,14 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
           Positioned.fill(
             child: CustomCachedImage(imageUrl: widget.imageUrl),
           ),
-          Positioned(
-            top: 8,
-            left: 8,
-            child: SvgPicture.asset(
-              AppIconAssets.downloadIcon,
-              height: 25,
-            ),
-          ),
+          // Positioned(
+          //   top: 8,
+          //   left: 8,
+          //   child: SvgPicture.asset(
+          //     AppIconAssets.downloadIcon,
+          //     height: 25,
+          //   ),
+          // ),
           Positioned(
             left: 8,
             right: 8,

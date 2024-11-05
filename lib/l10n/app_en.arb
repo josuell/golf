@@ -1165,5 +1165,9 @@
     "errorOccuredWhilePlayingAudio":"Une erreur c'est produite lors de la lecture de l'audio",
     "@errorOccuredWhilePlayingAudio":{
         "description":"Une erreur c'est produite lors de la lecture de l'audio"
+    },
+    "videoAlreadyAdded":"Cette vidéo est déjà ajouter dans cette section!",
+    "@videoAlreadyAdded":{
+        "description":"Cette vidéo est déjà ajouter dans cette section!"
     }
 }

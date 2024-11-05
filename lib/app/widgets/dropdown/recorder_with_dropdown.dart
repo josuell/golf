@@ -58,7 +58,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
   Timer? timeRecording;
 
   final _audioRecorder = AudioRecorder();
-  bool isLoading = false;
+  bool isDowloading = false;
 
   @override
   void initState() {
@@ -174,29 +174,39 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                               playingSnapshot.hasData ? ((playingSnapshot.data! == PlayerState.playing) ? true : false) : false;
                                           return InkWell(
                                             onTap: () async {
-                                              var dir = await getTemporaryDirectory();
+                                              if (!audioProvider.isDownloading) {
+                                                var dir = await getTemporaryDirectory();
 
-                                              if (!File(
-                                                "${dir.path}/${item.audioKey}",
-                                              ).existsSync()) {
-                                                audioProvider.setAudioKey(item.audioKey!);
-                                                await audioProvider
-                                                    .downloadAudio(
-                                                  context,
-                                                  audioUrl: item.audioUrl!,
-                                                  savePath: "${dir.path}/${item.audioKey}",
-                                                )
-                                                    .then((value) async {
+                                                if (!File(
+                                                  "${dir.path}/${item.audioKey}",
+                                                ).existsSync()) {
                                                   state(() {
-                                                    item.setLocalPath = "${dir.path}/${item.audioKey}";
+                                                    isDowloading = true;
+                                                    print(isDowloading);
                                                   });
-                                                });
-                                              } else {
-                                                if (audioProvider.audioKey != item.audioKey) {
-                                                  await audioProvider.stop();
+                                                  audioProvider.setAudioKey(item.audioKey!);
+                                                  await audioProvider
+                                                      .downloadAudio(
+                                                    context,
+                                                    audioUrl: item.audioUrl!,
+                                                    savePath: "${dir.path}/${item.audioKey}",
+                                                  )
+                                                      .then((value) async {
+                                                    state(() {
+                                                      item.setLocalPath = "${dir.path}/${item.audioKey}";
+                                                    });
+                                                  }).catchError((value) {
+                                                    state(() {
+                                                      isDowloading = false;
+                                                    });
+                                                  });
+                                                } else {
+                                                  if (audioProvider.audioKey != item.audioKey) {
+                                                    await audioProvider.stop();
+                                                  }
+                                                  audioProvider.setAudioKey(item.audioKey!);
+                                                  await audioProvider.playPause();
                                                 }
-                                                audioProvider.setAudioSource("${dir.path}/${item.audioKey}", item.audioKey!);
-                                                await audioProvider.playPause();
                                               }
                                             },
                                             child: audioProvider.isDownloading && (audioProvider.audioKey == item.audioKey!)
@@ -250,7 +260,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                           if (widget.onDelete != null) {
                                             widget.onDelete!(item);
                                             state(() {
-                                              _dropdownList.removeAt(index);
+                                              _dropdownList.remove(item);
                                             });
                                           }
                                         },

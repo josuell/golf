@@ -166,7 +166,8 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
                                   const SizedBox(
                                     height: 16,
                                   ),
-                                  Padding(
+                                  Container(
+                                    width: double.maxFinite,
                                     padding: const EdgeInsets.symmetric(
                                       horizontal: 16,
                                     ),
