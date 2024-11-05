@@ -32,7 +32,7 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
     for (var entry in theQuestions) {
       int key = entry.type;
 
-      double fontSize = 18 - ((key%2==0)?key+2:key+1).toDouble();
+      double fontSize = 18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
 
       fontSize = fontSize < 10 ? 10 : fontSize;
 
@@ -87,13 +87,46 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
             style: const TextStyle(
                 color: Colors.white, fontWeight: FontWeight.bold),
           ),
-          children: [  Padding(
-            padding: const EdgeInsets.only(left:16.0),
-            child: Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: textWidgets,
-            ),
-          ),] ),
+          children: [
+            Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: ListView.separated(
+                  separatorBuilder: (BuildContext context, int index) =>
+                      const Divider(
+                        color: ColorsPallete.blue60,
+                      ),
+                  itemCount: theQuestions.length,
+                  physics: const NeverScrollableScrollPhysics(),
+                  shrinkWrap: true,
+                  itemBuilder: (BuildContext context, int index) {
+                    int key = theQuestions[index].type;
+                    double fontSize = 18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
+
+                    fontSize = fontSize < 10 ? 10 : fontSize;
+                    return Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: Text(
+                        theQuestions[index].title,
+                        maxLines: 2,
+                        overflow: TextOverflow.ellipsis,
+                        style: TextStyle(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: fontSize,
+                        ),
+                      ),
+                    );
+                  }),
+            )
+          ]
+          // [  Padding(
+          //   padding: const EdgeInsets.only(left:16.0),
+          //   child: Column(
+          //     crossAxisAlignment: CrossAxisAlignment.start,
+          //     children: textWidgets,
+          //   ),
+          // ),]
+          ),
     );
   }
 }

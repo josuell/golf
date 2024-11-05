@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/putting_screen/home_putting_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/putting/home_putting_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';

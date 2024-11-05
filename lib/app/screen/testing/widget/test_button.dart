@@ -19,13 +19,13 @@ class TestButton extends StatefulWidget {
 }
 
 class _TestButtonState extends State<TestButton> {
-  late String aTitle;
+  late String title;
   List<String>? allTest;
 
   @override
   void initState() {
     super.initState();
-    aTitle = widget.title;
+    title = widget.title;
     if (widget.typeTest != null) {
       allTest = widget.typeTest;
     }
@@ -45,7 +45,7 @@ class _TestButtonState extends State<TestButton> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 Text(
-                  aTitle,
+                  title,
                   style: const TextStyle(fontWeight: FontWeight.bold,color: ColorsPallete.blue80),
                 ),
                 const Tooltip(
