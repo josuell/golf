@@ -15,7 +15,7 @@ class InlineCalendar extends StatefulWidget {
   }) : super(key: key);
 
   @override
-  _InlineCalendarState createState() => _InlineCalendarState();
+  State<InlineCalendar> createState() => _InlineCalendarState();
 }
 
 class _InlineCalendarState extends State<InlineCalendar> {
@@ -52,8 +52,12 @@ class _InlineCalendarState extends State<InlineCalendar> {
   }
 
   int _getInitialWeekIndex() {
-    DateTime firstDayOfMonth = DateTime(selectedDate.year, selectedDate.month, 1);
-    return DateTime.now().difference(firstDayOfMonth).inDays ~/ 7;
+    DateTime today = DateTime.now();
+    DateTime firstDayOfMonth = DateTime(today.year, today.month, 1);
+    int dayOfMonth = today.day;
+    int weekNumber = ((dayOfMonth + firstDayOfMonth.weekday - 1) / 7).ceil();
+
+    return (weekNumber - 1);
   }
 
   bool _isSelected(DateTime date) {
