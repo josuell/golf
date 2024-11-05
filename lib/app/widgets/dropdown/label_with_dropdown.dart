@@ -8,25 +8,27 @@ class LabelWithDropdown extends StatefulWidget {
   final int? labelIndex;
   final String? preffixText;
   final List<String> dropdownList;
+  final bool? alignmentCenter;
   final void Function(int index, int labelIndex) onChange;
   final String? selectedValue;
   final bool? autoSelectLastIndex;
   final Axis? direction;
   final bool? isExpanded;
   final String? hintText;
-  const LabelWithDropdown({
-    super.key,
-    this.labelText = "",
-    required this.dropdownList,
-    required this.onChange,
-    this.preffixText = "",
-    this.selectedValue,
-    this.labelIndex = 0,
-    this.autoSelectLastIndex = false,
-    this.direction = Axis.horizontal,
-    this.isExpanded = true,
-    this.hintText = "",
-  });
+
+  const LabelWithDropdown(
+      {super.key,
+      this.labelText = "",
+      required this.dropdownList,
+      required this.onChange,
+      this.preffixText = "",
+      this.selectedValue,
+      this.labelIndex = 0,
+      this.autoSelectLastIndex = false,
+      this.direction = Axis.horizontal,
+      this.isExpanded = true,
+      this.hintText = "",
+      this.alignmentCenter});
 
   @override
   State<LabelWithDropdown> createState() => _LabelWithDropdownState();
@@ -113,16 +115,26 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                         ) =>
                             DropdownMenuItem<String>(
                           value: e,
-                          child: Center(
-                            child: Text(
-                              e,
-                              textAlign: TextAlign.center,
-                              style: textTheme.displayMedium!.copyWith(
-                                fontWeight: FontWeight.bold,
-                                color: ColorsPallete.blue80,
-                              ),
-                            ),
-                          ),
+                          child: (widget.alignmentCenter != null &&
+                                  widget.alignmentCenter!)
+                              ? Text(
+                                  e,
+                                  textAlign: TextAlign.center,
+                                  style: textTheme.displayMedium!.copyWith(
+                                    fontWeight: FontWeight.bold,
+                                    color: ColorsPallete.blue80,
+                                  ),
+                                )
+                              : Center(
+                                  child: Text(
+                                    e,
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.displayMedium!.copyWith(
+                                      fontWeight: FontWeight.bold,
+                                      color: ColorsPallete.blue80,
+                                    ),
+                                  ),
+                                ),
                         ),
                       )
                       .toList(),
@@ -208,23 +220,36 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButtonFormField2<String>(
                     isExpanded: true,
-                    decoration: const InputDecoration(border: InputBorder.none, contentPadding: EdgeInsets.all(0)),
+                    decoration: const InputDecoration(
+                        border: InputBorder.none,
+                        contentPadding: EdgeInsets.all(0)),
                     items: widget.dropdownList
                         .map((
                           e,
                         ) =>
                             DropdownMenuItem<String>(
                               value: e,
-                              child: Center(
-                                child: Text(
-                                  e,
-                                  textAlign: TextAlign.center,
-                                  style: textTheme.displayMedium!.copyWith(
-                                    fontWeight: FontWeight.bold,
-                                    color: ColorsPallete.blue80,
-                                  ),
-                                ),
-                              ),
+                              child: (widget.alignmentCenter != null &&
+                                      widget.alignmentCenter!)
+                                  ? Text(
+                                      e,
+                                      textAlign: TextAlign.center,
+                                      style: textTheme.displayMedium!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        color: ColorsPallete.blue80,
+                                      ),
+                                    )
+                                  : Center(
+                                      child: Text(
+                                        e,
+                                        textAlign: TextAlign.center,
+                                        style:
+                                            textTheme.displayMedium!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: ColorsPallete.blue80,
+                                        ),
+                                      ),
+                                    ),
                             ))
                         .toList(),
                     value: _selectedValue!,
