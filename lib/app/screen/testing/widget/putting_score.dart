@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/models/test/putting_point.dart';
+import 'package:inside_golf_mobile/app/models/testing/putting_point_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/score_model.dart';
 
 import '../../../../core/theme/color_pallete.dart';
-import '../../../models/test/score.dart';
 
 class PuttingScore extends StatefulWidget {
-  final List<Score> score;
+  final List<ScoreModel> score;
 
   const PuttingScore(this.score, {super.key});
 
@@ -14,8 +14,8 @@ class PuttingScore extends StatefulWidget {
 }
 
 class _PuttingScoreState extends State<PuttingScore> {
-  late List<Score> score;
-  PuttingPoint? pointSelected;
+  late List<ScoreModel> score;
+  PuttingPointModel? pointSelected;
 
   @override
   void initState() {
@@ -55,13 +55,13 @@ class _PuttingScoreState extends State<PuttingScore> {
                   border: Border.all(color: Colors.grey),
                 ),
                 child: DropdownButtonHideUnderline(
-                  child: DropdownButton<PuttingPoint>(
+                  child: DropdownButton<PuttingPointModel>(
                     value: score[index].score.first,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     iconSize: 24,
                     style: const TextStyle(color: ColorsPallete.blue80,fontWeight: FontWeight.bold,fontSize: 20),
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
-                    onChanged: (PuttingPoint? value) {
+                    onChanged: (PuttingPointModel? value) {
                       setState(() {
                         pointSelected = value!;
                       });
@@ -69,8 +69,8 @@ class _PuttingScoreState extends State<PuttingScore> {
                     isExpanded: true,
                     items: score[index]
                         .score
-                        .map<DropdownMenuItem<PuttingPoint>>((PuttingPoint value) {
-                      return DropdownMenuItem<PuttingPoint>(
+                        .map<DropdownMenuItem<PuttingPointModel>>((PuttingPointModel value) {
+                      return DropdownMenuItem<PuttingPointModel>(
                         value: value,
                         child: Container(
                             alignment: Alignment.center,child: Text("${value.point}")),

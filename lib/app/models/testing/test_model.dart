@@ -1,4 +1,4 @@
-class Test{
+class TestModel{
    String titleTest;
    String? typeTestChoosing;
    List<String>? situationType;
@@ -6,5 +6,5 @@ class Test{
    String? levelChoosing;
 
 
-   Test(this.titleTest,{this.typeTestChoosing,this.situationType,this.levelType,this.levelChoosing});
+   TestModel(this.titleTest,{this.typeTestChoosing,this.situationType,this.levelType,this.levelChoosing});
 }

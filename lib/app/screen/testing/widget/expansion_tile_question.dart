@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/models/testing/type_question_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-
-import '../../../models/test/type_question.dart';
 
 class ExpansionTileQuestion extends StatefulWidget {
   final String title;
-  final List<TypeQuestion> questions;
+  final List<TypeQuestionModel> questions;
 
   const ExpansionTileQuestion(this.title, this.questions, {super.key});
 
@@ -15,7 +14,7 @@ class ExpansionTileQuestion extends StatefulWidget {
 
 class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
   late String theTitle;
-  late List<TypeQuestion> theQuestions;
+  late List<TypeQuestionModel> theQuestions;
   bool _isExpanded = true;
 
   @override

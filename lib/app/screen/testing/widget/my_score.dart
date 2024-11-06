@@ -1,19 +1,19 @@
 
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/index_estime.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/putting_score.dart';
 
 import '../../../../core/theme/color_pallete.dart';
-import '../../../models/test/Test.dart';
-import '../../../models/test/putting_point.dart';
-import '../../../models/test/score.dart';
+import '../../../models/testing/putting_point_model.dart';
+import '../../../models/testing/score_model.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dropdown/label_with_dropdown.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
 class MyScore extends StatefulWidget {
-  final Test test;
+  final TestModel test;
 
   const MyScore(this.test, {super.key});
 
@@ -22,7 +22,7 @@ class MyScore extends StatefulWidget {
 }
 
 class _MyScoreState extends State<MyScore> {
-  late Test test;
+  late TestModel test;
 
   @override
   void initState() {
@@ -98,59 +98,59 @@ class _MyScoreState extends State<MyScore> {
                     ),
                     const Gap(32),
                     PuttingScore([
-                      Score("30m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("30m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("35m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("35m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("40m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("40m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("45m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("45m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("50m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("50m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("55m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("55m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("60m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("60m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("70m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("70m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
-                      Score("75m", [
-                        PuttingPoint(point: 0),
-                        PuttingPoint(point: 1),
-                        PuttingPoint(point: 2),
-                        PuttingPoint(point: 4),
+                      ScoreModel("75m", [
+                        PuttingPointModel(point: 0),
+                        PuttingPointModel(point: 1),
+                        PuttingPointModel(point: 2),
+                        PuttingPointModel(point: 4),
                       ]),
                     ]),
                     const Gap(32),

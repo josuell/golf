@@ -3,14 +3,13 @@ import 'dart:ui';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-
-import '../../../models/test/Test.dart';
 import '../../../widgets/dropdown/label_with_dropdown.dart';
 
 class TestButton extends StatefulWidget {
-  final Test test;
+  final TestModel test;
   final Function()? onStartTest;
 
   const TestButton(this.test, {this.onStartTest, super.key});

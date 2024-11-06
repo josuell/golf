@@ -2,13 +2,12 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/test/type_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/test_button.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
-
-import '../../../models/test/Test.dart';
+import '../../../models/testing/test_model.dart';
+import '../../../models/testing/type_question_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
@@ -23,16 +22,16 @@ class StartingTestPracticeScreen extends StatefulWidget {
 class _StartingTestPracticeScreenState
     extends State<StartingTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
-  List<Test> testChoosing = [];
+  List<TestModel> testChoosing = [];
 
   @override
   void initState() {
     super.initState();
     testChoosing = [
-      Test("Test putting - Distance", levelType: ["1m", "3m"],situationType: ["Plat","En Pentes"],levelChoosing: "En Pentes",typeTestChoosing: "1m"),
-      Test("Test putting - circuit 9T ou 18T sur un green",
+      TestModel("Test putting - Distance", levelType: ["1m", "3m"],situationType: ["Plat","En Pentes"],levelChoosing: "En Pentes",typeTestChoosing: "1m"),
+      TestModel("Test putting - circuit 9T ou 18T sur un green",
           levelType: ["Circuit 9T", "Circuit 18T"],situationType: ["Plat","En Pentes"],levelChoosing: "En Pentes", typeTestChoosing: "Circuit 9T"),
-      Test("Test putting - Stroke gained"),
+      TestModel("Test putting - Stroke gained"),
     ];
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network, '',
@@ -106,12 +105,12 @@ class _StartingTestPracticeScreenState
                   children: [
                     ExpansionTileQuestion(
                         "Connaissez vous votre niveau de jeu au Putting?", [
-                      TypeQuestion.new(1, '1. Choisir un test'),
-                      TypeQuestion.new(2,
+                      TypeQuestionModel.new(1, '1. Choisir un test'),
+                      TypeQuestionModel.new(2,
                           '2. Réaliser et noter vos scores en quelques instant'),
-                      TypeQuestion.new(
+                      TypeQuestionModel.new(
                           1, '3. Profitez des corrections personnalisés'),
-                      TypeQuestion.new(4,
+                      TypeQuestionModel.new(4,
                           '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
                     ]),
                     const Gap(17),

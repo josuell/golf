@@ -3,13 +3,12 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
-
-import '../../../models/test/Test.dart';
+import '../../../models/testing/test_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
-  final Test theChoosingTest;
+  final TestModel theChoosingTest;
   const ScoringTestPracticeScreen(this.theChoosingTest,{super.key});
 
   @override
@@ -18,7 +17,7 @@ class ScoringTestPracticeScreen extends StatefulWidget {
 
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
-  late Test test;
+  late TestModel test;
 
   @override
   void initState() {
