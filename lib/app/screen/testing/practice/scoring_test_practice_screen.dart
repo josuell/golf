@@ -1,6 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
 
 import '../../../models/test/Test.dart';
@@ -18,6 +19,7 @@ class ScoringTestPracticeScreen extends StatefulWidget {
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   late Test test;
+
   @override
   void initState() {
     super.initState();
@@ -62,13 +64,14 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   Widget build(BuildContext context) {
     return Scaffold(
       body: SafeArea(
-        child: SingleChildScrollView(
-          child: Column(
-            children: [
-              Padding(
-                padding: const EdgeInsets.only(bottom: 13.0),
-                child: Positioned(
-                  top: 0,
+        child: Stack(
+          children: [
+              Positioned(
+                top: 0,
+                left: 0,
+                right: 0,
+                child: Padding(
+                  padding: const EdgeInsets.only(bottom: 13.0),
                   child: SizedBox(
                     width: MediaQuery.of(context).size.width,
                     child: CustomAppBar(
@@ -78,15 +81,26 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                   ),
                 ),
               ),
-              SafeArea(
-                bottom: false,
-                child: CustomBetterPlayer(
-                  controller: _betterPlayerController!,
-                ),
+            Padding(
+              padding: const EdgeInsets.only(top:60.0),
+              child: SingleChildScrollView(
+                child: Column(
+                children: [
+                  SafeArea(
+                    bottom: false,
+                    child: CustomBetterPlayer(
+                      controller: _betterPlayerController!,
+                    ),
+                  ),
+                  MyScore(test),
+                  const Padding(
+                    padding: EdgeInsets.all(16.0),
+                    child: Visibility(visible: true,child: BoosterPage()),
+                  )
+                ],
+                          ),
               ),
-              MyScore(test)
-            ],
-          ),
+            )],
         ),
       ),
     );

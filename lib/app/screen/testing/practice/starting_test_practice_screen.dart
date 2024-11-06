@@ -107,11 +107,11 @@ class _StartingTestPracticeScreenState
                     ExpansionTileQuestion(
                         "Connaissez vous votre niveau de jeu au Putting?", [
                       TypeQuestion.new(1, '1. Choisir un test'),
-                      TypeQuestion.new(1,
+                      TypeQuestion.new(2,
                           '2. Réaliser et noter vos scores en quelques instant'),
                       TypeQuestion.new(
                           1, '3. Profitez des corrections personnalisés'),
-                      TypeQuestion.new(1,
+                      TypeQuestion.new(4,
                           '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
                     ]),
                     const Gap(17),
