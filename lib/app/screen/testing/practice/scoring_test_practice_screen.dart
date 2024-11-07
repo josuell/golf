@@ -80,7 +80,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                     width: MediaQuery.of(context).size.width,
                     child: CustomAppBar(
                       // isWhite: true,
-                      title: "${test.titleTest} - ${test.typeTestChoosing??""}",
+                      title: "${test.name} - ${test.levelChoosen!=null?test.levelChoosen!.parcoursType:""}",
                     ),
                   ),
                 ),
