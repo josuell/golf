@@ -27,63 +27,60 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
   @override
   Widget build(BuildContext context) {
 
-    return Padding(
-      padding: const EdgeInsets.all(8.0),
-      child: ExpansionTile(
-          backgroundColor: ColorsPallete.blue80,
-          collapsedBackgroundColor: ColorsPallete.blue80,
-          iconColor: Colors.white,
-          collapsedIconColor: Colors.white,
-          shape:
-              RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
-          collapsedShape: const RoundedRectangleBorder(
-              borderRadius: BorderRadius.all(Radius.circular(16))),
-          initiallyExpanded: _isExpanded,
-          onExpansionChanged: (expanded) {
-            setState(() {
-              _isExpanded = expanded;
-            });
-          },
-          title: Text(
-            theTitle,
-            maxLines: 2,
-            overflow: TextOverflow.ellipsis,
-            style: const TextStyle(
-                color: Colors.white, fontWeight: FontWeight.bold),
-          ),
-          children: [
-            Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: ListView.separated(
-                  separatorBuilder: (BuildContext context, int index) =>
-                      const Divider(
-                        color: ColorsPallete.blue60,
-                      ),
-                  itemCount: theQuestions.length,
-                  physics: const NeverScrollableScrollPhysics(),
-                  shrinkWrap: true,
-                  itemBuilder: (BuildContext context, int index) {
-                    int key = theQuestions[index].type;
-                    double fontSize = 18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
+    return ExpansionTile(
+        backgroundColor: ColorsPallete.blue80,
+        collapsedBackgroundColor: ColorsPallete.blue80,
+        iconColor: Colors.white,
+        collapsedIconColor: Colors.white,
+        shape:
+            RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        collapsedShape: const RoundedRectangleBorder(
+            borderRadius: BorderRadius.all(Radius.circular(16))),
+        initiallyExpanded: _isExpanded,
+        onExpansionChanged: (expanded) {
+          setState(() {
+            _isExpanded = expanded;
+          });
+        },
+        title: Text(
+          theTitle,
+          maxLines: 2,
+          overflow: TextOverflow.ellipsis,
+          style: const TextStyle(
+              color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        children: [
+          Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: ListView.separated(
+                separatorBuilder: (BuildContext context, int index) =>
+                    const Divider(
+                      color: ColorsPallete.blue60,
+                    ),
+                itemCount: theQuestions.length,
+                physics: const NeverScrollableScrollPhysics(),
+                shrinkWrap: true,
+                itemBuilder: (BuildContext context, int index) {
+                  int key = theQuestions[index].type;
+                  double fontSize = 18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
 
-                    fontSize = fontSize < 10 ? 10 : fontSize;
-                    return Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Text(
-                        theQuestions[index].title,
-                        maxLines: 2,
-                        overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontWeight: FontWeight.bold,
-                          fontSize: fontSize,
-                        ),
+                  fontSize = fontSize < 10 ? 10 : fontSize;
+                  return Padding(
+                    padding: const EdgeInsets.all(8.0),
+                    child: Text(
+                      theQuestions[index].title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: TextStyle(
+                        color: Colors.white,
+                        fontWeight: FontWeight.bold,
+                        fontSize: fontSize,
                       ),
-                    );
-                  }),
-            )
-          ]
-          ),
-    );
+                    ),
+                  );
+                }),
+          )
+        ]
+        );
   }
 }

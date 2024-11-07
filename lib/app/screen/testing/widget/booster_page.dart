@@ -106,6 +106,7 @@ class _BoosterPageState extends State<BoosterPage> {
         const Gap(16),
         CustomButton(
             backgroundColor: ColorsPallete.green80,
+            borderColor: Colors.transparent,
             text: Text(
               "terminser le test".toUpperCase(),
               style: const TextStyle(

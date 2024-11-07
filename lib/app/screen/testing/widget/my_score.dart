@@ -2,7 +2,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
-import 'package:inside_golf_mobile/app/screen/testing/widget/index_estime.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/index_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/putting_score.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -10,7 +10,6 @@ import '../../../models/testing/putting_point_model.dart';
 import '../../../models/testing/score_model.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dropdown/label_with_dropdown.dart';
-import '../../../widgets/progress/custom_circular_progress.dart';
 
 class MyScore extends StatefulWidget {
   final TestModel test;
@@ -56,46 +55,7 @@ class _MyScoreState extends State<MyScore> {
                       notAlignmentCenter: true,
                     ),
                     const Gap(32),
-                    Card(
-                      color: ColorsPallete.blue,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: Row(
-                          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                          children: [
-                            const Expanded(
-                              child: IndexEstime(),
-                            ),
-                            Expanded(
-                              child: Column(
-                                children: [
-                                  Container(
-                                    width: 1,
-                                    height: 100,
-                                    color: ColorsPallete.blue80,
-                                  ),
-                                ],
-                              ),
-                            ),
-                            const Expanded(
-                              child: CustomCircularProgress(
-                                radius: 40,
-                                lineWidth: 10,
-                                textPadding: EdgeInsets.all(0.0),
-                                labelValue: "31",
-                                labelIndicator: "",
-                                backgroundColor: ColorsPallete.blue10,
-                                title: "Total de points",
-                                titleStyle: TextStyle(
-                                    color: ColorsPallete.blue80,
-                                    fontWeight: FontWeight.bold),
-                                color: ColorsPallete.green60,
-                              ),
-                            )
-                          ],
-                        ),
-                      ),
-                    ),
+                    IndexScreen(),
                     const Gap(32),
                     PuttingScore([
                       ScoreModel("30m", [
