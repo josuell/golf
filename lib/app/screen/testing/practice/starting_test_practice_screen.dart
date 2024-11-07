@@ -103,16 +103,19 @@ class _StartingTestPracticeScreenState
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
                   children: [
-                    ExpansionTileQuestion(
-                        "Connaissez vous votre niveau de jeu au Putting?", [
-                      TypeQuestionModel.new(1, '1. Choisir un test'),
-                      TypeQuestionModel.new(2,
-                          '2. Réaliser et noter vos scores en quelques instant'),
-                      TypeQuestionModel.new(
-                          1, '3. Profitez des corrections personnalisés'),
-                      TypeQuestionModel.new(4,
-                          '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
-                    ]),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ExpansionTileQuestion(
+                          "Connaissez vous votre niveau de jeu au Putting?", [
+                        TypeQuestionModel.new(1, '1. Choisir un test'),
+                        TypeQuestionModel.new(2,
+                            '2. Réaliser et noter vos scores en quelques instant'),
+                        TypeQuestionModel.new(
+                            1, '3. Profitez des corrections personnalisés'),
+                        TypeQuestionModel.new(4,
+                            '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
+                      ]),
+                    ),
                     const Gap(17),
                     ListView.builder(
                       itemCount: testChoosing.length,
@@ -126,7 +129,7 @@ class _StartingTestPracticeScreenState
                               pushScreenWithNavBar(
                                   context,
                                   ScoringTestPracticeScreen(
-                                      testChoosing[index]));
+                                      testChoosing[index],/*(testChoosing[index].titleTest.compareTo("Test putting - Stroke gained")==0)?true:*/false));
                             },
                           )
                         ;
