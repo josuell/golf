@@ -4,14 +4,15 @@ import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/mise_en_jeu_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
-import '../../../models/testing/test_model.dart';
+import '../../../models/testing/option_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
+  final String testName;
   final bool isPlayGame;
-  final TestModel theChoosingTest;
-  const ScoringTestPracticeScreen(this.theChoosingTest,this.isPlayGame,{super.key});
+  final OptionModel exerciseTest;
+  const ScoringTestPracticeScreen(this.testName,this.exerciseTest,this.isPlayGame,{super.key});
 
   @override
   State<ScoringTestPracticeScreen> createState() => _ScoringTestPracticeScreenState();
@@ -19,15 +20,16 @@ class ScoringTestPracticeScreen extends StatefulWidget {
 
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
-  late TestModel test;
+  late OptionModel test;
   bool playGame = false;
-
+late String testName;
 
   @override
   void initState() {
     super.initState();
-    test = widget.theChoosingTest;
+    test = widget.exerciseTest;
     playGame = widget.isPlayGame;
+    testName = widget.testName;
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network, '',
       // provider.subProgramDetails!.video!.videoUrl!,
@@ -80,7 +82,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                     width: MediaQuery.of(context).size.width,
                     child: CustomAppBar(
                       // isWhite: true,
-                      title: "${test.titleTest} - ${test.typeTestChoosing??""}",
+                      title: "$testName - ${test.nomOption} ${(test.situationChoosen!=null )?" - ""${test.situationChoosen!.nameCourse}":""}",
                     ),
                   ),
                 ),
@@ -97,9 +99,9 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                     ),
                   ),
                   (playGame)?const MiseEnJeuScreen():MyScore(test),
-                  const Padding(
-                    padding: EdgeInsets.all(16.0),
-                    child: Visibility(visible: true,child: BoosterPage()),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Visibility(visible: true,child: BoosterPage(testName)),
                   )
                 ],
                           ),

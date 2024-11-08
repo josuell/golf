@@ -5,13 +5,22 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../widgets/button/custom_button.dart';
 
 class BoosterPage extends StatefulWidget {
-  const BoosterPage({super.key});
+  final String nameTest;
+  const BoosterPage(this.nameTest,{super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
 }
 
 class _BoosterPageState extends State<BoosterPage> {
+  late String nametest ;
+
+  @override
+  void initState() {
+    super.initState();
+    nametest = widget.nameTest;
+  }
+
   @override
   Widget build(BuildContext context) {
     return Column(
@@ -74,16 +83,16 @@ class _BoosterPageState extends State<BoosterPage> {
               child: Column(
                 // mainAxisSize: MainAxisSize.min,
                 children: [
-                  const Padding(
-                    padding: EdgeInsets.only(bottom: 8.0),
+                   Padding(
+                    padding: const EdgeInsets.only(bottom: 8.0),
                     child: Center(
                       child: Text(
-                        "Je veux booster mon chipping",
+                        "Je veux booster mon $nametest",
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: TextStyle(
+                        style: const TextStyle(
                             wordSpacing: 2.0,
                             color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                       ),

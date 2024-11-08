@@ -1,10 +1,10 @@
+
+import 'package:inside_golf_mobile/app/models/testing/type_exercise_model.dart';
+
 class TestModel{
-   String titleTest;
-   String? typeTestChoosing;
-   List<String>? situationType;
-   List<String>? levelType;
-   String? levelChoosing;
+   String name;
+   String? urlVideo;
+  TypeExerciseModel exerciseTest;
 
-
-   TestModel(this.titleTest,{this.typeTestChoosing,this.situationType,this.levelType,this.levelChoosing});
+   TestModel(this.name,this.exerciseTest,{this.urlVideo});
 }
