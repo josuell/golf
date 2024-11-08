@@ -6,7 +6,10 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
-import 'package:inside_golf_mobile/app/models/testing/chipping_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/exercise_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/mise_en_jeu_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/type_exercise_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/home_test_practice.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
@@ -20,10 +23,14 @@ import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
+import '../models/testing/course_type_model.dart';
 import '../models/testing/putting_model.dart';
+import '../models/testing/situation_model.dart';
+import '../models/testing/type_question_model.dart';
 
 class NavbarMainScreen extends StatefulWidget {
   final Widget? initialScreen;
+
   const NavbarMainScreen({
     super.key,
     this.initialScreen,
@@ -42,7 +49,8 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
   @override
   void initState() {
     controller = PersistentTabController(initialIndex: tabIndex);
-    HelperProvider provider = Provider.of<HelperProvider>(context, listen: false);
+    HelperProvider provider =
+        Provider.of<HelperProvider>(context, listen: false);
 
     provider.setPersistenNavbarConfig(
       controller: controller,
@@ -75,7 +83,8 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
 
-    return Consumer2<ProfilProvider, HelperProvider>(builder: (context, profilProvider, helperProvider, _) {
+    return Consumer2<ProfilProvider, HelperProvider>(
+        builder: (context, profilProvider, helperProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onProfilError) {
           setState(() {
@@ -115,7 +124,9 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.calendarIcon,
-                    color: tabIndex == 0 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    color: tabIndex == 0
+                        ? ColorsPallete.green60
+                        : ColorsPallete.gray60,
                   ),
                   title: word.myPlan,
                   textStyle: textTheme.displayMedium!.copyWith(
@@ -127,11 +138,101 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
               ),
               PersistentTabConfig(
                 // screen: const TestingHomeScreen(),
-                screen: HomeTestPractice([PuttingModel("Test putting",[]),ChippingModel("Test chipping",[])/*,"Test bunker","Test wedging","Test swing","Test driving",*/]),
+                screen: HomeTestPractice([
+                  PuttingModel(
+                      "Test putting",
+                      TypeExerciseModel(
+                          ExerciseModel(
+                              "Connaissez vous votre niveau de jeu au Putting?",
+                              [
+                                TypeQuestionModel(1, '1. Choisir un test'),
+                                TypeQuestionModel(1,
+                                    '2. Réaliser et noter vos scores en quelques instant'),
+                                TypeQuestionModel(1,
+                                    '3. Profitez des corrections personnalisés'),
+                                TypeQuestionModel(1,
+                                    '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
+                              ],
+                              false),
+                          [
+                            OptionModel(
+                                "Distance",
+                                "url",
+                                situations:[
+                                  SituationModel("1M", level: [
+                                    LevelModel("0"),
+                                    LevelModel("1"),
+                                    LevelModel("2"),
+                                  ]),
+                                  SituationModel("3M", level: [
+                                    LevelModel("0"),
+                                    LevelModel("1"),
+                                    LevelModel("2"),
+                                  ]),
+                                  SituationModel("Pentes", level: [
+                                    LevelModel("0"),
+                                    LevelModel("1"),
+                                    LevelModel("2"),
+                                    LevelModel("4"),
+                                  ]),
+                                ]),
+                            OptionModel(
+                                "Circuit 9T ou 18T sur un green",
+                                "url", situations:[
+                              SituationModel("Circuit 9T", level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("Circuit 18T", level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                            ],),
+                            OptionModel(
+                                "Stroke gained",
+                                "url"),
+                          ])),
+                  MiseEnJeuModel(
+                      "Test Mise en jeu",
+                      TypeExerciseModel(
+                          ExerciseModel(
+                              "Connaissez vous votre niveau de jeu au Putting?",
+                              [
+                                TypeQuestionModel(1, '1. Choisir un test'),
+                                TypeQuestionModel(1,
+                                    '2. Réaliser et noter vos scores en quelques instants'),
+                                TypeQuestionModel(1,
+                                    '3. Votre niveau de jeu s’affichera pour ensuite être présent sur l’écran d’accueil.'),
+                                TypeQuestionModel(1,
+                                    ' 2 moyens de vous tester :'),
+                                TypeQuestionModel(4,
+                                    'Test de votre Hcp '),
+                                TypeQuestionModel(4,
+                                    ' Test stroke-gained ( voir la vidéo explications )'),
+                              ],
+                              true),
+                          [
+                            OptionModel(
+                                "Démarrer le teste mise en jeu",
+                                "url",
+                                situations:[
+                                  SituationModel("test driver", level: [
+                                    LevelModel("0"),
+                                    LevelModel("1"),
+                                    LevelModel("2"),
+                                  ]),
+                                ])
+                          ])),
+
+                ]),
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.testingIcon,
-                    color: tabIndex == 1 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    color: tabIndex == 1
+                        ? ColorsPallete.green60
+                        : ColorsPallete.gray60,
                   ),
                   title: word.testing,
                   textStyle: textTheme.displayMedium!.copyWith(
@@ -146,7 +247,9 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: SvgPicture.asset(
                     AppIconAssets.trainingIcon,
-                    color: tabIndex == 2 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    color: tabIndex == 2
+                        ? ColorsPallete.green60
+                        : ColorsPallete.gray60,
                   ),
                   title: word.training,
                   textStyle: textTheme.displayMedium!.copyWith(
@@ -161,7 +264,9 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.videoIcon,
-                    color: tabIndex == 3 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    color: tabIndex == 3
+                        ? ColorsPallete.green60
+                        : ColorsPallete.gray60,
                   ),
                   title: word.video,
                   textStyle: textTheme.displayMedium!.copyWith(

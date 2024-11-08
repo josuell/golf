@@ -1,17 +1,17 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/index_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/putting_score.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../models/testing/option_model.dart';
 import '../../../models/testing/putting_point_model.dart';
 import '../../../models/testing/score_model.dart';
 import '../../../widgets/button/custom_button.dart';
 
 class MyScore extends StatefulWidget {
-  final TestModel test;
+  final OptionModel test;
 
   const MyScore(this.test, {super.key});
 
@@ -20,7 +20,7 @@ class MyScore extends StatefulWidget {
 }
 
 class _MyScoreState extends State<MyScore> {
-  late TestModel test;
+  late OptionModel test;
 
   @override
   void initState() {
@@ -42,7 +42,7 @@ class _MyScoreState extends State<MyScore> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     if (test.situations != null)
-                      SituationScreen(test),
+                      SituationScreen(test.situations!),
                     const Gap(32),
                     const IndexScreen(),
                     const Gap(32),

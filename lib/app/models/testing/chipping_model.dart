@@ -1,7 +1,5 @@
 import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 
 class ChippingModel extends TestModel{
-  ChippingModel(super.name, super.questions);
-
-
+  ChippingModel(super.name, super.exerciseTest);
 }

@@ -37,7 +37,7 @@ class _MiseEnJeuScreenState extends State<MiseEnJeuScreen> {
             child: IndexScreen(),
           ),
           const Padding(
-            padding: EdgeInsets.all(8.0),
+            padding: EdgeInsets.all(16.0),
             child: PointMisEnJeuScreen(),
           ),
           const Gap(9),

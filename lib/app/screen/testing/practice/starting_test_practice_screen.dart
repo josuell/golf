@@ -2,14 +2,12 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/course_type_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/test_button.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import '../../../models/testing/test_model.dart';
-import '../../../models/testing/type_question_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
@@ -25,45 +23,14 @@ class StartingTestPracticeScreen extends StatefulWidget {
 class _StartingTestPracticeScreenState
     extends State<StartingTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
-  List<TestModel> testChoosing = [];
   late TestModel test;
+  late List<OptionModel> models;
 
   @override
   void initState() {
     super.initState();
     test = widget.choosingTest;
-    testChoosing = [
-      TestModel("Test putting - Distance", [
-        TypeQuestionModel(1, '1. Choisir un test'),
-        TypeQuestionModel(2,
-            '2. Réaliser et noter vos scores en quelques instant'),
-        TypeQuestionModel(
-            1, '3. Profitez des corrections personnalisés'),
-        TypeQuestionModel(4,
-            '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
-      ], level: [LevelModel("1m"), LevelModel("3m")],
-          situations: [SituationModel("Plat"),SituationModel("En Pentes")]),
-      TestModel("Test putting - circuit 9T ou 18T sur un green", [
-        TypeQuestionModel(1, '1. Choisir un test'),
-        TypeQuestionModel(2,
-            '2. Réaliser et noter vos scores en quelques instant'),
-        TypeQuestionModel(
-            1, '3. Profitez des corrections personnalisés'),
-        TypeQuestionModel(4,
-            '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
-      ],
-          level: [LevelModel("Circuit 9T"), LevelModel("Circuit 18T")],
-          situations: [SituationModel("Plat"),SituationModel("En Pentes")]),
-      TestModel("Test putting - Stroke gained", [
-        TypeQuestionModel(1, '1. Choisir un test'),
-        TypeQuestionModel(2,
-            '2. Réaliser et noter vos scores en quelques instant'),
-        TypeQuestionModel(
-            1, '3. Profitez des corrections personnalisés'),
-        TypeQuestionModel(4,
-            '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
-      ]),
-    ];
+    models = test.exerciseTest.options;
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network, '',
       // provider.subProgramDetails!.video!.videoUrl!,
@@ -137,22 +104,27 @@ class _StartingTestPracticeScreenState
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ExpansionTileQuestion(
-                          "Connaissez vous votre niveau de jeu au Putting?",test.questions),
+                          test.exerciseTest.exerciseModel.titleExercise,test.exerciseTest.exerciseModel.questions),
                     ),
                     const Gap(17),
+                    // SituationScreen(
+                    //     testChoosing
+                    // )
                     ListView.builder(
-                      itemCount: testChoosing.length,
+                      itemCount: models.length,
                       physics: const NeverScrollableScrollPhysics(),
                       shrinkWrap: true,
-                      itemBuilder: (BuildContext context, int index) {
+                      itemBuilder: (context, index) {
                         return TestButton(
-                            testChoosing[index],
-                            onStartTest: (level){
-                              testChoosing[index].levelChoosen = level;
+                            models[index],
+                            onStartTest: (situation){
+                              models[index].situationChoosen = situation;
                               pushScreenWithNavBar(
                                   context,
                                   ScoringTestPracticeScreen(
-                                      testChoosing[index],/*(testChoosing[index].titleTest.compareTo("Test putting - Stroke gained")==0)?true:*/false));
+                                    test.name,
+                                      models[index],
+                                      test.exerciseTest.exerciseModel.isMiseEnJeu));
                             },
                           )
                         ;

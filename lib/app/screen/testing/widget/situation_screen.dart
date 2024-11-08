@@ -1,14 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 
 class SituationScreen extends StatefulWidget {
-  final TestModel testModel;
+  final List<SituationModel> situations;
 
-  const SituationScreen(this.testModel, {super.key});
+  const SituationScreen(this.situations, {super.key});
 
   @override
   State<SituationScreen> createState() => _SituationScreenState();
@@ -21,7 +20,7 @@ class _SituationScreenState extends State<SituationScreen> {
   @override
   void initState() {
     super.initState();
-    situationType = widget.testModel.situations!;
+    situationType = widget.situations;
     situationModel = situationType.first;
   }
 
@@ -55,7 +54,6 @@ class _SituationScreenState extends State<SituationScreen> {
               onChanged: (SituationModel? value) {
                 setState(() {
                   situationModel = value!;
-                  widget.testModel.situationChoosen = value;
                 });
               },
               isExpanded: true,
