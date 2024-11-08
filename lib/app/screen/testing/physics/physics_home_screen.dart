@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/testing/practice/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -21,9 +21,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
     return Scaffold(
       backgroundColor: Colors.transparent,
       body: Container(
-        margin: const EdgeInsets.only(
-          top: 90,
-        ),
+        margin: const EdgeInsets.only(top: 90),
         padding: const EdgeInsets.symmetric(horizontal: 16),
         child: Column(
           children: [
@@ -42,7 +40,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                     PercentTestingModel(value: 25, label: word.coordination),
                     PercentTestingModel(value: 18, label: word.flexibility),
                   ],
-                  title: word.practice,
+                  title: word.physical,
                   value: 57.6,
                   index: "%",
                 ),

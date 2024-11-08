@@ -47,6 +47,8 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
           backgroundColor: widget.backgroundColor!,
           percent: widget.percent!,
           progressColor: widget.color,
+          animateFromLastPercent: true,
+          rotateLinearGradient: true,
           circularStrokeCap: CircularStrokeCap.round,
           center: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),

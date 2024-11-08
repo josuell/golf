@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/screen/testing/practice/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/image_home_total_score.dart';
 import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -45,8 +45,11 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    double availableWidth = MediaQuery.of(context).size.width * 0.4; // Adjust based on layout needs
+    double itemSize = availableWidth / 3.5;
+
     return SizedBox(
-      height: 260,
+      height: 270,
       child: Row(
         children: [
           Expanded(
@@ -73,7 +76,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                           PercentTestingModel model = pages[pageIndex][gridIndex];
                           return CustomCircularProgress(
                             labelValue: model.value.toString(),
-                            radius: 45,
+                            radius: itemSize,
                             percent: model.value / 100,
                             labelIndicator: model.label,
                             labelValueStyle: textTheme.titleLarge!.copyWith(
@@ -95,21 +98,24 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                 ),
                 Visibility(
                   visible: pages.length > 1,
-                  child: AnimatedSmoothIndicator(
-                    activeIndex: pageIndex,
-                    count: pages.length,
-                    effect: const WormEffect(
-                      dotHeight: 10,
-                      dotWidth: 10,
-                      dotColor: ColorsPallete.blue50,
-                      activeDotColor: Colors.white,
+                  child: SizedBox(
+                    height: 0,
+                    child: AnimatedSmoothIndicator(
+                      activeIndex: pageIndex,
+                      count: pages.length,
+                      effect: const WormEffect(
+                        dotHeight: 10,
+                        dotWidth: 10,
+                        dotColor: ColorsPallete.blue50,
+                        activeDotColor: Colors.white,
+                      ),
                     ),
                   ),
                 ),
               ],
             ),
           ),
-          Expanded(
+          Flexible(
             flex: 2,
             child: ImageHomeTotalScore(
               thumbnail: widget.thumbnail,

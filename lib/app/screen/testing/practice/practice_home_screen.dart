@@ -2,7 +2,8 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/testing/practice/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/custom_chart.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -21,38 +22,62 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: Colors.transparent,
-      body: Container(
-        margin: const EdgeInsets.only(
-          top: 90,
-        ),
-        padding: const EdgeInsets.symmetric(horizontal: 16),
-        child: Column(
-          children: [
-            Column(
-              children: [
-                HomeHeaderPage(
-                  thumbnail: SvgPicture.asset(
-                    AppIconAssets.practiceIcon,
-                    height: 73,
-                  ),
-                  percentValue: [
-                    PercentTestingModel(value: 5, label: word.putting, color: ColorsPallete.orange60),
-                    PercentTestingModel(value: 6, label: word.autGreenText, color: ColorsPallete.green50),
-                    PercentTestingModel(value: 10, label: word.attGreenText, color: ColorsPallete.purple60),
-                    PercentTestingModel(value: 25, label: word.faceOff, color: ColorsPallete.blue30),
+      body: SingleChildScrollView(
+        child: Container(
+          margin: const EdgeInsets.only(top: 90),
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    HomeHeaderPage(
+                      thumbnail: SvgPicture.asset(
+                        AppIconAssets.practiceIcon,
+                        height: 73,
+                      ),
+                      percentValue: [
+                        PercentTestingModel(value: 5, label: word.putting, color: ColorsPallete.orange60),
+                        PercentTestingModel(value: 6, label: word.autGreenText, color: ColorsPallete.green50),
+                        PercentTestingModel(value: 10, label: word.attGreenText, color: ColorsPallete.purple60),
+                        PercentTestingModel(value: 25, label: word.faceOff, color: ColorsPallete.blue30),
+                      ],
+                      title: word.practice,
+                      value: 9.5,
+                      index: "HCP",
+                    ),
+                    const Gap(15),
+                    CustomTextButton(
+                      text: word.startTest,
+                      onPressed: () {},
+                    ),
                   ],
-                  title: word.practice,
-                  value: 9.5,
-                  index: "HCP",
                 ),
-                const Gap(15),
-                CustomTextButton(
-                  text: word.startTest,
-                  onPressed: () {},
+              ),
+              const SizedBox(
+                height: 20,
+              ),
+              Container(
+                color: Colors.white,
+                padding: const EdgeInsets.symmetric(horizontal: 16),
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 30,
+                    ),
+                    SizedBox(
+                      height: 300,
+                      width: MediaQuery.of(context).size.width,
+                      child: CustomChartWidget(),
+                    ),
+                    const SizedBox(
+                      height: 100,
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
       ),
     );

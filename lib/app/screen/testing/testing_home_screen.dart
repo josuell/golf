@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/screen/testing/course/course_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physics/physics_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/practice_home_screen.dart';
@@ -27,43 +28,25 @@ class _TestingHomeScreenState extends State<TestingHomeScreen> with SingleTicker
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
       backgroundColor: ColorsPallete.blue80,
-      body: Stack(
-        children: [
-          Positioned.fill(
-            child: Column(
-              children: [
-                const SizedBox(
-                  height: 425,
-                ),
-                Expanded(
-                  child: Container(
-                    height: double.maxFinite,
-                    color: Colors.white,
-                  ),
-                ),
-              ],
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
+        child: CustomTabView(
+          controller: _tabController,
+          items: [
+            TabItem(
+              text: word.practice,
+              widget: const PracticeHomeScreen(),
             ),
-          ),
-          Positioned.fill(
-            child: CustomTabView(
-              controller: _tabController,
-              items: [
-                TabItem(
-                  text: word.practice,
-                  widget: const PracticeHomeScreen(),
-                ),
-                TabItem(
-                  text: word.course,
-                  widget: const CourseHomeScreen(),
-                ),
-                TabItem(
-                  text: word.physical,
-                  widget: const PhysicsHomeScreen(),
-                ),
-              ],
+            TabItem(
+              text: word.course,
+              widget: const CourseHomeScreen(),
             ),
-          ),
-        ],
+            TabItem(
+              text: word.physical,
+              widget: const PhysicsHomeScreen(),
+            ),
+          ],
+        ),
       ),
     );
   }
