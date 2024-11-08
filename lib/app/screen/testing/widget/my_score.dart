@@ -9,7 +9,6 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../models/testing/putting_point_model.dart';
 import '../../../models/testing/score_model.dart';
 import '../../../widgets/button/custom_button.dart';
-import '../../../widgets/dropdown/label_with_dropdown.dart';
 
 class MyScore extends StatefulWidget {
   final TestModel test;
@@ -42,8 +41,7 @@ class _MyScoreState extends State<MyScore> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (test.situationType != null)
-                      SituationScreen(test.situationType!),
+                    if (test.situationType != null) SituationScreen(test.situationType!),
                     const Gap(32),
                     const IndexScreen(),
                     const Gap(32),
@@ -109,8 +107,7 @@ class _MyScoreState extends State<MyScore> {
                         backgroundColor: ColorsPallete.green80,
                         text: Text(
                           "Valider mes scores".toUpperCase(),
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, color: Colors.white),
+                          style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                         ),
                         onPressed: () {})
                   ],

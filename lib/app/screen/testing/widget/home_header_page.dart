@@ -1,0 +1,125 @@
+import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/image_home_total_score.dart';
+import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:smooth_page_indicator/smooth_page_indicator.dart';
+
+class HomeHeaderPage extends StatefulWidget {
+  final Widget thumbnail;
+  final List<PercentTestingModel> percentValue;
+  final String title;
+  final double value;
+  final String index;
+  const HomeHeaderPage({
+    super.key,
+    required this.thumbnail,
+    required this.percentValue,
+    required this.title,
+    required this.value,
+    required this.index,
+  });
+
+  @override
+  State<HomeHeaderPage> createState() => _HomeHeaderPageState();
+}
+
+class _HomeHeaderPageState extends State<HomeHeaderPage> {
+  List<List<PercentTestingModel>> pages = [];
+  int pageIndex = 0;
+
+  void paginateList() {
+    for (int i = 0; i < widget.percentValue.length; i += 4) {
+      pages.add(
+        widget.percentValue.sublist(i, i + 4 > widget.percentValue.length ? widget.percentValue.length : i + 4),
+      );
+    }
+  }
+
+  @override
+  void initState() {
+    super.initState();
+    paginateList();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return SizedBox(
+      height: 260,
+      child: Row(
+        children: [
+          Expanded(
+            flex: 3,
+            child: Column(
+              children: [
+                Expanded(
+                  child: PageView.builder(
+                    itemCount: pages.length,
+                    onPageChanged: (value) {
+                      setState(() {
+                        pageIndex = value;
+                      });
+                    },
+                    itemBuilder: (context, pageIndex) {
+                      return GridView.builder(
+                        itemCount: pages[pageIndex].length,
+                        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          crossAxisCount: 2,
+                        ),
+                        physics: const NeverScrollableScrollPhysics(),
+                        shrinkWrap: true,
+                        itemBuilder: (context, gridIndex) {
+                          PercentTestingModel model = pages[pageIndex][gridIndex];
+                          return CustomCircularProgress(
+                            labelValue: model.value.toString(),
+                            radius: 45,
+                            percent: model.value / 100,
+                            labelIndicator: model.label,
+                            labelValueStyle: textTheme.titleLarge!.copyWith(
+                              fontSize: 30,
+                              color: Colors.white,
+                            ),
+                            labelIndicatorStyle: textTheme.displaySmall!.copyWith(
+                              color: Colors.white,
+                              fontSize: 8,
+                            ),
+                            color: model.color,
+                            backgroundColor: ColorsPallete.blue50,
+                            lineWidth: 10,
+                          );
+                        },
+                      );
+                    },
+                  ),
+                ),
+                Visibility(
+                  visible: pages.length > 1,
+                  child: AnimatedSmoothIndicator(
+                    activeIndex: pageIndex,
+                    count: pages.length,
+                    effect: const WormEffect(
+                      dotHeight: 10,
+                      dotWidth: 10,
+                      dotColor: ColorsPallete.blue50,
+                      activeDotColor: Colors.white,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+          Expanded(
+            flex: 2,
+            child: ImageHomeTotalScore(
+              thumbnail: widget.thumbnail,
+              title: widget.title,
+              value: widget.value,
+              indexValue: widget.index,
+            ),
+          ),
+        ],
+      ),
+    );
+  }
+}

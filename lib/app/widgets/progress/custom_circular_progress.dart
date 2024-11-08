@@ -20,7 +20,7 @@ class CustomCircularProgress extends StatefulWidget {
     required this.labelValue,
     this.labelIndicator,
     this.color = ColorsPallete.blue60,
-    this.title,
+    this.title = "",
     this.backgroundColor = ColorsPallete.gray10,
     this.textPadding,
     this.labelValueStyle,
@@ -39,18 +39,18 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return SizedBox(
-      width: 150,
-      child: Column(
-        children: [
-          CircularPercentIndicator(
-            radius: widget.radius!,
-            lineWidth: widget.lineWidth!,
-            backgroundColor: widget.backgroundColor!,
-            percent: widget.percent!,
-            progressColor: widget.color,
-            circularStrokeCap: CircularStrokeCap.round,
-            center: Column(
+    return Column(
+      children: [
+        CircularPercentIndicator(
+          radius: widget.radius!,
+          lineWidth: widget.lineWidth!,
+          backgroundColor: widget.backgroundColor!,
+          percent: widget.percent!,
+          progressColor: widget.color,
+          circularStrokeCap: CircularStrokeCap.round,
+          center: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 16),
+            child: Column(
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
@@ -64,6 +64,7 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
                   visible: widget.labelIndicator!.isNotEmpty,
                   child: Text(
                     widget.labelIndicator!,
+                    textAlign: TextAlign.center,
                     style: widget.labelIndicatorStyle ??
                         textTheme.titleSmall!.copyWith(
                           fontWeight: FontWeight.normal,
@@ -74,23 +75,23 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
               ],
             ),
           ),
-          Visibility(
-            visible: widget.title!.isNotEmpty,
-            child: Padding(
-              padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
-              child: Text(
-                widget.title!,
-                textAlign: TextAlign.center,
-                style: widget.titleStyle ??
-                    textTheme.displayMedium!.copyWith(
-                      fontWeight: FontWeight.bold,
-                      color: widget.color,
-                    ),
-              ),
+        ),
+        Visibility(
+          visible: widget.title!.isNotEmpty,
+          child: Padding(
+            padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
+            child: Text(
+              widget.title!,
+              textAlign: TextAlign.center,
+              style: widget.titleStyle ??
+                  textTheme.displayMedium!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: widget.color,
+                  ),
             ),
-          )
-        ],
-      ),
+          ),
+        )
+      ],
     );
   }
 }
