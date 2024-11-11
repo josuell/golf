@@ -33,7 +33,7 @@ class _IndexEstimeState extends State<IndexEstime> {
               decoration: BoxDecoration(
                   color: ColorsPallete.green60,
                   shape: BoxShape.circle,
-                  border: Border.all(color: ColorsPallete.blue90, width: 2)),
+                  border: Border.all(color: ColorsPallete.green90, width: 2)),
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
@@ -64,7 +64,7 @@ class _IndexEstimeState extends State<IndexEstime> {
                 decoration: BoxDecoration(
                     color: ColorsPallete.blue10,
                     shape: BoxShape.circle,
-                    border: Border.all(color: ColorsPallete.blue90, width: 2)),
+                    border: Border.all(color: ColorsPallete.green90, width: 2)),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [

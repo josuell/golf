@@ -72,6 +72,9 @@ class _StartingTestPracticeScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
+      appBar: AppBar(
+        toolbarHeight: 0,
+      ),
       body: SafeArea(
         child: SingleChildScrollView(
           child: Column(
@@ -107,9 +110,6 @@ class _StartingTestPracticeScreenState
                           test.exerciseTest.exerciseModel.titleExercise,test.exerciseTest.exerciseModel.questions),
                     ),
                     const Gap(17),
-                    // SituationScreen(
-                    //     testChoosing
-                    // )
                     ListView.builder(
                       itemCount: models.length,
                       physics: const NeverScrollableScrollPhysics(),

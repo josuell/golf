@@ -68,7 +68,7 @@ class _TestButtonState extends State<TestButton> {
             ],
           ),
           allSituations.isEmpty ? Container() : Container(
-            height: 48,// si possible
+            height: 40,// si possible
             decoration: BoxDecoration(
               color: Colors.white,
               borderRadius: BorderRadius.circular(16),
@@ -108,8 +108,7 @@ class _TestButtonState extends State<TestButton> {
               backgroundColor: ColorsPallete.green80,
               text: Text(
                 "Démarrer".toUpperCase(),
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, color: Colors.white),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
               ),
               onPressed:(){
                 if( situation!=null) {
@@ -118,7 +117,7 @@ class _TestButtonState extends State<TestButton> {
                   widget.onStartTest!;
                 }
               }),
-          const Gap(40)
+          const Gap(17)
 
         ],
       ),

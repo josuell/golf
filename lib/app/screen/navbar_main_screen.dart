@@ -208,9 +208,9 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                                 TypeQuestionModel(1,
                                     ' 2 moyens de vous tester :'),
                                 TypeQuestionModel(4,
-                                    'Test de votre Hcp '),
+                                    '. Test de votre Hcp '),
                                 TypeQuestionModel(4,
-                                    ' Test stroke-gained ( voir la vidéo explications )'),
+                                    '. Test stroke-gained ( voir la vidéo explications )'),
                               ],
                               true),
                           [

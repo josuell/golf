@@ -48,7 +48,7 @@ class _PuttingScoreState extends State<PuttingScore> {
             ),
             Expanded(
               child: Container(
-                height: 48,// si possible
+                height: 40,// si possible
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
@@ -59,7 +59,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                     value: score[index].score.first,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     iconSize: 24,
-                    style: const TextStyle(color: ColorsPallete.blue80,fontWeight: FontWeight.bold,fontSize: 20),
+                   style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue90,fontWeight: FontWeight.bold),
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     onChanged: (PuttingPointModel? value) {
                       setState(() {

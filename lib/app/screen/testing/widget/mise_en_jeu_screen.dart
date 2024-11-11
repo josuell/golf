@@ -48,8 +48,7 @@ class _MiseEnJeuScreenState extends State<MiseEnJeuScreen> {
                 borderColor: Colors.transparent,
                 text: Text(
                   "Démarrer".toUpperCase(),
-                  style: const TextStyle(
-                      fontWeight: FontWeight.bold, color: Colors.white),
+                  style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
                 ),
                 onPressed: (){}),
           ),
