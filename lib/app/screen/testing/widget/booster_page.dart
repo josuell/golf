@@ -37,7 +37,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     padding: EdgeInsets.only(bottom: 8.0),
                     child: Center(
                       child: Text(
-                        "Nous vous reccommandons:",
+                        "Nous vous recommandons:",
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         softWrap: true,
@@ -117,7 +117,7 @@ class _BoosterPageState extends State<BoosterPage> {
             backgroundColor: ColorsPallete.green80,
             borderColor: Colors.transparent,
             text: Text(
-              "terminser le test".toUpperCase(),
+              "terminer le test".toUpperCase(),
               style: const TextStyle(
                   fontWeight: FontWeight.bold, color: Colors.white),
             ),
