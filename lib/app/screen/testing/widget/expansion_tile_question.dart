@@ -66,14 +66,16 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
                   int key = theQuestions[index].type;
                   double fontSize =
                       18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
-
                   fontSize = fontSize < 10 ? 10 : fontSize;
-                  return Text(
-                    theQuestions[index].title,
-                    maxLines: 2,
-                    overflow: TextOverflow.ellipsis,
-                    style: (theQuestions[index].type == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
-                        :Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+                  return Padding(
+                    padding: const EdgeInsets.only(top: 16.0),
+                    child: Text(
+                      theQuestions[index].title,
+                      maxLines: 2,
+                      overflow: TextOverflow.ellipsis,
+                      style: (theQuestions[index].type == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
+                          :Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+                    ),
                   );
                 }),
           )

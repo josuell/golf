@@ -29,9 +29,9 @@ class _SituationScreenState extends State<SituationScreen> {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        const Text(
+         Text(
           "Types de situations",
-          style: TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
         ),
         const Gap(8),
         Container(
@@ -46,10 +46,9 @@ class _SituationScreenState extends State<SituationScreen> {
               value: situationType.first,
               icon: const Icon(Icons.keyboard_arrow_down_rounded),
               iconSize: 24,
-              style: const TextStyle(
-                  color: ColorsPallete.blue80,
-                  fontWeight: FontWeight.bold,
-                  fontSize: 20),
+              iconEnabledColor: ColorsPallete.blue80,
+              iconDisabledColor: ColorsPallete.blue80,
+              style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
               borderRadius: const BorderRadius.all(Radius.circular(16)),
               onChanged: (SituationModel? value) {
                 setState(() {

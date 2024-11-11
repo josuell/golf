@@ -48,7 +48,7 @@ class _TestButtonState extends State<TestButton> {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.bold,color: ColorsPallete.blue80),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
               ),
               const Padding(
                 padding: EdgeInsets.only(bottom: 8.0),
@@ -79,7 +79,7 @@ class _TestButtonState extends State<TestButton> {
                 value: situation??allSituations.first,
                 icon: const Icon(Icons.keyboard_arrow_down_rounded),
                 iconSize: 24,
-                style: const TextStyle(color: ColorsPallete.blue80,fontWeight: FontWeight.bold,fontSize: 20),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                 borderRadius: const BorderRadius.all(Radius.circular(16)),
                 onChanged: (SituationModel? value) {
                   setState(() {

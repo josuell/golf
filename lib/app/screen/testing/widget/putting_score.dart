@@ -42,7 +42,7 @@ class _PuttingScoreState extends State<PuttingScore> {
               children: [
                 Text(
                   score[index].label,
-                  style: const TextStyle(color: Colors.white,fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
                 ),
               ],
             ),
@@ -59,6 +59,8 @@ class _PuttingScoreState extends State<PuttingScore> {
                     value: score[index].score.first,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     iconSize: 24,
+                   iconEnabledColor: ColorsPallete.blue80,
+                   iconDisabledColor: ColorsPallete.blue80,
                    style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue90,fontWeight: FontWeight.bold),
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     onChanged: (PuttingPointModel? value) {
