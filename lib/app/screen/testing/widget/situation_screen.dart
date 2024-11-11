@@ -1,11 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 
 class SituationScreen extends StatefulWidget {
-  final List<SituationModel> situations;
+  final List<String> situations;
 
   const SituationScreen(this.situations, {super.key});
 
@@ -14,8 +13,8 @@ class SituationScreen extends StatefulWidget {
 }
 
 class _SituationScreenState extends State<SituationScreen> {
-  late List<SituationModel> situationType;
-  late SituationModel situationModel;
+  late List<String> situationType;
+  late String situationModel;
 
   @override
   void initState() {
@@ -42,7 +41,7 @@ class _SituationScreenState extends State<SituationScreen> {
             border: Border.all(color: Colors.grey),
           ),
           child: DropdownButtonHideUnderline(
-            child: DropdownButton<SituationModel>(
+            child: DropdownButton<String>(
               value: situationType.first,
               icon: const Icon(Icons.keyboard_arrow_down_rounded),
               iconSize: 24,
@@ -50,21 +49,21 @@ class _SituationScreenState extends State<SituationScreen> {
               iconDisabledColor: ColorsPallete.blue80,
               style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
               borderRadius: const BorderRadius.all(Radius.circular(16)),
-              onChanged: (SituationModel? value) {
+              onChanged: (String? value) {
                 setState(() {
                   situationModel = value!;
                 });
               },
               isExpanded: true,
-              items: situationType.map<DropdownMenuItem<SituationModel>>(
-                  (SituationModel value) {
-                return DropdownMenuItem<SituationModel>(
+              items: situationType.map<DropdownMenuItem<String>>(
+                  (String value) {
+                return DropdownMenuItem<String>(
                   value: value,
                   child: Padding(
                     padding: const EdgeInsets.all(8.0),
                     child: Container(
                         alignment: Alignment.centerLeft,
-                        child: Text(value.nameCourse)),
+                        child: Text(value)),
                   ),
                 );
               }).toList(),

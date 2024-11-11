@@ -98,7 +98,7 @@ late String testName;
                       controller: _betterPlayerController!,
                     ),
                   ),
-                  (playGame)?const MiseEnJeuScreen():MyScore(test),
+                  (playGame)?const MiseEnJeuScreen():MyScore(test.situationChoosen!),
                   Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: Visibility(visible: true,child: BoosterPage(testName)),
