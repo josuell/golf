@@ -5,13 +5,13 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/putting_score.dart'
 import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
-import '../../../models/testing/option_model.dart';
 import '../../../models/testing/putting_point_model.dart';
 import '../../../models/testing/score_model.dart';
+import '../../../models/testing/situation_model.dart';
 import '../../../widgets/button/custom_button.dart';
 
 class MyScore extends StatefulWidget {
-  final OptionModel test;
+  final SituationModel test;
 
   const MyScore(this.test, {super.key});
 
@@ -20,7 +20,7 @@ class MyScore extends StatefulWidget {
 }
 
 class _MyScoreState extends State<MyScore> {
-  late OptionModel test;
+  late SituationModel test;
 
   @override
   void initState() {
@@ -41,68 +41,14 @@ class _MyScoreState extends State<MyScore> {
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
-                    if (test.situations != null)
-                      SituationScreen(test.situations!),
+                    SituationScreen(test.situationType!),
                     const Gap(32),
                     const IndexScreen(),
-                    const Gap(32),
-                    PuttingScore([
-                      ScoreModel("30m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("35m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("40m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("45m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("50m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("55m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("60m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("70m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("75m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                    ]),
-                    const Gap(32),
+                    for(int i =0;i<4;i++)
+                      Column(
+                        children: buildPuttingScores(8),
+                      ),
+                                           const Gap(32),
                     CustomButton(
                         borderColor: Colors.transparent,
                         backgroundColor: ColorsPallete.green80,
@@ -120,5 +66,27 @@ class _MyScoreState extends State<MyScore> {
         ),
       ],
     );
+  }
+
+
+  List<Widget> buildPuttingScores(int count) {
+    List<Widget> puttingScores = [];
+
+    for (int i = 0; i < count; i++) {
+      int distance = 30 + (i * 5);
+      puttingScores.add(Padding(
+        padding: const EdgeInsets.only(bottom: 32.0),
+        child: PuttingScore([
+          ScoreModel("${distance}m", [
+            PuttingPointModel(point: 0),
+            PuttingPointModel(point: 1),
+            PuttingPointModel(point: 2),
+            PuttingPointModel(point: 4),
+          ]),
+        ]),
+      ));
+    }
+
+    return puttingScores;
   }
 }
