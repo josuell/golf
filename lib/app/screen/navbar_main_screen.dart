@@ -160,17 +160,17 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                                 "Distance",
                                 "url",
                                 situations:[
-                                  SituationModel("1M",situationType: ["plat","pentes"], level: [
+                                  SituationModel("1M",situationType: ["plat","pentes"], distance: List<int>.generate(10, (index) => (index + 1) * 10),level: [
                                     LevelModel("0"),
                                     LevelModel("1"),
                                     LevelModel("2"),
                                   ]),
-                                  SituationModel("3M",situationType: ["plat","pentes"], level: [
+                                  SituationModel("3M",situationType: ["plat","pentes"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                     LevelModel("0"),
                                     LevelModel("1"),
                                     LevelModel("2"),
                                   ]),
-                                  SituationModel("Pentes",situationType: ["pentes"], level: [
+                                  SituationModel("Pentes",situationType: ["pentes"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                     LevelModel("0"),
                                     LevelModel("1"),
                                     LevelModel("2"),
@@ -180,12 +180,12 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                             OptionModel(
                                 "Circuit 9T ou 18T sur un green",
                                 "url", situations:[
-                              SituationModel("Circuit 9T",situationType: ["plat","pentes"], level: [
+                              SituationModel("Circuit 9T",situationType: ["plat","pentes"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("Circuit 18T",situationType: ["plat","pentes"], level: [
+                              SituationModel("Circuit 18T",situationType: ["plat","pentes"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
@@ -213,17 +213,17 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                             "Test chip roulé",
                             "url",
                             situations:[
-                              SituationModel("10 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("10 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("15 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("15 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("30 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("30 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
@@ -233,17 +233,17 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                             "Test chip levé",
                             "url",
                             situations:[
-                              SituationModel("10 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("10 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("15 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("15 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("30 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("30 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
@@ -253,17 +253,17 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                             "Test chip lobé",
                             "url",
                             situations:[
-                              SituationModel("10 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("10 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("15 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("15 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
                               ]),
-                              SituationModel("30 M",situationType: ["rough","fairway"], level: [
+                              SituationModel("30 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
                                 LevelModel("0"),
                                 LevelModel("1"),
                                 LevelModel("2"),
@@ -272,7 +272,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                         OptionModel(
                           "Circuit 9 trous",
                           "url", situations:[
-                          SituationModel("Circuit 9T",situationType: ["rough","fairway"],nbTour: 4, level: [
+                          SituationModel("Circuit 9T",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10),nbTour: 4, level: [
                             LevelModel("0"),
                             LevelModel("1"),
                             LevelModel("2"),
