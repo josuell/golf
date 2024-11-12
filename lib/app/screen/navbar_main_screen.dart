@@ -6,11 +6,14 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/models/testing/bunker_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/chipping_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/exercise_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/mise_en_jeu_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/swing_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/type_exercise_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/wedging_model.dart';
 import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/home_test_practice.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
@@ -281,8 +284,152 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
 
                         ),
                       ]),countTour: 4),
+                  BunkerModel("Test bunker", TypeExerciseModel(
+                      ExerciseModel(
+                          "Connaissez vous votre niveau de jeu au Bunker?",
+                          [
+                            TypeQuestionModel(1, '1. Choisir un test'),
+                            TypeQuestionModel(1,
+                                '2. Réaliser et noter vos scores en quelques instants'),
+                            TypeQuestionModel(1,
+                                '3. Votre niveau de jeu s’affichera pour ensuite être présent sur l’écran d’accueil.'),
+                            TypeQuestionModel(1,
+                                '4. 2 moyens de vous tester : '),
+                          ],
+                          false),
+                      [
+                        OptionModel(
+                            "Test bunker",
+                            "url",
+                            situations:[
+                              SituationModel("10 M",situationType: ["plat","pente"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("15 M",situationType: ["plat","pente"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("30 M",situationType: ["plat","pente"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                            ]),
+                      ]),),
+                  WedgingModel("Test wedging", TypeExerciseModel(
+                      ExerciseModel(
+                          "Connaissez vous votre niveau de jeu au Wedging?",
+                          [
+                            TypeQuestionModel(1, '1. Choisir un test'),
+                            TypeQuestionModel(1,
+                                '2. Réaliser et noter vos scores en quelques instants'),
+                            TypeQuestionModel(1,
+                                '3. Votre niveau de jeu s’affichera pour ensuite être présent sur l’écran d’accueil.'),
+                            TypeQuestionModel(1,
+                                '4. 2 moyens de vous tester : '),
+                          ],
+                          false),
+                      [
+                        OptionModel(
+                            "Test de wedging entre 30m et 50 M",
+                            "url",
+                            situations:[
+                              SituationModel("30 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("40 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("50 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                            ]),
+                        OptionModel(
+                            "Test de wedging variation distance",
+                            "url",
+                            situations:[
+                              SituationModel("Test de 50m à 70M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("Test de 70 à 90M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("70 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                            ]),
+                      ]),),
+                  SwingModel("Test swing", TypeExerciseModel(
+                      ExerciseModel(
+                          "Connaissez vous votre niveau de jeu au Swing fer?",
+                          [
+                            TypeQuestionModel(1, '1. Choisir un test'),
+                            TypeQuestionModel(1,
+                                '2. Réaliser et noter vos scores en quelques instants'),
+                            TypeQuestionModel(1,
+                                '3. Votre niveau de jeu s’affichera pour ensuite être présent sur l’écran d’accueil.'),
+
+                          ],
+                          false),
+                      [
+                        OptionModel(
+                            "Test de variation de distance : 100m -200m",
+                            "url",
+                            situations:[
+                              SituationModel("test 1",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("test 2",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("test 3",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                            ]),
+                        OptionModel(
+                            "Test en fixant une distance sur 10 balles",
+                            "url",
+                            situations:[
+                              SituationModel("100 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("105 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                              SituationModel("110 M",situationType: ["rough","fairway"], distance: List<int>.generate(10, (index) => (index + 1) * 10), level: [
+                                LevelModel("0"),
+                                LevelModel("1"),
+                                LevelModel("2"),
+                              ]),
+                            ]),
+                      ]),),
                   MiseEnJeuModel(
-                      "Test Mise en jeu",
+                      "Test driving",
                       TypeExerciseModel(
                           ExerciseModel(
                               "Connaissez vous votre niveau de jeu au Putting?",
