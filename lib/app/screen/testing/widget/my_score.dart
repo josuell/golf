@@ -45,8 +45,8 @@ class _MyScoreState extends State<MyScore> {
                     SituationScreen(test.situationType!),
                     const Gap(32),
                     const IndexScreen(),
-                    buildScore(test.nbTour ?? 1),
-                    const Gap(32),
+                    buildScore(test.nbTour ?? 1, test.distance!),
+                    const Gap(24),
                   ],
                 ),
               ),
@@ -57,30 +57,9 @@ class _MyScoreState extends State<MyScore> {
     );
   }
 
-  List<Widget> buildPuttingScores(int count) {
-    List<Widget> puttingScores = [];
-
-    for (int i = 0; i < count; i++) {
-      int distance = 30 + (i * 5);
-      puttingScores.add(Padding(
-        padding: const EdgeInsets.only(bottom: 32.0),
-        child: PuttingScore([
-          ScoreModel("${distance}m", [
-            PuttingPointModel(point: 0),
-            PuttingPointModel(point: 1),
-            PuttingPointModel(point: 2),
-            PuttingPointModel(point: 4),
-          ]),
-        ]),
-      ));
-    }
-
-    return puttingScores;
-  }
-
   List<ScoreModel> generateScoreModels(List<int> distances) {
     return distances.map((distance) {
-      return ScoreModel("$distance", [
+      return ScoreModel("$distance m", [
         PuttingPointModel(point: 0),
         PuttingPointModel(point: 1),
         PuttingPointModel(point: 2),
@@ -89,35 +68,33 @@ class _MyScoreState extends State<MyScore> {
     }).toList();
   }
 
-  Widget buildScore(int countTour) {
+  Widget buildScore(int countTour, List<int> distances) {
     return Flexible(
         child: Column(
       mainAxisSize: MainAxisSize.min,
       children: List.generate(countTour, (index) {
         return Flexible(
             child: Column(mainAxisSize: MainAxisSize.min, children: [
-          Flexible(
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: generateScoreModels(test.distance!)
-                      .sublist(0, 4)
-                      .map((score) => PuttingScore([score]))
-                      .toList(),
+          const Gap(32),
+          Visibility(
+              visible: countTour > 1,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Tour ${index + 1}",
+                      style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(15),
+                  ],
                 ),
-                Row(
-                  mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-                  children: generateScoreModels(test.distance!)
-                      .sublist(4, 8)
-                      .map((score) => PuttingScore([score]))
-                      .toList(),
-                ),
-              ],
-            ),
-          ),
-          const SizedBox(height: 32),
+              )),
+          PuttingScore(generateScoreModels(distances)),
+          const Gap(32),
           CustomButton(
               borderColor: Colors.transparent,
               backgroundColor: ColorsPallete.green80,

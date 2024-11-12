@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/models/testing/putting_point_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/score_model.dart';
 
@@ -29,7 +30,7 @@ class _PuttingScoreState extends State<PuttingScore> {
       child: GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 5,
-          crossAxisSpacing: 5.0,
+          crossAxisSpacing: 10.0,
           mainAxisSpacing: 5.0,
         ),
         shrinkWrap: true,
@@ -51,39 +52,38 @@ class _PuttingScoreState extends State<PuttingScore> {
                   ],
                 ),
               ),
-              Expanded(
-                child: Container(
-                  height: 40,
-                  decoration: BoxDecoration(
-                    color: Colors.white,
-                    borderRadius: BorderRadius.circular(16),
-                    border: Border.all(color: Colors.grey),
-                  ),
-                  child: DropdownButtonHideUnderline(
-                    child: DropdownButton<PuttingPointModel>(
-                      value: score[index].score.first,
-                      icon: const Icon(Icons.keyboard_arrow_down_rounded),
-                      iconSize: 24,
-                     iconEnabledColor: ColorsPallete.blue80,
-                     iconDisabledColor: ColorsPallete.blue80,
-                     style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue90,fontWeight: FontWeight.bold),
-                      borderRadius: const BorderRadius.all(Radius.circular(16)),
-                      onChanged: (PuttingPointModel? value) {
-                        setState(() {
-                          pointSelected = value!;
-                        });
-                      },
-                      isExpanded: true,
-                      items: score[index]
-                          .score
-                          .map<DropdownMenuItem<PuttingPointModel>>((PuttingPointModel value) {
-                        return DropdownMenuItem<PuttingPointModel>(
-                          value: value,
-                          child: Container(
-                              alignment: Alignment.center,child: Text("${value.point}")),
-                        );
-                      }).toList(),
-                    ),
+              const Gap(4),
+              Container(
+                height: 40,
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: Colors.grey),
+                ),
+                child: DropdownButtonHideUnderline(
+                  child: DropdownButton<PuttingPointModel>(
+                    value: score[index].score.first,
+                    icon: const Icon(Icons.keyboard_arrow_down_rounded),
+                    iconSize: 24,
+                   iconEnabledColor: ColorsPallete.blue80,
+                   iconDisabledColor: ColorsPallete.blue80,
+                   style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue90,fontWeight: FontWeight.bold),
+                    borderRadius: const BorderRadius.all(Radius.circular(16)),
+                    onChanged: (PuttingPointModel? value) {
+                      setState(() {
+                        pointSelected = value!;
+                      });
+                    },
+                    isExpanded: true,
+                    items: score[index]
+                        .score
+                        .map<DropdownMenuItem<PuttingPointModel>>((PuttingPointModel value) {
+                      return DropdownMenuItem<PuttingPointModel>(
+                        value: value,
+                        child: Container(
+                            alignment: Alignment.center,child: Text("${value.point}")),
+                      );
+                    }).toList(),
                   ),
                 ),
               )
