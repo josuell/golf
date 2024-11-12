@@ -42,7 +42,7 @@ class _SituationScreenState extends State<SituationScreen> {
           ),
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
-              value: situationType.first,
+              value: situationModel,
               icon: const Icon(Icons.keyboard_arrow_down_rounded),
               iconSize: 24,
               iconEnabledColor: ColorsPallete.blue80,
