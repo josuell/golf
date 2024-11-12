@@ -93,7 +93,7 @@ class _TestButtonState extends State<TestButton> {
                   return DropdownMenuItem<SituationModel>(
                     value: value,
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.all(16.0),
                       child: Container(
                           alignment: Alignment.centerLeft,child: Text(value.nameCourse)),
                     ),
