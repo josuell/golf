@@ -60,7 +60,7 @@ class _SituationScreenState extends State<SituationScreen> {
                 return DropdownMenuItem<String>(
                   value: value,
                   child: Padding(
-                    padding: const EdgeInsets.all(16.0),
+                    padding: const EdgeInsets.only(left: 16.0,right: 16),
                     child: Container(
                         alignment: Alignment.centerLeft,
                         child: Text(value)),
