@@ -22,6 +22,7 @@ class _PuttingScoreState extends State<PuttingScore> {
   void initState() {
     super.initState();
     score = widget.score;
+    pointSelected = score[0].score.first;
   }
 
   @override
@@ -62,7 +63,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<PuttingPointModel>(
-                    value: score[index].score.first,
+                    value: score[index].myScore??score[index].score.first,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     iconSize: 24,
                    iconEnabledColor: ColorsPallete.blue80,
@@ -71,7 +72,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     onChanged: (PuttingPointModel? value) {
                       setState(() {
-                        pointSelected = value!;
+                        score[index].myScore = value!;
                       });
                     },
                     isExpanded: true,
