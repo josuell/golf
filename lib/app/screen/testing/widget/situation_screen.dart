@@ -43,7 +43,10 @@ class _SituationScreenState extends State<SituationScreen> {
           child: DropdownButtonHideUnderline(
             child: DropdownButton<String>(
               value: situationModel,
-              icon: const Icon(Icons.keyboard_arrow_down_rounded),
+              icon: const Padding(
+                padding: EdgeInsets.only(right: 16.0),
+                child: Icon(Icons.keyboard_arrow_down_rounded),
+              ),
               iconSize: 24,
               iconEnabledColor: ColorsPallete.blue80,
               iconDisabledColor: ColorsPallete.blue80,
@@ -60,7 +63,7 @@ class _SituationScreenState extends State<SituationScreen> {
                 return DropdownMenuItem<String>(
                   value: value,
                   child: Padding(
-                    padding: const EdgeInsets.only(left: 16.0,right: 16),
+                    padding: const EdgeInsets.only(left: 16.0),
                     child: Container(
                         alignment: Alignment.centerLeft,
                         child: Text(value)),
