@@ -81,8 +81,11 @@ class _PuttingScoreState extends State<PuttingScore> {
                         .map<DropdownMenuItem<PuttingPointModel>>((PuttingPointModel value) {
                       return DropdownMenuItem<PuttingPointModel>(
                         value: value,
-                        child: Container(
-                            alignment: Alignment.center,child: Text("${value.point}")),
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: Container(
+                              alignment: Alignment.center,child: Text("${value.point}")),
+                        ),
                       );
                     }).toList(),
                   ),
