@@ -82,7 +82,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                       return DropdownMenuItem<PuttingPointModel>(
                         value: value,
                         child: Padding(
-                          padding: const EdgeInsets.all(16.0),
+                          padding: const EdgeInsets.only(left: 16.0,right: 16),
                           child: Container(
                               alignment: Alignment.center,child: Text("${value.point}")),
                         ),
