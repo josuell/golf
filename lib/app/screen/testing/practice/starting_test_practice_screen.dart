@@ -73,24 +73,22 @@ class _StartingTestPracticeScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
-      body: SafeArea(
+      // appBar: AppBar(
+      //   toolbarHeight: 0,
+      // ),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
         child: SingleChildScrollView(
           child: Column(
             children: [
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  SafeArea(
-                    bottom: false,
-                    child: CustomBetterPlayer(
-                      controller: _betterPlayerController!,
-                    ),
+                  CustomBetterPlayer(
+                    controller: _betterPlayerController!,
                   ),
                   Positioned(
-                    top: 0,
+                    top: 40,
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width,
                       child: const CustomAppBar(
@@ -126,7 +124,7 @@ class _StartingTestPracticeScreenState
                                 models[index],
                                 test.exerciseTest.exerciseModel
                                     .isMiseEnJeu));
-
+        
                           },
                         );
                       },
