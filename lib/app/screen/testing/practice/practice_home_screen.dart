@@ -3,7 +3,8 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
-import 'package:inside_golf_mobile/app/screen/testing/practice/custom_chart.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/constant/practice_constant_data.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/tube_chart.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -66,9 +67,15 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                       height: 30,
                     ),
                     SizedBox(
-                      height: 300,
+                      height: 600,
                       width: MediaQuery.of(context).size.width,
-                      child: CustomChartWidget(),
+                      child: TubeChart(
+                        containerHeight: 600,
+                        dataValues: PracticeConstantData.dataValues,
+                        maxYAxisValue: 36,
+                        minYAxisValue: -7,
+                        refenceValues: PracticeConstantData.referenceValues,
+                      ),
                     ),
                     const SizedBox(
                       height: 100,
