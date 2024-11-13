@@ -52,6 +52,7 @@ class _CustomTabViewState extends State<CustomTabView> {
     TextTheme textTheme = Theme.of(context).textTheme;
 
     return Scaffold(
+      backgroundColor: Colors.transparent,
       body: SizedBox(
         height: MediaQuery.of(context).size.height,
         child: Stack(
