@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/models/testing/putting_point_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/score_model.dart';
 
@@ -21,34 +22,40 @@ class _PuttingScoreState extends State<PuttingScore> {
   void initState() {
     super.initState();
     score = widget.score;
+    pointSelected = score[0].score.first;
   }
 
   @override
   Widget build(BuildContext context) {
-    return GridView.builder(
-      gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-        crossAxisCount: 5,
-        crossAxisSpacing: 5.0,
-        mainAxisSpacing: 5.0,
-      ),
-      shrinkWrap: true,
-      itemCount: score.length,
-      itemBuilder: (BuildContext context, int index) {
-        return Column(
-          // mainAxisSize: MainAxisSize.min,
-          mainAxisAlignment: MainAxisAlignment.start,
-          children: [
-            Row(
-              children: [
-                Text(
-                  score[index].label,
-                  style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+    return Flexible(
+      child: GridView.builder(
+        gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          crossAxisCount: 5,
+          crossAxisSpacing: 10.0,
+          mainAxisSpacing: 5.0,
+        ),
+        shrinkWrap: true,
+        itemCount: score.length,
+        itemBuilder: (BuildContext context, int index) {
+          return Column(
+            mainAxisSize: MainAxisSize.min,
+            mainAxisAlignment: MainAxisAlignment.start,
+            children: [
+              Flexible(
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        score[index].label,
+                        style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+                      ),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-            Expanded(
-              child: Container(
-                height: 40,// si possible
+              ),
+              const Gap(4),
+              Container(
+                height: 40,
                 decoration: BoxDecoration(
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
@@ -56,7 +63,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                 ),
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<PuttingPointModel>(
-                    value: score[index].score.first,
+                    value: score[index].myScore??score[index].score.first,
                     icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     iconSize: 24,
                    iconEnabledColor: ColorsPallete.blue80,
@@ -65,7 +72,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     onChanged: (PuttingPointModel? value) {
                       setState(() {
-                        pointSelected = value!;
+                        score[index].myScore = value!;
                       });
                     },
                     isExpanded: true,
@@ -80,11 +87,11 @@ class _PuttingScoreState extends State<PuttingScore> {
                     }).toList(),
                   ),
                 ),
-              ),
-            )
-          ],
-        );
-      },
+              )
+            ],
+          );
+        },
+      ),
     );
   }
 }

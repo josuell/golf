@@ -23,18 +23,20 @@ class _IndexScreenState extends State<IndexScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      color: ColorsPallete.blue,
-      child: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Row(
-          mainAxisAlignment: MainAxisAlignment.spaceBetween,
-          children: [
-             Expanded(
-              child: IndexEstime(indexEstime: indexHcp,),
-            ),
-            Expanded(
-              child: Column(
+    return SizedBox(
+      width: double.infinity,
+      child: Card(
+        color: ColorsPallete.blue,
+        child: Padding(
+          padding: const EdgeInsets.all(16.0),
+          child: Row(
+
+            mainAxisAlignment: MainAxisAlignment.spaceAround,
+            mainAxisSize: MainAxisSize.min,
+            children: [
+               Expanded(child: IndexEstime(indexEstime: indexHcp,)),
+              Column(
+                mainAxisSize: MainAxisSize.min,
                 children: [
                   Container(
                     width: 1,
@@ -43,23 +45,23 @@ class _IndexScreenState extends State<IndexScreen> {
                   ),
                 ],
               ),
-            ),
-            const Expanded(
-              child: CustomCircularProgress(
-                radius: 40,
-                lineWidth: 10,
-                textPadding: EdgeInsets.all(0.0),
-                labelValue: "31",
-                labelIndicator: "",
-                backgroundColor: ColorsPallete.blue10,
-                title: "Total de points",
-                titleStyle: TextStyle(
-                    color: ColorsPallete.blue80,
-                    fontWeight: FontWeight.bold),
-                color: ColorsPallete.green60,
-              ),
-            )
-          ],
+              const Expanded(
+                child: CustomCircularProgress(
+                  radius: 40,
+                  lineWidth: 10,
+                  textPadding: EdgeInsets.all(0.0),
+                  labelValue: "31",
+                  labelIndicator: "",
+                  backgroundColor: ColorsPallete.blue10,
+                  title: "Total de points",
+                  titleStyle: TextStyle(
+                      color: ColorsPallete.blue80,
+                      fontWeight: FontWeight.bold),
+                  color: ColorsPallete.green60,
+                ),
+              )
+            ],
+          ),
         ),
       ),
     );

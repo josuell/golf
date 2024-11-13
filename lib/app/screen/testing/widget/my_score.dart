@@ -5,13 +5,13 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/putting_score.dart'
 import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
-import '../../../models/testing/option_model.dart';
 import '../../../models/testing/putting_point_model.dart';
 import '../../../models/testing/score_model.dart';
+import '../../../models/testing/situation_model.dart';
 import '../../../widgets/button/custom_button.dart';
 
 class MyScore extends StatefulWidget {
-  final OptionModel test;
+  final SituationModel test;
 
   const MyScore(this.test, {super.key});
 
@@ -20,7 +20,7 @@ class MyScore extends StatefulWidget {
 }
 
 class _MyScoreState extends State<MyScore> {
-  late OptionModel test;
+  late SituationModel test;
 
   @override
   void initState() {
@@ -40,78 +40,13 @@ class _MyScoreState extends State<MyScore> {
                 padding: const EdgeInsets.all(16.0),
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
                   children: [
-                    if (test.situations != null)
-                      SituationScreen(test.situations!),
+                    SituationScreen(test.situationType!),
                     const Gap(32),
                     const IndexScreen(),
-                    const Gap(32),
-                    PuttingScore([
-                      ScoreModel("30m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("35m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("40m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("45m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("50m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("55m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("60m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("70m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                      ScoreModel("75m", [
-                        PuttingPointModel(point: 0),
-                        PuttingPointModel(point: 1),
-                        PuttingPointModel(point: 2),
-                        PuttingPointModel(point: 4),
-                      ]),
-                    ]),
-                    const Gap(32),
-                    CustomButton(
-                        borderColor: Colors.transparent,
-                        backgroundColor: ColorsPallete.green80,
-                        text: Text(
-                          "Valider mes scores".toUpperCase(),
-                          style: const TextStyle(
-                              fontWeight: FontWeight.bold, color: Colors.white),
-                        ),
-                        onPressed: () {})
+                    buildScore(test.nbTour ?? 1, test.distance!),
+                    const Gap(24),
                   ],
                 ),
               ),
@@ -120,5 +55,57 @@ class _MyScoreState extends State<MyScore> {
         ),
       ],
     );
+  }
+
+  List<ScoreModel> generateScoreModels(List<int> distances) {
+    return distances.map((distance) {
+      return ScoreModel("$distance m", [
+        PuttingPointModel(point: 0),
+        PuttingPointModel(point: 1),
+        PuttingPointModel(point: 2),
+        PuttingPointModel(point: 4),
+      ]);
+    }).toList();
+  }
+
+  Widget buildScore(int countTour, List<int> distances) {
+    return Flexible(
+        child: Column(
+      mainAxisSize: MainAxisSize.min,
+      children: List.generate(countTour, (index) {
+        return Flexible(
+            child: Column(mainAxisSize: MainAxisSize.min, children: [
+          const Gap(32),
+          Visibility(
+              visible: countTour > 1,
+              child: Align(
+                alignment: Alignment.centerLeft,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      "Tour ${index + 1}",
+                      style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
+                    const Gap(15),
+                  ],
+                ),
+              )),
+          PuttingScore(generateScoreModels(distances)),
+          const Gap(32),
+          CustomButton(
+              borderColor: Colors.transparent,
+              backgroundColor: ColorsPallete.green80,
+              text: Text(
+                "Valider mes scores".toUpperCase(),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, color: Colors.white),
+              ),
+              onPressed: () {}),
+        ]));
+      }),
+    ));
   }
 }

@@ -13,7 +13,8 @@ import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class StartingTestPracticeScreen extends StatefulWidget {
   final TestModel choosingTest;
-  const StartingTestPracticeScreen(this.choosingTest,{super.key});
+
+  const StartingTestPracticeScreen(this.choosingTest, {super.key});
 
   @override
   State<StartingTestPracticeScreen> createState() =>
@@ -72,29 +73,27 @@ class _StartingTestPracticeScreenState
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        toolbarHeight: 0,
-      ),
-      body: SafeArea(
+      // appBar: AppBar(
+      //   toolbarHeight: 0,
+      // ),
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
         child: SingleChildScrollView(
           child: Column(
             children: [
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  SafeArea(
-                    bottom: false,
-                    child: CustomBetterPlayer(
-                      controller: _betterPlayerController!,
-                    ),
+                  CustomBetterPlayer(
+                    controller: _betterPlayerController!,
                   ),
                   Positioned(
-                    top: 0,
+                    top: 40,
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width,
-                      child:  CustomAppBar(
+                      child: const CustomAppBar(
                         isWhite: true,
-                        title: test.name,
+                        title: ""/*test.name*/,
                       ),
                     ),
                   ),
@@ -107,7 +106,8 @@ class _StartingTestPracticeScreenState
                     Padding(
                       padding: const EdgeInsets.all(8.0),
                       child: ExpansionTileQuestion(
-                          test.exerciseTest.exerciseModel.titleExercise,test.exerciseTest.exerciseModel.questions),
+                          test.exerciseTest.exerciseModel.titleExercise,
+                          test.exerciseTest.exerciseModel.questions),
                     ),
                     const Gap(17),
                     ListView.builder(
@@ -116,18 +116,17 @@ class _StartingTestPracticeScreenState
                       shrinkWrap: true,
                       itemBuilder: (context, index) {
                         return TestButton(
-                            models[index],
-                            onStartTest: (situation){
-                              models[index].situationChoosen = situation;
-                              pushScreenWithNavBar(
-                                  context,
-                                  ScoringTestPracticeScreen(
-                                    test.name,
-                                      models[index],
-                                      test.exerciseTest.exerciseModel.isMiseEnJeu));
-                            },
-                          )
-                        ;
+                          models[index],
+                          onStartTest: (situation) {
+                            models[index].situationChoosen = situation;
+                            pushScreen(context, screen: ScoringTestPracticeScreen(
+                                test.name,
+                                models[index],
+                                test.exerciseTest.exerciseModel
+                                    .isMiseEnJeu));
+        
+                          },
+                        );
                       },
                     )
                   ],

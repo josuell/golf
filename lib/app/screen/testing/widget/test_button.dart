@@ -77,7 +77,10 @@ class _TestButtonState extends State<TestButton> {
             child: DropdownButtonHideUnderline(
               child: DropdownButton<SituationModel>(
                 value: situation??allSituations.first,
-                icon: const Icon(Icons.keyboard_arrow_down_rounded),
+                icon: const Padding(
+                  padding: EdgeInsets.only(right: 16.0),
+                  child: Icon(Icons.keyboard_arrow_down_rounded),
+                ),
                 iconSize: 24,
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                 borderRadius: const BorderRadius.all(Radius.circular(16)),
@@ -93,7 +96,7 @@ class _TestButtonState extends State<TestButton> {
                   return DropdownMenuItem<SituationModel>(
                     value: value,
                     child: Padding(
-                      padding: const EdgeInsets.all(8.0),
+                      padding: const EdgeInsets.only(left: 16.0),
                       child: Container(
                           alignment: Alignment.centerLeft,child: Text(value.nameCourse)),
                     ),
