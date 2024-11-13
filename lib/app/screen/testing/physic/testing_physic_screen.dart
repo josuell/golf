@@ -1,5 +1,11 @@
 import 'package:flutter/material.dart';
+import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/constant/physic_test_const.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/video_title.dart';
+import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
+
+import '../../../../core/theme/color_pallete.dart';
+import '../../../widgets/progress/custom_circular_progress.dart';
 
 class TestingPhysicScreen extends StatefulWidget {
   const TestingPhysicScreen({super.key});
@@ -9,10 +15,77 @@ class TestingPhysicScreen extends StatefulWidget {
 }
 
 class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
+
   @override
   Widget build(BuildContext context) {
-    return const Scaffold(
-      body: VideoTitle("url"),
+    TextTheme textTheme = Theme.of(context).textTheme;
+    double availableWidth =
+        MediaQuery.of(context).size.width * 0.4; // Adjust based on layout needs
+    double itemSize = availableWidth / 2.5;
+    return Scaffold(
+      body: SafeArea(
+          child: Column(
+        children: [
+          const VideoTitle(
+            "url",
+            title: "Test équilibre N°1",
+          ),
+          Container(
+            color: ColorsPallete.blue80,
+            child: Padding(
+              padding: const EdgeInsets.all(16.0),
+              child: Column(
+                children: [
+                  Text("Les yeux fermés sur 1 pieds",style: textTheme.titleLarge!.copyWith(
+                    fontWeight: FontWeight.bold,
+                    color: Colors.white,
+                    fontSize: 20
+                  ),),
+                  const Gap(16),
+                  LabelWithDropdown(
+                      dropdownList: PhysicTest.equilibres,
+                      onChange: (var index, var returns) {}),
+                  Center(
+                    child: Column(
+                      children: [
+                        const Gap(16.3),
+                        CustomCircularProgress(
+                          radius: itemSize,
+                          lineWidth: 16,
+                          textPadding:
+                              const EdgeInsets.only(top: 16.0, bottom: 16.3),
+                          labelValue: "60",
+                          labelIndicator: "%",
+                          labelIndicatorStyle: Theme.of(context)
+                              .textTheme
+                              .labelSmall!
+                              .copyWith(color: Colors.white, fontSize: 12.8),
+                          backgroundColor: ColorsPallete.blue,
+                          labelValueStyle: Theme.of(context)
+                              .textTheme
+                              .titleLarge!
+                              .copyWith(color: Colors.white, fontSize: 36),
+                          title: "Votre résultat",
+                          alignmentText: true,
+                          isAlignedHorizontally: true,
+                          titleStyle: Theme.of(context)
+                              .textTheme
+                              .displayLarge!
+                              .copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold,
+                              ),
+                          color: ColorsPallete.purple60,
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+          ),
+        ],
+      )),
     );
   }
 }

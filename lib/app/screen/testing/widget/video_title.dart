@@ -23,19 +23,14 @@ class _VideoTitleState extends State<VideoTitle> {
   Widget build(BuildContext context) {
     return  Column(
       children: [
-        Positioned(
-          top: 0,
-          left: 0,
-          right: 0,
-          child: Padding(
-            padding: const EdgeInsets.only(bottom: 13.0),
-            child: SizedBox(
-              width: MediaQuery.of(context).size.width,
-              child: CustomAppBar(
-                // isWhite: true,
-                title:
-                title,
-              ),
+        Padding(
+          padding: const EdgeInsets.only(bottom: 13.0),
+          child: SizedBox(
+            width: MediaQuery.of(context).size.width,
+            child: CustomAppBar(
+              // isWhite: true,
+              title:
+              title,
             ),
           ),
         ),
