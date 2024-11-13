@@ -71,8 +71,8 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                         ),
                         child: InkWell(
                           onTap: () {
-                            pushScreenWithNavBar(context,
-                                StartingTestPracticeScreen(testType[index]));
+                            pushScreen(context,
+                               screen:  StartingTestPracticeScreen(testType[index]));
                           },
                           child: Column(
                             children: [
