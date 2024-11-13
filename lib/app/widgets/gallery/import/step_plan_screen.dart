@@ -113,12 +113,11 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
                     child: StepListTile(
                       onTap: () {
                         widget.onTap(stepPlan.underSubTheme);
-                        print("stepplan: ${stepPlan.uuid}");
                       },
                       imageUrl: stepPlan.thumbnail,
                       videoUuid: "",
                       title: stepPlan.title,
-                      checkList: stepPlan.informations,
+                      checkList:const [] /*stepPlan.informations*/,
                       checkAll: true,
                       isFavorite: false,
                       duration: stepPlan.totalVideoDuration,

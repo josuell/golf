@@ -4,6 +4,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -16,7 +17,7 @@ class StepListTile extends StatelessWidget {
   final String title;
   final bool? checkAll;
   final String videoUuid;
-  final List<String> checkList;
+  final List<ProgramStepPlanModel> checkList;
   final void Function()? onTap;
   final void Function()? onChangeFavorite;
   final int? duration;
@@ -106,12 +107,14 @@ class StepListTile extends StatelessWidget {
                                   alignment: WrapAlignment.start,
                                   direction: Axis.horizontal,
                                   children: List.generate(checkList.length, (index) {
+                                    bool? check = (checkAll!=null && checkAll!)?checkAll:checkList[index].video.isViewed!;
                                     return SizedBox(
                                       width: constraints.maxWidth / 2,
                                       child: Row(
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
-                                          checkAll!
+
+                                          check!
                                               ? Image.asset(
                                                   AppIconAssets.checkIcon,
                                                   width: 12,
@@ -128,7 +131,7 @@ class StepListTile extends StatelessWidget {
                                           ),
                                           Expanded(
                                             child: Text(
-                                              checkList[index],
+                                              checkList[index].name,
                                               style: textTheme.displaySmall,
                                               overflow: TextOverflow.ellipsis,
                                             ),
