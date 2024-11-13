@@ -1,16 +1,16 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import '../../../widgets/dropdown/label_with_dropdown.dart';
 
 class TestButton extends StatefulWidget {
-  final TestModel test;
-  final Function()? onStartTest;
+  final OptionModel option;
+  final Function(SituationModel level)? onStartTest;
 
-  const TestButton(this.test, {this.onStartTest, super.key});
+  const TestButton(this.option, {this.onStartTest, super.key});
 
   @override
   State<TestButton> createState() => _TestButtonState();
@@ -18,16 +18,20 @@ class TestButton extends StatefulWidget {
 
 class _TestButtonState extends State<TestButton> {
   late String title;
-  List<String>? allTest;
+  List<SituationModel> allSituations = [];
+   SituationModel? situation;
 
   @override
   void initState() {
     super.initState();
-    title = widget.test.titleTest;
-    if (widget.test.levelType != null) {
-      allTest = widget.test.levelType;
+    title = widget.option.nomOption;
+    allSituations = widget.option.situations ?? [];
+    if(allSituations.isNotEmpty){
+      situation = allSituations.first;
+    } else{
+      situation = SituationModel("");
     }
-  }
+    }
 
   @override
   Widget build(BuildContext context) {
@@ -44,12 +48,12 @@ class _TestButtonState extends State<TestButton> {
                 title,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
-                style: const TextStyle(fontWeight: FontWeight.bold,color: ColorsPallete.blue80),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
               ),
               const Padding(
                 padding: EdgeInsets.only(bottom: 8.0),
                 child: Tooltip(
-                  message: "test test",
+                  message: "option option",
                   triggerMode: TooltipTriggerMode.tap,
                   child: SizedBox(
                     width: 20,
@@ -63,24 +67,61 @@ class _TestButtonState extends State<TestButton> {
               ),
             ],
           ),
-          if (allTest != null)
-            LabelWithDropdown(
-              direction: Axis.horizontal,
-              dropdownList: allTest!,
-              onChange: (int index, int labelIndex) {
-
-              },
-              notAlignmentCenter: true,
+          allSituations.isEmpty ? Container() : Container(
+            height: 40,// si possible
+            decoration: BoxDecoration(
+              color: Colors.white,
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(color: Colors.grey),
             ),
+            child: DropdownButtonHideUnderline(
+              child: DropdownButton<SituationModel>(
+                value: situation??allSituations.first,
+                icon: const Padding(
+                  padding: EdgeInsets.only(right: 16.0),
+                  child: Icon(Icons.keyboard_arrow_down_rounded),
+                ),
+                iconSize: 24,
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                borderRadius: const BorderRadius.all(Radius.circular(16)),
+                onChanged: (SituationModel? value) {
+                  setState(() {
+                    situation = value!;
+
+                  });
+                },
+                isExpanded: true,
+                items: allSituations
+                    .map<DropdownMenuItem<SituationModel>>((SituationModel value) {
+                  return DropdownMenuItem<SituationModel>(
+                    value: value,
+                    child: Padding(
+                      padding: const EdgeInsets.only(left: 16.0),
+                      child: Container(
+                          alignment: Alignment.centerLeft,child: Text(value.nameCourse)),
+                    ),
+                  );
+                }).toList(),
+              ),
+            ),
+          ),
+
           const Gap(9),
           CustomButton(
               backgroundColor: ColorsPallete.green80,
               text: Text(
                 "Démarrer".toUpperCase(),
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, color: Colors.white),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
               ),
-              onPressed: widget.onStartTest!)
+              onPressed:(){
+                if( situation!=null) {
+                  widget.onStartTest!(situation!);
+                }else{
+                  widget.onStartTest!;
+                }
+              }),
+          const Gap(17)
+
         ],
       ),
     );
