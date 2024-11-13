@@ -64,10 +64,7 @@ class _PuttingScoreState extends State<PuttingScore> {
                 child: DropdownButtonHideUnderline(
                   child: DropdownButton<PuttingPointModel>(
                     value: score[index].myScore??score[index].score.first,
-                    icon: const Padding(
-                      padding: EdgeInsets.only(right: 16.0),
-                      child: Icon(Icons.keyboard_arrow_down_rounded),
-                    ),
+                    icon: const Icon(Icons.keyboard_arrow_down_rounded),
                     iconSize: 24,
                    iconEnabledColor: ColorsPallete.blue80,
                    iconDisabledColor: ColorsPallete.blue80,
@@ -84,11 +81,8 @@ class _PuttingScoreState extends State<PuttingScore> {
                         .map<DropdownMenuItem<PuttingPointModel>>((PuttingPointModel value) {
                       return DropdownMenuItem<PuttingPointModel>(
                         value: value,
-                        child: Padding(
-                          padding: const EdgeInsets.only(left: 16.0),
-                          child: Container(
-                              alignment: Alignment.center,child: Text("${value.point}")),
-                        ),
+                        child: Container(
+                            alignment: Alignment.center,child: Text("${value.point}")),
                       );
                     }).toList(),
                   ),

@@ -93,9 +93,9 @@ class _StartingTestPracticeScreenState
                     top: 0,
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width,
-                      child: CustomAppBar(
+                      child: const CustomAppBar(
                         isWhite: true,
-                        title: test.name,
+                        title: ""/*test.name*/,
                       ),
                     ),
                   ),
@@ -121,13 +121,12 @@ class _StartingTestPracticeScreenState
                           models[index],
                           onStartTest: (situation) {
                             models[index].situationChoosen = situation;
-                            pushScreenWithNavBar(
-                                context,
-                                ScoringTestPracticeScreen(
-                                    test.name,
-                                    models[index],
-                                    test.exerciseTest.exerciseModel
-                                        .isMiseEnJeu));
+                            pushScreen(context, screen: ScoringTestPracticeScreen(
+                                test.name,
+                                models[index],
+                                test.exerciseTest.exerciseModel
+                                    .isMiseEnJeu));
+
                           },
                         );
                       },
