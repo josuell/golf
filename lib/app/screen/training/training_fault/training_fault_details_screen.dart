@@ -147,7 +147,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
                             title: provider.trainingFaultDetails.title ?? "",
                           ),
                           const SizedBox(
-                            height: 24,
+                            height: 16,
                           ),
                           Expanded(
                             child: RefreshIndicator(

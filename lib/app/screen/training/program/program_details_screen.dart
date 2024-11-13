@@ -155,9 +155,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         }
       });
       return Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 0,
-        ),
+        // appBar: AppBar(
+        //   toolbarHeight: 0,
+        // ),
         key: _scaffoldKey,
         body: ((!programProvider.isLoading) && (programProvider.subProgramDetails != null) && isInitialised)
             ? Column(
@@ -178,9 +178,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           children: [
                             Visibility(
                               visible: programProvider.subProgramDetails!.video!.videoUrl!.isEmpty,
-                              child: CustomAppBar(
+                              child: const CustomAppBar(
                                 isWhite: false,
-                                title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
+                                // title: ""/*widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase()*/,
                               ),
                             ),
                             Visibility(
@@ -188,19 +188,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                               child: Stack(
                                 alignment: Alignment.center,
                                 children: [
-                                  SafeArea(
-                                    bottom: false,
+                                  AnnotatedRegion<SystemUiOverlayStyle>(
+                                    value: SystemUiOverlayStyle.light,
                                     child: CustomBetterPlayer(
                                       controller: _betterPlayerController!,
                                     ),
                                   ),
                                   Positioned(
-                                    top: 0,
+                                    top: 30,
                                     child: SizedBox(
                                       width: MediaQuery.of(context).size.width,
-                                      child: CustomAppBar(
+                                      child: const CustomAppBar(
                                         isWhite: true,
-                                        title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
+                                        // title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
                                       ),
                                     ),
                                   ),
