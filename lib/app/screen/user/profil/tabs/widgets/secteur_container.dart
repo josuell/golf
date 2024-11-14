@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
-import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression_note_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression/progression_note_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/utils/common.dart';

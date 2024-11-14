@@ -281,5 +281,6 @@
     "start":"Démarrer",
     "speed":"Vitesse",
     "stability":"Équilibre",
-    "coordination":"Coordination"
+    "coordination":"Coordination",
+    "totalTime":"Temps total"
 }

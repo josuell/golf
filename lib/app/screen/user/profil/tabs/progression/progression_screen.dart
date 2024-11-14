@@ -14,7 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_thumbnail.dar
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../widgets/dialog/message_dialog.dart';
+import '../../../../../widgets/dialog/message_dialog.dart';
 
 class ProgressionScreen extends StatefulWidget {
   const ProgressionScreen({super.key});

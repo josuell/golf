@@ -27,13 +27,7 @@ class AreaTextField extends StatefulWidget {
 }
 
 class _AreaTextFieldState extends State<AreaTextField> {
-  bool isEditMode = true;
   String? initialValue;
-  @override
-  void initState() {
-    super.initState();
-    isEditMode = widget.initialText!.isEmpty;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -53,57 +47,34 @@ class _AreaTextFieldState extends State<AreaTextField> {
           const SizedBox(
             height: 5,
           ),
-          Visibility(
-            visible: isEditMode,
-            child: TextFormField(
-              controller: widget.controller,
-              initialValue: initialValue,
-              onFieldSubmitted: (value) {
-                if (value.isNotEmpty) {
-                  if (widget.onSubmit != null) {
-                    widget.onSubmit!(value);
-                  }
-                  setState(() {
-                    isEditMode = false;
-                  });
-                }
-              },
-              onChanged: (value) {
-                if (widget.onChange != null) {
-                  widget.onChange!(value);
-                }
-              },
-              maxLines: 10,
-              minLines: 4,
-              style: widget.textStyle ?? textTheme.displayMedium,
-              textInputAction: TextInputAction.done,
-              decoration: InputDecoration(
-                hintText: widget.hintText,
-                border: OutlineInputBorder(
-                  borderSide: BorderSide.none,
-                  borderRadius: BorderRadius.circular(16),
-                ),
-                fillColor: Colors.white,
-                filled: true,
-                hintStyle: widget.textStyle ?? textTheme.displayMedium,
+          TextFormField(
+            controller: widget.controller,
+            initialValue: initialValue,
+            onFieldSubmitted: (value) {
+              if (widget.onSubmit != null) {
+                widget.onSubmit!(value);
+              }
+            },
+            onChanged: (value) {
+              if (widget.onChange != null) {
+                widget.onChange!(value);
+              }
+            },
+            maxLines: 10,
+            minLines: 4,
+            style: widget.textStyle ?? textTheme.displayMedium,
+            textInputAction: TextInputAction.done,
+            decoration: InputDecoration(
+              hintText: widget.hintText,
+              border: OutlineInputBorder(
+                borderSide: BorderSide.none,
+                borderRadius: BorderRadius.circular(16),
               ),
+              fillColor: Colors.white,
+              filled: true,
+              hintStyle: widget.textStyle ?? textTheme.displayMedium,
             ),
           ),
-          Visibility(
-            visible: !isEditMode,
-            child: InkWell(
-              onLongPress: () {
-                setState(() {
-                  isEditMode = true;
-                  initialValue = widget.initialText!.isNotEmpty ? widget.initialText! : null;
-                });
-              },
-              child: Text(
-                widget.initialText!,
-                style: widget.textStyle ?? textTheme.displayMedium,
-              ),
-            ),
-          )
         ],
       ),
     );
