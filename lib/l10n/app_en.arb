@@ -1189,5 +1189,9 @@
     "coordination":"Coordination",
     "@coordination":{
         "description":"Coordination"
+    },
+    "totalTime":"Temps total",
+    "@totalTime":{
+        "description":"Temps total"
     }
 }

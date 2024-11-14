@@ -6,12 +6,12 @@ import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 
 class FavoriteGallery extends StatefulWidget {
   final String imageUrl;
   final String videoUrl;
+  final String title;
   final bool? isFavorite;
   final DateTime createdDate;
   final int? duration;
@@ -35,6 +35,7 @@ class FavoriteGallery extends StatefulWidget {
     required this.videoUrl,
     this.videoModel,
     this.isChecked = false,
+    required this.title,
   });
 
   @override
@@ -79,10 +80,7 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  FormatStringUtils.favoriteDateTimeFormat(
-                    widget.createdDate,
-                    Localizations.localeOf(context),
-                  ),
+                  widget.title,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: Theme.of(context).textTheme.displayMedium!.copyWith(

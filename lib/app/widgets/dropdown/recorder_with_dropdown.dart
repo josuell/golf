@@ -385,34 +385,61 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
               ),
               IgnorePointer(
                 ignoring: _dropdownList.length >= widget.maxAudio!,
-                child: InkWell(
-                  onTap: () async {
-                    if (_isDropdownOpen) {
-                      _removeDropdown();
-                    }
-                    PermissionStatus audioPermission = await Permission.microphone.request();
-                    String filePath = await getTemporaryDirectory().then((value) => '${value.path}/${_generateRandomId()}.wav');
-                    if (audioPermission != PermissionStatus.granted) {
-                      DialogUtils.showMessageDialog(
-                        context,
-                        text: AppLocalizations.of(context)!.permissionsSettingsMessage,
-                        dialogType: DialogType.error,
-                        primaryButtonText: AppLocalizations.of(context)!.settings,
-                        autoCloseOnPrimaryButtonClicked: false,
-                        primaryButtonAction: (context) {
-                          openAppSettings();
-                        },
-                      );
-                    } else {
-                      setState(() {
-                        countDowntimeRecordingValue = 60;
-                      });
-                      _recordAudio(filePath);
-                    }
-                  },
-                  child: Icon(
-                    FontAwesomeIcons.recordVinyl,
-                    color: isRecording ? ColorsPallete.red40 : ColorsPallete.gray20,
+                child: SizedBox(
+                  height: 30,
+                  width: 30,
+                  child: IconButton(
+                    onPressed: () async {
+                      if (_isDropdownOpen) {
+                        _removeDropdown();
+                      }
+                      PermissionStatus audioPermission = await Permission.microphone.request();
+                      String filePath = await getTemporaryDirectory().then((value) => '${value.path}/${_generateRandomId()}.wav');
+                      if (audioPermission != PermissionStatus.granted) {
+                        DialogUtils.showMessageDialog(
+                          context,
+                          text: AppLocalizations.of(context)!.permissionsSettingsMessage,
+                          dialogType: DialogType.error,
+                          primaryButtonText: AppLocalizations.of(context)!.settings,
+                          autoCloseOnPrimaryButtonClicked: false,
+                          primaryButtonAction: (context) {
+                            openAppSettings();
+                          },
+                        );
+                      } else {
+                        setState(() {
+                          countDowntimeRecordingValue = 60;
+                        });
+                        _recordAudio(filePath);
+                      }
+                    },
+                    style: isRecording
+                        ? IconButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(200),
+                            ),
+                            side: const BorderSide(
+                              color: ColorsPallete.red40,
+                              width: 2,
+                            ),
+                            backgroundColor: Colors.white,
+                          )
+                        : IconButton.styleFrom(
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(200),
+                            ),
+                            backgroundColor: Colors.white,
+                            side: const BorderSide(
+                              color: ColorsPallete.green60,
+                              width: 2,
+                            ),
+                          ),
+                    iconSize: 15,
+                    padding: isRecording ? null : const EdgeInsets.only(left: 2, top: 2, bottom: 1),
+                    icon: Icon(
+                      isRecording ? FontAwesomeIcons.stop : FontAwesomeIcons.play,
+                      color: isRecording ? ColorsPallete.red40 : ColorsPallete.green60,
+                    ),
                   ),
                 ),
               ),

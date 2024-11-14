@@ -239,7 +239,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(
-                                      "Training",
+                                      word.training,
                                       style: textTheme.labelMedium,
                                     )
                                   ],
@@ -261,7 +261,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(
-                                      "Temps total",
+                                      word.totalTime,
                                       style: textTheme.labelMedium,
                                     )
                                   ],
@@ -270,8 +270,11 @@ class _ProfilScreenState extends State<ProfilScreen> {
                               const Spacer()
                             ],
                           ),
+                          const SizedBox(
+                            height: 8,
+                          ),
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
                             child: IconTextButton(
                               text: word.myFavorites,
                               isExpanded: false,
@@ -293,7 +296,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.all(8),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Column(
                               children: [
                                 ExpandedTextsBloc(
@@ -305,7 +308,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     "${profilProvider.profil.age!} ${word.years}",
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -316,7 +319,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.city!,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -327,7 +330,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.phone!,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -338,7 +341,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.getCountryName(),
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -349,7 +352,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.email,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -360,7 +363,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.subscription!,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                               ],
                             ),
