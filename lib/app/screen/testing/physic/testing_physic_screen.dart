@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/physic_test_const.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/video_title.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 
@@ -21,7 +22,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     double availableWidth =
-        MediaQuery.of(context).size.width * 0.4; // Adjust based on layout needs
+        MediaQuery.of(context).size.width * 0.4;
     double itemSize = availableWidth / 2.5;
     return Scaffold(
       body: SafeArea(
@@ -43,7 +44,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     fontSize: 20
                   ),),
                   const Gap(16),
-                  const SliderProgression(),
+                  Row(
+                    children: [
+                      Text("0%",style:textTheme.labelSmall!.copyWith(color: Colors.white)),
+                      const Expanded(child: SliderProgression(60)),
+                      Text("100%",style:textTheme.labelSmall!.copyWith(color: Colors.white)),
+                    ],
+                  ),
                   LabelWithDropdown(
                       dropdownList: PhysicTest.equilibres,
                       onChange: (var index, var returns) {}),
@@ -82,10 +89,23 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                       ],
                     ),
                   ),
+
                 ],
               ),
             ),
           ),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 25.64,horizontal: 16),
+            child: Row(
+              mainAxisSize: MainAxisSize.min,
+              mainAxisAlignment: MainAxisAlignment.spaceAround,
+              children: [
+                Expanded(child: CustomButton(text: Text("précedent".toUpperCase(),style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold,fontSize: 16)), onPressed: (){},)),
+                const Gap(24),
+                Expanded(child: CustomButton(backgroundColor: ColorsPallete.green60,text: Text("suivant".toUpperCase(),style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold,fontSize: 16)), onPressed: (){},))
+              ],
+            ),
+          )
         ],
       )),
     );
