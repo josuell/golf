@@ -100,21 +100,21 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTicker
                   controller: _tabController,
                   items: [
                     TabItem(
-                      text: word.myAnalasisVideo,
-                      widget: FavoriteListScreen(
-                        onRefresh: () async {
-                          getData(false);
-                        },
-                        isTraining: false,
-                      ),
-                    ),
-                    TabItem(
                       text: word.training,
                       widget: FavoriteListScreen(
                         onRefresh: () async {
                           getData(true);
                         },
                         isTraining: true,
+                      ),
+                    ),
+                    TabItem(
+                      text: word.myAnalasisVideo,
+                      widget: FavoriteListScreen(
+                        onRefresh: () async {
+                          getData(false);
+                        },
+                        isTraining: false,
                       ),
                     ),
                   ],

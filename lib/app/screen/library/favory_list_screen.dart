@@ -411,6 +411,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                                   return FavoriteGallery(
                                                                     imageUrl: video.thumbnail!,
                                                                     videoUrl: video.videoUrl!,
+                                                                    title: video.title!,
                                                                     duration: video.duration,
                                                                     createdDate: video.dateTimeZoneModel!.dateTime!,
                                                                     showCheckbox: showDeleting,
