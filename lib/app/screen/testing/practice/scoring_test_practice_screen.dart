@@ -13,13 +13,10 @@ class ScoringTestPracticeScreen extends StatefulWidget {
   final bool isPlayGame;
   final OptionModel exerciseTest;
 
-  const ScoringTestPracticeScreen(
-      this.testName, this.exerciseTest, this.isPlayGame,
-      {super.key});
+  const ScoringTestPracticeScreen(this.testName, this.exerciseTest, this.isPlayGame, {super.key});
 
   @override
-  State<ScoringTestPracticeScreen> createState() =>
-      _ScoringTestPracticeScreenState();
+  State<ScoringTestPracticeScreen> createState() => _ScoringTestPracticeScreenState();
 }
 
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
@@ -88,8 +85,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                   width: MediaQuery.of(context).size.width,
                   child: CustomAppBar(
                     // isWhite: true,
-                    title:
-                        "$testName - ${test.nomOption} ${(test.situationChoosen != null) ? " - " "${test.situationChoosen!.nameCourse}" : ""}",
+                    title: "$testName - ${test.nomOption} ${(test.situationChoosen != null) ? " - " "${test.situationChoosen!.nameCourse}" : ""}",
                   ),
                 ),
               ),
@@ -105,13 +101,10 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                         controller: _betterPlayerController!,
                       ),
                     ),
-                    (playGame)
-                        ? const MiseEnJeuScreen()
-                        : MyScore(test.situationChoosen!),
+                    (playGame) ? const MiseEnJeuScreen() : MyScore(test.situationChoosen!),
                     Padding(
                       padding: const EdgeInsets.all(16.0),
-                      child: Visibility(
-                          visible: true, child: BoosterPage(testName)),
+                      child: Visibility(visible: true, child: BoosterPage(testName)),
                     )
                   ],
                 ),

@@ -411,6 +411,18 @@
     "@country": {
         "description": "Pays"
     },
+    "yourAge": "Votre âge",
+    "@yourAge": {
+        "description": "Age"
+    },
+    "yourCity": "Votre ville",
+    "@yourCity": {
+        "description": "Ville"
+    },
+    "yourCountry": "Votre pays",
+    "@yourCountry": {
+        "description": "Pays"
+    },
     "email": "Email",
     "@email": {
         "description": "Email"

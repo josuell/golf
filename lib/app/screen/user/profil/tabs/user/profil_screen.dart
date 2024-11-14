@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/expanded_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -39,6 +40,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
   File? pickedImage;
   bool onEditError = false;
   final ImagePicker _picker = ImagePicker();
+  bool isEditableMode = false;
 
   @override
   void initState() {
@@ -299,71 +301,75 @@ class _ProfilScreenState extends State<ProfilScreen> {
                             padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Column(
                               children: [
-                                ExpandedTextsBloc(
-                                  leading: Text(
-                                    word.age,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  ending: Text(
-                                    "${profilProvider.profil.age!} ${word.years}",
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  height: 50,
+                                ExpandedTextField(
+                                  labelText: word.name,
+                                  hintText: word.yourName,
+                                  initialValue: profilProvider.profil.lastname,
+                                  isEditableMode: isEditableMode,
+                                  onChange: (value) {},
                                 ),
-                                ExpandedTextsBloc(
-                                  leading: Text(
-                                    word.city,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  ending: Text(
-                                    profilProvider.profil.city!,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  height: 50,
+                                ExpandedTextField(
+                                  labelText: word.firstName,
+                                  hintText: word.yourFirstName,
+                                  initialValue: profilProvider.profil.firstname,
+                                  isEditableMode: isEditableMode,
+                                  onChange: (value) {},
                                 ),
-                                ExpandedTextsBloc(
-                                  leading: Text(
-                                    word.phone,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  ending: Text(
-                                    profilProvider.profil.phone!,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  height: 50,
+                                ExpandedTextField(
+                                  labelText: word.age,
+                                  hintText: word.yourAge,
+                                  initialValue: "${profilProvider.profil.age!} ${word.years}",
+                                  isEditableMode: isEditableMode,
+                                  onChange: (value) {},
                                 ),
-                                ExpandedTextsBloc(
-                                  leading: Text(
-                                    word.country,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  ending: Text(
-                                    profilProvider.profil.getCountryName(),
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  height: 50,
+                                ExpandedTextField(
+                                  labelText: word.city,
+                                  hintText: word.yourCity,
+                                  initialValue: profilProvider.profil.city!,
+                                  isEditableMode: isEditableMode,
+                                  onChange: (value) {},
                                 ),
-                                ExpandedTextsBloc(
-                                  leading: Text(
-                                    word.email,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  ending: Text(
-                                    profilProvider.profil.email,
-                                    style: textTheme.displayMedium,
-                                  ),
-                                  height: 50,
+                                ExpandedTextField(
+                                  labelText: word.phone,
+                                  hintText: word.phoneNumber,
+                                  initialValue: profilProvider.profil.phone!,
+                                  isEditableMode: isEditableMode,
+                                  onChange: (value) {},
                                 ),
-                                ExpandedTextsBloc(
-                                  leading: Text(
-                                    word.subscription,
-                                    style: textTheme.displayMedium,
+                                ExpandedTextField(
+                                  labelText: word.country,
+                                  hintText: word.yourCountry,
+                                  initialValue: profilProvider.profil.country!,
+                                  isEditableMode: isEditableMode,
+                                  onChange: (value) {},
+                                ),
+                                Visibility(
+                                  visible: !isEditableMode,
+                                  child: ExpandedTextsBloc(
+                                    leading: Text(
+                                      word.email,
+                                      style: textTheme.displayMedium,
+                                    ),
+                                    ending: Text(
+                                      profilProvider.profil.email,
+                                      style: textTheme.displayMedium,
+                                    ),
+                                    height: 50,
                                   ),
-                                  ending: Text(
-                                    profilProvider.profil.subscription!,
-                                    style: textTheme.displayMedium,
+                                ),
+                                Visibility(
+                                  visible: !isEditableMode,
+                                  child: ExpandedTextsBloc(
+                                    leading: Text(
+                                      word.subscription,
+                                      style: textTheme.displayMedium,
+                                    ),
+                                    ending: Text(
+                                      profilProvider.profil.subscription!,
+                                      style: textTheme.displayMedium,
+                                    ),
+                                    height: 50,
                                   ),
-                                  height: 50,
                                 ),
                               ],
                             ),
