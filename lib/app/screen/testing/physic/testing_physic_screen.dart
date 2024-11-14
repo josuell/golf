@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/physic_test_const.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/video_title.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
+import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
@@ -42,6 +43,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     fontSize: 20
                   ),),
                   const Gap(16),
+                  const SliderProgression(),
                   LabelWithDropdown(
                       dropdownList: PhysicTest.equilibres,
                       onChange: (var index, var returns) {}),
