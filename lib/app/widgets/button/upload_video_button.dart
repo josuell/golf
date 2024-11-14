@@ -126,37 +126,40 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                                     ),
                                   ),
                           ),
-                          Positioned.fill(
-                            child: Column(
-                              mainAxisAlignment: MainAxisAlignment.center,
-                              children: [
-                                Container(
-                                  padding: const EdgeInsets.all(8),
-                                  decoration: const BoxDecoration(
-                                    color: Colors.green,
-                                    shape: BoxShape.circle,
+                          Visibility(
+                            visible: video == null,
+                            child: Positioned.fill(
+                              child: Column(
+                                mainAxisAlignment: MainAxisAlignment.center,
+                                children: [
+                                  Container(
+                                    padding: const EdgeInsets.all(8),
+                                    decoration: const BoxDecoration(
+                                      color: Colors.green,
+                                      shape: BoxShape.circle,
+                                    ),
+                                    child: Icon(
+                                      Icons.add,
+                                      color: Colors.black,
+                                      size: widget.iconSized,
+                                    ),
                                   ),
-                                  child: Icon(
-                                    Icons.add,
-                                    color: Colors.black,
-                                    size: widget.iconSized,
+                                  const SizedBox(
+                                    height: 5,
                                   ),
-                                ),
-                                const SizedBox(
-                                  height: 5,
-                                ),
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 5),
-                                  child: Text(
-                                    word.importVideo,
-                                    textAlign: TextAlign.center,
-                                    style: widget.textStyle ??
-                                        textTheme.labelLarge?.copyWith(
-                                          color: ColorsPallete.white,
-                                        ),
+                                  Padding(
+                                    padding: const EdgeInsets.symmetric(horizontal: 5),
+                                    child: Text(
+                                      word.importVideo,
+                                      textAlign: TextAlign.center,
+                                      style: widget.textStyle ??
+                                          textTheme.labelLarge?.copyWith(
+                                            color: ColorsPallete.white,
+                                          ),
+                                    ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
                         ],

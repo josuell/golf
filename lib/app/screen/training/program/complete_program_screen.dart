@@ -133,8 +133,8 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           top: Platform.isIOS ? 50 : 30,
                           child: SizedBox(
                             width: MediaQuery.of(context).size.width,
-                            child: CustomAppBar(
-                              title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
+                            child: const CustomAppBar(
+                              // title: ""/*widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase()*/,
                               isWhite: true,
                               // autoPop: false,
                               // onPressed: () {

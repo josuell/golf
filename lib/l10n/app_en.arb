@@ -411,6 +411,18 @@
     "@country": {
         "description": "Pays"
     },
+    "yourAge": "Votre âge",
+    "@yourAge": {
+        "description": "Age"
+    },
+    "yourCity": "Votre ville",
+    "@yourCity": {
+        "description": "Ville"
+    },
+    "yourCountry": "Votre pays",
+    "@yourCountry": {
+        "description": "Pays"
+    },
     "email": "Email",
     "@email": {
         "description": "Email"
@@ -1169,5 +1181,29 @@
     "videoAlreadyAdded":"Cette vidéo est déjà ajouter dans cette section!",
     "@videoAlreadyAdded":{
         "description":"Cette vidéo est déjà ajouter dans cette section!"
+    },
+    "startTest":"Démarrer un test",
+    "@startTest":{
+        "description":"Démarrer un test"
+    },
+    "start":"Démarrer",
+    "@start":{
+        "description":"Démarrer"
+    },
+    "speed":"Vitesse",
+    "@speed":{
+        "description":"Vitesse"
+    },
+    "stability":"Équilibre",
+    "@stability":{
+        "description":"Équilibre"
+    },
+    "coordination":"Coordination",
+    "@coordination":{
+        "description":"Coordination"
+    },
+    "totalTime":"Temps total",
+    "@totalTime":{
+        "description":"Temps total"
     }
 }

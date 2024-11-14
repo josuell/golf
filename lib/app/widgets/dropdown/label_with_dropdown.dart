@@ -8,7 +8,7 @@ class LabelWithDropdown extends StatefulWidget {
   final int? labelIndex;
   final String? preffixText;
   final List<String> dropdownList;
-  final bool? alignmentCenter;
+  final bool? notAlignmentCenter;
   final void Function(int index, int labelIndex) onChange;
   final String? selectedValue;
   final bool? autoSelectLastIndex;
@@ -28,7 +28,7 @@ class LabelWithDropdown extends StatefulWidget {
       this.direction = Axis.horizontal,
       this.isExpanded = true,
       this.hintText = "",
-      this.alignmentCenter});
+      this.notAlignmentCenter});
 
   @override
   State<LabelWithDropdown> createState() => _LabelWithDropdownState();
@@ -115,8 +115,8 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                         ) =>
                             DropdownMenuItem<String>(
                           value: e,
-                          child: (widget.alignmentCenter != null &&
-                                  widget.alignmentCenter!)
+                          child: (widget.notAlignmentCenter != null &&
+                                  widget.notAlignmentCenter!)
                               ? Text(
                                   e,
                                   textAlign: TextAlign.center,
@@ -229,8 +229,8 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                         ) =>
                             DropdownMenuItem<String>(
                               value: e,
-                              child: (widget.alignmentCenter != null &&
-                                      widget.alignmentCenter!)
+                              child: (widget.notAlignmentCenter != null &&
+                                      widget.notAlignmentCenter!)
                                   ? Text(
                                       e,
                                       textAlign: TextAlign.center,

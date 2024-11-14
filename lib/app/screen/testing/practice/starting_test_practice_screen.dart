@@ -2,26 +2,34 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/type_question.dart';
+import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/test_button.dart';
-
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import '../../../models/testing/test_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
-class HomePuttingScreen extends StatefulWidget {
-  const HomePuttingScreen({super.key});
+class StartingTestPracticeScreen extends StatefulWidget {
+  final TestModel choosingTest;
+
+  const StartingTestPracticeScreen(this.choosingTest, {super.key});
 
   @override
-  State<HomePuttingScreen> createState() => _HomePuttingScreenState();
+  State<StartingTestPracticeScreen> createState() => _StartingTestPracticeScreenState();
 }
 
-class _HomePuttingScreenState extends State<HomePuttingScreen> {
+class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
+  late TestModel test;
+  late List<OptionModel> models;
 
   @override
   void initState() {
     super.initState();
+    test = widget.choosingTest;
+    models = test.exerciseTest.options;
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network, '',
       // provider.subProgramDetails!.video!.videoUrl!,
@@ -66,26 +74,24 @@ class _HomePuttingScreenState extends State<HomePuttingScreen> {
       // appBar: AppBar(
       //   toolbarHeight: 0,
       // ),
-      body: SafeArea(
+      body: AnnotatedRegion<SystemUiOverlayStyle>(
+        value: SystemUiOverlayStyle.light,
         child: SingleChildScrollView(
           child: Column(
             children: [
               Stack(
                 alignment: Alignment.center,
                 children: [
-                  SafeArea(
-                    bottom: false,
-                    child: CustomBetterPlayer(
-                      controller: _betterPlayerController!,
-                    ),
+                  CustomBetterPlayer(
+                    controller: _betterPlayerController!,
                   ),
                   Positioned(
-                    top: 0,
+                    top: 40,
                     child: SizedBox(
                       width: MediaQuery.of(context).size.width,
                       child: const CustomAppBar(
                         isWhite: true,
-                        title: "Test Putting",
+                        title: "" /*test.name*/,
                       ),
                     ),
                   ),
@@ -95,23 +101,26 @@ class _HomePuttingScreenState extends State<HomePuttingScreen> {
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
                   children: [
-                    ExpansionTileQuestion(
-                        "Connaissez vous votre niveau de jeu au Putting?", [
-                      TypeQuestion.new(1, '1. Choisir un test'),
-                      TypeQuestion.new(1, '2. Réaliser et noter vos scores en quelques instant'),
-                      TypeQuestion.new(1, '3. Profitez des corrections personnalisés'),
-                      TypeQuestion.new(1, '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
-                    ]),
+                    Padding(
+                      padding: const EdgeInsets.all(8.0),
+                      child: ExpansionTileQuestion(test.exerciseTest.exerciseModel.titleExercise, test.exerciseTest.exerciseModel.questions),
+                    ),
                     const Gap(17),
-                    const TestButton("Test puting - Distance",
-                        typeTest: ["1m", "3m"]),
-                    // const SizedBox(height: 41,),
-                    const Gap(41),
-                    const TestButton(
-                        "Test puting - circuit 9T ou 18T sur un green",
-                        typeTest: ["Circuit 9T", "Circuit 18T"]),
-                    const Gap(50,),
-                    const TestButton("Test puting - Stroke gained"),
+                    ListView.builder(
+                      itemCount: models.length,
+                      physics: const NeverScrollableScrollPhysics(),
+                      shrinkWrap: true,
+                      itemBuilder: (context, index) {
+                        return TestButton(
+                          models[index],
+                          onStartTest: (situation) {
+                            models[index].situationChoosen = situation;
+                            pushScreen(context,
+                                screen: ScoringTestPracticeScreen(test.name, models[index], test.exerciseTest.exerciseModel.isMiseEnJeu));
+                          },
+                        );
+                      },
+                    )
                   ],
                 ),
               )

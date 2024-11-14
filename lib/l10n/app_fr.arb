@@ -97,6 +97,9 @@
     "age":"Age",
     "city":"Ville",
     "country":"Pays",
+    "yourAge": "Votre âge",
+    "yourCity": "Votre ville",
+    "yourCountry": "Votre pays",
     "email":"Email",
     "subscription":"Abonnement",
     "updateInfo":"Modifer mes infos",
@@ -276,5 +279,11 @@
     "videoAnalyzer":"Analyseur vidéo",
     "myAnalasisVideo":"Mes analyses vidéos",
     "errorOccuredWhilePlayingAudio":"Une erreur c'est produite lors de la lecture de l'audio",
-    "videoAlreadyAdded":"Cette vidéo est déjà ajouter dans cette section!"
+    "videoAlreadyAdded":"Cette vidéo est déjà ajouter dans cette section!",
+    "startTest":"Démarrer un test",
+    "start":"Démarrer",
+    "speed":"Vitesse",
+    "stability":"Équilibre",
+    "coordination":"Coordination",
+    "totalTime":"Temps total"
 }

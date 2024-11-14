@@ -229,7 +229,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: word.startTraining,
+                  // title: word.startTraining,
                   autoPop: isPaused ? true : false,
                   onPressed: () {
                     if (!isPaused) {

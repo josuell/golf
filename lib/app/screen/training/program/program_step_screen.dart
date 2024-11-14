@@ -83,8 +83,8 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                           top: Platform.isIOS ? 50 : 30,
                           child: SizedBox(
                             width: MediaQuery.of(context).size.width,
-                            child: CustomAppBar(
-                              title: widget.completeProgramNstep.name,
+                            child: const CustomAppBar(
+                              // title: ""/*widget.completeProgramNstep.name*/,
                               isWhite: true,
                             ),
                           ),

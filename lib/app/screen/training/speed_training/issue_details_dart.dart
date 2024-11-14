@@ -10,7 +10,6 @@ import 'package:inside_golf_mobile/app/models/training/speed_training/issue_solu
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/list_tile/correction_list_tile.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
@@ -77,13 +76,8 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       // ),
     );
     _betterPlayerController = BetterPlayerController(
-      BetterPlayerConfiguration(
+      const BetterPlayerConfiguration(
         autoPlay: true,
-        placeholder: CustomCachedImage(
-          imageUrl: widget.issue.details!.thumbnail,
-          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-          fit: BoxFit.contain,
-        ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -146,7 +140,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                   children: [
                     CustomAppBar(title: widget.issue.title),
                     const SizedBox(
-                      height: 24,
+                      height: 16,
                     ),
                     Expanded(
                       child: RefreshIndicator(
@@ -165,6 +159,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                             children: [
                               CustomBetterPlayer(
                                 controller: _betterPlayerController,
+                                thumbnailUrl: widget.issue.details!.thumbnail,
                               ),
                               Padding(
                                 padding: const EdgeInsets.all(16),

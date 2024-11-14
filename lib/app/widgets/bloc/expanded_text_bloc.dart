@@ -4,6 +4,8 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 class ExpandedTextsBloc extends StatelessWidget {
   final Widget leading;
   final Widget ending;
+  final TextStyle? leadingStyle;
+  final TextStyle? endingStyle;
   final Color? dividerColor;
   final bool? addDivider;
   final double? height;
@@ -12,8 +14,10 @@ class ExpandedTextsBloc extends StatelessWidget {
     required this.leading,
     required this.ending,
     this.dividerColor,
-    this.height,
+    this.height = 30,
     this.addDivider = true,
+    this.leadingStyle,
+    this.endingStyle,
   });
 
   @override
@@ -21,10 +25,17 @@ class ExpandedTextsBloc extends StatelessWidget {
     return SizedBox(
       height: height,
       child: Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
-            children: [leading, ending],
+          Expanded(
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.spaceBetween,
+              crossAxisAlignment: CrossAxisAlignment.center,
+              children: [
+                leading,
+                ending,
+              ],
+            ),
           ),
           Visibility(
             visible: addDivider!,
