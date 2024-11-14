@@ -33,9 +33,11 @@ class DynamicTabNav extends StatefulWidget {
   State<DynamicTabNav> createState() => _DynamicTabNavState();
 }
 
-class _DynamicTabNavState extends State<DynamicTabNav> with SingleTickerProviderStateMixin {
+class _DynamicTabNavState extends State<DynamicTabNav>
+    with SingleTickerProviderStateMixin {
   late TabController tabController;
   List<Widget> tabs = [];
+  double borderRadius = 10;
 
   @override
   void initState() {
@@ -162,17 +164,17 @@ class _DynamicTabNavState extends State<DynamicTabNav> with SingleTickerProvider
         Container(
           decoration: BoxDecoration(
             color: widget.backgroundColor,
-            borderRadius: const BorderRadius.only(
-              topLeft: Radius.circular(10),
-              topRight: Radius.circular(10),
+            borderRadius:  BorderRadius.only(
+              topLeft: Radius.circular(borderRadius),
+              topRight: Radius.circular(borderRadius),
             ),
           ),
           child: TabBar(
             controller: tabController,
             indicator: BoxDecoration(
-              borderRadius: const BorderRadius.only(
-                topLeft: Radius.circular(10),
-                topRight: Radius.circular(10),
+              borderRadius:  BorderRadius.only(
+                topLeft: Radius.circular(borderRadius),
+                topRight: Radius.circular(borderRadius),
               ),
               color: widget.selectedColor,
             ),
@@ -182,16 +184,28 @@ class _DynamicTabNavState extends State<DynamicTabNav> with SingleTickerProvider
             tabs: tabs,
           ),
         ),
-        Container(
-          color: widget.backgroundColor,
-          width: double.maxFinite,
-          child: AutoScaleTabBarView(
-            controller: tabController,
-            physics: const NeverScrollableScrollPhysics(),
-            children: List.generate(widget.tabBarViewContent.length, (index) {
-              return widget.tabBarViewContent[index]!;
-            }),
-          ),
+        AutoScaleTabBarView(
+          controller: tabController,
+          physics: const NeverScrollableScrollPhysics(),
+          children: List.generate(widget.tabBarViewContent.length, (index) {
+            int sizeTab = widget.tabBarViewContent.length;
+            return Container(
+                width: double.maxFinite,
+                decoration: BoxDecoration(
+                  color: (index == 0 ||
+                          index == sizeTab - 1)
+                      ? widget.selectedColor
+                      : widget.backgroundColor,
+                  borderRadius: BorderRadius.only(
+                    topLeft: (sizeTab==1)?Radius.zero:(index==sizeTab - 1)?Radius.circular(borderRadius):Radius.zero,
+                    topRight: (sizeTab==1)?Radius.zero:(index==0)?Radius.circular(borderRadius):Radius.zero,
+                    bottomLeft: Radius.circular(borderRadius), // ajustez le rayon selon votre préférence
+                    bottomRight: Radius.circular(borderRadius),
+                  ),
+                  // border: const Border.symmetric(horizontal: BorderSide(width: 1)),
+                ),
+                child: widget.tabBarViewContent[index]!);
+          }),
         ),
       ],
     );
