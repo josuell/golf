@@ -49,7 +49,7 @@ class _AreaTextFieldState extends State<AreaTextField> {
           ),
           TextFormField(
             controller: widget.controller,
-            initialValue: initialValue,
+            initialValue: widget.initialText,
             onFieldSubmitted: (value) {
               if (widget.onSubmit != null) {
                 widget.onSubmit!(value);
