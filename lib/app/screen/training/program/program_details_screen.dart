@@ -73,13 +73,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         BetterPlayerDataSourceType.network,
         provider.subProgramDetails!.video!.videoUrl!,
         videoFormat: BetterPlayerVideoFormat.hls,
-        // cacheConfiguration: BetterPlayerCacheConfiguration(
-        //   useCache: true,
-        //   preCacheSize: 10 * 1024 * 1024,
-        //   maxCacheSize: 10 * 1024 * 1024,
-        //   maxCacheFileSize: 10 * 1024 * 1024,
-        //   key: provider.subProgramDetails!.video!.uuid,
-        // ),
       );
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(
