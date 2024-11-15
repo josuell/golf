@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
 class BilanPhysicScreen extends StatefulWidget {
@@ -15,6 +16,7 @@ class BilanPhysicScreen extends StatefulWidget {
 class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
   @override
   Widget build(BuildContext context) {
+  TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       body: SafeArea(
           child: Column(
@@ -27,29 +29,26 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
           ),
           Container(
             color: ColorsPallete.blue80,
-            child: Padding(
-              padding: const EdgeInsets.all(16.0),
+            child:  Padding(
+              padding: EdgeInsets.all(16.0),
               child: Card(
-                child: ListTile(
-                  title: const Text('Conseil du pro'),
-                  subtitle: const Text(
-                      "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation...."),
-                  leading: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: Container(
-                            height: 37,
-                            width: 37,
-                            decoration: BoxDecoration(
-                                color: ColorsPallete.blue10,
-                                shape: BoxShape.circle,
-                                border: Border.all(
-                                    color: ColorsPallete.green90, width: 2)),
-                            child: CircleAvatar()),
-                      ),
-                      Expanded(child: const Text("Tamby"))
-                    ],
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: ListTile(
+                    title: Text('Conseil du pro',style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),),
+                    subtitle: Text(
+                        "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation....",style: textTheme.displaySmall!,maxLines: 2,overflow: TextOverflow.ellipsis,),
+                    leading: const Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        NetworkCircleAvatar(
+                          size: 37,
+                          borderColor: ColorsPallete.blue80,
+                          imageUrl: "",
+                        ),
+                        Text("Tamby")
+                      ],
+                    ),
                   ),
                 ),
               ),
