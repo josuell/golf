@@ -9,17 +9,15 @@ class ExpandedTextsBloc extends StatelessWidget {
   final Color? dividerColor;
   final bool? addDivider;
   final double? height;
-  final bool? editableMode;
   const ExpandedTextsBloc({
     super.key,
     required this.leading,
     required this.ending,
     this.dividerColor,
-    this.height,
+    this.height = 30,
     this.addDivider = true,
     this.leadingStyle,
     this.endingStyle,
-    this.editableMode,
   });
 
   @override

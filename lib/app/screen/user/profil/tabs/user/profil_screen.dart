@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/expanded_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -39,6 +40,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
   File? pickedImage;
   bool onEditError = false;
   final ImagePicker _picker = ImagePicker();
+  bool isEditableMode = false;
 
   @override
   void initState() {

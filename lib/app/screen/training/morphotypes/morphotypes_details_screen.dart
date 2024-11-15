@@ -18,7 +18,6 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -71,13 +70,8 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       // ),
     );
     _betterPlayerController = BetterPlayerController(
-      BetterPlayerConfiguration(
+      const BetterPlayerConfiguration(
         autoPlay: true,
-        placeholder: CustomCachedImage(
-          imageUrl: widget.trajectory.details!.video!.thumbnail!,
-          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-          fit: BoxFit.contain,
-        ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -161,6 +155,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                             children: [
                               CustomBetterPlayer(
                                 controller: _betterPlayerController,
+                                thumbnailUrl: widget.trajectory.details!.video!.thumbnail!,
                               ),
                               Container(
                                 padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),

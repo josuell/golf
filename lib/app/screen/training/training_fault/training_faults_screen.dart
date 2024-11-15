@@ -11,7 +11,6 @@ import 'package:inside_golf_mobile/app/screen/training/training_fault/training_f
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_fault_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
@@ -62,14 +61,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with Automa
       // ),
     );
     _betterPlayerController = BetterPlayerController(
-      BetterPlayerConfiguration(
+      const BetterPlayerConfiguration(
         autoPlay: true,
         autoDispose: false,
-        placeholder: CustomCachedImage(
-          imageUrl: provider.trainingFaultParams.thumbnail!,
-          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-          fit: BoxFit.contain,
-        ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -184,6 +178,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with Automa
                                 CustomBetterPlayer(
                                   isDisposed: isDisposed,
                                   controller: _betterPlayerController,
+                                  thumbnailUrl: provider.trainingFaultParams.thumbnail!,
                                 ),
                                 const SizedBox(
                                   height: 10,

@@ -17,12 +17,10 @@ class StartingTestPracticeScreen extends StatefulWidget {
   const StartingTestPracticeScreen(this.choosingTest, {super.key});
 
   @override
-  State<StartingTestPracticeScreen> createState() =>
-      _StartingTestPracticeScreenState();
+  State<StartingTestPracticeScreen> createState() => _StartingTestPracticeScreenState();
 }
 
-class _StartingTestPracticeScreenState
-    extends State<StartingTestPracticeScreen> {
+class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   late TestModel test;
   late List<OptionModel> models;
@@ -93,7 +91,7 @@ class _StartingTestPracticeScreenState
                       width: MediaQuery.of(context).size.width,
                       child: const CustomAppBar(
                         isWhite: true,
-                        title: ""/*test.name*/,
+                        title: "" /*test.name*/,
                       ),
                     ),
                   ),
@@ -105,9 +103,7 @@ class _StartingTestPracticeScreenState
                   children: [
                     Padding(
                       padding: const EdgeInsets.all(8.0),
-                      child: ExpansionTileQuestion(
-                          test.exerciseTest.exerciseModel.titleExercise,
-                          test.exerciseTest.exerciseModel.questions),
+                      child: ExpansionTileQuestion(test.exerciseTest.exerciseModel.titleExercise, test.exerciseTest.exerciseModel.questions),
                     ),
                     const Gap(17),
                     ListView.builder(
@@ -119,12 +115,8 @@ class _StartingTestPracticeScreenState
                           models[index],
                           onStartTest: (situation) {
                             models[index].situationChoosen = situation;
-                            pushScreen(context, screen: ScoringTestPracticeScreen(
-                                test.name,
-                                models[index],
-                                test.exerciseTest.exerciseModel
-                                    .isMiseEnJeu));
-        
+                            pushScreen(context,
+                                screen: ScoringTestPracticeScreen(test.name, models[index], test.exerciseTest.exerciseModel.isMiseEnJeu));
                           },
                         );
                       },
