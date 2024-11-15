@@ -61,7 +61,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         Text("0%",
                             style: textTheme.labelSmall!
                                 .copyWith(color: Colors.white)),
-                        const Expanded(child: SliderProgression(60)),
+                        const Expanded(child: SliderProgression(60,3)),
                         Text("100%",
                             style: textTheme.labelSmall!
                                 .copyWith(color: Colors.white)),
