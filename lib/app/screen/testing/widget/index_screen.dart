@@ -45,18 +45,16 @@ class _IndexScreenState extends State<IndexScreen> {
                   ),
                 ],
               ),
-              const Expanded(
+               Expanded(
                 child: CustomCircularProgress(
                   radius: 40,
                   lineWidth: 10,
-                  textPadding: EdgeInsets.all(0.0),
+                  textPadding: const EdgeInsets.all(0.0),
                   labelValue: "31",
                   labelIndicator: "",
                   backgroundColor: ColorsPallete.blue10,
                   title: "Total de points",
-                  titleStyle: TextStyle(
-                      color: ColorsPallete.blue80,
-                      fontWeight: FontWeight.bold),
+                  titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                   color: ColorsPallete.green60,
                 ),
               )

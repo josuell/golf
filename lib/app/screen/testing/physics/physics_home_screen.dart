@@ -3,9 +3,11 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class PhysicsHomeScreen extends StatefulWidget {
   const PhysicsHomeScreen({super.key});
@@ -47,7 +49,9 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 const Gap(15),
                 CustomTextButton(
                   text: word.startTest,
-                  onPressed: () {},
+                  onPressed: () {
+                    pushScreen(context, screen: const TestingPhysicScreen(false,true));
+                  },
                 ),
               ],
             ),

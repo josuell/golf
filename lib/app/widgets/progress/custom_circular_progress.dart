@@ -15,6 +15,8 @@ class CustomCircularProgress extends StatefulWidget {
   final double? radius;
   final double? lineWidth;
   final double? percent;
+  final bool? alignmentText;
+  final bool? isAlignedHorizontally;
   const CustomCircularProgress({
     super.key,
     required this.labelValue,
@@ -29,6 +31,8 @@ class CustomCircularProgress extends StatefulWidget {
     this.radius = 70,
     this.lineWidth = 17,
     this.percent = 0.78,
+    this.alignmentText = false,
+    this.isAlignedHorizontally = false
   });
 
   @override
@@ -36,11 +40,25 @@ class CustomCircularProgress extends StatefulWidget {
 }
 
 class _CustomCircularProgressState extends State<CustomCircularProgress> {
+  late bool isTitleOnTop ;
+  late bool isAlignedHorizontally;
+
+  @override
+  void initState() {
+    super.initState();
+    isTitleOnTop = widget.alignmentText??false;
+    isAlignedHorizontally = widget.isAlignedHorizontally??false;
+  }
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+
     return Column(
-      children: [
+      mainAxisAlignment: MainAxisAlignment.center,
+      crossAxisAlignment: CrossAxisAlignment.center,
+      children:[
+        if (isTitleOnTop) _buildTitle(textTheme),
         CircularPercentIndicator(
           radius: widget.radius!,
           lineWidth: widget.lineWidth!,
@@ -52,48 +70,70 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
           circularStrokeCap: CircularStrokeCap.round,
           center: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16),
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Text(
-                  widget.labelValue,
-                  style: widget.labelValueStyle ??
-                      textTheme.titleLarge!.copyWith(
-                        color: widget.color,
-                      ),
-                ),
-                Visibility(
-                  visible: widget.labelIndicator!.isNotEmpty,
-                  child: Text(
-                    widget.labelIndicator!,
-                    textAlign: TextAlign.center,
-                    style: widget.labelIndicatorStyle ??
-                        textTheme.titleSmall!.copyWith(
-                          fontWeight: FontWeight.normal,
-                          color: widget.color,
-                        ),
-                  ),
-                )
-              ],
-            ),
+            child: _buildMainContent(textTheme, isTitleOnTop),
           ),
         ),
-        Visibility(
-          visible: widget.title!.isNotEmpty,
-          child: Padding(
-            padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
-            child: Text(
-              widget.title!,
-              textAlign: TextAlign.center,
-              style: widget.titleStyle ??
-                  textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                    color: widget.color,
-                  ),
-            ),
-          ),
-        )
+        if (!isTitleOnTop) _buildTitle(textTheme),
       ],
+    );
+  }
+
+  Widget _buildMainContent(TextTheme textTheme,bool isTitleOnTop) {
+    return
+      isAlignedHorizontally
+          ? Row(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.end,
+        children: _buildContent(textTheme,isTitleOnTop),
+      )
+          :Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        crossAxisAlignment: CrossAxisAlignment.center,
+        children: _buildContent(textTheme,isTitleOnTop),
+      );
+  }
+
+  List<Widget> _buildContent(TextTheme textTheme,bool isTitleOnTop) {
+    return [
+      Text(
+        widget.labelValue,
+        style: widget.labelValueStyle ??
+            textTheme.titleLarge!.copyWith(
+              color: widget.color,
+            ),
+      ),
+      Visibility(
+        visible: widget.labelIndicator!.isNotEmpty,
+        child: Text(
+          widget.labelIndicator!,
+          textAlign: TextAlign.center,
+          style: widget.labelIndicatorStyle ??
+              textTheme.titleSmall!.copyWith(
+                fontWeight: FontWeight.normal,
+                color: widget.color,
+              ),
+        ),
+      ),
+    ];
+  }
+
+
+
+  Widget _buildTitle(TextTheme theme) {
+    return Visibility(
+      visible: widget.title!.isNotEmpty,
+      child: Padding(
+        padding: widget.textPadding ?? const EdgeInsets.only(top: 50),
+        child: Text(
+          widget.title!,
+          textAlign: TextAlign.center,
+          style: widget.titleStyle ??
+              theme.displayMedium!.copyWith(
+                fontWeight: FontWeight.bold,
+                color: widget.color,
+              ),
+        ),
+      ),
     );
   }
 }

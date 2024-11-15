@@ -5,8 +5,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/mise_en_jeu_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
 import '../../../models/testing/option_model.dart';
-import '../../../widgets/bar/custom_app_bar.dart';
-import '../../../widgets/gallery/video/custom_better_player.dart';
+import '../widget/video_title.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
   final String testName;
@@ -75,39 +74,19 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
       body: SafeArea(
         child: Stack(
           children: [
-            Positioned(
-              top: 0,
-              left: 0,
-              right: 0,
-              child: Padding(
-                padding: const EdgeInsets.only(bottom: 13.0),
-                child: SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: CustomAppBar(
-                    // isWhite: true,
+            SingleChildScrollView(
+              child: Column(
+                children: [
+                  VideoTitle(
+                    "url",
                     title: "$testName - ${test.nomOption} ${(test.situationChoosen != null) ? " - " "${test.situationChoosen!.nameCourse}" : ""}",
                   ),
-                ),
-              ),
-            ),
-            Padding(
-              padding: const EdgeInsets.only(top: 60.0),
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    SafeArea(
-                      bottom: false,
-                      child: CustomBetterPlayer(
-                        controller: _betterPlayerController!,
-                      ),
-                    ),
-                    (playGame) ? const MiseEnJeuScreen() : MyScore(test.situationChoosen!),
-                    Padding(
-                      padding: const EdgeInsets.all(16.0),
-                      child: Visibility(visible: true, child: BoosterPage(testName)),
-                    )
-                  ],
-                ),
+                  (playGame) ? const MiseEnJeuScreen() : MyScore(test.situationChoosen!),
+                  Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Visibility(visible: true, child: BoosterPage(testName)),
+                  )
+                ],
               ),
             )
           ],
