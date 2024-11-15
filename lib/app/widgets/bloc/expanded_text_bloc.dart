@@ -24,7 +24,6 @@ class ExpandedTextsBloc extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
     return SizedBox(
       height: height,
       child: Column(
@@ -35,15 +34,8 @@ class ExpandedTextsBloc extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
-                leading, ending,
-                // Text(
-                //   "leading",
-                //   style: leadingStyle ?? textTheme.displayMedium,
-                // ),
-                // Text(
-                //   "ending",
-                //   style: endingStyle ?? textTheme.displayMedium,
-                // ),
+                leading,
+                ending,
               ],
             ),
           ),

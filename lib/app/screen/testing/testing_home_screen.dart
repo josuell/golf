@@ -27,7 +27,7 @@ class _TestingHomeScreenState extends State<TestingHomeScreen> with SingleTicker
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
-      backgroundColor: ColorsPallete.blue80,
+      backgroundColor: ColorsPallete.white,
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.light,
         child: CustomTabView(

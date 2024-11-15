@@ -48,7 +48,8 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
     double availableWidth = MediaQuery.of(context).size.width * 0.4; // Adjust based on layout needs
     double itemSize = availableWidth / 3.5;
 
-    return SizedBox(
+    return Container(
+      color: ColorsPallete.blue80,
       height: 270,
       child: Row(
         children: [
