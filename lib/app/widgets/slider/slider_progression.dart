@@ -3,7 +3,8 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class SliderProgression extends StatefulWidget {
   final double maProgression;
-  const SliderProgression(this.maProgression,{super.key});
+  final int hcpLevel;
+  const SliderProgression(this.maProgression,this.hcpLevel,{super.key});
 
   @override
   State<SliderProgression> createState() => _SliderProgressionState();
@@ -51,8 +52,8 @@ double heightLine = 28.68;
           ),
                 ),
         ),
-        ...List.generate(3, (index) {
-          double positionFactor = (index + 1) / 5; // positions: 25%, 50%, 75%
+        ...List.generate(widget.hcpLevel, (index) {
+          double positionFactor = (index + 1) / 5;
           return Positioned(
             left: MediaQuery.of(context).size.width * positionFactor,
             child: Container(

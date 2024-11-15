@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/physic_test_const.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/video_title.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
@@ -35,10 +36,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       body: SafeArea(
           child: Column(
         children: [
-          /*const VideoTitle(
+          const VideoTitle(
             "url",
             title: "Test équilibre N°1",
-          ),*/
+          ),
           Container(
             color: ColorsPallete.blue80,
             child: Padding(
@@ -47,16 +48,23 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                 children: [
                   Text(
                     "Les yeux fermés sur 1 pieds",
-                    style: textTheme.titleLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white, fontSize: 20),
+                    style: textTheme.titleLarge!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: Colors.white,
+                        fontSize: 20),
                   ),
                   Padding(
                     padding: const EdgeInsets.symmetric(vertical: 16.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
-                        Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-                        const Expanded(child: SliderProgression(60)),
-                        Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+                        Text("0%",
+                            style: textTheme.labelSmall!
+                                .copyWith(color: Colors.white)),
+                        const Expanded(child: SliderProgression(60,3)),
+                        Text("100%",
+                            style: textTheme.labelSmall!
+                                .copyWith(color: Colors.white)),
                       ],
                     ),
                   ),
@@ -66,16 +74,21 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                       Expanded(
                         child: SizedBox(
                           height: 48,
-                          child: LabelWithDropdown(dropdownList: PhysicTest.equilibres, onChange: (var index, var returns) {}),
+                          child: LabelWithDropdown(
+                              dropdownList: PhysicTest.equilibres,
+                              onChange: (var index, var returns) {}),
                         ),
                       ),
-                      Visibility(visible: isMultipleDropdwon, child: const Gap(16)),
+                      Visibility(
+                          visible: isMultipleDropdwon, child: const Gap(16)),
                       Visibility(
                         visible: isMultipleDropdwon,
                         child: Expanded(
                           child: SizedBox(
                             height: 48,
-                            child: LabelWithDropdown(dropdownList: PhysicTest.equilibres, onChange: (var index, var returns) {}),
+                            child: LabelWithDropdown(
+                                dropdownList: PhysicTest.equilibres,
+                                onChange: (var index, var returns) {}),
                           ),
                         ),
                       ),
@@ -88,16 +101,26 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         CustomCircularProgress(
                           radius: itemSize,
                           lineWidth: 16,
-                          textPadding: const EdgeInsets.only(top: 16.0, bottom: 16.3),
+                          textPadding:
+                              const EdgeInsets.only(top: 16.0, bottom: 16.3),
                           labelValue: "60",
                           labelIndicator: "%",
-                          labelIndicatorStyle: Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
+                          labelIndicatorStyle: Theme.of(context)
+                              .textTheme
+                              .labelSmall!
+                              .copyWith(color: Colors.white, fontSize: 12.8),
                           backgroundColor: ColorsPallete.blue,
-                          labelValueStyle: Theme.of(context).textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
+                          labelValueStyle: Theme.of(context)
+                              .textTheme
+                              .titleLarge!
+                              .copyWith(color: Colors.white, fontSize: 36),
                           title: "Votre résultat",
                           alignmentText: true,
                           isAlignedHorizontally: true,
-                          titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
+                          titleStyle: Theme.of(context)
+                              .textTheme
+                              .displayLarge!
+                              .copyWith(
                                 color: Colors.white,
                                 fontWeight: FontWeight.bold,
                               ),
@@ -106,13 +129,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                       ],
                     ),
                   ),
-                  const Gap(8),
+                  Gap(8),
                 ],
               ),
             ),
           ),
           Padding(
-            padding: const EdgeInsets.symmetric(vertical: 25.64, horizontal: 16),
+            padding:
+                const EdgeInsets.symmetric(vertical: 25.64, horizontal: 16),
             child: Row(
               mainAxisSize: MainAxisSize.min,
               mainAxisAlignment: MainAxisAlignment.spaceAround,
@@ -122,16 +146,21 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     child: Expanded(
                         child: CustomButton(
                       borderColor: ColorsPallete.blue80,
-                      text: Text(word.previous.toUpperCase(), style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16)),
+                      text: Text(word.previous.toUpperCase(),
+                          style: Theme.of(context)
+                              .textTheme
+                              .displayLarge!
+                              .copyWith(
+                                  fontWeight: FontWeight.bold, fontSize: 16)),
                       onPressed: () {},
                     ))),
-                Visibility(visible: (!widget.isFirstStep), child: const Gap(24)),
                 Visibility(
-                  visible: !widget.isLastStep,
-                  child: Expanded(
+                    visible: (!widget.isFirstStep), child: const Gap(24)),
+                Visibility(
+                  visible: !widget.isLastStep,child: Expanded(
                       child: CustomTextButton(
                     backgroundColor: ColorsPallete.green60,
-                    text: (word.next).toUpperCase(),
+                    text: ( word.next).toUpperCase(),
                     onPressed: () {},
                   )),
                 ),
@@ -142,7 +171,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     backgroundColor: ColorsPallete.green60,
                     text: (word.validate).toUpperCase(),
                     onPressed: () {
-                      pushScreen(context, screen: const BilanPhysicScreen("Bilan"));
+                      pushScreen(context, screen: BilanPhysicScreen("Bilan"));
                     },
                   )),
                 )
