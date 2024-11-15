@@ -28,7 +28,6 @@ class _VideoTitleState extends State<VideoTitle> {
           child: SizedBox(
             width: MediaQuery.of(context).size.width,
             child: CustomAppBar(
-              // isWhite: true,
               title:
               title,
             ),

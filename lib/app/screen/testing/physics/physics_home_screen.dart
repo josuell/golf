@@ -50,7 +50,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 CustomTextButton(
                   text: word.startTest,
                   onPressed: () {
-                    pushScreen(context, screen: const TestingPhysicScreen());
+                    pushScreen(context, screen: const TestingPhysicScreen(false,true));
                   },
                 ),
               ],
