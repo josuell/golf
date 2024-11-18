@@ -86,8 +86,7 @@ class _MyScoreState extends State<MyScore> {
                   children: [
                     Text(
                       "Tour ${index + 1}",
-                      style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                          color: Colors.white, fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     const Gap(15),
                   ],
@@ -100,8 +99,7 @@ class _MyScoreState extends State<MyScore> {
               backgroundColor: ColorsPallete.green80,
               text: Text(
                 "Valider mes scores".toUpperCase(),
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, color: Colors.white),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () {}),
         ]));

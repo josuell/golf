@@ -23,6 +23,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -171,8 +172,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     primaryButtonColor: ColorsPallete.blue80,
                                     secondaryButtonText: word.fromCamera,
                                     secondaryButtonColor: ColorsPallete.blue80,
-                                    primaryButtonAction: (ctx) =>
-                                        editImage(source: ImageSource.gallery, profilProvider: profilProvider, word: word, context: context),
+                                    primaryButtonAction: (ctx) => editImage(
+                                      source: ImageSource.gallery,
+                                      profilProvider: profilProvider,
+                                      word: word,
+                                      context: context,
+                                    ),
                                     secondaryButtonAction: (ctx) => editImage(
                                       source: ImageSource.camera,
                                       profilProvider: profilProvider,
@@ -234,7 +239,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(
-                                      "Training",
+                                      word.training,
                                       style: textTheme.labelMedium,
                                     )
                                   ],
@@ -256,7 +261,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(
-                                      "Temps total",
+                                      word.totalTime,
                                       style: textTheme.labelMedium,
                                     )
                                   ],
@@ -265,8 +270,11 @@ class _ProfilScreenState extends State<ProfilScreen> {
                               const Spacer()
                             ],
                           ),
+                          const SizedBox(
+                            height: 8,
+                          ),
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
                             child: IconTextButton(
                               text: word.myFavorites,
                               isExpanded: false,
@@ -288,7 +296,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                             ),
                           ),
                           Padding(
-                            padding: const EdgeInsets.all(8),
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
                             child: Column(
                               children: [
                                 ExpandedTextsBloc(
@@ -300,7 +308,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     "${profilProvider.profil.age!} ${word.years}",
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -311,7 +319,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.city!,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -322,7 +330,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.phone!,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -333,7 +341,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.getCountryName(),
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -344,7 +352,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.email,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Text(
@@ -355,7 +363,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     profilProvider.profil.subscription!,
                                     style: textTheme.displayMedium,
                                   ),
-                                  height: 56,
+                                  height: 50,
                                 ),
                               ],
                             ),
@@ -435,41 +443,78 @@ class _ProfilScreenState extends State<ProfilScreen> {
     );
   }
 
-  editImage(
-      {required ImageSource source, required ProfilProvider profilProvider, required AppLocalizations word, required BuildContext context}) async {
-    final XFile? image = await _picker.pickImage(source: source);
-    if (image != null) {
-      final file = File(image.path);
-      int sizeInBytes = file.lengthSync();
-      double sizeInMb = sizeInBytes / (1024 * 1024);
-      if (sizeInMb > 10) {
-        if (context.mounted) {
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.fileTooLarge,
-            dialogType: DialogType.error,
-          );
-        }
-        return;
-      }
-      if (context.mounted) {
-        var imageCropper = ImageCropper();
-        var croppedImage = await imageCropper.cropImage(
-          sourcePath: image.path,
-          cropStyle: CropStyle.rectangle,
-          aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
+  void cameraAndPhotoPermission(ImageSource source, AppLocalizations word) async {
+    if (source == ImageSource.camera) {
+      var status = await Permission.camera.request();
+      if (!status.isGranted) {
+        DialogUtils.showMessageDialog(
+          context,
+          dialogType: DialogType.error,
+          text: word.permissionsSettingsMessage,
+          primaryButtonAction: (context) {
+            openAppSettings();
+          },
         );
+      }
+    } else {
+      var status = await Permission.photos.request();
+      if (!status.isGranted) {
+        DialogUtils.showMessageDialog(
+          context,
+          text: word.permissionsSettingsMessage,
+          dialogType: DialogType.error,
+          primaryButtonAction: (context) {
+            openAppSettings();
+          },
+        );
+      }
+    }
+  }
 
-        if (croppedImage != null) {
-          try {
-            await profilProvider.editProfilImage(croppedImage.path);
-          } catch (error) {
-            setState(() {
-              onEditError = true;
-            });
+  editImage({
+    required ImageSource source,
+    required ProfilProvider profilProvider,
+    required AppLocalizations word,
+    required BuildContext context,
+  }) async {
+    try {
+      cameraAndPhotoPermission(source, word);
+      final XFile? image = await _picker.pickImage(source: source);
+      if (image != null) {
+        final file = File(image.path);
+        int sizeInBytes = file.lengthSync();
+        double sizeInMb = sizeInBytes / (1024 * 1024);
+        if (sizeInMb > 10) {
+          if (context.mounted) {
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.fileTooLarge,
+              dialogType: DialogType.error,
+            );
+          }
+          return;
+        }
+        if (context.mounted) {
+          var imageCropper = ImageCropper();
+          var croppedImage = await imageCropper.cropImage(
+            sourcePath: image.path,
+            cropStyle: CropStyle.rectangle,
+            aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
+          );
+
+          if (croppedImage != null) {
+            try {
+              await profilProvider.editProfilImage(croppedImage.path);
+            } catch (error) {
+              setState(() {
+                onEditError = true;
+              });
+            }
           }
         }
       }
+    } catch (e) {
+      throw Exception(e);
     }
   }
 }

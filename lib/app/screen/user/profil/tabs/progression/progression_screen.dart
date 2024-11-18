@@ -14,7 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_thumbnail.dar
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
-import '../../../../widgets/dialog/message_dialog.dart';
+import '../../../../../widgets/dialog/message_dialog.dart';
 
 class ProgressionScreen extends StatefulWidget {
   const ProgressionScreen({super.key});
@@ -72,31 +72,35 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
                     currentLevelSection(theme, word),
                     monthlyProgress(theme, word),
                     defaultContainer(
-                        child: Column(
-                      children: [
-                        Text(
-                          word.momentSwing,
-                          style: theme.titleSmall,
-                        ),
-                        const SizedBox(
-                          height: 20,
-                        ),
-                        SingleChildScrollView(
-                          scrollDirection: Axis.horizontal,
-                          child: Row(
-                            mainAxisAlignment: MainAxisAlignment.spaceAround,
-                            children: [
-                              const VideoThumbnail(),
-                              const SizedBox(
-                                width: 20,
-                              ),
-                              ImportVideoButton(onImportVideo: () {})
-                            ],
+                      child: Column(
+                        children: [
+                          Text(
+                            word.momentSwing,
+                            style: theme.titleSmall,
                           ),
-                        )
-                      ],
-                    )),
-                    Container(margin: const EdgeInsets.symmetric(vertical: 25), child: const ShareWithFriendsButton())
+                          const SizedBox(
+                            height: 20,
+                          ),
+                          SingleChildScrollView(
+                            scrollDirection: Axis.horizontal,
+                            child: Row(
+                              mainAxisAlignment: MainAxisAlignment.spaceAround,
+                              children: [
+                                const VideoThumbnail(),
+                                const SizedBox(
+                                  width: 20,
+                                ),
+                                ImportVideoButton(onImportVideo: () {})
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    Container(
+                      margin: const EdgeInsets.symmetric(vertical: 25),
+                      child: const ShareWithFriendsButton(),
+                    )
                   ]),
                 ),
               ),

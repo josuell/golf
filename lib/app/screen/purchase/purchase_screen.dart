@@ -106,7 +106,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  title: word.confirmOffer,
+                  // title: word.confirmOffer,
                   // autoPop: widget.isOffer,
                   // onPressed: () {
                   //   if (!widget.isOffer!) {
