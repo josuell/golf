@@ -1,4 +1,4 @@
-import 'course_type_model.dart';
+import 'level_model.dart';
 
 class SituationModel{
   String nameCourse;

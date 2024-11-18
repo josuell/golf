@@ -1,6 +1,13 @@
-class TypeQuestionModel{
-  int type;
-  String title;
+import 'package:json_annotation/json_annotation.dart';
 
-  TypeQuestionModel(this.type, this.title);
+part 'type_question_model.g.dart';
+@JsonSerializable()
+class TypeQuestionModel{
+  int level;
+  String value;
+
+  TypeQuestionModel(this.level, this.value);
+
+  factory TypeQuestionModel.fromJson(Map<String, dynamic> json)=>_$TypeQuestionModelFromJson(json);
+//
 }

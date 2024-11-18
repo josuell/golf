@@ -1,13 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TestButton extends StatefulWidget {
-  final OptionModel option;
+  final TestingModel option;
   final Function(SituationModel level)? onStartTest;
 
   const TestButton(this.option, {this.onStartTest, super.key});
@@ -24,8 +24,8 @@ class _TestButtonState extends State<TestButton> {
   @override
   void initState() {
     super.initState();
-    title = widget.option.nomOption;
-    allSituations = widget.option.situations ?? [];
+    // title = widget.option.nomOption;
+    // allSituations = widget.option.situations ?? [];
     if(allSituations.isNotEmpty){
       situation = allSituations.first;
     } else{

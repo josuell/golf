@@ -52,7 +52,7 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
             padding: const EdgeInsets.all(16.0),
             child: ListView.separated(
                 separatorBuilder: (BuildContext context, int index) {
-                  if (theQuestions[index].type == 4) {
+                  if (theQuestions[index].level == 4) {
                     return const SizedBox.shrink();
                   }
                   return const Divider(
@@ -63,17 +63,17 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (BuildContext context, int index) {
-                  int key = theQuestions[index].type;
+                  int key = theQuestions[index].level;
                   double fontSize =
                       18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
                   fontSize = fontSize < 10 ? 10 : fontSize;
                   return Padding(
                     padding: const EdgeInsets.only(top: 16.0),
                     child: Text(
-                      theQuestions[index].title,
+                      theQuestions[index].value,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: (theQuestions[index].type == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
+                      style: (theQuestions[index].level == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
                           :Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
                     ),
                   );

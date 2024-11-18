@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/starting_test_practice_screen.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
@@ -10,7 +11,7 @@ import '../../../widgets/bar/custom_app_bar.dart';
 class HomeTestPractice extends StatefulWidget {
   final List<TestModel> testType;
 
-  const HomeTestPractice(this.testType, {super.key});
+  const HomeTestPractice({super.key, required this.testType});
 
   @override
   State<HomeTestPractice> createState() => _HomeTestPracticeState();
@@ -70,10 +71,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                           border: Border.all(color: ColorsPallete.blue80),
                         ),
                         child: InkWell(
-                          onTap: () {
-                            pushScreen(context,
-                               screen:  StartingTestPracticeScreen(testType[index]));
-                          },
+                          onTap: (){redirectOnTest(testType[index]);},
                           child: Column(
                             children: [
                               Expanded(
@@ -85,7 +83,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                               ),
                               Center(
                                 child: Text(
-                                  testType[index].name,
+                                  testType[index].videoTitle,
                                   maxLines: 2,
                                   textAlign: TextAlign.center,
                                   softWrap: true,
@@ -109,4 +107,10 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
       ),
     );
   }
+
+   redirectOnTest(TestModel test) {
+    print('putting');
+    pushWithoutNavBar(context,MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(/*testType[index]*/test)));
+  }
+
 }
