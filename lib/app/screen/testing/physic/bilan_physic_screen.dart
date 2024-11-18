@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
@@ -23,7 +24,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
     return Scaffold(
       body: SafeArea(
           child: Column(
-        children: [
+                  children: [
           SizedBox(
             width: MediaQuery.of(context).size.width,
             child: CustomAppBar(
@@ -31,42 +32,55 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
             ),
           ),
           const Gap(24),
-          Container(
-            color: ColorsPallete.blue80,
-            child:  Padding(
-              padding: const EdgeInsets.all(16.0),
-              child: Column(
-                children: [
-                  Card(
-                    child: Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: ListTile(
-                        title: Text('Conseil du pro',style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),),
-                        subtitle: Text(
-                            "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation....",style: textTheme.displaySmall!,maxLines: 2,overflow: TextOverflow.ellipsis,),
-                        leading: const Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            NetworkCircleAvatar(
-                              size: 37,
-                              borderColor: ColorsPallete.blue80,
-                              imageUrl: "",
-                            ),
-                            Text("Tamby")
-                          ],
+          Expanded(
+            child: Container(
+              color: ColorsPallete.blue80,
+              child:  Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  children: [
+                    Card(
+                      child: Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: ListTile(
+                          title: Text('Conseil du pro',style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),),
+                          subtitle: Text(
+                              "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation....",style: textTheme.displaySmall!,maxLines: 2,overflow: TextOverflow.ellipsis,),
+                          leading: const Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              NetworkCircleAvatar(
+                                size: 37,
+                                borderColor: ColorsPallete.blue80,
+                                imageUrl: "",
+                              ),
+                              Text("Tamby")
+                            ],
+                          ),
                         ),
                       ),
                     ),
-                  ),
-                  const Expanded(child: SliderProgression(45, 3)),
-                  /*todo : boucle un nom de test et appel evaluated_physic*/
-                ],
+                    const SliderProgression(45, 3),
+                    /*todo : boucle un nom de test et appel evaluated_physic*/
+                    const Row(
+                      children: [
+                        Expanded(child: Padding(
+                          padding: EdgeInsets.all(10.0),
+                          child: EvaluatedPhysic(1,"Test "),
+                        )),
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
           ),
-          const BoosterPage("App"),
-        ],
-      )),
+          const Padding(
+            padding: EdgeInsets.all(16.0),
+            child: BoosterPage("App"),
+          ),
+                  ],
+                )),
     );
   }
 }
