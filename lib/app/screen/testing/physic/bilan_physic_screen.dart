@@ -30,7 +30,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
           Container(
             color: ColorsPallete.blue80,
             child:  Padding(
-              padding: EdgeInsets.all(16.0),
+              padding: const EdgeInsets.all(16.0),
               child: Card(
                 child: Padding(
                   padding: const EdgeInsets.all(8.0),

@@ -129,7 +129,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                       ],
                     ),
                   ),
-                  Gap(8),
+                  const Gap(8),
                 ],
               ),
             ),
@@ -171,7 +171,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     backgroundColor: ColorsPallete.green60,
                     text: (word.validate).toUpperCase(),
                     onPressed: () {
-                      pushScreen(context, screen: BilanPhysicScreen("Bilan"));
+                      pushScreen(context, screen: const BilanPhysicScreen("Bilan"));
                     },
                   )),
                 )

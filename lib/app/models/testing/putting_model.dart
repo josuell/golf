@@ -1,6 +1,5 @@
 import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 
 class PuttingModel extends TestModel {
-  PuttingModel(super.videoTitle, super.description, super.testing);
-
+  PuttingModel({required super.videoTitle, required super.description, required super.testing});
 }

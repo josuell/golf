@@ -1,37 +1,26 @@
 import 'package:inside_golf_mobile/app/models/testing/test_model.dart';
 
 import '../../../../models/testing/putting_model.dart';
-import '../../../../models/testing/bunker_model.dart';
-import '../../../../models/testing/chipping_model.dart';
-import '../../../../models/testing/level_model.dart';
-import '../../../../models/testing/exercise_model.dart';
-import '../../../../models/testing/mise_en_jeu_model.dart';
-import '../../../../models/testing/option_model.dart';
-import '../../../../models/testing/situation_model.dart';
-import '../../../../models/testing/swing_model.dart';
-import '../../../../models/testing/type_exercise_model.dart';
-import '../../../../models/testing/type_question_model.dart';
-import '../../../../models/testing/wedging_model.dart';
 
 class TestData{
   static final List<TestModel> testing = [
     PuttingModel(
-        "Test putting",[],[]
+        videoTitle: "Test putting",description:[],testing: []
     ),
-    ChippingModel(
-        "Test chipping",[],[],
-        countTour: 4),
-    BunkerModel(
-        "Test bunker",[],[]
-    ),
-    WedgingModel(
-        "Test wedging",[],[]
-    ),
-    SwingModel(
-        "Test swing",[],[]
-    ),
-    MiseEnJeuModel(
-        "Test driving",[],[]),
+    // ChippingModel(
+    //     "Test chipping",[],[],
+    //     countTour: 4),
+    // BunkerModel(
+    //     "Test bunker",[],[]
+    // ),
+    // WedgingModel(
+    //     "Test wedging",[],[]
+    // ),
+    // SwingModel(
+    //     "Test swing",[],[]
+    // ),
+    // MiseEnJeuModel(
+    //     "Test driving",[],[]),
   ];
  /* static final List<TestModel> testing = [
     PuttingModel(

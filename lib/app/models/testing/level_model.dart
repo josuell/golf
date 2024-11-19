@@ -4,9 +4,9 @@ part 'level_model.g.dart';
 @JsonSerializable()
 class LevelModel {
   String? uuid;
-  String parcoursType;
+  String name;
 
-  LevelModel(this.parcoursType, {this.uuid});
+  LevelModel(this.name, {this.uuid});
 
   factory LevelModel.fromJson(Map<String, dynamic> json) => _$LevelModelFromJson(json);
 

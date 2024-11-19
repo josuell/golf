@@ -105,7 +105,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(
+                const CustomAppBar(
                   // title: word.confirmOffer,
                   // autoPop: widget.isOffer,
                   // onPressed: () {

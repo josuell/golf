@@ -3,10 +3,10 @@ import 'package:inside_golf_mobile/app/models/testing/type_question_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class ExpansionTileQuestion extends StatefulWidget {
-  final String title;
+  // final String title;
   final List<TypeQuestionModel> questions;
 
-  const ExpansionTileQuestion(this.title, this.questions, {super.key});
+  const ExpansionTileQuestion(/*this.title,*/ this.questions, {super.key});
 
   @override
   State<ExpansionTileQuestion> createState() => _ExpansionTileQuestionState();
@@ -20,12 +20,13 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
   @override
   void initState() {
     super.initState();
-    theTitle = widget.title;
+    theTitle = widget.questions[0].value;
     theQuestions = widget.questions;
   }
 
   @override
   Widget build(BuildContext context) {
+    final List<TypeQuestionModel> filteredItems = theQuestions.sublist(1);
     return ExpansionTile(
         backgroundColor: ColorsPallete.blue80,
         collapsedBackgroundColor: ColorsPallete.blue80,
@@ -49,31 +50,31 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
         ),
         children: [
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: ListView.separated(
                 separatorBuilder: (BuildContext context, int index) {
-                  if (theQuestions[index].level == 4) {
+                  if (filteredItems[index].level == 4) {
                     return const SizedBox.shrink();
                   }
                   return const Divider(
                     color: ColorsPallete.blue60,
                   );
                 },
-                itemCount: theQuestions.length,
+                itemCount: filteredItems.length,
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (BuildContext context, int index) {
-                  int key = theQuestions[index].level;
+                  int key = filteredItems[index].level;
                   double fontSize =
                       18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
                   fontSize = fontSize < 10 ? 10 : fontSize;
                   return Padding(
                     padding: const EdgeInsets.only(top: 16.0),
                     child: Text(
-                      theQuestions[index].value,
+                      filteredItems[index].value,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: (theQuestions[index].level == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
+                      style: (filteredItems[index].level == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
                           :Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
                     ),
                   );
