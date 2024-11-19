@@ -117,7 +117,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                             width: 75,
                                             child: Image.network(
                                                 testingPracticeHomeProvider
-                                                    .practiceHomeList[index].link)),
+                                                    .practiceHomeList[index].icon)),
                                       ),
                                       Center(
                                         child: Text(
