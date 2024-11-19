@@ -95,7 +95,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<SubscriptionProvider, ProfilProvider>(builder: (context, subscriptionProvider, profilProvider, _) {
+    return Consumer2<SubscriptionProvider, ProfilProvider>(
+        builder: (context, subscriptionProvider, profilProvider, _) {
       return LoaderWrapper(
         isLoading: subscriptionProvider.isLoading,
         child: Scaffold(
@@ -106,23 +107,23 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             child: Column(
               children: [
                 CustomAppBar(
-                  // title: word.confirmOffer,
-                  // autoPop: widget.isOffer,
-                  // onPressed: () {
-                  //   if (!widget.isOffer!) {
-                  //     pushReplacementWithNavBar(
-                  //       context,
-                  //       MaterialPageRoute(
-                  //         builder: (_) => ProgramDetailsScreen(
-                  //           subProgramTitle: widget.title!,
-                  //           subProgramID: widget.subProgramDetails!.id!,
-                  //           subProgramUuid: widget.subProgramDetails!.uuid!,
-                  //         ),
-                  //       ),
-                  //     );
-                  //   }
-                  // },
-                ),
+                    // title: word.confirmOffer,
+                    // autoPop: widget.isOffer,
+                    // onPressed: () {
+                    //   if (!widget.isOffer!) {
+                    //     pushReplacementWithNavBar(
+                    //       context,
+                    //       MaterialPageRoute(
+                    //         builder: (_) => ProgramDetailsScreen(
+                    //           subProgramTitle: widget.title!,
+                    //           subProgramID: widget.subProgramDetails!.id!,
+                    //           subProgramUuid: widget.subProgramDetails!.uuid!,
+                    //         ),
+                    //       ),
+                    //     );
+                    //   }
+                    // },
+                    ),
                 Expanded(
                   child: ListView(
                     children: [
@@ -144,7 +145,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                     ),
                                   ],
                               isOffer: widget.isOffer,
-                              isPromo: promoCode.text.isNotEmpty && (code == _selectedValue!.promoCode),
+                              isPromo: promoCode.text.isNotEmpty &&
+                                  (code == _selectedValue!.promoCode),
                               imageUrl: widget.imageUrl,
                               onCallback: (price) {
                                 setState(() {
@@ -167,7 +169,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                       labelText: word.reductionCode,
                                       tooltipMessage: "Misy tooltip",
                                       showInfoIcon: false,
-                                      enableInput: !(code == _selectedValue!.promoCode),
+                                      enableInput:
+                                          !(code == _selectedValue!.promoCode),
                                       onChange: (value) {
                                         setState(() {
                                           promoCode.text = value;
@@ -206,17 +209,25 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                             height: 16,
                                           ),
                                           IgnorePointer(
-                                            ignoring: (code == _selectedValue!.promoCode),
+                                            ignoring: (code ==
+                                                _selectedValue!.promoCode),
                                             child: CustomTextButton(
                                               text: word.validate,
-                                              backgroundColor:
-                                                  isPromo && (code == _selectedValue!.promoCode) ? ColorsPallete.gray40 : ColorsPallete.green60,
+                                              backgroundColor: isPromo &&
+                                                      (code ==
+                                                          _selectedValue!
+                                                              .promoCode)
+                                                  ? ColorsPallete.gray40
+                                                  : ColorsPallete.green60,
                                               onPressed: () {
                                                 code = promoCode.text;
 
-                                                bool isValidate = (code == _selectedValue!.promoCode);
+                                                bool isValidate = (code ==
+                                                    _selectedValue!.promoCode);
 
-                                                if (_formKey.currentState!.validate() && isValidate) {
+                                                if (_formKey.currentState!
+                                                        .validate() &&
+                                                    isValidate) {
                                                   setState(() {
                                                     isPromo = true;
                                                   });
@@ -249,7 +260,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                 ),
                                 Text(
                                   word.paymentMethodDescription,
-                                  style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
+                                  style: textTheme.displayMedium!
+                                      .copyWith(fontWeight: FontWeight.bold),
                                 ),
                                 const SizedBox(
                                   height: 24,
@@ -358,9 +370,10 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     ProgramProvider programProvider,
   ) async {
     try {
-      double priceF = (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
-          ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
-          : _selectedValue!.price;
+      double priceF =
+          (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
+              ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
+              : _selectedValue!.price;
       await subscriptionProvider.initPaymentSheet(
         currency: "eur",
         amount: priceF,
@@ -369,7 +382,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         customerID: widget.offerModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider.activateProgram(widget.subProgramDetails!.uuid!);
+      await subscriptionProvider
+          .activateProgram(widget.subProgramDetails!.uuid!);
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
@@ -377,11 +391,18 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             widget.subProgramDetails!.uuid!,
           );
           subscriptionProvider.onLoading(false);
-          Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!.enabled();
+          Provider.of<ProgramProvider>(context, listen: false)
+              .subProgramDetails!
+              .enabled();
           navigateTo(
             CompleteProgram(
-              subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
-              subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
+              subProgramTitle: widget.title!.isNotEmpty
+                  ? widget.title!
+                  : widget.offerModel.title,
+              subProgramDetails:
+                  Provider.of<ProgramProvider>(context, listen: false)
+                      .subProgramDetails!,
+              isFromPayment: true,
             ),
           );
         },
@@ -430,13 +451,21 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
               successDialog(
                 word.paymentSucces,
                 onCallback: (ctx) async {
-                  await programProvider.getSubProgramDetails(widget.subProgramDetails!.uuid!);
+                  await programProvider
+                      .getSubProgramDetails(widget.subProgramDetails!.uuid!);
                   subscriptionProvider.onLoading(false);
-                  Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!.enabled();
+                  Provider.of<ProgramProvider>(context, listen: false)
+                      .subProgramDetails!
+                      .enabled();
                   navigateTo(
                     CompleteProgram(
-                      subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
-                      subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
+                      subProgramTitle: widget.title!.isNotEmpty
+                          ? widget.title!
+                          : widget.offerModel.title,
+                      subProgramDetails:
+                          Provider.of<ProgramProvider>(context, listen: false)
+                              .subProgramDetails!,
+                      isFromPayment: true,
                     ),
                   );
                 },
