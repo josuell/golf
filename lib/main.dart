@@ -41,6 +41,8 @@ import 'package:internet_connection_checker/internet_connection_checker.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
 
+import 'app/features/testing/provider/testing_provider.dart';
+
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
 }
@@ -133,6 +135,9 @@ void main() async {
         ),
         ChangeNotifierProvider(
           create: (context) => PlanProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => TestingProvider(),
         )
       ],
       child: const InsideGolfApp(),

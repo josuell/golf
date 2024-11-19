@@ -22,13 +22,11 @@ class _MiseEnJeuScreenState extends State<MiseEnJeuScreen> {
       color: ColorsPallete.blue80,
       child: Column(
         children: [
-          ExpansionTileQuestion(
-              "Connaissez vous votre niveau de jeu au Putting?", [
+          ExpansionTileQuestion([
             TypeQuestionModel(1, '1. Choisir un test'),
-            TypeQuestionModel(2,
-                '2. Réaliser et noter vos scores en quelques instant'),
             TypeQuestionModel(
-                1, '3. Profitez des corrections personnalisés'),
+                2, '2. Réaliser et noter vos scores en quelques instant'),
+            TypeQuestionModel(1, '3. Profitez des corrections personnalisés'),
             TypeQuestionModel(4,
                 '4. Votre test sera visible sur l\'ecran d\'accueil practice '),
           ]),
@@ -48,9 +46,10 @@ class _MiseEnJeuScreenState extends State<MiseEnJeuScreen> {
                 borderColor: Colors.transparent,
                 text: Text(
                   "Démarrer".toUpperCase(),
-                  style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+                  style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                      color: Colors.white, fontWeight: FontWeight.bold),
                 ),
-                onPressed: (){}),
+                onPressed: () {}),
           ),
           const Gap(8.5)
         ],

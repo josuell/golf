@@ -33,8 +33,8 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
 
   final List<Map<TrainingType, VideoModel>> _selectedVideos = [];
   List<bool> _sectionSelectedList = [];
-  List<FavoriteModel> _favoriteList = [];
-  List<FavoriteModel> _searchList = [];
+  final List<FavoriteModel> _favoriteList = [];
+  final List<FavoriteModel> _searchList = [];
 
   void initList(ProfilProvider profilProvider) {
     List<FavoriteModel> favList = [];

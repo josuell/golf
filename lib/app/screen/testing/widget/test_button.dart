@@ -1,14 +1,14 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/level_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TestButton extends StatefulWidget {
-  final OptionModel option;
-  final Function(SituationModel level)? onStartTest;
+  final TestingModel option;
+  final Function(LevelModel level)? onStartTest;
 
   const TestButton(this.option, {this.onStartTest, super.key});
 
@@ -18,18 +18,18 @@ class TestButton extends StatefulWidget {
 
 class _TestButtonState extends State<TestButton> {
   late String title;
-  List<SituationModel> allSituations = [];
-   SituationModel? situation;
+  List<LevelModel> allSituations = [];
+   LevelModel? situation;
 
   @override
   void initState() {
     super.initState();
-    title = widget.option.nomOption;
-    allSituations = widget.option.situations ?? [];
+    title = widget.option.title;
+    allSituations = widget.option.value ;
     if(allSituations.isNotEmpty){
       situation = allSituations.first;
     } else{
-      situation = SituationModel("");
+      situation = LevelModel("");
     }
     }
 
@@ -75,7 +75,7 @@ class _TestButtonState extends State<TestButton> {
               border: Border.all(color: Colors.grey),
             ),
             child: DropdownButtonHideUnderline(
-              child: DropdownButton<SituationModel>(
+              child: DropdownButton<LevelModel>(
                 value: situation??allSituations.first,
                 icon: const Padding(
                   padding: EdgeInsets.only(right: 16.0),
@@ -84,7 +84,7 @@ class _TestButtonState extends State<TestButton> {
                 iconSize: 24,
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                 borderRadius: const BorderRadius.all(Radius.circular(16)),
-                onChanged: (SituationModel? value) {
+                onChanged: (LevelModel? value) {
                   setState(() {
                     situation = value!;
 
@@ -92,13 +92,13 @@ class _TestButtonState extends State<TestButton> {
                 },
                 isExpanded: true,
                 items: allSituations
-                    .map<DropdownMenuItem<SituationModel>>((SituationModel value) {
-                  return DropdownMenuItem<SituationModel>(
+                    .map<DropdownMenuItem<LevelModel>>((LevelModel value) {
+                  return DropdownMenuItem<LevelModel>(
                     value: value,
                     child: Padding(
                       padding: const EdgeInsets.only(left: 16.0),
                       child: Container(
-                          alignment: Alignment.centerLeft,child: Text(value.nameCourse)),
+                          alignment: Alignment.centerLeft,child: Text(value.name)),
                     ),
                   );
                 }).toList(),
