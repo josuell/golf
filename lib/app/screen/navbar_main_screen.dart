@@ -19,8 +19,6 @@ import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-
-
 class NavbarMainScreen extends StatefulWidget {
   final Widget? initialScreen;
 

@@ -1,6 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
@@ -86,7 +87,7 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
       return Column(
         children: [
           if (widget.videoUrl!.isNotEmpty) ...[
-            BetterPlayer(
+            CustomBetterPlayer(
               controller: _betterPlayerController,
             ),
           ],

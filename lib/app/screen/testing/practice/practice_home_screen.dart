@@ -2,8 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/practice_constant_data.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/tube_chart.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -25,9 +27,8 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      backgroundColor: Colors.transparent,
-      body: SingleChildScrollView(
+    return SafeArea(
+      child: SingleChildScrollView(
         child: Container(
           margin: const EdgeInsets.only(top: 90),
           child: Column(
@@ -70,17 +71,134 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                 child: Column(
                   children: [
                     const SizedBox(
-                      height: 30,
+                      height: 16,
                     ),
                     SizedBox(
-                      height: 600,
+                      height: 300,
                       width: MediaQuery.of(context).size.width,
-                      child: TubeChart(
-                        containerHeight: 600,
-                        dataValues: PracticeConstantData.dataValues,
-                        maxYAxisValue: 36,
-                        minYAxisValue: -7,
-                        refenceValues: PracticeConstantData.referenceValues,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: PracticeSectorGame(
+                              title: word.putting,
+                              value: "5 hcp",
+                              color: ColorsPallete.orange60,
+                              image: Image.asset(
+                                AppImageAssets.putter1,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                          Flexible(
+                            flex: 4,
+                            child: TubeChart(
+                              containerHeight: 300,
+                              dataValues: PracticeConstantData.dataValues,
+                              maxYAxisValue: 36,
+                              minYAxisValue: -7,
+                              barremPosition: 5,
+                              refenceValues: PracticeConstantData.referenceValues,
+                              primaryColor: ColorsPallete.orange60,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 300,
+                      width: MediaQuery.of(context).size.width,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: PracticeSectorGame(
+                              title: word.autGreenText,
+                              value: "5 hcp",
+                              color: ColorsPallete.green60,
+                              image: Image.asset(
+                                AppImageAssets.putter2,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                          Flexible(
+                            flex: 4,
+                            child: TubeChart(
+                              containerHeight: 300,
+                              dataValues: PracticeConstantData.dataValues,
+                              maxYAxisValue: 36,
+                              minYAxisValue: -7,
+                              barremPosition: 5,
+                              refenceValues: PracticeConstantData.referenceValues,
+                              primaryColor: ColorsPallete.green60,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 300,
+                      width: MediaQuery.of(context).size.width,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: PracticeSectorGame(
+                              title: word.attGreenText,
+                              value: "5 hcp",
+                              color: ColorsPallete.purple60,
+                              image: Image.asset(
+                                AppImageAssets.putter3,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                          Flexible(
+                            flex: 4,
+                            child: TubeChart(
+                              containerHeight: 300,
+                              dataValues: PracticeConstantData.dataValues,
+                              maxYAxisValue: 36,
+                              minYAxisValue: -7,
+                              barremPosition: 5,
+                              refenceValues: PracticeConstantData.referenceValues,
+                              primaryColor: ColorsPallete.purple60,
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                    SizedBox(
+                      height: 300,
+                      width: MediaQuery.of(context).size.width,
+                      child: Row(
+                        children: [
+                          Expanded(
+                            flex: 2,
+                            child: PracticeSectorGame(
+                              title: word.faceOff,
+                              value: "5 hcp",
+                              color: ColorsPallete.blue30,
+                              image: Image.asset(
+                                AppImageAssets.putter4,
+                                fit: BoxFit.contain,
+                              ),
+                            ),
+                          ),
+                          Flexible(
+                            flex: 4,
+                            child: TubeChart(
+                              containerHeight: 300,
+                              dataValues: PracticeConstantData.dataValues,
+                              maxYAxisValue: 36,
+                              minYAxisValue: -7,
+                              barremPosition: 5,
+                              refenceValues: PracticeConstantData.referenceValues,
+                              primaryColor: ColorsPallete.blue30,
+                            ),
+                          ),
+                        ],
                       ),
                     ),
                     const SizedBox(
