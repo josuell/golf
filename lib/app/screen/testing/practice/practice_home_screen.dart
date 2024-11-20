@@ -36,16 +36,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
         Provider.of<TestingPracticeHomeProvider>(context, listen: false);
   }
 
-
-  Future redirectToPracticeMenu() async{
-     await providerHome.getPracticeHomeList();
+  Future redirectToPracticeMenu() async {
+    await providerHome.getPracticeHomeList();
     if (providerHome.practiceHomeList.isNotEmpty) {
       pushWithoutNavBar(
         context,
         MaterialPageRoute(
-          builder: (_) => HomeTestPractice(
-            testType: TestData.testing,
-          ),
+          builder: (_) => const HomeTestPractice(),
         ),
       );
     }
@@ -98,7 +95,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                         const Gap(15),
                         CustomTextButton(
                           text: word.startTest,
-                          onPressed: (){
+                          onPressed: () {
                             redirectToPracticeMenu();
                           },
                         ),

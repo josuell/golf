@@ -16,9 +16,11 @@ import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
 class HomeTestPractice extends StatefulWidget {
-  final List<TestModel> testType;
+  const HomeTestPractice({super.key});
 
-  const HomeTestPractice({super.key, required this.testType});
+
+
+
 
   @override
   State<HomeTestPractice> createState() => _HomeTestPracticeState();
@@ -30,7 +32,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
   @override
   void initState() {
     super.initState();
-    testType = widget.testType;
+
   }
 
   @override
@@ -107,7 +109,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 ),
                                 child: InkWell(
                                   onTap: () {
-                                    redirectOnTest(testType[index]);
+                                    redirectOnTest(testingPracticeHomeProvider.practiceHomeList[index].link);
                                   },
                                   child: Column(
                                     children: [
@@ -149,9 +151,9 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
         ));
   }
 
-  redirectOnTest(TestModel test) async {
+  redirectOnTest(String testType) async {
     var provider = Provider.of<TestingProvider>(context, listen: false);
-    await provider.getTest("putting");
+    await provider.getTest(testType);
     if (provider.executedTest != null) {
       pushWithoutNavBar(
           context,
