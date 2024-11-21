@@ -56,7 +56,14 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                     CustomTextButton(
                       text: word.startTest,
                       onPressed: () {
-                        pushWithoutNavBar(context, MaterialPageRoute(builder: (_)=>HomeTestPractice(testType: TestData.testing,),),);
+                        pushWithoutNavBar(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => HomeTestPractice(
+                              testType: TestData.testing,
+                            ),
+                          ),
+                        );
                       },
                     ),
                   ],
