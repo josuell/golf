@@ -9,7 +9,7 @@ class PracticeConstantData {
       index: "hcp",
     ),
     TubeChartModel(
-      value: 36,
+      value: 30,
       xDownLabel: "50m\n-\n70m ",
       xUpLabel: -2,
       index: "hcp",

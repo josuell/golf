@@ -27,50 +27,61 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return SafeArea(
-      child: SingleChildScrollView(
-        child: Container(
-          margin: const EdgeInsets.only(top: 90),
+
+    List<PercentTestingModel> indexList = [
+      PercentTestingModel(value: 5, label: word.putting, color: ColorsPallete.orange60),
+      PercentTestingModel(value: 6, label: word.autGreenText, color: ColorsPallete.green50),
+      PercentTestingModel(value: 10, label: word.attGreenText, color: ColorsPallete.purple60),
+      PercentTestingModel(value: 25, label: word.faceOff, color: ColorsPallete.blue30),
+    ];
+    return Scaffold(
+      appBar: AppBar(
+        backgroundColor: ColorsPallete.blue80,
+        toolbarHeight: 0,
+        scrolledUnderElevation: 0,
+      ),
+      body: SafeArea(
+        child: SingleChildScrollView(
           child: Column(
             children: [
-              Padding(
-                padding: const EdgeInsets.symmetric(horizontal: 16),
-                child: Column(
-                  children: [
-                    HomeHeaderPage(
-                      thumbnail: SvgPicture.asset(
-                        AppIconAssets.practiceIcon,
-                        height: 73,
+              Container(
+                color: ColorsPallete.blue80,
+                child: Padding(
+                  padding: const EdgeInsets.symmetric(horizontal: 16),
+                  child: Column(
+                    children: [
+                      const Gap(75),
+                      HomeHeaderPage(
+                        thumbnail: SvgPicture.asset(
+                          AppIconAssets.practiceIcon,
+                          height: 73,
+                        ),
+                        percentValue: indexList,
+                        title: word.practice,
+                        value: 9.5,
+                        index: "HCP",
                       ),
-                      percentValue: [
-                        PercentTestingModel(value: 5, label: word.putting, color: ColorsPallete.orange60),
-                        PercentTestingModel(value: 6, label: word.autGreenText, color: ColorsPallete.green50),
-                        PercentTestingModel(value: 10, label: word.attGreenText, color: ColorsPallete.purple60),
-                        PercentTestingModel(value: 25, label: word.faceOff, color: ColorsPallete.blue30),
-                      ],
-                      title: word.practice,
-                      value: 9.5,
-                      index: "HCP",
-                    ),
-                    const Gap(15),
-                    CustomTextButton(
-                      text: word.startTest,
-                      onPressed: () {
-                        pushWithoutNavBar(
-                          context,
-                          MaterialPageRoute(
-                            builder: (_) => HomeTestPractice(
-                              testType: TestData.testing,
+                      Visibility(
+                        visible: indexList.length > 4,
+                        child: const Gap(16),
+                      ),
+                      CustomTextButton(
+                        text: word.startTest,
+                        onPressed: () {
+                          pushWithoutNavBar(
+                            context,
+                            MaterialPageRoute(
+                              builder: (_) => HomeTestPractice(
+                                testType: TestData.testing,
+                              ),
                             ),
-                          ),
-                        );
-                      },
-                    ),
-                  ],
+                          );
+                        },
+                      ),
+                      const Gap(16),
+                    ],
+                  ),
                 ),
-              ),
-              const SizedBox(
-                height: 20,
               ),
               Container(
                 color: Colors.white,
@@ -102,8 +113,8 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                             child: TubeChart(
                               containerHeight: 300,
                               dataValues: PracticeConstantData.dataValues,
-                              maxYAxisValue: 36,
-                              minYAxisValue: -7,
+                              topYAxis: "36",
+                              bottomYAxis: "-7",
                               barremPosition: 5,
                               refenceValues: PracticeConstantData.referenceValues,
                               primaryColor: ColorsPallete.orange60,
@@ -134,8 +145,8 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                             child: TubeChart(
                               containerHeight: 300,
                               dataValues: PracticeConstantData.dataValues,
-                              maxYAxisValue: 36,
-                              minYAxisValue: -7,
+                              topYAxis: "36",
+                              bottomYAxis: "-7",
                               barremPosition: 5,
                               refenceValues: PracticeConstantData.referenceValues,
                               primaryColor: ColorsPallete.green60,
@@ -166,8 +177,8 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                             child: TubeChart(
                               containerHeight: 300,
                               dataValues: PracticeConstantData.dataValues,
-                              maxYAxisValue: 36,
-                              minYAxisValue: -7,
+                              topYAxis: "36",
+                              bottomYAxis: "-7",
                               barremPosition: 5,
                               refenceValues: PracticeConstantData.referenceValues,
                               primaryColor: ColorsPallete.purple60,
@@ -198,8 +209,8 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                             child: TubeChart(
                               containerHeight: 300,
                               dataValues: PracticeConstantData.dataValues,
-                              maxYAxisValue: 36,
-                              minYAxisValue: -7,
+                              topYAxis: "36",
+                              bottomYAxis: "-7",
                               barremPosition: 5,
                               refenceValues: PracticeConstantData.referenceValues,
                               primaryColor: ColorsPallete.blue30,
