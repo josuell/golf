@@ -22,7 +22,6 @@ class _IndexScreenState extends State<IndexScreen> {
   @override
   Widget build(BuildContext context) {
     return Consumer<TestingProvider>(builder: (context, testingProvider, _) {
-      print("perce ${testingProvider.getPercentage()}");
       return SizedBox(
         width: double.infinity,
         child: Card(

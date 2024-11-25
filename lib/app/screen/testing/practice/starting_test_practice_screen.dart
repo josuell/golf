@@ -120,7 +120,6 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                             width: MediaQuery.of(context).size.width,
                             child: const CustomAppBar(
                               isWhite: true,
-                              title: "" /*test.name*/,
                             ),
                           ),
                         ),
@@ -134,7 +133,6 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                             padding: const EdgeInsets.all(8.0),
                             child: ExpansionTileQuestion(test.description),
                           ),
-                          // const Gap(17),
                           ListView.builder(
                             itemCount: models.length,
                             physics: const NeverScrollableScrollPhysics(),
