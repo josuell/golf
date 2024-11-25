@@ -14,19 +14,18 @@ class ExpansionTileQuestion extends StatefulWidget {
 
 class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
   late String theTitle;
-  late List<TypeQuestionModel> theQuestions;
+  late List<TypeQuestionModel> filteredItems;
   bool _isExpanded = true;
 
   @override
   void initState() {
     super.initState();
     theTitle = widget.title;
-    theQuestions = widget.questions;
+    filteredItems = widget.questions;
   }
 
   @override
   Widget build(BuildContext context) {
-    final List<TypeQuestionModel> filteredItems = theQuestions.sublist(1);
     return ExpansionTile(
         backgroundColor: ColorsPallete.blue80,
         collapsedBackgroundColor: ColorsPallete.blue80,
