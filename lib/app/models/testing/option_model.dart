@@ -1,13 +1,45 @@
-import 'package:inside_golf_mobile/app/models/testing/situation_model.dart';
+import 'dart:math';
 
-class OptionModel{
-  String nomOption;
-  double hcp;
-  int totalPoint;
-  int totalCoup;
-  String url;
-  List<SituationModel>? situations;
-  SituationModel? situationChoosen;
+import 'package:inside_golf_mobile/app/models/testing/score_model.dart';
+import 'package:json_annotation/json_annotation.dart';
 
-  OptionModel(this.nomOption,this.url,{this.hcp=0,this.situations,this.totalCoup=0,this.totalPoint=0});
+part 'option_model.g.dart';
+
+@JsonSerializable()
+class OptionModel {
+  String? uuid;
+  String name;
+  String? nameTestSelected;
+  String? videoTitle;
+  String videoUrl;
+  String? thumbnail;
+  ScoreModel metadata;
+  double? hcp;
+  int? nbTour;
+  Map<String, int>? selectedScores;
+  String? situationKey;
+  int? maxScore;
+
+  OptionModel({
+    this.uuid,
+    required this.name,
+    this.videoTitle,
+    required this.videoUrl,
+    this.thumbnail,
+    required this.metadata,
+    this.hcp,
+    this.nbTour,
+    this.nameTestSelected,
+    this.maxScore,
+  });
+
+  void setMaxScore() {
+    Map<String, List<int>> firstMap = metadata.metadata[0];
+    List<int> firstList = firstMap.values.first;
+    int maxPoints = firstList.last;
+    print("length ${firstMap.length}");
+    maxScore = maxPoints * firstMap.length;
+  }
+
+  factory OptionModel.fromJson(Map<String, dynamic> json) => _$OptionModelFromJson(json);
 }

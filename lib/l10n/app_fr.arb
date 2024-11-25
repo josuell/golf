@@ -132,6 +132,10 @@
     "priceAfterPromo":"Prix après code promo",
     "ht":"HT (hors taxe)",
     "tva":"TVA (20%)",
+    "endingTest": "Terminer le test",
+    "recommendation": "Nous vous recommandons:",
+    "where": "Où",
+    "booster": "Je veux booster mon ",
     "paymentMethod":"Mode de paiement",
     "paymentMethodDescription":"Choisissez votre mode paiement poour valider votre achat.",
     "total":"Total",
@@ -285,5 +289,6 @@
     "speed":"Vitesse",
     "stability":"Équilibre",
     "coordination":"Coordination",
-    "totalTime":"Temps total"
+    "totalTime":"Temps total",
+    "chooseYourTest":"Choisissez votre test"
 }

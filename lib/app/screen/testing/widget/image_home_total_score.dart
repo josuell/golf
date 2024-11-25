@@ -23,9 +23,12 @@ class ImageHomeTotalScore extends StatelessWidget {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Column(
-      mainAxisAlignment: MainAxisAlignment.center,
+      mainAxisAlignment: MainAxisAlignment.start,
       children: [
-        Padding(padding: const EdgeInsets.all(16), child: thumbnail),
+        Padding(
+          padding: const EdgeInsets.all(16),
+          child: thumbnail,
+        ),
         Column(
           children: [
             Text(

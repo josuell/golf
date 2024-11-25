@@ -1,14 +1,17 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class VideoTitle extends StatefulWidget {
+  final BetterPlayerController betterPlayerController;
   final String? title;
   final String url;
-  const VideoTitle(this.url,{this.title,super.key});
+  const VideoTitle(this.url, {required this.betterPlayerController, this.title, super.key});
 
   @override
   State<VideoTitle> createState() => _VideoTitleState();
@@ -21,60 +24,37 @@ class _VideoTitleState extends State<VideoTitle> {
 
   @override
   Widget build(BuildContext context) {
-    return  Column(
-      children: [
-        Padding(
-          padding: const EdgeInsets.only(bottom: 13.0),
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            child: CustomAppBar(
-              title:
-              title,
+    return Consumer<TestingProvider>(builder: (context, testingProvider, _) {
+      return Column(
+        children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 13.0),
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: CustomAppBar(
+                title: title,
+                onPressed: () {
+                  testingProvider.resetTesting();
+                },
+              ),
             ),
           ),
-        ),
-        SafeArea(
-          bottom: false,
-          child: CustomBetterPlayer(
-            controller: _betterPlayerController!,
+          SafeArea(
+            bottom: false,
+            child: CustomBetterPlayer(
+              controller: _betterPlayerController!,
+            ),
           ),
-        ),
-      ],
-    );
+        ],
+      );
+    });
   }
 
   @override
   void initState() {
     super.initState();
-    title = widget.title??"";
+    title = widget.title ?? "";
     url = widget.url;
-    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network, '',
-      // provider.subProgramDetails!.video!.videoUrl!,
-      videoFormat: BetterPlayerVideoFormat.hls,
-    );
-    _betterPlayerController = BetterPlayerController(
-      const BetterPlayerConfiguration(
-        autoPlay: true,
-        showPlaceholderUntilPlay: true,
-        autoDispose: false,
-        // placeholder: CustomCachedImage(
-        //   imageUrl: url,
-        //   defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-        //   fit: BoxFit.contain,
-        // ),
-        autoDetectFullscreenDeviceOrientation: true,
-        autoDetectFullscreenAspectRatio: true,
-        deviceOrientationsAfterFullScreen: [
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ],
-        deviceOrientationsOnFullScreen: [
-          DeviceOrientation.landscapeLeft,
-          DeviceOrientation.landscapeRight,
-        ],
-      ),
-      betterPlayerDataSource: betterPlayerDataSource,
-    );
+    _betterPlayerController = widget.betterPlayerController;
   }
 }

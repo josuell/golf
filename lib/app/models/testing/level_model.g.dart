@@ -8,7 +8,7 @@ part of 'level_model.dart';
 
 LevelModel _$LevelModelFromJson(Map<String, dynamic> json) => LevelModel(
       json['name'] as String,
-      uuid: json['uuid'] as String?,
+      json['uuid'] as String,
     );
 
 Map<String, dynamic> _$LevelModelToJson(LevelModel instance) =>

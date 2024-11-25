@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TestButton extends StatefulWidget {
   final TestingModel option;
-  final Function(LevelModel level)? onStartTest;
+  final Function(LevelModel level, int index)? onStartTest;
 
   const TestButton(this.option, {this.onStartTest, super.key});
 
@@ -19,19 +19,18 @@ class TestButton extends StatefulWidget {
 class _TestButtonState extends State<TestButton> {
   late String title;
   List<LevelModel> allSituations = [];
-   LevelModel? situation;
+  LevelModel? situation;
+  int optionId = 0;
 
   @override
   void initState() {
     super.initState();
     title = widget.option.title;
-    allSituations = widget.option.value ;
-    if(allSituations.isNotEmpty){
-      situation = allSituations.first;
-    } else{
-      situation = LevelModel("");
+    allSituations = widget.option.value;
+    if (allSituations.isNotEmpty) {
+      situation = widget.option.levelSelected ?? allSituations.first;
     }
-    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -50,12 +49,12 @@ class _TestButtonState extends State<TestButton> {
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
               ),
-              const Padding(
-                padding: EdgeInsets.only(bottom: 8.0),
+              Padding(
+                padding: const EdgeInsets.only(bottom: 8.0),
                 child: Tooltip(
-                  message: "option option",
+                  message: widget.option.comment ?? '',
                   triggerMode: TooltipTriggerMode.tap,
-                  child: SizedBox(
+                  child: const SizedBox(
                     width: 20,
                     child: Icon(
                       FontAwesomeIcons.circleQuestion,
@@ -67,61 +66,60 @@ class _TestButtonState extends State<TestButton> {
               ),
             ],
           ),
-          allSituations.isEmpty ? Container() : Container(
-            height: 40,// si possible
-            decoration: BoxDecoration(
-              color: Colors.white,
-              borderRadius: BorderRadius.circular(16),
-              border: Border.all(color: Colors.grey),
-            ),
-            child: DropdownButtonHideUnderline(
-              child: DropdownButton<LevelModel>(
-                value: situation??allSituations.first,
-                icon: const Padding(
-                  padding: EdgeInsets.only(right: 16.0),
-                  child: Icon(Icons.keyboard_arrow_down_rounded),
-                ),
-                iconSize: 24,
-                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                borderRadius: const BorderRadius.all(Radius.circular(16)),
-                onChanged: (LevelModel? value) {
-                  setState(() {
-                    situation = value!;
-
-                  });
-                },
-                isExpanded: true,
-                items: allSituations
-                    .map<DropdownMenuItem<LevelModel>>((LevelModel value) {
-                  return DropdownMenuItem<LevelModel>(
-                    value: value,
-                    child: Padding(
-                      padding: const EdgeInsets.only(left: 16.0),
-                      child: Container(
-                          alignment: Alignment.centerLeft,child: Text(value.name)),
+          allSituations.isEmpty
+              ? Container()
+              : Container(
+                  height: 40, // si possible
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: Colors.grey),
+                  ),
+                  child: DropdownButtonHideUnderline(
+                    child: DropdownButton<LevelModel>(
+                      value: situation ?? allSituations.first,
+                      icon: const Padding(
+                        padding: EdgeInsets.only(right: 16.0),
+                        child: Icon(Icons.keyboard_arrow_down_rounded),
+                      ),
+                      iconSize: 24,
+                      style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                      borderRadius: const BorderRadius.all(Radius.circular(16)),
+                      onChanged: (LevelModel? value) {
+                        setState(() {
+                          situation = value!;
+                          optionId = allSituations.indexOf(value);
+                          widget.option.levelSelected = value;
+                        });
+                      },
+                      isExpanded: true,
+                      items: allSituations.map<DropdownMenuItem<LevelModel>>((LevelModel value) {
+                        return DropdownMenuItem<LevelModel>(
+                          value: value,
+                          child: Padding(
+                            padding: const EdgeInsets.only(left: 16.0),
+                            child: Container(alignment: Alignment.centerLeft, child: Text(value.name)),
+                          ),
+                        );
+                      }).toList(),
                     ),
-                  );
-                }).toList(),
-              ),
-            ),
-          ),
-
+                  ),
+                ),
           const Gap(9),
           CustomButton(
               backgroundColor: ColorsPallete.green80,
               text: Text(
                 "Démarrer".toUpperCase(),
-                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
               ),
-              onPressed:(){
-                if( situation!=null) {
-                  widget.onStartTest!(situation!);
-                }else{
+              onPressed: () {
+                if (situation != null) {
+                  widget.onStartTest!(situation!, optionId);
+                } else {
                   widget.onStartTest!;
                 }
               }),
           const Gap(17)
-
         ],
       ),
     );
