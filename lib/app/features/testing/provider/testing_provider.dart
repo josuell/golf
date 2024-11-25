@@ -13,7 +13,7 @@ class TestingProvider with ChangeNotifier {
   int points = 0;
   int gameTypeOption = 0;
   bool isTestReadyToFinish = false;
-  List<RecommendationModel> recommandations = [];
+  List<RecommendationModel> recommendations = [];
   bool isLoading = false;
   bool hasError = false;
   String? imageUrl;
@@ -43,7 +43,7 @@ class TestingProvider with ChangeNotifier {
     gameTypeOption = 0;
     isTestReadyToFinish = false;
     optionModel = null;
-    recommandations = [];
+    recommendations = [];
     notifyListeners();
   }
 
@@ -87,17 +87,17 @@ class TestingProvider with ChangeNotifier {
   }
 
   void fin() {
-    this.isLoading = true;
+    isLoading = true;
     notifyListeners();
   }
 
   void startLoading() {
-    this.isLoading = true;
+    isLoading = true;
     notifyListeners();
   }
 
   void stopLoading() {
-    this.isLoading = false;
+    isLoading = false;
     notifyListeners();
   }
 
@@ -191,15 +191,11 @@ class TestingProvider with ChangeNotifier {
   Future<List<RecommendationModel>> saveTesting(String uuid) async {
     try {
       startLoading();
-      recommandations = await testService.saveTesting(optionModel!);
-      /*if (isTestReadyToFinish) {
-        recommandations = await testService.getRecommendation(uuid);
-      }*/
-      return recommandations;
+      recommendations = await testService.saveTesting(optionModel!);
+      return recommendations;
     } catch (e) {
       hasError = true;
       rethrow;
-      //  throw Exception(e);
     } finally {
       stopLoading();
     }
