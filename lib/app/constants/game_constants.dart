@@ -16,4 +16,11 @@ const int putting10mMoreId = 06;
 const int putting9HolesId = 10;
 const int putting18HolesId = 11;
 
+const int bunker5mId = 00;
+const int bunker10mId = 01;
+const int bunker15mId = 02;
+const int bunker20mId = 03;
+const int bunker25mId = 04;
+const int bunker30mId = 05;
+
 
