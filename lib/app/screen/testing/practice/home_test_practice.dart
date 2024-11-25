@@ -102,7 +102,9 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 ),
                                 child: InkWell(
                                   onTap: () {
-                                    redirectOnTest(testingProvider.practiceHomeList[index].link);
+                                    redirectOnTest(
+                                        testingProvider.practiceHomeList[index].link,
+                                        testingProvider.practiceHomeList[index].icon);
                                   },
                                   child: Column(
                                     children: [
@@ -135,11 +137,14 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
         ));
   }
 
-  redirectOnTest(String testType) async {
+  redirectOnTest(String testType, String urlImage) async {
     var provider = Provider.of<TestingProvider>(context, listen: false);
     await provider.getTest(testType);
     if (provider.executedTest != null) {
-      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(provider.executedTest!)));
+      provider.executedTest?.nameTest = testType;
+      provider.imageUrl = urlImage;
+      pushWithoutNavBar(context,
+          MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(provider.executedTest!)));
     }
   }
 }

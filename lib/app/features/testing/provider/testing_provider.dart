@@ -16,7 +16,7 @@ class TestingProvider with ChangeNotifier {
   List<RecommendationModel> recommendations = [];
   bool isLoading = false;
   bool hasError = false;
-  String? imageUrl;
+  String? imageUrl="";
   final TestingService testService = TestingService();
 
   List<PracticeHomeModel> _practiceHomeList = [];
