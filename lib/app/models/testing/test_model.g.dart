@@ -16,6 +16,7 @@ TestModel _$TestModelFromJson(Map<String, dynamic> json) => TestModel(
           .toList(),
       videoUrl: json['videoUrl'] as String?,
       thumbnail: json['thumbnail'] as String?,
+      nameTest: json['nameTest'] as String?,
     );
 
 Map<String, dynamic> _$TestModelToJson(TestModel instance) => <String, dynamic>{
@@ -24,4 +25,5 @@ Map<String, dynamic> _$TestModelToJson(TestModel instance) => <String, dynamic>{
       'thumbnail': instance.thumbnail,
       'description': instance.description,
       'testing': instance.testing,
+      'nameTest': instance.nameTest,
     };

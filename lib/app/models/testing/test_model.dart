@@ -11,15 +11,16 @@ class TestModel {
   String? thumbnail;
   List<TypeQuestionModel> description;
   List<TestingModel> testing;
+  String? nameTest;
 
   TestModel(
       {required this.videoTitle,
       required this.description,
       required this.testing,
       this.videoUrl,
-      this.thumbnail});
+      this.thumbnail,
+      this.nameTest});
 
-  factory TestModel.fromJson(Map<String, dynamic> json) =>
-      _$TestModelFromJson(json);
+  factory TestModel.fromJson(Map<String, dynamic> json) => _$TestModelFromJson(json);
 //
 }

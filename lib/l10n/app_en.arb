@@ -4,6 +4,22 @@
     "@welcome": {
         "description": "Bienvenue dans InsideGolf !"
     },
+    "endingTest": "Terminer le test",
+    "@endingTest": {
+        "description": "Terminer le test"
+    },
+    "recommendation": "Nous vous recommandons:",
+    "@recommendation": {
+        "description": "Nous vous recommandons:"
+    },
+    "where": "Où",
+    "@where": {
+        "description": "Où"
+    },
+    "booster": "Je veux booster mon ",
+    "@booster": {
+        "description": "Je veux booster mon "
+    },
     "welcome2": "Bienvenue dans ",
     "@welcome2": {
         "description": "Bienvenue dans "
@@ -1205,5 +1221,9 @@
     "totalTime":"Temps total",
     "@totalTime":{
         "description":"Temps total"
+    },
+    "chooseYourTest":"Choisissez votre test",
+    "@chooseYourTest":{
+        "description":"Choisissez votre test"
     }
 }

@@ -12,8 +12,6 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
-
-import 'constant/test_data.dart';
 import 'home_test_practice.dart';
 
 class PracticeHomeScreen extends StatefulWidget {
@@ -71,9 +69,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                           pushWithoutNavBar(
                             context,
                             MaterialPageRoute(
-                              builder: (_) => HomeTestPractice(
-                                testType: TestData.testing,
-                              ),
+                              builder: (_) => const HomeTestPractice(),
                             ),
                           );
                         },

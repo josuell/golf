@@ -43,12 +43,10 @@ class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
                 children: [
                   const Text(
                     "Out",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold),
+                    style:
+                        TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
-                 /* Expanded(
+                  /* Expanded(
                     child: Transform.scale(
                       scale: 0.75,
                       child: Switch(
@@ -81,10 +79,8 @@ class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
                   const Gap(5),
                   const Text(
                     "In",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold),
+                    style:
+                        TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                 ],
               )

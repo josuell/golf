@@ -1,4 +1,7 @@
-class TestingEndPoint{
+class TestingEndPoint {
   static String baseUrlTest = "/api/testing/parameters/";
-  static String detailUrlTest = "/api/testing/";
+  static String listPracticeHomeTesting = "/api/testing/practice/test";
+  static String detailUrlTest = "/api/testing/case";
+  static String saveScoreUrl = "/api/testing/save";
+  static String recommendationUrl = "/api/testing/program/recommendation";
 }

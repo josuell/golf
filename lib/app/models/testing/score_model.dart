@@ -1,13 +1,13 @@
 
-
-
-import 'package:inside_golf_mobile/app/models/testing/putting_point_model.dart';
-
+import 'package:json_annotation/json_annotation.dart';
+part 'score_model.g.dart';
+@JsonSerializable()
 class ScoreModel{
-  String label;
-  List<PuttingPointModel> score;
-  PuttingPointModel? myScore;
+  List<Map<String,List<int>>> metadata;
+  List<Map<String,String>> situation;
 
 
-  ScoreModel(this.label, this.score,{this.myScore});
+  ScoreModel({required this.metadata, required this.situation});
+
+  factory ScoreModel.fromJson(Map<String, dynamic> json) => _$ScoreModelFromJson(json);
 }

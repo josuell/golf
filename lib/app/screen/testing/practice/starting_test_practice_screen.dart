@@ -4,6 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/test_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -21,12 +22,10 @@ class StartingTestPracticeScreen extends StatefulWidget {
   const StartingTestPracticeScreen(this.choosingTest, {super.key});
 
   @override
-  State<StartingTestPracticeScreen> createState() =>
-      _StartingTestPracticeScreenState();
+  State<StartingTestPracticeScreen> createState() => _StartingTestPracticeScreenState();
 }
 
-class _StartingTestPracticeScreenState
-    extends State<StartingTestPracticeScreen> {
+class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   late TestModel test;
   List<TestingModel> models = [];
@@ -39,8 +38,8 @@ class _StartingTestPracticeScreenState
 
     // if (provider.executedTest != null) {
     //   test = provider.executedTest!;
-      models = test.testing;
-      urlVideo =test.videoUrl!;
+    models = test.testing;
+    urlVideo = test.videoUrl!;
     // }
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
@@ -76,7 +75,6 @@ class _StartingTestPracticeScreenState
   void dispose() {
     _betterPlayerController!.pause();
     _betterPlayerController!.dispose();
-    // _betterPlayerController!.removeEventsListener(_previousControllerListener);
     super.dispose();
   }
 
@@ -134,25 +132,33 @@ class _StartingTestPracticeScreenState
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: ExpansionTileQuestion(
-                                test.description),
+                            child: ExpansionTileQuestion(test.description),
                           ),
                           // const Gap(17),
                           ListView.builder(
                             itemCount: models.length,
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
-                            itemBuilder: (context, index) {
+                            itemBuilder: (ctx, index) {
                               return TestButton(
                                 models[index],
-                                onStartTest: (situation) {
-                                  // models[index].situationChoosen = situation;
-                                  // pushScreen(context, screen: ScoringTestPracticeScreen(
-                                  //     test.videoTitle,
-                                  //     models[index],
-                                  //     test.exerciseTest.exerciseModel
-                                  //         .isMiseEnJeu)
-                                  // );
+                                onStartTest: (situation, optionId) async {
+                                  await testingProvider.getTestDetail(situation.uuid).then((value) {
+                                    testingProvider.optionModel!.uuid = situation.uuid;
+                                    testingProvider.setGameTypeOption("$index$optionId");
+                                    testingProvider.optionModel!.setMaxScore();
+                                    testingProvider.setNameTest(models[index].title);
+                                    _betterPlayerController!.pause();
+                                    Navigator.of(context).push(
+                                      MaterialPageRoute(
+                                        builder: (_) => ScoringTestPracticeScreen(
+                                          exerciseTest: testingProvider.optionModel!,
+                                          titleTest: testingProvider.executedTest!.videoTitle,
+                                          previousController: _betterPlayerController!,
+                                        ),
+                                      ),
+                                    );
+                                  });
                                 },
                               );
                             },
