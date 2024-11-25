@@ -1,9 +1,9 @@
-const int puttingId = 1;
-const int chippingId = 2;
-const int bunkerId = 3;
-const int wedgingId = 4;
-const int swingId = 5;
-const int drivingId = 6;
+const int puttingId = 0;
+const int chippingId = 1;
+const int bunkerId = 2;
+const int wedgingId = 3;
+const int swingId = 4;
+const int drivingId = 5;
 
 const int putting1mId = 00;
 const int putting1m5Id = 01;

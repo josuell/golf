@@ -17,6 +17,8 @@ class TestingProvider with ChangeNotifier {
   bool isLoading = false;
   bool hasError = false;
   String? imageUrl="";
+  bool? isPlayGame;
+  int? gameId;
   final TestingService testService = TestingService();
 
   List<PracticeHomeModel> _practiceHomeList = [];

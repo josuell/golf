@@ -15,14 +15,12 @@ import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
-  final bool? isPlayGame;
   final OptionModel exerciseTest;
   final String titleTest;
   final BetterPlayerController previousController;
 
   const ScoringTestPracticeScreen({
     required this.exerciseTest,
-    this.isPlayGame = false,
     required this.titleTest,
     required this.previousController,
     super.key,
@@ -36,14 +34,12 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   BetterPlayerController? _previousController;
   late OptionModel test;
-  bool playGame = false;
   late String testName;
 
   @override
   void initState() {
     super.initState();
     test = widget.exerciseTest;
-    playGame = widget.isPlayGame!;
     testName = widget.exerciseTest.name;
     _previousController = widget.previousController;
 
@@ -139,7 +135,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (playGame) ? const MiseEnJeuScreen() : MyScore(test),
+                      (testingProvider.isPlayGame!=null && testingProvider.isPlayGame!) ? const MiseEnJeuScreen() : MyScore(test),
                       Visibility(
                         visible: testingProvider.recommendations.isNotEmpty,
                         child: Padding(
