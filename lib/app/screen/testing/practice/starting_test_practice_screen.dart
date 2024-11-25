@@ -131,7 +131,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: ExpansionTileQuestion(test.description),
+                            child: ExpansionTileQuestion(test.description,test.subDescription),
                           ),
                           ListView.builder(
                             itemCount: models.length,

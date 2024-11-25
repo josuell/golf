@@ -3,10 +3,10 @@ import 'package:inside_golf_mobile/app/models/testing/type_question_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class ExpansionTileQuestion extends StatefulWidget {
-  // final String title;
+  final String title;
   final List<TypeQuestionModel> questions;
 
-  const ExpansionTileQuestion(/*this.title,*/ this.questions, {super.key});
+  const ExpansionTileQuestion(this.title, this.questions, {super.key});
 
   @override
   State<ExpansionTileQuestion> createState() => _ExpansionTileQuestionState();
@@ -20,7 +20,7 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
   @override
   void initState() {
     super.initState();
-    theTitle = widget.questions[0].value;
+    theTitle = widget.title;
     theQuestions = widget.questions;
   }
 
@@ -49,6 +49,7 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
               const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         children: [
+          /*todo : refact this listTile
           Padding(
             padding: const EdgeInsets.symmetric(horizontal: 16.0),
             child: ListView.separated(
@@ -79,7 +80,7 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
                     ),
                   );
                 }),
-          )
+          )*/
         ]);
   }
 }
