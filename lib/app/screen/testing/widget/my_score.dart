@@ -104,7 +104,10 @@ class _MyScoreState extends State<MyScore> {
                           children: [
                             Text(
                               "Tour ${index + 1}",
-                              style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                              style: Theme.of(context)
+                                  .textTheme
+                                  .displayLarge!
+                                  .copyWith(
                                     color: Colors.white,
                                     fontWeight: FontWeight.bold,
                                   ),
@@ -128,7 +131,9 @@ class _MyScoreState extends State<MyScore> {
                     const Gap(32),
                     CustomButton(
                       borderColor: Colors.transparent,
-                      backgroundColor: areScoresValid ? ColorsPallete.green80 : ColorsPallete.gray10,
+                      backgroundColor: areScoresValid
+                          ? ColorsPallete.green80
+                          : ColorsPallete.gray10,
                       text: Text(
                         "Valider mes scores".toUpperCase(),
                         style: const TextStyle(
@@ -178,7 +183,7 @@ class _MyScoreState extends State<MyScore> {
     List<int> scores = selectedScores.values.toList();
     print("scores $scores");
     late double hcpResult;
-    int gameId = 1;
+    int gameId = testingProvider.gameId!;
     int gameTypeOption = testingProvider.gameTypeOption;
     print("gameType $gameTypeOption");
     switch (gameId) {
@@ -189,7 +194,7 @@ class _MyScoreState extends State<MyScore> {
         hcpResult = testingProvider.getHCPPutting1m(scores);
         break;
       case bunkerId:
-        hcpResult = testingProvider.getHCPPutting1m(scores);
+        hcpResult = getHCPBunker(testingProvider, gameTypeOption, scores);
         break;
       case wedgingId:
         hcpResult = testingProvider.getHCPPutting1m(scores);
@@ -201,7 +206,8 @@ class _MyScoreState extends State<MyScore> {
     return hcpResult;
   }
 
-  double getHCPPutting(TestingProvider testingProvider, int gameTypeOption, List<int> scores) {
+  double getHCPPutting(
+      TestingProvider testingProvider, int gameTypeOption, List<int> scores) {
     double hcpResult = 0.0;
     switch (gameTypeOption) {
       case putting1mId:
@@ -237,4 +243,22 @@ class _MyScoreState extends State<MyScore> {
     }
     return hcpResult;
   }
+}
+
+double getHCPBunker(
+    TestingProvider testingProvider, int gameTypeOption, List<int> scores) {
+  double hcpResult = 0.0;
+  switch (gameTypeOption) {
+    case bunker5mId:
+    case bunker10mId:
+      hcpResult = testingProvider.getHCPBunker10mLess(scores);
+      break;
+    case bunker15mId:
+    case bunker20mId:
+    case bunker25mId:
+    case bunker30mId:
+      hcpResult = testingProvider.getHCPBunker10mPlus(scores);
+      break;
+  }
+  return hcpResult;
 }
