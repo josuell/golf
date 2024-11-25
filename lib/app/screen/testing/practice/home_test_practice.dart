@@ -139,7 +139,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
     var provider = Provider.of<TestingProvider>(context, listen: false);
     await provider.getTest(testType);
     if (provider.executedTest != null) {
-      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(/*testType[index]*/ provider.executedTest!)));
+      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(provider.executedTest!)));
     }
   }
 }

@@ -290,5 +290,7 @@
     "stability":"Équilibre",
     "coordination":"Coordination",
     "totalTime":"Temps total",
-    "chooseYourTest":"Choisissez votre test"
+    "chooseYourTest":"Choisissez votre test",
+    "indexEstime":"Index estimé",
+    "hcp":"Hcp"
 }
