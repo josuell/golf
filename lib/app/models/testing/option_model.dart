@@ -1,4 +1,3 @@
-import 'dart:math';
 
 import 'package:inside_golf_mobile/app/models/testing/score_model.dart';
 import 'package:json_annotation/json_annotation.dart';
@@ -20,6 +19,8 @@ class OptionModel {
   String? situationKey;
   int? maxScore;
 
+  String? calculationType;
+
   OptionModel({
     this.uuid,
     required this.name,
@@ -31,6 +32,7 @@ class OptionModel {
     this.nbTour,
     this.nameTestSelected,
     this.maxScore,
+  this.calculationType
   });
 
   void setMaxScore() {

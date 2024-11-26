@@ -12,7 +12,6 @@ TestingModel _$TestingModelFromJson(Map<String, dynamic> json) => TestingModel(
           .map((e) => LevelModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       comment: json['comment'] as String?,
-      calculationType: json['calculationType'] as String?,
     )..levelSelected = json['levelSelected'] == null
         ? null
         : LevelModel.fromJson(json['levelSelected'] as Map<String, dynamic>);
@@ -23,5 +22,4 @@ Map<String, dynamic> _$TestingModelToJson(TestingModel instance) =>
       'comment': instance.comment,
       'value': instance.value,
       'levelSelected': instance.levelSelected,
-      'calculationType': instance.calculationType,
     };
