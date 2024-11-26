@@ -12,6 +12,8 @@ class TestingProvider with ChangeNotifier {
   String hcpString = "-";
   int points = 0;
   int gameTypeOption = 0;
+  int typeId = 0;
+  int optionId = 0;
   bool isTestReadyToFinish = false;
   List<RecommendationModel> recommendations = [];
   bool isLoading = false;
@@ -64,8 +66,9 @@ class TestingProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setGameTypeOption(String gameTypeOption) {
-    this.gameTypeOption = int.parse(gameTypeOption);
+  void setGameTypeOption() {
+    String typeOption = "$typeId$optionId";
+    gameTypeOption = int.parse(typeOption);
     notifyListeners();
   }
 
@@ -153,6 +156,18 @@ class TestingProvider with ChangeNotifier {
 
   double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, hcpLobChip);
 
+  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, hcpWedging);
+
+  double getHCPBunker10mLess(List<int> scores) => _getHCPMeters(scores, hcpBunker10mLess);
+
+  double getHCPBunker10mPlus(List<int> scores) => _getHCPMeters(scores, hcpBunker10mPlus);
+
+  double getHCPAroundTheGreen9Holes(List<int> scores) => _getHCPHoles(scores, hcpAroundTheGreen9Holes, 0, 150, defaultMinHcp: -8, defaultMaxHcp: 39);
+
+  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, hcpSwing, 1, 14);
+
+  double getHCPHolesSwing(List<int> scores) => _getHCPHoles(scores, hcpSwingHoles, 1, 15);
+
   String getHCPSwingHolesLabel() {
     double hcp = getHCP()!;
     String hcpLabel = hcp.toString();
@@ -163,18 +178,6 @@ class TestingProvider with ChangeNotifier {
     }
     return hcpLabel;
   }
-
-  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, hcpSwing, 1, 14);
-
-  double getHCPHolesSwing(List<int> scores) => _getHCPHoles(scores, hcpSwingHoles, 1, 15);
-
-  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, hcpWedging);
-
-  double getHCPBunker10mLess(List<int> scores) => _getHCPMeters(scores, hcpBunker10mLess);
-
-  double getHCPBunker10mPlus(List<int> scores) => _getHCPMeters(scores, hcpBunker10mPlus);
-
-  double getHCPAroundTheGreen9Holes(List<int> scores) => _getHCPHoles(scores, hcpAroundTheGreen9Holes, 0, 150, defaultMinHcp: -8, defaultMaxHcp: 39);
 
   double getHCPTeeShot(List<int> scores) => _getHCPHoles(scores, hcpTeeShot, 1, 14);
 

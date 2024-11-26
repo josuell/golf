@@ -30,6 +30,8 @@ const int lobChip10m = 11;
 const int lobChip15m = 12;
 const int lobChip20m = 13;
 
+const roughKey ="rough";
+
 const int bunker5mId = 00;
 const int bunker10mId = 01;
 const int bunker15mId = 02;
@@ -37,6 +39,12 @@ const int bunker20mId = 03;
 const int bunker25mId = 04;
 const int bunker30mId = 05;
 
-const roughKey ="rough";
+const int wedging30m = 00;
+const int wedging40m = 01;
+const int wedging50m = 02;
+
+const int wedging50m70m = 10;
+const int wedging70m90m = 11;
+
 
 

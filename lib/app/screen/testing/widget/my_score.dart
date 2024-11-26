@@ -198,7 +198,10 @@ class _MyScoreState extends State<MyScore> {
         hcpResult = getHCPBunker(testingProvider, gameTypeOption, scores);
         break;
       case wedgingId:
-        hcpResult = testingProvider.getHCPPutting1m(scores);
+        hcpResult = testingProvider.getHCPWedging(scores);
+        break;
+      case swingId:
+        hcpResult = getHCPSwing(testingProvider,scores);
         break;
       case drivingId:
         hcpResult = testingProvider.getHCPPutting1m(scores);
@@ -294,6 +297,38 @@ double getHCPBunker(
     case bunker30mId:
       hcpResult = testingProvider.getHCPBunker10mPlus(scores);
       break;
+  }
+  return hcpResult;
+}
+
+double getHCPWedging(
+    TestingProvider testingProvider, int gameTypeOption, List<int> scores) {
+  double hcpResult = 0.0;
+  switch (gameTypeOption) {
+    case wedging30m:
+      hcpResult = testingProvider.getHCPBunker10mLess(scores);
+      break;
+    case bunker10mId:
+      hcpResult = testingProvider.getHCPBunker10mLess(scores);
+      break;
+    case bunker15mId:
+    case bunker20mId:
+    case bunker25mId:
+    case bunker30mId:
+      hcpResult = testingProvider.getHCPBunker10mPlus(scores);
+      break;
+  }
+  return hcpResult;
+}
+
+double getHCPSwing(TestingProvider testingProvider, List<int> scores) {
+  double hcpResult = 0.0;
+  int typeId = testingProvider.typeId;
+  print("TypeId $typeId");
+  if (typeId == 0) {
+    hcpResult = testingProvider.getHCPSwing(scores);
+  } else {
+    hcpResult = testingProvider.getHCPHolesSwing(scores);
   }
   return hcpResult;
 }

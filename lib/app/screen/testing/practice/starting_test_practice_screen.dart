@@ -143,7 +143,9 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                                 onStartTest: (situation, optionId) async {
                                   await testingProvider.getTestDetail(situation.uuid).then((value) {
                                     testingProvider.optionModel!.uuid = situation.uuid;
-                                    testingProvider.setGameTypeOption("$index$optionId");
+                                    testingProvider.typeId = index;
+                                    testingProvider.optionId = optionId;
+                                    testingProvider.setGameTypeOption();
                                     testingProvider.optionModel!.setMaxScore();
                                     testingProvider.setNameTest(models[index].title);
                                     _betterPlayerController!.pause();
