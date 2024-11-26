@@ -40,36 +40,41 @@ class _BoosterPageState extends State<BoosterPage> {
             mainAxisSize: MainAxisSize.min,
             children: [
               Expanded(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Center(
-                        child: Text(
-                          '${word.recommendation} ',
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              wordSpacing: 2.0,
-                              color: ColorsPallete.blue80,
-                              fontWeight: FontWeight.bold),
+                child: InkWell(
+                  onTap: (){
+
+                  },
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8.0),
+                        child: Center(
+                          child: Text(
+                            '${word.recommendation} ',
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            softWrap: true,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                wordSpacing: 2.0,
+                                color: ColorsPallete.blue80,
+                                fontWeight: FontWeight.bold),
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                        height: 94,
-                        width: 300,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.grey),
-                        ),
-                        child: Image.network(recommandations.recommendation.imageUrl))
-      /*ClipRRect( borderRadius: BorderRadius.circular(16),child: Image.network(recommandations.recommendation.imageUrl,fit: BoxFit.cover,)))*/
-                  ],
+                      Container(
+                          height: 94,
+                          width: 300,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.grey),
+                          ),
+                          child: Image.network(recommandations.recommendation.imageUrl))
+                        /*ClipRRect( borderRadius: BorderRadius.circular(16),child: Image.network(recommandations.recommendation.imageUrl,fit: BoxFit.cover,)))*/
+                    ],
+                  ),
                 ),
               ),
               Padding(
@@ -95,34 +100,36 @@ class _BoosterPageState extends State<BoosterPage> {
                 ),
               ),
               Expanded(
-                child: Column(
-                  children: [
-                    Padding(
-                      padding: const EdgeInsets.only(bottom: 8.0),
-                      child: Center(
-                        child: Text(
-                          "${word.booster} ${widget.nameTest}",
-                          maxLines: 2,
-                          textAlign: TextAlign.center,
-                          softWrap: true,
-                          overflow: TextOverflow.ellipsis,
-                          style: const TextStyle(
-                              wordSpacing: 2.0,
-                              color: ColorsPallete.blue80,
-                              fontWeight: FontWeight.bold),
+                child: InkWell(
+                  child: Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 8.0),
+                        child: Center(
+                          child: Text(
+                            "${word.booster} ${widget.nameTest}",
+                            maxLines: 2,
+                            textAlign: TextAlign.center,
+                            softWrap: true,
+                            overflow: TextOverflow.ellipsis,
+                            style: const TextStyle(
+                                wordSpacing: 2.0,
+                                color: ColorsPallete.blue80,
+                                fontWeight: FontWeight.bold),
+                          ),
                         ),
                       ),
-                    ),
-                    Container(
-                        height: 94,
-                        width: double.maxFinite,
-                        decoration: BoxDecoration(
-                          color: Colors.white,
-                          borderRadius: BorderRadius.circular(16),
-                          border: Border.all(color: Colors.grey),
-                        ),
-                        child: Image.network(recommandations.boost.imageUrl))
-                  ],
+                      Container(
+                          height: 94,
+                          width: double.maxFinite,
+                          decoration: BoxDecoration(
+                            color: Colors.white,
+                            borderRadius: BorderRadius.circular(16),
+                            border: Border.all(color: Colors.grey),
+                          ),
+                          child: Image.network(recommandations.boost.imageUrl))
+                    ],
+                  ),
                 ),
               ),
             ],
