@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/index_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/widget/point_mis_en_jeu_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/tee_shot_switches.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -52,7 +52,14 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
                           color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     onPressed: () {
-                      var scores = getSwitchValuesAsIntegers();
+                      var scores =
+                          getSwitchValuesAsIntegers(); // Assume this returns a list of integers
+                      Map<String, int> selectedScores = {};
+                      for (var i = 0; i < scores.length; i++) {
+                        selectedScores["Balle ${i + 1}"] = scores[i];
+                      }
+                      provider.actionOnScoreValid(selectedScores);
+                      print("selectedScores $selectedScores");
                       print("scores $scores");
                     }),
               ),

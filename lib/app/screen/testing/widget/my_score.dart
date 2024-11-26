@@ -70,10 +70,10 @@ class _MyScoreState extends State<MyScore> {
 
   Widget buildScore(int countTour, List<Map<String, List<int>>> distances) {
     return Consumer<TestingProvider>(
-      builder: (context, testingProvider, child) {
+      builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
-          if (testingProvider.hasError) {
-            testingProvider.resetErrorValue();
+          if (provider.hasError) {
+            provider.resetErrorValue();
             var word;
 
             DialogUtils.showMessageDialog(
@@ -145,7 +145,7 @@ class _MyScoreState extends State<MyScore> {
                       ),
                       onPressed: () {
                         if (areScoresValid) {
-                          testingProvider.actionOnScoreValid(selectedScores);
+                          provider.actionOnScoreValid(selectedScores);
                         }
                       },
                     ),
@@ -170,4 +170,4 @@ class _MyScoreState extends State<MyScore> {
     return scoreKeys.length == selectedScoreKeys.length;
   }
 
-
+}
