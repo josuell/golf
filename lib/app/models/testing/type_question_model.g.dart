@@ -9,7 +9,7 @@ part of 'type_question_model.dart';
 TypeQuestionModel _$TypeQuestionModelFromJson(Map<String, dynamic> json) =>
     TypeQuestionModel(
       json['title'] as String,
-      json['subtitle'] as String,
+      (json['subtitle'] as List<dynamic>).map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$TypeQuestionModelToJson(TypeQuestionModel instance) =>

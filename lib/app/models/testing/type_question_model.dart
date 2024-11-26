@@ -4,7 +4,7 @@ part 'type_question_model.g.dart';
 @JsonSerializable()
 class TypeQuestionModel{
   String title;
-  String subtitle;
+  List<String> subtitle;
 
 
   TypeQuestionModel(this.title, this.subtitle);
