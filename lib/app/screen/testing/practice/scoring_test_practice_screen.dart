@@ -137,11 +137,12 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                       ),
                       (testingProvider.isPlayGame!=null && testingProvider.isPlayGame!) ? const MiseEnJeuScreen() : MyScore(test),
                       Visibility(
-                        visible: testingProvider.recommendations.isNotEmpty,
+                        visible: testingProvider.recommendations!=null,
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: BoosterPage(
                             recommandations: testingProvider.recommendations,
+                            nameTest: testingProvider.executedTest!.nameTest!,
                           ),
                         ),
                       )

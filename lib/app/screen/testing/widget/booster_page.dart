@@ -1,31 +1,32 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../features/testing/provider/testing_provider.dart';
-import '../../../models/testing/recommendation-model.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../practice/starting_test_practice_screen.dart';
 
 class BoosterPage extends StatefulWidget {
-  final List<RecommendationModel> recommandations;
+  final String nameTest;
+  final BoostModel? recommandations;
 
-  const BoosterPage({required this.recommandations, super.key});
+  const BoosterPage({required this.recommandations,required this.nameTest, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
 }
 
 class _BoosterPageState extends State<BoosterPage> {
-  List<RecommendationModel> recommandations = [];
+  late BoostModel recommandations ;
 
   @override
   void initState() {
     super.initState();
-    recommandations = widget.recommandations;
+    recommandations = widget.recommandations!;
   }
 
   @override
@@ -66,9 +67,8 @@ class _BoosterPageState extends State<BoosterPage> {
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: Colors.grey),
                         ),
-                        child: Image.network(recommandations.length > 1
-                            ? recommandations[1].imageUrl
-                            : ""))
+                        child: Image.network(recommandations.recommendation.imageUrl))
+      /*ClipRRect( borderRadius: BorderRadius.circular(16),child: Image.network(recommandations.recommendation.imageUrl,fit: BoxFit.cover,)))*/
                   ],
                 ),
               ),
@@ -101,7 +101,7 @@ class _BoosterPageState extends State<BoosterPage> {
                       padding: const EdgeInsets.only(bottom: 8.0),
                       child: Center(
                         child: Text(
-                          "${word.booster} ${recommandations.length > 1 ? recommandations[0].name : ""}",
+                          "${word.booster} ${widget.nameTest}",
                           maxLines: 2,
                           textAlign: TextAlign.center,
                           softWrap: true,
@@ -121,7 +121,7 @@ class _BoosterPageState extends State<BoosterPage> {
                           borderRadius: BorderRadius.circular(16),
                           border: Border.all(color: Colors.grey),
                         ),
-                        child: Image.network(testingProvider.imageUrl!))
+                        child: Image.network(recommandations.boost.imageUrl))
                   ],
                 ),
               ),

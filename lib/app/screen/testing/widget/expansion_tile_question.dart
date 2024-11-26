@@ -46,7 +46,8 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style:
-              const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          Theme.of(context).textTheme.displayLarge!.copyWith(
+              color: Colors.white, fontWeight: FontWeight.bold),
         ),
         children: [
           Padding(

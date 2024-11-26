@@ -1,5 +1,6 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/testing_end_point.dart';
+import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 
@@ -26,7 +27,7 @@ class TestingService {
     }
   }
 
-  Future<List<RecommendationModel>> saveTesting(OptionModel optionModel) async {
+  Future<BoostModel?> saveTesting(OptionModel optionModel) async {
     try {
       Map<String, dynamic> testingData = {
         "uuid": optionModel.uuid,
@@ -39,14 +40,13 @@ class TestingService {
             (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),
           );
       print("status code ${response.statusCode}");
-      List<RecommendationModel> recommendations = [];
       if (response.statusCode == createdCode) {
-        print('recommendation: ${response.data['recommendation']}');
-        for (var recommendation in response.data['recommendation']) {
-          recommendations.add(RecommendationModel.fromJson(recommendation));
-        }
+        // print('recommendation: ${response.data['recommendation']}');
+        // for (var recommendation in response.data['recommendation']) {
+           return (BoostModel.fromJson(response.data));
+        // }
       }
-      return recommendations;
+      return null;
     } catch (e) {
       rethrow;
     }

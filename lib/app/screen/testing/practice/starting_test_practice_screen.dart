@@ -35,12 +35,8 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   void initState() {
     super.initState();
     test = widget.choosingTest;
-
-    // if (provider.executedTest != null) {
-    //   test = provider.executedTest!;
     models = test.testing;
     urlVideo = test.videoUrl!;
-    // }
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
       urlVideo,
@@ -51,11 +47,6 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
         autoPlay: true,
         showPlaceholderUntilPlay: true,
         autoDispose: false,
-        // placeholder: CustomCachedImage(
-        //   imageUrl: provider.subProgramDetails!.video!.thumbnail!,
-        //   defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-        //   fit: BoxFit.contain,
-        // ),
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -82,9 +73,6 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
-      // appBar: AppBar(
-      //   toolbarHeight: 0,
-      // ),
       body: Consumer<TestingProvider>(
         builder: (context, testingProvider, child) {
           SchedulerBinding.instance.addPostFrameCallback(

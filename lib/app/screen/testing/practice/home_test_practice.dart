@@ -145,7 +145,6 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
     await provider.getTest(testType);
     if (provider.executedTest != null) {
       provider.executedTest?.nameTest = testType;
-      provider.imageUrl = urlImage;
       pushWithoutNavBar(context,
           MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(provider.executedTest!)));
     }

@@ -1,6 +1,6 @@
 import 'package:flutter/cupertino.dart';
+import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 import '../../../constants/hcp_constants.dart';
 import '../../../models/testing/option_model.dart';
 import '../../../models/testing/test_model.dart';
@@ -15,10 +15,9 @@ class TestingProvider with ChangeNotifier {
   int typeId = 0;
   int optionId = 0;
   bool isTestReadyToFinish = false;
-  List<RecommendationModel> recommendations = [];
+  BoostModel? recommendations ;
   bool isLoading = false;
   bool hasError = false;
-  String? imageUrl="";
   bool? isPlayGame;
   int? gameId;
   final TestingService testService = TestingService();
@@ -47,7 +46,7 @@ class TestingProvider with ChangeNotifier {
     gameTypeOption = 0;
     isTestReadyToFinish = false;
     optionModel = null;
-    recommendations = [];
+    recommendations  =null;
     notifyListeners();
   }
 
@@ -193,11 +192,11 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  Future<List<RecommendationModel>> saveTesting(String uuid) async {
+  Future<BoostModel> saveTesting(String uuid) async {
     try {
       startLoading();
       recommendations = await testService.saveTesting(optionModel!);
-      return recommendations;
+      return recommendations!;
     } catch (e) {
       hasError = true;
       rethrow;
