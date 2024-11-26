@@ -18,7 +18,7 @@ class TestingProvider with ChangeNotifier {
   BoostModel? recommendations ;
   bool isLoading = false;
   bool hasError = false;
-  bool? isPlayGame;
+  bool? isTeeShot;
   int? gameId;
   final TestingService testService = TestingService();
 

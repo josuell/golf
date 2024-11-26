@@ -9,14 +9,14 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../widgets/button/custom_button.dart';
 import 'expansion_tile_question.dart';
 
-class MiseEnJeuScreen extends StatefulWidget {
-  const MiseEnJeuScreen({super.key});
+class TeeShotScreen extends StatefulWidget {
+  const TeeShotScreen({super.key});
 
   @override
-  State<MiseEnJeuScreen> createState() => _MiseEnJeuScreenState();
+  State<TeeShotScreen> createState() => _TeeShotScreenState();
 }
 
-class _MiseEnJeuScreenState extends State<MiseEnJeuScreen> {
+class _TeeShotScreenState extends State<TeeShotScreen> {
   @override
   Widget build(BuildContext context) {
     return Consumer<TestingProvider>(

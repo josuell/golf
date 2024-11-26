@@ -4,7 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
-import 'package:inside_golf_mobile/app/screen/testing/widget/mise_en_jeu_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/tee_shot_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
 import 'package:provider/provider.dart';
 import '../../../../utils/common.dart';
@@ -135,7 +135,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (testingProvider.isPlayGame!=null && testingProvider.isPlayGame!) ? const MiseEnJeuScreen() : MyScore(test),
+                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(test),
                       Visibility(
                         visible: testingProvider.recommendations!=null,
                         child: Padding(
