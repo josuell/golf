@@ -17,6 +17,11 @@ class TeeShotScreen extends StatefulWidget {
 }
 
 class _TeeShotScreenState extends State<TeeShotScreen> {
+  List<bool> switchValues = List.filled(14, false, growable: true);
+
+  List<int> getSwitchValuesAsIntegers() =>
+      switchValues.map((value) => value ? 1 : 0).toList();
+
   @override
   Widget build(BuildContext context) {
     return Consumer<TestingProvider>(
@@ -25,14 +30,15 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
           color: ColorsPallete.blue80,
           child: Column(
             children: [
-              ExpansionTileQuestion(provider.executedTest!.description,provider.executedTest!.subDescription),
+              ExpansionTileQuestion(provider.executedTest!.description,
+                  provider.executedTest!.subDescription),
               const Padding(
                 padding: EdgeInsets.all(8.0),
                 child: IndexScreen(),
               ),
-              const Padding(
-                padding: EdgeInsets.all(16.0),
-                child: PointMisEnJeuScreen(),
+              Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: TeesShotSwitches(switchValues: switchValues),
               ),
               const Gap(9),
               Padding(
@@ -45,7 +51,10 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
                       style: Theme.of(context).textTheme.displayLarge!.copyWith(
                           color: Colors.white, fontWeight: FontWeight.bold),
                     ),
-                    onPressed: () {}),
+                    onPressed: () {
+                      var scores = getSwitchValuesAsIntegers();
+                      print("scores $scores");
+                    }),
               ),
               const Gap(8.5)
             ],
