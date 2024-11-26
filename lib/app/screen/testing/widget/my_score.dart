@@ -50,6 +50,7 @@ class _MyScoreState extends State<MyScore> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SituationScreen(option.metadata.situation, (key) {
+                        print("Key $key");
                         testingProvider.optionModel!.situationKey = key;
                       }),
                       const Gap(32),
@@ -191,7 +192,7 @@ class _MyScoreState extends State<MyScore> {
         hcpResult = getHCPPutting(testingProvider, gameTypeOption, scores);
         break;
       case chippingId:
-        hcpResult = testingProvider.getHCPPutting1m(scores);
+        hcpResult = getHCPChipping(testingProvider, gameTypeOption, scores);
         break;
       case bunkerId:
         hcpResult = getHCPBunker(testingProvider, gameTypeOption, scores);
@@ -243,6 +244,40 @@ class _MyScoreState extends State<MyScore> {
     }
     return hcpResult;
   }
+}
+
+double getHCPChipping(
+    TestingProvider testingProvider, int gameTypeOption, List<int> scores) {
+  double hcpResult = 0.0;
+  String situationKey = testingProvider.optionModel!.situationKey!;
+  bool isRough = situationKey == roughKey;
+  switch (gameTypeOption) {
+    case rollingChip10m:
+      hcpResult = testingProvider.getHCPRollingChip10m(scores);
+      break;
+    case rollingChip20m:
+    case rollingChip30m:
+      hcpResult = testingProvider.getHCPRollingChip20m30m(scores);
+      break;
+    case highChip10m:
+    case highChip20m:
+      hcpResult = isRough
+          ? testingProvider.getHCPHighChipRough(scores)
+          : testingProvider.getHCPHighChip(scores);
+      break;
+    case highChip15m:
+      hcpResult = testingProvider.getHCPHighChipRough(scores);
+      break;
+    case highChip25m:
+      hcpResult = testingProvider.getHCPHighChip(scores);
+      break;
+    case lobChip10m:
+    case lobChip15m:
+    case lobChip20m:
+      hcpResult = testingProvider.getHCPLobChip(scores);
+      break;
+  }
+  return hcpResult;
 }
 
 double getHCPBunker(

@@ -143,6 +143,16 @@ class TestingProvider with ChangeNotifier {
 
   double getHCPPutting18Holes(List<int> scores) => _getHCPHoles(scores, hcpPutting18H, 23, 41);
 
+  double getHCPRollingChip10m(List<int> scores) => _getHCPMeters(scores, hcpRollingChip10m);
+
+  double getHCPRollingChip20m30m(List<int> scores) => _getHCPMeters(scores, hcpRollingChip20m30m);
+
+  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, hcpHighChip);
+
+  double getHCPHighChipRough(List<int> scores) => _getHCPMeters(scores, hcpHighChipRough);
+
+  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, hcpLobChip);
+
   String getHCPSwingHolesLabel() {
     double hcp = getHCP()!;
     String hcpLabel = hcp.toString();
@@ -159,16 +169,6 @@ class TestingProvider with ChangeNotifier {
   double getHCPHolesSwing(List<int> scores) => _getHCPHoles(scores, hcpSwingHoles, 1, 15);
 
   double getHCPWedging(List<int> scores) => _getHCPMeters(scores, hcpWedging);
-
-  double getHCPRollingChip10m(List<int> scores) => _getHCPMeters(scores, hcpRollingChip10m);
-
-  double getHCPRollingChip20m30m(List<int> scores) => _getHCPMeters(scores, hcpRollingChip20m30m);
-
-  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, hcpHighChip);
-
-  double getHCPHighChipRough(List<int> scores) => _getHCPMeters(scores, hcpHighChipRough);
-
-  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, hcpLobChip);
 
   double getHCPBunker10mLess(List<int> scores) => _getHCPMeters(scores, hcpBunker10mLess);
 
