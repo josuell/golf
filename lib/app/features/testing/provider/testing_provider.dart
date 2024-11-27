@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
 import '../../../constants/practice_constants.dart';
 import '../../../constants/hcp_constants.dart';
+import '../../../models/testing/level_model.dart';
 import '../../../models/testing/option_model.dart';
 import '../../../models/testing/test_model.dart';
 import '../service/testing_service.dart';
@@ -44,7 +45,19 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void resetTesting() {
+  void setupTestOptions(LevelModel situation, int typeId, int optionId, String nameTest) {
+    if (situation.name.compareTo("9T") == 0) {
+      optionModel!.nbTour = 4;
+    }
+    optionModel!.uuid = situation.uuid;
+    this.typeId = typeId;
+    this.optionId = optionId;
+    setGameTypeOption();
+    optionModel!.setMaxScore();
+    setNameTest(nameTest);
+  }
+
+  void resetTestOptions() {
     points = 0;
     gameTypeOption = 0;
     isTestReadyToFinish = false;
@@ -112,18 +125,15 @@ class TestingProvider with ChangeNotifier {
     return optionModel != null ? (points / optionModel!.maxScore!) : 0;
   }
 
-  int getTotalPoints(List<int> scores) =>
-      scores.fold(0, (sum, score) => sum + score);
+  int getTotalPoints(List<int> scores) => scores.fold(0, (sum, score) => sum + score);
 
   double _getHCPMeters(List<int> scores, List<double> hcpValues) {
     int totalPoints = getTotalPoints(scores);
-    return totalPoints < hcpValues.length
-        ? hcpValues[totalPoints]
-        : hcpValues.last;
+    return totalPoints < hcpValues.length ? hcpValues[totalPoints] : hcpValues.last;
   }
 
-  double _getHCPHoles(List<int> scores, Map<int, double> hcpValues,
-      int minPoints, int maxPoints,
+  double _getHCPHoles(
+      List<int> scores, Map<int, double> hcpValues, int minPoints, int maxPoints,
       {double defaultMinHcp = -7, double defaultMaxHcp = 36}) {
     late double hcpResult;
     int totalPoints = getTotalPoints(scores);
@@ -165,14 +175,17 @@ class TestingProvider with ChangeNotifier {
   double getHCPRollingChip20m30m(List<int> scores) =>
       _getHCPMeters(scores, HCPConstants.hcpRollingChip20m30m);
 
-  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpHighChip);
+  double getHCPHighChip(List<int> scores) =>
+      _getHCPMeters(scores, HCPConstants.hcpHighChip);
 
   double getHCPHighChipRough(List<int> scores) =>
       _getHCPMeters(scores, HCPConstants.hcpHighChipRough);
 
-  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpLobChip);
+  double getHCPLobChip(List<int> scores) =>
+      _getHCPMeters(scores, HCPConstants.hcpLobChip);
 
-  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpWedging);
+  double getHCPWedging(List<int> scores) =>
+      _getHCPMeters(scores, HCPConstants.hcpWedging);
 
   double getHCPBunker10mLess(List<int> scores) =>
       _getHCPMeters(scores, HCPConstants.hcpBunker10mLess);
@@ -184,7 +197,8 @@ class TestingProvider with ChangeNotifier {
       _getHCPHoles(scores, HCPConstants.hcpAroundTheGreen9Holes, 0, 150,
           defaultMinHcp: -8, defaultMaxHcp: 39);
 
-  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
+  double getHCPSwing(List<int> scores) =>
+      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
 
   double getHCPHolesSwing(List<int> scores) =>
       _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);

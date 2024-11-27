@@ -34,7 +34,7 @@ class _VideoTitleState extends State<VideoTitle> {
               child: CustomAppBar(
                 title: title,
                 onPressed: () {
-                  testingProvider.resetTesting();
+                  testingProvider.resetTestOptions();
                 },
               ),
             ),

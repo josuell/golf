@@ -122,7 +122,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                               child: CustomAppBar(
                                 title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
                                 onPressed: () {
-                                  testingProvider.resetTesting();
+                                  testingProvider.resetTestOptions();
                                 },
                               ),
                             ),

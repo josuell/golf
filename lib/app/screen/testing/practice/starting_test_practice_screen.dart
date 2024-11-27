@@ -74,11 +74,11 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
       body: Consumer<TestingProvider>(
-        builder: (context, testingProvider, child) {
+        builder: (context, provider, child) {
           SchedulerBinding.instance.addPostFrameCallback(
             (_) {
-              if (testingProvider.hasError) {
-                testingProvider.resetErrorValue();
+              if (provider.hasError) {
+                provider.resetErrorValue();
                 DialogUtils.showMessageDialog(
                   context,
                   text: word.taskUnresolved,
@@ -90,7 +90,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
             },
           );
           return LoaderWrapper(
-            isLoading: testingProvider.isLoading,
+            isLoading: provider.isLoading,
             child: AnnotatedRegion<SystemUiOverlayStyle>(
               value: SystemUiOverlayStyle.light,
               child: SingleChildScrollView(
@@ -119,7 +119,8 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                         children: [
                           Padding(
                             padding: const EdgeInsets.all(8.0),
-                            child: ExpansionTileQuestion(test.description,test.subDescription),
+                            child: ExpansionTileQuestion(
+                                test.description, test.subDescription),
                           ),
                           ListView.builder(
                             itemCount: models.length,
@@ -129,22 +130,17 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                               return TestButton(
                                 models[index],
                                 onStartTest: (situation, optionId) async {
-                                  await testingProvider.getTestDetail(situation.uuid).then((value) {
-                                    if(situation.name.compareTo("9T")==0){
-                                      testingProvider.optionModel!.nbTour = 4;
-                                    }
-                                    testingProvider.optionModel!.uuid = situation.uuid;
-                                    testingProvider.typeId = index;
-                                    testingProvider.optionId = optionId;
-                                    testingProvider.setGameTypeOption();
-                                    testingProvider.optionModel!.setMaxScore();
-                                    testingProvider.setNameTest(models[index].title);
+                                  await provider
+                                      .getTestDetail(situation.uuid)
+                                      .then((value) {
+                                    provider.setupTestOptions(
+                                        situation, index, optionId, models[index].title);
                                     _betterPlayerController!.pause();
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
                                         builder: (_) => ScoringTestPracticeScreen(
-                                          exerciseTest: testingProvider.optionModel!,
-                                          titleTest: testingProvider.executedTest!.videoTitle,
+                                          exerciseTest: provider.optionModel!,
+                                          titleTest: provider.executedTest!.videoTitle,
                                           previousController: _betterPlayerController!,
                                         ),
                                       ),
