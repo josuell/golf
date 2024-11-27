@@ -16,6 +16,7 @@ class DropdownScore extends StatefulWidget {
 class _DropdownScoreState extends State<DropdownScore> {
   late List<Map<String, List<int>>> score;
   late Map<String, int?> selectedScores;
+  // late List<Map<String, int?>> listSelectedScores;
   bool areScoresValid = false;
 
   @override
@@ -23,6 +24,9 @@ class _DropdownScoreState extends State<DropdownScore> {
     super.initState();
     score = widget.score;
     selectedScores = {for (var map in score.first.entries) map.key: null};
+    // listSelectedScores = [
+    //   for (var map in score) {for (var entry in map.entries) entry.key: null}
+    // ];
   }
 
   @override
@@ -55,7 +59,9 @@ class _DropdownScoreState extends State<DropdownScore> {
                         style: Theme.of(context)
                             .textTheme
                             .displayLarge!
-                            .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                            .copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -86,9 +92,10 @@ class _DropdownScoreState extends State<DropdownScore> {
                         ),
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     onChanged: (int? value) {
-                      print("value $value key $key");
+                      //print("value $value key $key");
                       setState(() {
                         selectedScores[key] = value;
+                        //listSelectedScores[index][key]= value;
                         print("selectedScores $selectedScores");
                       });
                       widget.onItemSelected(key, value);

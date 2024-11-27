@@ -25,12 +25,24 @@ class MyScore extends StatefulWidget {
 class _MyScoreState extends State<MyScore> {
   late OptionModel option;
   Map<String, int> selectedScores = {};
+  List<Map<String, int?>> listSelectedScores = [];
   bool areScoresValid = false;
+  late List<bool> areToursValid;
+  late int nbTour;
 
   @override
   void initState() {
     super.initState();
     option = widget.option;
+    nbTour = option.nbTour ?? 1;
+    listSelectedScores = [
+      for (int i = 0; i < nbTour; i++)
+        for (var map in option.metadata.metadata)
+          {for (var entry in map.entries) entry.key: null}
+    ];
+
+    print("LISTAA $listSelectedScores");
+     areToursValid = List<bool>.filled(nbTour, false);
   }
 
   @override
@@ -54,7 +66,7 @@ class _MyScoreState extends State<MyScore> {
                       }),
                       const Gap(32),
                       const IndexScreen(),
-                      buildScore(option.nbTour ?? 1, option.metadata.metadata),
+                      buildScore(nbTour, option.metadata.metadata),
                       const Gap(24),
                     ],
                   ),
@@ -104,14 +116,13 @@ class _MyScoreState extends State<MyScore> {
                           children: [
                             Text(
                               "Tour ${index + 1}",
-                              style: Theme
-                                  .of(context)
+                              style: Theme.of(context)
                                   .textTheme
                                   .displayLarge!
                                   .copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                             ),
                             const Gap(15),
                           ],
@@ -121,18 +132,28 @@ class _MyScoreState extends State<MyScore> {
                     DropdownScore(
                       distances,
                       onItemSelected: (key, value) {
-                        if (value != null) {
-                          selectedScores[key] = value;
-                        }
-                        setState(() => areScoresValid = checkScores());
-                        print("selected scores $selectedScores");
-                        print("checkScores $areScoresValid");
+                        print("value selected $value");
+                        print("bool values $areToursValid");
+                        setState(() {
+                          if (value != null) {
+                            selectedScores[key] = value;
+                            listSelectedScores[index][key] = value;
+
+                            print("index key $index $key");
+                            print("listeoo $listSelectedScores");
+                          }
+                          areToursValid[index] =
+                              checkScores(listSelectedScores[index]);
+                        });
+
+
+                        print("checkScores ${areToursValid[index]}");
                       },
                     ),
                     const Gap(32),
                     CustomButton(
                       borderColor: Colors.transparent,
-                      backgroundColor: areScoresValid
+                      backgroundColor: areToursValid[index]
                           ? ColorsPallete.green80
                           : ColorsPallete.gray10,
                       text: Text(
@@ -143,8 +164,8 @@ class _MyScoreState extends State<MyScore> {
                         ),
                       ),
                       onPressed: () {
-                        if (areScoresValid) {
-                          provider.actionOnScoreValid(selectedScores);
+                        if (areToursValid[index]) {
+                          //provider.actionOnScoreValid(selectedScores);
                         }
                       },
                     ),
@@ -158,15 +179,18 @@ class _MyScoreState extends State<MyScore> {
     );
   }
 
-  bool checkScores() {
-    Map<String, List<int>> scoreModelList = option.metadata.metadata[0];
-    List<String> keys = scoreModelList.keys.toList();
-    List<String> selectedKeys = selectedScores.keys.toList();
-    return checkKeys(keys, selectedKeys);
+  bool checkScores(Map<String, int?> myMap) {
+    return !myMap.values.any((value) => value == null);
   }
 
-  bool checkKeys(List<String> scoreKeys, List<String> selectedScoreKeys) {
-    return scoreKeys.length == selectedScoreKeys.length;
-  }
-
+// bool checkScores(Map<String, List<int>> scoreModelList,int index) {
+//   //Map<String, List<int>>   = option.metadata.metadata[0];
+//   List<String> keys = scoreModelList.keys.toList();
+//   List<String> selectedKeys = listSelectedScores[index].keys.toList();
+//   return checkKeys(keys, selectedKeys);
+// }
+//
+// bool checkKeys(List<String> scoreKeys, List<Map,String> selectedScoreKeys) {
+//   return scoreKeys.length == selectedScoreKeys.length;
+// }
 }
