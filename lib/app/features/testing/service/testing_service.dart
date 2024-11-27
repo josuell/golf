@@ -5,7 +5,7 @@ import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_mod
 import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 
 import '../../../../core/api/dio_client.dart';
-import '../../../constants/status_code_status.dart';
+import '../../../constants/status_code_constants.dart';
 import '../../../models/testing/option_model.dart';
 import '../../../models/testing/test_model.dart';
 
@@ -40,7 +40,7 @@ class TestingService {
             (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),
           );
       print("status code ${response.statusCode}");
-      if (response.statusCode == createdCode) {
+      if (response.statusCode == StatusCodeConstants.createdCode) {
         // print('recommendation: ${response.data['recommendation']}');
         // for (var recommendation in response.data['recommendation']) {
            return (BoostModel.fromJson(response.data));
@@ -58,7 +58,7 @@ class TestingService {
       queryParams['uuid'] = uuid;
       Response response = await _api.dio().then((value) => value.get(TestingEndPoint.recommendationUrl, queryParameters: queryParams));
       List<RecommendationModel> recommendations = [];
-      if (response.statusCode == successCode) {
+      if (response.statusCode == StatusCodeConstants.successCode) {
         for (var recommendation in response.data) {
           recommendations.add(RecommendationModel.fromJson(recommendation));
         }
@@ -75,7 +75,7 @@ class TestingService {
     try {
       Response response = await _api.dio().then((value) => value.get('${TestingEndPoint.baseUrlTest}$nameTest'));
       late TestModel testing;
-      if (response.statusCode == successCode) {
+      if (response.statusCode == StatusCodeConstants.successCode) {
         testing = TestModel.fromJson(response.data);
       }
       return testing;
