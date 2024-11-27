@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../constants/game_constants.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
