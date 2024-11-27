@@ -1,7 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
-import '../../../constants/game_constants.dart';
+import '../../../constants/practice_constants.dart';
 import '../../../constants/hcp_constants.dart';
 import '../../../models/testing/option_model.dart';
 import '../../../models/testing/test_model.dart';
@@ -139,55 +139,55 @@ class TestingProvider with ChangeNotifier {
   }
 
   double getHCPPutting1m(List<int> scores) =>
-      _getHCPMeters(scores, hcpPutting1m);
+      _getHCPMeters(scores, HCPConstants.hcpPutting1m);
 
   double getHCPPutting2m(List<int> scores) =>
-      _getHCPMeters(scores, hcpPutting2m);
+      _getHCPMeters(scores, HCPConstants.hcpPutting2m);
 
   double getHCPPutting3m9m(List<int> scores) =>
-      _getHCPMeters(scores, hcpPutting3m9m);
+      _getHCPMeters(scores, HCPConstants.hcpPutting3m9m);
 
   double getHCPPuttingSlopes(List<int> scores) =>
-      _getHCPMeters(scores, hcpPuttingSlopes);
+      _getHCPMeters(scores, HCPConstants.hcpPuttingSlopes);
 
   double getHCPPutting10mMore(List<int> scores) =>
-      _getHCPMeters(scores, hcpPutting10m);
+      _getHCPMeters(scores, HCPConstants.hcpPutting10m);
 
   double getHCPPutting9Holes(List<int> scores) =>
-      _getHCPHoles(scores, hcpPutting9H, 21, 21);
+      _getHCPHoles(scores, HCPConstants.hcpPutting9H, 21, 21);
 
   double getHCPPutting18Holes(List<int> scores) =>
-      _getHCPHoles(scores, hcpPutting18H, 23, 41);
+      _getHCPHoles(scores, HCPConstants.hcpPutting18H, 23, 41);
 
   double getHCPRollingChip10m(List<int> scores) =>
-      _getHCPMeters(scores, hcpRollingChip10m);
+      _getHCPMeters(scores, HCPConstants.hcpRollingChip10m);
 
   double getHCPRollingChip20m30m(List<int> scores) =>
-      _getHCPMeters(scores, hcpRollingChip20m30m);
+      _getHCPMeters(scores, HCPConstants.hcpRollingChip20m30m);
 
-  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, hcpHighChip);
+  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpHighChip);
 
   double getHCPHighChipRough(List<int> scores) =>
-      _getHCPMeters(scores, hcpHighChipRough);
+      _getHCPMeters(scores, HCPConstants.hcpHighChipRough);
 
-  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, hcpLobChip);
+  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpLobChip);
 
-  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, hcpWedging);
+  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpWedging);
 
   double getHCPBunker10mLess(List<int> scores) =>
-      _getHCPMeters(scores, hcpBunker10mLess);
+      _getHCPMeters(scores, HCPConstants.hcpBunker10mLess);
 
   double getHCPBunker10mPlus(List<int> scores) =>
-      _getHCPMeters(scores, hcpBunker10mPlus);
+      _getHCPMeters(scores, HCPConstants.hcpBunker10mPlus);
 
   double getHCPAroundTheGreen9Holes(List<int> scores) =>
-      _getHCPHoles(scores, hcpAroundTheGreen9Holes, 0, 150,
+      _getHCPHoles(scores, HCPConstants.hcpAroundTheGreen9Holes, 0, 150,
           defaultMinHcp: -8, defaultMaxHcp: 39);
 
-  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, hcpSwing, 1, 14);
+  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
 
   double getHCPHolesSwing(List<int> scores) =>
-      _getHCPHoles(scores, hcpSwingHoles, 1, 15);
+      _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);
 
   String getHCPSwingHolesLabel() {
     double hcp = getHCP()!;
@@ -201,7 +201,7 @@ class TestingProvider with ChangeNotifier {
   }
 
   double getHCPTeeShot(List<int> scores) =>
-      _getHCPHoles(scores, hcpTeeShot, 1, 14);
+      _getHCPHoles(scores, HCPConstants.hcpTeeShot, 1, 14);
 
   Future<void> getTest(String nameTest) async {
     try {
@@ -259,22 +259,22 @@ class TestingProvider with ChangeNotifier {
     print("scores $scores");
     print("gameType $gameTypeOption");
     switch (gameId) {
-      case puttingId:
+      case PracticeConstants.puttingId:
         setHCPPutting(scores);
         break;
-      case chippingId:
+      case PracticeConstants.chippingId:
         setHCPChipping(scores);
         break;
-      case bunkerId:
+      case PracticeConstants.bunkerId:
         setHCPBunker(scores);
         break;
-      case wedgingId:
+      case PracticeConstants.wedgingId:
         setHCP(getHCPWedging(scores));
         break;
-      case swingId:
+      case PracticeConstants.swingId:
         setHCPSwing(scores);
         break;
-      case drivingId:
+      case PracticeConstants.drivingId:
         setHCPSwing(scores);
         break;
     }
@@ -282,33 +282,33 @@ class TestingProvider with ChangeNotifier {
 
   void setHCPPutting(List<int> scores) {
     switch (gameTypeOption) {
-      case putting1mId:
-      case putting1m5Id:
+      case PracticeConstants.putting1mId:
+      case PracticeConstants.putting1m5Id:
         print("ID putting1mId");
         setHCP(getHCPPutting1m(scores));
         break;
-      case putting2mId:
-      case putting3mId:
+      case PracticeConstants.putting2mId:
+      case PracticeConstants.putting3mId:
         print("ID putting2mId");
         setHCP(getHCPPutting2m(scores));
         break;
-      case putting3m9mId:
+      case PracticeConstants.putting3m9mId:
         print("ID 3 à 9");
         setHCP(getHCPPutting3m9m(scores));
         break;
-      case puttingSlopesId:
+      case PracticeConstants.puttingSlopesId:
         print("ID Putt en pentes");
         setHCP(getHCPPuttingSlopes(scores));
         break;
-      case putting10mMoreId:
+      case PracticeConstants.putting10mMoreId:
         print("ID plus de 10");
         setHCP(getHCPPutting10mMore(scores));
         break;
-      case putting9HolesId:
+      case PracticeConstants.putting9HolesId:
         print("ID circuit 9 trous");
         setHCP(getHCPPutting9Holes(scores));
         break;
-      case putting18HolesId:
+      case PracticeConstants.putting18HolesId:
         print("ID circuit 18 trous");
         setHCP(getHCPPutting18Holes(scores));
         break;
@@ -317,28 +317,28 @@ class TestingProvider with ChangeNotifier {
 
   void setHCPChipping(List<int> scores) {
     String situationKey = optionModel!.situationKey!;
-    bool isRough = situationKey == roughKey;
+    bool isRough = situationKey == PracticeConstants.roughKey;
     switch (gameTypeOption) {
-      case rollingChip10m:
+      case PracticeConstants.rollingChip10m:
         setHCP(getHCPRollingChip10m(scores));
         break;
-      case rollingChip20m:
-      case rollingChip30m:
+      case PracticeConstants.rollingChip20m:
+      case PracticeConstants.rollingChip30m:
         setHCP(getHCPRollingChip20m30m(scores));
         break;
-      case highChip10m:
-      case highChip20m:
+      case PracticeConstants.highChip10m:
+      case PracticeConstants.highChip20m:
         setHCP(isRough ? getHCPHighChipRough(scores) : getHCPHighChip(scores));
         break;
-      case highChip15m:
+      case PracticeConstants.highChip15m:
         setHCP(getHCPHighChipRough(scores));
         break;
-      case highChip25m:
+      case PracticeConstants.highChip25m:
         setHCP(getHCPHighChip(scores));
         break;
-      case lobChip10m:
-      case lobChip15m:
-      case lobChip20m:
+      case PracticeConstants.lobChip10m:
+      case PracticeConstants.lobChip15m:
+      case PracticeConstants.lobChip20m:
         setHCP(getHCPLobChip(scores));
         break;
     }
@@ -346,14 +346,14 @@ class TestingProvider with ChangeNotifier {
 
   void setHCPBunker(List<int> scores) {
     switch (gameTypeOption) {
-      case bunker5mId:
-      case bunker10mId:
+      case PracticeConstants.bunker5mId:
+      case PracticeConstants.bunker10mId:
         setHCP(getHCPBunker10mLess(scores));
         break;
-      case bunker15mId:
-      case bunker20mId:
-      case bunker25mId:
-      case bunker30mId:
+      case PracticeConstants.bunker15mId:
+      case PracticeConstants.bunker20mId:
+      case PracticeConstants.bunker25mId:
+      case PracticeConstants.bunker30mId:
         setHCP(getHCPBunker10mPlus(scores));
         break;
     }
@@ -361,16 +361,16 @@ class TestingProvider with ChangeNotifier {
 
   void setHCPWedging(List<int> scores) {
     switch (gameTypeOption) {
-      case wedging30m:
+      case PracticeConstants.wedging30m:
         setHCP(getHCPBunker10mLess(scores));
         break;
-      case bunker10mId:
+      case PracticeConstants.bunker10mId:
         setHCP(getHCPBunker10mLess(scores));
         break;
-      case bunker15mId:
-      case bunker20mId:
-      case bunker25mId:
-      case bunker30mId:
+      case PracticeConstants.bunker15mId:
+      case PracticeConstants.bunker20mId:
+      case PracticeConstants.bunker25mId:
+      case PracticeConstants.bunker30mId:
         setHCP(getHCPBunker10mPlus(scores));
         break;
     }
