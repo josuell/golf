@@ -7,16 +7,19 @@ part of 'testing_model.dart';
 // **************************************************************************
 
 TestingModel _$TestingModelFromJson(Map<String, dynamic> json) => TestingModel(
-      json['title'] as String,
-      (json['value'] as List<dynamic>)
+      title: json['title'] as String,
+      value: (json['value'] as List<dynamic>)
           .map((e) => LevelModel.fromJson(e as Map<String, dynamic>))
           .toList(),
       comment: json['comment'] as String?,
-    );
+    )..levelSelected = json['levelSelected'] == null
+        ? null
+        : LevelModel.fromJson(json['levelSelected'] as Map<String, dynamic>);
 
 Map<String, dynamic> _$TestingModelToJson(TestingModel instance) =>
     <String, dynamic>{
       'title': instance.title,
       'comment': instance.comment,
       'value': instance.value,
+      'levelSelected': instance.levelSelected,
     };

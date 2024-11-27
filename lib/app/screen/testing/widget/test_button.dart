@@ -110,7 +110,7 @@ class _TestButtonState extends State<TestButton> {
               backgroundColor: ColorsPallete.green80,
               text: Text(
                 "Démarrer".toUpperCase(),
-                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(backgroundColor: Colors.transparent,color: Colors.white, fontWeight: FontWeight.bold),
               ),
               onPressed: () {
                 if (situation != null) {

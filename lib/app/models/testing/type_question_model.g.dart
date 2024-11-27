@@ -8,12 +8,12 @@ part of 'type_question_model.dart';
 
 TypeQuestionModel _$TypeQuestionModelFromJson(Map<String, dynamic> json) =>
     TypeQuestionModel(
-      (json['level'] as num).toInt(),
-      json['value'] as String,
+      json['title'] as String,
+      (json['subtitle'] as List<dynamic>).map((e) => e as String).toList(),
     );
 
 Map<String, dynamic> _$TypeQuestionModelToJson(TypeQuestionModel instance) =>
     <String, dynamic>{
-      'level': instance.level,
-      'value': instance.value,
+      'title': instance.title,
+      'subtitle': instance.subtitle,
     };

@@ -4,7 +4,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
-import 'package:inside_golf_mobile/app/screen/testing/widget/mise_en_jeu_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/tee_shot_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
 import 'package:provider/provider.dart';
 import '../../../../utils/common.dart';
@@ -15,14 +15,12 @@ import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
-  final bool? isPlayGame;
   final OptionModel exerciseTest;
   final String titleTest;
   final BetterPlayerController previousController;
 
   const ScoringTestPracticeScreen({
     required this.exerciseTest,
-    this.isPlayGame = false,
     required this.titleTest,
     required this.previousController,
     super.key,
@@ -36,14 +34,12 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   BetterPlayerController? _previousController;
   late OptionModel test;
-  bool playGame = false;
   late String testName;
 
   @override
   void initState() {
     super.initState();
     test = widget.exerciseTest;
-    playGame = widget.isPlayGame!;
     testName = widget.exerciseTest.name;
     _previousController = widget.previousController;
 
@@ -139,13 +135,14 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (playGame) ? const MiseEnJeuScreen() : MyScore(test),
+                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(test),
                       Visibility(
-                        visible: testingProvider.recommandations.isNotEmpty,
+                        visible: testingProvider.recommendations!=null,
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: BoosterPage(
-                            recommandations: testingProvider.recommandations,
+                            recommandations: testingProvider.recommendations,
+                            nameTest: testingProvider.executedTest!.nameTest!,
                           ),
                         ),
                       )

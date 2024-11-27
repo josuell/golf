@@ -3,18 +3,19 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-class PointMisEnJeuScreen extends StatefulWidget {
-  const PointMisEnJeuScreen({super.key});
+class TeesShotSwitches extends StatefulWidget {
+  const TeesShotSwitches({super.key, required this.switchValues});
+  final List<bool> switchValues;
 
   @override
-  State<PointMisEnJeuScreen> createState() => _PointMisEnJeuScreenState();
+  State<TeesShotSwitches> createState() => _TeesShotSwitchesState();
 }
 
-class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
-  List<bool> putBall = List.filled(14, false, growable: true);
+class _TeesShotSwitchesState extends State<TeesShotSwitches> {
 
   @override
   Widget build(BuildContext context) {
+
     return GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 4,
@@ -46,33 +47,17 @@ class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
                     style:
                         TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
-                  /* Expanded(
-                    child: Transform.scale(
-                      scale: 0.75,
-                      child: Switch(
-                          activeTrackColor: ColorsPallete.green60,
-                          activeColor: Colors.white,
-                          inactiveTrackColor: ColorsPallete.gray60,
-                          trackOutlineColor: WidgetStateColor.transparent,
-                          inactiveThumbColor: Colors.white,
-                          value: putBall[index],
-                          onChanged: (value) {
-                            putBall[index] = value;
-                            setState(() {});
-                          }),
-                    ),
-                  ),*/
                   const Gap(5),
                   FlutterSwitch(
                     width: 36.0,
                     height: 18.0,
                     toggleSize: 10.0,
-                    value: putBall[index],
+                    value: widget.switchValues[index],
                     activeColor: ColorsPallete.green60,
                     inactiveColor: ColorsPallete.gray60,
                     onToggle: (value) {
                       setState(() {
-                        putBall[index] = value;
+                        widget.switchValues[index] = value;
                       });
                     },
                   ),

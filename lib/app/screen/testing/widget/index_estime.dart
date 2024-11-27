@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 
 class IndexEstime extends StatefulWidget {
@@ -21,6 +22,7 @@ class _IndexEstimeState extends State<IndexEstime> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(builder: (context, testingProvider, _) {
       return Column(
         mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -40,7 +42,7 @@ class _IndexEstimeState extends State<IndexEstime> {
                       style: Theme.of(context).textTheme.titleMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.bold, fontSize: 28),
                     ),
                     Text(
-                      "Hcp",
+                      word.hcp,
                       style: Theme.of(context).textTheme.displayMedium!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                   ],
@@ -55,7 +57,7 @@ class _IndexEstimeState extends State<IndexEstime> {
             ],
           ),
           Text(
-            "Index estimé",
+            word.indexEstime,
             style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           )
         ],
