@@ -35,6 +35,7 @@ class TestingService {
         "resultHCP": optionModel.hcp,
         "situation": optionModel.situationKey,
       };
+
       print("le ho alefa $testingData");
       Response response = await _api.dio().then(
             (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),

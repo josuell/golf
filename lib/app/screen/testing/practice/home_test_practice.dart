@@ -107,9 +107,6 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 child: InkWell(
                                   onTap: () {
                                     testingProvider.gameId = index;
-                                    if (index == PracticeConstants.drivingId) {
-                                      testingProvider.isTeeShot = true;
-                                    }
                                     redirectOnTest(
                                         testingProvider
                                             .practiceHomeList[index].link,

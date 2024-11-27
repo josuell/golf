@@ -45,9 +45,13 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void setupTestOptions(LevelModel situation, int typeId, int optionId, String nameTest) {
-    if (situation.name.compareTo("9T") == 0) {
+  void setupTestOptions(
+      LevelModel situation, int typeId, int optionId, String nameTest) {
+    if (gameId == PracticeConstants.chippingId && typeId == 3) {
       optionModel!.nbTour = 4;
+    }
+    if (gameId == PracticeConstants.drivingId) {
+      isTeeShot = true;
     }
     optionModel!.uuid = situation.uuid;
     this.typeId = typeId;
@@ -63,6 +67,7 @@ class TestingProvider with ChangeNotifier {
     isTestReadyToFinish = false;
     optionModel = null;
     recommendations = null;
+    isTeeShot = null;
     notifyListeners();
   }
 
@@ -125,15 +130,18 @@ class TestingProvider with ChangeNotifier {
     return optionModel != null ? (points / optionModel!.maxScore!) : 0;
   }
 
-  int getTotalPoints(List<int> scores) => scores.fold(0, (sum, score) => sum + score);
+  int getTotalPoints(List<int> scores) =>
+      scores.fold(0, (sum, score) => sum + score);
 
   double _getHCPMeters(List<int> scores, List<double> hcpValues) {
     int totalPoints = getTotalPoints(scores);
-    return totalPoints < hcpValues.length ? hcpValues[totalPoints] : hcpValues.last;
+    return totalPoints < hcpValues.length
+        ? hcpValues[totalPoints]
+        : hcpValues.last;
   }
 
-  double _getHCPHoles(
-      List<int> scores, Map<int, double> hcpValues, int minPoints, int maxPoints,
+  double _getHCPHoles(List<int> scores, Map<int, double> hcpValues,
+      int minPoints, int maxPoints,
       {double defaultMinHcp = -7, double defaultMaxHcp = 36}) {
     late double hcpResult;
     int totalPoints = getTotalPoints(scores);
@@ -330,7 +338,7 @@ class TestingProvider with ChangeNotifier {
   }
 
   void setHCPChipping(List<int> scores) {
-    String situationKey = optionModel!.situationKey!;
+    String? situationKey = optionModel!.situationKey;
     bool isRough = situationKey == PracticeConstants.roughKey;
     switch (gameTypeOption) {
       case PracticeConstants.rollingChip10m:
