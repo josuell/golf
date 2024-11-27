@@ -164,8 +164,8 @@ class _MyScoreState extends State<MyScore> {
                         ),
                       ),
                       onPressed: () {
-                        if (areToursValid[index]) {
-                          //provider.actionOnScoreValid(selectedScores);
+                        if (areToursValid.every((value) => value)) {
+                          provider.actionOnScoreValid([selectedScores]);
                         }
                       },
                     ),

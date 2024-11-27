@@ -266,11 +266,15 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void actionOnScoreValid(Map<String, int> selectedScores) {
-    List<int> scores = selectedScores.values.toList();
+  void actionOnScoreValid(List<Map<String, int>> listSelectedScores) {
+    List<int> scores = [];
+    for (var map in listSelectedScores) {
+      scores.addAll(map.values);
+    }
+
     setHCPByGame(scores);
     setPoints(scores);
-    optionModel!.selectedScores = selectedScores;
+    optionModel!.listSelectedScores = listSelectedScores;
     setTestReadyToFinish();
     print("HCP :  ${optionModel!.hcp}");
     print("ready :  isTestReadyToFinish}");

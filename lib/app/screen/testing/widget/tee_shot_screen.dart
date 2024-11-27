@@ -58,7 +58,7 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
                       for (var i = 0; i < scores.length; i++) {
                         selectedScores["Balle ${i + 1}"] = scores[i];
                       }
-                      provider.actionOnScoreValid(selectedScores);
+                      provider.actionOnScoreValid([selectedScores]);
                       print("selectedScores $selectedScores");
                       print("scores $scores");
                     }),
