@@ -6,6 +6,8 @@ import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../../utils/common.dart';
+
 class TestButton extends StatefulWidget {
   final TestingModel option;
   final Function(LevelModel level, int index)? onStartTest;
@@ -34,6 +36,7 @@ class _TestButtonState extends State<TestButton> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Padding(
       padding: const EdgeInsets.all(8.0),
       child: Column(
@@ -66,7 +69,7 @@ class _TestButtonState extends State<TestButton> {
               ),
             ],
           ),
-          allSituations.isEmpty
+          allSituations.length<=1
               ? Container()
               : Container(
                   height: 40, // si possible
@@ -109,13 +112,18 @@ class _TestButtonState extends State<TestButton> {
           CustomButton(
               backgroundColor: ColorsPallete.green80,
               text: Text(
-                "Démarrer".toUpperCase(),
+                word.start.toUpperCase(),
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(backgroundColor: Colors.transparent,color: Colors.white, fontWeight: FontWeight.bold),
               ),
               onPressed: () {
                 if (situation != null) {
                   widget.onStartTest!(situation!, optionId);
-                } else {
+                }else if(allSituations.length==1){
+                  situation = allSituations.first;
+                  optionId = allSituations.indexOf(situation!);
+                  widget.option.levelSelected = situation;
+                  widget.onStartTest!(situation!, optionId);
+              }else {
                   widget.onStartTest!;
                 }
               }),

@@ -130,6 +130,9 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                                 models[index],
                                 onStartTest: (situation, optionId) async {
                                   await testingProvider.getTestDetail(situation.uuid).then((value) {
+                                    if(situation.name.compareTo("9T")==0){
+                                      testingProvider.optionModel!.nbTour = 4;
+                                    }
                                     testingProvider.optionModel!.uuid = situation.uuid;
                                     testingProvider.typeId = index;
                                     testingProvider.optionId = optionId;
