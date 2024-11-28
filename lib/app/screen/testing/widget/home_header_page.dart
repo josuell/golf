@@ -9,7 +9,7 @@ class HomeHeaderPage extends StatefulWidget {
   final Widget thumbnail;
   final List<PercentTestingModel> percentValue;
   final String title;
-  final double value;
+  final double? value;
   final String index;
   const HomeHeaderPage({
     super.key,
@@ -80,9 +80,9 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                         itemBuilder: (context, gridIndex) {
                           PercentTestingModel model = pages[pageIndex][gridIndex];
                           return CustomCircularProgress(
-                            labelValue: model.value.toString(),
+                            labelValue: model.value == null ? "-" : model.value!.toInt().toString(),
                             radius: itemSize,
-                            percent: model.value / 100,
+                            percent: model.value != null ? model.value! / 100 : 0,
                             labelIndicator: model.label,
                             labelValueStyle: textTheme.titleLarge!.copyWith(
                               fontSize: 30,

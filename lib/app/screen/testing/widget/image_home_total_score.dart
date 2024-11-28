@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 class ImageHomeTotalScore extends StatelessWidget {
   final String title;
-  final double value;
+  final double? value;
   final String indexValue;
   final TextStyle? titleStyle;
   final TextStyle? valueStyle;
@@ -47,7 +47,7 @@ class ImageHomeTotalScore extends StatelessWidget {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  value.toString(),
+                  value == null ? "-" : value!.toStringAsFixed(1),
                   style: valueStyle ??
                       textTheme.titleLarge!.copyWith(
                         color: Colors.white,
