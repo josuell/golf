@@ -1,8 +1,9 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/physic_test_const.dart';
-import 'package:inside_golf_mobile/app/screen/testing/widget/video_title.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
@@ -11,6 +12,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
 class TestingPhysicScreen extends StatefulWidget {
@@ -25,6 +27,42 @@ class TestingPhysicScreen extends StatefulWidget {
 
 class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool isMultipleDropdwon = false;
+  BetterPlayerController? _betterPlayerController;
+  @override
+  void initState() {
+    super.initState();
+    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+      BetterPlayerDataSourceType.network,
+      '',
+      videoFormat: BetterPlayerVideoFormat.hls,
+    );
+    _betterPlayerController = BetterPlayerController(
+      const BetterPlayerConfiguration(
+        autoPlay: true,
+        showPlaceholderUntilPlay: true,
+        autoDispose: false,
+        autoDetectFullscreenDeviceOrientation: true,
+        autoDetectFullscreenAspectRatio: true,
+        deviceOrientationsAfterFullScreen: [
+          DeviceOrientation.portraitUp,
+          DeviceOrientation.portraitDown,
+        ],
+        deviceOrientationsOnFullScreen: [
+          DeviceOrientation.landscapeLeft,
+          DeviceOrientation.landscapeRight,
+        ],
+      ),
+      betterPlayerDataSource: betterPlayerDataSource,
+    );
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController!.pause();
+    _betterPlayerController!.dispose();
+    super.dispose();
+  }
+
 
   @override
   Widget build(BuildContext context) {
@@ -36,9 +74,11 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       body: SafeArea(
           child: Column(
         children: [
-          const VideoTitle(
-            "url",
-            title: "Test équilibre N°1",
+          SafeArea(
+            bottom: false,
+            child: CustomBetterPlayer(
+              controller: _betterPlayerController!,
+            ),
           ),
           Container(
             color: ColorsPallete.blue80,
