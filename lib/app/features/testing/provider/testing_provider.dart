@@ -230,7 +230,7 @@ class TestingProvider with ChangeNotifier {
           defaultMinHcp: -8, defaultMaxHcp: 39);
 
   double getHCPSwing(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
+      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 15);
 
   double getHCPHolesSwing(List<int> scores) =>
       _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);
