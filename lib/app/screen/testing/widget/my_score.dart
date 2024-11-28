@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.da
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dialog/message_dialog.dart';
@@ -41,7 +42,6 @@ class _MyScoreState extends State<MyScore> {
           {for (var entry in map.entries) entry.key: null}
     ];
 
-    print("LISTAA $listSelectedScores");
      areToursValid = List<bool>.filled(nbTour, false);
   }
 
@@ -61,7 +61,6 @@ class _MyScoreState extends State<MyScore> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SituationScreen(option.metadata.situation, (key) {
-                        print("Key $key");
                         testingProvider.optionModel!.situationKey = key;
                       }),
                       const Gap(32),
@@ -80,6 +79,7 @@ class _MyScoreState extends State<MyScore> {
   }
 
   Widget buildScore(int countTour, List<Map<String, List<int>>> distances) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(
       builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -115,7 +115,7 @@ class _MyScoreState extends State<MyScore> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Tour ${index + 1}",
+                              "${word.round} ${index + 1}",
                               style: Theme.of(context)
                                   .textTheme
                                   .displayLarge!
@@ -132,22 +132,16 @@ class _MyScoreState extends State<MyScore> {
                     DropdownScore(
                       distances,
                       onItemSelected: (key, value) {
-                        print("value selected $value");
-                        print("bool values $areToursValid");
                         setState(() {
                           if (value != null) {
                             selectedScores[key] = value;
                             listSelectedScores[index][key] = value;
 
-                            print("index key $index $key");
-                            print("listeoo $listSelectedScores");
                           }
                           areToursValid[index] =
                               checkScores(listSelectedScores[index]);
                         });
 
-
-                        print("checkScores ${areToursValid[index]}");
                       },
                     ),
                     const Gap(32),
@@ -157,7 +151,7 @@ class _MyScoreState extends State<MyScore> {
                           ? ColorsPallete.green80
                           : ColorsPallete.gray10,
                       text: Text(
-                        "Valider mes scores".toUpperCase(),
+                        word.validateScore.toUpperCase(),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -183,14 +177,4 @@ class _MyScoreState extends State<MyScore> {
     return !myMap.values.any((value) => value == null);
   }
 
-// bool checkScores(Map<String, List<int>> scoreModelList,int index) {
-//   //Map<String, List<int>>   = option.metadata.metadata[0];
-//   List<String> keys = scoreModelList.keys.toList();
-//   List<String> selectedKeys = listSelectedScores[index].keys.toList();
-//   return checkKeys(keys, selectedKeys);
-// }
-//
-// bool checkKeys(List<String> scoreKeys, List<Map,String> selectedScoreKeys) {
-//   return scoreKeys.length == selectedScoreKeys.length;
-// }
 }

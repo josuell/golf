@@ -20,9 +20,9 @@ class TestingHomeScreen extends StatefulWidget {
 class _TestingHomeScreenState extends State<TestingHomeScreen> with SingleTickerProviderStateMixin {
   late TabController _tabController;
 
-  Future<void> getData() async {
-    TestingProvider testingProvider = Provider.of<TestingProvider>(context, listen: false);
-  }
+  // Future<void> getData() async {
+  //   TestingProvider testingProvider = Provider.of<TestingProvider>(context, listen: false);
+  // }
 
   @override
   void initState() {

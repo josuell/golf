@@ -3,6 +3,8 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../../utils/common.dart';
+
 class TeesShotSwitches extends StatefulWidget {
   const TeesShotSwitches({super.key, required this.switchValues});
   final List<bool> switchValues;
@@ -15,7 +17,7 @@ class _TeesShotSwitchesState extends State<TeesShotSwitches> {
 
   @override
   Widget build(BuildContext context) {
-
+    AppLocalizations word = AppLocalizations.of(context)!;
     return GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 4,
@@ -31,7 +33,7 @@ class _TeesShotSwitchesState extends State<TeesShotSwitches> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Balle ${index + 1}",
+                "${word.ball} ${index + 1}",
                 style: Theme.of(context)
                     .textTheme
                     .displayLarge!
@@ -42,10 +44,10 @@ class _TeesShotSwitchesState extends State<TeesShotSwitches> {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    "Out",
+                  Text(
+                    word.out,
                     style:
-                        TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                        const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                   const Gap(5),
                   FlutterSwitch(
@@ -62,10 +64,10 @@ class _TeesShotSwitchesState extends State<TeesShotSwitches> {
                     },
                   ),
                   const Gap(5),
-                  const Text(
-                    "In",
+                   Text(
+                    word.ballIn,
                     style:
-                        TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
+                        const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                 ],
               )

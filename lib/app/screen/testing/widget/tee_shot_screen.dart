@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/tee_shot_switches.d
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 import '../../../widgets/button/custom_button.dart';
 import 'expansion_tile_question.dart';
 
@@ -24,6 +25,7 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(
       builder: (BuildContext context, TestingProvider provider, Widget? child) {
         return Container(
@@ -47,20 +49,18 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
                     backgroundColor: ColorsPallete.green80,
                     borderColor: Colors.transparent,
                     text: Text(
-                      "Démarrer".toUpperCase(),
+                      word.start.toUpperCase(),
                       style: Theme.of(context).textTheme.displayLarge!.copyWith(
                           color: Colors.white, fontWeight: FontWeight.bold),
                     ),
                     onPressed: () {
                       var scores =
-                          getSwitchValuesAsIntegers(); // Assume this returns a list of integers
+                          getSwitchValuesAsIntegers();
                       Map<String, int> selectedScores = {};
                       for (var i = 0; i < scores.length; i++) {
-                        selectedScores["Balle ${i + 1}"] = scores[i];
+                        selectedScores["${word.ball} ${i + 1}"] = scores[i];
                       }
                       provider.actionOnScoreValid([selectedScores]);
-                      print("selectedScores $selectedScores");
-                      print("scores $scores");
                     }),
               ),
               const Gap(8.5)

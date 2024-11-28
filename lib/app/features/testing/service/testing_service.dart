@@ -31,21 +31,17 @@ class TestingService {
     try {
       Map<String, dynamic> testingData = {
         "uuid": optionModel.uuid,
-        "resultArray": optionModel.selectedScores,
+        "resultArray": optionModel.listSelectedScores,
         "resultHCP": optionModel.hcp,
         "situation": optionModel.situationKey,
       };
 
-      print("le ho alefa $testingData");
       Response response = await _api.dio().then(
             (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),
           );
-      print("status code ${response.statusCode}");
       if (response.statusCode == StatusCodeConstants.createdCode) {
-        // print('recommendation: ${response.data['recommendation']}');
-        // for (var recommendation in response.data['recommendation']) {
            return (BoostModel.fromJson(response.data));
-        // }
+
       }
       return null;
     } catch (e) {
