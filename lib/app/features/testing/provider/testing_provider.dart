@@ -172,7 +172,7 @@ class TestingProvider with ChangeNotifier {
       _getHCPMeters(scores, HCPConstants.hcpPutting10m);
 
   double getHCPPutting9Holes(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpPutting9H, 21, 21);
+      _getHCPHoles(scores, HCPConstants.hcpPutting9H, 9, 21);
 
   double getHCPPutting18Holes(List<int> scores) =>
       _getHCPHoles(scores, HCPConstants.hcpPutting18H, 23, 41);
