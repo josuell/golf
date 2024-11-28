@@ -26,7 +26,7 @@ class TestingProvider with ChangeNotifier {
 
   String getHCPString() {
     String hcpString = getHCP().toString();
-    if (gameId == PracticeConstants.swingId) {
+    if (gameId == PracticeConstants.swingId || gameId == PracticeConstants.drivingId) {
       hcpString = getHCPSwingHolesLabel();
     }
     return hcpString;
@@ -170,6 +170,9 @@ class TestingProvider with ChangeNotifier {
       {double defaultMinHcp = -7, double defaultMaxHcp = 36}) {
     late double hcpResult;
     int totalPoints = getTotalPoints(scores);
+    print("totalPoindeddedt $totalPoints ");
+    print("hcpValues ${hcpValues[4]} ");
+
     if (totalPoints >= maxPoints) {
       hcpResult = hcpValues[maxPoints] ?? defaultMinHcp;
     } else if (totalPoints < minPoints) {
@@ -295,15 +298,13 @@ class TestingProvider with ChangeNotifier {
     for (var map in listSelectedScores) {
       scores.addAll(map.values);
     }
-
     setHCPByGame(scores);
-
     setPoints(scores);
     optionModel!.listSelectedScores = listSelectedScores;
     setTestReadyToFinish();
     print("HCP :  ${optionModel!.hcp}");
     print("ready :  isTestReadyToFinish}");
-    saveTesting();
+    //saveTesting();
   }
 
   void setHCPByGame(List<int> scores) {
@@ -326,7 +327,7 @@ class TestingProvider with ChangeNotifier {
         setHCPSwing(scores);
         break;
       case PracticeConstants.drivingId:
-        setHCPSwing(scores);
+        setHCP(getHCPTeeShot(scores));
         break;
     }
   }
