@@ -14,14 +14,14 @@ class ExpansionTileQuestion extends StatefulWidget {
 
 class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
   late String theTitle;
-  late List<TypeQuestionModel> theQuestions;
+  late List<TypeQuestionModel> filteredItems;
   bool _isExpanded = true;
 
   @override
   void initState() {
     super.initState();
     theTitle = widget.title;
-    theQuestions = widget.questions;
+    filteredItems = widget.questions;
   }
 
   @override
@@ -32,6 +32,7 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
         iconColor: Colors.white,
         collapsedIconColor: Colors.white,
         shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(16)),
+        childrenPadding: EdgeInsets.zero,
         collapsedShape: const RoundedRectangleBorder(
             borderRadius: BorderRadius.all(Radius.circular(16))),
         initiallyExpanded: _isExpanded,
@@ -45,37 +46,60 @@ class _ExpansionTileQuestionState extends State<ExpansionTileQuestion> {
           maxLines: 2,
           overflow: TextOverflow.ellipsis,
           style:
-              const TextStyle(color: Colors.white, fontWeight: FontWeight.bold),
+          Theme.of(context).textTheme.displayLarge!.copyWith(
+              color: Colors.white, fontWeight: FontWeight.bold),
         ),
         children: [
           Padding(
-            padding: const EdgeInsets.all(16.0),
+            padding:
+                const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 16.0,top: 0),
             child: ListView.separated(
+                padding: EdgeInsets.zero,
                 separatorBuilder: (BuildContext context, int index) {
-                  if (theQuestions[index].type == 4) {
-                    return const SizedBox.shrink();
-                  }
                   return const Divider(
                     color: ColorsPallete.blue60,
+                    height: 0,
                   );
                 },
-                itemCount: theQuestions.length,
+                itemCount: filteredItems.length,
                 physics: const NeverScrollableScrollPhysics(),
                 shrinkWrap: true,
                 itemBuilder: (BuildContext context, int index) {
-                  int key = theQuestions[index].type;
-                  double fontSize =
-                      18 - ((key % 2 == 0) ? key + 2 : key + 1).toDouble();
-                  fontSize = fontSize < 10 ? 10 : fontSize;
-                  return Padding(
-                    padding: const EdgeInsets.only(top: 16.0),
-                    child: Text(
-                      theQuestions[index].title,
+                  return ListTile(
+                    minTileHeight: 0,
+                    contentPadding: const EdgeInsets.only(top: 8),
+                    minVerticalPadding: 6,
+                    visualDensity:
+                        const VisualDensity(horizontal: -4, vertical: -4),
+                    title: Text(
+                      filteredItems[index].title,
                       maxLines: 2,
                       overflow: TextOverflow.ellipsis,
-                      style: (theQuestions[index].type == 4)?Theme.of(context).textTheme.displaySmall!.copyWith(color: ColorsPallete.gray10,fontWeight: FontWeight.bold)
-                          :Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+                      style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.bold),
                     ),
+                    subtitle: (filteredItems[index].subtitle.isNotEmpty)
+                        ? ListView.builder(
+                            padding: EdgeInsets.zero,
+                            itemCount: filteredItems[index].subtitle.length,
+                            physics: const NeverScrollableScrollPhysics(),
+                            shrinkWrap: true,
+                            itemBuilder: (BuildContext context, int indexSub) {
+                              return Padding(
+                                padding: const EdgeInsets.only(top: 7.62),
+                                child: Text(
+                                  '•\t\t ${filteredItems[index].subtitle[indexSub]}',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .bodySmall!
+                                      .copyWith(
+                                          color: ColorsPallete.gray10,
+                                          fontWeight: FontWeight.bold),
+                                ),
+                              );
+                            },
+                          )
+                        : null,
                   );
                 }),
           )

@@ -88,6 +88,7 @@ dependencies:
   flutter_local_notifications: ^17.2.4
   gap: ^3.0.1
   flutter_switch: ^0.3.2
+  json_annotation: ^4.9.0
 
   
 dev_dependencies:
@@ -101,6 +102,8 @@ dev_dependencies:
   # rules and activating additional ones.
   flutter_lints: ^2.0.0
   flutter_launcher_icons: ^0.13.1
+  build_runner: ^2.4.11
+  json_serializable: ^6.8.0
 
 flutter_launcher_icons: 
   android: "launcher_icon"

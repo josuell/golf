@@ -1,11 +1,9 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
-import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_back_button.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:provider/provider.dart';
 
@@ -46,7 +44,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       // ),
     );
     _betterPlayerController = BetterPlayerController(
-      BetterPlayerConfiguration(
+      const BetterPlayerConfiguration(
         autoPlay: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -58,11 +56,6 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
           DeviceOrientation.landscapeLeft,
           DeviceOrientation.landscapeRight,
         ],
-        placeholder: CustomCachedImage(
-          imageUrl: widget.defaultImageUrl!,
-          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-          fit: BoxFit.contain,
-        ),
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
@@ -125,6 +118,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
                     aspectRatio: 16 / 9,
                     child: CustomBetterPlayer(
                       controller: _betterPlayerController,
+                      thumbnailUrl: widget.defaultImageUrl!,
                     ),
                   ),
                 ),

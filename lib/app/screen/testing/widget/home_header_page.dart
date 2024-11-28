@@ -48,9 +48,12 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
     double availableWidth = MediaQuery.of(context).size.width * 0.4; // Adjust based on layout needs
     double itemSize = availableWidth / 3.5;
 
-    return SizedBox(
-      height: 270,
+    return Container(
+      color: ColorsPallete.blue80,
+      height: MediaQuery.of(context).size.height / 3.95,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
             flex: 3,
@@ -59,6 +62,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                 Expanded(
                   child: PageView.builder(
                     itemCount: pages.length,
+                    padEnds: false,
                     onPageChanged: (value) {
                       setState(() {
                         pageIndex = value;
@@ -67,6 +71,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                     itemBuilder: (context, pageIndex) {
                       return GridView.builder(
                         itemCount: pages[pageIndex].length,
+                        padding: EdgeInsets.zero,
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                         ),

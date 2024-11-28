@@ -4,6 +4,22 @@
     "@welcome": {
         "description": "Bienvenue dans InsideGolf !"
     },
+    "endingTest": "Terminer le test",
+    "@endingTest": {
+        "description": "Terminer le test"
+    },
+    "recommendation": "Nous vous recommandons:",
+    "@recommendation": {
+        "description": "Nous vous recommandons:"
+    },
+    "where": "Où",
+    "@where": {
+        "description": "Où"
+    },
+    "booster": "Je veux booster mon ",
+    "@booster": {
+        "description": "Je veux booster mon "
+    },
     "welcome2": "Bienvenue dans ",
     "@welcome2": {
         "description": "Bienvenue dans "
@@ -409,6 +425,18 @@
     },
     "country": "Pays",
     "@country": {
+        "description": "Pays"
+    },
+    "yourAge": "Votre âge",
+    "@yourAge": {
+        "description": "Age"
+    },
+    "yourCity": "Votre ville",
+    "@yourCity": {
+        "description": "Ville"
+    },
+    "yourCountry": "Votre pays",
+    "@yourCountry": {
         "description": "Pays"
     },
     "email": "Email",
@@ -1193,5 +1221,49 @@
     "totalTime":"Temps total",
     "@totalTime":{
         "description":"Temps total"
+    },
+    "chooseYourTest":"Choisissez votre test",
+    "@chooseYourTest":{
+        "description":"Choisissez votre test"
+    },
+    "indexEstime":"Index estimé",
+    "@indexEstime":{
+        "description":"Index estimé"
+    },
+    "hcp":"Hcp",
+    "@hcp":{
+        "description":"Hcp"
+    },
+    "ball":"Balle",
+    "@ball":{
+        "description":"Balle"
+    },
+    "typeSituation":"Types de situations",
+    "@typeSituation":{
+        "description":"Types de situations"
+    },
+    "validateScore":"Valider mes scores",
+    "@validateScore":{
+        "description":"Valider mes scores"
+    },
+    "totalCoup":"Total de coups",
+    "@totalCoup":{
+        "description":"Total de coups"
+    },
+    "totalPoint":"Total de points",
+    "@totalPoint":{
+        "description":"Total de points"
+    },
+    "out":"Out",
+    "@out":{
+        "description":"Out"
+    },
+    "ballIn":"In",
+    "@ballIn":{
+        "description":"In"
+    },
+    "round":"Tour",
+    "@round":{
+        "description":"Tour"
     }
 }

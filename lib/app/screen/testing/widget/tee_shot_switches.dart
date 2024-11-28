@@ -3,18 +3,21 @@ import 'package:flutter_switch/flutter_switch.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
-class PointMisEnJeuScreen extends StatefulWidget {
-  const PointMisEnJeuScreen({super.key});
+import '../../../../utils/common.dart';
+
+class TeesShotSwitches extends StatefulWidget {
+  const TeesShotSwitches({super.key, required this.switchValues});
+  final List<bool> switchValues;
 
   @override
-  State<PointMisEnJeuScreen> createState() => _PointMisEnJeuScreenState();
+  State<TeesShotSwitches> createState() => _TeesShotSwitchesState();
 }
 
-class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
-  List<bool> putBall = List.filled(14, false, growable: true);
+class _TeesShotSwitchesState extends State<TeesShotSwitches> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return GridView.builder(
         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
           crossAxisCount: 4,
@@ -30,7 +33,7 @@ class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
               Text(
-                "Balle ${index + 1}",
+                "${word.ball} ${index + 1}",
                 style: Theme.of(context)
                     .textTheme
                     .displayLarge!
@@ -41,50 +44,30 @@ class _PointMisEnJeuScreenState extends State<PointMisEnJeuScreen> {
                 mainAxisSize: MainAxisSize.min,
                 mainAxisAlignment: MainAxisAlignment.spaceBetween,
                 children: [
-                  const Text(
-                    "Out",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold),
+                  Text(
+                    word.out,
+                    style:
+                        const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
-                 /* Expanded(
-                    child: Transform.scale(
-                      scale: 0.75,
-                      child: Switch(
-                          activeTrackColor: ColorsPallete.green60,
-                          activeColor: Colors.white,
-                          inactiveTrackColor: ColorsPallete.gray60,
-                          trackOutlineColor: WidgetStateColor.transparent,
-                          inactiveThumbColor: Colors.white,
-                          value: putBall[index],
-                          onChanged: (value) {
-                            putBall[index] = value;
-                            setState(() {});
-                          }),
-                    ),
-                  ),*/
                   const Gap(5),
                   FlutterSwitch(
                     width: 36.0,
                     height: 18.0,
                     toggleSize: 10.0,
-                    value: putBall[index],
+                    value: widget.switchValues[index],
                     activeColor: ColorsPallete.green60,
                     inactiveColor: ColorsPallete.gray60,
                     onToggle: (value) {
                       setState(() {
-                        putBall[index] = value;
+                        widget.switchValues[index] = value;
                       });
                     },
                   ),
                   const Gap(5),
-                  const Text(
-                    "In",
-                    style: TextStyle(
-                        color: Colors.white,
-                        fontSize: 10,
-                        fontWeight: FontWeight.bold),
+                   Text(
+                    word.ballIn,
+                    style:
+                        const TextStyle(color: Colors.white, fontSize: 10, fontWeight: FontWeight.bold),
                   ),
                 ],
               )

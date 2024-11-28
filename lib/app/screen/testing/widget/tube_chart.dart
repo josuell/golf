@@ -7,15 +7,27 @@ class TubeChart extends StatefulWidget {
   final double containerHeight;
   final List<TubeChartModel> dataValues;
   final List<int> refenceValues;
-  final int maxYAxisValue;
-  final int minYAxisValue;
+  final String topYAxis;
+  final String bottomYAxis;
+  final int barremPosition;
+  final Color? primaryColor;
+  final Color? secondaryColor;
+  final double? tubeSpace;
+  final double? tubeWidth;
+  final double? tubeIndicationHeight;
   const TubeChart({
     super.key,
     required this.containerHeight,
     required this.dataValues,
-    required this.maxYAxisValue,
-    required this.minYAxisValue,
+    required this.topYAxis,
+    required this.bottomYAxis,
     required this.refenceValues,
+    required this.barremPosition,
+    this.primaryColor = ColorsPallete.orange60,
+    this.secondaryColor = ColorsPallete.blue,
+    this.tubeSpace = 35,
+    this.tubeWidth = 20,
+    this.tubeIndicationHeight = 25,
   });
 
   @override
@@ -29,16 +41,16 @@ class _TubeChartState extends State<TubeChart> {
   final ScrollController _thirdController = ScrollController();
   List<TubeChartModel> _dataValues = [];
   List<int> _referenceValues = [];
-  int _maxYAxisValue = 0;
-  int _minYAxisValue = 0;
+  String _topYAxis = "";
+  String _bottomYAxis = "";
   double _dataValuesHeight = 300;
 
   @override
   void initState() {
     super.initState();
     containerHeight = widget.containerHeight;
-    _maxYAxisValue = widget.maxYAxisValue;
-    _minYAxisValue = widget.minYAxisValue;
+    _topYAxis = widget.topYAxis;
+    _bottomYAxis = widget.bottomYAxis;
     _dataValues = widget.dataValues;
     _referenceValues = widget.refenceValues;
     _firstController.addListener(() {
@@ -100,18 +112,24 @@ class _TubeChartState extends State<TubeChart> {
                       controller: _thirdController,
                       children: List.generate(_dataValues.length, (index) {
                         return Container(
-                          alignment: Alignment.center,
-                          width: 35,
+                          alignment: Alignment.bottomCenter,
+                          width: widget.tubeSpace,
                           child: RichText(
                             overflow: TextOverflow.clip,
                             textAlign: TextAlign.center,
                             text: TextSpan(
-                              text: "${_dataValues[index].xUpLabel} ",
-                              style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                              text: "${_dataValues[index].value} ",
+                              style: textTheme.displaySmall!.copyWith(
+                                fontSize: 8,
+                                color: widget.primaryColor,
+                              ),
                               children: [
                                 TextSpan(
                                   text: _dataValues[index].index.toString(),
-                                  style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                                  style: textTheme.displaySmall!.copyWith(
+                                    fontSize: 8,
+                                    color: widget.primaryColor,
+                                  ),
                                 )
                               ],
                             ),
@@ -122,64 +140,68 @@ class _TubeChartState extends State<TubeChart> {
                   ),
                 ),
                 Positioned(
-                  top: 30,
+                  top: 35,
                   left: 20,
                   right: 0,
                   bottom: 45,
-                  child: SizedBox(
-                    width: constraints.maxWidth,
-                    child: LayoutBuilder(
-                      builder: (context, tubeConstraints) {
+                  child: LayoutBuilder(
+                    builder: (context, tubeConstraints) {
+                      if (_dataValuesHeight != tubeConstraints.maxHeight) {
                         SchedulerBinding.instance.addPostFrameCallback((_) {
                           setState(() {
                             _dataValuesHeight = tubeConstraints.maxHeight;
                           });
                         });
-                        return ListView.builder(
-                          scrollDirection: Axis.horizontal,
-                          itemCount: _dataValues.length,
-                          controller: _firstController,
-                          shrinkWrap: true,
-                          physics: const AlwaysScrollableScrollPhysics(
-                            parent: ClampingScrollPhysics(),
-                          ),
-                          itemBuilder: (context, index) {
-                            double value = _dataValues[index].value.toDouble();
-                            double barHeight = (value / 30) * (tubeConstraints.maxHeight);
-                            return SizedBox(
-                              width: 35,
-                              child: Stack(
-                                alignment: Alignment.bottomCenter,
-                                children: [
-                                  Container(
-                                    width: 15,
-                                    clipBehavior: Clip.antiAlias,
-                                    height: double.maxFinite,
-                                    decoration: BoxDecoration(
-                                      color: Colors.blue.withOpacity(0.2),
-                                      borderRadius: BorderRadius.circular(10),
-                                    ),
-                                  ),
-                                  // Purple bar positioned according to the value
-                                  Positioned(
-                                    bottom: valuePosition(barHeight, tubeConstraints.maxHeight),
-                                    child: Container(
-                                      clipBehavior: Clip.antiAlias,
-                                      height: 25,
-                                      width: 15,
-                                      decoration: BoxDecoration(
-                                        color: Colors.purple,
-                                        borderRadius: BorderRadius.circular(10),
-                                      ),
-                                    ),
-                                  ),
-                                ],
+                      }
+                      return Stack(
+                        children: [
+                          Positioned.fill(
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: _dataValues.length,
+                              controller: _firstController,
+                              shrinkWrap: true,
+                              physics: const AlwaysScrollableScrollPhysics(
+                                parent: ClampingScrollPhysics(),
                               ),
-                            );
-                          },
-                        );
-                      },
-                    ),
+                              itemBuilder: (context, index) {
+                                double value = _dataValues[index].value.toDouble();
+                                return SizedBox(
+                                  width: widget.tubeSpace,
+                                  child: Stack(
+                                    alignment: Alignment.bottomCenter,
+                                    children: [
+                                      Container(
+                                        width: widget.tubeWidth,
+                                        clipBehavior: Clip.antiAlias,
+                                        height: double.maxFinite,
+                                        decoration: BoxDecoration(
+                                          color: widget.secondaryColor!,
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                      ),
+                                      // Purple bar positioned according to the value
+                                      Positioned(
+                                        bottom: valuePosition(value, tubeConstraints.maxHeight),
+                                        child: Container(
+                                          clipBehavior: Clip.antiAlias,
+                                          height: widget.tubeIndicationHeight,
+                                          width: widget.tubeWidth,
+                                          decoration: BoxDecoration(
+                                            color: widget.primaryColor,
+                                            borderRadius: BorderRadius.circular(8),
+                                          ),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                );
+                              },
+                            ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 // Static X-axis (bottom) reference
@@ -197,7 +219,7 @@ class _TubeChartState extends State<TubeChart> {
                       children: List.generate(_dataValues.length, (index) {
                         return Container(
                           alignment: Alignment.center,
-                          width: 35,
+                          width: widget.tubeSpace,
                           child: Text(
                             _dataValues[index].xDownLabel,
                             maxLines: 3,
@@ -217,7 +239,7 @@ class _TubeChartState extends State<TubeChart> {
                   child: Column(
                     children: [
                       Text(
-                        _maxYAxisValue.toString(),
+                        _topYAxis,
                         style: textTheme.displaySmall!.copyWith(fontSize: 8),
                       ),
                       Expanded(
@@ -228,19 +250,20 @@ class _TubeChartState extends State<TubeChart> {
                         ),
                       ),
                       Text(
-                        _minYAxisValue.toString(),
+                        _bottomYAxis,
                         style: textTheme.displaySmall!.copyWith(fontSize: 8),
                       ),
                     ],
                   ),
                 ),
                 Positioned(
+                  right: 0,
                   left: 0,
-                  bottom: 80,
+                  bottom: 50 + ((_dataValuesHeight * widget.barremPosition.toDouble()) / widget.refenceValues.last),
                   child: Container(
                     width: double.maxFinite,
-                    margin: const EdgeInsets.only(left: 5),
                     height: 1.5,
+                    margin: const EdgeInsets.only(left: 5),
                     color: ColorsPallete.gray70,
                   ),
                 ),
@@ -252,12 +275,13 @@ class _TubeChartState extends State<TubeChart> {
     });
   }
 
-  double valuePosition(double barHeight, double tubeHeight) {
-    if ((barHeight - 25) <= 0) {
+  double valuePosition(double value, double tubeHeight) {
+    double position = ((tubeHeight * value) / widget.refenceValues.last);
+    if (position <= widget.tubeIndicationHeight! / 3) {
       return 0;
-    } else if (barHeight - 25 >= tubeHeight) {
-      return (tubeHeight - (containerHeight / 5));
+    } else if (position >= tubeHeight) {
+      return tubeHeight - widget.tubeIndicationHeight!;
     }
-    return (barHeight - 25);
+    return position - (widget.tubeIndicationHeight! / 3);
   }
 }

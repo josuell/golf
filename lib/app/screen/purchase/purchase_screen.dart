@@ -105,24 +105,24 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                CustomAppBar(
-                  // title: word.confirmOffer,
-                  // autoPop: widget.isOffer,
-                  // onPressed: () {
-                  //   if (!widget.isOffer!) {
-                  //     pushReplacementWithNavBar(
-                  //       context,
-                  //       MaterialPageRoute(
-                  //         builder: (_) => ProgramDetailsScreen(
-                  //           subProgramTitle: widget.title!,
-                  //           subProgramID: widget.subProgramDetails!.id!,
-                  //           subProgramUuid: widget.subProgramDetails!.uuid!,
-                  //         ),
-                  //       ),
-                  //     );
-                  //   }
-                  // },
-                ),
+                const CustomAppBar(
+                    // title: word.confirmOffer,
+                    // autoPop: widget.isOffer,
+                    // onPressed: () {
+                    //   if (!widget.isOffer!) {
+                    //     pushReplacementWithNavBar(
+                    //       context,
+                    //       MaterialPageRoute(
+                    //         builder: (_) => ProgramDetailsScreen(
+                    //           subProgramTitle: widget.title!,
+                    //           subProgramID: widget.subProgramDetails!.id!,
+                    //           subProgramUuid: widget.subProgramDetails!.uuid!,
+                    //         ),
+                    //       ),
+                    //     );
+                    //   }
+                    // },
+                    ),
                 Expanded(
                   child: ListView(
                     children: [
@@ -382,6 +382,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
             CompleteProgram(
               subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
               subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
+              isFromPayment: true,
             ),
           );
         },
@@ -437,6 +438,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                     CompleteProgram(
                       subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
                       subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
+                      isFromPayment: true,
                     ),
                   );
                 },

@@ -76,95 +76,108 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
     return Scaffold(
       body: AnnotatedRegion<SystemUiOverlayStyle>(
         value: SystemUiOverlayStyle.dark,
-        child: Container(
-          margin: const EdgeInsets.only(bottom: 100),
-          child: Column(
-            children: [
-              Expanded(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Image.asset(
+        child: Column(
+          children: [
+            Expanded(
+              child: CustomScrollView(
+                slivers: [
+                  SliverAppBar(
+                    expandedHeight: MediaQuery.of(context).size.height * 0.35,
+                    pinned: true,
+                    automaticallyImplyLeading: false,
+                    elevation: 0,
+                    flexibleSpace: FlexibleSpaceBar(
+                      background: Image.asset(
                         AppImageAssets.photo2,
                         fit: BoxFit.cover,
-                        width: double.maxFinite,
-                        height: 300,
                       ),
-                      Container(
-                        height: 49,
-                        width: double.maxFinite,
-                        margin: const EdgeInsets.all(15),
-                        padding: const EdgeInsets.all(8),
-                        decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.gray),
-                        child: TabBar(
-                          controller: _tabController,
-                          dividerColor: Colors.transparent,
-                          indicatorSize: TabBarIndicatorSize.tab,
-                          indicator: BoxDecoration(
-                            borderRadius: BorderRadius.circular(12),
-                            color: Colors.white,
-                            boxShadow: [BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))],
-                          ),
-                          unselectedLabelColor: ColorsPallete.gray70,
-                          labelColor: ColorsPallete.green60,
-                          labelStyle: textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
-                          tabAlignment: TabAlignment.fill,
-                          tabs: List.generate(
-                            SubscriptionModel.defaultSubscriptions.length,
-                            (index) {
-                              return Text(SubscriptionModel.defaultSubscriptions[index].name.toUpperCase());
-                            },
-                          ),
-                        ),
-                      ),
-                      subscriptionScreens![_index],
-                      Padding(
-                        padding: const EdgeInsets.all(8),
-                        child: questionsContainer(context: context),
-                      )
-                    ],
+                    ),
                   ),
+                  SliverList(
+                    delegate: SliverChildListDelegate(
+                      [
+                        Column(
+                          children: [
+                            Container(
+                              height: 49,
+                              width: double.maxFinite,
+                              margin: const EdgeInsets.all(15),
+                              padding: const EdgeInsets.all(8),
+                              decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.gray),
+                              child: TabBar(
+                                controller: _tabController,
+                                dividerColor: Colors.transparent,
+                                indicatorSize: TabBarIndicatorSize.tab,
+                                indicator: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(12),
+                                  color: Colors.white,
+                                  boxShadow: [
+                                    BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))
+                                  ],
+                                ),
+                                unselectedLabelColor: ColorsPallete.gray70,
+                                labelColor: ColorsPallete.green60,
+                                labelStyle: textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
+                                tabAlignment: TabAlignment.fill,
+                                tabs: List.generate(
+                                  SubscriptionModel.defaultSubscriptions.length,
+                                  (index) {
+                                    return Text(SubscriptionModel.defaultSubscriptions[index].name.toUpperCase());
+                                  },
+                                ),
+                              ),
+                            ),
+                            subscriptionScreens![_index],
+                            Padding(
+                              padding: const EdgeInsets.all(8),
+                              child: questionsContainer(context: context),
+                            )
+                          ],
+                        ),
+                      ],
+                    ),
+                  ),
+                ],
+              ),
+            ),
+            SafeArea(
+              top: false,
+              child: Padding(
+                padding: const EdgeInsets.all(18),
+                child: Column(
+                  children: [
+                    CustomTextButton(
+                        text: word.chooseOffer,
+                        onPressed: () {
+                          // pushWithNavBar(
+                          //   context,
+                          //   MaterialPageRoute(
+                          //     builder: (builder) => PurchaseScreen(
+                          //       offerModel: OfferModel(
+                          //         title: "Premium",
+                          //         description: "Description de l'abonnement",
+                          //       ),
+                          //     ),
+                          //   ),
+                          // );
+                        }),
+                    const SizedBox(
+                      height: 10,
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width * 0.8,
+                      child: Text(
+                        word.chooseOfferDescription,
+                        style: textTheme.displaySmall,
+                        textAlign: TextAlign.center,
+                        overflow: TextOverflow.clip,
+                      ),
+                    )
+                  ],
                 ),
               ),
-              SizedBox(
-                height: 133,
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    children: [
-                      CustomTextButton(
-                          text: word.chooseOffer,
-                          onPressed: () {
-                            // pushWithNavBar(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (builder) => PurchaseScreen(
-                            //       offerModel: OfferModel(
-                            //         title: "Premium",
-                            //         description: "Description de l'abonnement",
-                            //       ),
-                            //     ),
-                            //   ),
-                            // );
-                          }),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.8,
-                        child: Text(
-                          word.chooseOfferDescription,
-                          style: textTheme.displaySmall,
-                          textAlign: TextAlign.center,
-                          overflow: TextOverflow.clip,
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
+            ),
+          ],
         ),
       ),
     );

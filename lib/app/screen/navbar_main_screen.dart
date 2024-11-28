@@ -7,7 +7,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/plan/home/plan_home_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physics/physics_home_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/training_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
@@ -18,8 +18,6 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
-
-
 
 class NavbarMainScreen extends StatefulWidget {
   final Widget? initialScreen;
@@ -127,8 +125,8 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
               ),
               PersistentTabConfig(
                 screen:
-                const PhysicsHomeScreen()
-                /*HomeTestPractice(TestData.testing)*/,
+                // const PhysicsHomeScreen()
+                const TestingHomeScreen(),
                 item: ItemConfig(
                   icon: Image.asset(
                     AppIconAssets.testingIcon,
