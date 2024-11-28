@@ -4,11 +4,7 @@ class PracticeHomeModel {
   final String link;
   final String title;
 
-  PracticeHomeModel(
-      {required this.name,
-      required this.icon,
-      required this.link,
-      required this.title});
+  PracticeHomeModel({required this.name, required this.icon, required this.link, required this.title});
 
   factory PracticeHomeModel.fromJson(Map<String, dynamic> json) {
     return PracticeHomeModel(
@@ -27,5 +23,4 @@ class PracticeHomeModel {
       'title': title,
     };
   }
-  
 }

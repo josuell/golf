@@ -1,11 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/screen/testing/models/tube_chart_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TubeChart extends StatefulWidget {
   final double containerHeight;
-  final List<TubeChartModel> dataValues;
+  final List<StatsValueModel> dataValues;
   final List<int> refenceValues;
   final String topYAxis;
   final String bottomYAxis;
@@ -39,7 +39,7 @@ class _TubeChartState extends State<TubeChart> {
   final ScrollController _firstController = ScrollController();
   final ScrollController _secondController = ScrollController();
   final ScrollController _thirdController = ScrollController();
-  List<TubeChartModel> _dataValues = [];
+  List<StatsValueModel> _dataValues = [];
   List<int> _referenceValues = [];
   String _topYAxis = "";
   String _bottomYAxis = "";
@@ -111,30 +111,32 @@ class _TubeChartState extends State<TubeChart> {
                       padding: EdgeInsets.zero,
                       controller: _thirdController,
                       children: List.generate(_dataValues.length, (index) {
-                        return Container(
-                          alignment: Alignment.bottomCenter,
-                          width: widget.tubeSpace,
-                          child: RichText(
-                            overflow: TextOverflow.clip,
-                            textAlign: TextAlign.center,
-                            text: TextSpan(
-                              text: "${_dataValues[index].value} ",
-                              style: textTheme.displaySmall!.copyWith(
-                                fontSize: 8,
-                                color: widget.primaryColor,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: _dataValues[index].index.toString(),
-                                  style: textTheme.displaySmall!.copyWith(
-                                    fontSize: 8,
-                                    color: widget.primaryColor,
+                        return _dataValues[index].value == null
+                            ? Container(width: widget.tubeSpace)
+                            : Container(
+                                alignment: Alignment.bottomCenter,
+                                width: widget.tubeSpace,
+                                child: RichText(
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.center,
+                                  text: TextSpan(
+                                    text: _dataValues[index].value!.toStringAsFixed(1),
+                                    style: textTheme.displaySmall!.copyWith(
+                                      fontSize: 8,
+                                      color: widget.primaryColor,
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: _dataValues[index].index.toString(),
+                                        style: textTheme.displaySmall!.copyWith(
+                                          fontSize: 8,
+                                          color: widget.primaryColor,
+                                        ),
+                                      )
+                                    ],
                                   ),
-                                )
-                              ],
-                            ),
-                          ),
-                        );
+                                ),
+                              );
                       }).toList(),
                     ),
                   ),
@@ -165,7 +167,7 @@ class _TubeChartState extends State<TubeChart> {
                                 parent: ClampingScrollPhysics(),
                               ),
                               itemBuilder: (context, index) {
-                                double value = _dataValues[index].value.toDouble();
+                                double? value = _dataValues[index].value;
                                 return SizedBox(
                                   width: widget.tubeSpace,
                                   child: Stack(
@@ -181,18 +183,20 @@ class _TubeChartState extends State<TubeChart> {
                                         ),
                                       ),
                                       // Purple bar positioned according to the value
-                                      Positioned(
-                                        bottom: valuePosition(value, tubeConstraints.maxHeight),
-                                        child: Container(
-                                          clipBehavior: Clip.antiAlias,
-                                          height: widget.tubeIndicationHeight,
-                                          width: widget.tubeWidth,
-                                          decoration: BoxDecoration(
-                                            color: widget.primaryColor,
-                                            borderRadius: BorderRadius.circular(8),
-                                          ),
-                                        ),
-                                      ),
+                                      value != null
+                                          ? Positioned(
+                                              bottom: valuePosition(value, tubeConstraints.maxHeight),
+                                              child: Container(
+                                                clipBehavior: Clip.antiAlias,
+                                                height: widget.tubeIndicationHeight,
+                                                width: widget.tubeWidth,
+                                                decoration: BoxDecoration(
+                                                  color: widget.primaryColor,
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                              ),
+                                            )
+                                          : Container(),
                                     ],
                                   ),
                                 );
@@ -221,10 +225,10 @@ class _TubeChartState extends State<TubeChart> {
                           alignment: Alignment.center,
                           width: widget.tubeSpace,
                           child: Text(
-                            _dataValues[index].xDownLabel,
+                            _dataValues[index].reference,
                             maxLines: 3,
                             overflow: TextOverflow.clip,
-                            style: textTheme.displaySmall!.copyWith(fontSize: 8, color: ColorsPallete.orange60, height: 1),
+                            style: textTheme.displaySmall!.copyWith(fontSize: 8, color: widget.primaryColor, height: 1),
                             textAlign: TextAlign.center,
                           ),
                         );
