@@ -18,12 +18,25 @@ class TestingProvider with ChangeNotifier {
   int optionId = 0;
   bool isTestReadyToFinish = false;
   BoostModel? recommendations;
-
   bool isLoading = false;
   bool hasError = false;
   bool? isTeeShot;
   int? gameId;
   final TestingService testService = TestingService();
+
+
+  void resetTestOptions() {
+    optionModel = null;
+    hcpString = "-";
+    points = 0;
+    // int typeId = 0;
+    // int optionId = 0;
+    gameTypeOption = 0;
+    isTestReadyToFinish = false;
+    recommendations = null;
+    isTeeShot = null;
+    notifyListeners();
+  }
 
   List<PracticeHomeModel> _practiceHomeList = [];
 
@@ -46,9 +59,10 @@ class TestingProvider with ChangeNotifier {
   }
 
   void setupTestOptions(
-      LevelModel situation, int typeId, int optionId, String nameTest) {
+      LevelModel situation, int typeId, int optionId, String nameTest)
+  {
     if (gameId == PracticeConstants.chippingId && typeId == 3) {
-      optionModel!.nbTour = 4;
+      optionModel!.nbTour = 5;
     }
     if (gameId == PracticeConstants.drivingId) {
       isTeeShot = true;
@@ -61,15 +75,6 @@ class TestingProvider with ChangeNotifier {
     setNameTest(nameTest);
   }
 
-  void resetTestOptions() {
-    points = 0;
-    gameTypeOption = 0;
-    isTestReadyToFinish = false;
-    optionModel = null;
-    recommendations = null;
-    isTeeShot = null;
-    notifyListeners();
-  }
 
   void setHCPString(String hcpString) {
     this.hcpString = hcpString;

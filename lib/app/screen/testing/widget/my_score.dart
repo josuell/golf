@@ -151,7 +151,7 @@ class _MyScoreState extends State<MyScore> {
                           ? ColorsPallete.green80
                           : ColorsPallete.gray10,
                       text: Text(
-                        word.validateScore.toUpperCase(),
+                        ((index+1<countTour)?word.validateTour:word.validateScore).toUpperCase(),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
