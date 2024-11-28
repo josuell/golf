@@ -81,9 +81,11 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 60.0, left: 8, right: 8),
+                      padding:
+                          const EdgeInsets.only(top: 60.0, left: 8, right: 8),
                       child: GridView.builder(
-                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             crossAxisSpacing: 5.0,
                             mainAxisSpacing: 5.0,
@@ -98,25 +100,39 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 decoration: BoxDecoration(
                                   color: Colors.white,
                                   borderRadius: BorderRadius.circular(16),
-                                  border: Border.all(color: ColorsPallete.blue80),
+                                  border:
+                                      Border.all(color: ColorsPallete.blue80),
                                 ),
                                 child: InkWell(
                                   onTap: () {
-                                    redirectOnTest(testingProvider.practiceHomeList[index].link);
+                                    testingProvider.gameId = index;
+                                    redirectOnTest(
+                                        testingProvider
+                                            .practiceHomeList[index].link,
+                                        testingProvider
+                                            .practiceHomeList[index].icon);
                                   },
                                   child: Column(
                                     children: [
                                       Expanded(
-                                        child: SizedBox(height: 75, width: 75, child: Image.network(testingProvider.practiceHomeList[index].icon)),
+                                        child: SizedBox(
+                                            height: 75,
+                                            width: 75,
+                                            child: Image.network(testingProvider
+                                                .practiceHomeList[index].icon)),
                                       ),
                                       Center(
                                         child: Text(
-                                          testingProvider.practiceHomeList[index].title,
+                                          testingProvider
+                                              .practiceHomeList[index].title,
                                           maxLines: 2,
                                           textAlign: TextAlign.center,
                                           softWrap: true,
                                           overflow: TextOverflow.ellipsis,
-                                          style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
+                                          style: const TextStyle(
+                                              wordSpacing: 2.0,
+                                              color: ColorsPallete.blue80,
+                                              fontWeight: FontWeight.bold),
                                         ),
                                       ),
                                       const Gap(10),
@@ -135,11 +151,16 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
         ));
   }
 
-  redirectOnTest(String testType) async {
+  redirectOnTest(String testType, String urlImage) async {
     var provider = Provider.of<TestingProvider>(context, listen: false);
     await provider.getTest(testType);
     if (provider.executedTest != null) {
-      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => StartingTestPracticeScreen(/*testType[index]*/ provider.executedTest!)));
+      provider.executedTest?.nameTest = testType;
+      pushWithoutNavBar(
+          context,
+          MaterialPageRoute(
+              builder: (_) =>
+                  StartingTestPracticeScreen(provider.executedTest!)));
     }
   }
 }

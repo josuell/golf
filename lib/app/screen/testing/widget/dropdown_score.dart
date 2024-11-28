@@ -23,6 +23,7 @@ class _DropdownScoreState extends State<DropdownScore> {
     super.initState();
     score = widget.score;
     selectedScores = {for (var map in score.first.entries) map.key: null};
+
   }
 
   @override
@@ -55,7 +56,9 @@ class _DropdownScoreState extends State<DropdownScore> {
                         style: Theme.of(context)
                             .textTheme
                             .displayLarge!
-                            .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                            .copyWith(
+                                color: Colors.white,
+                                fontWeight: FontWeight.bold),
                       ),
                     ),
                   ],
@@ -86,10 +89,8 @@ class _DropdownScoreState extends State<DropdownScore> {
                         ),
                     borderRadius: const BorderRadius.all(Radius.circular(16)),
                     onChanged: (int? value) {
-                      print("value $value key $key");
                       setState(() {
                         selectedScores[key] = value;
-                        print("selectedScores $selectedScores");
                       });
                       widget.onItemSelected(key, value);
                     },

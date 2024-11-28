@@ -1,10 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/testing_end_point.dart';
+import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 
 import '../../../../core/api/dio_client.dart';
-import '../../../constants/status_code_status.dart';
+import '../../../constants/status_code_constants.dart';
 import '../../../models/testing/option_model.dart';
 import '../../../models/testing/test_model.dart';
 
@@ -26,27 +27,23 @@ class TestingService {
     }
   }
 
-  Future<List<RecommendationModel>> saveTesting(OptionModel optionModel) async {
+  Future<BoostModel?> saveTesting(OptionModel optionModel) async {
     try {
       Map<String, dynamic> testingData = {
         "uuid": optionModel.uuid,
-        "resultArray": optionModel.selectedScores,
+        "resultArray": optionModel.listSelectedScores,
         "resultHCP": optionModel.hcp,
         "situation": optionModel.situationKey,
       };
-      print("le ho alefa $testingData");
+
       Response response = await _api.dio().then(
-            (method) => method.post(TestingEndPoint.saveScoreUrl, data: testingData),
+            (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),
           );
-      print("status code ${response.statusCode}");
-      List<RecommendationModel> recommendations = [];
-      if (response.statusCode == createdCode) {
-        print('recommendation: ${response.data['recommendation']}');
-        for (var recommendation in response.data['recommendation']) {
-          recommendations.add(RecommendationModel.fromJson(recommendation));
-        }
+      if (response.statusCode == StatusCodeConstants.createdCode) {
+           return (BoostModel.fromJson(response.data));
+
       }
-      return recommendations;
+      return null;
     } catch (e) {
       rethrow;
     }
@@ -58,7 +55,7 @@ class TestingService {
       queryParams['uuid'] = uuid;
       Response response = await _api.dio().then((value) => value.get(TestingEndPoint.recommendationUrl, queryParameters: queryParams));
       List<RecommendationModel> recommendations = [];
-      if (response.statusCode == successCode) {
+      if (response.statusCode == StatusCodeConstants.successCode) {
         for (var recommendation in response.data) {
           recommendations.add(RecommendationModel.fromJson(recommendation));
         }
@@ -75,7 +72,7 @@ class TestingService {
     try {
       Response response = await _api.dio().then((value) => value.get('${TestingEndPoint.baseUrlTest}$nameTest'));
       late TestModel testing;
-      if (response.statusCode == successCode) {
+      if (response.statusCode == StatusCodeConstants.successCode) {
         testing = TestModel.fromJson(response.data);
       }
       return testing;

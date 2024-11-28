@@ -9,9 +9,7 @@ class TestingModel {
   List<LevelModel> value;
   LevelModel? levelSelected;
 
-  TestingModel(this.title, this.value, {this.comment});
+  TestingModel({required this.title,required this.value, this.comment});
 
   factory TestingModel.fromJson(Map<String, dynamic> json) => _$TestingModelFromJson(json);
-
-  Map<String, dynamic> toJson() => _$TestingModelToJson(this);
 }

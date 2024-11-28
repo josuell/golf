@@ -17,10 +17,14 @@ OptionModel _$OptionModelFromJson(Map<String, dynamic> json) => OptionModel(
       nbTour: (json['nbTour'] as num?)?.toInt(),
       nameTestSelected: json['nameTestSelected'] as String?,
       maxScore: (json['maxScore'] as num?)?.toInt(),
+      calculationType: json['calculationType'] as String?,
     )
       ..selectedScores = (json['selectedScores'] as Map<String, dynamic>?)?.map(
         (k, e) => MapEntry(k, (e as num).toInt()),
       )
+      ..listSelectedScores = (json['listSelectedScores'] as List<dynamic>?)
+          ?.map((e) => Map<String, int>.from(e as Map))
+          .toList()
       ..situationKey = json['situationKey'] as String?;
 
 Map<String, dynamic> _$OptionModelToJson(OptionModel instance) =>
@@ -35,6 +39,8 @@ Map<String, dynamic> _$OptionModelToJson(OptionModel instance) =>
       'hcp': instance.hcp,
       'nbTour': instance.nbTour,
       'selectedScores': instance.selectedScores,
+      'listSelectedScores': instance.listSelectedScores,
       'situationKey': instance.situationKey,
       'maxScore': instance.maxScore,
+      'calculationType': instance.calculationType,
     };

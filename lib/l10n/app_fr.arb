@@ -119,6 +119,7 @@
     "months":"Janvier.Fevrier.Mars.Avril.Mai.Juin.Juillet.Août.Septembre.Octobre.Novembre.Décembre",
     "importVideo":"Importer une vidéo",
     "subscriptionSilver":"Silver",
+    "ball":"Balle",
     "subscriptionPremium":"Premium",
     "questionsTitle":"Les questions qui nous sont régulièrement posées ",
     "chooseOffer":"Choisir cette offre",
@@ -290,5 +291,14 @@
     "stability":"Équilibre",
     "coordination":"Coordination",
     "totalTime":"Temps total",
-    "chooseYourTest":"Choisissez votre test"
+    "chooseYourTest":"Choisissez votre test",
+    "indexEstime":"Index estimé",
+    "hcp":"Hcp",
+    "typeSituation":"Types de situations",
+    "validateScore":"Valider mes scores",
+    "totalCoup":"Total de coups",
+    "toalµPoint":"Total de points",
+    "ballIn":"In",
+    "out":"Out",
+    "round":"Tour"
 }

@@ -1225,5 +1225,45 @@
     "chooseYourTest":"Choisissez votre test",
     "@chooseYourTest":{
         "description":"Choisissez votre test"
+    },
+    "indexEstime":"Index estimé",
+    "@indexEstime":{
+        "description":"Index estimé"
+    },
+    "hcp":"Hcp",
+    "@hcp":{
+        "description":"Hcp"
+    },
+    "ball":"Balle",
+    "@ball":{
+        "description":"Balle"
+    },
+    "typeSituation":"Types de situations",
+    "@typeSituation":{
+        "description":"Types de situations"
+    },
+    "validateScore":"Valider mes scores",
+    "@validateScore":{
+        "description":"Valider mes scores"
+    },
+    "totalCoup":"Total de coups",
+    "@totalCoup":{
+        "description":"Total de coups"
+    },
+    "totalPoint":"Total de points",
+    "@totalPoint":{
+        "description":"Total de points"
+    },
+    "out":"Out",
+    "@out":{
+        "description":"Out"
+    },
+    "ballIn":"In",
+    "@ballIn":{
+        "description":"In"
+    },
+    "round":"Tour",
+    "@round":{
+        "description":"Tour"
     }
 }

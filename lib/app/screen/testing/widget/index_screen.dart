@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/features/testing/provider/testing_provide
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 import 'index_estime.dart';
 
@@ -21,8 +22,8 @@ class _IndexScreenState extends State<IndexScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(builder: (context, testingProvider, _) {
-      print("perce ${testingProvider.getPercentage()}");
       return SizedBox(
         width: double.infinity,
         child: Card(
@@ -54,9 +55,9 @@ class _IndexScreenState extends State<IndexScreen> {
                     labelIndicator: "",
                     labelIndicatorStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 32),
                     backgroundColor: ColorsPallete.blue10,
-                    title: "Total de points",
+                     title: (testingProvider.optionModel?.calculationType?.compareTo("score")==0)?word.totalPoint:word.totalCoup,
                     titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                    color: ColorsPallete.green60,
+                    color: (testingProvider.optionModel?.calculationType?.compareTo("score")==0)?ColorsPallete.green60:ColorsPallete.orange90,
                   ),
                 )
               ],
