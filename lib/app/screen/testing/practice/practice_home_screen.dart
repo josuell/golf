@@ -57,7 +57,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                         percentValue: indexList,
                         title: word.practice,
                         value: 9.5,
-                        index: "HCP",
+                        index: word.hcp,
                       ),
                       Visibility(
                         visible: indexList.length > 4,

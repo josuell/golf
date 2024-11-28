@@ -1,6 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
@@ -14,14 +18,15 @@ class BoosterPage extends StatefulWidget {
   final String nameTest;
   final BoostModel? recommandations;
 
-  const BoosterPage({required this.recommandations,required this.nameTest, super.key});
+  const BoosterPage(
+      {required this.recommandations, required this.nameTest, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
 }
 
 class _BoosterPageState extends State<BoosterPage> {
-  late BoostModel recommandations ;
+  late BoostModel recommandations;
 
   @override
   void initState() {
@@ -41,8 +46,17 @@ class _BoosterPageState extends State<BoosterPage> {
             children: [
               Expanded(
                 child: InkWell(
-                  onTap: (){
-
+                  onTap: () {
+                    recommandations.recommendation.uuid;
+                    ProgramModel program = ProgramModel(
+                        id: recommandations.recommendation.id,
+                        name: recommandations.recommendation.name,
+                        imageUrl: recommandations.recommendation.imageUrl,
+                        specifications: recommandations.recommendation
+                            .specifications,
+                        uuid: recommandations.recommendation.uuid);
+                    pushWithNavBar(context, MaterialPageRoute(
+                        builder: (_) => SubProgramScreen(program: program)));
                   },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -71,8 +85,8 @@ class _BoosterPageState extends State<BoosterPage> {
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.grey),
                           ),
-                          child: Image.network(recommandations.recommendation.imageUrl))
-                        /*ClipRRect( borderRadius: BorderRadius.circular(16),child: Image.network(recommandations.recommendation.imageUrl,fit: BoxFit.cover,)))*/
+                          child: Image.network(recommandations.recommendation
+                              .imageUrl))
                     ],
                   ),
                 ),
@@ -101,6 +115,18 @@ class _BoosterPageState extends State<BoosterPage> {
               ),
               Expanded(
                 child: InkWell(
+                  onTap: () {
+                    recommandations.boost.uuid;
+                    SpeedTrainingModel speedTraining = SpeedTrainingModel(
+                        id: recommandations.boost.id,
+                        uuid: recommandations.boost.uuid,
+                        imageUrl: recommandations.boost.imageUrl,
+                        title: recommandations.boost.title,
+                        isActive: recommandations.boost.isActive);
+                    pushWithNavBar(context, MaterialPageRoute(
+                        builder: (_) =>
+                            SubThemeScreen(speedTraining: speedTraining)));
+                  },
                   child: Column(
                     children: [
                       Padding(
@@ -147,8 +173,9 @@ class _BoosterPageState extends State<BoosterPage> {
                 pushWithoutNavBar(
                     context,
                     MaterialPageRoute(
-                        builder: (_) => StartingTestPracticeScreen(
-                            testingProvider.executedTest!)));
+                        builder: (_) =>
+                            StartingTestPracticeScreen(
+                                testingProvider.executedTest!)));
               })
         ],
       );

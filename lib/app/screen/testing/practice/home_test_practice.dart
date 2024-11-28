@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../constants/practice_constants.dart';
 import '../../../models/testing/test_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
@@ -107,9 +106,6 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 child: InkWell(
                                   onTap: () {
                                     testingProvider.gameId = index;
-                                    if (index == PracticeConstants.drivingId) {
-                                      testingProvider.isTeeShot = true;
-                                    }
                                     redirectOnTest(
                                         testingProvider
                                             .practiceHomeList[index].link,

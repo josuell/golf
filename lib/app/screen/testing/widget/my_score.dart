@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.da
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dialog/message_dialog.dart';
@@ -25,12 +26,23 @@ class MyScore extends StatefulWidget {
 class _MyScoreState extends State<MyScore> {
   late OptionModel option;
   Map<String, int> selectedScores = {};
+  List<Map<String, int?>> listSelectedScores = [];
   bool areScoresValid = false;
+  late List<bool> areToursValid;
+  late int nbTour;
 
   @override
   void initState() {
     super.initState();
     option = widget.option;
+    nbTour = option.nbTour ?? 1;
+    listSelectedScores = [
+      for (int i = 0; i < nbTour; i++)
+        for (var map in option.metadata.metadata)
+          {for (var entry in map.entries) entry.key: null}
+    ];
+
+     areToursValid = List<bool>.filled(nbTour, false);
   }
 
   @override
@@ -49,12 +61,11 @@ class _MyScoreState extends State<MyScore> {
                     mainAxisSize: MainAxisSize.min,
                     children: [
                       SituationScreen(option.metadata.situation, (key) {
-                        print("Key $key");
                         testingProvider.optionModel!.situationKey = key;
                       }),
                       const Gap(32),
                       const IndexScreen(),
-                      buildScore(option.nbTour ?? 1, option.metadata.metadata),
+                      buildScore(nbTour, option.metadata.metadata),
                       const Gap(24),
                     ],
                   ),
@@ -68,6 +79,7 @@ class _MyScoreState extends State<MyScore> {
   }
 
   Widget buildScore(int countTour, List<Map<String, List<int>>> distances) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(
       builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -103,15 +115,14 @@ class _MyScoreState extends State<MyScore> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              "Tour ${index + 1}",
-                              style: Theme
-                                  .of(context)
+                              "${word.round} ${index + 1}",
+                              style: Theme.of(context)
                                   .textTheme
                                   .displayLarge!
                                   .copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                             ),
                             const Gap(15),
                           ],
@@ -121,30 +132,34 @@ class _MyScoreState extends State<MyScore> {
                     DropdownScore(
                       distances,
                       onItemSelected: (key, value) {
-                        if (value != null) {
-                          selectedScores[key] = value;
-                        }
-                        setState(() => areScoresValid = checkScores());
-                        print("selected scores $selectedScores");
-                        print("checkScores $areScoresValid");
+                        setState(() {
+                          if (value != null) {
+                            selectedScores[key] = value;
+                            listSelectedScores[index][key] = value;
+
+                          }
+                          areToursValid[index] =
+                              checkScores(listSelectedScores[index]);
+                        });
+
                       },
                     ),
                     const Gap(32),
                     CustomButton(
                       borderColor: Colors.transparent,
-                      backgroundColor: areScoresValid
+                      backgroundColor: areToursValid[index]
                           ? ColorsPallete.green80
                           : ColorsPallete.gray10,
                       text: Text(
-                        "Valider mes scores".toUpperCase(),
+                        word.validateScore.toUpperCase(),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
                         ),
                       ),
                       onPressed: () {
-                        if (areScoresValid) {
-                          provider.actionOnScoreValid(selectedScores);
+                        if (areToursValid.every((value) => value)) {
+                          provider.actionOnScoreValid([selectedScores]);
                         }
                       },
                     ),
@@ -158,15 +173,8 @@ class _MyScoreState extends State<MyScore> {
     );
   }
 
-  bool checkScores() {
-    Map<String, List<int>> scoreModelList = option.metadata.metadata[0];
-    List<String> keys = scoreModelList.keys.toList();
-    List<String> selectedKeys = selectedScores.keys.toList();
-    return checkKeys(keys, selectedKeys);
-  }
-
-  bool checkKeys(List<String> scoreKeys, List<String> selectedScoreKeys) {
-    return scoreKeys.length == selectedScoreKeys.length;
+  bool checkScores(Map<String, int?> myMap) {
+    return !myMap.values.any((value) => value == null);
   }
 
 }

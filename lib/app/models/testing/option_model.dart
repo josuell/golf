@@ -16,6 +16,7 @@ class OptionModel {
   double? hcp;
   int? nbTour;
   Map<String, int>? selectedScores;
+  List<Map<String, int>>? listSelectedScores;
   String? situationKey;
   int? maxScore;
 

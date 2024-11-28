@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
 import '../../../constants/practice_constants.dart';
 import '../../../constants/hcp_constants.dart';
+import '../../../models/testing/level_model.dart';
 import '../../../models/testing/option_model.dart';
 import '../../../models/testing/test_model.dart';
 import '../service/testing_service.dart';
@@ -44,12 +45,29 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void resetTesting() {
+  void setupTestOptions(
+      LevelModel situation, int typeId, int optionId, String nameTest) {
+    if (gameId == PracticeConstants.chippingId && typeId == 3) {
+      optionModel!.nbTour = 4;
+    }
+    if (gameId == PracticeConstants.drivingId) {
+      isTeeShot = true;
+    }
+    optionModel!.uuid = situation.uuid;
+    this.typeId = typeId;
+    this.optionId = optionId;
+    setGameTypeOption();
+    optionModel!.setMaxScore();
+    setNameTest(nameTest);
+  }
+
+  void resetTestOptions() {
     points = 0;
     gameTypeOption = 0;
     isTestReadyToFinish = false;
     optionModel = null;
     recommendations = null;
+    isTeeShot = null;
     notifyListeners();
   }
 
@@ -165,14 +183,17 @@ class TestingProvider with ChangeNotifier {
   double getHCPRollingChip20m30m(List<int> scores) =>
       _getHCPMeters(scores, HCPConstants.hcpRollingChip20m30m);
 
-  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpHighChip);
+  double getHCPHighChip(List<int> scores) =>
+      _getHCPMeters(scores, HCPConstants.hcpHighChip);
 
   double getHCPHighChipRough(List<int> scores) =>
       _getHCPMeters(scores, HCPConstants.hcpHighChipRough);
 
-  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpLobChip);
+  double getHCPLobChip(List<int> scores) =>
+      _getHCPMeters(scores, HCPConstants.hcpLobChip);
 
-  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpWedging);
+  double getHCPWedging(List<int> scores) =>
+      _getHCPMeters(scores, HCPConstants.hcpWedging);
 
   double getHCPBunker10mLess(List<int> scores) =>
       _getHCPMeters(scores, HCPConstants.hcpBunker10mLess);
@@ -184,7 +205,8 @@ class TestingProvider with ChangeNotifier {
       _getHCPHoles(scores, HCPConstants.hcpAroundTheGreen9Holes, 0, 150,
           defaultMinHcp: -8, defaultMaxHcp: 39);
 
-  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
+  double getHCPSwing(List<int> scores) =>
+      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
 
   double getHCPHolesSwing(List<int> scores) =>
       _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);
@@ -244,11 +266,15 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void actionOnScoreValid(Map<String, int> selectedScores) {
-    List<int> scores = selectedScores.values.toList();
+  void actionOnScoreValid(List<Map<String, int>> listSelectedScores) {
+    List<int> scores = [];
+    for (var map in listSelectedScores) {
+      scores.addAll(map.values);
+    }
+
     setHCPByGame(scores);
     setPoints(scores);
-    optionModel!.selectedScores = selectedScores;
+    optionModel!.listSelectedScores = listSelectedScores;
     setTestReadyToFinish();
     print("HCP :  ${optionModel!.hcp}");
     print("ready :  isTestReadyToFinish}");
@@ -316,7 +342,7 @@ class TestingProvider with ChangeNotifier {
   }
 
   void setHCPChipping(List<int> scores) {
-    String situationKey = optionModel!.situationKey!;
+    String? situationKey = optionModel!.situationKey;
     bool isRough = situationKey == PracticeConstants.roughKey;
     switch (gameTypeOption) {
       case PracticeConstants.rollingChip10m:

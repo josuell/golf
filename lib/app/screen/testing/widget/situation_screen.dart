@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 
 class SituationScreen extends StatefulWidget {
   final List<Map<String, String>> situations;
@@ -30,11 +31,12 @@ class _SituationScreenState extends State<SituationScreen> {
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
-          "Types de situations",
+          word.typeSituation,
           style: Theme.of(context)
               .textTheme
               .displayLarge!

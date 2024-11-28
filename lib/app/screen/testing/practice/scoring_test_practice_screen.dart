@@ -72,8 +72,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
 
   @override
   void dispose() {
-    // _betterPlayerController!.pause();
-    // _betterPlayerController!.dispose();
 
     _previousController!.removeEventsListener(_previousControllerListener);
 
@@ -122,7 +120,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                               child: CustomAppBar(
                                 title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
                                 onPressed: () {
-                                  testingProvider.resetTesting();
+                                  testingProvider.resetTestOptions();
                                 },
                               ),
                             ),

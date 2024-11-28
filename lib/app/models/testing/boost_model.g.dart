@@ -11,8 +11,7 @@ BoostModel _$BoostModelFromJson(Map<String, dynamic> json) => BoostModel(
       message: json['message'] as String,
       recommendation: RecommendationModel.fromJson(
           json['recommendation'] as Map<String, dynamic>),
-      boost:
-          RecommendationModel.fromJson(json['boost'] as Map<String, dynamic>),
+      boost: Boost.fromJson(json['boost'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$BoostModelToJson(BoostModel instance) =>
