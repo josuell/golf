@@ -24,6 +24,21 @@ class TestingProvider with ChangeNotifier {
   int? gameId;
   final TestingService testService = TestingService();
 
+  String getHCPString() {
+    String hcpString = getHCP().toString();
+    if (gameId == PracticeConstants.swingId) {
+      hcpString = getHCPSwingHolesLabel();
+    }
+    return hcpString;
+  }
+
+  double getHCPFontSize() {
+    double fontSize = 28;
+    if (getHCP() != null && getHCP()! >= 36.0) {
+      fontSize = 22;
+    }
+    return fontSize;
+  }
 
   void resetTestOptions() {
     optionModel = null;
@@ -59,8 +74,7 @@ class TestingProvider with ChangeNotifier {
   }
 
   void setupTestOptions(
-      LevelModel situation, int typeId, int optionId, String nameTest)
-  {
+      LevelModel situation, int typeId, int optionId, String nameTest) {
     if (gameId == PracticeConstants.chippingId && typeId == 3) {
       optionModel!.nbTour = 5;
     }
@@ -74,7 +88,6 @@ class TestingProvider with ChangeNotifier {
     optionModel!.setMaxScore();
     setNameTest(nameTest);
   }
-
 
   void setHCPString(String hcpString) {
     this.hcpString = hcpString;
