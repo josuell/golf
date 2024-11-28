@@ -29,11 +29,10 @@ class TestingHomeProvider with ChangeNotifier {
   }
 
   double? calculateAverageHCP(List<double?> hcpList) {
-    print(hcpList);
     List totalList = hcpList.where((element) => element != null).toList();
     if (totalList.isNotEmpty) {
       double totalHCP = hcpList.where((element) => element != null).reduce((a, b) => a! + b!)!;
-      double average = totalHCP / hcpList.length;
+      double average = totalHCP / hcpList.where((element) => element != null).length;
       return average;
     }
     return null;
@@ -50,6 +49,7 @@ class TestingHomeProvider with ChangeNotifier {
   }
 
   void setPercentListData(BuildContext context, TestingHomeModel data) {
+    practicePercentList.clear();
     for (var element in data.practice) {
       practicePercentList.add(_setPercentTestingModel(context, element));
     }
@@ -60,7 +60,10 @@ class TestingHomeProvider with ChangeNotifier {
     switch (practice.gameSector) {
       case GameSector.putting:
         model = PercentTestingModel(
-          value: changeHCPtoPercent(
+          value: calculateAverageHCP(
+            practice.statsValue.map((value) => value.value).toList(),
+          ),
+          percent: changeHCPtoPercent(
             calculateAverageHCP(
               practice.statsValue.map((value) => value.value).toList(),
             ),
@@ -72,7 +75,10 @@ class TestingHomeProvider with ChangeNotifier {
         break;
       case GameSector.autGreen:
         model = PercentTestingModel(
-          value: changeHCPtoPercent(
+          value: calculateAverageHCP(
+            practice.statsValue.map((value) => value.value).toList(),
+          ),
+          percent: changeHCPtoPercent(
             calculateAverageHCP(
               practice.statsValue.map((value) => value.value).toList(),
             ),
@@ -84,7 +90,10 @@ class TestingHomeProvider with ChangeNotifier {
         break;
       case GameSector.attGreen:
         model = PercentTestingModel(
-          value: changeHCPtoPercent(
+          value: calculateAverageHCP(
+            practice.statsValue.map((value) => value.value).toList(),
+          ),
+          percent: changeHCPtoPercent(
             calculateAverageHCP(
               practice.statsValue.map((value) => value.value).toList(),
             ),
@@ -96,7 +105,10 @@ class TestingHomeProvider with ChangeNotifier {
         break;
       case GameSector.faceoff:
         model = PercentTestingModel(
-          value: changeHCPtoPercent(
+          value: calculateAverageHCP(
+            practice.statsValue.map((value) => value.value).toList(),
+          ),
+          percent: changeHCPtoPercent(
             calculateAverageHCP(
               practice.statsValue.map((value) => value.value).toList(),
             ),
@@ -108,7 +120,10 @@ class TestingHomeProvider with ChangeNotifier {
         break;
       default:
         return PercentTestingModel(
-          value: changeHCPtoPercent(
+          value: calculateAverageHCP(
+            practice.statsValue.map((value) => value.value).toList(),
+          ),
+          percent: changeHCPtoPercent(
             calculateAverageHCP(
               practice.statsValue.map((value) => value.value).toList(),
             ),
@@ -118,7 +133,6 @@ class TestingHomeProvider with ChangeNotifier {
           gameSector: practice.gameSector,
         );
     }
-    print(model);
     return model;
   }
 

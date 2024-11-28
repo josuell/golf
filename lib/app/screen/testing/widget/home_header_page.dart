@@ -82,7 +82,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                           return CustomCircularProgress(
                             labelValue: model.value == null ? "-" : model.value!.toInt().toString(),
                             radius: itemSize,
-                            percent: model.value != null ? model.value! / 100 : 0,
+                            percent: model.percent != null ? model.percent! / 100 : 0,
                             labelIndicator: model.label,
                             labelValueStyle: textTheme.titleLarge!.copyWith(
                               fontSize: 30,

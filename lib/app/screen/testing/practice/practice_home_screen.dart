@@ -29,6 +29,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
+      backgroundColor: ColorsPallete.blue80,
       appBar: AppBar(
         backgroundColor: ColorsPallete.blue80,
         toolbarHeight: 0,
@@ -47,210 +48,214 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
             faceOffValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.faceoff)).first.value;
           }
           return SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Container(
-                    color: ColorsPallete.blue80,
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(horizontal: 16),
-                      child: provider.isLoading
-                          ? const Center(child: Loader())
-                          : Column(
+            child: provider.isLoading
+                ? const Center(child: Loader())
+                : RefreshIndicator(
+                    color: ColorsPallete.green50,
+                    backgroundColor: Colors.white,
+                    edgeOffset: 5,
+                    displacement: 50,
+                    onRefresh: () async {
+                      provider.getTestingHomeData(context);
+                    },
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Container(
+                            color: ColorsPallete.blue80,
+                            child: Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Column(
+                                children: [
+                                  const Gap(75),
+                                  HomeHeaderPage(
+                                    thumbnail: SvgPicture.asset(
+                                      AppIconAssets.practiceIcon,
+                                      height: 73,
+                                    ),
+                                    percentValue: provider.practicePercentList,
+                                    title: word.practice,
+                                    value: provider.calculateAverageHCP(
+                                      provider.practicePercentList.map((element) => element.value).toList(),
+                                    ),
+                                    index: "HCP",
+                                  ),
+                                  const Gap(16),
+                                  CustomTextButton(
+                                    text: word.startTest,
+                                    onPressed: () {
+                                      pushWithoutNavBar(
+                                        context,
+                                        MaterialPageRoute(
+                                          builder: (_) => const HomeTestPractice(),
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  const Gap(16),
+                                ],
+                              ),
+                            ),
+                          ),
+                          Container(
+                            color: Colors.white,
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Column(
                               children: [
-                                const Gap(75),
-                                HomeHeaderPage(
-                                  thumbnail: SvgPicture.asset(
-                                    AppIconAssets.practiceIcon,
-                                    height: 73,
-                                  ),
-                                  percentValue: provider.practicePercentList,
-                                  title: word.practice,
-                                  value: provider.calculateAverageHCP(
-                                    provider.practicePercentList.map((element) => element.value).toList(),
-                                  ),
-                                  index: "HCP",
+                                const SizedBox(
+                                  height: 16,
                                 ),
-                                Visibility(
-                                  visible: provider.practicePercentList.length > 4,
-                                  child: const Gap(16),
-                                ),
-                                CustomTextButton(
-                                  text: word.startTest,
-                                  onPressed: () {
-                                    pushWithoutNavBar(
-                                      context,
-                                      MaterialPageRoute(
-                                        builder: (_) => const HomeTestPractice(),
+                                SizedBox(
+                                  height: 300,
+                                  width: MediaQuery.of(context).size.width,
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: PracticeSectorGame(
+                                          title: word.putting,
+                                          value: puttingValue == null ? "-" : "${puttingValue.toStringAsFixed(1)} hcp",
+                                          color: ColorsPallete.orange60,
+                                          image: Image.asset(
+                                            AppImageAssets.putter1,
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
                                       ),
-                                    );
-                                  },
+                                      Flexible(
+                                        flex: 4,
+                                        child: TubeChart(
+                                          containerHeight: 300,
+                                          dataValues: provider.testingHome.practice
+                                              .where((element) => (element.gameSector == GameSector.putting))
+                                              .map((element) => element.statsValue)
+                                              .first,
+                                          topYAxis: "36",
+                                          bottomYAxis: "-7",
+                                          barremPosition: 5,
+                                          refenceValues: PracticeConstantData.referenceValues,
+                                          primaryColor: ColorsPallete.orange60,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
                                 ),
-                                const Gap(16),
+                                SizedBox(
+                                  height: 300,
+                                  width: MediaQuery.of(context).size.width,
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: PracticeSectorGame(
+                                          title: word.autGreenText,
+                                          value: autGreenValue == null ? "-" : "${autGreenValue.toStringAsFixed(1)} hcp",
+                                          color: ColorsPallete.green60,
+                                          image: Image.asset(
+                                            AppImageAssets.putter2,
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        flex: 4,
+                                        child: TubeChart(
+                                          containerHeight: 300,
+                                          dataValues: provider.testingHome.practice
+                                              .where((element) => (element.gameSector == GameSector.autGreen))
+                                              .map((element) => element.statsValue)
+                                              .first,
+                                          topYAxis: "36",
+                                          bottomYAxis: "-7",
+                                          barremPosition: 5,
+                                          refenceValues: PracticeConstantData.referenceValues,
+                                          primaryColor: ColorsPallete.green60,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 300,
+                                  width: MediaQuery.of(context).size.width,
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: PracticeSectorGame(
+                                          title: word.attGreenText,
+                                          value: attGreenValue == null ? "-" : "${attGreenValue.toStringAsFixed(1)} hcp",
+                                          color: ColorsPallete.purple60,
+                                          image: Image.asset(
+                                            AppImageAssets.putter3,
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        flex: 4,
+                                        child: TubeChart(
+                                          containerHeight: 300,
+                                          dataValues: provider.testingHome.practice
+                                              .where((element) => (element.gameSector == GameSector.attGreen))
+                                              .map((element) => element.statsValue)
+                                              .first,
+                                          topYAxis: "36",
+                                          bottomYAxis: "-7",
+                                          barremPosition: 5,
+                                          refenceValues: PracticeConstantData.referenceValues,
+                                          primaryColor: ColorsPallete.purple60,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                SizedBox(
+                                  height: 300,
+                                  width: MediaQuery.of(context).size.width,
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                        flex: 2,
+                                        child: PracticeSectorGame(
+                                          title: word.faceOff,
+                                          value: faceOffValue == null ? "-" : "${faceOffValue.toStringAsFixed(1)} hcp",
+                                          color: ColorsPallete.blue30,
+                                          image: Image.asset(
+                                            AppImageAssets.putter4,
+                                            fit: BoxFit.contain,
+                                          ),
+                                        ),
+                                      ),
+                                      Flexible(
+                                        flex: 4,
+                                        child: TubeChart(
+                                          containerHeight: 300,
+                                          dataValues: provider.testingHome.practice
+                                              .where((element) => (element.gameSector == GameSector.faceoff))
+                                              .map((element) => element.statsValue)
+                                              .first,
+                                          topYAxis: "36",
+                                          bottomYAxis: "-7",
+                                          barremPosition: 5,
+                                          tubeSpace: 70,
+                                          refenceValues: PracticeConstantData.referenceValues,
+                                          primaryColor: ColorsPallete.blue30,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 100,
+                                ),
                               ],
                             ),
+                          ),
+                        ],
+                      ),
                     ),
                   ),
-                  provider.isLoading
-                      ? const Center(child: Loader())
-                      : Container(
-                          color: Colors.white,
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Column(
-                            children: [
-                              const SizedBox(
-                                height: 16,
-                              ),
-                              SizedBox(
-                                height: 300,
-                                width: MediaQuery.of(context).size.width,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      flex: 2,
-                                      child: PracticeSectorGame(
-                                        title: word.putting,
-                                        value: puttingValue == null ? "-" : "${puttingValue.toStringAsFixed(1)} hcp",
-                                        color: ColorsPallete.orange60,
-                                        image: Image.asset(
-                                          AppImageAssets.putter1,
-                                          fit: BoxFit.contain,
-                                        ),
-                                      ),
-                                    ),
-                                    Flexible(
-                                      flex: 4,
-                                      child: TubeChart(
-                                        containerHeight: 300,
-                                        dataValues: provider.testingHome.practice
-                                            .where((element) => (element.gameSector == GameSector.putting))
-                                            .map((element) => element.statsValue)
-                                            .first,
-                                        topYAxis: "36",
-                                        bottomYAxis: "-7",
-                                        barremPosition: 5,
-                                        refenceValues: PracticeConstantData.referenceValues,
-                                        primaryColor: ColorsPallete.orange60,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                height: 300,
-                                width: MediaQuery.of(context).size.width,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      flex: 2,
-                                      child: PracticeSectorGame(
-                                        title: word.autGreenText,
-                                        value: autGreenValue == null ? "-" : "${autGreenValue.toStringAsFixed(1)} hcp",
-                                        color: ColorsPallete.green60,
-                                        image: Image.asset(
-                                          AppImageAssets.putter2,
-                                          fit: BoxFit.contain,
-                                        ),
-                                      ),
-                                    ),
-                                    Flexible(
-                                      flex: 4,
-                                      child: TubeChart(
-                                        containerHeight: 300,
-                                        dataValues: provider.testingHome.practice
-                                            .where((element) => (element.gameSector == GameSector.autGreen))
-                                            .map((element) => element.statsValue)
-                                            .first,
-                                        topYAxis: "36",
-                                        bottomYAxis: "-7",
-                                        barremPosition: 5,
-                                        refenceValues: PracticeConstantData.referenceValues,
-                                        primaryColor: ColorsPallete.green60,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                height: 300,
-                                width: MediaQuery.of(context).size.width,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      flex: 2,
-                                      child: PracticeSectorGame(
-                                        title: word.attGreenText,
-                                        value: attGreenValue == null ? "-" : "${attGreenValue.toStringAsFixed(1)} hcp",
-                                        color: ColorsPallete.purple60,
-                                        image: Image.asset(
-                                          AppImageAssets.putter3,
-                                          fit: BoxFit.contain,
-                                        ),
-                                      ),
-                                    ),
-                                    Flexible(
-                                      flex: 4,
-                                      child: TubeChart(
-                                        containerHeight: 300,
-                                        dataValues: provider.testingHome.practice
-                                            .where((element) => (element.gameSector == GameSector.attGreen))
-                                            .map((element) => element.statsValue)
-                                            .first,
-                                        topYAxis: "36",
-                                        bottomYAxis: "-7",
-                                        barremPosition: 5,
-                                        refenceValues: PracticeConstantData.referenceValues,
-                                        primaryColor: ColorsPallete.purple60,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              SizedBox(
-                                height: 300,
-                                width: MediaQuery.of(context).size.width,
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      flex: 2,
-                                      child: PracticeSectorGame(
-                                        title: word.faceOff,
-                                        value: faceOffValue == null ? "-" : "${faceOffValue.toStringAsFixed(1)} hcp",
-                                        color: ColorsPallete.blue30,
-                                        image: Image.asset(
-                                          AppImageAssets.putter4,
-                                          fit: BoxFit.contain,
-                                        ),
-                                      ),
-                                    ),
-                                    Flexible(
-                                      flex: 4,
-                                      child: TubeChart(
-                                        containerHeight: 300,
-                                        dataValues: provider.testingHome.practice
-                                            .where((element) => (element.gameSector == GameSector.faceoff))
-                                            .map((element) => element.statsValue)
-                                            .first,
-                                        topYAxis: "36",
-                                        bottomYAxis: "-7",
-                                        barremPosition: 5,
-                                        tubeSpace: 70,
-                                        refenceValues: PracticeConstantData.referenceValues,
-                                        primaryColor: ColorsPallete.blue30,
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 100,
-                              ),
-                            ],
-                          ),
-                        ),
-                ],
-              ),
-            ),
           );
         },
       ),
