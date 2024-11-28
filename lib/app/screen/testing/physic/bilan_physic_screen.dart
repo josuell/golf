@@ -77,7 +77,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
           ),
           const Padding(
             padding: EdgeInsets.all(16.0),
-            child: BoosterPage("App"),
+            child: BoosterPage(recommandations: null, nameTest: '',),
           ),
                   ],
                 )),
