@@ -40,7 +40,7 @@ bool isStroke;
     List<int> firstList = firstMap.values.first;
     int maxPoints = firstList.last;
     print("length ${firstMap.length}");
-    maxScore = maxPoints * firstMap.length;
+    maxScore = maxPoints * firstMap.length*(nbTour??1);
   }
 
   factory OptionModel.fromJson(Map<String, dynamic> json) => _$OptionModelFromJson(json);

@@ -144,11 +144,14 @@ class TestingProvider with ChangeNotifier {
   }
 
   double getPercentage() {
-    int maxScore = optionModel!.maxScore!;
-    if (isSwingFixingDistance()) {
-      maxScore = maxScore * 2;
+    if(optionModel!=null) {
+      int maxScore = optionModel!.maxScore!;
+      if (isSwingFixingDistance()) {
+        maxScore = maxScore * 2;
+      }
+      return optionModel != null ? (points / maxScore) : 0;
     }
-    return optionModel != null ? (points / maxScore) : 0;
+    return 0;
   }
 
   int getTotalPoints(List<int?> scores) {

@@ -51,6 +51,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: true,
+        autoDispose: false,
         showPlaceholderUntilPlay: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -72,9 +73,8 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
 
   @override
   void dispose() {
-
+    _betterPlayerController!.dispose();
     _previousController!.removeEventsListener(_previousControllerListener);
-
     super.dispose();
   }
 
@@ -134,7 +134,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(testingProvider.optionModel!),
+                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(testingProvider.optionModel),
                       Visibility(
                         visible: testingProvider.recommendations!=null,
                         child: Padding(

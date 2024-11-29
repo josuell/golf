@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/index_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/dropdown_score.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -16,7 +15,7 @@ import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
 class MyScore extends StatefulWidget {
-  final OptionModel option;
+  final OptionModel? option;
 
   const MyScore(this.option, {super.key});
 
@@ -25,7 +24,7 @@ class MyScore extends StatefulWidget {
 }
 
 class _MyScoreState extends State<MyScore> {
-  late OptionModel option;
+  late OptionModel? option;
   Map<String, int> selectedScores = {};
   List<Map<String, int?>> listSelectedScores = [];
   List<Map<String,List<int>>> metaData = [];
@@ -38,11 +37,11 @@ class _MyScoreState extends State<MyScore> {
   void initState() {
     super.initState();
     option = widget.option;
-    nbTour = option.nbTour ?? 1;
-    metaData = option.metadata.metadata;
+    nbTour = option!.nbTour ?? 1;
+    metaData = option!.metadata.metadata;
       listSelectedScores = [
         for (int i = 0; i < nbTour; i++)
-          for (var map in option.metadata.metadata) {for (var entry in map.entries) entry.key: null}
+          for (var map in option!.metadata.metadata) {for (var entry in map.entries) entry.key: null}
       ];
     areToursValid = List<bool>.filled(nbTour, false);
   }
@@ -65,35 +64,32 @@ class _MyScoreState extends State<MyScore> {
           }
         },
       );
-      return LoaderWrapper(
-        isLoading: testingProvider.isLoading,
-        child: Row(
-          children: [
-            Expanded(
-              child: SingleChildScrollView(
-                child: Container(
-                  color: ColorsPallete.blue80,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      crossAxisAlignment: CrossAxisAlignment.start,
-                      mainAxisSize: MainAxisSize.min,
-                      children: [
-                        SituationScreen(testingProvider.optionModel!.metadata.situation, (key) {
-                          testingProvider.optionModel!.situationKey = key;
-                        }),
-                        const Gap(32),
-                        const IndexScreen(),
-                        buildScore(nbTour, metaData),
-                        const Gap(24),
-                      ],
-                    ),
+      return Row(
+        children: [
+          Expanded(
+            child: SingleChildScrollView(
+              child: Container(
+                color: ColorsPallete.blue80,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    crossAxisAlignment: CrossAxisAlignment.start,
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      SituationScreen(testingProvider.optionModel?.metadata.situation, (key) {
+                        testingProvider.optionModel!.situationKey = key;
+                      }),
+                      const Gap(32),
+                      const IndexScreen(),
+                      buildScore(nbTour, metaData),
+                      const Gap(24),
+                    ],
                   ),
                 ),
               ),
             ),
-          ],
-        ),
+          ),
+        ],
       );
     });
   }
