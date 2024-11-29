@@ -20,13 +20,13 @@ class StatsValueModel {
   factory StatsValueModel.fromJson(Map<String, dynamic> json) {
     return StatsValueModel(
       reference: json["case"],
-      situationType: _setSituationType(json["situation"]),
+      situationType: json["situation"] != null ? _setSituationType(json["situation"]) : null,
       value: json["hcp"] != null ? double.tryParse(json["hcp"].toString()) : null,
       index: json["index"] ?? "hcp",
     );
   }
 
-  static SituationType? _setSituationType(int? index) {
+  static SituationType _setSituationType(int index) {
     switch (index) {
       case 1:
         return SituationType.plat;
@@ -37,7 +37,7 @@ class StatsValueModel {
       case 4:
         return SituationType.fairway;
       default:
-        return null;
+        return SituationType.plat;
     }
   }
 }
