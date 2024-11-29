@@ -24,6 +24,7 @@ class _SituationScreenState extends State<SituationScreen> {
 
     situationValues = widget.situations.map((map) => map["value"]!).toList();
     situationModel = situationValues.first;
+
     int idKey = situationValues.indexOf(situationModel);
     String key = getKeyByValue(idKey);
     widget.onItemSelected(key);
@@ -37,10 +38,7 @@ class _SituationScreenState extends State<SituationScreen> {
       children: [
         Text(
           word.typeSituation,
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         const Gap(8),
         Container(
@@ -60,8 +58,7 @@ class _SituationScreenState extends State<SituationScreen> {
               iconSize: 24,
               iconEnabledColor: ColorsPallete.blue80,
               iconDisabledColor: ColorsPallete.blue80,
-              style:
-                  Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
               borderRadius: const BorderRadius.all(Radius.circular(16)),
               onChanged: (String? value) {
                 setState(() {

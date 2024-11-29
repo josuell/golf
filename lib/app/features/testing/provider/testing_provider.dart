@@ -73,8 +73,7 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void setupTestOptions(
-      LevelModel situation, int typeId, int optionId, String nameTest) {
+  void setupTestOptions(LevelModel situation, int typeId, int optionId, String nameTest) {
     if (gameId == PracticeConstants.chippingId && typeId == 3) {
       optionModel!.nbTour = 5;
     }
@@ -160,13 +159,10 @@ class TestingProvider with ChangeNotifier {
 
   double _getHCPMeters(List<int> scores, List<double> hcpValues) {
     int totalPoints = getTotalPoints(scores);
-    return totalPoints < hcpValues.length
-        ? hcpValues[totalPoints]
-        : hcpValues.last;
+    return totalPoints < hcpValues.length ? hcpValues[totalPoints] : hcpValues.last;
   }
 
-  double _getHCPHoles(List<int> scores, Map<int, double> hcpValues,
-      int minPoints, int maxPoints,
+  double _getHCPHoles(List<int> scores, Map<int, double> hcpValues, int minPoints, int maxPoints,
       {double defaultMinHcp = -7, double defaultMaxHcp = 36}) {
     late double hcpResult;
     int totalPoints = getTotalPoints(scores);
@@ -183,60 +179,42 @@ class TestingProvider with ChangeNotifier {
     return hcpResult;
   }
 
-  double getHCPPutting1m(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpPutting1m);
+  double getHCPPutting1m(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpPutting1m);
 
-  double getHCPPutting2m(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpPutting2m);
+  double getHCPPutting2m(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpPutting2m);
 
-  double getHCPPutting3m9m(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpPutting3m9m);
+  double getHCPPutting3m9m(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpPutting3m9m);
 
-  double getHCPPuttingSlopes(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpPuttingSlopes);
+  double getHCPPuttingSlopes(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpPuttingSlopes);
 
-  double getHCPPutting10mMore(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpPutting10m);
+  double getHCPPutting10mMore(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpPutting10m);
 
-  double getHCPPutting9Holes(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpPutting9H, 9, 21);
+  double getHCPPutting9Holes(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpPutting9H, 9, 21);
 
-  double getHCPPutting18Holes(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpPutting18H, 23, 41);
+  double getHCPPutting18Holes(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpPutting18H, 23, 41);
 
-  double getHCPRollingChip10m(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpRollingChip10m);
+  double getHCPRollingChip10m(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpRollingChip10m);
 
-  double getHCPRollingChip20m30m(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpRollingChip20m30m);
+  double getHCPRollingChip20m30m(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpRollingChip20m30m);
 
-  double getHCPHighChip(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpHighChip);
+  double getHCPHighChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpHighChip);
 
-  double getHCPHighChipRough(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpHighChipRough);
+  double getHCPHighChipRough(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpHighChipRough);
 
-  double getHCPLobChip(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpLobChip);
+  double getHCPLobChip(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpLobChip);
 
-  double getHCPWedging(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpWedging);
+  double getHCPWedging(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpWedging);
 
-  double getHCPBunker10mLess(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpBunker10mLess);
+  double getHCPBunker10mLess(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpBunker10mLess);
 
-  double getHCPBunker10mPlus(List<int> scores) =>
-      _getHCPMeters(scores, HCPConstants.hcpBunker10mPlus);
+  double getHCPBunker10mPlus(List<int> scores) => _getHCPMeters(scores, HCPConstants.hcpBunker10mPlus);
 
   double getHCPAroundTheGreen9Holes(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpAroundTheGreen9Holes, 0, 150,
-          defaultMinHcp: -8, defaultMaxHcp: 39);
+      _getHCPHoles(scores, HCPConstants.hcpAroundTheGreen9Holes, 0, 150, defaultMinHcp: -8, defaultMaxHcp: 39);
 
-  double getHCPSwing(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 15);
+  double getHCPSwing(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 15);
 
-  double getHCPHolesSwing(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);
+  double getHCPHolesSwing(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);
 
   String getHCPSwingHolesLabel() {
     double hcp = getHCP()!;
@@ -249,8 +227,7 @@ class TestingProvider with ChangeNotifier {
     return hcpLabel;
   }
 
-  double getHCPTeeShot(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpTeeShot, 1, 14);
+  double getHCPTeeShot(List<int> scores) => _getHCPHoles(scores, HCPConstants.hcpTeeShot, 1, 14);
 
   Future<void> getTest(String nameTest) async {
     try {
