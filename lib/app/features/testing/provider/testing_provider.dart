@@ -34,7 +34,7 @@ class TestingProvider with ChangeNotifier {
 
   double getHCPFontSize() {
     double fontSize = 28;
-    if (getHCP() != null && getHCP()! >= 36.0) {
+    if (hcpString.compareTo("36-54") == 0) {
       fontSize = 22;
     }
     return fontSize;
@@ -144,7 +144,7 @@ class TestingProvider with ChangeNotifier {
   }
 
   double getPercentage() {
-    if(optionModel!=null) {
+    if (optionModel != null) {
       int maxScore = optionModel!.maxScore!;
       if (isSwingFixingDistance()) {
         maxScore = maxScore * 2;
