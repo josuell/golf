@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
@@ -150,9 +151,12 @@ class _BoosterPageState extends State<BoosterPage> {
                 word.endingTest.toUpperCase(),
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
-              onPressed: () {
-                testingProvider.resetTestOptions();
-                Navigator.pop(context);
+              onPressed: () async {
+                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                await provider.getTestingHomeData(context).then((value) {
+                  testingProvider.resetTestOptions();
+                  Navigator.pop(context);
+                });
               })
         ],
       );
