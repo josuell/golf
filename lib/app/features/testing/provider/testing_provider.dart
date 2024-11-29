@@ -304,7 +304,7 @@ class TestingProvider with ChangeNotifier {
     setTestReadyToFinish();
     print("HCP :  ${optionModel!.hcp}");
     print("ready :  isTestReadyToFinish}");
-    //saveTesting();
+    saveTesting();
   }
 
   void setHCPByGame(List<int> scores) {

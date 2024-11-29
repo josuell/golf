@@ -30,6 +30,7 @@ class _MyScoreState extends State<MyScore> {
   bool areScoresValid = false;
   late List<bool> areToursValid;
   late int nbTour;
+  int activeIndex = 0;
 
   @override
   void initState() {
@@ -79,14 +80,13 @@ class _MyScoreState extends State<MyScore> {
   }
 
   Widget buildScore(int countTour, List<Map<String, List<int>>> distances) {
+
     AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(
       builder: (context, provider, child) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           if (provider.hasError) {
             provider.resetErrorValue();
-            var word;
-
             DialogUtils.showMessageDialog(
               context,
               text: word.taskUnresolved,
@@ -98,72 +98,87 @@ class _MyScoreState extends State<MyScore> {
         });
 
         return Flexible(
-          child: Column(
-            mainAxisSize: MainAxisSize.min,
+          child: ListView(
+            shrinkWrap: true,
+            physics: const PageScrollPhysics(),
             children: List.generate(countTour, (index) {
-              return Flexible(
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    const Gap(32),
-                    Visibility(
-                      visible: countTour > 1,
-                      child: Align(
-                        alignment: Alignment.centerLeft,
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              "${word.round} ${index + 1}",
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayLarge!
-                                  .copyWith(
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold,
-                                  ),
-                            ),
-                            const Gap(15),
-                          ],
+              final isCurrentLevelActive = index <= activeIndex;
+
+              return IgnorePointer(
+                ignoring: !isCurrentLevelActive,
+                child: Opacity(
+                  opacity: isCurrentLevelActive ? 1.0 : 0.5,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      const Gap(32),
+                      Visibility(
+                        visible: countTour > 1,
+                        child: Align(
+                          alignment: Alignment.centerLeft,
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                "${word.round} ${index + 1}",
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displayLarge!
+                                    .copyWith(
+                                  color: Colors.white,
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              const Gap(15),
+                            ],
+                          ),
                         ),
                       ),
-                    ),
-                    DropdownScore(
-                      distances,
-                      onItemSelected: (key, value) {
-                        setState(() {
-                          if (value != null) {
-                            selectedScores[key] = value;
-                            listSelectedScores[index][key] = value;
-
+                      DropdownScore(
+                        distances,
+                        onItemSelected: (key, value) {
+                          setState(() {
+                            if (value != null) {
+                              selectedScores[key] = value;
+                              listSelectedScores[index][key] = value;
+                            }
+                            areToursValid[index] =
+                                checkScores(listSelectedScores[index]);
+                          });
+                        },
+                      ),
+                      const Gap(32),
+                      CustomButton(
+                        borderColor: Colors.transparent,
+                        backgroundColor: areToursValid[index]
+                            ? ColorsPallete.green80
+                            : ColorsPallete.gray10,
+                        text: Text(
+                          ((index + 1 < countTour)
+                              ? word.validateTour
+                              : word.validateScore)
+                              .toUpperCase(),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                            color: Colors.white,
+                          ),
+                        ),
+                        onPressed: () {
+                          if (areToursValid[index]) {
+                            setState(() {
+                              // Passer au niveau suivant
+                              activeIndex = index + 1;
+                            });
                           }
-                          areToursValid[index] =
-                              checkScores(listSelectedScores[index]);
-                        });
 
-                      },
-                    ),
-                    const Gap(32),
-                    CustomButton(
-                      borderColor: Colors.transparent,
-                      backgroundColor: areToursValid[index]
-                          ? ColorsPallete.green80
-                          : ColorsPallete.gray10,
-                      text: Text(
-                        ((index+1<countTour)?word.validateTour:word.validateScore).toUpperCase(),
-                        style: const TextStyle(
-                          fontWeight: FontWeight.bold,
-                          color: Colors.white,
-                        ),
+                          if (areToursValid.every((value) => value)) {
+                            provider.actionOnScoreValid([selectedScores]);
+                          }
+                        },
                       ),
-                      onPressed: () {
-                        if (areToursValid.every((value) => value)) {
-                          provider.actionOnScoreValid([selectedScores]);
-                        }
-                      },
-                    ),
-                  ],
+                    ],
+                  ),
                 ),
               );
             }),

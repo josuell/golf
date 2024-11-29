@@ -19,8 +19,7 @@ class OptionModel {
   List<Map<String, int>>? listSelectedScores;
   String? situationKey;
   int? maxScore;
-
-  String? calculationType;
+bool isStroke;
 
   OptionModel({
     this.uuid,
@@ -33,7 +32,7 @@ class OptionModel {
     this.nbTour,
     this.nameTestSelected,
     this.maxScore,
-  this.calculationType
+  required this.isStroke
   });
 
   void setMaxScore() {

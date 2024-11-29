@@ -9,7 +9,7 @@ part of 'boost_model.dart';
 BoostModel _$BoostModelFromJson(Map<String, dynamic> json) => BoostModel(
       error: json['error'] as bool,
       message: json['message'] as String,
-      recommendation: RecommendationModel.fromJson(
+      recommendation: DetailRecommendation.fromJson(
           json['recommendation'] as Map<String, dynamic>),
       boost: Boost.fromJson(json['boost'] as Map<String, dynamic>),
     );

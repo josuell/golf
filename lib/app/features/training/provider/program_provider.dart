@@ -3,6 +3,7 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_service.dart';
+import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
@@ -40,6 +41,18 @@ class ProgramProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> changeProgramFromTest(List<RecommendationModel> program) async {
+    programsFromSearch.clear();
+    for (var recommendationProgram in program) {
+      programs.add(ProgramModel(id: recommendationProgram.id,
+          name: recommendationProgram.name,
+          imageUrl: recommendationProgram.imageUrl,
+          specifications: recommendationProgram.specifications,
+          uuid: recommendationProgram.uuid));
+    }
+        programsFromSearch = programs;
+  }
+
   void setErrorValue({
     required bool hasError,
     String? errorMessage = "",
@@ -55,7 +68,7 @@ class ProgramProvider with ChangeNotifier {
     programsFromSearch = programs
         .where(
           (element) => element.name.toLowerCase().contains(value.toLowerCase()),
-        )
+    )
         .toList();
     notifyListeners();
   }
@@ -91,7 +104,7 @@ class ProgramProvider with ChangeNotifier {
     subProgramsFromSearch = subPrograms
         .where(
           (element) => element.name.toLowerCase().contains(value.toLowerCase()),
-        )
+    )
         .toList();
     notifyListeners();
   }

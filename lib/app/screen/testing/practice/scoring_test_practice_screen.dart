@@ -139,7 +139,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: BoosterPage(
-                            recommandations: testingProvider.recommendations,
+                            recommendations: testingProvider.recommendations,
                             nameTest: testingProvider.executedTest!.nameTest!,
                           ),
                         ),

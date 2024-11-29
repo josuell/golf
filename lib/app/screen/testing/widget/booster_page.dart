@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
-import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -12,26 +12,24 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../features/testing/provider/testing_provider.dart';
 import '../../../widgets/button/custom_button.dart';
-import '../practice/starting_test_practice_screen.dart';
 
 class BoosterPage extends StatefulWidget {
   final String nameTest;
-  final BoostModel? recommandations;
+  final BoostModel? recommendations;
 
-  const BoosterPage(
-      {required this.recommandations, required this.nameTest, super.key});
+  const BoosterPage({required this.recommendations, required this.nameTest, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
 }
 
 class _BoosterPageState extends State<BoosterPage> {
-  late BoostModel recommandations;
+  late BoostModel recommendations;
 
   @override
   void initState() {
     super.initState();
-    recommandations = widget.recommandations!;
+    recommendations = widget.recommendations!;
   }
 
   @override
@@ -46,17 +44,11 @@ class _BoosterPageState extends State<BoosterPage> {
             children: [
               Expanded(
                 child: InkWell(
-                  onTap: () {
-                    recommandations.recommendation.uuid;
-                    ProgramModel program = ProgramModel(
-                        id: recommandations.recommendation.id,
-                        name: recommandations.recommendation.name,
-                        imageUrl: recommandations.recommendation.imageUrl,
-                        specifications: recommandations.recommendation
-                            .specifications,
-                        uuid: recommandations.recommendation.uuid);
-                    pushWithNavBar(context, MaterialPageRoute(
-                        builder: (_) => SubProgramScreen(program: program)));
+                  onTap: () async {
+                    ProgramProvider provider = Provider.of<ProgramProvider>(context, listen: false);
+                    await provider
+                        .changeProgramFromTest(recommendations.recommendation.programs)
+                        .then((onValue) => pushWithNavBar(context, MaterialPageRoute(builder: (_) => const ProgramsScreen())));
                   },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -65,15 +57,12 @@ class _BoosterPageState extends State<BoosterPage> {
                         padding: const EdgeInsets.only(bottom: 8.0),
                         child: Center(
                           child: Text(
-                            '${word.recommendation} ',
+                            word.recommendation,
                             maxLines: 2,
                             textAlign: TextAlign.center,
                             softWrap: true,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                wordSpacing: 2.0,
-                                color: ColorsPallete.blue80,
-                                fontWeight: FontWeight.bold),
+                            style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ),
@@ -85,10 +74,11 @@ class _BoosterPageState extends State<BoosterPage> {
                           ),
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(16),
-                            child: Image.network(recommandations.recommendation
-                                .imageUrl,fit: BoxFit.fill,),
-                          )
-                      )
+                            child: Image.network(
+                              recommendations.recommendation.imageUrl,
+                              fit: BoxFit.fill,
+                            ),
+                          ))
                     ],
                   ),
                 ),
@@ -102,11 +92,7 @@ class _BoosterPageState extends State<BoosterPage> {
                       height: 60,
                       color: ColorsPallete.blue80,
                     ),
-                    Center(
-                        child: Text(word.where,
-                            style: const TextStyle(
-                                color: ColorsPallete.blue80,
-                                fontWeight: FontWeight.bold))),
+                    Center(child: Text(word.where, style: const TextStyle(color: ColorsPallete.blue80, fontWeight: FontWeight.bold))),
                     Container(
                       width: 1,
                       height: 60,
@@ -118,16 +104,13 @@ class _BoosterPageState extends State<BoosterPage> {
               Expanded(
                 child: InkWell(
                   onTap: () {
-                    recommandations.boost.uuid;
                     SpeedTrainingModel speedTraining = SpeedTrainingModel(
-                        id: recommandations.boost.id,
-                        uuid: recommandations.boost.uuid,
-                        imageUrl: recommandations.boost.imageUrl,
-                        title: recommandations.boost.title,
-                        isActive: recommandations.boost.isActive);
-                    pushWithNavBar(context, MaterialPageRoute(
-                        builder: (_) =>
-                            SubThemeScreen(speedTraining: speedTraining)));
+                        id: recommendations.boost.id,
+                        uuid: recommendations.boost.uuid,
+                        imageUrl: recommendations.boost.imageUrl,
+                        title: recommendations.boost.title,
+                        isActive: recommendations.boost.isActive);
+                    pushWithNavBar(context, MaterialPageRoute(builder: (_) => SubThemeScreen(speedTraining: speedTraining)));
                   },
                   child: Column(
                     children: [
@@ -140,10 +123,7 @@ class _BoosterPageState extends State<BoosterPage> {
                             textAlign: TextAlign.center,
                             softWrap: true,
                             overflow: TextOverflow.ellipsis,
-                            style: const TextStyle(
-                                wordSpacing: 2.0,
-                                color: ColorsPallete.blue80,
-                                fontWeight: FontWeight.bold),
+                            style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                           ),
                         ),
                       ),
@@ -155,7 +135,7 @@ class _BoosterPageState extends State<BoosterPage> {
                             borderRadius: BorderRadius.circular(16),
                             border: Border.all(color: Colors.grey),
                           ),
-                          child: Image.network(recommandations.boost.imageUrl))
+                          child: Image.network(recommendations.boost.imageUrl))
                     ],
                   ),
                 ),
@@ -168,16 +148,11 @@ class _BoosterPageState extends State<BoosterPage> {
               borderColor: Colors.transparent,
               text: Text(
                 word.endingTest.toUpperCase(),
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, color: Colors.white),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () {
-                pushWithoutNavBar(
-                    context,
-                    MaterialPageRoute(
-                        builder: (_) =>
-                            StartingTestPracticeScreen(
-                                testingProvider.executedTest!)));
+                testingProvider.resetTestOptions();
+                Navigator.pop(context);
               })
         ],
       );
