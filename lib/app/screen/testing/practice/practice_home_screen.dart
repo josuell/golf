@@ -41,7 +41,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
           double? autGreenValue;
           double? attGreenValue;
           double? faceOffValue;
-          if (!provider.isLoading) {
+          if (!provider.isLoading && provider.practicePercentList.isNotEmpty) {
             puttingValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;
             autGreenValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.autGreen)).first.value;
             attGreenValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.attGreen)).first.value;
