@@ -170,7 +170,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () {
-                pushWithoutNavBar(
+                Navigator.pushReplacement(
                     context,
                     MaterialPageRoute(
                         builder: (_) =>
