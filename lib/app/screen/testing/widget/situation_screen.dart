@@ -5,7 +5,7 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 
 class SituationScreen extends StatefulWidget {
-  final List<Map<String, String>> situations;
+  final List<Map<String, String>>? situations;
   final Function(String value) onItemSelected;
 
   const SituationScreen(this.situations, this.onItemSelected, {super.key});
@@ -22,7 +22,7 @@ class _SituationScreenState extends State<SituationScreen> {
   void initState() {
     super.initState();
 
-    situationValues = widget.situations.map((map) => map["value"]!).toList();
+    situationValues = widget.situations!.map((map) => map["value"]!).toList();
     situationModel = situationValues.first;
 
     int idKey = situationValues.indexOf(situationModel);
@@ -86,7 +86,7 @@ class _SituationScreenState extends State<SituationScreen> {
   }
 
   String getKeyByValue(int idKey) {
-    List<String> situationKeys = widget.situations.map((map) => map["key"]!).toList();
+    List<String> situationKeys = widget.situations!.map((map) => map["key"]!).toList();
     return situationKeys[idKey];
   }
 }

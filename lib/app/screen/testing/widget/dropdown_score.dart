@@ -4,17 +4,18 @@ import 'package:gap/gap.dart';
 import '../../../../core/theme/color_pallete.dart';
 
 class DropdownScore extends StatefulWidget {
-  final List<Map<String, List<int>>> score;
+  final List<Map<String, List<int?>>> score;
   final Function(String key, int? value) onItemSelected;
+  final Map<String, int?>? initialScores;
 
-  const DropdownScore(this.score, {super.key, required this.onItemSelected});
+  const DropdownScore(this.score, {super.key, required this.onItemSelected, this.initialScores});
 
   @override
   State<DropdownScore> createState() => _DropdownScoreState();
 }
 
 class _DropdownScoreState extends State<DropdownScore> {
-  late List<Map<String, List<int>>> score;
+  late List<Map<String, List<int?>>> score;
   late Map<String, int?> selectedScores;
   bool areScoresValid = false;
 
@@ -22,7 +23,12 @@ class _DropdownScoreState extends State<DropdownScore> {
   void initState() {
     super.initState();
     score = widget.score;
-    selectedScores = {for (var map in score.first.entries) map.key: null};
+    if(widget.initialScores!=null){
+      selectedScores = widget.initialScores!;
+    }
+    else {
+      selectedScores = {for (var map in score.first.entries) map.key: null};
+    }
 
   }
 
@@ -95,7 +101,7 @@ class _DropdownScoreState extends State<DropdownScore> {
                       widget.onItemSelected(key, value);
                     },
                     isExpanded: true,
-                    items: values.map((int value) {
+                    items: values.map((int? value) {
                       return DropdownMenuItem<int>(
                         value: value,
                         child: Padding(
