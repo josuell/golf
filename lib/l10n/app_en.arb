@@ -1242,6 +1242,10 @@
     "@typeSituation":{
         "description":"Types de situations"
     },
+    "validateTour":"Valider le Tour",
+    "@validateTour":{
+        "description":"Valider Tour"
+    },
     "validateScore":"Valider mes scores",
     "@validateScore":{
         "description":"Valider mes scores"
