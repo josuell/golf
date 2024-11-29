@@ -49,7 +49,7 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
                     backgroundColor: ColorsPallete.green80,
                     borderColor: Colors.transparent,
                     text: Text(
-                      word.start.toUpperCase(),
+                      word.validateScore.toUpperCase(),
                       style: Theme.of(context).textTheme.displayLarge!.copyWith(
                           color: Colors.white, fontWeight: FontWeight.bold),
                     ),

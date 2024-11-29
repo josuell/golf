@@ -18,12 +18,40 @@ class TestingProvider with ChangeNotifier {
   int optionId = 0;
   bool isTestReadyToFinish = false;
   BoostModel? recommendations;
-
   bool isLoading = false;
   bool hasError = false;
   bool? isTeeShot;
   int? gameId;
   final TestingService testService = TestingService();
+
+  String getHCPString() {
+    String hcpString = getHCP().toString();
+    if (gameId == PracticeConstants.swingId || gameId == PracticeConstants.drivingId) {
+      hcpString = getHCPSwingHolesLabel();
+    }
+    return hcpString;
+  }
+
+  double getHCPFontSize() {
+    double fontSize = 28;
+    if (getHCP() != null && getHCP()! >= 36.0) {
+      fontSize = 22;
+    }
+    return fontSize;
+  }
+
+  void resetTestOptions() {
+    optionModel = null;
+    hcpString = "-";
+    points = 0;
+    // int typeId = 0;
+    // int optionId = 0;
+    gameTypeOption = 0;
+    isTestReadyToFinish = false;
+    recommendations = null;
+    isTeeShot = null;
+    notifyListeners();
+  }
 
   List<PracticeHomeModel> _practiceHomeList = [];
 
@@ -48,7 +76,7 @@ class TestingProvider with ChangeNotifier {
   void setupTestOptions(
       LevelModel situation, int typeId, int optionId, String nameTest) {
     if (gameId == PracticeConstants.chippingId && typeId == 3) {
-      optionModel!.nbTour = 4;
+      optionModel!.nbTour = 5;
     }
     if (gameId == PracticeConstants.drivingId) {
       isTeeShot = true;
@@ -59,16 +87,6 @@ class TestingProvider with ChangeNotifier {
     setGameTypeOption();
     optionModel!.setMaxScore();
     setNameTest(nameTest);
-  }
-
-  void resetTestOptions() {
-    points = 0;
-    gameTypeOption = 0;
-    isTestReadyToFinish = false;
-    optionModel = null;
-    recommendations = null;
-    isTeeShot = null;
-    notifyListeners();
   }
 
   void setHCPString(String hcpString) {
@@ -127,11 +145,18 @@ class TestingProvider with ChangeNotifier {
   }
 
   double getPercentage() {
-    return optionModel != null ? (points / optionModel!.maxScore!) : 0;
+    int maxScore = optionModel!.maxScore!;
+    if (isSwingFixingDistance()) {
+      maxScore = maxScore * 2;
+    }
+    return optionModel != null ? (points / maxScore) : 0;
   }
 
-  int getTotalPoints(List<int> scores) =>
-      scores.fold(0, (sum, score) => sum + score);
+  int getTotalPoints(List<int> scores) {
+    int totalPoints = scores.fold(0, (sum, score) => sum + score);
+    totalPoints = getPointsForSwing(totalPoints);
+    return totalPoints;
+  }
 
   double _getHCPMeters(List<int> scores, List<double> hcpValues) {
     int totalPoints = getTotalPoints(scores);
@@ -145,6 +170,8 @@ class TestingProvider with ChangeNotifier {
       {double defaultMinHcp = -7, double defaultMaxHcp = 36}) {
     late double hcpResult;
     int totalPoints = getTotalPoints(scores);
+    print("totalPoindeddedt $totalPoints ");
+    print("hcpValues ${hcpValues[4]} ");
 
     if (totalPoints >= maxPoints) {
       hcpResult = hcpValues[maxPoints] ?? defaultMinHcp;
@@ -172,7 +199,7 @@ class TestingProvider with ChangeNotifier {
       _getHCPMeters(scores, HCPConstants.hcpPutting10m);
 
   double getHCPPutting9Holes(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpPutting9H, 21, 21);
+      _getHCPHoles(scores, HCPConstants.hcpPutting9H, 9, 21);
 
   double getHCPPutting18Holes(List<int> scores) =>
       _getHCPHoles(scores, HCPConstants.hcpPutting18H, 23, 41);
@@ -206,7 +233,7 @@ class TestingProvider with ChangeNotifier {
           defaultMinHcp: -8, defaultMaxHcp: 39);
 
   double getHCPSwing(List<int> scores) =>
-      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 14);
+      _getHCPHoles(scores, HCPConstants.hcpSwing, 1, 15);
 
   double getHCPHolesSwing(List<int> scores) =>
       _getHCPHoles(scores, HCPConstants.hcpSwingHoles, 1, 15);
@@ -271,14 +298,13 @@ class TestingProvider with ChangeNotifier {
     for (var map in listSelectedScores) {
       scores.addAll(map.values);
     }
-
     setHCPByGame(scores);
     setPoints(scores);
     optionModel!.listSelectedScores = listSelectedScores;
     setTestReadyToFinish();
     print("HCP :  ${optionModel!.hcp}");
     print("ready :  isTestReadyToFinish}");
-    saveTesting();
+    //saveTesting();
   }
 
   void setHCPByGame(List<int> scores) {
@@ -301,7 +327,7 @@ class TestingProvider with ChangeNotifier {
         setHCPSwing(scores);
         break;
       case PracticeConstants.drivingId:
-        setHCPSwing(scores);
+        setHCP(getHCPTeeShot(scores));
         break;
     }
   }
@@ -402,8 +428,18 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
+  bool isSwingFixingDistance() {
+    return gameId == PracticeConstants.swingId && typeId == 1;
+  }
+
+  int getPointsForSwing(int points) {
+    if (isSwingFixingDistance()) {
+      points = points * 2;
+    }
+    return points;
+  }
+
   void setHCPSwing(List<int> scores) {
-    print("TypeId $typeId");
     setHCP(typeId == 0 ? getHCPSwing(scores) : getHCPHolesSwing(scores));
   }
 }
