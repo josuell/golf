@@ -297,8 +297,9 @@
     "typeSituation":"Types de situations",
     "validateScore":"Valider mes scores",
     "totalCoup":"Total de coups",
-    "toalµPoint":"Total de points",
+    "totalPoint":"Total de points",
     "ballIn":"In",
     "out":"Out",
+    "validateTour":"Valider le Tour",
     "round":"Tour"
 }

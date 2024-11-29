@@ -80,13 +80,15 @@ class _BoosterPageState extends State<BoosterPage> {
                       Container(
                           height: 94,
                           width: 300,
-                          decoration: BoxDecoration(
+                          decoration: const BoxDecoration(
                             color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.grey),
                           ),
-                          child: Image.network(recommandations.recommendation
-                              .imageUrl))
+                          child: ClipRRect(
+                            borderRadius: BorderRadius.circular(16),
+                            child: Image.network(recommandations.recommendation
+                                .imageUrl,fit: BoxFit.fill,),
+                          )
+                      )
                     ],
                   ),
                 ),
