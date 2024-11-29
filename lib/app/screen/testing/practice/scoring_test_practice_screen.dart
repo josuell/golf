@@ -110,6 +110,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
               children: [
                 SingleChildScrollView(
                   child: Column(
+                    mainAxisSize: MainAxisSize.min,
                     children: [
                       Column(
                         children: [
@@ -133,7 +134,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(test),
+                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(testingProvider.optionModel!),
                       Visibility(
                         visible: testingProvider.recommendations!=null,
                         child: Padding(
