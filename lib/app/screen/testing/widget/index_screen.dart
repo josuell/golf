@@ -55,9 +55,9 @@ class _IndexScreenState extends State<IndexScreen> {
                     labelIndicator: "",
                     labelIndicatorStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 32),
                     backgroundColor: ColorsPallete.blue10,
-                     title: (testingProvider.optionModel?.calculationType?.compareTo("score")==0)?word.totalPoint:word.totalCoup,
+                     title: (testingProvider.optionModel!=null && testingProvider.optionModel!.isStroke)?word.totalCoup:word.totalPoint,
                     titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                    color: (testingProvider.optionModel?.calculationType?.compareTo("score")==0)?ColorsPallete.green60:ColorsPallete.orange90,
+                    color: (testingProvider.optionModel!=null && testingProvider.optionModel!.isStroke)?ColorsPallete.orange90:ColorsPallete.green60,
                   ),
                 )
               ],
