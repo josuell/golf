@@ -27,9 +27,11 @@ class PracticeConstants{
   static const int highChip25m = 13;
   static const int highChip30m = 14;
 
-  static const int lobChip10m = 11;
-  static const int lobChip15m = 12;
-  static const int lobChip20m = 13;
+  static const int lobChip10m = 20;
+  static const int lobChip15m = 21;
+  static const int lobChip20m = 22;
+
+  static const int chip9T = 30;
 
   static const String roughKey ="rough";
 
