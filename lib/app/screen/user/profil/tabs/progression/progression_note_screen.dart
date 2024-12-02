@@ -86,7 +86,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   }
 
   Future<void> getNote() async {
-    var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
+    var progressionProvider =
+        Provider.of<ProgressionProvider>(context, listen: false);
     await progressionProvider.getNote(widget.sector).then((value) {
       setState(() {
         for (var element in progressionProvider.progressionNoteList) {
@@ -123,7 +124,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
-      body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
+      body: Consumer2<PlanProvider, ProgressionProvider>(
+          builder: (context, planProvider, progressionProvider, _) {
         Future.delayed(const Duration(seconds: 3), () {
           if (planProvider.hasError || progressionProvider.hasError) {
             planProvider.resetError();
@@ -162,7 +164,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                           child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                padding:
+                                    const EdgeInsets.symmetric(horizontal: 16),
                                 child: Container(
                                   padding: const EdgeInsets.all(16),
                                   decoration: BoxDecoration(
@@ -170,7 +173,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                                     borderRadius: BorderRadius.circular(16),
                                   ),
                                   child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    crossAxisAlignment:
+                                        CrossAxisAlignment.start,
                                     children: [
                                       Row(
                                         children: [
@@ -289,7 +293,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList.map((element) => element.videoUuid).contains(video!.videoUuid)) {
+            if (videoList
+                .map((element) => element.videoUuid)
+                .contains(video!.videoUuid)) {
               _videoAlreadyAddedDialog();
             } else {
               if (videoList.length >= 2) {
@@ -315,7 +321,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList.map((element) => element.videoUuid).contains(video!.videoUuid)) {
+            if (videoList
+                .map((element) => element.videoUuid)
+                .contains(video!.videoUuid)) {
               _videoAlreadyAddedDialog();
             } else {
               if (videoList.length >= 3) {
@@ -356,7 +364,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     return data;
   }
 
-  Future<void> sendData(Map<String, dynamic> data, ProgressionProvider progressionProvider) async {
+  Future<void> sendData(Map<String, dynamic> data,
+      ProgressionProvider progressionProvider) async {
     var body = FormData.fromMap(data);
     await progressionProvider.sendNote(body, fetchError: false).then((value) {
       getNote();
@@ -382,11 +391,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   }) {
     setState(() {
       if (note.advices.length <= 1) {
-        if (note.advices.isEmpty) {
-          note.advices.add(text);
-        } else {
-          note.advices[index] = text;
-        }
+        note.advices.add(text);
       } else {
         note.advices[index] = text;
       }
@@ -442,7 +447,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     ),
                   );
                   await sendData(data, progression).then((value) {
-                    _position!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
+                    _position!.details!.audios.removeWhere(
+                        (element) => element.audioKey == audio.audioKey);
                   });
                 },
               ),
@@ -456,7 +462,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
+              initialText: _position!.details!.advices.isNotEmpty
+                  ? _position!.details!.advices.first
+                  : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _position!.details!,
@@ -476,7 +484,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
+              initialText: _position!.details!.advices.isNotEmpty
+                  ? _position!.details!.advices.last
+                  : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _position!.details!,
@@ -571,7 +581,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   );
 
                   await sendData(data, progression).then((value) {
-                    _movement!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
+                    _movement!.details!.audios.removeWhere(
+                        (element) => element.audioKey == audio.audioKey);
                   });
                 },
               ),
@@ -585,7 +596,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              initialText: _movement!.details!.advices.isNotEmpty ? _movement!.details!.advices.first : "",
+              initialText: _movement!.details!.advices.isNotEmpty
+                  ? _movement!.details!.advices.first
+                  : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _movement!.details!,
@@ -605,7 +618,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _movement!.details!.advices.length >= 2 ? _movement!.details!.advices.last : "",
+              initialText: _movement!.details!.advices.isNotEmpty
+                  ? _movement!.details!.advices.last
+                  : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _movement!.details!,
@@ -699,7 +714,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   );
 
                   await sendData(data, progression).then((value) {
-                    _exercise!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
+                    _exercise!.details!.audios.removeWhere(
+                        (element) => element.audioKey == audio.audioKey);
                   });
                 },
               ),
@@ -713,7 +729,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              initialText: _exercise!.details!.advices.isNotEmpty ? _exercise!.details!.advices.first : "",
+              initialText: _exercise!.details!.advices.isNotEmpty
+                  ? _exercise!.details!.advices.first
+                  : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _exercise!.details!,
@@ -733,7 +751,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _exercise!.details!.advices.length >= 2 ? _exercise!.details!.advices.last : "",
+              initialText: _exercise!.details!.advices.isNotEmpty
+                  ? _exercise!.details!.advices.last
+                  : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _exercise!.details!,
