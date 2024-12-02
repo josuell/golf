@@ -60,24 +60,30 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                         ),
                       ),
                     ),
+                    const Gap(32),
                     const SliderProgression(45, 3),
-                    /*todo : boucle un nom de test et appel evaluated_physic*/
-                    const Row(
-                      children: [
-                        Expanded(child: Padding(
-                          padding: EdgeInsets.all(10.0),
-                          child: EvaluatedPhysic(1,"Test "),
-                        )),
-                      ],
+                    ListView.builder(
+                      itemCount: 4,
+                      shrinkWrap: true,
+                      physics: const NeverScrollableScrollPhysics(),
+                      itemBuilder: (BuildContext context, int index) {
+                        return  Padding(
+                          padding: const EdgeInsets.symmetric(vertical: 16.0),
+                          child: EvaluatedPhysic(index+1, "resultat")
+                        );
+                      },
                     )
                   ],
                 ),
               ),
             ),
           ),
-          const Padding(
-            padding: EdgeInsets.all(16.0),
-            child: BoosterPage(recommandations: null, nameTest: '',),
+          const Visibility(
+            visible: false,
+            child: Padding(
+              padding: EdgeInsets.all(16.0),
+              child: BoosterPage(nameTest: '', recommendations: null,),
+            ),
           ),
                   ],
                 )),
