@@ -1,13 +1,13 @@
 class TubeChartModel {
-  late int value;
+  double? value;
   late String xDownLabel;
-  late int xUpLabel;
+  int? xUpLabel;
   late String index;
 
   TubeChartModel({
-    required this.value,
+    this.value,
     required this.xDownLabel,
-    required this.xUpLabel,
+    this.xUpLabel,
     required this.index,
   });
 }

@@ -16,11 +16,10 @@ class OptionModel {
   double? hcp;
   int? nbTour;
   Map<String, int>? selectedScores;
-  List<Map<String, int>>? listSelectedScores;
+  List<Map<String, int?>>? listSelectedScores;
   String? situationKey;
   int? maxScore;
-
-  String? calculationType;
+bool isStroke;
 
   OptionModel({
     this.uuid,
@@ -33,7 +32,7 @@ class OptionModel {
     this.nbTour,
     this.nameTestSelected,
     this.maxScore,
-  this.calculationType
+  required this.isStroke
   });
 
   void setMaxScore() {
@@ -41,7 +40,7 @@ class OptionModel {
     List<int> firstList = firstMap.values.first;
     int maxPoints = firstList.last;
     print("length ${firstMap.length}");
-    maxScore = maxPoints * firstMap.length;
+    maxScore = maxPoints * firstMap.length*(nbTour??1);
   }
 
   factory OptionModel.fromJson(Map<String, dynamic> json) => _$OptionModelFromJson(json);
