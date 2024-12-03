@@ -4,7 +4,7 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_test.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
@@ -49,7 +49,10 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 thumbnail: SvgPicture.asset(
                                   AppIconAssets.physicIcon,
                                   height: 73,
-                                  color: Colors.white,
+                                  colorFilter: const ColorFilter.mode(
+                                    Colors.white,
+                                    BlendMode.srcIn,
+                                  ),
                                 ),
                                 percentValue: [
                                   PercentTestingModel(value: 82, label: word.speed),
@@ -66,7 +69,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
-                                  pushScreen(context, screen: const TestingPhysicScreen(false, true));
+                                  pushScreen(context, screen: StartPhysicTest());
                                 },
                               ),
                               const Gap(16),

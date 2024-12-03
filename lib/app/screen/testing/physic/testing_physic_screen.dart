@@ -12,6 +12,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
@@ -74,12 +75,22 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       body: SafeArea(
           child: Column(
         children: [
+          Padding(
+            padding: const EdgeInsets.only(bottom: 13),
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              child: const CustomAppBar(
+                title: "Test équilibre ",
+              ),
+            ),
+          ),
           SafeArea(
             bottom: false,
             child: CustomBetterPlayer(
               controller: _betterPlayerController!,
             ),
           ),
+
           Container(
             color: ColorsPallete.blue80,
             child: Padding(
