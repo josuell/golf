@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
@@ -142,7 +143,10 @@ class _SpeedingTestState extends State<SpeedingTest> {
                           word.endSpeedTest.toUpperCase(),
                           style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                         ),
-                        onPressed: () async {}),
+                        onPressed: () async {
+                          Navigator.push(context, MaterialPageRoute(
+                              builder: (_) => const BilanPhysicScreen(title: "vitesse",totalHcpLevel: 10,isVitesse: true,)));
+                        }),
                   )
                 ],
               )

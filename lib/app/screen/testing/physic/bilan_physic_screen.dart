@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
@@ -10,14 +11,23 @@ import '../../../widgets/bar/custom_app_bar.dart';
 
 class BilanPhysicScreen extends StatefulWidget {
   final String title;
-
-  const BilanPhysicScreen(this.title, {super.key});
+final int totalHcpLevel;
+final bool isVitesse;
+  const BilanPhysicScreen( {required this.title,required this.totalHcpLevel,required this.isVitesse,super.key});
 
   @override
   State<BilanPhysicScreen> createState() => _BilanPhysicScreenState();
 }
 
 class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
+  int totalHcp = 0;
+
+  @override
+  void initState() {
+    super.initState();
+    totalHcp = widget.totalHcpLevel;
+  }
+
   @override
   Widget build(BuildContext context) {
   TextTheme textTheme = Theme.of(context).textTheme;
@@ -61,8 +71,8 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                       ),
                     ),
                     const Gap(32),
-                    const SliderProgression(45, 3),
-                    ListView.builder(
+                    SliderProgression(45, totalHcp),
+                    (widget.isVitesse)?ListView.builder(
                       itemCount: 4,
                       shrinkWrap: true,
                       physics: const NeverScrollableScrollPhysics(),
@@ -72,7 +82,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                           child: EvaluatedPhysic(index+1, "resultat")
                         );
                       },
-                    )
+                    ):SpeedBalanceScreen()
                   ],
                 ),
               ),

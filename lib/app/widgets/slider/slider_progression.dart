@@ -53,7 +53,7 @@ double heightLine = 28.68;
                 ),
         ),
         ...List.generate(widget.hcpLevel, (index) {
-          double positionFactor = (index + 1) / 5;
+          double positionFactor = (index + 1) / (widget.hcpLevel+1);
           return Positioned(
             left: MediaQuery.of(context).size.width * positionFactor,
             child: Container(
