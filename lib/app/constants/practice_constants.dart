@@ -49,7 +49,3 @@ class PracticeConstants{
   static const int wedging50m70m = 10;
   static const int wedging70m90m = 11;
 }
-
-
-
-
