@@ -129,14 +129,17 @@ class _BoosterPageState extends State<BoosterPage> {
                         ),
                       ),
                       Container(
-                          height: 94,
-                          width: double.maxFinite,
-                          decoration: BoxDecoration(
-                            color: Colors.white,
-                            borderRadius: BorderRadius.circular(16),
-                            border: Border.all(color: Colors.grey),
-                          ),
-                          child: Image.network(recommendations.boost.imageUrl))
+                        height: 94,
+                        width: double.maxFinite,
+                        decoration: BoxDecoration(
+                          color: Colors.white,
+                          borderRadius: BorderRadius.circular(16),
+                          border: Border.all(color: Colors.grey),
+                        ),
+                        child: Image.network(
+                          recommendations.boost.imageUrl,
+                        ),
+                      )
                     ],
                   ),
                 ),

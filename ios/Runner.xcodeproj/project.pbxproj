@@ -16,6 +16,7 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		9C41086C2BF7303D009952EC /* infoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9C41086E2BF7303D009952EC /* infoPlist.strings */; };
 		A5BA31225AFE01DBA7D30BBD /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 39F2AB2DAA9B770218466121 /* GoogleService-Info.plist */; };
+		EB9EDD2E112D61E91247C420 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2733EF1818F5843F4678ADF7 /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -79,6 +80,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				EB9EDD2E112D61E91247C420 /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -304,7 +306,7 @@
 		};
 		7D8420D5DEC4201508AE03D1 /* [CP] Embed Pods Frameworks */ = {
 			isa = PBXShellScriptBuildPhase;
-			buildActionMask = 8;
+			buildActionMask = 12;
 			files = (
 			);
 			inputFileListPaths = (
@@ -314,7 +316,7 @@
 			outputFileListPaths = (
 				"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks-${CONFIGURATION}-output-files.xcfilelist",
 			);
-			runOnlyForDeploymentPostprocessing = 1;
+			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
 			shellScript = "\"${PODS_ROOT}/Target Support Files/Pods-Runner/Pods-Runner-frameworks.sh\"\n";
 			showEnvVarsInLog = 0;
