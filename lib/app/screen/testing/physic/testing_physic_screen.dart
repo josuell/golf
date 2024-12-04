@@ -105,7 +105,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         fontSize: 20),
                   ),
                   Padding(
-                    padding: const EdgeInsets.symmetric(vertical: 16.0),
+                    padding: const EdgeInsets.only(top: 16.0),
                     child: Row(
                       mainAxisSize: MainAxisSize.min,
                       children: [
