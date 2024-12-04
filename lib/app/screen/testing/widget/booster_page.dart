@@ -15,10 +15,10 @@ import '../../../features/testing/provider/testing_provider.dart';
 import '../../../widgets/button/custom_button.dart';
 
 class BoosterPage extends StatefulWidget {
-  final String nameTest;
+  final String suggestionMessage;
   final BoostModel? recommendations;
 
-  const BoosterPage({required this.recommendations, required this.nameTest, super.key});
+  const BoosterPage({required this.recommendations, required this.suggestionMessage, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -119,7 +119,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         padding: const EdgeInsets.only(bottom: 8.0),
                         child: Center(
                           child: Text(
-                            "${word.booster} ${widget.nameTest}",
+                            " ${widget.suggestionMessage}",
                             maxLines: 2,
                             textAlign: TextAlign.center,
                             softWrap: true,

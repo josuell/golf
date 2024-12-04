@@ -7,12 +7,13 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.da
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../../utils/common.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
 class BilanPhysicScreen extends StatefulWidget {
   final String title;
-  final int totalHcpLevel;
+  final List<String> totalHcpLevel;
   final bool isVitesse;
 
   const BilanPhysicScreen({required this.title, required this.totalHcpLevel, required this.isVitesse, super.key});
@@ -22,7 +23,7 @@ class BilanPhysicScreen extends StatefulWidget {
 }
 
 class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
-  int totalHcp = 0;
+  List<String> totalHcp = [];
 
   @override
   void initState() {
@@ -32,7 +33,8 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
 
   @override
   Widget build(BuildContext context) {
-    TextTheme textTheme = Theme.of(context).textTheme;
+  TextTheme textTheme = Theme.of(context).textTheme;
+  AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
       body: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.dark,
@@ -83,6 +85,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                         ),
                         const Gap(32),
                         SliderProgression(45, totalHcp),
+                        const Gap(16),
                         (widget.isVitesse)
                             ? const SpeedBalanceScreen()
                             : ListView.builder(
@@ -98,14 +101,11 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                     ),
                   ),
                 ),
-                const Visibility(
+                Visibility(
                   visible: false,
                   child: Padding(
-                    padding: EdgeInsets.all(16.0),
-                    child: BoosterPage(
-                      nameTest: '',
-                      recommendations: null,
-                    ),
+                    padding: const EdgeInsets.all(16.0),
+                    child: BoosterPage(suggestionMessage: word.subscriptionApp, recommendations: null,),
                   ),
                 ),
                             ],

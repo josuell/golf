@@ -12,14 +12,14 @@ import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dropdown/label_with_dropdown.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
-class SpeedingTest extends StatefulWidget {
-  const SpeedingTest({super.key});
+class SpeedTest extends StatefulWidget {
+  const SpeedTest({super.key});
 
   @override
-  State<SpeedingTest> createState() => _SpeedingTestState();
+  State<SpeedTest> createState() => _SpeedTestState();
 }
 
-class _SpeedingTestState extends State<SpeedingTest> {
+class _SpeedTestState extends State<SpeedTest> {
   BetterPlayerController? _betterPlayerController;
 
   @override
@@ -151,13 +151,12 @@ class _SpeedingTestState extends State<SpeedingTest> {
                               style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
                             ),
                             onPressed: () async {
-                              print("dans vitesse");
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
                                       builder: (_) => const BilanPhysicScreen(
                                             title: "vitesse",
-                                            totalHcpLevel: 10,
+                                            totalHcpLevel: ['Négatif','0Hcp','5Hcp','10Hcp','15Hcp','20Hcp','25Hcp','30Hcp','36Hcp',],
                                             isVitesse: true,
                                           )));
                             }),
