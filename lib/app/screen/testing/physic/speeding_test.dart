@@ -144,7 +144,7 @@ class _SpeedingTestState extends State<SpeedingTest> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
                         child: CustomButton(
-                            backgroundColor: ColorsPallete.green90,
+                            backgroundColor: ColorsPallete.green80,
                             borderColor: Colors.transparent,
                             text: Text(
                               word.endSpeedTest.toUpperCase(),
