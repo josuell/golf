@@ -112,7 +112,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         Text("0%",
                             style: textTheme.labelSmall!
                                 .copyWith(color: Colors.white)),
-                        const Expanded(child: SliderProgression(60,3)),
+                        const Expanded(child: SliderProgression(60,['','',''])),
                         Text("100%",
                             style: textTheme.labelSmall!
                                 .copyWith(color: Colors.white)),
@@ -222,7 +222,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     backgroundColor: ColorsPallete.green60,
                     text: (word.validate).toUpperCase(),
                     onPressed: () {
-                      pushScreen(context, screen: const BilanPhysicScreen(title: "Bilan",totalHcpLevel: 3,isVitesse: false,));
+                      pushScreen(context, screen: const BilanPhysicScreen(title: "Bilan",totalHcpLevel: ['','',''],isVitesse: false,));
                     },
                   )),
                 )

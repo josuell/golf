@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/speeding_test.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -215,7 +215,7 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
       pushWithoutNavBar(
         context,
         MaterialPageRoute(
-            builder: (_) => const SpeedingTest()
+            builder: (_) => const SpeedTest()
         ));
     } else {
       pushWithoutNavBar(
