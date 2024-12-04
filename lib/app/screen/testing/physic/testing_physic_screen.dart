@@ -26,14 +26,43 @@ class TestingPhysicScreen extends StatefulWidget {
 }
 
 class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
-  bool isMultipleDropdwon = false;
+  bool isMultipleDropdown = false;
   BetterPlayerController? _betterPlayerController;
   int _currentIndex = 0;
   bool _isLastStep = false;
-
-
+  bool _isFirstStep = true;
+  double percentage = 0;
 
   List<TestStep> testSteps = PhysicConstants.testSteps;
+
+  void updateIsLastStep() => _isLastStep = _currentIndex == testSteps.length - 1;
+
+  void updateIsFirstStep() => _isFirstStep = _currentIndex == 0;
+
+  void _nextSteps() {
+    print("is last step $_isLastStep");
+    setState(() {
+      if (!_isLastStep) {
+        _currentIndex++;
+        updateIsLastStep();
+        updateIsFirstStep();
+        print("$_currentIndex = ${testSteps.length - 1}");
+      }
+    });
+  }
+
+  void _previousSteps() {
+    setState(() {
+      _currentIndex--;
+      updateIsLastStep();
+      updateIsFirstStep();
+    });
+  }
+
+  void _backAction() {
+    print("back $_currentIndex = ${testSteps.length - 1}");
+    _isFirstStep ? Navigator.of(context).pop() : _previousSteps();
+  }
 
   @override
   void initState() {
@@ -80,14 +109,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     double availableWidth = MediaQuery.of(context).size.width * 0.4;
     double itemSize = availableWidth / 2.5;
+    final currentData = testSteps[_currentIndex];
 
     return Scaffold(
       body: SafeArea(
         child: Column(
           children: [
-            _buildAppBar(),
+            _buildAppBar(currentData.title),
             _buildVideoPlayer(),
-            _buildTestContent(textTheme, itemSize),
+            _buildTestContent(textTheme, itemSize, currentData.dropDownList),
             _buildFooter(word),
           ],
         ),
@@ -95,13 +125,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  Padding _buildAppBar() {
+  Padding _buildAppBar(String title) {
     return Padding(
       padding: const EdgeInsets.only(bottom: 13),
       child: SizedBox(
         width: MediaQuery.of(context).size.width,
-        child: const CustomAppBar(
-          title: "Test équilibre",
+        child: CustomAppBar(
+          title: title,
         ),
       ),
     );
@@ -116,7 +146,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  Container _buildTestContent(TextTheme textTheme, double itemSize) {
+  Container _buildTestContent(
+      TextTheme textTheme, double itemSize, List<String> choices) {
     return Container(
       color: ColorsPallete.blue80,
       child: Padding(
@@ -125,7 +156,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           children: [
             _buildTestTitle(textTheme),
             _buildSliderProgression(textTheme),
-            _buildDropdowns(),
+            _buildDropdowns(choices),
             _buildResultProgress(textTheme, itemSize),
           ],
         ),
@@ -151,32 +182,41 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-          const Expanded(child: SliderProgression(60, ['', '', ''])),
+          Expanded(child: SliderProgression(percentage, const ['', '', ''])),
           Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
         ],
       ),
     );
   }
 
-  Row _buildDropdowns() {
+  Row _buildDropdowns(List<String> choices) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _buildDropdown(PhysicTest.equilibres),
-        if (isMultipleDropdwon) const Gap(16),
-        if (isMultipleDropdwon) _buildDropdown(PhysicTest.equilibres),
+        _buildDropdown(choices),
+        if (isMultipleDropdown) const Gap(16),
+        if (isMultipleDropdown) _buildDropdown(choices),
       ],
     );
   }
+
+  void setPercentage(int index) {
+    percentage = index * 10;
+  }
+
+  String getPercentageString() => percentage.toString();
 
   Expanded _buildDropdown(List<String> dropdownList) {
     return Expanded(
       child: SizedBox(
         height: 48,
         child: LabelWithDropdown(
-          dropdownList: dropdownList,
-          onChange: (var index, var returns) {},
-        ),
+            dropdownList: dropdownList,
+            onChange: (var index, var returns) {
+              setState(() {
+                setPercentage(index);
+              });
+            }),
       ),
     );
   }
@@ -190,7 +230,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             radius: itemSize,
             lineWidth: 16,
             textPadding: const EdgeInsets.only(top: 16.0, bottom: 16.3),
-            labelValue: "60",
+            labelValue: getPercentageString(),
             labelIndicator: "%",
             labelIndicatorStyle:
                 textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
@@ -218,10 +258,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
-          if (!widget.isFirstStep) _buildPreviousButton(word),
-          if (!widget.isFirstStep) const Gap(24),
-          if (!widget.isLastStep) _buildNextButton(word),
-          if (widget.isLastStep) _buildValidateButton(word),
+          if (!_isFirstStep) ...[_buildPreviousButton(word), const Gap(24)],
+          if (!_isLastStep) _buildNextButton(word),
+          if (_isLastStep) _buildValidateButton(word),
         ],
       ),
     );
@@ -238,7 +277,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               .displayLarge!
               .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
         ),
-        onPressed: () {},
+        onPressed: () {
+          _previousSteps();
+        },
       ),
     );
   }
@@ -248,7 +289,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       child: CustomTextButton(
         backgroundColor: ColorsPallete.green60,
         text: word.next.toUpperCase(),
-        onPressed: () {},
+        onPressed: () {
+          _nextSteps();
+        },
       ),
     );
   }
