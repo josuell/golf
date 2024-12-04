@@ -2,6 +2,7 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
@@ -87,7 +88,10 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
                           padding: const EdgeInsets.only(top: 24.0, bottom: 16),
                           child: Text(
                             "Réaliser les tests physiques pour connaitre vos forces et vos faiblesses à améliorer dans votre swing pour devenir plus régulier ! Mieux bouger c’est mieux jouer !",
-                            style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayLarge!
+                                .copyWith(fontWeight: FontWeight.bold),
                           ),
                         ),
                         screenListTestPhysic(),
@@ -108,7 +112,9 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
 
     final lastItem = hasOddCount ? ConstPhysicTest.physic.last : null;
 
-    final gridItems = hasOddCount ? ConstPhysicTest.physic.sublist(0, ConstPhysicTest.physic.length - 1) : ConstPhysicTest.physic;
+    final gridItems = hasOddCount
+        ? ConstPhysicTest.physic.sublist(0, ConstPhysicTest.physic.length - 1)
+        : ConstPhysicTest.physic;
 
     return Column(
       children: [
@@ -131,7 +137,7 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
               ),
               child: InkWell(
                 onTap: () {
-                  redirectScreen(gridItems[index].name);
+                  redirectToTestingPhysic(index);
                 },
                 child: Column(
                   children: [
@@ -176,7 +182,9 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
                 border: Border.all(color: ColorsPallete.blue80),
               ),
               child: InkWell(
-                onTap: () {redirectScreen(lastItem.name);},
+                onTap: () {
+                  redirectToTestingPhysic(PhysicConstants.coordinationId);
+                },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
@@ -210,19 +218,12 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
     );
   }
 
-  void redirectScreen(String nameTest) {
-    if(nameTest.compareTo(ConstPhysicTest.physic[0].name)==0) {
-      pushWithoutNavBar(
-        context,
-        MaterialPageRoute(
-            builder: (_) => const SpeedTest()
-        ));
+  void redirectToTestingPhysic(int index) {
+    if (index == PhysicConstants.speedId) {
+      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
     } else {
       pushWithoutNavBar(
-        context,
-        MaterialPageRoute(
-            builder: (_) => const TestingPhysicScreen(true, false)
-        ));
+          context, MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)));
     }
   }
 }

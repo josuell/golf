@@ -97,7 +97,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                               ),
                             ),
                           ),
-                          Container(
+                          Container (
                             color: Colors.white,
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Column(
@@ -192,6 +192,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           ),
                                         ),
                                       ),
+
                                       Flexible(
                                         flex: 4,
                                         child: TubeChart(
