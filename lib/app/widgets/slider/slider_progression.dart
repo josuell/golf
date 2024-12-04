@@ -26,7 +26,7 @@ class _SliderProgressionState extends State<SliderProgression> {
   @override
   Widget build(BuildContext context) {
     return
-      Container(
+      SizedBox(
         height: 50,
         child: Stack(
           alignment: Alignment.topCenter,
