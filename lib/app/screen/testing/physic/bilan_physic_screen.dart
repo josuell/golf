@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.da
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../../utils/common.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
@@ -21,6 +22,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
   @override
   Widget build(BuildContext context) {
   TextTheme textTheme = Theme.of(context).textTheme;
+  AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
       body: SafeArea(
           child: Column(
@@ -78,11 +80,11 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
               ),
             ),
           ),
-          const Visibility(
+          Visibility(
             visible: false,
             child: Padding(
-              padding: EdgeInsets.all(16.0),
-              child: BoosterPage(nameTest: '', recommendations: null,),
+              padding: const EdgeInsets.all(16.0),
+              child: BoosterPage(suggestionMessage: word.subscriptionApp, recommendations: null,),
             ),
           ),
                   ],
