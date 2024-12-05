@@ -48,13 +48,10 @@ class PracticeSectorGame extends StatelessWidget {
                     BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
               ),
            ),
-            /*todo: verifieo le column mis anle tubechart de le row mis anle title eto*/
-            Expanded(
-              child: Text(
-                value,
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge!.copyWith(fontSize: 32, color: color),
-              ),
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              style: textTheme.titleLarge!.copyWith(fontSize: 32, color: color),
             ),
           ],
         ),
