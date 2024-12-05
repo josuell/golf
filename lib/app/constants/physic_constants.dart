@@ -11,31 +11,33 @@ class PhysicConstants {
     TestStep(
       title: 'Test équilibre N°1',
       dropDownList: [
-        "Peut tenir 60 secondes sans tomber",
-        "Peut tenir 50 secondes sans tomber",
-        "Peut tenir 45 secondes sans tomber",
-        "Peut tenir 30 secondes sans tomber",
-        "Peut tenir 20 secondes sans tomber",
-        "Peut tenir 15 secondes sans tomber",
-        "Peut tenir 10 secondes sans tomber",
-        "Peut tenir 5 secondes sans tomber",
-        "Ne peut tenir aucune seconde",
-        "Ne s\'est pas essayé"
+        "N° 1 Peut tenir 60 secondes sans tomber",
+        "N° 1 Peut tenir 50 secondes sans tomber",
+        "N° 1 Peut tenir 45 secondes sans tomber",
+        "N° 1 Peut tenir 30 secondes sans tomber",
+        "N° 1 Peut tenir 20 secondes sans tomber",
+        "N° 1 Peut tenir 15 secondes sans tomber",
+        "N° 1 Peut tenir 10 secondes sans tomber",
+        "N° 1 Peut tenir 5 secondes sans tomber",
+        "N° 1 Ne peut tenir aucune seconde",
+        "N° 1 Ne s\'est pas essayé",
+        "N° 1 Essai non conclu"
       ],
     ),
     TestStep(
       title: 'Test équilibre N°2',
       dropDownList: [
-        "N°2 Peut tenir 60 secondes sans tomber",
-        "N°2 Peut tenir 50 secondes sans tomber",
-        "N°2 Peut tenir 45 secondes sans tomber",
-        "N°2 Peut tenir 30 secondes sans tomber",
-        "N°2 Peut tenir 20 secondes sans tomber",
-        "N°2 Peut tenir 15 secondes sans tomber",
-        "N°2 Peut tenir 10 secondes sans tomber",
-        "N°2 Peut tenir 5 secondes sans tomber",
-        "N°2 Ne peut tenir aucune seconde",
-        "N°2 Ne s\'est pas essayé"
+        "N° 2 Peut tenir 60 secondes sans tomber",
+        "N° 2 Peut tenir 50 secondes sans tomber",
+        "N° 2 Peut tenir 45 secondes sans tomber",
+        "N° 2 Peut tenir 30 secondes sans tomber",
+        "N° 2 Peut tenir 20 secondes sans tomber",
+        "N° 2 Peut tenir 15 secondes sans tomber",
+        "N° 2 Peut tenir 10 secondes sans tomber",
+        "N° 2 Peut tenir 5 secondes sans tomber",
+        "N° 2 Ne peut tenir aucune seconde",
+        "N° 2 Ne s\'est pas essayé",
+        "N° 2 Essai non conclu"
       ],
     ),
     TestStep(
@@ -50,22 +52,24 @@ class PhysicConstants {
         "N°3 Peut tenir 10 secondes sans tomber",
         "N°3 Peut tenir 5 secondes sans tomber",
         "N°3 Ne peut tenir aucune seconde",
-        "N°3 Ne s\'est pas essayé"
+        "N°3 Ne s\'est pas essayé",
+        "N°3 Essai non conclu",
       ],
     ),
     TestStep(
       title: 'Test équilibre N°4',
       dropDownList: [
-        "Peut tenir 60 secondes sans tomber",
-        "Peut tenir 50 secondes sans tomber",
-        "Peut tenir 45 secondes sans tomber",
-        "Peut tenir 30 secondes sans tomber",
+        "N° 4 Peut tenir 60 secondes sans tomber",
+        "N° 4 Peut tenir 50 secondes sans tomber",
+        "N° 4 Peut tenir 45 secondes sans tomber",
+        "N° 4 Peut tenir 30 secondes sans tomber",
         "Peut tenir 20 secondes sans tomber",
         "Peut tenir 15 secondes sans tomber",
         "Peut tenir 10 secondes sans tomber",
         "Peut tenir 5 secondes sans tomber",
         "Ne peut tenir aucune seconde",
-        "Ne s\'est pas essayé"
+        "Ne s\'est pas essayé",
+        "Essai non conclu",
       ],
     ),
     TestStep(
@@ -80,7 +84,8 @@ class PhysicConstants {
         "Peut tenir 10 secondes sans tomber",
         "Peut tenir 5 secondes sans tomber",
         "Ne peut tenir aucune seconde",
-        "Ne s\'est pas essayé"
+        "Ne s\'est pas essayé",
+        "Essai non conclu",
       ],
     ),
     TestStep(
@@ -95,8 +100,10 @@ class PhysicConstants {
         "Peut tenir 10 secondes sans tomber",
         "Peut tenir 5 secondes sans tomber",
         "Ne peut tenir aucune seconde",
-        "Ne s\'est pas essayé"
+        "Ne s\'est pas essayé",
+        "Essai non conclu",
       ],
     ),
   ];
+
 }

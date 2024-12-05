@@ -32,6 +32,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool _isLastStep = false;
   bool _isFirstStep = true;
   double percentage = 0;
+  String? selectedValue;
 
   List<TestStep> testSteps = PhysicConstants.testSteps;
 
@@ -46,6 +47,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         _currentIndex++;
         updateIsLastStep();
         updateIsFirstStep();
+        resetPercentage();
         print("$_currentIndex = ${testSteps.length - 1}");
       }
     });
@@ -58,6 +60,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       updateIsFirstStep();
     });
   }
+
+  void resetPercentage() => percentage = 0;
 
   void _backAction() {
     print("back $_currentIndex = ${testSteps.length - 1}");
@@ -111,6 +115,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     double itemSize = availableWidth / 2.5;
     final currentData = testSteps[_currentIndex];
 
+
     return Scaffold(
       body: SafeArea(
         child: Column(
@@ -148,6 +153,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Container _buildTestContent(
       TextTheme textTheme, double itemSize, List<String> choices) {
+    print("Dropdown $choices");
     return Container(
       color: ColorsPallete.blue80,
       child: Padding(
@@ -194,8 +200,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
         _buildDropdown(choices),
-        if (isMultipleDropdown) const Gap(16),
-        if (isMultipleDropdown) _buildDropdown(choices),
+        if (isMultipleDropdown) ...[
+          const Gap(16),
+          _buildDropdown(choices),
+        ]
       ],
     );
   }
@@ -204,7 +212,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     percentage = index * 10;
   }
 
-  String getPercentageString() => percentage.toString();
+  String getPercentageString() => percentage.toInt().toString();
 
   Expanded _buildDropdown(List<String> dropdownList) {
     return Expanded(
@@ -212,8 +220,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         height: 48,
         child: LabelWithDropdown(
             dropdownList: dropdownList,
+            selectedValue: selectedValue ?? dropdownList[0],
             onChange: (var index, var returns) {
               setState(() {
+                selectedValue = dropdownList[index];
                 setPercentage(index);
               });
             }),
