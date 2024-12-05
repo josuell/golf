@@ -4,10 +4,8 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/practice/constant/physic_test_const.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -33,6 +31,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool _isFirstStep = true;
   double percentage = 0;
   String? selectedValue;
+  late TestStep currentData;
+
+  @override
+  void initState() {
+    super.initState();
+    setCurrentData();
+    _initializeVideoPlayer();
+  }
 
   List<TestStep> testSteps = PhysicConstants.testSteps;
 
@@ -45,6 +51,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     setState(() {
       if (!_isLastStep) {
         _currentIndex++;
+        setCurrentData();
         updateIsLastStep();
         updateIsFirstStep();
         resetPercentage();
@@ -56,22 +63,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void _previousSteps() {
     setState(() {
       _currentIndex--;
+      setCurrentData();
       updateIsLastStep();
       updateIsFirstStep();
     });
   }
+
+  void setCurrentData() => currentData = testSteps[_currentIndex];
 
   void resetPercentage() => percentage = 0;
 
   void _backAction() {
     print("back $_currentIndex = ${testSteps.length - 1}");
     _isFirstStep ? Navigator.of(context).pop() : _previousSteps();
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _initializeVideoPlayer();
   }
 
   void _initializeVideoPlayer() {
@@ -113,8 +117,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     double availableWidth = MediaQuery.of(context).size.width * 0.4;
     double itemSize = availableWidth / 2.5;
-    final currentData = testSteps[_currentIndex];
-
 
     return Scaffold(
       body: SafeArea(
@@ -122,7 +124,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           children: [
             _buildAppBar(currentData.title),
             _buildVideoPlayer(),
-            _buildTestContent(textTheme, itemSize, currentData.dropDownList),
+            _buildTestContent(textTheme, itemSize),
             _buildFooter(word),
           ],
         ),
@@ -151,9 +153,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  Container _buildTestContent(
-      TextTheme textTheme, double itemSize, List<String> choices) {
-    print("Dropdown $choices");
+  Container _buildTestContent(TextTheme textTheme, double itemSize) {
     return Container(
       color: ColorsPallete.blue80,
       child: Padding(
@@ -162,7 +162,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           children: [
             _buildTestTitle(textTheme),
             _buildSliderProgression(textTheme),
-            _buildDropdowns(choices),
+            _buildDropdowns(),
             _buildResultProgress(textTheme, itemSize),
           ],
         ),
@@ -195,43 +195,67 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  Row _buildDropdowns(List<String> choices) {
+  Row _buildDropdowns() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
-        _buildDropdown(choices),
+        _buildDropdown(),
         if (isMultipleDropdown) ...[
           const Gap(16),
-          _buildDropdown(choices),
+          _buildDropdown(),
         ]
       ],
     );
   }
 
-  void setPercentage(int index) {
-    percentage = index * 10;
-  }
-
-  String getPercentageString() => percentage.toInt().toString();
-
-  Expanded _buildDropdown(List<String> dropdownList) {
+  Expanded _buildDropdown() {
     return Expanded(
       child: SizedBox(
         height: 48,
-        child: LabelWithDropdown(
-            dropdownList: dropdownList,
-            selectedValue: selectedValue ?? dropdownList[0],
-            onChange: (var index, var returns) {
-              setState(() {
-                selectedValue = dropdownList[index];
-                setPercentage(index);
-              });
-            }),
+        child: dropdownHideUnderline(),
       ),
     );
   }
 
-  Center _buildResultProgress(TextTheme textTheme, double itemSize) {
+  DropdownButtonHideUnderline dropdownHideUnderline() {
+    return DropdownButtonHideUnderline(
+      child: DropdownButton<String>(
+        value: currentData.dropDownList.first,
+        icon: const Padding(
+          padding: EdgeInsets.only(right: 16.0),
+          child: Icon(Icons.keyboard_arrow_down_rounded),
+        ),
+        iconSize: 24,
+        style: Theme.of(context)
+            .textTheme
+            .displayLarge!
+            .copyWith(color: Colors.grey, fontWeight: FontWeight.bold),
+        // dropdownColor : Colors.white,
+        borderRadius: const BorderRadius.all(Radius.circular(16)),
+        onChanged: (String? value) {
+          setState(() {
+            currentData.selectedValue = value;
+            currentData.setPercentage();
+          });
+        },
+        isExpanded: true,
+        items: currentData.dropDownList.map<DropdownMenuItem<String>>((String value) {
+          return DropdownMenuItem<String>(
+            value: value,
+            child: Padding(
+              padding: const EdgeInsets.only(left: 16.0),
+              child: Container(alignment: Alignment.centerLeft, child: Text(value)),
+            ),
+          );
+        }).toList(),
+      ),
+    );
+  }
+
+  Center _buildResultProgress(
+    TextTheme textTheme,
+    double itemSize,
+  ) {
     return Center(
       child: Column(
         children: [
@@ -240,7 +264,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             radius: itemSize,
             lineWidth: 16,
             textPadding: const EdgeInsets.only(top: 16.0, bottom: 16.3),
-            labelValue: getPercentageString(),
+            labelValue: currentData.getPercentageString(),
             labelIndicator: "%",
             labelIndicatorStyle:
                 textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
@@ -328,10 +352,20 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
 class TestStep {
   final String title;
+  String? selectedValue;
+  double percentage;
   final List<String> dropDownList;
 
-  TestStep({
-    required this.title,
-    required this.dropDownList,
-  });
+  TestStep(
+      {required this.title,
+      required this.dropDownList,
+      this.selectedValue,
+      this.percentage = 0});
+
+  void setPercentage() {
+    int index = dropDownList.indexOf(selectedValue!);
+    percentage = index * 10;
+  }
+
+  String getPercentageString() => percentage.toInt().toString();
 }
