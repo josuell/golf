@@ -134,14 +134,16 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (testingProvider.isTeeShot!=null && testingProvider.isTeeShot!) ? const TeeShotScreen() : MyScore(testingProvider.optionModel),
+                      (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
+                          ? const TeeShotScreen()
+                          : MyScore(testingProvider.optionModel),
                       Visibility(
-                        visible: testingProvider.recommendations!=null,
+                        visible: testingProvider.recommendations != null,
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: BoosterPage(
                             recommendations: testingProvider.recommendations,
-                            nameTest: testingProvider.executedTest!.nameTest!,
+                            suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
                           ),
                         ),
                       )

@@ -301,5 +301,7 @@
     "ballIn":"In",
     "out":"Out",
     "validateTour":"Valider le Tour",
-    "round":"Tour"
+    "round":"Tour",
+    "endSpeedTest":"voir le resultat du test",
+    "subscriptionApp":"Abonnes-toi à l’App"
 }

@@ -1269,5 +1269,13 @@
     "round":"Tour",
     "@round":{
         "description":"Tour"
+    },
+    "endSpeedTest":"voir le resultat du test",
+    "@endSpeedTest":{
+        "description":"voir le resultat du test"
+    },
+    "subscriptionApp":"Abonnes-toi à l’App",
+    "@subscriptionApp":{
+        "description":"Abonnes-toi à l’App"
     }
 }
