@@ -188,7 +188,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-          Expanded(child: SliderProgression(percentage, const ['', '', ''])),
+          Expanded(child: SliderProgression(currentData.percentage, const ['', '', ''])),
           Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
         ],
       ),

@@ -20,7 +20,8 @@ class _SliderProgressionState extends State<SliderProgression> {
   void initState() {
     super.initState();
     _sliderValue = widget.maProgression;
-    hcpLevel = widget.totalHcpLevel;
+    print("Slider value $_sliderValue");
+    hcpLevel = widget.totalHcpL evel;
   }
 
   @override
@@ -51,7 +52,9 @@ class _SliderProgressionState extends State<SliderProgression> {
                   value: _sliderValue,
                   min: 0,
                   max: 100,
-                  onChanged: (value) {},
+                  onChanged: (value) {
+
+                  },
                 ),
               ),
             ),
