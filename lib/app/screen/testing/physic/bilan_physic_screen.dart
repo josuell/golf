@@ -85,6 +85,7 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                         ),
                         const Gap(32),
                         SliderProgression(45, totalHcp),
+                        const Gap(16),
                         (widget.isVitesse)
                             ? const SpeedBalanceScreen()
                             : ListView.builder(

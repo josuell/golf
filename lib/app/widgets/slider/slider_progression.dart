@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class SliderProgression extends StatefulWidget {
   final double maProgression;
@@ -26,114 +25,81 @@ class _SliderProgressionState extends State<SliderProgression> {
 
   @override
   Widget build(BuildContext context) {
-    return /*Stack(
-      alignment: Alignment.center,
-      children: [
-        SizedBox(
-          width: double.infinity,
-          height:heightLine,
-          child: SliderTheme(
-          data: SliderTheme.of(context).copyWith(
-            activeTrackColor: ColorsPallete.gray10,
-            inactiveTrackColor: ColorsPallete.gray10,
-            trackHeight: 16.0,
-            minThumbSeparation: 100,
-            thumbColor: ColorsPallete.orange60,
-            overlayColor: Colors.orange.withOpacity(0.2),
-            activeTickMarkColor: Colors.white,
-            inactiveTickMarkColor: Colors.white,
-            thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8.0),
-              overlayShape: SliderComponentShape.noOverlay,
-              trackShape: const RoundedRectSliderTrackShape(),
-          ),
-          child: Slider(
-            value: _sliderValue,
-            min: 0,
-            max: 100,
-
-            onChanged: (value) {
-            },
-          ),
+    return
+      SizedBox(
+        height: 50,
+        child: Stack(
+          alignment: Alignment.topCenter,
+          children: [
+            SizedBox(
+              width: double.infinity,
+              height: heightLine,
+              child: SliderTheme(
+                data: SliderTheme.of(context).copyWith(
+                  activeTrackColor: Colors.grey[300],
+                  inactiveTrackColor: Colors.grey[300],
+                  trackHeight: 16.0,
+                  thumbColor: Colors.orange,
+                  overlayColor: Colors.orange.withOpacity(0.2),
+                  activeTickMarkColor: Colors.white,
+                  inactiveTickMarkColor: Colors.white,
+                  thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8.0),
+                  overlayShape: SliderComponentShape.noOverlay,
+                  trackShape: const RoundedRectSliderTrackShape(),
                 ),
-        ),
-        ...List.generate(hcpLevel.length, (index) {
-          double positionFactor = (index + 1) / (hcpLevel.length+1);
-          return Positioned(
-            left: MediaQuery.of(context).size.width * positionFactor,
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                Container(
-                  width: 1,
-                  height: heightLine,
-                  color: Colors.white,
+                child: Slider(
+                  value: _sliderValue,
+                  min: 0,
+                  max: 100,
+                  onChanged: (value) {},
                 ),
-                if(hcpLevel[index].isNotEmpty)Text(hcpLevel[index],style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),),
-              ],
+              ),
             ),
-          );
-        }),
-      ],
-    )*/
-        Stack(
-      alignment: Alignment.center,
-      children: [
-        // Le Slider
-        SizedBox(
-          width: double.infinity,
-          height: heightLine,
-          child: SliderTheme(
-            data: SliderTheme.of(context).copyWith(
-              activeTrackColor: ColorsPallete.gray10,
-              inactiveTrackColor: ColorsPallete.gray10,
-              trackHeight: 16.0,
-              thumbColor: ColorsPallete.orange60,
-              overlayColor: Colors.orange.withOpacity(0.2),
-              activeTickMarkColor: Colors.white,
-              inactiveTickMarkColor: Colors.white,
-              thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8.0),
-              overlayShape: SliderComponentShape.noOverlay,
-              trackShape: const RoundedRectSliderTrackShape(),
-            ),
-            child: Slider(
-              value: _sliderValue,
-              min: 0,
-              max: 100,
-              onChanged: (value) {
-              },
-            ),
-          ),
-        ),
 
-        Positioned.fill(
-          child: LayoutBuilder(
-            builder: (context, constraints) {
-              return Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: List.generate(hcpLevel.length, (index) {
-                  return Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Expanded(
-                        child: Container(
-                          width: 1,
-                          height: heightLine,
-                          color: Colors.white,
+            Positioned.fill(
+              child: LayoutBuilder(
+                builder: (context, constraints) {
+                  final screenWidth = constraints.maxWidth;
+                  final sectionWidth = screenWidth / hcpLevel.length;
+
+                  return Stack(
+                    children: List.generate(hcpLevel.length, (index) {
+                      final position = (index + 0.5) * sectionWidth;
+
+                      return Positioned(
+                        left: position - (sectionWidth / 2),
+                        width: sectionWidth,
+                        child: Center(
+                          child: Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              Container(
+                                width: 1,
+                                height: heightLine,
+                                color: Colors.white,
+                              ),
+                              const Gap(4),
+                              Text(
+                                hcpLevel[index],
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall
+                                    ?.copyWith(color: Colors.white,fontWeight: FontWeight.w500),
+                                maxLines: 1,
+                                overflow: TextOverflow.ellipsis,
+                                textAlign: TextAlign.center,
+                              ),
+                            ],
+                          ),
                         ),
-                      ),
-                      const Gap(4),
-                      Text(
-                        hcpLevel[index],
-                        style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
-                      ),
-                    ],
+                      );
+                    }),
                   );
-                }),
-              );
-            },
-          ),
+                },
+              ),
+            ),
+          ],
         ),
-      ],
-    );
+      );
   }
 }
