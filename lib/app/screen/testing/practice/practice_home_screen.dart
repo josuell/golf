@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
+import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/practice_constant_data.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/tube_chart.dart';
@@ -25,6 +26,37 @@ class PracticeHomeScreen extends StatefulWidget {
 }
 
 class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
+  double? puttingAverageValue;
+  double? autGreenAverageValue;
+  double? attGreenAverageValue;
+  double? faceOffAverageValue;
+
+  List<StatsValueModel> puttingListValue = [];
+  List<StatsValueModel> autGreenListValue = [];
+  List<StatsValueModel> attGreenListValue = [];
+  List<StatsValueModel> faceOffListValue = [];
+
+  void initPracticeData(TestingHomeProvider provider) {
+    if (!provider.isLoading) {
+      if (provider.practicePercentList.isNotEmpty) {
+        puttingAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;
+        autGreenAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.autGreen)).first.value;
+        attGreenAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.attGreen)).first.value;
+        faceOffAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.faceoff)).first.value;
+      }
+      if (provider.testingHome.practice.isNotEmpty) {
+        puttingListValue =
+            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.putting)).map((element) => element.statsValue).first;
+        autGreenListValue =
+            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.autGreen)).map((element) => element.statsValue).first;
+        attGreenListValue =
+            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.attGreen)).map((element) => element.statsValue).first;
+        faceOffListValue =
+            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.faceoff)).map((element) => element.statsValue).first;
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -37,16 +69,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
       ),
       body: Consumer<TestingHomeProvider>(
         builder: (context, provider, _) {
-          double? puttingValue;
-          double? autGreenValue;
-          double? attGreenValue;
-          double? faceOffValue;
-          if (!provider.isLoading && provider.practicePercentList.isNotEmpty) {
-            puttingValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;
-            autGreenValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.autGreen)).first.value;
-            attGreenValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.attGreen)).first.value;
-            faceOffValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.faceoff)).first.value;
-          }
+          initPracticeData(provider);
           return SafeArea(
             child: provider.isLoading
                 ? const Center(child: Loader())
@@ -114,7 +137,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 2,
                                         child: PracticeSectorGame(
                                           title: word.putting,
-                                          value: puttingValue == null ? "-" : "${puttingValue.toStringAsFixed(1)} hcp",
+                                          value: puttingAverageValue == null ? "-" : "${puttingAverageValue!.toStringAsFixed(1)} hcp",
                                           color: ColorsPallete.orange60,
                                           image: Image.asset(
                                             AppImageAssets.putter1,
@@ -126,10 +149,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 4,
                                         child: TubeChart(
                                           containerHeight: 300,
-                                          dataValues: provider.testingHome.practice
-                                              .where((element) => (element.gameSector == GameSector.putting))
-                                              .map((element) => element.statsValue)
-                                              .first,
+                                          dataValues: puttingListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
                                           barremPosition: 5,
@@ -149,7 +169,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 2,
                                         child: PracticeSectorGame(
                                           title: word.autGreenText,
-                                          value: autGreenValue == null ? "-" : "${autGreenValue.toStringAsFixed(1)} hcp",
+                                          value: autGreenAverageValue == null ? "-" : "${autGreenAverageValue!.toStringAsFixed(1)} hcp",
                                           color: ColorsPallete.green60,
                                           image: Image.asset(
                                             AppImageAssets.putter2,
@@ -161,10 +181,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 4,
                                         child: TubeChart(
                                           containerHeight: 300,
-                                          dataValues: provider.testingHome.practice
-                                              .where((element) => (element.gameSector == GameSector.autGreen))
-                                              .map((element) => element.statsValue)
-                                              .first,
+                                          dataValues: autGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
                                           barremPosition: 5,
@@ -184,7 +201,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 2,
                                         child: PracticeSectorGame(
                                           title: word.attGreenText,
-                                          value: attGreenValue == null ? "-" : "${attGreenValue.toStringAsFixed(1)} hcp",
+                                          value: attGreenAverageValue == null ? "-" : "${attGreenAverageValue!.toStringAsFixed(1)} hcp",
                                           color: ColorsPallete.purple60,
                                           image: Image.asset(
                                             AppImageAssets.putter3,
@@ -196,10 +213,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 4,
                                         child: TubeChart(
                                           containerHeight: 300,
-                                          dataValues: provider.testingHome.practice
-                                              .where((element) => (element.gameSector == GameSector.attGreen))
-                                              .map((element) => element.statsValue)
-                                              .first,
+                                          dataValues: attGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
                                           barremPosition: 5,
@@ -219,7 +233,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 2,
                                         child: PracticeSectorGame(
                                           title: word.faceOff,
-                                          value: faceOffValue == null ? "-" : "${faceOffValue.toStringAsFixed(1)} hcp",
+                                          value: faceOffAverageValue == null ? "-" : "${faceOffAverageValue!.toStringAsFixed(1)} hcp",
                                           color: ColorsPallete.blue30,
                                           image: Image.asset(
                                             AppImageAssets.putter4,
@@ -231,10 +245,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 4,
                                         child: TubeChart(
                                           containerHeight: 300,
-                                          dataValues: provider.testingHome.practice
-                                              .where((element) => (element.gameSector == GameSector.faceoff))
-                                              .map((element) => element.statsValue)
-                                              .first,
+                                          dataValues: faceOffListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
                                           barremPosition: 5,
