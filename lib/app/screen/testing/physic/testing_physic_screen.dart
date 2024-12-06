@@ -70,7 +70,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void setCurrentData() => currentData = testSteps[_currentIndex];
 
-  void resetPercentage() => percentage = 0;
+  void resetPercentage() {
+
+    setState(() {
+      percentage = 0;
+    });
+  }
 
 /*  void _backAction() {
     print("back $_currentIndex = ${testSteps.length - 1}");
