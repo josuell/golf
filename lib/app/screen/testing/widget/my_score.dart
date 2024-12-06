@@ -138,7 +138,6 @@ class _MyScoreState extends State<MyScore> {
                         ),
                       ),
                     ),
-                    // DropdownScore avec conservation des données
                     DropdownScore(
                       distances,
                       onItemSelected: (key, value) {
@@ -172,7 +171,6 @@ class _MyScoreState extends State<MyScore> {
                       onPressed: () {
                         if (areToursValid[index]) {
                           setState(() {
-                            // Activer le tour suivant
                             activeIndex = index + 1;
                           });
                         }

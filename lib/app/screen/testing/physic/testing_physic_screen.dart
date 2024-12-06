@@ -74,10 +74,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void resetPercentage() => percentage = 0;
 
-  void _backAction() {
+/*  void _backAction() {
     print("back $_currentIndex = ${testSteps.length - 1}");
     _isFirstStep ? Navigator.of(context).pop() : _previousSteps();
-  }
+  }*/
 
   void _initializeVideoPlayer() {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(

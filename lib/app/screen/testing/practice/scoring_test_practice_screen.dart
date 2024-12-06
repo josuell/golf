@@ -29,12 +29,12 @@ class ScoringTestPracticeScreen extends StatefulWidget {
   @override
   State<ScoringTestPracticeScreen> createState() => _ScoringTestPracticeScreenState();
 }
-
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   BetterPlayerController? _previousController;
   late OptionModel test;
   late String testName;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -48,6 +48,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
       test.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
     );
+
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: true,
@@ -66,8 +67,10 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _previousController!.addEventsListener(_previousControllerListener);
+      _scrollToBottom(); // Défilement initial après le rendu
     });
   }
 
@@ -92,7 +95,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
       body: Consumer<TestingProvider>(
         builder: (context, testingProvider, child) {
           SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
+                (_) {
               if (testingProvider.hasError) {
                 testingProvider.resetErrorValue();
                 DialogUtils.showMessageDialog(
@@ -103,12 +106,18 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                   autoCloseOnPrimaryButtonClicked: true,
                 );
               }
+
+              if (testingProvider.recommendations != null) {
+                _scrollToBottom(); // Défilement en bas lorsque des recommandations sont ajoutées
+              }
             },
           );
+
           return SafeArea(
             child: Stack(
               children: [
                 SingleChildScrollView(
+                  controller: _scrollController,
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
                     children: [
@@ -119,7 +128,8 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                             child: SizedBox(
                               width: MediaQuery.of(context).size.width,
                               child: CustomAppBar(
-                                title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
+                                title:
+                                "${testingProvider.optionModel?.nameTestSelected} - $testName",
                                 onPressed: () {
                                   testingProvider.resetTestOptions();
                                 },
@@ -134,7 +144,8 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           ),
                         ],
                       ),
-                      (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
+                      (testingProvider.isTeeShot != null &&
+                          testingProvider.isTeeShot!)
                           ? const TeeShotScreen()
                           : MyScore(testingProvider.optionModel),
                       Visibility(
@@ -143,18 +154,38 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                           padding: const EdgeInsets.all(16.0),
                           child: BoosterPage(
                             recommendations: testingProvider.recommendations,
-                            suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                            suggestionMessage:
+                            "${word.booster} ${testingProvider.executedTest!.nameTest!}",
                           ),
                         ),
                       )
                     ],
                   ),
-                )
+                ),
               ],
             ),
           );
         },
       ),
     );
+  }
+
+  /// Méthode pour défiler automatiquement jusqu'en bas
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant ScoringTestPracticeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _scrollToBottom(); // Défilement en bas lorsque le widget est mis à jour
   }
 }

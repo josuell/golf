@@ -110,7 +110,7 @@ class _TestButtonState extends State<TestButton> {
                 ),
           const Gap(9),
           CustomButton(
-              backgroundColor: ColorsPallete.green80,
+              backgroundColor: ColorsPallete.green60,
               text: Text(
                 word.start.toUpperCase(),
                 style: Theme.of(context).textTheme.displayLarge!.copyWith(backgroundColor: Colors.transparent,color: Colors.white, fontWeight: FontWeight.bold),
