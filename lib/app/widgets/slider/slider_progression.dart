@@ -27,7 +27,7 @@ class _SliderProgressionState extends State<SliderProgression> {
   Widget build(BuildContext context) {
     return
       SizedBox(
-        height: 50,
+        height: 30,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [

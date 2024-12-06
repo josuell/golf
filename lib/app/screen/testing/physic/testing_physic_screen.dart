@@ -48,7 +48,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void updateIsFirstStep() => _isFirstStep = _currentIndex == 0;
 
   void _nextSteps() {
-    print("is last step $_isLastStep");
     setState(() {
       if (!_isLastStep) {
         _currentIndex++;
@@ -56,7 +55,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         updateIsLastStep();
         updateIsFirstStep();
         resetPercentage();
-        print("$_currentIndex = ${testSteps.length - 1}");
       }
     });
   }
@@ -260,6 +258,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     TextTheme textTheme,
     double itemSize,
   ) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Center(
       child: Column(
         children: [
@@ -275,7 +274,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             backgroundColor: ColorsPallete.blue,
             labelValueStyle:
                 textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
-            title: "Votre résultat",
+            title: word.yourResult,
             alignmentText: true,
             isAlignedHorizontally: true,
             titleStyle: textTheme.displayLarge!.copyWith(
