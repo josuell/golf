@@ -359,8 +359,8 @@ class TestStep {
   final List<String> dropDownList;
   List<String> dropDownList2;
 
-  TestStep(this.title, this.dropDownList,
-      {this.dropDownList2 = const [],
+  TestStep({required this.title,required this.dropDownList,
+      this.dropDownList2 = const [],
       this.selectedValue,
       this.selectedValue2,
       this.percentage = 0,
