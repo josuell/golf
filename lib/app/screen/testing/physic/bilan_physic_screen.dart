@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/test_step.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
@@ -9,6 +8,7 @@ import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 import '../../../../utils/common.dart';
+import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
@@ -101,7 +101,7 @@ double averageSteps =0;
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemBuilder: (BuildContext context, int index) {
                                   return Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8.0), child: EvaluatedPhysic(test: steps[index]));
+                                      padding: const EdgeInsets.symmetric(vertical: 8.0), child: EvaluatedPhysic(test:steps[index]));
                                 },
                               )
                       ],

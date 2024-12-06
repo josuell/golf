@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/models/testing/test_step.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
+import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
 class EvaluatedPhysic extends StatefulWidget {
@@ -43,10 +43,11 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
                   test.title,
                   style: textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
+                /* todo jereo hoe aiz no tsara ametrahana anle selectedValue ao am test sa ao am detail
                 Text(
                   test.selectedValue!,
                   style: textTheme.displaySmall!.copyWith(color: Colors.white),
-                ),
+                ),*/
               ],
             ),
           ],
@@ -56,7 +57,7 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           lineWidth: 8,
           textPadding: const EdgeInsets.all(0),
           percent: test.percentage,
-          labelValue: test.getPercentageString(),
+          labelValue: test.getPercentageString()!,
           labelIndicator: "%",
           labelIndicatorStyle: Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
           backgroundColor: ColorsPallete.blue,

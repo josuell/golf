@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/models/testing/type_question_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+
+import '../../../models/testing/practice/type_question_model.dart';
 
 class ExpansionTileQuestion extends StatefulWidget {
   final String title;

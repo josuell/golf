@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/models/testing/level_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 import '../../../../utils/common.dart';
+import '../../../models/testing/practice/level_model.dart';
+import '../../../models/testing/practice/testing_model.dart';
 
 class TestButton extends StatefulWidget {
   final TestingModel option;

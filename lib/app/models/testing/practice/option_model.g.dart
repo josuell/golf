@@ -23,7 +23,7 @@ OptionModel _$OptionModelFromJson(Map<String, dynamic> json) => OptionModel(
         (k, e) => MapEntry(k, (e as num).toInt()),
       )
       ..listSelectedScores = (json['listSelectedScores'] as List<dynamic>?)
-          ?.map((e) => Map<String, int>.from(e as Map))
+          ?.map((e) => Map<String, int?>.from(e as Map))
           .toList()
       ..situationKey = json['situationKey'] as String?;
 

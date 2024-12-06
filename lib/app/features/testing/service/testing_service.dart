@@ -1,14 +1,13 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/testing_end_point.dart';
-import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 
 import '../../../../core/api/dio_client.dart';
 import '../../../constants/status_code_constants.dart';
-import '../../../models/testing/option_model.dart';
-import '../../../models/testing/test_model.dart';
-
+import '../../../models/testing/practice/boost_model.dart';
+import '../../../models/testing/practice/option_model.dart';
+import '../../../models/testing/practice/recommendation-model.dart';
+import '../../../models/testing/practice/test_model.dart';
 class TestingService {
   final DioClient _api = DioClient();
 
@@ -35,7 +34,6 @@ class TestingService {
         "resultHCP": optionModel.hcp,
         "situation": optionModel.situationKey,
       };
-print('send this : $testingData');
       Response response = await _api.dio().then(
             (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),
           );

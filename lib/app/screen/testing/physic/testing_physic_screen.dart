@@ -1,17 +1,23 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
+import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
-import '../../../models/testing/test_step.dart';
+import '../../../../utils/dialog_utils.dart';
+import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
+import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
@@ -37,11 +43,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   void initState() {
     super.initState();
+    var provider = Provider.of<PhysicTestProvider>(context, listen: false);
+     provider.getPhysicList().then((onValue){
+      testSteps = provider.physics;
     setCurrentData();
-    _initializeVideoPlayer();
+    _initializeVideoPlayer(testSteps[0].video!.videoUrl);
+    });
   }
 
-  List<TestStep> testSteps = PhysicConstants.testSteps;
+  List<TestStep> testSteps =[];
 
   void updateIsLastStep() => _isLastStep = _currentIndex == testSteps.length - 1;
 
@@ -82,10 +92,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     _isFirstStep ? Navigator.of(context).pop() : _previousSteps();
   }*/
 
-  void _initializeVideoPlayer() {
+  void _initializeVideoPlayer(String urlVideo) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
-      '',
+      urlVideo,
       videoFormat: BetterPlayerVideoFormat.hls,
     );
     _betterPlayerController = BetterPlayerController(
@@ -114,7 +124,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     _betterPlayerController?.dispose();
     super.dispose();
   }
-
   @override
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
@@ -123,15 +132,36 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     double itemSize = availableWidth / 2.5;
 
     return Scaffold(
-      body: SafeArea(
-        child: Column(
-          children: [
-            _buildAppBar(currentData.title),
-            _buildVideoPlayer(),
-            _buildTestContent(textTheme, itemSize),
-            _buildFooter(word),
-          ],
-        ),
+      body: Consumer<PhysicTestProvider>(
+       builder: (BuildContext context, provider, Widget? child) {
+         SchedulerBinding.instance.addPostFrameCallback(
+               (_) {
+             if (provider.hasError) {
+               provider.resetErrorValue();
+               DialogUtils.showMessageDialog(
+                 context,
+                 text: word.taskUnresolved,
+                 dialogType: DialogType.error,
+                 primaryButtonText: word.ok,
+                 autoCloseOnPrimaryButtonClicked: true,
+               );
+             }
+           },
+         );
+         return  LoaderWrapper(
+           isLoading: provider.isLoading,
+           child: SafeArea(
+             child: Column(
+               children: [
+                 _buildAppBar(currentData.title),
+                 _buildVideoPlayer(),
+                 // _buildTestContent(textTheme, itemSize),
+                 _buildFooter(word),
+               ],
+             ),
+           ),
+         );
+      },
       ),
     );
   }
@@ -156,7 +186,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
     );
   }
-
+/*
   Container _buildTestContent(TextTheme textTheme, double itemSize) {
     return Container(
       color: ColorsPallete.blue80,
@@ -172,7 +202,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         ),
       ),
     );
-  }
+  }*/
 
   Text _buildTestTitle(TextTheme textTheme) {
     return Text(
@@ -184,7 +214,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
     );
   }
-
+/*
   Padding _buildSliderProgression(TextTheme textTheme) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -192,14 +222,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-          Expanded(child: SliderProgression(currentData.score, const ['', '', ''])),
+          Expanded(child: SliderProgression(currentData.metadata.score, const ['', '', ''])),
           Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
         ],
       ),
     );
-  }
+  }*/
 
-  Row _buildDropdowns() {
+  /* Row _buildDropdowns() {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceEvenly,
       children: [
@@ -219,15 +249,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         child: dropdownHideUnderline(),
       ),
     );
-  }
-
+  }*/
+/*
   DropdownButtonHideUnderline dropdownHideUnderline() {
     return DropdownButtonHideUnderline(
       child: Container(
         decoration: BoxDecoration(
             color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
-          value: currentData.selectedValue??currentData.dropDownList.first,
+          value: currentData.selectedValue??currentData.metadata.first,
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
             child: Icon(Icons.keyboard_arrow_down_rounded,color: ColorsPallete.blue80,),
@@ -245,7 +275,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             });
           },
           isExpanded: true,
-          items: currentData.dropDownList.map<DropdownMenuItem<String>>((String value) {
+          items: currentData.metadata.map<DropdownMenuItem<String>>((String value) {
             return DropdownMenuItem<String>(
               value: value,
               child: Padding(
@@ -257,9 +287,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         ),
       ),
     );
-  }
+  }*/
 
-  Center _buildResultProgress(
+ /* Center _buildResultProgress(
     TextTheme textTheme,
     double itemSize,
   ) {
@@ -292,7 +322,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         ],
       ),
     );
-  }
+  }*/
 
   Padding _buildFooter(AppLocalizations word) {
     return Padding(

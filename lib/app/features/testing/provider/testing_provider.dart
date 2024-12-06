@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
 import '../../../constants/practice_constants.dart';
 import '../../../constants/hcp_constants.dart';
-import '../../../models/testing/level_model.dart';
-import '../../../models/testing/option_model.dart';
-import '../../../models/testing/test_model.dart';
+import '../../../models/testing/practice/boost_model.dart';
+import '../../../models/testing/practice/level_model.dart';
+import '../../../models/testing/practice/option_model.dart';
+import '../../../models/testing/practice/test_model.dart';
 import '../service/testing_service.dart';
 
 class TestingProvider with ChangeNotifier {

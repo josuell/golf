@@ -10,7 +10,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../models/testing/test_model.dart';
+import '../../../models/testing/practice/test_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
