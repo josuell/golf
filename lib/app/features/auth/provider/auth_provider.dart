@@ -157,18 +157,19 @@ class AuthProvider with ChangeNotifier {
         ],
       );
       print(result);
-    } on DioException catch (e) {
-      if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
-        // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
-      } else if (e.response!.statusCode == 403) {
-        // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
-      } else {
-        // ignore: use_build_context_synchronously
-        errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      }
-      throw Exception(e);
+      onLoading(false);
+      // } on DioException catch (e) {
+      //   if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
+      //     // ignore: use_build_context_synchronously
+      //     errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
+      //   } else if (e.response!.statusCode == 403) {
+      //     // ignore: use_build_context_synchronously
+      //     errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
+      //   } else {
+      //     // ignore: use_build_context_synchronously
+      //     errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      //   }
+      //   throw Exception(e);
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;

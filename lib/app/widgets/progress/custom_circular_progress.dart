@@ -17,37 +17,36 @@ class CustomCircularProgress extends StatefulWidget {
   final double? percent;
   final bool? alignmentText;
   final bool? isAlignedHorizontally;
-  const CustomCircularProgress({
-    super.key,
-    required this.labelValue,
-    this.labelIndicator,
-    this.color = ColorsPallete.blue60,
-    this.title = "",
-    this.backgroundColor = ColorsPallete.gray10,
-    this.textPadding,
-    this.labelValueStyle,
-    this.titleStyle,
-    this.labelIndicatorStyle,
-    this.radius = 70,
-    this.lineWidth = 17,
-    this.percent = 0.78,
-    this.alignmentText = false,
-    this.isAlignedHorizontally = false
-  });
+  const CustomCircularProgress(
+      {super.key,
+      required this.labelValue,
+      this.labelIndicator,
+      this.color = ColorsPallete.blue60,
+      this.title = "",
+      this.backgroundColor = ColorsPallete.gray10,
+      this.textPadding,
+      this.labelValueStyle,
+      this.titleStyle,
+      this.labelIndicatorStyle,
+      this.radius = 70,
+      this.lineWidth = 17,
+      this.percent = 0.78,
+      this.alignmentText = false,
+      this.isAlignedHorizontally = false});
 
   @override
   State<CustomCircularProgress> createState() => _CustomCircularProgressState();
 }
 
 class _CustomCircularProgressState extends State<CustomCircularProgress> {
-  late bool isTitleOnTop ;
+  late bool isTitleOnTop;
   late bool isAlignedHorizontally;
 
   @override
   void initState() {
     super.initState();
-    isTitleOnTop = widget.alignmentText??false;
-    isAlignedHorizontally = widget.isAlignedHorizontally??false;
+    isTitleOnTop = widget.alignmentText ?? false;
+    isAlignedHorizontally = widget.isAlignedHorizontally ?? false;
   }
 
   @override
@@ -57,7 +56,7 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       crossAxisAlignment: CrossAxisAlignment.center,
-      children:[
+      children: [
         if (isTitleOnTop) _buildTitle(textTheme),
         CircularPercentIndicator(
           radius: widget.radius!,
@@ -78,25 +77,25 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
     );
   }
 
-  Widget _buildMainContent(TextTheme textTheme,bool isTitleOnTop) {
-    return
-      isAlignedHorizontally
-          ? Row(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.end,
-        children: _buildContent(textTheme,isTitleOnTop),
-      )
-          :Column(
-        mainAxisAlignment: MainAxisAlignment.center,
-        crossAxisAlignment: CrossAxisAlignment.center,
-        children: _buildContent(textTheme,isTitleOnTop),
-      );
+  Widget _buildMainContent(TextTheme textTheme, bool isTitleOnTop) {
+    return isAlignedHorizontally
+        ? Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: _buildContent(textTheme, isTitleOnTop),
+          )
+        : Column(
+            mainAxisAlignment: MainAxisAlignment.center,
+            crossAxisAlignment: CrossAxisAlignment.center,
+            children: _buildContent(textTheme, isTitleOnTop),
+          );
   }
 
-  List<Widget> _buildContent(TextTheme textTheme,bool isTitleOnTop) {
+  List<Widget> _buildContent(TextTheme textTheme, bool isTitleOnTop) {
     return [
       Text(
         widget.labelValue,
+        textAlign: TextAlign.center,
         style: widget.labelValueStyle ??
             textTheme.titleLarge!.copyWith(
               color: widget.color,
@@ -116,8 +115,6 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
       ),
     ];
   }
-
-
 
   Widget _buildTitle(TextTheme theme) {
     return Visibility(

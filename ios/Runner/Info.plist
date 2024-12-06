@@ -25,24 +25,23 @@
 	<key>CFBundleURLTypes</key>
 	<array>
 		<dict>
-			<key>CFBundleTypeRole</key>
-			<string>Editor</string>
 			<key>CFBundleURLName</key>
 			<string>preprod.in-sidegolf.com</string>
+			<key>CFBundleTypeRole</key>
+			<string>Editor</string>
 			<key>CFBundleURLSchemes</key>
 			<array>
+				<string>fb2012584992552334</string>
 				<string>com.googleusercontent.apps.769927311243-a8co14r7cliua21372aoa4def5d1vj8h</string>
-				<string>https</string>
-				<string>fb786147340288996</string>
 			</array>
 		</dict>
 	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
-	<string>1041763784249967</string>
+	<string>2012584992552334</string>
 	<key>FacebookClientToken</key>
-	<string>68d012cff13d5027af7f1fe3793d1d2e</string>
+	<string>28f7f93511cb817c7e3cef18aa502a7a</string>
 	<key>FacebookDisplayName</key>
 	<string>Inside Golf</string>
 	<key>FlutterDeepLinkingEnabled</key>
