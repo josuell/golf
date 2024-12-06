@@ -1,4 +1,5 @@
-import '../screen/testing/physic/testing_physic_screen.dart';
+
+import '../models/testing/test_step.dart';
 
 class PhysicConstants {
   static const int speedId = 0;

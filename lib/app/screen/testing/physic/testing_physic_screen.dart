@@ -10,6 +10,7 @@ import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import '../../../../core/theme/color_pallete.dart';
+import '../../../models/testing/test_step.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
@@ -219,35 +220,38 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   DropdownButtonHideUnderline dropdownHideUnderline() {
     return DropdownButtonHideUnderline(
-      child: DropdownButton<String>(
-        value: currentData.dropDownList.first,
-        icon: const Padding(
-          padding: EdgeInsets.only(right: 16.0),
-          child: Icon(Icons.keyboard_arrow_down_rounded),
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        child: DropdownButton<String>(
+          value: currentData.selectedValue??currentData.dropDownList.first,
+          icon: const Padding(
+            padding: EdgeInsets.only(right: 16.0),
+            child: Icon(Icons.keyboard_arrow_down_rounded,color: ColorsPallete.blue80,),
+          ),
+          iconSize: 24,
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith( fontWeight: FontWeight.bold),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          onChanged: (String? value) {
+            setState(() {
+              currentData.selectedValue = value;
+              currentData.setPercentage();
+            });
+          },
+          isExpanded: true,
+          items: currentData.dropDownList.map<DropdownMenuItem<String>>((String value) {
+            return DropdownMenuItem<String>(
+              value: value,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 16.0),
+                child: Container(alignment: Alignment.centerLeft, child: Text(value)),
+              ),
+            );
+          }).toList(),
         ),
-        iconSize: 24,
-        style: Theme.of(context)
-            .textTheme
-            .displayLarge!
-            .copyWith(color: Colors.grey, fontWeight: FontWeight.bold),
-        // dropdownColor : Colors.white,
-        borderRadius: const BorderRadius.all(Radius.circular(16)),
-        onChanged: (String? value) {
-          setState(() {
-            currentData.selectedValue = value;
-            currentData.setPercentage();
-          });
-        },
-        isExpanded: true,
-        items: currentData.dropDownList.map<DropdownMenuItem<String>>((String value) {
-          return DropdownMenuItem<String>(
-            value: value,
-            child: Padding(
-              padding: const EdgeInsets.only(left: 16.0),
-              child: Container(alignment: Alignment.centerLeft, child: Text(value)),
-            ),
-          );
-        }).toList(),
       ),
     );
   }
@@ -350,32 +354,3 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 }
 
-class TestStep {
-  final String title;
-  String? selectedValue;
-  String? selectedValue2;
-  double percentage;
-  double percentage2;
-  final List<String> dropDownList;
-  List<String> dropDownList2;
-
-  TestStep({required this.title,required this.dropDownList,
-      this.dropDownList2 = const [],
-      this.selectedValue,
-      this.selectedValue2,
-      this.percentage = 0,
-      this.percentage2 = 0});
-
-  void setPercentage() {
-    int index = dropDownList.indexOf(selectedValue!);
-    percentage = index * 10;
-  }
-
-  void setPercentage2() {
-    int index = dropDownList2.indexOf(selectedValue2!);
-    percentage2 = index * 10;
-  }
-
-  String getPercentageString() => percentage.toInt().toString();
-  String getPercentageString2() => percentage2.toInt().toString();
-}
