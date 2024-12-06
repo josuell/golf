@@ -192,7 +192,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-          Expanded(child: SliderProgression(currentData.percentage, const ['', '', ''])),
+          Expanded(child: SliderProgression(currentData.score, const ['', '', ''])),
           Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
         ],
       ),
@@ -273,6 +273,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             lineWidth: 16,
             textPadding: const EdgeInsets.only(top: 16.0, bottom: 16.3),
             labelValue: currentData.getPercentageString(),
+            percent: currentData.percentage,
             labelIndicator: "%",
             labelIndicatorStyle:
                 textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
@@ -346,9 +347,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         onPressed: () {
           pushScreen(
             context,
-            screen: const BilanPhysicScreen(
+            screen: BilanPhysicScreen(
               title: "Bilan",
-              totalHcpLevel: ['', '', ''],
+              totalHcpLevel: const ['', '', ''],
+              allSteps: testSteps,
               isVitesse: false,
             ),
           );

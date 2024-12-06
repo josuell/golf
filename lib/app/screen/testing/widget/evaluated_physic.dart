@@ -1,31 +1,31 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/models/testing/test_step.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 import '../../../widgets/progress/custom_circular_progress.dart';
 
 class EvaluatedPhysic extends StatefulWidget {
-  final int numberTest;
-  final String testName;
+  final TestStep test;
 
-  const EvaluatedPhysic(this.numberTest, this.testName, {super.key});
+  const EvaluatedPhysic( {required this.test, super.key});
 
   @override
   State<EvaluatedPhysic> createState() => _EvaluatedPhysicState();
 }
 
 class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
-  late String testName;
+  late TestStep test;
 
   @override
   void initState() {
     super.initState();
-    testName = widget.testName;
+    test = widget.test;
   }
 
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    return  Row(
+    return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -40,11 +40,11 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(
-                  "Test ${widget.numberTest}",
-                  style: textTheme.titleLarge!.copyWith(color: Colors.white),
+                  test.title,
+                  style: textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
                 ),
                 Text(
-                  testName,
+                  test.selectedValue!,
                   style: textTheme.displaySmall!.copyWith(color: Colors.white),
                 ),
               ],
@@ -54,18 +54,13 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
         CustomCircularProgress(
           radius: 40,
           lineWidth: 8,
-          textPadding: const EdgeInsets.all(0), // Ajustez les paddings
-          labelValue: "60",
+          textPadding: const EdgeInsets.all(0),
+          percent: test.percentage,
+          labelValue: test.getPercentageString(),
           labelIndicator: "%",
-          labelIndicatorStyle: Theme.of(context)
-              .textTheme
-              .labelSmall!
-              .copyWith(color: Colors.white, fontSize: 12.8),
+          labelIndicatorStyle: Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
           backgroundColor: ColorsPallete.blue,
-          labelValueStyle: Theme.of(context)
-              .textTheme
-              .titleSmall!
-              .copyWith(color: Colors.white, fontSize: 30),
+          labelValueStyle: Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white, fontSize: 30),
           alignmentText: true,
           isAlignedHorizontally: true,
           color: ColorsPallete.purple60,

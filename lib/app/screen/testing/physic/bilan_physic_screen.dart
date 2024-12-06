@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/test_step.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
@@ -14,9 +15,10 @@ import '../../../widgets/bar/custom_app_bar.dart';
 class BilanPhysicScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
+  final List<TestStep>? allSteps;
   final bool isVitesse;
 
-  const BilanPhysicScreen({required this.title, required this.totalHcpLevel, required this.isVitesse, super.key});
+  const BilanPhysicScreen({required this.title, required this.totalHcpLevel, required this.isVitesse,this.allSteps, super.key});
 
   @override
   State<BilanPhysicScreen> createState() => _BilanPhysicScreenState();
@@ -24,12 +26,17 @@ class BilanPhysicScreen extends StatefulWidget {
 
 class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
   List<String> totalHcp = [];
-
+  List<TestStep> steps = [];
+double averageSteps =0;
   @override
   void initState() {
     super.initState();
     totalHcp = widget.totalHcpLevel;
+    steps = widget.allSteps!;
+    averageSteps = steps.fold(0.0, (sum, step) => sum + step.score)/steps.length;
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -84,17 +91,17 @@ class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
                           ),
                         ),
                         const Gap(32),
-                        SliderProgression(45, totalHcp),
+                        SliderProgression(averageSteps, totalHcp),
                         const Gap(16),
                         (widget.isVitesse)
                             ? const SpeedBalanceScreen()
                             : ListView.builder(
-                                itemCount: 4,
+                                itemCount: steps.length,
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemBuilder: (BuildContext context, int index) {
                                   return Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 16.0), child: EvaluatedPhysic(index + 1, "resultat"));
+                                      padding: const EdgeInsets.symmetric(vertical: 8.0), child: EvaluatedPhysic(test: steps[index]));
                                 },
                               )
                       ],
