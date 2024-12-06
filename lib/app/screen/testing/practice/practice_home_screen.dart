@@ -69,11 +69,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
       ),
       body: Consumer<TestingHomeProvider>(
         builder: (context, provider, _) {
-          // SchedulerBinding.instance.addPostFrameCallback((_) {
-          //   setState(() {
           initPracticeData(provider);
-          //   });
-          // });
           return SafeArea(
             child: provider.isLoading
                 ? const Center(child: Loader())
