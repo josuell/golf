@@ -156,7 +156,7 @@ class _MyScoreState extends State<MyScore> {
                     CustomButton(
                       borderColor: Colors.transparent,
                       backgroundColor: areToursValid[index]
-                          ? ColorsPallete.green80
+                          ? ColorsPallete.green60
                           : ColorsPallete.gray10,
                       text: Text(
                         ((index + 1 < countTour)

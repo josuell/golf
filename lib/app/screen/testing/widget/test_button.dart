@@ -38,7 +38,7 @@ class _TestButtonState extends State<TestButton> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Padding(
-      padding: const EdgeInsets.all(8.0),
+      padding: const EdgeInsets.symmetric(horizontal: 8.0),
       child: Column(
         mainAxisAlignment: MainAxisAlignment.start,
         crossAxisAlignment: CrossAxisAlignment.start,

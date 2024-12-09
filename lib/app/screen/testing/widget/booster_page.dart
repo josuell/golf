@@ -148,7 +148,7 @@ class _BoosterPageState extends State<BoosterPage> {
           ),
           const Gap(16),
           CustomButton(
-              backgroundColor: ColorsPallete.green80,
+              backgroundColor: ColorsPallete.green60,
               borderColor: Colors.transparent,
               text: Text(
                 word.endingTest.toUpperCase(),

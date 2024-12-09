@@ -118,23 +118,20 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                       child: Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ExpansionTileQuestion(
-                                test.description, test.subDescription),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: ExpansionTileQuestion(test.description, test.subDescription),
                           ),
                           ListView.builder(
                             itemCount: models.length,
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
+                            padding: const EdgeInsets.only(top: 21),
                             itemBuilder: (ctx, index) {
                               return TestButton(
                                 models[index],
                                 onStartTest: (situation, optionId) async {
-                                  await provider
-                                      .getTestDetail(situation.uuid)
-                                      .then((value) {
-                                    provider.setupTestOptions(
-                                        situation, index, optionId, models[index].title);
+                                  await provider.getTestDetail(situation.uuid).then((value) {
+                                    provider.setupTestOptions(situation, index, optionId, models[index].title);
                                     _betterPlayerController!.pause();
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
