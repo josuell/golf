@@ -36,6 +36,8 @@ class PracticeSectorGame extends StatelessWidget {
         const SizedBox(
           height: 16,
         ),
+
+        /*todo : asio expended we le padding ra ts mpoka le text akaikiny*/
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
