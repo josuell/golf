@@ -1,12 +1,14 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
+import '../../../constants/app_image_assets.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dropdown/label_with_dropdown.dart';
@@ -21,6 +23,7 @@ class SpeedTest extends StatefulWidget {
 
 class _SpeedTestState extends State<SpeedTest> {
   BetterPlayerController? _betterPlayerController;
+  TextEditingController controller = TextEditingController();
 
   @override
   void initState() {
@@ -96,46 +99,97 @@ class _SpeedTestState extends State<SpeedTest> {
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-                              ListView.builder(
-                                itemCount: 3,
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemBuilder: (BuildContext context, int index) {
-                                  return Padding(
-                                    padding: const EdgeInsets.only(bottom: 32.0),
-                                    child: Row(
-                                      children: [
-                                        Expanded(
-                                          child: LabelWithDropdown(
-                                              dropdownList: const ["Catégories : séniors hommes +60 ", "Catégories : séniors hommes -60 "],
-                                              onChange: (var index, var returns) {}),
-                                        ),
-                                        const Gap(16),
-                                        const Tooltip(
-                                          message: "",
-                                          triggerMode: TooltipTriggerMode.tap,
-                                          child: SizedBox(
-                                            width: 20,
-                                            child: Icon(
-                                              FontAwesomeIcons.circleQuestion,
-                                              size: 24,
-                                              color: Colors.white,
-                                            ),
-                                          ),
-                                        ),
-                                      ],
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 32.0),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child:dropdownHideUnderline(["Catégories : séniors hommes +60 ", "Catégories : séniors hommes -60 "])
                                     ),
-                                  );
-                                },
+                                    const Gap(16),
+                                    Tooltip(
+                                      message: "",
+                                      triggerMode: TooltipTriggerMode.tap,
+                                      child: SizedBox(
+                                        width: 24,
+                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                      ),
+                                    ),
+                                  ],
+                                ),
                               ),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 32.0),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child:Container(
+                                        decoration:  BoxDecoration(
+                                            color: Colors.white, borderRadius: BorderRadius.circular(16)),
+                                        child: TextFormField(
+                                          controller:  controller,
+                                          decoration: InputDecoration(
+                                            focusedBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(16.0),
+                                            ),
+                                            enabledBorder: OutlineInputBorder(
+                                              borderRadius: BorderRadius.circular(16.0),
+                                            ),
+                                            hintText: 'Distance actuel au Driver',
+                                            hintStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold)
+                                          ),
+                                          keyboardType: TextInputType.number,
+                                          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold,fontSize: 18),
+                                          onSaved: (String? value) {
+                                          },
+                                          validator: (String? value) {
+                                            if(value != null && int. parse(value)<0) return 'Trop peu';
+                                            if(value != null && int. parse(value)>400) return 'Il doit être inférieur à 400';
+                                            return null;
+                                          },
+                                        ),
+                                      )
+                                    ),
+                                    const Gap(16),
+                                    Tooltip(
+                                      message: "",
+                                      triggerMode: TooltipTriggerMode.tap,
+                                      child: SizedBox(
+                                        width: 24,
+                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              Padding(
+                                padding: const EdgeInsets.only(bottom: 32.0),
+                                child: Row(
+                                  children: [
+                                    Expanded(
+                                      child: dropdownHideUnderline(["Catégories : séniors hommes +60 ", "Catégories : séniors hommes -60 "])
+                                    ),
+                                    const Gap(16),
+                                    Tooltip(
+                                      message: "",
+                                      triggerMode: TooltipTriggerMode.tap,
+                                      child: SizedBox(
+                                        width: 24,
+                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                      ),
+                                    ),
+                                  ],
+                                ),
+                              ),
+                              const Gap(32),
                               Text(
-                                'Précision:',
-                                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                                'Précisions :',
+                                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 16,color: Colors.white, fontWeight: FontWeight.bold),
                               ),
                               Text(
                                 "La vitesse est la base de votre potentiel de distance, plus la vitesse est haute, plus vous serez en mesure de produire des coups différents  et de vous donnez des opportunités  pour scorer bas !"
                                 " Les résultats ne prénnent pas en compte les conditions extérieurs de parcours. L’objectif est de connaître de manière factuelle votre potentiel sans valeur ajoutée ( vent, roule des fairway..etc ",
-                                style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
+                                style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 12.8,color: Colors.white),
                               ),
                             ],
                           ),
@@ -144,7 +198,7 @@ class _SpeedTestState extends State<SpeedTest> {
                       Padding(
                         padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
                         child: CustomButton(
-                            backgroundColor: ColorsPallete.green80,
+                            backgroundColor: ColorsPallete.green60,
                             borderColor: Colors.transparent,
                             text: Text(
                               word.endSpeedTest.toUpperCase(),
@@ -169,4 +223,41 @@ class _SpeedTestState extends State<SpeedTest> {
           )),
     );
   }
+
+  DropdownButtonHideUnderline dropdownHideUnderline(List<String> categories) {
+    return DropdownButtonHideUnderline(
+      child: Container(
+        decoration: BoxDecoration(
+            color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        child: DropdownButton<String>(
+          value: categories.first,
+          icon: const Padding(
+            padding: EdgeInsets.only(right: 16.0),
+            child: Icon(Icons.keyboard_arrow_down_rounded,color: ColorsPallete.blue80,),
+          ),
+          iconSize: 24,
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith( fontWeight: FontWeight.bold),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          onChanged: (String? value) {
+            setState(() {
+            });
+          },
+          isExpanded: true,
+          items: categories.map<DropdownMenuItem<String>>((String value) {
+            return DropdownMenuItem<String>(
+              value: value,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 16.0),
+                child: Container(alignment: Alignment.centerLeft, child: Text(value)),
+              ),
+            );
+          }).toList(),
+        ),
+      ),
+    );
+  }
+
 }

@@ -3,6 +3,7 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/programs_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -46,10 +47,11 @@ class _BoosterPageState extends State<BoosterPage> {
               Expanded(
                 child: InkWell(
                   onTap: () async {
-                    ProgramProvider provider = Provider.of<ProgramProvider>(context, listen: false);
-                    await provider
-                        .changeProgramFromTest(recommendations.recommendation.programs)
-                        .then((onValue) => pushWithNavBar(context, MaterialPageRoute(builder: (_) => const ProgramsScreen())));
+                    pushWithNavBar(
+                        context,
+                        MaterialPageRoute(
+                            builder: (_) => ProgramDetailsScreen(
+                                subProgramTitle: recommendations.recommendation.specifications, subProgramID: recommendations.recommendation.id, subProgramUuid: recommendations.recommendation.uuid)));
                   },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
