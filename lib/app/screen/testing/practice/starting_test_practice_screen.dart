@@ -92,7 +92,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
           return LoaderWrapper(
             isLoading: provider.isLoading,
             child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.light,
+              value: SystemUiOverlayStyle.dark,
               child: SingleChildScrollView(
                 child: Column(
                   children: [
