@@ -1,7 +1,7 @@
-import 'package:inside_golf_mobile/app/models/testing/detail_recommendation.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 import 'boost.dart';
+import 'detail_recommendation.dart';
 part 'boost_model.g.dart';
 @JsonSerializable()
 class BoostModel{

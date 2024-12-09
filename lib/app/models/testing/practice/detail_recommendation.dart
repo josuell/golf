@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
+import 'package:inside_golf_mobile/app/models/testing/practice/recommendation-model.dart';
 import 'package:json_annotation/json_annotation.dart';
 part 'detail_recommendation.g.dart';
 @JsonSerializable()

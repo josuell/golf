@@ -1,5 +1,5 @@
-import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
-import 'package:inside_golf_mobile/app/models/testing/type_question_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/practice/testing_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/practice/type_question_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 
 part 'test_model.g.dart';
