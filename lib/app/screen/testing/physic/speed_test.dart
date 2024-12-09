@@ -2,7 +2,6 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 
@@ -11,7 +10,6 @@ import '../../../../utils/common.dart';
 import '../../../constants/app_image_assets.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/button/custom_button.dart';
-import '../../../widgets/dropdown/label_with_dropdown.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class SpeedTest extends StatefulWidget {
