@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -110,7 +111,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -154,7 +155,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -173,7 +174,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],

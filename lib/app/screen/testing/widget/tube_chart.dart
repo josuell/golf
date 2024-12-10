@@ -9,6 +9,8 @@ class TubeChart extends StatefulWidget {
   final List<int> refenceValues;
   final String topYAxis;
   final String bottomYAxis;
+  final String fontFamilyBottom;
+  final FontWeight? fontWeight;
   final int barremPosition;
   final Color? primaryColor;
   final Color? secondaryColor;
@@ -28,6 +30,8 @@ class TubeChart extends StatefulWidget {
     this.tubeSpace = 35,
     this.tubeWidth = 20,
     this.tubeIndicationHeight = 25,
+    this.fontFamilyBottom = 'roboto',
+    this.fontWeight
   });
 
   @override
@@ -43,6 +47,7 @@ class _TubeChartState extends State<TubeChart> {
   List<int> _referenceValues = [];
   String _topYAxis = "";
   String _bottomYAxis = "";
+  String _fontFamilyBottom = "";
   double _dataValuesHeight = 300;
 
   @override
@@ -52,6 +57,7 @@ class _TubeChartState extends State<TubeChart> {
     _topYAxis = widget.topYAxis;
     _bottomYAxis = widget.bottomYAxis;
     _dataValues = widget.dataValues;
+    _fontFamilyBottom = widget.fontFamilyBottom;
     _referenceValues = widget.refenceValues;
     _firstController.addListener(() {
       if (_secondController.hasClients && !_secondController.position.isScrollingNotifier.value) {
@@ -86,7 +92,7 @@ class _TubeChartState extends State<TubeChart> {
                 children: _referenceValues.reversed.map((value) {
                   return Text(
                     value.toString(),
-                    style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                    style: textTheme.displaySmall!.copyWith(fontSize: 12),
                   );
                 }).toList(),
               ),
@@ -122,15 +128,17 @@ class _TubeChartState extends State<TubeChart> {
                                   text: TextSpan(
                                     text: _dataValues[index].value!.toStringAsFixed(1),
                                     style: textTheme.displaySmall!.copyWith(
-                                      fontSize: 8,
+                                      fontSize: 9,
                                       color: widget.primaryColor,
+                                        fontFamily: "Roboto"
                                     ),
                                     children: [
                                       TextSpan(
                                         text: _dataValues[index].index.toString(),
                                         style: textTheme.displaySmall!.copyWith(
-                                          fontSize: 8,
+                                          fontSize: 9,
                                           color: widget.primaryColor,
+                                            fontFamily: "Roboto"
                                         ),
                                       )
                                     ],
@@ -228,7 +236,7 @@ class _TubeChartState extends State<TubeChart> {
                             _dataValues[index].reference,
                             maxLines: 3,
                             overflow: TextOverflow.clip,
-                            style: textTheme.displaySmall!.copyWith(fontSize: 8, color: widget.primaryColor, height: 1),
+                            style: textTheme.displaySmall!.copyWith(fontSize: 12, color: widget.primaryColor, height: 1,fontFamily: _fontFamilyBottom,fontWeight: widget.fontWeight),
                             textAlign: TextAlign.center,
                           ),
                         );
@@ -244,7 +252,7 @@ class _TubeChartState extends State<TubeChart> {
                     children: [
                       Text(
                         _topYAxis,
-                        style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                        style: textTheme.displaySmall!.copyWith(fontSize: 12),
                       ),
                       Expanded(
                         child: Container(
@@ -255,7 +263,7 @@ class _TubeChartState extends State<TubeChart> {
                       ),
                       Text(
                         _bottomYAxis,
-                        style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                        style: textTheme.displaySmall!.copyWith(fontSize: 12),
                       ),
                     ],
                   ),

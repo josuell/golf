@@ -44,4 +44,5 @@ class AppIconAssets {
   static String calreal = "$iconBasePath/calreal.svg";
   static String microphone = "$iconBasePath/microphone.svg";
   static String downloadIcon = "$iconBasePath/download.svg";
+  static String toolTipIcon = "$iconBasePath/tooltip_icon.svg";
 }

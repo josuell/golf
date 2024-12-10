@@ -91,6 +91,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                             labelIndicatorStyle: textTheme.displaySmall!.copyWith(
                               color: Colors.white,
                               fontSize: 8,
+                              fontWeight: FontWeight.bold
                             ),
                             color: model.color,
                             backgroundColor: ColorsPallete.blue50,
