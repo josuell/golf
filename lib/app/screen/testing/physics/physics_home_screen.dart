@@ -99,7 +99,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   StatsValueModel(reference: "Vit.moy de ma catégorie", value: 4, index: 'mph'),
                                   StatsValueModel(reference: "Vit.meilleur de ma catégorie", value: 20, index: 'mph'),
                                 ],
-                                indicator: ColorsPallete.red40,
                             barem: 10,
                             bottomChartTitle: "",
                             dataReference: [0, 5, 10, 20, 25, 30, 36],
@@ -117,7 +116,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   StatsValueModel(reference: "1 Pieds", value: 50, index: '%'),
                                   StatsValueModel(reference: "1 pieds yeux fermés", value: 20, index: '%'),
                                 ],
-                                indicator: ColorsPallete.orange60,
                             barem: 50,
                             bottomChartTitle: "",
                             dataReference: [0, 20,40,50,70,90,100],
@@ -135,7 +133,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   StatsValueModel(reference: "Saut Vertical", value: 40, index: '%'),
                                   StatsValueModel(reference: "Lancer Medecine Ball", value: 70, index: '%'),
                                 ],
-                                indicator: ColorsPallete.green90,
                             barem: 50,
                             bottomChartTitle: "",
                             dataReference: [0, 20,40,50,70,90,100],
@@ -153,7 +150,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   StatsValueModel(reference: "Test 2", value: 40, index: '%'),
                                   StatsValueModel(reference: "Test 3", value: 40, index: '%'),
                                 ],
-                                indicator: ColorsPallete.green90,
                             barem: 50,
                             bottomChartTitle: "",
                             dataReference: [0, 20,40,50,70,90,100],
@@ -171,7 +167,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   StatsValueModel(reference: "Test 2", value: 40, index: '%'),
                                   StatsValueModel(reference: "Test 3", value: 40, index: '%'),
                                 ],
-                                indicator: ColorsPallete.green90,
                             barem: 50,
                             bottomChartTitle: "",
                             dataReference: [0, 20,40,50,70,90,100],
@@ -199,7 +194,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
       required int barem,
       required List<StatsValueModel> dataStat,
       required List<int> dataReference,
-      Color? indicator}) {
+      }) {
     return SizedBox(
       height: 300,
       width: MediaQuery.of(context).size.width,
@@ -211,7 +206,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               title: title,
               value: "$average%",
               color: textColor,
-              indicatorColors: indicator,
+              indicatorColors: (average<25)?ColorsPallete.red40:(average<50)?ColorsPallete.orange60:ColorsPallete.green90,
               titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor),
               image: Image.asset(
                 nameImage,

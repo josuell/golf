@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/constant/practice_constant_data.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
@@ -30,6 +31,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   double? autGreenAverageValue;
   double? attGreenAverageValue;
   double? faceOffAverageValue;
+  int hcp = 0;
 
   List<StatsValueModel> puttingListValue = [];
   List<StatsValueModel> autGreenListValue = [];
@@ -37,6 +39,9 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   List<StatsValueModel> faceOffListValue = [];
 
   void initPracticeData(TestingHomeProvider provider) {
+    var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+    hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
+    print('hcp profil : $hcp');
     if (!provider.isLoading) {
       if (provider.practicePercentList.isNotEmpty) {
         puttingAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;
@@ -152,7 +157,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: puttingListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: 5,
+                                          barremPosition: hcp,
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.orange60,
                                         ),
@@ -184,7 +189,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: autGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: 5,
+                                          barremPosition: hcp,
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.green60,
                                         ),
@@ -217,7 +222,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: attGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: 5,
+                                          barremPosition: hcp,
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.purple60,
                                         ),
@@ -249,7 +254,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: faceOffListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: 5,
+                                          barremPosition: hcp,
                                           tubeSpace: 70,
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.blue30,
