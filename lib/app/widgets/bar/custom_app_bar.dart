@@ -31,10 +31,10 @@ class _CustomAppBarState extends State<CustomAppBar> {
         children: [
           CustomBackButton(
             isWhite: widget.isWhite,
-            onPressed: () {
-              if (widget.onPressed != null) {
-                widget.onPressed!();
-              }
+            onPressed: () {if (widget.onPressed != null) {
+              widget.onPressed!();
+            }
+
               if (widget.autoPop!) {
                 Navigator.pop(context);
               }
