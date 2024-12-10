@@ -26,7 +26,7 @@ class PracticeSectorGame extends StatelessWidget {
           height: 10,
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             title,
             textAlign: TextAlign.center,
@@ -37,7 +37,7 @@ class PracticeSectorGame extends StatelessWidget {
           height: 16,
         ),
 
-        /*todo : asio expended we le padding ra ts mpoka le text akaikiny*/
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -50,12 +50,10 @@ class PracticeSectorGame extends StatelessWidget {
                     BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
               ),
            ),
-            Expanded(
-              child: Text(
-                value,
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge!.copyWith(fontSize: 32, color: color),
-              ),
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
             ),
           ],
         ),
