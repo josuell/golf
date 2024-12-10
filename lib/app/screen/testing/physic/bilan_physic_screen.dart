@@ -6,51 +6,57 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../utils/common.dart';
+import '../../../features/testing/provider/physic_test_provider.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
-class BilanPhysicScreen extends StatefulWidget {
+class PhysicReportScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
-  final List<TestStep>? allSteps;
   final bool isVitesse;
 
-  const BilanPhysicScreen({required this.title, required this.totalHcpLevel, required this.isVitesse,this.allSteps, super.key});
+  const PhysicReportScreen(
+      {required this.title,
+      required this.totalHcpLevel,
+      required this.isVitesse,
+      super.key});
 
   @override
-  State<BilanPhysicScreen> createState() => _BilanPhysicScreenState();
+  State<PhysicReportScreen> createState() => _PhysicReportScreenState();
 }
 
-class _BilanPhysicScreenState extends State<BilanPhysicScreen> {
+class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
-  List<TestStep> steps = [];
-double averageSteps =0;
+  List<TestStep> testSteps = [];
+  double averageSteps = 0;
+
   @override
   void initState() {
     super.initState();
+    PhysicTestProvider provider = Provider.of<PhysicTestProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
-    if(widget.allSteps!=null) {
-      steps = widget.allSteps!;
-    }
-    averageSteps = steps.fold(0.0, (sum, step) => sum + step.score)/steps.length;
+    testSteps = provider.stepList;
+    print(" first ${testSteps[0]}");
+    print(" all ${testSteps}");
+    averageSteps =
+        testSteps.fold(0.0, (sum, step) => sum + step.score!) / testSteps.length;
   }
-
-
 
   @override
   Widget build(BuildContext context) {
-  TextTheme textTheme = Theme.of(context).textTheme;
-  AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
       body: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.dark,
           child: SafeArea(
               child: SingleChildScrollView(
-                child: Column(
-                            children: [
+            child: Column(
+              children: [
                 SizedBox(
                   width: MediaQuery.of(context).size.width,
                   child: CustomAppBar(
@@ -70,7 +76,8 @@ double averageSteps =0;
                             child: ListTile(
                               title: Text(
                                 'Conseil du pro',
-                                style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                style: textTheme.displayLarge!
+                                    .copyWith(fontWeight: FontWeight.bold),
                               ),
                               subtitle: Text(
                                 "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation....",
@@ -98,12 +105,13 @@ double averageSteps =0;
                         (widget.isVitesse)
                             ? const SpeedBalanceScreen()
                             : ListView.builder(
-                                itemCount: steps.length,
+                                itemCount: testSteps.length,
                                 shrinkWrap: true,
                                 physics: const NeverScrollableScrollPhysics(),
                                 itemBuilder: (BuildContext context, int index) {
                                   return Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8.0), child: EvaluatedPhysic(test:steps[index]));
+                                      padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                      child: EvaluatedPhysic(test: testSteps[index]));
                                 },
                               )
                       ],
@@ -114,12 +122,15 @@ double averageSteps =0;
                   visible: false,
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
-                    child: BoosterPage(suggestionMessage: word.subscriptionApp, recommendations: null,),
+                    child: BoosterPage(
+                      suggestionMessage: word.subscriptionApp,
+                      recommendations: null,
+                    ),
                   ),
                 ),
-                            ],
-                          ),
-              ))),
+              ],
+            ),
+          ))),
     );
   }
 }

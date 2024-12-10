@@ -16,17 +16,15 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../features/testing/service/physic_service/physic_end_point.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
+import '../../../widgets/loader/loader.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
 class TestingPhysicScreen extends StatefulWidget {
   final int physicSkillId;
-
-  //final String skillName;
 
   const TestingPhysicScreen(this.physicSkillId, {super.key});
 
@@ -42,19 +40,22 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool _isFirstStep = true;
   double percentage = 0;
   String? selectedValue;
-  late TestStep currentData;
+  late TestStep currentStep;
   List<TestStep> testSteps = [];
+  late PhysicTestProvider provider;
+  String skillName = "";
 
   @override
   void initState() {
     super.initState();
-    var provider = Provider.of<PhysicTestProvider>(context, listen: false);
-    provider.getStepListBySkill(getSkillName()).then((onValue) {
+    skillName = getSkillName();
+    provider = Provider.of<PhysicTestProvider>(context, listen: false);
+    provider.getStepListBySkill(skillName).then((onValue) {
       //print("OnValue $onValue");
       testSteps = provider.stepList;
-      print("value $testSteps");
       setCurrentData();
-      //_initializeVideoPlayer(testSteps[0].video!.videoUrl);
+      print("currentStep $currentStep");
+      _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
     });
   }
 
@@ -98,7 +99,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     });
   }
 
-  void setCurrentData() => currentData = testSteps[_currentIndex];
+  void setCurrentData() => currentStep = testSteps[_currentIndex];
 
   void resetPercentage() {
     setState(() {
@@ -160,19 +161,21 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               }
             },
           );
-          return LoaderWrapper(
-            isLoading: provider.isLoading,
-            child: SafeArea(
-              child: Column(
-                children: [
-                  _buildAppBar("currentData.title"),
-                  // _buildVideoPlayer(),
-                  _buildTestContent(textTheme),
-                  _buildFooter(word),
-                ],
-              ),
-            ),
-          );
+          return (provider.isLoading)
+              ? const Center(child: Loader())
+              : LoaderWrapper(
+                  isLoading: provider.isLoading,
+                  child: SafeArea(
+                    child: Column(
+                      children: [
+                        _buildAppBar(currentStep.title),
+                        _buildVideoPlayer(),
+                        _buildTestContent(textTheme),
+                        _buildFooter(word),
+                      ],
+                    ),
+                  ),
+                );
         },
       ),
     );
@@ -218,7 +221,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Text _buildTestTitle(TextTheme textTheme) {
     return Text(
-      "Les yeux fermés sur 1 pieds",
+      currentStep.testName,
       style: textTheme.titleLarge!.copyWith(
         fontWeight: FontWeight.bold,
         color: Colors.white,
@@ -234,18 +237,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-          Expanded(child: SliderProgression(currentData.percentage!, const ['', '', ''])),
+          Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
           Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
         ],
       ),
     );
   }
 
-  List<Widget> _buildDropdownsList() {
+  List<Widget> _buildWidgetList(Widget Function(ScoreRangeModel) buildWidget) {
     List<Widget> widgets = [];
-    List<ScoreRangeModel> scoreRanges = currentData.metaData!;
+    List<ScoreRangeModel> scoreRanges = currentStep.metaData!;
+
     for (int i = 0; i < scoreRanges.length; i++) {
-      widgets.add(_buildDropdown(scoreRanges[i]));
+      widgets.add(buildWidget(scoreRanges[i]));
       if (i < scoreRanges.length - 1) {
         widgets.add(const Gap(16));
       }
@@ -253,14 +257,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return widgets;
   }
 
+  List<Widget> _buildDropdownsList() {
+    return _buildWidgetList(_buildDropdown);
+  }
+
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    List<Widget> widgets = [];
-    List<ScoreRangeModel> scoreRanges = currentData.metaData!;
-    for (int i = 0; i < scoreRanges.length; i++) {
-      widgets.add(customCircularProgress(textTheme, word, scoreRanges[i]));
-    }
-    return widgets;
+    return _buildWidgetList(
+        (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
   }
 
   Row _buildDropdowns() {
@@ -301,7 +305,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           onChanged: (String? value) {
             setState(() {
               scoreRange.selectedValue = value;
-              currentData.setPercentage();
+              currentStep.setPercentage();
             });
           },
           isExpanded: true,
@@ -320,13 +324,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  Center _buildResultProgress(
-    TextTheme textTheme,
-  ) {
-    AppLocalizations word = AppLocalizations.of(context)!;
+  Center _buildResultProgress(TextTheme textTheme) {
     return Center(
       child: Column(
-        children: [const Gap(16.3), Row(mainAxisAlignment : MainAxisAlignment.spaceEvenly,children: _buildCircularProgressList(textTheme))],
+        children: [
+          const Gap(16.3),
+          Row(
+              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+              children: _buildCircularProgressList(textTheme))
+        ],
       ),
     );
   }
@@ -408,16 +414,20 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
-          pushScreen(
-            context,
-            screen: BilanPhysicScreen(
-              title: "Bilan",
-              totalHcpLevel: const ['', '', ''],
-              allSteps: testSteps,
-              isVitesse: false,
-            ),
-          );
+          provider.saveTesting(testSteps, skillName);
+          //redirectToBilanPhysic();
         },
+      ),
+    );
+  }
+
+  void redirectToPhysicReport() {
+    pushScreen(
+      context,
+      screen: const PhysicReportScreen(
+        title: "Bilan",
+        totalHcpLevel: ['', '', ''],
+        isVitesse: false,
       ),
     );
   }

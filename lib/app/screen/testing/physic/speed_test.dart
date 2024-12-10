@@ -206,7 +206,7 @@ class _SpeedTestState extends State<SpeedTest> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (_) => const BilanPhysicScreen(
+                                      builder: (_) => const PhysicReportScreen(
                                             title: "vitesse",
                                             totalHcpLevel: ['Négatif','0Hcp','5Hcp','10Hcp','15Hcp','20Hcp','25Hcp','30Hcp','36Hcp',],
                                             isVitesse: true,
