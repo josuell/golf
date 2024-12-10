@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
-import 'package:inside_golf_mobile/app/models/testing/physic/detail_physic_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/score_range_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';

@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/app/models/testing/physic/detail_physic_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/score_range_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/new_video_model.dart';
 import 'package:json_annotation/json_annotation.dart';
 

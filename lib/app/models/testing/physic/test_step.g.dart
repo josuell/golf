@@ -16,11 +16,12 @@ TestStep _$TestStepFromJson(Map<String, dynamic> json) => TestStep(
       score: (json['score'] as num?)?.toDouble() ?? 0,
       percentage: (json['percentage'] as num?)?.toDouble() ?? 0,
       metaData: (json['metaData'] as List<dynamic>?)
-              ?.map(
-                  (e) => ScoreRangeModel.fromJson(e as Map<String, dynamic>))
+              ?.map((e) => ScoreRangeModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
-    );
+    )
+      ..selectedValue1 = json['selectedValue1'] as String?
+      ..selectedValue2 = json['selectedValue2'] as String?;
 
 Map<String, dynamic> _$TestStepToJson(TestStep instance) => <String, dynamic>{
       'uuid': instance.uuid,
@@ -30,4 +31,6 @@ Map<String, dynamic> _$TestStepToJson(TestStep instance) => <String, dynamic>{
       'percentage': instance.percentage,
       'video': instance.video,
       'metaData': instance.metaData,
+      'selectedValue1': instance.selectedValue1,
+      'selectedValue2': instance.selectedValue2,
     };
