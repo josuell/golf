@@ -18,12 +18,12 @@ import '../../../widgets/bar/custom_app_bar.dart';
 class PhysicReportScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
-  final bool isVitesse;
+  final bool isSpeed;
 
   const PhysicReportScreen(
       {required this.title,
       required this.totalHcpLevel,
-      required this.isVitesse,
+      required this.isSpeed,
       super.key});
 
   @override
@@ -95,9 +95,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                         const Gap(32),
                         SliderProgression(physicReport.reportAverageInPercent, totalHcp),
                         const Gap(16),
-                        (widget.isVitesse)
-                            ? const SpeedBalanceScreen()
-                            : buildReportList()
+                        (widget.isSpeed) ? const SpeedBalanceScreen() : buildReportList()
                       ],
                     ),
                   ),
@@ -119,7 +117,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   }
 
   NetworkCircleAvatar _profileImage(String imageUrl) {
-    return  NetworkCircleAvatar(
+    return NetworkCircleAvatar(
       size: 37,
       borderColor: ColorsPallete.blue80,
       imageUrl: imageUrl,

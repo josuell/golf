@@ -434,7 +434,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       screen: const PhysicReportScreen(
         title: "Bilan",
         totalHcpLevel: ['', '', ''],
-        isVitesse: false,
+        isSpeed: false,
       ),
     );
   }
