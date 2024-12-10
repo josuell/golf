@@ -10,6 +10,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../utils/common.dart';
 import '../../../features/testing/provider/physic_test_provider.dart';
+import '../../../models/testing/physic/physic_report.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
@@ -31,19 +32,15 @@ class PhysicReportScreen extends StatefulWidget {
 
 class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
-  List<TestStep> testSteps = [];
-  double averageSteps = 0;
+  late PhysicTestProvider provider;
+  late PhysicReport physicReport;
 
   @override
   void initState() {
     super.initState();
-    PhysicTestProvider provider = Provider.of<PhysicTestProvider>(context, listen: false);
+    provider = Provider.of<PhysicTestProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
-    testSteps = provider.stepList;
-    print(" first ${testSteps[0]}");
-    print(" all ${testSteps}");
-    averageSteps =
-        testSteps.fold(0.0, (sum, step) => sum + step.score!) / testSteps.length;
+    physicReport = provider.physicReport!;
   }
 
   @override
@@ -80,40 +77,27 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                                     .copyWith(fontWeight: FontWeight.bold),
                               ),
                               subtitle: Text(
-                                "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation....",
+                                physicReport.proTips.tips,
                                 style: textTheme.displaySmall!,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
                               ),
-                              leading: const Column(
+                              leading: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  NetworkCircleAvatar(
-                                    size: 37,
-                                    borderColor: ColorsPallete.blue80,
-                                    imageUrl: "",
-                                  ),
-                                  Text("Tamby")
+                                  _profileImage(physicReport.proTips.imageUrl),
+                                  Text(physicReport.proTips.name)
                                 ],
                               ),
                             ),
                           ),
                         ),
                         const Gap(32),
-                        SliderProgression(averageSteps, totalHcp),
+                        SliderProgression(physicReport.reportAverageInPercent, totalHcp),
                         const Gap(16),
                         (widget.isVitesse)
                             ? const SpeedBalanceScreen()
-                            : ListView.builder(
-                                itemCount: testSteps.length,
-                                shrinkWrap: true,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemBuilder: (BuildContext context, int index) {
-                                  return Padding(
-                                      padding: const EdgeInsets.symmetric(vertical: 8.0),
-                                      child: EvaluatedPhysic(test: testSteps[index]));
-                                },
-                              )
+                            : buildReportList()
                       ],
                     ),
                   ),
@@ -131,6 +115,28 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
               ],
             ),
           ))),
+    );
+  }
+
+  NetworkCircleAvatar _profileImage(String imageUrl) {
+    return  NetworkCircleAvatar(
+      size: 37,
+      borderColor: ColorsPallete.blue80,
+      imageUrl: imageUrl,
+    );
+  }
+
+  ListView buildReportList() {
+    List<TestStep> testSteps = physicReport.casesResult;
+    return ListView.builder(
+      itemCount: testSteps.length,
+      shrinkWrap: true,
+      physics: const NeverScrollableScrollPhysics(),
+      itemBuilder: (BuildContext context, int index) {
+        return Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: EvaluatedPhysic(test: testSteps[index]));
+      },
     );
   }
 }

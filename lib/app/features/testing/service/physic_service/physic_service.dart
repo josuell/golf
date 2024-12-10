@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/status_code_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_end_point.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
 
 import '../../../../../core/api/dio_client.dart';
 import '../../../../models/testing/physic/test_step.dart';
@@ -33,7 +34,7 @@ class PhysicService {
     return (data as List).map((item) => TestStep.fromJson(item)).toList();
   }
 
-  Future<BoostModel?> saveTesting(List<TestStep> testSteps, String skillName) async {
+  Future<PhysicReport?> saveTesting(List<TestStep> testSteps, String skillName) async {
     final String endPoint = "${PhysicEndPoint.baseUrl}$skillName/report";
     try {
       List<Map<String, dynamic>> testingData = [];
@@ -43,14 +44,13 @@ class PhysicService {
           "percentage": step.percentage!.toInt(),
         });
       }
-
       print("testingData $testingData");
-
       Response response = await _api.dio().then(
             (method) => method.post(endPoint, data: testingData),
           );
       if (_isSuccessfulResponse(response)) {
-        return (BoostModel.fromJson(response.data));
+        print("RESPONSE $testingData");
+        return (PhysicReport.fromJson(response.data));
       }
       return null;
     } catch (e) {

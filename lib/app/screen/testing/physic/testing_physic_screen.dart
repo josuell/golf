@@ -257,9 +257,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return widgets;
   }
 
-  List<Widget> _buildDropdownsList() {
-    return _buildWidgetList(_buildDropdown);
-  }
+  List<Widget> _buildDropdownsList() => _buildWidgetList(_buildDropdown);
 
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -289,13 +287,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
           value: scoreRange.selectedValue ?? scoreRange.getDropdownList().first,
-          icon: const Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: ColorsPallete.blue80,
-            ),
-          ),
+          icon: _buildArrowDown(),
           iconSize: 24,
           style: Theme.of(context)
               .textTheme
@@ -311,15 +303,29 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           isExpanded: true,
           items:
               scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16.0),
-                child: Container(alignment: Alignment.centerLeft, child: Text(value)),
-              ),
-            );
+            return dropdownMenuItem(value);
           }).toList(),
         ),
+      ),
+    );
+  }
+
+  DropdownMenuItem<String> dropdownMenuItem(String value) {
+    return DropdownMenuItem<String>(
+      value: value,
+      child: Padding(
+        padding: const EdgeInsets.only(left: 16.0),
+        child: Container(alignment: Alignment.centerLeft, child: Text(value)),
+      ),
+    );
+  }
+
+  Padding _buildArrowDown() {
+    return const Padding(
+      padding: EdgeInsets.only(right: 16.0),
+      child: Icon(
+        Icons.keyboard_arrow_down_rounded,
+        color: ColorsPallete.blue80,
       ),
     );
   }
@@ -414,8 +420,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
-          provider.saveTesting(testSteps, skillName);
-          //redirectToBilanPhysic();
+          provider.setPhysicReport();
+          // provider.saveTesting(testSteps, skillName);
+          redirectToPhysicReport();
         },
       ),
     );
