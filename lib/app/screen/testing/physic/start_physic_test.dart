@@ -13,7 +13,7 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../models/testing/practice/practice_home_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
-import 'const_physic/const_physic_test.dart';
+
 
 class StartPhysicTest extends StatefulWidget {
   const StartPhysicTest({super.key});
@@ -66,52 +66,55 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
     return Scaffold(
       body: Consumer<PhysicTestProvider>(
         builder: (BuildContext context, PhysicTestProvider provider, Widget? child) {
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark,
-              child: SafeArea(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      const CustomAppBar(
-                        title: "Choisir votre test",
-                      ),
-                      const Gap(13),
-                      SafeArea(
-                        bottom: false,
-                        child: CustomBetterPlayer(
-                          controller: _betterPlayerController!,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 24.0, bottom: 16),
-                              child: Text(
-                                "Réaliser les tests physiques pour connaitre vos forces et vos faiblesses à améliorer dans votre swing pour devenir plus régulier ! Mieux bouger c’est mieux jouer !",
-                                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                            ),
-                            screenListTestPhysic(),
-                          ],
-                        ),
-                      )
-                    ],
+          return SafeArea(
+            child: SingleChildScrollView(
+              child: Column(
+                children: [
+                  const CustomAppBar(
+                    title: "Choisir votre test",
                   ),
-                ),
-              ));
+                  const Gap(13),
+                  SafeArea(
+                    bottom: false,
+                    child: CustomBetterPlayer(
+                      controller: _betterPlayerController!,
+                    ),
+                  ),
+                  Padding(
+                    padding: const EdgeInsets.all(16),
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                          child: Text(
+                            "Réaliser les tests physiques pour connaitre vos forces et vos faiblesses à améliorer dans votre swing pour devenir plus régulier ! Mieux bouger c’est mieux jouer !",
+                            style: Theme.of(context)
+                                .textTheme
+                                .displayLarge!
+                                .copyWith(fontWeight: FontWeight.bold),
+                          ),
+                        ),
+                        screenListTestPhysic(),
+                      ],
+                    ),
+                  )
+                ],
+              ),
+            ),
+          );
         },
       ),
     );
   }
 
   Widget screenListTestPhysic() {
-    bool hasOddCount = ConstPhysicTest.physic.length % 2 != 0;
+    bool hasOddCount = PhysicConstants.skillsList.length % 2 != 0;
 
-    final lastItem = hasOddCount ? ConstPhysicTest.physic.last : null;
+    final lastItem = hasOddCount ? PhysicConstants.skillsList.last : null;
 
-    final gridItems = hasOddCount ? ConstPhysicTest.physic.sublist(0, ConstPhysicTest.physic.length - 1) : ConstPhysicTest.physic;
+    final gridItems = hasOddCount
+        ? PhysicConstants.skillsList.sublist(0, PhysicConstants.skillsList.length - 1)
+        : PhysicConstants.skillsList;
 
     return Column(
       children: [
@@ -219,7 +222,8 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
     if (index == PhysicConstants.speedId) {
       pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
     } else {
-      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)));
+      pushWithoutNavBar(
+          context, MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)));
     }
   }
 }

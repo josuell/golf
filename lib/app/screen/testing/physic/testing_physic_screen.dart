@@ -3,23 +3,30 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/detail_physic_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
+import '../../../features/testing/service/physic_service/physic_end_point.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
+import '../../../widgets/progress/custom_circular_progress.dart';
 
 class TestingPhysicScreen extends StatefulWidget {
   final int physicSkillId;
+
+  //final String skillName;
 
   const TestingPhysicScreen(this.physicSkillId, {super.key});
 
@@ -28,7 +35,7 @@ class TestingPhysicScreen extends StatefulWidget {
 }
 
 class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
-  bool isMultipleDropdown = false;
+  bool isDualDropdown = false;
   BetterPlayerController? _betterPlayerController;
   int _currentIndex = 0;
   bool _isLastStep = false;
@@ -36,19 +43,35 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   double percentage = 0;
   String? selectedValue;
   late TestStep currentData;
+  List<TestStep> testSteps = [];
 
   @override
   void initState() {
     super.initState();
     var provider = Provider.of<PhysicTestProvider>(context, listen: false);
-    provider.getPhysicList().then((onValue) {
-      testSteps = provider.physics;
+    provider.getStepListBySkill(getSkillName()).then((onValue) {
+      //print("OnValue $onValue");
+      testSteps = provider.stepList;
+      print("value $testSteps");
       setCurrentData();
-      _initializeVideoPlayer(testSteps[0].video!.videoUrl);
+      //_initializeVideoPlayer(testSteps[0].video!.videoUrl);
     });
   }
 
-  List<TestStep> testSteps = [];
+  String getSkillName() {
+    switch (widget.physicSkillId) {
+      case PhysicConstants.balanceId:
+        return PhysicConstants.balance;
+      case PhysicConstants.powerId:
+        return PhysicConstants.power;
+      case PhysicConstants.flexibilityId:
+        return PhysicConstants.flexibility;
+      case PhysicConstants.coordinationId:
+        return PhysicConstants.coordination;
+      default:
+        return "";
+    }
+  }
 
   void updateIsLastStep() => _isLastStep = _currentIndex == testSteps.length - 1;
 
@@ -82,11 +105,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       percentage = 0;
     });
   }
-
-/*  void _backAction() {
-    print("back $_currentIndex = ${testSteps.length - 1}");
-    _isFirstStep ? Navigator.of(context).pop() : _previousSteps();
-  }*/
 
   void _initializeVideoPlayer(String urlVideo) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
@@ -124,7 +142,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
-
+    TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       body: Consumer<PhysicTestProvider>(
         builder: (BuildContext context, provider, Widget? child) {
@@ -147,9 +165,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             child: SafeArea(
               child: Column(
                 children: [
-                  _buildAppBar(currentData.title),
-                  _buildVideoPlayer(),
-                  // _buildTestContent(textTheme, itemSize),
+                  _buildAppBar("currentData.title"),
+                  // _buildVideoPlayer(),
+                  _buildTestContent(textTheme),
                   _buildFooter(word),
                 ],
               ),
@@ -180,8 +198,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
     );
   }
-/*
-  Container _buildTestContent(TextTheme textTheme, double itemSize) {
+
+  Container _buildTestContent(TextTheme textTheme) {
     return Container(
       color: ColorsPallete.blue80,
       child: Padding(
@@ -191,12 +209,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             _buildTestTitle(textTheme),
             _buildSliderProgression(textTheme),
             _buildDropdowns(),
-            _buildResultProgress(textTheme, itemSize),
+            _buildResultProgress(textTheme),
           ],
         ),
       ),
     );
-  }*/
+  }
 
   Text _buildTestTitle(TextTheme textTheme) {
     return Text(
@@ -208,7 +226,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
     );
   }
-/*
+
   Padding _buildSliderProgression(TextTheme textTheme) {
     return Padding(
       padding: const EdgeInsets.symmetric(vertical: 16.0),
@@ -216,60 +234,79 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         mainAxisSize: MainAxisSize.min,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-          Expanded(child: SliderProgression(currentData.metadata.score, const ['', '', ''])),
+          Expanded(child: SliderProgression(currentData.percentage!, const ['', '', ''])),
           Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
         ],
       ),
     );
-  }*/
-
-  /* Row _buildDropdowns() {
-    return Row(
-      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-      children: [
-        _buildDropdown(),
-        if (isMultipleDropdown) ...[
-          const Gap(16),
-          _buildDropdown(),
-        ]
-      ],
-    );
   }
 
-  Expanded _buildDropdown() {
+  List<Widget> _buildDropdownsList() {
+    List<Widget> widgets = [];
+    List<DetailPhysicModel> scoreRanges = currentData.metaData!;
+    for (int i = 0; i < scoreRanges.length; i++) {
+      widgets.add(_buildDropdown(scoreRanges[i]));
+      if (i < scoreRanges.length - 1) {
+        widgets.add(const Gap(16));
+      }
+    }
+    return widgets;
+  }
+
+  List<Widget> _buildCircularProgressList(TextTheme textTheme) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    List<Widget> widgets = [];
+    List<DetailPhysicModel> scoreRanges = currentData.metaData!;
+    for (int i = 0; i < scoreRanges.length; i++) {
+      widgets.add(customCircularProgress(textTheme, word, scoreRanges[i]));
+    }
+    return widgets;
+  }
+
+  Row _buildDropdowns() {
+    return Row(
+        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+        children: _buildDropdownsList());
+  }
+
+  Expanded _buildDropdown(DetailPhysicModel scoreRange) {
     return Expanded(
       child: SizedBox(
         height: 48,
-        child: dropdownHideUnderline(),
+        child: dropdownHideUnderline(scoreRange),
       ),
     );
-  }*/
-/*
-  DropdownButtonHideUnderline dropdownHideUnderline() {
+  }
+
+  DropdownButtonHideUnderline dropdownHideUnderline(DetailPhysicModel scoreRange) {
     return DropdownButtonHideUnderline(
       child: Container(
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        decoration:
+            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
-          value: currentData.selectedValue??currentData.metadata.first,
+          value: scoreRange.selectedValue ?? scoreRange.getDropdownList().first,
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
-            child: Icon(Icons.keyboard_arrow_down_rounded,color: ColorsPallete.blue80,),
+            child: Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: ColorsPallete.blue80,
+            ),
           ),
           iconSize: 24,
           style: Theme.of(context)
               .textTheme
               .displayLarge!
-              .copyWith( fontWeight: FontWeight.bold),
+              .copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (String? value) {
             setState(() {
-              currentData.selectedValue = value;
+              scoreRange.selectedValue = value;
               currentData.setPercentage();
             });
           },
           isExpanded: true,
-          items: currentData.metadata.map<DropdownMenuItem<String>>((String value) {
+          items:
+              scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
             return DropdownMenuItem<String>(
               value: value,
               child: Padding(
@@ -281,42 +318,44 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         ),
       ),
     );
-  }*/
+  }
 
-  /* Center _buildResultProgress(
+  Center _buildResultProgress(
     TextTheme textTheme,
-    double itemSize,
   ) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Center(
       child: Column(
-        children: [
-          const Gap(16.3),
-          CustomCircularProgress(
-            radius: itemSize,
-            lineWidth: 16,
-            textPadding: const EdgeInsets.only(top: 16.0, bottom: 16.3),
-            labelValue: currentData.getPercentageString(),
-            percent: currentData.percentage,
-            labelIndicator: "%",
-            labelIndicatorStyle:
-                textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
-            backgroundColor: ColorsPallete.blue,
-            labelValueStyle:
-                textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
-            title: word.yourResult,
-            alignmentText: true,
-            isAlignedHorizontally: true,
-            titleStyle: textTheme.displayLarge!.copyWith(
-              color: Colors.white,
-              fontWeight: FontWeight.bold,
-            ),
-            color: ColorsPallete.purple60,
-          ),
-        ],
+        children: [const Gap(16.3), Row(mainAxisAlignment : MainAxisAlignment.spaceEvenly,children: _buildCircularProgressList(textTheme))],
       ),
     );
-  }*/
+  }
+
+  CustomCircularProgress customCircularProgress(
+      TextTheme textTheme, AppLocalizations word, DetailPhysicModel scoreRange) {
+    double availableWidth = MediaQuery.of(context).size.width * 0.4;
+    double itemSize = availableWidth / 2.5;
+    return CustomCircularProgress(
+      radius: itemSize,
+      lineWidth: 16,
+      textPadding: const EdgeInsets.only(top: 16.0, bottom: 16.3),
+      labelValue: scoreRange.getPercentageString(),
+      percent: scoreRange.getPercentage(),
+      labelIndicator: "%",
+      labelIndicatorStyle:
+          textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
+      backgroundColor: ColorsPallete.blue,
+      labelValueStyle: textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
+      title: word.yourResult,
+      alignmentText: true,
+      isAlignedHorizontally: true,
+      titleStyle: textTheme.displayLarge!.copyWith(
+        color: Colors.white,
+        fontWeight: FontWeight.bold,
+      ),
+      color: ColorsPallete.purple60,
+    );
+  }
 
   Padding _buildFooter(AppLocalizations word) {
     return Padding(
@@ -339,7 +378,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         borderColor: ColorsPallete.blue80,
         text: Text(
           word.previous.toUpperCase(),
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         onPressed: () {
           _previousSteps();

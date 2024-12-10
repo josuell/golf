@@ -57,7 +57,7 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           lineWidth: 8,
           textPadding: const EdgeInsets.all(0),
           percent: test.percentage,
-          labelValue: test.getPercentageString()!,
+          labelValue: "oko",//test.getPercentageString()!,
           labelIndicator: "%",
           labelIndicatorStyle: Theme.of(context).textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
           backgroundColor: ColorsPallete.blue,

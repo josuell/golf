@@ -33,7 +33,7 @@ double averageSteps =0;
     super.initState();
     totalHcp = widget.totalHcpLevel;
     steps = widget.allSteps!;
-    averageSteps = steps.fold(0.0, (sum, step) => sum + step.score)/steps.length;
+   // averageSteps = steps.fold(0.0, (sum, step) => sum + step.score)/steps.length;
   }
 
 

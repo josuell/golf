@@ -15,9 +15,11 @@ TestStep _$TestStepFromJson(Map<String, dynamic> json) => TestStep(
           : NewVideoModel.fromJson(json['video'] as Map<String, dynamic>),
       score: (json['score'] as num?)?.toDouble() ?? 0,
       percentage: (json['percentage'] as num?)?.toDouble() ?? 0,
-      metadata: (json['metadata'] as List<dynamic>)
-          .map((e) => DetailPhysicModel.fromJson(e as Map<String, dynamic>))
-          .toList(),
+      metaData: (json['metaData'] as List<dynamic>?)
+              ?.map(
+                  (e) => DetailPhysicModel.fromJson(e as Map<String, dynamic>))
+              .toList() ??
+          const [],
     );
 
 Map<String, dynamic> _$TestStepToJson(TestStep instance) => <String, dynamic>{
@@ -27,5 +29,5 @@ Map<String, dynamic> _$TestStepToJson(TestStep instance) => <String, dynamic>{
       'score': instance.score,
       'percentage': instance.percentage,
       'video': instance.video,
-      'metadata': instance.metadata,
+      'metaData': instance.metaData,
     };
