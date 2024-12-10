@@ -243,7 +243,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   List<Widget> _buildDropdownsList() {
     List<Widget> widgets = [];
-    List<DetailPhysicModel> scoreRanges = currentData.metaData!;
+    List<ScoreRangeModel> scoreRanges = currentData.metaData!;
     for (int i = 0; i < scoreRanges.length; i++) {
       widgets.add(_buildDropdown(scoreRanges[i]));
       if (i < scoreRanges.length - 1) {
@@ -256,7 +256,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
     AppLocalizations word = AppLocalizations.of(context)!;
     List<Widget> widgets = [];
-    List<DetailPhysicModel> scoreRanges = currentData.metaData!;
+    List<ScoreRangeModel> scoreRanges = currentData.metaData!;
     for (int i = 0; i < scoreRanges.length; i++) {
       widgets.add(customCircularProgress(textTheme, word, scoreRanges[i]));
     }
@@ -269,7 +269,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         children: _buildDropdownsList());
   }
 
-  Expanded _buildDropdown(DetailPhysicModel scoreRange) {
+  Expanded _buildDropdown(ScoreRangeModel scoreRange) {
     return Expanded(
       child: SizedBox(
         height: 48,
@@ -278,7 +278,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  DropdownButtonHideUnderline dropdownHideUnderline(DetailPhysicModel scoreRange) {
+  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel scoreRange) {
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
@@ -332,7 +332,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   CustomCircularProgress customCircularProgress(
-      TextTheme textTheme, AppLocalizations word, DetailPhysicModel scoreRange) {
+      TextTheme textTheme, AppLocalizations word, ScoreRangeModel scoreRange) {
     double availableWidth = MediaQuery.of(context).size.width * 0.4;
     double itemSize = availableWidth / 2.5;
     return CustomCircularProgress(

@@ -1,4 +1,5 @@
 import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/constants/status_code_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_end_point.dart';
 
 import '../../../../../core/api/dio_client.dart';
@@ -8,19 +9,26 @@ class PhysicService {
   final DioClient _api = DioClient();
 
   Future<List<TestStep>> getStepListBySkill(String skillName) async {
-    String endPoint = "${PhysicEndPoint.baseUrl}$skillName";
+    final String endPoint = "${PhysicEndPoint.baseUrl}$skillName";
     try {
-      Response response = await _api.dio().then((value) => value.get(endPoint));
-     // print("List Step $skillName : ${response.data}");
-      if (response.statusCode == 200 && response.data != null) {
-        List<TestStep> steps = (response.data as List).map((item) => TestStep.fromJson(item)).toList();
-        print("List Step $skillName  ${steps[0].metaData?[0].value}");
-        return steps;
+      Dio dio = await _api.dio();
+      Response response = await dio.get(endPoint);
+      if (_isSuccessfulResponse(response)) {
+        return _parseSteps(response.data);
       } else {
         return [];
       }
     } catch (e) {
-      throw Exception(e);
+      throw Exception('Error fetching steps: $e');
     }
+  }
+
+  bool _isSuccessfulResponse(Response response) {
+    return response.statusCode == StatusCodeConstants.successCode &&
+        response.data != null;
+  }
+
+  List<TestStep> _parseSteps(dynamic data) {
+    return (data as List).map((item) => TestStep.fromJson(item)).toList();
   }
 }

@@ -12,7 +12,7 @@ class TestStep {
   double? score;
   double? percentage;
   NewVideoModel? video;
-  final List<DetailPhysicModel>? metaData;
+  final List<ScoreRangeModel>? metaData;
 
   String? selectedValue1;
   String? selectedValue2;
@@ -31,18 +31,9 @@ class TestStep {
   void setPercentage() {
     double result = 0;
     for (var scoreRange in metaData!) {
-      result +=scoreRange.getScore();
+      result += scoreRange.getScore();
     }
     score = result;
     percentage = (result / metaData!.length) * 10;
-    print("percentage $percentage");
   }
-
-  DetailPhysicModel getFirstScoreRange() => metaData![0];
-  DetailPhysicModel getSecondScoreRange() => metaData![1];
-
-
-
-
-//String? getPercentageString() => score.toInt().toString();
 }

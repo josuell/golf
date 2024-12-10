@@ -6,13 +6,13 @@ part of 'detail_physic_model.dart';
 // JsonSerializableGenerator
 // **************************************************************************
 
-DetailPhysicModel _$DetailPhysicModelFromJson(Map<String, dynamic> json) =>
-    DetailPhysicModel(
+ScoreRangeModel _$DetailPhysicModelFromJson(Map<String, dynamic> json) =>
+    ScoreRangeModel(
       value: Map<String, String>.from(json['value'] as Map),
       description: json['description'] as String?,
     )..selectedValue = json['selectValue'] as String?;
 
-Map<String, dynamic> _$DetailPhysicModelToJson(DetailPhysicModel instance) =>
+Map<String, dynamic> _$DetailPhysicModelToJson(ScoreRangeModel instance) =>
     <String, dynamic>{
       'value': instance.value,
       'description': instance.description,

@@ -2,16 +2,16 @@ import 'package:json_annotation/json_annotation.dart';
 
 part 'detail_physic_model.g.dart';
 @JsonSerializable()
-class DetailPhysicModel{
+class ScoreRangeModel{
   Map<String,String> value;
   String? description;
   String? selectedValue;
 
-  DetailPhysicModel({required this.value, this.description}){
+  ScoreRangeModel({required this.value, this.description}){
     selectedValue = value.entries.first.value;
   }
 
-  factory DetailPhysicModel.fromJson(Map<String, dynamic> json)=> _$DetailPhysicModelFromJson(json);
+  factory ScoreRangeModel.fromJson(Map<String, dynamic> json)=> _$DetailPhysicModelFromJson(json);
 
   List<String> getDropdownList() => value.values.toList();
 
@@ -31,6 +31,5 @@ class DetailPhysicModel{
   double getScore() => double.parse(getKeyFromValue());
   double getPercentage() => getScore() / 10;
   String getPercentageString() => (getPercentage() * 100).toInt().toString();
-
 
 }

@@ -17,7 +17,7 @@ TestStep _$TestStepFromJson(Map<String, dynamic> json) => TestStep(
       percentage: (json['percentage'] as num?)?.toDouble() ?? 0,
       metaData: (json['metaData'] as List<dynamic>?)
               ?.map(
-                  (e) => DetailPhysicModel.fromJson(e as Map<String, dynamic>))
+                  (e) => ScoreRangeModel.fromJson(e as Map<String, dynamic>))
               .toList() ??
           const [],
     );
