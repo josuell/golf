@@ -8,7 +8,6 @@ import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
-import '../../../constants/app_image_assets.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
