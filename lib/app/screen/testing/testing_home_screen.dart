@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/course/course_home_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physics/physics_home_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/physics_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/practice_home_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
