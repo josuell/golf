@@ -102,15 +102,18 @@ class _SpeedTestState extends State<SpeedTest> {
                                 child: Row(
                                   children: [
                                     Expanded(
-                                      child:dropdownHideUnderline(["Catégories : séniors hommes +60 ", "Catégories : séniors hommes -60 "])
-                                    ),
+                                        child: dropdownHideUnderline([
+                                      "Catégories : séniors hommes +60 ",
+                                      "Catégories : séniors hommes -60 "
+                                    ])),
                                     const Gap(16),
                                     Tooltip(
                                       message: "",
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                        child:
+                                            SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -121,12 +124,13 @@ class _SpeedTestState extends State<SpeedTest> {
                                 child: Row(
                                   children: [
                                     Expanded(
-                                      child:Container(
-                                        decoration:  BoxDecoration(
-                                            color: Colors.white, borderRadius: BorderRadius.circular(16)),
-                                        child: TextFormField(
-                                          controller:  controller,
-                                          decoration: InputDecoration(
+                                        child: Container(
+                                      decoration: BoxDecoration(
+                                          color: Colors.white,
+                                          borderRadius: BorderRadius.circular(16)),
+                                      child: TextFormField(
+                                        controller: controller,
+                                        decoration: InputDecoration(
                                             focusedBorder: OutlineInputBorder(
                                               borderRadius: BorderRadius.circular(16.0),
                                             ),
@@ -134,27 +138,35 @@ class _SpeedTestState extends State<SpeedTest> {
                                               borderRadius: BorderRadius.circular(16.0),
                                             ),
                                             hintText: 'Distance actuel au Driver',
-                                            hintStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold)
-                                          ),
-                                          keyboardType: TextInputType.number,
-                                          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold,fontSize: 18),
-                                          onSaved: (String? value) {
-                                          },
-                                          validator: (String? value) {
-                                            if(value != null && int. parse(value)<0) return 'Trop peu';
-                                            if(value != null && int. parse(value)>400) return 'Il doit être inférieur à 400';
-                                            return null;
-                                          },
-                                        ),
-                                      )
-                                    ),
+                                            hintStyle: Theme.of(context)
+                                                .textTheme
+                                                .displayLarge!
+                                                .copyWith(fontWeight: FontWeight.bold)),
+                                        keyboardType: TextInputType.number,
+                                        style: Theme.of(context)
+                                            .textTheme
+                                            .displayLarge!
+                                            .copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                fontSize: 18),
+                                        onSaved: (String? value) {},
+                                        validator: (String? value) {
+                                          if (value != null && int.parse(value) < 0)
+                                            return 'Trop peu';
+                                          if (value != null && int.parse(value) > 400)
+                                            return 'Il doit être inférieur à 400';
+                                          return null;
+                                        },
+                                      ),
+                                    )),
                                     const Gap(16),
                                     Tooltip(
                                       message: "",
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                        child:
+                                            SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -165,15 +177,18 @@ class _SpeedTestState extends State<SpeedTest> {
                                 child: Row(
                                   children: [
                                     Expanded(
-                                      child: dropdownHideUnderline(["Catégories : séniors hommes +60 ", "Catégories : séniors hommes -60 "])
-                                    ),
+                                        child: dropdownHideUnderline([
+                                      "Catégories : séniors hommes +60 ",
+                                      "Catégories : séniors hommes -60 "
+                                    ])),
                                     const Gap(16),
                                     Tooltip(
                                       message: "",
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                        child:
+                                            SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -182,25 +197,33 @@ class _SpeedTestState extends State<SpeedTest> {
                               const Gap(32),
                               Text(
                                 'Précisions :',
-                                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 16,color: Colors.white, fontWeight: FontWeight.bold),
+                                style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                                    fontSize: 16,
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold),
                               ),
                               Text(
                                 "La vitesse est la base de votre potentiel de distance, plus la vitesse est haute, plus vous serez en mesure de produire des coups différents  et de vous donnez des opportunités  pour scorer bas !"
                                 " Les résultats ne prénnent pas en compte les conditions extérieurs de parcours. L’objectif est de connaître de manière factuelle votre potentiel sans valeur ajoutée ( vent, roule des fairway..etc ",
-                                style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 12.8,color: Colors.white),
+                                style: Theme.of(context)
+                                    .textTheme
+                                    .displaySmall!
+                                    .copyWith(fontSize: 12.8, color: Colors.white),
                               ),
                             ],
                           ),
                         ),
                       ),
                       Padding(
-                        padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
+                        padding:
+                            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
                         child: CustomButton(
                             backgroundColor: ColorsPallete.green60,
                             borderColor: Colors.transparent,
                             text: Text(
                               word.endSpeedTest.toUpperCase(),
-                              style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                              style: const TextStyle(
+                                  fontWeight: FontWeight.bold, color: Colors.white),
                             ),
                             onPressed: () async {
                               Navigator.push(
@@ -208,7 +231,17 @@ class _SpeedTestState extends State<SpeedTest> {
                                   MaterialPageRoute(
                                       builder: (_) => const PhysicReportScreen(
                                             title: "vitesse",
-                                            totalHcpLevel: ['Négatif','0Hcp','5Hcp','10Hcp','15Hcp','20Hcp','25Hcp','30Hcp','36Hcp',],
+                                            totalHcpLevel: [
+                                              'Négatif',
+                                              '0Hcp',
+                                              '5Hcp',
+                                              '10Hcp',
+                                              '15Hcp',
+                                              '20Hcp',
+                                              '25Hcp',
+                                              '30Hcp',
+                                              '36Hcp',
+                                            ],
                                             isSpeed: true,
                                           )));
                             }),
@@ -225,23 +258,25 @@ class _SpeedTestState extends State<SpeedTest> {
   DropdownButtonHideUnderline dropdownHideUnderline(List<String> categories) {
     return DropdownButtonHideUnderline(
       child: Container(
-        decoration: BoxDecoration(
-            color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        decoration:
+            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
           value: categories.first,
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
-            child: Icon(Icons.keyboard_arrow_down_rounded,color: ColorsPallete.blue80,),
+            child: Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: ColorsPallete.blue80,
+            ),
           ),
           iconSize: 24,
           style: Theme.of(context)
               .textTheme
               .displayLarge!
-              .copyWith( fontWeight: FontWeight.bold),
+              .copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (String? value) {
-            setState(() {
-            });
+            setState(() {});
           },
           isExpanded: true,
           items: categories.map<DropdownMenuItem<String>>((String value) {
@@ -257,5 +292,4 @@ class _SpeedTestState extends State<SpeedTest> {
       ),
     );
   }
-
 }
