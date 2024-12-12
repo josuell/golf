@@ -2,10 +2,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_test.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_testing.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -74,7 +75,9 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
-                                  pushScreen(context, screen: const StartPhysicTest());
+                                  var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+                                  provider.getSkillList().then((onValue)=> pushScreen(context, screen: StartPhysicTesting(test :provider.tests)));
+
                                 },
                               ),
                               const Gap(16),

@@ -1,19 +1,17 @@
 import 'package:dio/dio.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:inside_golf_mobile/app/constants/status_code_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_end_point.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 
 import '../../../../../core/api/dio_client.dart';
 import '../../../../models/testing/physic/test_step.dart';
-import '../../../../models/testing/practice/boost_model.dart';
 
 class PhysicService {
   final DioClient _api = DioClient();
 
   Future<List<TestStep>> getStepListBySkill(String skillName) async {
-    final String endPoint = "${PhysicEndPoint.baseUrl}$skillName";
-    print("endpoint $endPoint");
+    final String endPoint = "${PhysicEndPoint.baseUrl}/$skillName";
     try {
       Dio dio = await _api.dio();
       Response response = await dio.get(endPoint);
@@ -24,6 +22,20 @@ class PhysicService {
       }
     } catch (e) {
       throw Exception('Error fetching steps: $e');
+    }
+  }
+
+  Future<PhysicModel?> getAllStepList() async {
+    try {
+      Response response = await _api.dio().then((value) => value.get("${PhysicEndPoint.homeUrl}/menu"));
+
+      if (response.statusCode == 200 && response.data != null) {
+        PhysicModel tests =  PhysicModel.fromJson(response.data);
+        return tests;
+      }
+      return null;
+    } catch (e) {
+      throw Exception(e);
     }
   }
 
@@ -50,7 +62,6 @@ class PhysicService {
           "percentage": step.percentage!.toInt(),
         });
       }
-      print("testingData $testingData");
       Dio dio = await _api.dio();
       Response response = await dio.post(endPoint, data: testingData);
       if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);

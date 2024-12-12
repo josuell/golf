@@ -1,3 +1,4 @@
 class PhysicEndPoint{
-static String baseUrl = "/api/testing-physic/sector/";
+static String homeUrl = "/api/testing-physic";
+static String baseUrl = "$homeUrl/sector";
 }

@@ -10,7 +10,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../utils/common.dart';
-import '../../../features/testing/provider/physic_test_provider.dart';
+import '../../../features/testing/provider/physic_testing_provider.dart';
 import '../../../models/testing/physic/physic_report.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
@@ -33,14 +33,14 @@ class PhysicReportScreen extends StatefulWidget {
 
 class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
-  late PhysicTestProvider provider;
+  late PhysicTestingProvider provider;
   late PhysicReport physicReport;
   late BoostModel boostModel;
 
   @override
   void initState() {
     super.initState();
-    provider = Provider.of<PhysicTestProvider>(context, listen: false);
+    provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
     physicReport = provider.physicReport!;
     boostModel = BoostModel(recommendation: physicReport.recommendation);

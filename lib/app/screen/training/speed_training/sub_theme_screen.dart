@@ -92,7 +92,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                           if (!context.mounted) {
                             return;
                           }
-                          Navigator.of(context).popUntil(ModalRoute.withName("startTest"));
+                          Navigator.of(context).popUntil(ModalRoute.withName(word.start));
                         });
                       }
                     },

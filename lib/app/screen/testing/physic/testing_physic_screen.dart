@@ -4,9 +4,9 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/score_range_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -42,18 +42,18 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   String? selectedValue;
   late TestStep currentStep;
   List<TestStep> testSteps = [];
-  late PhysicTestProvider provider;
+  late PhysicTestingProvider provider;
   String skillName = "";
 
   @override
   void initState() {
     super.initState();
     skillName = getSkillName();
-    provider = Provider.of<PhysicTestProvider>(context, listen: false);
+    provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     provider.getStepListBySkill(skillName).then((onValue) {
       testSteps = provider.stepList;
-      setCurrentData();
-      _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
+        setCurrentData();
+        _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
     });
   }
 
@@ -141,12 +141,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
+    TextTheme textTheme = Theme
+        .of(context)
+        .textTheme;
     return Scaffold(
-      body: Consumer<PhysicTestProvider>(
+      body: Consumer<PhysicTestingProvider>(
         builder: (BuildContext context, provider, Widget? child) {
           SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
+                (_) {
               if (provider.hasError) {
                 provider.resetErrorValue();
                 DialogUtils.showMessageDialog(
@@ -162,20 +164,20 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           return (provider.isLoading)
               ? const Center(child: Loader())
               : LoaderWrapper(
-                  isLoading: provider.isLoading,
-                  child: SafeArea(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          _buildAppBar(currentStep.title),
-                          _buildVideoPlayer(),
-                          _buildTestContent(textTheme),
-                          _buildFooter(word),
-                        ],
-                      ),
-                    ),
-                  ),
-                );
+            isLoading: provider.isLoading,
+            child: SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  children: [
+                    _buildAppBar(currentStep.title),
+                    _buildVideoPlayer(),
+                    _buildTestContent(textTheme),
+                    _buildFooter(word),
+                  ],
+                ),
+              ),
+            ),
+          );
         },
       ),
     );
@@ -185,7 +187,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 13),
       child: SizedBox(
-        width: MediaQuery.of(context).size.width,
+        width: MediaQuery
+            .of(context)
+            .size
+            .width,
         child: CustomAppBar(
           title: title,
         ),
@@ -262,7 +267,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return _buildWidgetList(
-        (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
+            (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
   }
 
   Row _buildDropdowns() {
@@ -284,12 +289,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
-            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
-          value: scoreRange.selectedValue ?? scoreRange.getDropdownList().first,
+          value: scoreRange.selectedValue ?? scoreRange
+              .getDropdownList()
+              .first,
           icon: _buildArrowDown(),
           iconSize: 24,
-          style: Theme.of(context)
+          style: Theme
+              .of(context)
               .textTheme
               .displayLarge!
               .copyWith(fontWeight: FontWeight.bold),
@@ -302,7 +310,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           },
           isExpanded: true,
           items:
-              scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
+          scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
           }).toList(),
         ),
@@ -343,9 +351,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  CustomCircularProgress customCircularProgress(
-      TextTheme textTheme, AppLocalizations word, ScoreRangeModel scoreRange) {
-    double availableWidth = MediaQuery.of(context).size.width * 0.4;
+  CustomCircularProgress customCircularProgress(TextTheme textTheme,
+      AppLocalizations word, ScoreRangeModel scoreRange) {
+    double availableWidth = MediaQuery
+        .of(context)
+        .size
+        .width * 0.4;
     double itemSize = availableWidth / 2.5;
     return CustomCircularProgress(
       radius: itemSize,
@@ -355,7 +366,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       percent: scoreRange.getPercentage(),
       labelIndicator: "%",
       labelIndicatorStyle:
-          textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
+      textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
       backgroundColor: ColorsPallete.blue,
       labelValueStyle: textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
       title: word.yourResult,
@@ -390,7 +401,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         borderColor: ColorsPallete.blue80,
         text: Text(
           word.previous.toUpperCase(),
-          style: Theme.of(context)
+          style: Theme
+              .of(context)
               .textTheme
               .displayLarge!
               .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
@@ -439,3 +451,4 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 }
+
