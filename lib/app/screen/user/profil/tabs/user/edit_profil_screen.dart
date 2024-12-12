@@ -7,8 +7,11 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -195,16 +198,84 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                       useSafeArea: true,
                                       useRootNavigator: true,
                                       onSelect: (country) {},
+                                      countryListTheme: CountryListThemeData(
+                                        flagSize: 25,
+                                        backgroundColor: Colors.white,
+                                        bottomSheetHeight: MediaQuery.of(context).size.height / 2,
+                                        padding: const EdgeInsets.all(16),
+                                        borderRadius: const BorderRadius.only(
+                                          topLeft: Radius.circular(20.0),
+                                          topRight: Radius.circular(20.0),
+                                        ),
+                                      ),
                                     );
                                   },
                                   child: ExpandedTextField(
                                     enableInput: false,
                                     labelText: word.country,
                                     hintText: word.yourCountry,
-                                    initialValue: profilProvider.profil.country,
+                                    initialValue: profilProvider.profil.getCountryName(),
                                     onChange: (value) {},
                                   ),
                                 ),
+                                ExpandedTextsBloc(
+                                  leading: Text(
+                                    word.password,
+                                    style: textTheme.displayMedium,
+                                  ),
+                                  ending: InkWell(
+                                    onTap: () {
+                                      showModalBottomSheet(
+                                        isScrollControlled: true,
+                                        context: (context),
+                                        clipBehavior: Clip.antiAlias,
+                                        isDismissible: false,
+                                        shape: const RoundedRectangleBorder(
+                                          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+                                        ),
+                                        builder: (_) {
+                                          return const ResetPasswordScreen(
+                                            isEmailScreen: false,
+                                            isChangingPassword: true,
+                                          );
+                                        },
+                                      );
+                                    },
+                                    child: Text(
+                                      word.changeMyPassword,
+                                      style: textTheme.displayLarge!.copyWith(
+                                        fontWeight: FontWeight.bold,
+                                        decoration: TextDecoration.underline,
+                                        decorationColor: ColorsPallete.blue90,
+                                      ),
+                                    ),
+                                  ),
+                                  height: 50,
+                                ),
+                                const SizedBox(
+                                  height: 16,
+                                ),
+                                Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: word.contactUsToChangeEmail,
+                                        style: textTheme.displayMedium!.copyWith(color: Colors.black),
+                                      ),
+                                      TextSpan(
+                                        text: ConstantValue.supportEmail,
+                                        style: textTheme.displayLarge!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          decoration: TextDecoration.underline,
+                                          decorationColor: ColorsPallete.blue90,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                const SizedBox(
+                                  height: 16,
+                                )
                               ],
                             ),
                           ),
