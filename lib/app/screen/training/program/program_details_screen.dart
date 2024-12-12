@@ -171,7 +171,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                 TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
                                 await provider.getTestingHomeData(context).then((value) {
                                   testprovider.resetTestOptions();
-                                  Navigator.of(context).popUntil((route) => route.isFirst);
+                                  Navigator.of(context).popUntil( ModalRoute.withName("startTest"));
                                 });
                               }
                             },

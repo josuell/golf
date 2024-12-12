@@ -44,8 +44,7 @@ class _BoosterPageState extends State<BoosterPage> {
               if(recommendations.recommendation!=null) Expanded(
                 child: InkWell(
                   onTap: () async {
-                    Navigator.push(
-                        context,
+                    Navigator.of(context).push(
                         MaterialPageRoute(
                             builder: (_) => ProgramDetailsScreen(isFromTest: true,
                                 subProgramTitle: recommendations.recommendation!.specifications, subProgramID: recommendations.recommendation!.id, subProgramUuid: recommendations.recommendation!.uuid)));
@@ -110,7 +109,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         imageUrl: recommendations.boost.imageUrl,
                         title: recommendations.boost.title,
                         isActive: recommendations.boost.isActive);
-                    Navigator.push(context, MaterialPageRoute(builder: (_) => SubThemeScreen(speedTraining: speedTraining,isFromTest: true,)));
+                    Navigator.of(context).push( MaterialPageRoute(builder: (_) => SubThemeScreen(speedTraining: speedTraining,isFromTest: true,)));
                   },
                   child: Column(
                     children: [

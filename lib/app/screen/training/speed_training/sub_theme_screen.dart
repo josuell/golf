@@ -87,7 +87,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                       /*todo :  mis erreur tonga eto*/
                       await provider.getTestingHomeData(context).then((value) {
                         testprovider.resetTestOptions();
-                        Navigator.of(context).popUntil((route) => route.isFirst);
+                      Navigator.of(context).popUntil( ModalRoute.withName("startTest"));
                       });
                     }
                   },),
