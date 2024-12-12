@@ -51,10 +51,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     skillName = getSkillName();
     provider = Provider.of<PhysicTestProvider>(context, listen: false);
     provider.getStepListBySkill(skillName).then((onValue) {
-      //print("OnValue $onValue");
       testSteps = provider.stepList;
       setCurrentData();
-      print("currentStep $currentStep");
       _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
     });
   }

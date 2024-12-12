@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
@@ -34,6 +35,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
   late PhysicTestProvider provider;
   late PhysicReport physicReport;
+  late BoostModel boostModel;
 
   @override
   void initState() {
@@ -41,6 +43,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     provider = Provider.of<PhysicTestProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
     physicReport = provider.physicReport!;
+    boostModel = BoostModel(recommendation: physicReport.recommendation);
   }
 
   @override
@@ -95,14 +98,11 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     ),
                   ),
                 ),
-                Visibility(
-                  visible: false,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: BoosterPage(
-                      suggestionMessage: word.subscriptionApp,
-                      recommendations: null,
-                    ),
+                Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: BoosterPage(
+                    suggestionMessage: word.subscriptionApp,
+                    recommendations: boostModel,
                   ),
                 ),
               ],
