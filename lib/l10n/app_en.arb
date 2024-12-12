@@ -1088,6 +1088,10 @@
     "@validatePlanning":{
         "description":"Valider mon planning"
     },
+    "save":"Enregistrer les modifications",
+    "@save":{
+        "description":"Enregistrer les modifications"
+    },
     "saveChanges":"Enregistrer les modifications",
     "@saveChanges":{
         "description":"Enregistrer les modifications"

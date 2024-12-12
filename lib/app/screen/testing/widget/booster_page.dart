@@ -158,7 +158,7 @@ class _BoosterPageState extends State<BoosterPage> {
                 TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
-                  Navigator.pop(context);
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 });
               })
         ],

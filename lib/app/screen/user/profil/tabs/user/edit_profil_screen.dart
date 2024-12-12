@@ -1,0 +1,318 @@
+import 'dart:io';
+import 'package:country_picker/country_picker.dart';
+import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
+import 'package:flutter/services.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_cropper/image_cropper.dart';
+import 'package:image_picker/image_picker.dart';
+import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/expanded/expanded_date_text_field.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/expanded/expanded_text_field.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:permission_handler/permission_handler.dart';
+import 'package:provider/provider.dart';
+
+class EditProfilScreen extends StatefulWidget {
+  const EditProfilScreen({
+    super.key,
+  });
+
+  @override
+  State<EditProfilScreen> createState() => _EditProfilScreenState();
+}
+
+class _EditProfilScreenState extends State<EditProfilScreen> {
+  bool isLoading = true;
+  File? pickedImage;
+  bool onEditError = false;
+  final ImagePicker _picker = ImagePicker();
+  bool isEditableMode = false;
+
+  @override
+  void initState() {
+    super.initState();
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+    TextTheme textTheme = Theme.of(context).textTheme;
+    return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
+      SchedulerBinding.instance.addPostFrameCallback((_) {
+        if (onEditError) {
+          setState(() {
+            onEditError = false;
+          });
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.editProfileImageError,
+            dialogType: DialogType.error,
+            primaryButtonAction: (ctx) {
+              setState(() {
+                onEditError = false;
+              });
+              if (pickedImage != null) {
+                profilProvider.editProfilImage(pickedImage!.path);
+              }
+            },
+          );
+        }
+      });
+      return LoaderWrapper(
+        isLoading: profilProvider.isLoading,
+        child: Scaffold(
+          body: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.dark,
+            child: SafeArea(
+              child: SingleChildScrollView(
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    const CustomAppBar(),
+                    Padding(
+                      padding: const EdgeInsets.only(
+                        left: 16,
+                        top: 20,
+                        bottom: 16,
+                      ),
+                      child: Text(
+                        word.profil,
+                        style: textTheme.titleMedium,
+                      ),
+                    ),
+                    SizedBox(
+                      width: MediaQuery.of(context).size.width,
+                      height: MediaQuery.of(context).size.height / 3,
+                      child: Stack(
+                        children: [
+                          CustomCachedImage(
+                            imageUrl: profilProvider.profil.imageUrl,
+                            onErrorWidget: Image.asset(AppImageAssets.photo),
+                            defaultImageErrorPath: AppImageAssets.photo,
+                          ),
+                          Positioned(
+                            bottom: 10,
+                            right: 10,
+                            child: GestureDetector(
+                              onTap: () {
+                                DialogUtils.showMessageDialog(
+                                  context,
+                                  text: word.choosePhoto,
+                                  dialogType: DialogType.custom,
+                                  barrierDismissible: true,
+                                  customIcon: const Icon(
+                                    FontAwesomeIcons.camera,
+                                    size: 100,
+                                    color: ColorsPallete.green60,
+                                  ),
+                                  primaryButtonText: word.fromGallery,
+                                  primaryButtonColor: ColorsPallete.blue80,
+                                  secondaryButtonText: word.fromCamera,
+                                  secondaryButtonColor: ColorsPallete.blue80,
+                                  primaryButtonAction: (ctx) => editImage(
+                                    source: ImageSource.gallery,
+                                    profilProvider: profilProvider,
+                                    word: word,
+                                    context: context,
+                                  ),
+                                  secondaryButtonAction: (ctx) => editImage(
+                                    source: ImageSource.camera,
+                                    profilProvider: profilProvider,
+                                    word: word,
+                                    context: context,
+                                  ),
+                                );
+                              },
+                              child: Container(
+                                width: 50,
+                                height: 50,
+                                decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(30)),
+                                child: const Center(
+                                  child: Icon(
+                                    FontAwesomeIcons.camera,
+                                    color: Colors.white,
+                                    size: 20,
+                                    weight: 50,
+                                  ),
+                                ),
+                              ),
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.all(12),
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                            child: Column(
+                              children: [
+                                ExpandedTextField(
+                                  labelText: word.name,
+                                  hintText: word.yourName,
+                                  initialValue: profilProvider.profil.lastname,
+                                  onChange: (value) {},
+                                ),
+                                ExpandedTextField(
+                                  labelText: word.firstName,
+                                  hintText: word.firstName,
+                                  initialValue: profilProvider.profil.firstname,
+                                  onChange: (value) {},
+                                ),
+                                ExpandedDateTextField(
+                                  initialValue: DateTime.now(),
+                                  onValueChanged: (String value) {},
+                                ),
+                                ExpandedTextField(
+                                  labelText: word.city,
+                                  hintText: word.yourCity,
+                                  initialValue: profilProvider.profil.city,
+                                  onChange: (value) {},
+                                ),
+                                ExpandedTextField(
+                                  labelText: word.phone,
+                                  hintText: word.phone,
+                                  initialValue: profilProvider.profil.phone,
+                                  onChange: (value) {},
+                                ),
+                                InkWell(
+                                  onTap: () {
+                                    showCountryPicker(
+                                      context: context,
+                                      showPhoneCode: false,
+                                      showSearch: false,
+                                      useSafeArea: true,
+                                      useRootNavigator: true,
+                                      onSelect: (country) {},
+                                    );
+                                  },
+                                  child: ExpandedTextField(
+                                    enableInput: false,
+                                    labelText: word.country,
+                                    hintText: word.yourCountry,
+                                    initialValue: profilProvider.profil.country,
+                                    onChange: (value) {},
+                                  ),
+                                ),
+                              ],
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                            child: CustomTextButton(
+                              text: word.save,
+                              onPressed: () {},
+                            ),
+                          ),
+                        ],
+                      ),
+                    ),
+                  ],
+                ),
+              ),
+            ),
+          ),
+        ),
+      );
+    });
+  }
+
+  void errorDialog(String message, {void Function()? onCallback}) {
+    DialogUtils.showMessageDialog(
+      context,
+      text: message,
+      dialogType: DialogType.error,
+      primaryButtonAction: (ctx) {
+        if (onCallback != null) {
+          onCallback();
+        }
+      },
+    );
+  }
+
+  void cameraAndPhotoPermission(ImageSource source, AppLocalizations word) async {
+    if (source == ImageSource.camera) {
+      var status = await Permission.camera.request();
+      if (!status.isGranted) {
+        DialogUtils.showMessageDialog(
+          context,
+          dialogType: DialogType.error,
+          text: word.permissionsSettingsMessage,
+          primaryButtonAction: (context) {
+            openAppSettings();
+          },
+        );
+      }
+    } else {
+      var status = await Permission.photos.request();
+      if (!status.isGranted) {
+        DialogUtils.showMessageDialog(
+          context,
+          text: word.permissionsSettingsMessage,
+          dialogType: DialogType.error,
+          primaryButtonAction: (context) {
+            openAppSettings();
+          },
+        );
+      }
+    }
+  }
+
+  editImage({
+    required ImageSource source,
+    required ProfilProvider profilProvider,
+    required AppLocalizations word,
+    required BuildContext context,
+  }) async {
+    try {
+      cameraAndPhotoPermission(source, word);
+      final XFile? image = await _picker.pickImage(source: source);
+      if (image != null) {
+        final file = File(image.path);
+        int sizeInBytes = file.lengthSync();
+        double sizeInMb = sizeInBytes / (1024 * 1024);
+        if (sizeInMb > 10) {
+          if (context.mounted) {
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.fileTooLarge,
+              dialogType: DialogType.error,
+            );
+          }
+          return;
+        }
+        if (context.mounted) {
+          var imageCropper = ImageCropper();
+          var croppedImage = await imageCropper.cropImage(
+            sourcePath: image.path,
+            cropStyle: CropStyle.rectangle,
+            aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
+          );
+
+          if (croppedImage != null) {
+            try {
+              await profilProvider.editProfilImage(croppedImage.path);
+            } catch (error) {
+              setState(() {
+                onEditError = true;
+              });
+            }
+          }
+        }
+      }
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+}
