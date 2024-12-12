@@ -70,7 +70,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
       _previousController!.addEventsListener(_previousControllerListener);
-      _scrollToBottom(); // Défilement initial après le rendu
+      _scrollToBottom();
     });
   }
 
@@ -108,7 +108,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
               }
 
               if (testingProvider.recommendations != null) {
-                _scrollToBottom(); // Défilement en bas lorsque des recommandations sont ajoutées
+                _scrollToBottom();
               }
             },
           );

@@ -4,7 +4,7 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
@@ -206,10 +206,10 @@ class _SpeedTestState extends State<SpeedTest> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (_) => const BilanPhysicScreen(
+                                      builder: (_) => const PhysicReportScreen(
                                             title: "vitesse",
                                             totalHcpLevel: ['Négatif','0Hcp','5Hcp','10Hcp','15Hcp','20Hcp','25Hcp','30Hcp','36Hcp',],
-                                            isVitesse: true,
+                                            isSpeed: true,
                                           )));
                             }),
                       )

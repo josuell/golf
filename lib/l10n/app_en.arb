@@ -1281,5 +1281,9 @@
     "yourResult":"Votre résultat",
     "@yourResult":{
         "description":"Votre résultat"
+    } ,
+    "chooseTest":"Choisir votre test",
+    "@chooseTest":{
+        "description":"Choisir votre test"
     }
 }

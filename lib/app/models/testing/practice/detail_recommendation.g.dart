@@ -10,10 +10,10 @@ DetailRecommendation _$DetailRecommendationFromJson(
         Map<String, dynamic> json) =>
     DetailRecommendation(
       imageUrl: json['imageUrl'] as String,
-      specifications: json['specifications'] as String,
-      id: (json['id'] as num).toInt(),
+      specifications: json['specifications'] as String?,
+      id: (json['id'] as num?)?.toInt(),
       uuid: json['uuid'] as String,
-      name: json['name'] as String,
+      name: json['name'] as String?,
     );
 
 Map<String, dynamic> _$DetailRecommendationToJson(
