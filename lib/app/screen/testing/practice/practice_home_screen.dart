@@ -134,7 +134,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                   height: 16,
                                 ),
                                 SizedBox(
-                                  height: 300,
+                                  height: 250,
                                   width: MediaQuery.of(context).size.width,
                                   child: Row(
                                     children: [
@@ -153,7 +153,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       Flexible(
                                         flex: 4,
                                         child: TubeChart(
-                                          containerHeight: 300,
+                                          containerHeight: 250,
                                           dataValues: puttingListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
@@ -166,51 +166,59 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 300,
+                                  height: 250,
                                   width: MediaQuery.of(context).size.width,
                                   child: Row(
                                     children: [
                                       Expanded(
                                         flex: 2,
-                                        child: PracticeSectorGame(
-                                          title: word.autGreenText,
-                                          value: autGreenAverageValue == null ? "-" : "${autGreenAverageValue!.toStringAsFixed(1)} hcp",
-                                          color: ColorsPallete.green60,
-                                          image: Image.asset(
-                                            AppImageAssets.putter2,
-                                            fit: BoxFit.contain,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                          child: PracticeSectorGame(
+                                            title: word.autGreenText,
+                                            value: autGreenAverageValue == null ? "-" : "${autGreenAverageValue!.toStringAsFixed(1)} hcp",
+                                            color: ColorsPallete.green60,
+                                            image: Image.asset(
+                                              AppImageAssets.putter2,
+                                              fit: BoxFit.contain,
+                                            ),
                                           ),
                                         ),
                                       ),
                                       Flexible(
                                         flex: 4,
                                         child: TubeChart(
-                                          containerHeight: 300,
+                                          containerHeight: 250,
                                           dataValues: autGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
                                           barremPosition: hcp,
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.green60,
+                                          fontFamilyBottom: "Red Hat Display",
+                                          fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                     ],
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 300,
+                                  height: 250,
                                   width: MediaQuery.of(context).size.width,
                                   child: Row(
                                     children: [
                                       Expanded(
                                         flex: 2,
-                                        child: PracticeSectorGame(
-                                          title: word.attGreenText,
-                                          value: attGreenAverageValue == null ? "-" : "${attGreenAverageValue!.toStringAsFixed(1)} hcp",
-                                          color: ColorsPallete.purple60,
-                                          image: Image.asset(
-                                            AppImageAssets.putter3,
-                                            fit: BoxFit.contain,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                          child: PracticeSectorGame(
+                                            title: word.attGreenText,
+                                            value: attGreenAverageValue == null ? "-" : "${attGreenAverageValue!.toStringAsFixed(1)} hcp",
+                                            color: ColorsPallete.purple60,
+                                            image: Image.asset(
+                                              AppImageAssets.putter3,
+                                              fit: BoxFit.contain,
+                                            ),
                                           ),
                                         ),
                                       ),
@@ -218,7 +226,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       Flexible(
                                         flex: 4,
                                         child: TubeChart(
-                                          containerHeight: 300,
+                                          containerHeight: 250,
                                           dataValues: attGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
@@ -231,26 +239,31 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                   ),
                                 ),
                                 SizedBox(
-                                  height: 300,
+                                  height: 250,
                                   width: MediaQuery.of(context).size.width,
                                   child: Row(
+                                    mainAxisSize: MainAxisSize.min,
                                     children: [
                                       Expanded(
                                         flex: 2,
-                                        child: PracticeSectorGame(
-                                          title: word.faceOff,
-                                          value: faceOffAverageValue == null ? "-" : "${faceOffAverageValue!.toStringAsFixed(1)} hcp",
-                                          color: ColorsPallete.blue30,
-                                          image: Image.asset(
-                                            AppImageAssets.putter4,
-                                            fit: BoxFit.contain,
+                                        child: Padding(
+                                          padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                          child: PracticeSectorGame(
+                                            title: word.faceOff,
+                                            value: faceOffAverageValue == null ? "-" : "${faceOffAverageValue!.toStringAsFixed(1)} hcp",
+                                            color: ColorsPallete.blue30,
+                                            image: Image.asset(
+                                              AppImageAssets.putter4,
+                                              fit: BoxFit.cover
+                                              ,
+                                            ),
                                           ),
                                         ),
                                       ),
-                                      Flexible(
+                                      Expanded(
                                         flex: 4,
                                         child: TubeChart(
-                                          containerHeight: 300,
+                                          containerHeight: 250,
                                           dataValues: faceOffListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
@@ -262,9 +275,6 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       ),
                                     ],
                                   ),
-                                ),
-                                const SizedBox(
-                                  height: 100,
                                 ),
                               ],
                             ),

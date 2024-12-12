@@ -13,7 +13,7 @@ PhysicReport _$PhysicReportFromJson(Map<String, dynamic> json) => PhysicReport(
       casesResult: (json['casesResult'] as List<dynamic>)
           .map((e) => TestStep.fromJson(e as Map<String, dynamic>))
           .toList(),
-      recommendation: RecommendationModel.fromJson(
+      recommendation: DetailRecommendation.fromJson(
           json['recommendation'] as Map<String, dynamic>),
     );
 

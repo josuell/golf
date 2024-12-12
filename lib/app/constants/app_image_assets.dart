@@ -14,7 +14,6 @@ class AppImageAssets {
   static const String photo = "$imageBasePath/photo.png";
   static const String photo2 = "$imageBasePath/photo2.png";
   static const String step = "$imageBasePath/step.png";
-  static const String toolTipIcon = "assets/icons/tooltip_icon.svg";
   static const String correction = "$imageBasePath/correction.png";
   static const String chipping = "$imageBasePath/chipping.png";
   static const String swing = "$imageBasePath/swing.png";

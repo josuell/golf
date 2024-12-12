@@ -141,7 +141,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                             const Gap(24),
                             statScreen(
                                 title:word.coordination,
-                                average:20,
+                                average:74,
                                 textColor:ColorsPallete.blue70,
                                 topChartTitle:"",
                                nameImage: AppImageAssets.putter1,
@@ -158,7 +158,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                             const Gap(24),
                             statScreen(
                                 title:word.flexibility,
-                                average:20,
+                                average:80,
                                 textColor:ColorsPallete.blue70,
                                 topChartTitle:"",
                                nameImage: AppImageAssets.putter1,
@@ -206,7 +206,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               title: title,
               value: "$average%",
               color: textColor,
-              indicatorColors: (average<25)?ColorsPallete.red40:(average<50)?ColorsPallete.orange60:ColorsPallete.green90,
+              indicatorColors: (average<50)?ColorsPallete.red40:(average<75)?ColorsPallete.orange60:ColorsPallete.green90,
               titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor),
               image: Image.asset(
                 nameImage,

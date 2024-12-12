@@ -3,11 +3,11 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
-import '../../../constants/app_image_assets.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
@@ -110,7 +110,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -154,7 +154,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],
@@ -173,7 +173,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       triggerMode: TooltipTriggerMode.tap,
                                       child: SizedBox(
                                         width: 24,
-                                        child:SvgPicture.asset(AppImageAssets.toolTipIcon),
+                                        child:SvgPicture.asset(AppIconAssets.toolTipIcon),
                                       ),
                                     ),
                                   ],

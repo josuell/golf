@@ -18,10 +18,7 @@ class PracticeSectorGame extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: image,
-        ),
+        image,
         const SizedBox(
           height: 10,
         ),
