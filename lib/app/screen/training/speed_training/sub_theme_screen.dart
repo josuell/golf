@@ -21,9 +21,10 @@ import '../../../features/testing/provider/testing_provider.dart';
 class SubThemeScreen extends StatefulWidget {
   final SpeedTrainingModel speedTraining;
   final bool? isFromTest;
+
   const SubThemeScreen({
     super.key,
-  this.isFromTest,
+    this.isFromTest,
     required this.speedTraining,
   });
 
@@ -80,17 +81,22 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  CustomAppBar(title: widget.speedTraining.title,onPressed: ()async{
-                    if(widget.isFromTest!=null && widget.isFromTest!){
-                      TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                      TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
-                      /*todo :  mis erreur tonga eto*/
-                      await provider.getTestingHomeData(context).then((value) {
-                        testprovider.resetTestOptions();
-                      Navigator.of(context).popUntil( ModalRoute.withName("startTest"));
-                      });
-                    }
-                  },),
+                  CustomAppBar(
+                    title: widget.speedTraining.title,
+                    onPressed: () async {
+                      if (widget.isFromTest != null && widget.isFromTest!) {
+                        TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                        TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
+                        await provider.getTestingHomeData(context).then((value) {
+                          testprovider.resetTestOptions();
+                          if (!context.mounted) {
+                            return;
+                          }
+                          Navigator.of(context).popUntil(ModalRoute.withName("startTest"));
+                        });
+                      }
+                    },
+                  ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 100),
                     child: SingleChildScrollView(

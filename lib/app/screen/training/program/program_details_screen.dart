@@ -167,15 +167,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             onPressed: ()async{
 
                               if(widget.isFromTest!=null && widget.isFromTest!){
-                                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                                TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
-                                await provider.getTestingHomeData(context).then((value) {
-                                  testprovider.resetTestOptions();
-                                  Navigator.of(context).popUntil( ModalRoute.withName("startTest"));
-                                });
+                                if(!context.mounted) {
+                                  TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                                  TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
+                                  await provider.getTestingHomeData(context).then((value) {
+                                    testprovider.resetTestOptions();
+                                    if(!context.mounted) {
+                                      return;
+                                    }
+                                      Navigator.of(context).popUntil(ModalRoute.withName("startTest"));
+                                  });
+                                }
                               }
                             },
-                            // title: ""/*widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase()*/,
                           ),
                         ),
                         Visibility(

@@ -29,6 +29,11 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
   @override
   void initState() {
     super.initState();
+
+  }
+
+
+  void initVideo(String url){
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
       '',
@@ -66,6 +71,7 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
     return Scaffold(
       body: Consumer<PhysicTestProvider>(
         builder: (BuildContext context, PhysicTestProvider provider, Widget? child) {
+
           return AnnotatedRegion<SystemUiOverlayStyle>(
               value: SystemUiOverlayStyle.dark,
               child: SafeArea(
