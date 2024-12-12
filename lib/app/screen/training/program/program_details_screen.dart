@@ -175,7 +175,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                     if(!context.mounted) {
                                       return;
                                     }
-                                      Navigator.of(context).popUntil(ModalRoute.withName("startTest"));
+                                      Navigator.of(context).popUntil(ModalRoute.withName(word.start));
                                   });
                                 }
                               }

@@ -114,7 +114,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       pushWithoutNavBar(
                                         context,
                                         MaterialPageRoute(
-                                            settings: const RouteSettings(name: "startTest"),
+                                            settings: RouteSettings(name: word.start),
                                           builder: (_) => const HomeTestPractice(),
                                         ),
                                       );
