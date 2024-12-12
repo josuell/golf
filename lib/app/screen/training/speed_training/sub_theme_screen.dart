@@ -15,10 +15,16 @@ import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
+import '../../../features/testing/provider/testing_home_provider.dart';
+import '../../../features/testing/provider/testing_provider.dart';
+
 class SubThemeScreen extends StatefulWidget {
   final SpeedTrainingModel speedTraining;
+  final bool? isFromTest;
+
   const SubThemeScreen({
     super.key,
+    this.isFromTest,
     required this.speedTraining,
   });
 
@@ -75,7 +81,22 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
             body: SafeArea(
               child: Column(
                 children: [
-                  CustomAppBar(title: widget.speedTraining.title),
+                  CustomAppBar(
+                    title: widget.speedTraining.title,
+                    onPressed: () async {
+                      if (widget.isFromTest != null && widget.isFromTest!) {
+                        TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                        TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
+                        await provider.getTestingHomeData(context).then((value) {
+                          testprovider.resetTestOptions();
+                          if (!context.mounted) {
+                            return;
+                          }
+                          Navigator.of(context).popUntil(ModalRoute.withName("startTest"));
+                        });
+                      }
+                    },
+                  ),
                   Padding(
                     padding: const EdgeInsets.only(bottom: 100),
                     child: SingleChildScrollView(

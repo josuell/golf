@@ -26,15 +26,20 @@ import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:share_plus/share_plus.dart';
 
+import '../../../features/testing/provider/testing_home_provider.dart';
+import '../../../features/testing/provider/testing_provider.dart';
+
 class ProgramDetailsScreen extends StatefulWidget {
   final String subProgramTitle;
   final int subProgramID;
   final String subProgramUuid;
+  final bool? isFromTest;
   const ProgramDetailsScreen({
     super.key,
     required this.subProgramTitle,
     required this.subProgramID,
     required this.subProgramUuid,
+    this.isFromTest
   });
 
   @override
@@ -157,9 +162,24 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                         Visibility(
                           visible: programProvider
                               .subProgramDetails!.video!.videoUrl!.isEmpty,
-                          child: const CustomAppBar(
+                          child: CustomAppBar(
                             isWhite: false,
-                            // title: ""/*widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase()*/,
+                            onPressed: ()async{
+
+                              if(widget.isFromTest!=null && widget.isFromTest!){
+                                if(!context.mounted) {
+                                  TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                                  TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
+                                  await provider.getTestingHomeData(context).then((value) {
+                                    testprovider.resetTestOptions();
+                                    if(!context.mounted) {
+                                      return;
+                                    }
+                                      Navigator.of(context).popUntil(ModalRoute.withName("startTest"));
+                                  });
+                                }
+                              }
+                            },
                           ),
                         ),
                         Visibility(
