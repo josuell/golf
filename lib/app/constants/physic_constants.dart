@@ -1,8 +1,3 @@
-
-
-import '../models/testing/physic/test_step.dart';
-import '../models/testing/practice/practice_home_model.dart';
-
 class PhysicConstants {
   static const int speedId = 0;
   static const int balanceId = 1;
@@ -15,5 +10,4 @@ class PhysicConstants {
   static const String power = "puissance";
   static const String flexibility = "souplesse";
   static const String coordination = "coordination";
-
 }

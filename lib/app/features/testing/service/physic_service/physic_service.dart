@@ -1,8 +1,10 @@
 import 'package:dio/dio.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/constants/status_code_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_end_point.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_data.dart';
 
 import '../../../../../core/api/dio_client.dart';
 import '../../../../models/testing/physic/test_step.dart';
@@ -22,6 +24,21 @@ class PhysicService {
       }
     } catch (e) {
       throw Exception('Error fetching steps: $e');
+    }
+  }
+
+  Future<SpeedData?> getSpeedData() async {
+    final String endPoint = "${PhysicEndPoint.baseUrl}/${PhysicConstants.speed}";
+    try {
+      Dio dio = await _api.dio();
+      Response response = await dio.get(endPoint);
+      if (_isSuccessfulResponse(response)) {
+        return _parseSpeedData(response.data);
+      } else {
+        return null;
+      }
+    } catch (e) {
+      throw Exception('Error fetching speed data: $e');
     }
   }
 
@@ -50,6 +67,10 @@ class PhysicService {
 
   List<TestStep> _parseSteps(dynamic data) {
     return (data as List).map((item) => TestStep.fromJson(item)).toList();
+  }
+
+  SpeedData _parseSpeedData(dynamic data) {
+    return  SpeedData.fromJson(data);
   }
 
   Future<PhysicReport?> saveTesting(List<TestStep> testSteps, String skillName) async {
