@@ -4,7 +4,6 @@ import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_pr
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -42,14 +41,13 @@ class _BoosterPageState extends State<BoosterPage> {
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             mainAxisSize: MainAxisSize.min,
             children: [
-              Expanded(
+              if(recommendations.recommendation!=null) Expanded(
                 child: InkWell(
                   onTap: () async {
-                    pushWithNavBar(
-                        context,
+                    Navigator.of(context).push(
                         MaterialPageRoute(
-                            builder: (_) => ProgramDetailsScreen(
-                                subProgramTitle: recommendations.recommendation.specifications, subProgramID: recommendations.recommendation.id, subProgramUuid: recommendations.recommendation.uuid)));
+                            builder: (_) => ProgramDetailsScreen(isFromTest: true,
+                                subProgramTitle: recommendations.recommendation!.specifications, subProgramID: recommendations.recommendation!.id, subProgramUuid: recommendations.recommendation!.uuid)));
                   },
                   child: Column(
                     mainAxisSize: MainAxisSize.min,
@@ -76,7 +74,7 @@ class _BoosterPageState extends State<BoosterPage> {
                           child: ClipRRect(
                             borderRadius: BorderRadius.circular(16),
                             child: Image.network(
-                              recommendations.recommendation.imageUrl,
+                              recommendations.recommendation!.imageUrl,
                               fit: BoxFit.fill,
                             ),
                           ))
@@ -84,7 +82,7 @@ class _BoosterPageState extends State<BoosterPage> {
                   ),
                 ),
               ),
-              Padding(
+              if(recommendations.recommendation!=null) Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: Column(
                   children: [
@@ -111,7 +109,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         imageUrl: recommendations.boost.imageUrl,
                         title: recommendations.boost.title,
                         isActive: recommendations.boost.isActive);
-                    pushWithNavBar(context, MaterialPageRoute(builder: (_) => SubThemeScreen(speedTraining: speedTraining)));
+                    Navigator.of(context).push( MaterialPageRoute(builder: (_) => SubThemeScreen(speedTraining: speedTraining,isFromTest: true,)));
                   },
                   child: Column(
                     children: [
@@ -158,7 +156,7 @@ class _BoosterPageState extends State<BoosterPage> {
                 TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
-                  Navigator.pop(context);
+                  Navigator.of(context).popUntil((route) => route.isFirst);
                 });
               })
         ],

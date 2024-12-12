@@ -34,9 +34,12 @@ class TestingService {
         "resultHCP": optionModel.hcp,
         "situation": optionModel.situationKey,
       };
+
+      print("testingData:$testingData");
       Response response = await _api.dio().then(
             (method) => method.post(TestingEndPoint.saveTestingUrl, data: testingData),
           );
+
       if (response.statusCode == StatusCodeConstants.createdCode) {
            return (BoostModel.fromJson(response.data));
 

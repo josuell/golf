@@ -7,10 +7,10 @@ part 'boost_model.g.dart';
 class BoostModel{
   bool error;
   String message;
-  DetailRecommendation recommendation;
+  DetailRecommendation? recommendation;
   Boost boost;
 
-  BoostModel({required this.error,required this.message,required this.recommendation,required this.boost});
+  BoostModel({required this.error,required this.message, this.recommendation,required this.boost});
 
   factory BoostModel.fromJson(Map<String, dynamic> json) => _$BoostModelFromJson(json);
 //
