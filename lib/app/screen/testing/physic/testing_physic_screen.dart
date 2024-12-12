@@ -166,13 +166,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               : LoaderWrapper(
                   isLoading: provider.isLoading,
                   child: SafeArea(
-                    child: Column(
-                      children: [
-                        _buildAppBar(currentStep.title),
-                        _buildVideoPlayer(),
-                        _buildTestContent(textTheme),
-                        _buildFooter(word),
-                      ],
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          _buildAppBar(currentStep.title),
+                          _buildVideoPlayer(),
+                          _buildTestContent(textTheme),
+                          _buildFooter(word),
+                        ],
+                      ),
                     ),
                   ),
                 );
