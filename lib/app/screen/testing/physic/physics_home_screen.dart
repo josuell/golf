@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/physic_refact.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_testing.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
@@ -27,6 +28,16 @@ class PhysicsHomeScreen extends StatefulWidget {
 }
 
 class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
+  List<PhysicRefact>? result;
+
+
+  @override
+  void initState(){
+    super.initState();
+    var provider = Provider.of<TestingHomeProvider>(context, listen: false);
+    provider.getAverageTestingPhysic().then((onValue)=>result = onValue);
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -38,6 +49,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
+
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())
