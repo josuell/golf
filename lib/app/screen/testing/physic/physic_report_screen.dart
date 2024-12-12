@@ -54,12 +54,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
               child: SingleChildScrollView(
             child: Column(
               children: [
-                SizedBox(
-                  width: MediaQuery.of(context).size.width,
-                  child: CustomAppBar(
-                    title: widget.title,
-                  ),
-                ),
+                _buildAppBar(context),
                 const Gap(24),
                 Container(
                   color: ColorsPallete.blue80,
@@ -113,6 +108,15 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
               ],
             ),
           ))),
+    );
+  }
+
+  SizedBox _buildAppBar(BuildContext context) {
+    return SizedBox(
+      width: MediaQuery.of(context).size.width,
+      child: CustomAppBar(
+        title: widget.title,
+      ),
     );
   }
 

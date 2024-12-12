@@ -28,8 +28,12 @@ class PhysicService {
   }
 
   bool _isSuccessfulResponse(Response response) {
-    return response.statusCode == StatusCodeConstants.successCode &&
-        response.data != null;
+    return _isSuccessfulCode(response) && response.data != null;
+  }
+
+  bool _isSuccessfulCode(response) {
+    return response.statusCode == StatusCodeConstants.successCode ||
+        response.statusCode == StatusCodeConstants.createdCode;
   }
 
   List<TestStep> _parseSteps(dynamic data) {
@@ -47,13 +51,9 @@ class PhysicService {
         });
       }
       print("testingData $testingData");
-      Response response = await _api.dio().then(
-            (method) => method.post(endPoint, data: testingData),
-          );
-      if (_isSuccessfulResponse(response)) {
-        print("RESPONSE $testingData");
-        return (PhysicReport.fromJson(response.data));
-      }
+      Dio dio = await _api.dio();
+      Response response = await dio.post(endPoint, data: testingData);
+      if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);
       return null;
     } catch (e) {
       rethrow;

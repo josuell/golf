@@ -52,7 +52,7 @@ class PhysicTestProvider with ChangeNotifier {
   Future<void> saveTesting(List<TestStep> testSteps, String skillName) async {
     try {
       startLoading();
-      physicService.saveTesting(testSteps, skillName);
+      physicReport = await physicService.saveTesting(testSteps, skillName);
     } catch (e) {
       hasError = true;
       rethrow;
@@ -61,7 +61,7 @@ class PhysicTestProvider with ChangeNotifier {
     }
   }
 
-  setPhysicReport() {
+  setPhysicReport(PhysicReport report) {
 // Example JSON
     String jsonString = '''{
   "reportAverageInPercent": 20,
@@ -71,39 +71,40 @@ class PhysicTestProvider with ChangeNotifier {
     "name": "Fred"
   },
   "casesResult": [
-    {
+    {  
+      
       "imageUrl": "/uploads/coaching-png-1733399843",
-      "testValue": "Test équilibre N°1",
+      "title": "Test équilibre N°1",
       "testName": "Se tenir debout les pieds ensemble avec les yeux fermés",
       "percentage": 30
     },
     {
       "imageUrl": "/uploads/chipping-png-1733399843",
-      "testValue": "Test équilibre N°2",
+      "title": "Test équilibre N°2",
       "testName": "Faites un tour complet de 180° et arrêtez puis, faites un autre tour complet de l’autre côté. (3 tours et revenir face et 5 tour max)",
       "percentage": 30
     },
     {
       "imageUrl": "/uploads/bunker2-png-1733399843",
-      "testValue": "Test équilibre N°3",
+      "title": "Test équilibre N°3",
       "testName": "Tenez‐vous sur une jambe le plus longtemps possible, sans prendre appui ou reposer le pieds au sol",
       "percentage": 0
     },
     {
       "imageUrl": "",
-      "testValue": "Test équilibre N°4",
+      "title": "Test équilibre N°4",
       "testName": "Débout les yeux fermés avec un pied levé",
       "percentage": 0
     },
     {
       "imageUrl": "/uploads/bunker2-png-1733399843",
-      "testValue": "Test équilibre N°5",
+      "title": "Test équilibre N°5",
       "testName": "Test sur un pieds, planche avant et planche arrière",
       "percentage": 40
     },
     {
       "imageUrl": "/uploads/bunker-png-1733399843",
-      "testValue": "Test équilibre N°6",
+      "title": "Test équilibre N°6",
       "testName": "Sauter de droite à gauche sur 1 pieds pendant 30 secondes en tenant une pause de stabilité pour relancer le saut suivant.",
       "percentage": 20
     }
@@ -118,7 +119,7 @@ class PhysicTestProvider with ChangeNotifier {
     Map<String, dynamic> jsonMap = jsonDecode(jsonString);
 
 // Create PhysicReport instance from JSON
-    PhysicReport report = PhysicReport.fromJson(jsonMap);
+    //PhysicReport report = PhysicReport.fromJson(jsonMap);
     physicReport = report;
 
 // You can now use 'report' in your application

@@ -6,9 +6,10 @@ part 'test_step.g.dart';
 
 @JsonSerializable()
 class TestStep {
-  String uuid;
+  String? uuid;
   final String title;
   final String testName;
+  String imageUrl;
   double? score;
   double? percentage;
   NewVideoModel? video;
@@ -22,6 +23,7 @@ class TestStep {
       required this.title,
       required this.testName,
       this.video,
+      this.imageUrl = "",
       this.score = 0,
       this.percentage = 0,
       this.metaData = const []});

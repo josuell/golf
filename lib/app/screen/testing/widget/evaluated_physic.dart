@@ -49,8 +49,9 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           radius: 40,
           lineWidth: 8,
           textPadding: const EdgeInsets.all(0),
-          percent: test.percentage,
-          labelValue: test.percentage.toString(),
+          percent: test.percentage! / 100,
+          // test.percentage,
+          labelValue: test.percentage!.toInt().toString(),
           labelIndicator: "%",
           labelIndicatorStyle: Theme.of(context)
               .textTheme

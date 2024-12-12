@@ -7,12 +7,13 @@ part of 'test_step.dart';
 // **************************************************************************
 
 TestStep _$TestStepFromJson(Map<String, dynamic> json) => TestStep(
-      uuid: json['uuid'] as String,
+      uuid: json['uuid'] as String?,
       title: json['title'] as String,
       testName: json['testName'] as String,
       video: json['video'] == null
           ? null
           : NewVideoModel.fromJson(json['video'] as Map<String, dynamic>),
+      imageUrl: json['imageUrl'] as String? ?? "",
       score: (json['score'] as num?)?.toDouble() ?? 0,
       percentage: (json['percentage'] as num?)?.toDouble() ?? 0,
       metaData: (json['metaData'] as List<dynamic>?)
@@ -27,6 +28,7 @@ Map<String, dynamic> _$TestStepToJson(TestStep instance) => <String, dynamic>{
       'uuid': instance.uuid,
       'title': instance.title,
       'testName': instance.testName,
+      'imageUrl': instance.imageUrl,
       'score': instance.score,
       'percentage': instance.percentage,
       'video': instance.video,

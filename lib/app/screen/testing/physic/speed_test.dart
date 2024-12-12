@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
