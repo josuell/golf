@@ -19,7 +19,8 @@ import '../../../widgets/loader/loader.dart';
 
 class StartPhysicTesting extends StatefulWidget {
   final PhysicModel test;
-  const StartPhysicTesting({required this.test,super.key});
+
+  const StartPhysicTesting({required this.test, super.key});
 
   @override
   State<StartPhysicTesting> createState() => _StartPhysicTestingState();
@@ -35,7 +36,6 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     physicTests = widget.test;
     initVideo(physicTests.video.videoUrl);
   }
-
 
   void initVideo(String url) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
@@ -102,7 +102,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                                   padding: const EdgeInsets.only(top: 24.0, bottom: 16),
                                   child: Text(
                                     physicTests.description ?? "",
-                                    style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayLarge!
+                                        .copyWith(fontWeight: FontWeight.bold),
                                   ),
                                 ),
                                 screenListTestPhysic(),
@@ -123,7 +126,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
 
     final lastItem = hasOddCount ? physicTests.sectors.last : null;
 
-    final gridItems = hasOddCount ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1) : physicTests.sectors;
+    final gridItems = hasOddCount
+        ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1)
+        : physicTests.sectors;
 
     return Column(
       children: [
@@ -146,7 +151,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  redirectToTestingPhysic(index);
+                  PhysicTestingProvider provider =
+                      Provider.of<PhysicTestingProvider>(context, listen: false);
+                  provider.getSpeedData().then((onValue) {});
+                  //redirectToTestingPhysic(index);
                 },
                 child: Column(
                   children: [

@@ -7,7 +7,7 @@ part 'speed_metadata.g.dart';
 class SpeedMetadata {
   String category;
   List<String> level;
-  Map<String, List<SpeedLevel>> distances;
+  List<Map<String, List<SpeedLevel>>> distances;
 
   SpeedMetadata({
     required this.category,

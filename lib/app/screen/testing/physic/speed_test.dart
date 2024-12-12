@@ -4,10 +4,13 @@ import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_data.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
+import '../../../features/testing/provider/physic_testing_provider.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
@@ -22,13 +25,23 @@ class SpeedTest extends StatefulWidget {
 class _SpeedTestState extends State<SpeedTest> {
   BetterPlayerController? _betterPlayerController;
   TextEditingController controller = TextEditingController();
+  late PhysicTestingProvider provider;
+  late SpeedData speedData;
 
   @override
   void initState() {
     super.initState();
+    provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+    provider.getSpeedData().then((onValue) {
+      speedData = provider.speedData!;
+      _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
+    });
+  }
+
+  void _initializeVideoPlayer(String urlVideo) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
-      '',
+      urlVideo,
       videoFormat: BetterPlayerVideoFormat.hls,
     );
     _betterPlayerController = BetterPlayerController(
