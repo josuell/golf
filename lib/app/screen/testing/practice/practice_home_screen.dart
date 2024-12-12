@@ -41,7 +41,6 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   void initPracticeData(TestingHomeProvider provider) {
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
     hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
-    print('hcp profil : $hcp');
     if (!provider.isLoading) {
       if (provider.practicePercentList.isNotEmpty) {
         puttingAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;

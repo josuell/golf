@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -16,8 +16,8 @@ class SpeedBalanceScreen extends StatefulWidget {
 class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   @override
   Widget build(BuildContext context) {
-    return Consumer<PhysicTestProvider>(
-      builder: (BuildContext context, PhysicTestProvider provider, Widget? child) {
+    return Consumer<PhysicTestingProvider>(
+      builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
         return Column(
           mainAxisSize: MainAxisSize.min,
           children: [

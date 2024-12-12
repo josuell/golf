@@ -3,7 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/bilan_physic_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -40,7 +40,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   void initState() {
     super.initState();
-    var provider = Provider.of<PhysicTestProvider>(context, listen: false);
+    var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     provider.getPhysicList().then((onValue) {
       testSteps = provider.physics;
       setCurrentData();
@@ -126,7 +126,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     var word = AppLocalizations.of(context)!;
 
     return Scaffold(
-      body: Consumer<PhysicTestProvider>(
+      body: Consumer<PhysicTestingProvider>(
         builder: (BuildContext context, provider, Widget? child) {
           SchedulerBinding.instance.addPostFrameCallback(
             (_) {

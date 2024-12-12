@@ -3,40 +3,43 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_test_provider.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
-import '../../../models/testing/practice/practice_home_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
-import 'const_physic/const_physic_test.dart';
+import '../../../widgets/loader/loader.dart';
 
-class StartPhysicTest extends StatefulWidget {
-  const StartPhysicTest({super.key});
+class StartPhysicTesting extends StatefulWidget {
+  final PhysicModel test;
+  const StartPhysicTesting({required this.test,super.key});
 
   @override
-  State<StartPhysicTest> createState() => _StartPhysicTestState();
+  State<StartPhysicTesting> createState() => _StartPhysicTestingState();
 }
 
-class _StartPhysicTestState extends State<StartPhysicTest> {
-  BetterPlayerController? _betterPlayerController;
-  List<PracticeHomeModel> physicTests = [];
+class _StartPhysicTestingState extends State<StartPhysicTesting> {
+  late BetterPlayerController _betterPlayerController;
+  late PhysicModel physicTests;
 
   @override
   void initState() {
     super.initState();
-
+    physicTests = widget.test;
+    initVideo(physicTests.video.videoUrl);
   }
 
 
-  void initVideo(String url){
+  void initVideo(String url) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
-      '',
+      url,
       videoFormat: BetterPlayerVideoFormat.hls,
     );
     _betterPlayerController = BetterPlayerController(
@@ -61,63 +64,65 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
 
   @override
   void dispose() {
-    _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
+    _betterPlayerController.pause();
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Scaffold(
-      body: Consumer<PhysicTestProvider>(
-        builder: (BuildContext context, PhysicTestProvider provider, Widget? child) {
-
-          return AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark,
-              child: SafeArea(
-                child: SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      const CustomAppBar(
-                        title: "Choisir votre test",
-                      ),
-                      const Gap(13),
-                      SafeArea(
-                        bottom: false,
-                        child: CustomBetterPlayer(
-                          controller: _betterPlayerController!,
-                        ),
-                      ),
-                      Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.only(top: 24.0, bottom: 16),
-                              child: Text(
-                                "Réaliser les tests physiques pour connaitre vos forces et vos faiblesses à améliorer dans votre swing pour devenir plus régulier ! Mieux bouger c’est mieux jouer !",
-                                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                              ),
+      body: Consumer<PhysicTestingProvider>(
+        builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+          return (provider.isLoading)
+              ? const Center(child: Loader())
+              : AnnotatedRegion<SystemUiOverlayStyle>(
+                  value: SystemUiOverlayStyle.dark,
+                  child: SafeArea(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          CustomAppBar(
+                            title: word.chooseTest,
+                          ),
+                          const Gap(13),
+                          SafeArea(
+                            bottom: false,
+                            child: CustomBetterPlayer(
+                              controller: _betterPlayerController,
                             ),
-                            screenListTestPhysic(),
-                          ],
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ));
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                                  child: Text(
+                                    physicTests.description ?? "",
+                                    style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                screenListTestPhysic(),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
+                    ),
+                  ));
         },
       ),
     );
   }
 
   Widget screenListTestPhysic() {
-    bool hasOddCount = ConstPhysicTest.physic.length % 2 != 0;
+    bool hasOddCount = physicTests.sectors.length % 2 != 0;
 
-    final lastItem = hasOddCount ? ConstPhysicTest.physic.last : null;
+    final lastItem = hasOddCount ? physicTests.sectors.last : null;
 
-    final gridItems = hasOddCount ? ConstPhysicTest.physic.sublist(0, ConstPhysicTest.physic.length - 1) : ConstPhysicTest.physic;
+    final gridItems = hasOddCount ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1) : physicTests.sectors;
 
     return Column(
       children: [
@@ -148,7 +153,7 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
                       child: SizedBox(
                         height: 75,
                         width: 75,
-                        child: Image.network(gridItems[index].icon),
+                        child: Image.network(gridItems[index].imageUrl),
                       ),
                     ),
                     const Gap(8),
@@ -194,7 +199,7 @@ class _StartPhysicTestState extends State<StartPhysicTest> {
                     SizedBox(
                       height: 75,
                       width: 75,
-                      child: Image.network(lastItem!.icon),
+                      child: Image.network(lastItem!.imageUrl),
                     ),
                     const Gap(8),
                     Center(
