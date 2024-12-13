@@ -1,5 +1,6 @@
-import 'package:inside_golf_mobile/app/models/testing/level_model.dart';
 import 'package:json_annotation/json_annotation.dart';
+
+import 'level_model.dart';
 part 'testing_model.g.dart';
 
 @JsonSerializable()

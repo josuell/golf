@@ -3,7 +3,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
-import 'package:inside_golf_mobile/app/models/testing/testing_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/test_button.dart';
@@ -11,7 +10,8 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:provider/provider.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../models/testing/test_model.dart';
+import '../../../models/testing/practice/test_model.dart';
+import '../../../models/testing/practice/testing_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
@@ -72,27 +72,27 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: Consumer<TestingProvider>(
-        builder: (context, provider, child) {
-          SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
-              if (provider.hasError) {
-                provider.resetErrorValue();
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  autoCloseOnPrimaryButtonClicked: true,
-                );
-              }
-            },
-          );
-          return LoaderWrapper(
-            isLoading: provider.isLoading,
-            child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.light,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<TestingProvider>(
+          builder: (context, provider, child) {
+            SchedulerBinding.instance.addPostFrameCallback(
+              (_) {
+                if (provider.hasError) {
+                  provider.resetErrorValue();
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.ok,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
+            return LoaderWrapper(
+              isLoading: provider.isLoading,
               child: SingleChildScrollView(
                 child: Column(
                   children: [
@@ -118,23 +118,20 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                       child: Column(
                         children: [
                           Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ExpansionTileQuestion(
-                                test.description, test.subDescription),
+                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                            child: ExpansionTileQuestion(test.description, test.subDescription),
                           ),
                           ListView.builder(
                             itemCount: models.length,
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
+                            padding: const EdgeInsets.only(top: 21),
                             itemBuilder: (ctx, index) {
                               return TestButton(
                                 models[index],
                                 onStartTest: (situation, optionId) async {
-                                  await provider
-                                      .getTestDetail(situation.uuid)
-                                      .then((value) {
-                                    provider.setupTestOptions(
-                                        situation, index, optionId, models[index].title);
+                                  await provider.getTestDetail(situation.uuid).then((value) {
+                                    provider.setupTestOptions(situation, index, optionId, models[index].title);
                                     _betterPlayerController!.pause();
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
@@ -156,9 +153,9 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                   ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

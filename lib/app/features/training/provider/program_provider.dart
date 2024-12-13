@@ -3,12 +3,13 @@ import 'dart:math';
 
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_service.dart';
-import 'package:inside_golf_mobile/app/models/testing/recommendation-model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:path_provider/path_provider.dart';
+
+import '../../../models/testing/practice/recommendation-model.dart';
 
 class ProgramProvider with ChangeNotifier {
   final ProgramService _service = ProgramService();
@@ -44,13 +45,14 @@ class ProgramProvider with ChangeNotifier {
   Future<void> changeProgramFromTest(List<RecommendationModel> program) async {
     programsFromSearch.clear();
     for (var recommendationProgram in program) {
-      programs.add(ProgramModel(id: recommendationProgram.id,
-          name: recommendationProgram.name,
+      programs.add(ProgramModel(
+          id: recommendationProgram.id!,
+          name: recommendationProgram.name!,
           imageUrl: recommendationProgram.imageUrl,
-          specifications: recommendationProgram.specifications,
+          specifications: recommendationProgram.specifications!,
           uuid: recommendationProgram.uuid));
     }
-        programsFromSearch = programs;
+    programsFromSearch = programs;
   }
 
   void setErrorValue({
@@ -68,7 +70,7 @@ class ProgramProvider with ChangeNotifier {
     programsFromSearch = programs
         .where(
           (element) => element.name.toLowerCase().contains(value.toLowerCase()),
-    )
+        )
         .toList();
     notifyListeners();
   }
@@ -104,7 +106,7 @@ class ProgramProvider with ChangeNotifier {
     subProgramsFromSearch = subPrograms
         .where(
           (element) => element.name.toLowerCase().contains(value.toLowerCase()),
-    )
+        )
         .toList();
     notifyListeners();
   }
@@ -172,7 +174,8 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> changeVideAcquiredValue({required StepVideoModel video, bool? isAcquired = false}) async {
+  Future<void> changeVideAcquiredValue(
+      {required StepVideoModel video, bool? isAcquired = false}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(

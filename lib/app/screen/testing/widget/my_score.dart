@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
-import 'package:inside_golf_mobile/app/models/testing/option_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/index_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/dropdown_score.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/situation_screen.dart';
@@ -11,6 +10,7 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
+import '../../../models/testing/practice/option_model.dart';
 import '../../../widgets/button/custom_button.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
@@ -138,7 +138,6 @@ class _MyScoreState extends State<MyScore> {
                         ),
                       ),
                     ),
-                    // DropdownScore avec conservation des données
                     DropdownScore(
                       distances,
                       onItemSelected: (key, value) {
@@ -157,7 +156,7 @@ class _MyScoreState extends State<MyScore> {
                     CustomButton(
                       borderColor: Colors.transparent,
                       backgroundColor: areToursValid[index]
-                          ? ColorsPallete.green80
+                          ? ColorsPallete.green60
                           : ColorsPallete.gray10,
                       text: Text(
                         ((index + 1 < countTour)
@@ -172,7 +171,6 @@ class _MyScoreState extends State<MyScore> {
                       onPressed: () {
                         if (areToursValid[index]) {
                           setState(() {
-                            // Activer le tour suivant
                             activeIndex = index + 1;
                           });
                         }

@@ -6,13 +6,11 @@ class PracticeSectorGame extends StatelessWidget {
   final Widget image;
   final String value;
   final Color? color;
-  const PracticeSectorGame({
-    super.key,
-    required this.title,
-    required this.value,
-    this.color = ColorsPallete.orange60,
-    required this.image,
-  });
+  final Color? indicatorColors;
+  final TextStyle? titleStyle;
+
+  const PracticeSectorGame(
+      {super.key, required this.title, required this.value, this.color = ColorsPallete.orange60, required this.image, this.titleStyle,this.indicatorColors});
 
   @override
   Widget build(BuildContext context) {
@@ -20,28 +18,41 @@ class PracticeSectorGame extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: image,
-        ),
+        image,
         const SizedBox(
           height: 10,
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             title,
             textAlign: TextAlign.center,
-            style: textTheme.titleSmall!.copyWith(fontSize: 20, color: color),
+            style: titleStyle ?? textTheme.titleSmall!.copyWith(fontSize: 20, color: color),
           ),
         ),
         const SizedBox(
           height: 16,
         ),
-        Text(
-          value,
-          textAlign: TextAlign.center,
-          style: textTheme.titleLarge!.copyWith(fontSize: 32, color: color),
+
+
+        Row(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+           if(indicatorColors!=null) Padding(
+             padding: const EdgeInsets.only(right: 8),
+             child: Container(
+                width: 16,
+                height: 16,
+                decoration:
+                    BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
+              ),
+           ),
+            Text(
+              value,
+              textAlign: TextAlign.center,
+              style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
+            ),
+          ],
         ),
       ],
     );

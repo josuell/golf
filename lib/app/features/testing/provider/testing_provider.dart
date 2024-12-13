@@ -1,11 +1,11 @@
 import 'package:flutter/cupertino.dart';
-import 'package:inside_golf_mobile/app/models/testing/boost_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/practice_home_model.dart';
 import '../../../constants/practice_constants.dart';
 import '../../../constants/hcp_constants.dart';
-import '../../../models/testing/level_model.dart';
-import '../../../models/testing/option_model.dart';
-import '../../../models/testing/test_model.dart';
+import '../../../models/testing/practice/boost_model.dart';
+import '../../../models/testing/practice/level_model.dart';
+import '../../../models/testing/practice/option_model.dart';
+import '../../../models/testing/practice/test_model.dart';
 import '../service/testing_service.dart';
 
 class TestingProvider with ChangeNotifier {
@@ -34,7 +34,7 @@ class TestingProvider with ChangeNotifier {
 
   double getHCPFontSize() {
     double fontSize = 28;
-    if (getHCP() != null && getHCP()! >= 36.0) {
+    if (hcpString.compareTo("36-54") == 0) {
       fontSize = 22;
     }
     return fontSize;
@@ -44,8 +44,6 @@ class TestingProvider with ChangeNotifier {
     optionModel = null;
     hcpString = "-";
     points = 0;
-    // int typeId = 0;
-    // int optionId = 0;
     gameTypeOption = 0;
     isTestReadyToFinish = false;
     recommendations = null;
@@ -144,7 +142,7 @@ class TestingProvider with ChangeNotifier {
   }
 
   double getPercentage() {
-    if(optionModel!=null) {
+    if (optionModel != null) {
       int maxScore = optionModel!.maxScore!;
       if (isSwingFixingDistance()) {
         maxScore = maxScore * 2;
@@ -169,8 +167,6 @@ class TestingProvider with ChangeNotifier {
       {double defaultMinHcp = -7, double defaultMaxHcp = 36}) {
     late double hcpResult;
     int totalPoints = getTotalPoints(scores);
-    print("totalPoindeddedt $totalPoints ");
-    print("hcpValues ${hcpValues[4]} ");
 
     if (totalPoints >= maxPoints) {
       hcpResult = hcpValues[maxPoints] ?? defaultMinHcp;
@@ -282,14 +278,10 @@ class TestingProvider with ChangeNotifier {
     setPoints(scores);
     optionModel!.listSelectedScores = listSelectedScores;
     setTestReadyToFinish();
-    print("HCP :  ${optionModel!.hcp}");
-    print("ready :  isTestReadyToFinish}");
     saveTesting();
   }
 
   void setHCPByGame(List<int?> scores) {
-    print("scores $scores");
-    print("gameType $gameTypeOption");
     switch (gameId) {
       case PracticeConstants.puttingId:
         setHCPPutting(scores);
@@ -316,32 +308,25 @@ class TestingProvider with ChangeNotifier {
     switch (gameTypeOption) {
       case PracticeConstants.putting1mId:
       case PracticeConstants.putting1m5Id:
-        print("ID putting1mId");
         setHCP(getHCPPutting1m(scores));
         break;
       case PracticeConstants.putting2mId:
       case PracticeConstants.putting3mId:
-        print("ID putting2mId");
         setHCP(getHCPPutting2m(scores));
         break;
       case PracticeConstants.putting3m9mId:
-        print("ID 3 à 9");
         setHCP(getHCPPutting3m9m(scores));
         break;
       case PracticeConstants.puttingSlopesId:
-        print("ID Putt en pentes");
         setHCP(getHCPPuttingSlopes(scores));
         break;
       case PracticeConstants.putting10mMoreId:
-        print("ID plus de 10");
         setHCP(getHCPPutting10mMore(scores));
         break;
       case PracticeConstants.putting9HolesId:
-        print("ID circuit 9 trous");
         setHCP(getHCPPutting9Holes(scores));
         break;
       case PracticeConstants.putting18HolesId:
-        print("ID circuit 18 trous");
         setHCP(getHCPPutting18Holes(scores));
         break;
     }

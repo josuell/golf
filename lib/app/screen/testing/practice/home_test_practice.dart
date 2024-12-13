@@ -10,7 +10,6 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../models/testing/test_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
@@ -22,7 +21,6 @@ class HomeTestPractice extends StatefulWidget {
 }
 
 class _HomeTestPracticeState extends State<HomeTestPractice> {
-  late List<TestModel> testType;
 
   @override
   void initState() {

@@ -9,7 +9,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/string_utils.dart';
 
 class TestingHomeProvider with ChangeNotifier {
-  bool isLoading = true;
+  bool isLoading = false;
   bool hasError = false;
   TestingHomeService service = TestingHomeService();
   TestingHomeModel testingHome = TestingHomeModel(
