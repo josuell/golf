@@ -35,7 +35,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
   late PhysicTestingProvider provider;
   late PhysicReport physicReport;
-  late BoostModel boostModel;
+  BoostModel? boostModel;
 
   @override
   void initState() {
@@ -98,11 +98,14 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: BoosterPage(
-                    suggestionMessage: word.subscriptionApp,
-                    recommendations: boostModel,
+                Visibility(
+                  visible: boostModel!=null,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: BoosterPage(
+                      suggestionMessage: word.subscriptionApp,
+                      recommendations: boostModel,
+                    ),
                   ),
                 ),
               ],
@@ -116,6 +119,9 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.center
+        ,
+        mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
           Expanded(child: SliderProgression(physicReport.reportAverageInPercent, totalHcp),),
