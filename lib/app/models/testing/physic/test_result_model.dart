@@ -4,7 +4,7 @@ part 'test_result_model.g.dart';
 @JsonSerializable()
 class TestResultModel{
   String testName;
-  double value;
+  int value;
 
   TestResultModel({required this.testName,required this.value});
 

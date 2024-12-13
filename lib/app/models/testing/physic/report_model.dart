@@ -5,10 +5,13 @@ part 'report_model.g.dart';
 @JsonSerializable()
 class ReportModel{
   double average;
+  String? imageUrl;
   List<TestResultModel> data;
 
-  ReportModel({required this.average,required this.data});
+  ReportModel({required this.average,required this.data,this.imageUrl});
 
   factory ReportModel.fromJson(Map<String, dynamic> json) => _$ReportModelFromJson(json);
+
+  Map<String, dynamic> toJson()=> _$ReportModelToJson(this);
 //
 }

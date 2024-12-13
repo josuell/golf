@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -16,8 +17,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
-
-import '../../../constants/app_image_assets.dart';
+import '../../../features/user/provider/profil_provider.dart';
 import '../widget/tube_chart.dart';
 
 class PhysicsHomeScreen extends StatefulWidget {
@@ -29,13 +29,18 @@ class PhysicsHomeScreen extends StatefulWidget {
 
 class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
   List<PhysicRefact>? result;
+  int hcp=0;
 
 
   @override
   void initState(){
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
-    provider.getAverageTestingPhysic().then((onValue)=>result = onValue);
+    var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+    hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
+    SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
+      await provider.getAverageTestingPhysic();
+    });
   }
 
   @override
@@ -72,13 +77,9 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                     BlendMode.srcIn,
                                   ),
                                 ),
-                                percentValue: [
-                                  PercentTestingModel(value: 82, label: word.speed),
-                                  PercentTestingModel(value: 60, label: word.stability),
-                                  PercentTestingModel(value: 30, label: word.power),
-                                  PercentTestingModel(value: 25, label: word.coordination),
-                                  PercentTestingModel(value: 18, label: word.flexibility),
-                                ],
+                                percentValue: provider.resultPhysic.map((physic) {
+                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName);
+                                }).toList(),
                                 title: word.physical,
                                 value: 57.6,
                                 index: "%",
@@ -98,96 +99,35 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                         ),
                       ),
                       Container(
-                        // height: MediaQuery.of(context).size.height,
                         color: Colors.white,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: Column(
-                          children: [
-                            statScreen(
-                                title:word.speed,
-                                average:20,
-                                textColor:ColorsPallete.blue70,
-                                topChartTitle:"Hcp",
-                               nameImage: AppImageAssets.putter1,
-                                dataStat:[
-                                  StatsValueModel(reference: "Vit.actuel", value: 12, index: 'miles'),
-                                  StatsValueModel(reference: "Vit.moy de ma catégorie", value: 4, index: 'mph'),
-                                  StatsValueModel(reference: "Vit.meilleur de ma catégorie", value: 20, index: 'mph'),
-                                ],
-                            barem: 10,
-                            bottomChartTitle: "",
-                            dataReference: [0, 5, 10, 20, 25, 30, 36],
-                              spaceBetweenTube: 64
-                            ),
-                            const Gap(24),
-                            statScreen(
-                                title:word.stability,
-                                average:20,
-                                textColor:ColorsPallete.blue70,
-                                topChartTitle:"",
-                               nameImage: AppImageAssets.putter1,
-                                dataStat:[
-                                  StatsValueModel(reference: "Yeux fermés", value: 100, index: '%'),
-                                  StatsValueModel(reference: "1 Pieds", value: 50, index: '%'),
-                                  StatsValueModel(reference: "1 pieds yeux fermés", value: 20, index: '%'),
-                                ],
-                            barem: 50,
-                            bottomChartTitle: "",
-                            dataReference: [0, 20,40,50,70,90,100],
-                              spaceBetweenTube: 24.08
-                            ),
-                            const Gap(24),
-                            statScreen(
-                                title:word.power,
-                                average:20,
-                                textColor:ColorsPallete.blue70,
-                                topChartTitle:"",
-                               nameImage: AppImageAssets.putter1,
-                                dataStat:[
-                                  StatsValueModel(reference: "Saut Horizontal", value: 100, index: '%'),
-                                  StatsValueModel(reference: "Saut Vertical", value: 40, index: '%'),
-                                  StatsValueModel(reference: "Lancer Medecine Ball", value: 70, index: '%'),
-                                ],
-                            barem: 50,
-                            bottomChartTitle: "",
-                            dataReference: [0, 20,40,50,70,90,100],
-                              spaceBetweenTube: 70.73
-                            ),
-                            const Gap(24),
-                            statScreen(
-                                title:word.coordination,
-                                average:74,
-                                textColor:ColorsPallete.blue70,
-                                topChartTitle:"",
-                               nameImage: AppImageAssets.putter1,
-                                dataStat:[
-                                  StatsValueModel(reference: "Test 1", value: 100, index: '%'),
-                                  StatsValueModel(reference: "Test 2", value: 40, index: '%'),
-                                  StatsValueModel(reference: "Test 3", value: 40, index: '%'),
-                                ],
-                            barem: 50,
-                            bottomChartTitle: "",
-                            dataReference: [0, 20,40,50,70,90,100],
-                              spaceBetweenTube: 70.73
-                            ),
-                            const Gap(24),
-                            statScreen(
-                                title:word.flexibility,
-                                average:80,
-                                textColor:ColorsPallete.blue70,
-                                topChartTitle:"",
-                               nameImage: AppImageAssets.putter1,
-                                dataStat:[
-                                  StatsValueModel(reference: "Test 1", value: 100, index: '%'),
-                                  StatsValueModel(reference: "Test 2", value: 40, index: '%'),
-                                  StatsValueModel(reference: "Test 3", value: 40, index: '%'),
-                                ],
-                            barem: 50,
-                            bottomChartTitle: "",
-                            dataReference: [0, 20,40,50,70,90,100],
-                              spaceBetweenTube: 24
-                            ),
-                          ],
+                        child: ListView.builder(
+                          itemCount: provider.resultPhysic.length,
+                          shrinkWrap: true,
+                          physics:const NeverScrollableScrollPhysics(),
+                          itemBuilder: (BuildContext ctx,int index){
+                          return Column(
+                            children: [
+                              statScreen(
+                                  title:provider.resultPhysic[index].typeTestName,
+                                  average:provider.resultPhysic[index].average,
+                                  textColor:ColorsPallete.blue70,
+                                  topChartTitle:(index==0)?"Hcp":"",
+                                  nameImage: provider.resultPhysic[index].imageUrl??'',
+                                  dataStat:
+                                  provider.resultPhysic[index].data.map((stat) {
+                                    return StatsValueModel(reference: stat.reference, value: stat.value, index: (index==0)?'mph':'%');
+                                  }).toList(),
+                                  barem: hcp,
+                                  bottomChartTitle: "",
+
+                                  dataReference: (index==0)?[0, 5, 10, 20, 25, 30, 36]:[0, 20,40,50,70,90,100],
+                                  spaceBetweenTube: (index==1)?35:68
+                              ),
+                              const Gap(24),
+                            ],
+                          );
+                        }
                         ),
                       ),
                     ],
@@ -223,21 +163,18 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               color: textColor,
               indicatorColors: (average<50)?ColorsPallete.red40:(average<75)?ColorsPallete.orange60:ColorsPallete.green90,
               titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor),
-              image: Image.asset(
-                nameImage,
-                fit: BoxFit.contain,
-              ),
+              image:Image.network(nameImage,fit: BoxFit.contain,),
             ),
           ),
           Flexible(
             flex: 4,
             child: TubeChart(
+              isPhysic: true,
               containerHeight: 300,
               dataValues: dataStat,
               topYAxis: topChartTitle,
               bottomYAxis: bottomChartTitle,
               barremPosition: barem,
-              primaryColor: textColor,
               refenceValues: dataReference,
               tubeSpace: spaceBetweenTube,
             ),
