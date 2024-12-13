@@ -5,7 +5,9 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_data.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -32,10 +34,10 @@ class _SpeedTestState extends State<SpeedTest> {
   void initState() {
     super.initState();
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-    provider.getSpeedData().then((onValue) {
-      speedData = provider.speedData!;
-      _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
-    });
+    speedData = provider.speedData!;
+    provider.setCategories();
+    _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
+
   }
 
   void _initializeVideoPlayer(String urlVideo) {
@@ -89,7 +91,7 @@ class _SpeedTestState extends State<SpeedTest> {
                         child: SizedBox(
                           width: MediaQuery.of(context).size.width,
                           child: const CustomAppBar(
-                            title: "Teste de vitesse",
+                            title: "Test de vitesse",
                           ),
                         ),
                       ),
@@ -114,11 +116,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                 padding: const EdgeInsets.only(bottom: 32.0),
                                 child: Row(
                                   children: [
-                                    Expanded(
-                                        child: dropdownHideUnderline([
-                                      "Catégories : séniors hommes +60 ",
-                                      "Catégories : séniors hommes -60 "
-                                    ])),
+                                    Expanded(child: categoryDropdown()),
                                     const Gap(16),
                                     Tooltip(
                                       message: "",
@@ -185,26 +183,25 @@ class _SpeedTestState extends State<SpeedTest> {
                                   ],
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 32.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                        child: dropdownHideUnderline([
-                                      "Catégories : séniors hommes +60 ",
-                                      "Catégories : séniors hommes -60 "
-                                    ])),
-                                    const Gap(16),
-                                    Tooltip(
-                                      message: "",
-                                      triggerMode: TooltipTriggerMode.tap,
-                                      child: SizedBox(
-                                        width: 24,
-                                        child:
-                                            SvgPicture.asset(AppIconAssets.toolTipIcon),
+                              Visibility(
+                                visible: provider.category != null,
+                                child: Padding(
+                                  padding: const EdgeInsets.only(bottom: 32.0),
+                                  child: Row(
+                                    children: [
+                                      Expanded(child: speedDropdown()),
+                                      const Gap(16),
+                                      Tooltip(
+                                        message: "",
+                                        triggerMode: TooltipTriggerMode.tap,
+                                        child: SizedBox(
+                                          width: 24,
+                                          child:
+                                              SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                        ),
                                       ),
-                                    ),
-                                  ],
+                                    ],
+                                  ),
                                 ),
                               ),
                               const Gap(32),
@@ -242,21 +239,26 @@ class _SpeedTestState extends State<SpeedTest> {
                               Navigator.push(
                                   context,
                                   MaterialPageRoute(
-                                      builder: (_) => const PhysicReportScreen(
-                                            title: "vitesse",
-                                            totalHcpLevel: [
-                                              'Négatif',
-                                              '0Hcp',
-                                              '5Hcp',
-                                              '10Hcp',
-                                              '15Hcp',
-                                              '20Hcp',
-                                              '25Hcp',
-                                              '30Hcp',
-                                              '36Hcp',
-                                            ],
-                                            isSpeed: true,
-                                          )));
+                                      builder: (_) => const SpeedBalanceScreen()));
+
+                              // Navigator.push(
+                              //     context,
+                              //     MaterialPageRoute(
+                              //         builder: (_) => const PhysicReportScreen(
+                              //               title: "vitesse",
+                              //               totalHcpLevel: [
+                              //                 'Négatif',
+                              //                 '0Hcp',
+                              //                 '5Hcp',
+                              //                 '10Hcp',
+                              //                 '15Hcp',
+                              //                 '20Hcp',
+                              //                 '25Hcp',
+                              //                 '30Hcp',
+                              //                 '36Hcp',
+                              //               ],
+                              //               isSpeed: true,
+                              //             )));
                             }),
                       )
                     ],
@@ -268,12 +270,13 @@ class _SpeedTestState extends State<SpeedTest> {
     );
   }
 
-  DropdownButtonHideUnderline dropdownHideUnderline(List<String> categories) {
+  DropdownButtonHideUnderline categoryDropdown() {
+    List<SpeedMetadata> categories = provider.categories;
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButton<String>(
+        child: DropdownButton<SpeedMetadata>(
           value: categories.first,
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
@@ -288,11 +291,56 @@ class _SpeedTestState extends State<SpeedTest> {
               .displayLarge!
               .copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: (String? value) {
-            setState(() {});
+          onChanged: (SpeedMetadata? value) {
+            setState(() {
+              provider.setCategory(value!);
+              provider.setListSpeeds();
+            });
           },
           isExpanded: true,
-          items: categories.map<DropdownMenuItem<String>>((String value) {
+          items: categories.map<DropdownMenuItem<SpeedMetadata>>((SpeedMetadata value) {
+            return DropdownMenuItem<SpeedMetadata>(
+              value: value,
+              child: Padding(
+                padding: const EdgeInsets.only(left: 16.0),
+                child: Container(
+                    alignment: Alignment.centerLeft, child: Text(value.category)),
+              ),
+            );
+          }).toList(),
+        ),
+      ),
+    );
+  }
+
+  DropdownButtonHideUnderline speedDropdown() {
+    List<String> speeds = provider.category != null ? provider.getListSpeeds() : [""];
+    return DropdownButtonHideUnderline(
+      child: Container(
+        decoration:
+            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        child: DropdownButton<String>(
+          value: speeds.first,
+          icon: const Padding(
+            padding: EdgeInsets.only(right: 16.0),
+            child: Icon(
+              Icons.keyboard_arrow_down_rounded,
+              color: ColorsPallete.blue80,
+            ),
+          ),
+          iconSize: 24,
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith(fontWeight: FontWeight.bold),
+          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          onChanged: (String? value) {
+            setState(() {
+              provider.setSpeedFromString(value!);
+            });
+          },
+          isExpanded: true,
+          items: speeds.map<DropdownMenuItem<String>>((String value) {
             return DropdownMenuItem<String>(
               value: value,
               child: Padding(

@@ -7,12 +7,12 @@ part 'speed_metadata.g.dart';
 class SpeedMetadata {
   String category;
   List<String> level;
-  List<Map<String, List<SpeedLevel>>> distances;
+  Map<String, List<SpeedLevel>> speeds;
 
   SpeedMetadata({
     required this.category,
     required this.level,
-    required this.distances,
+    required this.speeds,
   });
 
   factory SpeedMetadata.fromJson(Map<String, dynamic> json) =>

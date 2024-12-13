@@ -45,10 +45,11 @@ class PhysicService {
 
   Future<PhysicModel?> getAllStepList() async {
     try {
-      Response response = await _api.dio().then((value) => value.get("${PhysicEndPoint.homeUrl}/menu"));
+      Response response =
+          await _api.dio().then((value) => value.get("${PhysicEndPoint.homeUrl}/menu"));
 
       if (response.statusCode == 200 && response.data != null) {
-        PhysicModel tests =  PhysicModel.fromJson(response.data);
+        PhysicModel tests = PhysicModel.fromJson(response.data);
         return tests;
       }
       return null;
@@ -71,7 +72,7 @@ class PhysicService {
   }
 
   SpeedData _parseSpeedData(dynamic data) {
-    return  SpeedData.fromJson(data);
+    return SpeedData.fromJson(data);
   }
 
   Future<PhysicReport?> saveTesting(List<TestStep> testSteps, String skillName) async {

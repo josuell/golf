@@ -1,9 +1,12 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_level.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/test_step.dart';
 
 import '../../../models/testing/physic/speed/speed_data.dart';
@@ -17,6 +20,11 @@ class PhysicTestingProvider with ChangeNotifier {
   final PhysicService physicService = PhysicService();
   PhysicReport? physicReport;
   SpeedData? speedData;
+  List<SpeedMetadata> categories = [];
+  List<String> speeds = [];
+  double distanceTotal = 0;
+  double speed = 0;
+  SpeedMetadata? category;
 
   void showTheSpeedDetail() {
     showSpeedDetail = true;
@@ -24,6 +32,42 @@ class PhysicTestingProvider with ChangeNotifier {
   }
 
   resetErrorValue() => hasError = !hasError;
+
+  //setCategories() => categories = speedData!.getCategories();
+  setCategories() => categories = speedData!.metaData;
+
+  setCategory(SpeedMetadata category) => this.category = category;
+
+  setDistanceTotal(double distance) => distanceTotal = distanceTotal;
+
+  setSpeedFromString(String speed) => this.speed = double.parse(speed);
+
+  setListSpeeds() {
+    speeds = category!.speeds.keys.toList();
+  }
+
+  List<String> getListSpeeds() => speeds;
+
+  int getDistanceCarry() => distanceTotal.toInt() - 15;
+
+  int getValueByType(String type) {
+    print("type $type");
+    String speedKey = speed.toString();
+    print("speedKey $speedKey");
+    List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
+    print("speedLevels $speedLevels");
+    SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
+    //double driver = double.parse(speedLevel!.value);
+    //print("driver ${speedLevel!.value}");
+    //return driver.toInt();
+    return 0;
+  }
+
+  int getDriverCarry() => getValueByType(PhysicConstants.driverCarryKey);
+
+  int getDriverTotal() => getValueByType(PhysicConstants.driverTotalKey);
+
+  int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;
@@ -54,7 +98,6 @@ class PhysicTestingProvider with ChangeNotifier {
     try {
       startLoading();
       speedData = await physicService.getSpeedData();
-      print("SPEED $speedData");
     } on Exception catch (e) {
       throw Exception(e);
     } finally {

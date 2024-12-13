@@ -108,7 +108,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                                         .copyWith(fontWeight: FontWeight.bold),
                                   ),
                                 ),
-                                screenListTestPhysic(),
+                                screenListTestPhysic(provider),
                               ],
                             ),
                           )
@@ -121,7 +121,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     );
   }
 
-  Widget screenListTestPhysic() {
+  Widget screenListTestPhysic(PhysicTestingProvider provider) {
     bool hasOddCount = physicTests.sectors.length % 2 != 0;
 
     final lastItem = hasOddCount ? physicTests.sectors.last : null;
@@ -151,10 +151,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  PhysicTestingProvider provider =
-                      Provider.of<PhysicTestingProvider>(context, listen: false);
-                  provider.getSpeedData().then((onValue) {});
-                  //redirectToTestingPhysic(index);
+                  redirectToTestingPhysic(provider,index);
                 },
                 child: Column(
                   children: [
@@ -200,7 +197,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  redirectToTestingPhysic(PhysicConstants.coordinationId);
+                  redirectToTestingPhysic(provider,PhysicConstants.coordinationId);
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -235,9 +232,12 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     );
   }
 
-  void redirectToTestingPhysic(int index) {
+  void redirectToTestingPhysic(PhysicTestingProvider provider,int index) {
     if (index == PhysicConstants.speedId) {
-      pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
+      provider.getSpeedData().then((onValue) {
+        pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
+      });
+
     } else {
       pushWithoutNavBar(
           context, MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)));
