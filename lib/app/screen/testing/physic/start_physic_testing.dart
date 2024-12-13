@@ -73,47 +73,51 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: Consumer<PhysicTestingProvider>(
-        builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-          return (provider.isLoading)
-              ? const Center(child: Loader())
-              : AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: SystemUiOverlayStyle.dark,
-                  child: SafeArea(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          CustomAppBar(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<PhysicTestingProvider>(
+          builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+            return (provider.isLoading)
+                ? const Center(child: Loader())
+                : SafeArea(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: CustomAppBar(
                             title: word.chooseTest,
                           ),
-                          const Gap(13),
-                          SafeArea(
-                            bottom: false,
-                            child: CustomBetterPlayer(
-                              controller: _betterPlayerController,
-                            ),
+                        ),
+                        const Gap(13),
+                        SafeArea(
+                          bottom: false,
+                          child: CustomBetterPlayer(
+                            controller: _betterPlayerController,
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
-                                  child: Text(
-                                    physicTests.description ?? "",
-                                    style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                                  ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                                child: Text(
+                                  physicTests.description ?? "",
+                                  style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                                 ),
-                                screenListTestPhysic(),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                              ),
+                              screenListTestPhysic(),
+                            ],
+                          ),
+                        )
+                      ],
                     ),
-                  ));
-        },
+                  ),
+                );
+          },
+        ),
       ),
     );
   }
@@ -138,24 +142,22 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
           physics: const NeverScrollableScrollPhysics(),
           itemCount: gridItems.length,
           itemBuilder: (BuildContext context, int index) {
-            return Container(
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: ColorsPallete.blue80),
-              ),
-              child: InkWell(
-                onTap: () {
-                  redirectToTestingPhysic(index);
-                },
+            return InkWell(
+              onTap: () {
+                redirectToTestingPhysic(index);
+              },
+              child: Container(
+                decoration: BoxDecoration(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  border: Border.all(color: ColorsPallete.blue80),
+                ),
                 child: Column(
                   children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 75,
-                        width: 75,
-                        child: Image.network(gridItems[index].imageUrl),
-                      ),
+                    SizedBox(
+                      height: 75,
+                      width: 75,
+                      child: Image.network(gridItems[index].imageUrl),
                     ),
                     const Gap(8),
                     Center(
@@ -180,47 +182,48 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
           },
         ),
         if (hasOddCount)
-          Padding(
-            padding: const EdgeInsets.only(top: 16.0),
-            child: Container(
-              width: double.infinity,
-              // height: 130,
-              decoration: BoxDecoration(
-                color: Colors.white,
-                borderRadius: BorderRadius.circular(16),
-                border: Border.all(color: ColorsPallete.blue80),
-              ),
-              child: InkWell(
-                onTap: () {
-                  redirectToTestingPhysic(PhysicConstants.coordinationId);
-                },
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    SizedBox(
-                      height: 75,
-                      width: 75,
-                      child: Image.network(lastItem!.imageUrl),
-                    ),
-                    const Gap(8),
-                    Center(
-                      child: Text(
-                        lastItem.title,
-                        maxLines: 2,
-                        textAlign: TextAlign.center,
-                        softWrap: true,
-                        overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                          wordSpacing: 2.0,
-                          color: ColorsPallete.blue80,
-                          fontWeight: FontWeight.bold,
+          InkWell(
+            onTap: () {
+              redirectToTestingPhysic(PhysicConstants.coordinationId);
+            },
+            child: Column(
+              children: [
+                const Gap(16),
+                Container(
+                  width: double.infinity,
+                  height: 130,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(16),
+                    border: Border.all(color: ColorsPallete.blue80),
+                  ),
+                  child: Column(
+                    children: [
+                      SizedBox(
+                        height: 75,
+                        width: 75,
+                        child: Image.network(lastItem!.imageUrl),
+                      ),
+                      const Gap(8),
+                      Center(
+                        child: Text(
+                          lastItem.title,
+                          maxLines: 2,
+                          textAlign: TextAlign.center,
+                          softWrap: true,
+                          overflow: TextOverflow.ellipsis,
+                          style: const TextStyle(
+                            wordSpacing: 2.0,
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
-                    ),
-                    const Gap(10),
-                  ],
+                      const Gap(10),
+                    ],
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
       ],

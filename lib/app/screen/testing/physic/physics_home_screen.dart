@@ -78,7 +78,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   ),
                                 ),
                                 percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName);
+                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName,percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
                                 value: 57.6,
@@ -89,7 +89,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 text: word.startTest,
                                 onPressed: () {
                                   var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then((onValue)=> pushScreen(context, screen: StartPhysicTesting(test :provider.tests)));
+                                  provider.getSkillList().then((onValue)=> pushWithNavBar(context, MaterialPageRoute(builder: (_)=>StartPhysicTesting(test :provider.tests))));
 
                                 },
                               ),
@@ -162,7 +162,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               value: "$average%",
               color: textColor,
               indicatorColors: (average<50)?ColorsPallete.red40:(average<75)?ColorsPallete.orange60:ColorsPallete.green90,
-              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor),
+              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor,fontFamily: 'Red hat Display'),
               image:Image.network(nameImage,fit: BoxFit.contain,),
             ),
           ),
@@ -175,6 +175,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               topYAxis: topChartTitle,
               bottomYAxis: bottomChartTitle,
               barremPosition: barem,
+primaryColor: textColor,
               refenceValues: dataReference,
               tubeSpace: spaceBetweenTube,
             ),
