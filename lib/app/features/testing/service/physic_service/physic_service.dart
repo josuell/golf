@@ -53,7 +53,7 @@ class PhysicService {
   }
 
   Future<PhysicReport?> saveTesting(List<TestStep> testSteps, String skillName) async {
-    final String endPoint = "${PhysicEndPoint.baseUrl}$skillName/report";
+    final String endPoint = "${PhysicEndPoint.baseUrl}/$skillName/report";
     try {
       List<Map<String, dynamic>> testingData = [];
       for (TestStep step in testSteps) {

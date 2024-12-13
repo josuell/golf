@@ -70,7 +70,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                             padding: const EdgeInsets.all(8.0),
                             child: ListTile(
                               title: Text(
-                                'Conseil du pro',
+                                word.proAdvice,
                                 style: textTheme.displayLarge!
                                     .copyWith(fontWeight: FontWeight.bold),
                               ),
@@ -91,7 +91,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                           ),
                         ),
                         const Gap(32),
-                        SliderProgression(physicReport.reportAverageInPercent, totalHcp),
+                        _buildSliderProgression(textTheme),
                         const Gap(16),
                         (widget.isSpeed) ? const SpeedBalanceScreen() : buildReportList()
                       ],
@@ -108,6 +108,20 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
               ],
             ),
           ))),
+    );
+  }
+
+  Padding _buildSliderProgression(TextTheme textTheme) {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16.0),
+      child: Row(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          Expanded(child: SliderProgression(physicReport.reportAverageInPercent, totalHcp),),
+          Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+        ],
+      ),
     );
   }
 
