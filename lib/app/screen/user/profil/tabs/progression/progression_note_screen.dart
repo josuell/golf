@@ -152,7 +152,13 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   padding: const EdgeInsets.only(bottom: 16),
                   child: CustomAppBar(title: word.myTrainingNote),
                 ),
-                 Expanded(
+                _isLoading
+                    ? const Expanded(
+                        child: Center(
+                          child: Loader(),
+                        ),
+                      )
+                    : Expanded(
                         child: SingleChildScrollView(
                           key: const PageStorageKey("scrol-key"),
                           child: Column(
@@ -193,18 +199,18 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                                         textTheme,
                                         word,
                                       ),
-                                      // movement(
-                                      //   planProvider,
-                                      //   progressionProvider,
-                                      //   textTheme,
-                                      //   word,
-                                      // ),
-                                      // exerciseAndDrill(
-                                      //   planProvider,
-                                      //   progressionProvider,
-                                      //   textTheme,
-                                      //   word,
-                                      // ),
+                                      movement(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      exerciseAndDrill(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
                                     ],
                                   ),
                                 ),
@@ -382,9 +388,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     required NoteModel note,
     required int index,
     required String text,
-  }) {
+  })  async{
     setState(() {
-      if (note.advices.length <= 1) {
+      if (note.advices.isEmpty) {
         note.advices.add(text);
       } else {
         note.advices[index] = text;
@@ -460,7 +466,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   ? _position!.details!.advices.first
                   : "",
               onSubmit: (value) async {
-
                 _addAdvicesText(
                   note: _position!.details!,
                   index: 0,
@@ -479,7 +484,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.last : "",
+              initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _position!.details!,
@@ -611,7 +616,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _movement!.details!.advices.isNotEmpty ? _movement!.details!.advices.last : "",
+              initialText: _movement!.details!.advices.length >= 2 ? _movement!.details!.advices.last : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _movement!.details!,
@@ -742,7 +747,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _exercise!.details!.advices.isNotEmpty ? _exercise!.details!.advices.last : "",
+              initialText: _exercise!.details!.advices.length >= 2 ? _exercise!.details!.advices.last : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _exercise!.details!,
