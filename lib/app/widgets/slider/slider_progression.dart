@@ -24,6 +24,17 @@ class _SliderProgressionState extends State<SliderProgression> {
   }
 
   @override
+  void didUpdateWidget(covariant SliderProgression oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    if (oldWidget.maProgression != widget.maProgression) {
+      setState(() {
+        _sliderValue = widget.maProgression;
+      });
+    }
+  }
+
+
+  @override
   Widget build(BuildContext context) {
     return
       SizedBox(

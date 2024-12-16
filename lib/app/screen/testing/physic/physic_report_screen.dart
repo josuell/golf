@@ -119,8 +119,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
         mainAxisSize: MainAxisSize.min,
-        crossAxisAlignment: CrossAxisAlignment.center
-        ,
+        crossAxisAlignment: CrossAxisAlignment.center,
         mainAxisAlignment: MainAxisAlignment.start,
         children: [
           Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
