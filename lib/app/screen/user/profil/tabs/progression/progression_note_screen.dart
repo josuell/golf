@@ -152,13 +152,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   padding: const EdgeInsets.only(bottom: 16),
                   child: CustomAppBar(title: word.myTrainingNote),
                 ),
-                _isLoading
-                    ? const Expanded(
-                        child: Center(
-                          child: Loader(),
-                        ),
-                      )
-                    : Expanded(
+                 Expanded(
                         child: SingleChildScrollView(
                           key: const PageStorageKey("scrol-key"),
                           child: Column(
@@ -199,18 +193,18 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                                         textTheme,
                                         word,
                                       ),
-                                      movement(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      exerciseAndDrill(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
+                                      // movement(
+                                      //   planProvider,
+                                      //   progressionProvider,
+                                      //   textTheme,
+                                      //   word,
+                                      // ),
+                                      // exerciseAndDrill(
+                                      //   planProvider,
+                                      //   progressionProvider,
+                                      //   textTheme,
+                                      //   word,
+                                      // ),
                                     ],
                                   ),
                                 ),
@@ -466,6 +460,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   ? _position!.details!.advices.first
                   : "",
               onSubmit: (value) async {
+                
                 _addAdvicesText(
                   note: _position!.details!,
                   index: 0,
