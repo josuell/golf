@@ -11,6 +11,7 @@ class PhysicReport {
   final double reportAverageInPercent;
   final ProTips proTips;
   final List<TestStep>? casesResult;
+  /*todo:  miova class BoostModel*/
   final DetailRecommendation recommendation;
   final double? speed;
   final SpeedDistance? distanceCarry;

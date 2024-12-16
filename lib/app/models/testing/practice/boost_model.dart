@@ -11,8 +11,10 @@ class BoostModel {
   String? message;
   DetailRecommendation? recommendation;
   Boost? boost;
+  Boost? subscription;
 
-  BoostModel({this.error, this.message, this.recommendation, this.boost});
+
+  BoostModel({this.error, this.message, this.recommendation, this.boost,this.subscription});
 
   factory BoostModel.fromJson(Map<String, dynamic> json) => _$BoostModelFromJson(json);
 }
