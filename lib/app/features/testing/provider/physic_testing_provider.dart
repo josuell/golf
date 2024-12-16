@@ -42,13 +42,21 @@ class PhysicTestingProvider with ChangeNotifier {
 
   setSpeedFromString(String speed) => this.speed = double.parse(speed);
 
+  setDistanceFromString(String speed) => distanceTotal = double.parse(speed);
+
   setListSpeeds() {
     speeds = category!.speeds.keys.toList();
   }
 
   List<String> getListSpeeds() => speeds;
 
-  int getDistanceCarry() => distanceTotal.toInt() - 15;
+  //int getDistanceCarry() => distanceTotal.toInt() - 15;
+  int getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt();
+  //int getDriverCarry() => getValueByType(PhysicConstants.driverCarryKey);
+  int getDriverCarry() => int.parse(physicReport!.distanceCarry!.driveMax);
+
+  //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
+  int getIronSeven() => int.parse(physicReport!.distanceCarry!.ironMax) ;
 
   int getValueByType(String type) {
     print("type $type");
@@ -63,11 +71,9 @@ class PhysicTestingProvider with ChangeNotifier {
     return 0;
   }
 
-  int getDriverCarry() => getValueByType(PhysicConstants.driverCarryKey);
-
   int getDriverTotal() => getValueByType(PhysicConstants.driverTotalKey);
 
-  int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
+  //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;
@@ -126,5 +132,49 @@ class PhysicTestingProvider with ChangeNotifier {
     } finally {
       stopLoading();
     }
+  }
+
+  Future<void> saveSpeedTesting() async {
+    try {
+      startLoading();
+      physicReport =
+          await physicService.saveSpeedTesting(speed, distanceTotal, category!.category);
+    } catch (e) {
+      hasError = true;
+      rethrow;
+    } finally {
+      stopLoading();
+    }
+  }
+
+  setPhysicReport() {
+    String jsonString = '''{
+    "reportAverageInPercent":36,
+    "speed": 60,
+    "level": "36Hcp",
+    "distanceCarry": {
+      "distance": 140,
+      "driveMax": "202",
+      "ironMax": "137"
+    },
+    "distanceTotal": {
+      "distance": 125,
+      "driveMax": "229",
+      "ironMax": "137"
+    },
+    "proTips": {
+      "imageUrl": "https://spin360.madiapps.com/uploads/telechargement-png-1733991486",
+      "tips": "Vous avez un vitesse moyenne ou plus haute que la moyenne. Ceci traduit des fautes techniques et un corps qui ne joue pas assez par rapport à l'action des mains. Il est nécessaire de repasser par les étapes techniques et vivre ensuite la vitesse, la formation swing speed semble la plus adaptée à votre résultat, à vous de jouer.",
+      "name": "https://spin360.madiapps.comJean 2"
+    },
+    "recommendation": {
+      "uuid": "1ef45a11-5b69-6346-ac69-0b4586ed0cea",
+      "imageUrl": "https://spin360.madiapps.com/uploads/images/perfect-chipping-png"
+    }
+  }''';
+
+    Map<String, dynamic> json = jsonDecode(jsonString);
+
+    physicReport = PhysicReport.fromJson(json);
   }
 }

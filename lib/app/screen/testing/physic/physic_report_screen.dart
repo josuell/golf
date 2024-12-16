@@ -37,7 +37,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   late PhysicTestingProvider provider;
   PhysicReport? physicReport;
   BoostModel? boostModel;
-  ProTips? proTips;
+  late ProTips proTips;
   double average = 0;
 
   @override
@@ -45,14 +45,10 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     super.initState();
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
-    if (widget.isSpeed) {
-      proTips = null;
-    } else {
-      physicReport = provider.physicReport!;
-      proTips = physicReport!.proTips;
-      average = physicReport!.reportAverageInPercent;
-      boostModel = BoostModel(recommendation: physicReport!.recommendation);
-    }
+    physicReport = provider.physicReport!;
+    proTips = physicReport!.proTips;
+    average = physicReport!.reportAverageInPercent;
+    boostModel = BoostModel(recommendation: physicReport!.recommendation);
   }
 
   @override
@@ -84,7 +80,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                                     .copyWith(fontWeight: FontWeight.bold),
                               ),
                               subtitle: Text(
-                                proTips?.tips??'',
+                                proTips.tips,
                                 style: textTheme.displaySmall!,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
@@ -92,8 +88,8 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                               leading: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  _profileImage(proTips?.imageUrl??''),
-                                  Text(proTips?.name??'')
+                                  _profileImage(proTips.imageUrl),
+                                  Text(proTips.name)
                                 ],
                               ),
                             ),
@@ -162,7 +158,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   }
 
   ListView buildReportList() {
-    List<TestStep> testSteps = physicReport!.casesResult;
+    List<TestStep> testSteps = physicReport!.casesResult!;
     return ListView.builder(
       itemCount: testSteps.length,
       shrinkWrap: true,

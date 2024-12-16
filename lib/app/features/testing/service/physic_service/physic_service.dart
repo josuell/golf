@@ -93,4 +93,22 @@ class PhysicService {
       rethrow;
     }
   }
+
+  Future<PhysicReport?> saveSpeedTesting(double speed,double distance,String category) async {
+    final String endPoint = "${PhysicEndPoint.baseUrl}/${PhysicConstants.speed}/report";
+    try {
+      Map<String, dynamic> testingData = {
+        "speed": speed,
+        "distance": distance,
+        "category": category
+      };
+
+      Dio dio = await _api.dio();
+      Response response = await dio.post(endPoint, data: testingData);
+      if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);
+      return null;
+    } catch (e) {
+      rethrow;
+    }
+  }
 }

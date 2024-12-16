@@ -28,6 +28,9 @@ class _SpeedTestState extends State<SpeedTest> {
   TextEditingController controller = TextEditingController();
   late PhysicTestingProvider provider;
   late SpeedData speedData;
+  final _formKey = GlobalKey<FormState>();
+  SpeedMetadata? selectedCategory;
+  String? selectedSpeed;
 
   @override
   void initState() {
@@ -35,8 +38,10 @@ class _SpeedTestState extends State<SpeedTest> {
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     speedData = provider.speedData!;
     provider.setCategories();
-    _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
 
+    // selectedCategory = provider.categories.first;
+    // selectedSpeed = provider.speeds.first;
+    _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
   }
 
   void _initializeVideoPlayer(String urlVideo) {
@@ -80,115 +85,44 @@ class _SpeedTestState extends State<SpeedTest> {
           value: SystemUiOverlayStyle.dark,
           child: SafeArea(
             child: SingleChildScrollView(
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Column(
-                    children: [
-                      Padding(
-                        padding: const EdgeInsets.only(bottom: 13.0),
-                        child: SizedBox(
-                          width: MediaQuery.of(context).size.width,
-                          child: const CustomAppBar(
-                            title: "Test de vitesse",
+              child: Form(
+                key: _formKey,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 13.0),
+                          child: SizedBox(
+                            width: MediaQuery.of(context).size.width,
+                            child: const CustomAppBar(
+                              title: "Test de vitesse",
+                            ),
                           ),
                         ),
-                      ),
-                      SafeArea(
-                        bottom: false,
-                        child: CustomBetterPlayer(
-                          controller: _betterPlayerController!,
+                        SafeArea(
+                          bottom: false,
+                          child: CustomBetterPlayer(
+                            controller: _betterPlayerController!,
+                          ),
                         ),
-                      ),
-                    ],
-                  ),
-                  Column(
-                    children: [
-                      Container(
-                        color: ColorsPallete.blue80,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 32.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(child: categoryDropdown()),
-                                    const Gap(16),
-                                    Tooltip(
-                                      message: "",
-                                      triggerMode: TooltipTriggerMode.tap,
-                                      child: SizedBox(
-                                        width: 24,
-                                        child:
-                                            SvgPicture.asset(AppIconAssets.toolTipIcon),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 32.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                        child: Container(
-                                      decoration: BoxDecoration(
-                                          color: Colors.white,
-                                          borderRadius: BorderRadius.circular(16)),
-                                      child: TextFormField(
-                                        controller: controller,
-                                        decoration: InputDecoration(
-                                            focusedBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(16.0),
-                                            ),
-                                            enabledBorder: OutlineInputBorder(
-                                              borderRadius: BorderRadius.circular(16.0),
-                                            ),
-                                            hintText: 'Distance actuel au Driver',
-                                            hintStyle: Theme.of(context)
-                                                .textTheme
-                                                .displayLarge!
-                                                .copyWith(fontWeight: FontWeight.bold)),
-                                        keyboardType: TextInputType.number,
-                                        style: Theme.of(context)
-                                            .textTheme
-                                            .displayLarge!
-                                            .copyWith(
-                                                fontWeight: FontWeight.bold,
-                                                fontSize: 18),
-                                        onSaved: (String? value) {},
-                                        validator: (String? value) {
-                                          if (value != null && int.parse(value) < 0)
-                                            return 'Trop peu';
-                                          if (value != null && int.parse(value) > 400)
-                                            return 'Il doit être inférieur à 400';
-                                          return null;
-                                        },
-                                      ),
-                                    )),
-                                    const Gap(16),
-                                    Tooltip(
-                                      message: "",
-                                      triggerMode: TooltipTriggerMode.tap,
-                                      child: SizedBox(
-                                        width: 24,
-                                        child:
-                                            SvgPicture.asset(AppIconAssets.toolTipIcon),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Visibility(
-                                visible: provider.category != null,
-                                child: Padding(
+                      ],
+                    ),
+                    Column(
+                      children: [
+                        Container(
+                          color: ColorsPallete.blue80,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: Column(
+                              crossAxisAlignment: CrossAxisAlignment.start,
+                              children: [
+                                Padding(
                                   padding: const EdgeInsets.only(bottom: 32.0),
                                   child: Row(
                                     children: [
-                                      Expanded(child: speedDropdown()),
+                                      Expanded(child: categoryDropdown()),
                                       const Gap(16),
                                       Tooltip(
                                         message: "",
@@ -202,80 +136,171 @@ class _SpeedTestState extends State<SpeedTest> {
                                     ],
                                   ),
                                 ),
-                              ),
-                              const Gap(32),
-                              Text(
-                                'Précisions :',
-                                style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                                    fontSize: 16,
-                                    color: Colors.white,
-                                    fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                "La vitesse est la base de votre potentiel de distance, plus la vitesse est haute, plus vous serez en mesure de produire des coups différents  et de vous donnez des opportunités  pour scorer bas !"
-                                " Les résultats ne prénnent pas en compte les conditions extérieurs de parcours. L’objectif est de connaître de manière factuelle votre potentiel sans valeur ajoutée ( vent, roule des fairway..etc ",
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displaySmall!
-                                    .copyWith(fontSize: 12.8, color: Colors.white),
-                              ),
-                            ],
+                                Padding(
+                                  padding: const EdgeInsets.only(bottom: 32.0),
+                                  child: Row(
+                                    children: [
+                                      Expanded(
+                                          child: Container(
+                                        decoration: BoxDecoration(
+                                            color: Colors.white,
+                                            borderRadius: BorderRadius.circular(16)),
+                                        child: TextFormField(
+                                          controller: controller,
+                                          decoration: InputDecoration(
+                                              focusedBorder: OutlineInputBorder(
+                                                borderRadius: BorderRadius.circular(16.0),
+                                              ),
+                                              enabledBorder: OutlineInputBorder(
+                                                borderRadius: BorderRadius.circular(16.0),
+                                              ),
+                                              hintText: 'Votre distance TOTAL au driver',
+                                              hintStyle: Theme.of(context)
+                                                  .textTheme
+                                                  .displayLarge!
+                                                  .copyWith(fontWeight: FontWeight.bold)),
+                                          keyboardType: TextInputType.number,
+                                          style: Theme.of(context)
+                                              .textTheme
+                                              .displayLarge!
+                                              .copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  fontSize: 18),
+                                          validator: (String? value) {
+                                            if(value==null || value.isEmpty){
+                                              return 'Veuillez remplir ce champs';
+                                            }
+                                            else if (int.parse(value) < 0) {
+                                              return 'Trop peu';
+                                            }
+                                            else if (int.parse(value) > 400) {
+                                              return 'Il doit être inférieur à 400';
+                                            }
+                                            return null;
+                                          },
+                                        ),
+                                      )),
+                                      const Gap(16),
+                                      Tooltip(
+                                        message: "",
+                                        triggerMode: TooltipTriggerMode.tap,
+                                        child: SizedBox(
+                                          width: 24,
+                                          child:
+                                              SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                                Visibility(
+                                  visible: selectedCategory != null,
+                                  child: Padding(
+                                    padding: const EdgeInsets.only(bottom: 32.0),
+                                    child: Row(
+                                      children: [
+                                        Expanded(child: speedDropdown()),
+                                        const Gap(16),
+                                        Tooltip(
+                                          message: "",
+                                          triggerMode: TooltipTriggerMode.tap,
+                                          child: SizedBox(
+                                            width: 24,
+                                            child: SvgPicture.asset(
+                                                AppIconAssets.toolTipIcon),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                ),
+                                const Gap(32),
+                                Text(
+                                  'Précisions :',
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displayLarge!
+                                      .copyWith(
+                                          fontSize: 16,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold),
+                                ),
+                                Text(
+                                  "La vitesse est la base de votre potentiel de distance, plus la vitesse est haute, plus vous serez en mesure de produire des coups différents  et de vous donnez des opportunités  pour scorer bas !"
+                                  " Les résultats ne prénnent pas en compte les conditions extérieurs de parcours. L’objectif est de connaître de manière factuelle votre potentiel sans valeur ajoutée ( vent, roule des fairway..etc ",
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall!
+                                      .copyWith(fontSize: 12.8, color: Colors.white),
+                                ),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Padding(
-                        padding:
-                            const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
-                        child: CustomButton(
-                            backgroundColor: ColorsPallete.green60,
-                            borderColor: Colors.transparent,
-                            text: Text(
-                              word.endSpeedTest.toUpperCase(),
-                              style: const TextStyle(
-                                  fontWeight: FontWeight.bold, color: Colors.white),
-                            ),
-                            onPressed: () async {
-                              // Navigator.push(
-                              //     context,
-                              //     MaterialPageRoute(
-                              //         builder: (_) => const SpeedBalanceScreen()));
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (_) => const PhysicReportScreen(
-                                            title: "vitesse",
-                                            totalHcpLevel: [
-                                              'Négatif',
-                                              '0Hcp',
-                                              '5Hcp',
-                                              '10Hcp',
-                                              '15Hcp',
-                                              '20Hcp',
-                                              '25Hcp',
-                                              '30Hcp',
-                                              '36Hcp',
-                                            ],
-                                            isSpeed: true,
-                                          )));
-                            }),
-                      )
-                    ],
-                  )
-                ],
+                        Padding(
+                          padding:
+                              const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
+                          child: CustomButton(
+                              backgroundColor: ColorsPallete.green60,
+                              borderColor: Colors.transparent,
+                              text: Text(
+                                word.endSpeedTest.toUpperCase(),
+                                style: const TextStyle(
+                                    fontWeight: FontWeight.bold, color: Colors.white),
+                              ),
+                              onPressed: () async {
+                                if (_formKey.currentState!.validate()) {
+                                  print("Distance value ${controller.text}");
+                                  // provider.setDistanceFromString(controller.text);
+                                  // provider.saveSpeedTesting().then((onValue) {
+                                  //   redirectToPhysicReport();
+                                  // });
+                                  provider.setPhysicReport();
+                                  redirectToPhysicReport();
+                                }
+                              }),
+                        )
+                      ],
+                    )
+                  ],
+                ),
               ),
             ),
           )),
     );
   }
 
+  void redirectToPhysicReport() {
+    Navigator.push(
+        context,
+        MaterialPageRoute(
+            builder: (_) => const PhysicReportScreen(
+                  title: "vitesse",
+                  totalHcpLevel: [
+                    'Négatif',
+                    '0Hcp',
+                    '5Hcp',
+                    '10Hcp',
+                    '15Hcp',
+                    '20Hcp',
+                    '25Hcp',
+                    '30Hcp',
+                    '36Hcp',
+                  ],
+                  isSpeed: true,
+                )));
+  }
+
   DropdownButtonHideUnderline categoryDropdown() {
+    AppLocalizations word = AppLocalizations.of(context)!;
     List<SpeedMetadata> categories = provider.categories;
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<SpeedMetadata>(
-          value: categories.first,
+          hint: dropdownText(word.dropDownChoice),
+          value: selectedCategory,
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
             child: Icon(
@@ -293,6 +318,7 @@ class _SpeedTestState extends State<SpeedTest> {
             setState(() {
               provider.setCategory(value!);
               provider.setListSpeeds();
+              selectedCategory = value;
             });
           },
           isExpanded: true,
@@ -312,13 +338,15 @@ class _SpeedTestState extends State<SpeedTest> {
   }
 
   DropdownButtonHideUnderline speedDropdown() {
+    AppLocalizations word = AppLocalizations.of(context)!;
     List<String> speeds = provider.category != null ? provider.getListSpeeds() : [""];
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
-          value: speeds.first,
+          value: selectedSpeed,
+          hint: dropdownText(word.dropDownChoice),
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
             child: Icon(
@@ -335,20 +363,25 @@ class _SpeedTestState extends State<SpeedTest> {
           onChanged: (String? value) {
             setState(() {
               provider.setSpeedFromString(value!);
+              selectedSpeed = value;
             });
           },
           isExpanded: true,
           items: speeds.map<DropdownMenuItem<String>>((String value) {
             return DropdownMenuItem<String>(
               value: value,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16.0),
-                child: Container(alignment: Alignment.centerLeft, child: Text(value)),
-              ),
+              child: dropdownText(value),
             );
           }).toList(),
         ),
       ),
+    );
+  }
+
+  Padding dropdownText(String value) {
+    return Padding(
+      padding: const EdgeInsets.only(left: 16.0),
+      child: Container(alignment: Alignment.centerLeft, child: Text(value,style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue80,fontWeight: FontWeight.bold),)),
     );
   }
 }
