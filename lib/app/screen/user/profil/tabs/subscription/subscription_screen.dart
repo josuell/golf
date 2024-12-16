@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
@@ -104,7 +105,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                           child: CustomAppBar(
 
                             onPressed: () {
-                              Navigator.of(context).popUntil(ModalRoute.withName(word.startPhysicTesting));
+                              Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
                             },
                           ),
                         ),
