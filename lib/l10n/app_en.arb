@@ -1317,5 +1317,9 @@
     "appSubScription":"Abonnes-toi à l’App",
     "@appSubScription":{
         "description":"Abonnes-toi à l’App"
+    },
+    "startPhysicTesting":"start physic testing",
+    "@startPhysicTesting":{
+        "description":"start physic testing"
     }
 }

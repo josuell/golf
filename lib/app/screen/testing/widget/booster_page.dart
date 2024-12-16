@@ -20,8 +20,9 @@ class BoosterPage extends StatefulWidget {
   final BoostModel? recommendations;
   final bool isSubscription;
   final String recommendationMessage;
+  final String goPopUntil;
 
-  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.isSubscription, super.key});
+  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.isSubscription,required this.goPopUntil, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -58,7 +59,7 @@ class _BoosterPageState extends State<BoosterPage> {
                 TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
-                  Navigator.of(context).popUntil((route) => route.isFirst);
+                  Navigator.of(context).popUntil(ModalRoute.withName(widget.goPopUntil));
                 });
               })
         ],
@@ -138,7 +139,7 @@ class _BoosterPageState extends State<BoosterPage> {
             child: InkWell(
               onTap: () {
                 if (isSubscription) {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SubscriptionScreen()));
+                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SubscriptionScreen(isFromPhysic: true,)));
                 } else {
                   SpeedTrainingModel speedTraining =
                       SpeedTrainingModel(id: boost.id!, uuid: boost.uuid!, imageUrl: boost.imageUrl, title: boost.title!, isActive: boost.isActive!);

@@ -8,9 +8,14 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
+import '../../../../../widgets/bar/custom_app_bar.dart';
+
 class SubscriptionScreen extends StatefulWidget {
+  final bool? isFromPhysic;
+
   const SubscriptionScreen({
     super.key,
+    this.isFromPhysic,
   });
 
   @override
@@ -86,12 +91,24 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                     pinned: true,
                     automaticallyImplyLeading: false,
                     elevation: 0,
-                    flexibleSpace: FlexibleSpaceBar(
-                      background: Image.asset(
-                        AppImageAssets.photo2,
-                        fit: BoxFit.cover,
+                    flexibleSpace: Stack(children: [
+                      FlexibleSpaceBar(
+                        background: Image.asset(
+                          AppImageAssets.photo2,
+                          fit: BoxFit.cover,
+                        ),
                       ),
-                    ),
+                      if(widget.isFromPhysic!)
+                        Padding(
+                          padding: const EdgeInsets.symmetric(vertical:30.0),
+                          child: CustomAppBar(
+
+                            onPressed: () {
+                              Navigator.of(context).popUntil(ModalRoute.withName(word.startPhysicTesting));
+                            },
+                          ),
+                        ),
+                    ]),
                   ),
                   SliverList(
                     delegate: SliverChildListDelegate(
