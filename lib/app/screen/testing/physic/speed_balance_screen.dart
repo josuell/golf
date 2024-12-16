@@ -14,54 +14,64 @@ class SpeedBalanceScreen extends StatefulWidget {
 }
 
 class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
+
+
   @override
   Widget build(BuildContext context) {
     return Consumer<PhysicTestingProvider>(
       builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-        return Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            speedContainer(
-                mesure: 80,
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              speedContainer(
+                mesure: provider.speed.toInt(),
                 unite: "mph",
                 color: ColorsPallete.blue20,
                 isTop: false,
                 title: 'Votre vitesse',
-                message: "Les informations de vitesse vous donne votre potentiel max au Drive en lien avec votre catégorie d’âge!"),
-
+                message:
+                "Les informations de vitesse vous donne votre potentiel max au Drive en lien avec votre catégorie d’âge!",
+              ),
               Visibility(
-                visible:provider.showSpeedDetail == null,
+                visible: provider.showSpeedDetail == null,
                 child: IconButton(
-                    onPressed: () {
-                      provider.showTheSpeedDetail();
-                    },
-                    icon: const Icon(Icons.keyboard_arrow_down, color: Colors.white, size: 24)),
+                  onPressed: () {
+                    provider.showTheSpeedDetail();
+                  },
+                  icon: const Icon(Icons.keyboard_arrow_down,
+                      color: Colors.white, size: 24),
+                ),
               ),
               Visibility(
                 visible: provider.showSpeedDetail != null,
                 child: IconButton(
-                    onPressed: () {
-                      provider.hideTheSpeedDetail();
-                    },
-                    icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24)),
+                  onPressed: () {
+                    provider.hideTheSpeedDetail();
+                  },
+                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24),
+                ),
               ),
               Visibility(
                 visible: provider.showSpeedDetail != null && provider.showSpeedDetail!,
                 child: Column(
                   mainAxisSize: MainAxisSize.min,
                   children: [
-                    detailSpeedTest(),
-                    detailSpeedTest(),
+                    detailSpeedTest("carry", provider.getDistanceCarry(),
+                        provider.getDriverCarry(), provider.getIronSeven()),
+                    detailSpeedTest("total", provider.distanceTotal.toInt(),
+                        provider.getDriverTotal(), provider.getIronSeven()),
                   ],
                 ),
               )
-          ],
+            ],
+          ),
         );
       },
     );
   }
 
-  Widget detailSpeedTest(){
+  Widget detailSpeedTest(String type, int distance, int driver, int ironSeven) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -69,8 +79,11 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "Distance carry",
-              style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              "Distance $type",
+              style: Theme.of(context)
+                  .textTheme
+                  .displayLarge!
+                  .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             const Gap(8),
             const Tooltip(
@@ -90,17 +103,44 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
         Row(
           mainAxisAlignment: MainAxisAlignment.spaceEvenly,
           children: [
-            Expanded(child: speedContainer(title: "Actuel", message: "drive", mesure: 150, unite: "mètres", color: ColorsPallete.orange60, isTop: true)),
-            Expanded(child: speedContainer(title: "Potentiel max", message: "drive", mesure: 179, unite: "mètres", color: ColorsPallete.green60, isTop: true)),
-            Expanded(child: speedContainer(title: "Potentiel max", message: "fer 7", mesure: 112, unite: "mètres", color: ColorsPallete.green60, isTop: true)),
+            Expanded(
+                child: speedContainer(
+                    title: "Actuel",
+                    message: "Drive",
+                    mesure: distance,
+                    unite: "mètres",
+                    color: ColorsPallete.orange60,
+                    isTop: true)),
+            Expanded(
+                child: speedContainer(
+                    title: "Potentiel max",
+                    message: "Drive",
+                    mesure: driver,
+                    unite: "mètres",
+                    color: ColorsPallete.green60,
+                    isTop: true)),
+            Expanded(
+                child: speedContainer(
+                    title: "Potentiel max",
+                    message: "Fer 7",
+                    mesure: ironSeven,
+                    unite: "mètres",
+                    color: ColorsPallete.green60,
+                    isTop: true)),
           ],
         )
       ],
     );
   }
 
-  Widget speedContainer(
-      {required String title, required String message, required int mesure, required String unite, required Color color, required bool isTop}) {
+  Widget speedContainer({
+    required String title,
+    required String message,
+    required int mesure,
+    required String unite,
+    required Color color,
+    required bool isTop,
+  }) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -109,7 +149,10 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           child: ListTile(
             title: Text(
               title,
-              style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              style: Theme.of(context)
+                  .textTheme
+                  .displayLarge!
+                  .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             subtitle: Text(
               message,
@@ -126,9 +169,18 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             children: [
               Text(
                 "$mesure",
-                style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
+                style: Theme.of(context)
+                    .textTheme
+                    .titleSmall!
+                    .copyWith(color: Colors.white),
               ),
-              Text(unite,style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),),
+              Text(
+                unite,
+                style: Theme.of(context)
+                    .textTheme
+                    .displaySmall!
+                    .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              ),
             ],
           ),
         ),
@@ -138,7 +190,10 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             title: Center(
               child: Text(
                 title,
-                style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                style: Theme.of(context)
+                    .textTheme
+                    .displayLarge!
+                    .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ),
             subtitle: Text(

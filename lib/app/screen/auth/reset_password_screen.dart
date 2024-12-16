@@ -14,10 +14,12 @@ import 'package:provider/provider.dart';
 class ResetPasswordScreen extends StatefulWidget {
   final bool isEmailScreen;
   final String? token;
+  final bool? isChangingPassword;
   const ResetPasswordScreen({
     super.key,
     required this.isEmailScreen,
     this.token = "",
+    this.isChangingPassword = false,
   });
 
   @override
@@ -27,6 +29,7 @@ class ResetPasswordScreen extends StatefulWidget {
 class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   final _formEmailKey = GlobalKey<FormState>();
   final _formPasswordKey = GlobalKey<FormState>();
+  String actualPassword = "";
   String password = "";
   String email = "";
 
@@ -36,6 +39,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   bool isEmailFieldValidate = false;
   bool isPasswordFieldValidate = false;
   bool isConfirmPasswordFieldValidate = false;
+  bool isActualPasswordFieldValidate = false;
 
   @override
   Widget build(BuildContext context) {
@@ -75,7 +79,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
                             Text(
-                              widget.isEmailScreen ? word.resetMyPassword : word.createYourNewPassword,
+                              titleText(word),
                               style: textTheme.titleSmall!,
                             ),
                             const SizedBox(
@@ -210,6 +214,40 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
             crossAxisAlignment: CrossAxisAlignment.start,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
+              Visibility(
+                visible: widget.isChangingPassword!,
+                child: CustomTextField(
+                  labelText: word.yourActualPassword,
+                  hintText: word.yourActualPassword,
+                  obscureText: true,
+                  showInfoIcon: true,
+                  onChange: (value) {
+                    setState(() {
+                      actualPassword = value;
+                      confirmPasswordController.clear();
+                      isConfirmPasswordFieldValidate = false;
+                    });
+                  },
+                  validator: (value) {
+                    if (value!.isEmpty) {
+                      return {
+                        InputFormType.error: word.caseEmptyError,
+                      };
+                    }
+                    return {
+                      InputFormType.normal: '',
+                    };
+                  },
+                  fieldValidatorStatus: (hasError) {
+                    setState(() {
+                      isActualPasswordFieldValidate = hasError;
+                    });
+                  },
+                ),
+              ),
+              const SizedBox(
+                height: 20,
+              ),
               CustomTextField(
                 labelText: word.renterYourPassword,
                 hintText: word.renterYourPassword,
@@ -291,29 +329,34 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                 text: word.validate,
                 backgroundColor: ColorsPallete.green60,
                 onPressed: () async {
-                  bool isFormFieldValidate = isPasswordFieldValidate && isConfirmPasswordFieldValidate;
+                  bool isFormFieldValidate = widget.isChangingPassword!
+                      ? (isPasswordFieldValidate && isConfirmPasswordFieldValidate && isActualPasswordFieldValidate)
+                      : (isPasswordFieldValidate && isConfirmPasswordFieldValidate);
                   if (_formPasswordKey.currentState!.validate() && isFormFieldValidate) {
-                    await authProvider
-                        .resetPassword(
-                          context,
-                          data: {"password": password},
-                          token: widget.token!,
-                        )
-                        .then(
-                          (value) => successDialog(
-                            word.resetNewPasswordSuccess,
-                            onCallback: () {
-                              Future.delayed(const Duration(milliseconds: 700), () {
-                                Navigator.of(context).pop();
-                              });
-                            },
-                          ),
-                        )
-                        .onError(
-                          (error, stackTrace) => errorDialog(
-                            authProvider.errorMessage,
-                          ),
-                        );
+                    if (widget.isChangingPassword!) {
+                    } else {
+                      await authProvider
+                          .resetPassword(
+                            context,
+                            data: {"password": password},
+                            token: widget.token!,
+                          )
+                          .then(
+                            (value) => successDialog(
+                              word.resetNewPasswordSuccess,
+                              onCallback: () {
+                                Future.delayed(const Duration(milliseconds: 700), () {
+                                  Navigator.of(context).pop();
+                                });
+                              },
+                            ),
+                          )
+                          .onError(
+                            (error, stackTrace) => errorDialog(
+                              authProvider.errorMessage,
+                            ),
+                          );
+                    }
                   }
                 },
               ),
@@ -322,6 +365,18 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
         ),
       ),
     );
+  }
+
+  String titleText(AppLocalizations word) {
+    if (widget.isEmailScreen) {
+      return word.resetMyPassword;
+    } else {
+      if (widget.isChangingPassword!) {
+        return word.changeMyPassword;
+      } else {
+        return word.createYourNewPassword;
+      }
+    }
   }
 
   void successDialog(String message, {void Function()? onCallback}) {

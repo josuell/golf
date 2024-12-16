@@ -27,7 +27,6 @@ class ExpandedTextField extends StatefulWidget {
   final double? height;
   final Color? dividerColor;
   final bool? addDivider;
-  final bool? isEditableMode;
 
   const ExpandedTextField({
     Key? key,
@@ -50,7 +49,6 @@ class ExpandedTextField extends StatefulWidget {
     this.height = 50,
     this.dividerColor,
     this.addDivider = true,
-    this.isEditableMode = false,
     this.initialValue = "",
     this.labelStyle,
     this.textStyle,
@@ -87,61 +85,55 @@ class _ExpandedTextFieldState extends State<ExpandedTextField> {
                   ),
                 ),
                 Expanded(
-                  child: !widget.isEditableMode!
-                      ? Text(
-                          widget.initialValue!,
-                          textAlign: TextAlign.end,
-                          style: widget.textStyle ?? textTheme.displayMedium,
-                        )
-                      : TextFormField(
-                          controller: widget.controller,
-                          textAlign: TextAlign.end,
-                          initialValue: widget.initialValue,
-                          onFieldSubmitted: (value) {
-                            if (widget.onSubmit != null) {
-                              widget.onSubmit!(value);
-                            }
-                          },
-                          onChanged: (value) {
-                            if (widget.onChange != null) {
-                              widget.onChange!(value);
-                            }
-                          },
-                          keyboardType: widget.inputType ?? TextInputType.text,
-                          obscureText: widget.obscureText! ? passwordVisible : widget.obscureText!,
-                          enabled: widget.enableInput,
-                          style: widget.textStyle ?? textTheme.displayMedium,
-                          inputFormatters: widget.inputFormateurs ?? [],
-                          cursorColor: ColorsPallete.blue80,
-                          decoration: InputDecoration(
-                            border: InputBorder.none,
-                            suffixIcon: widget.obscureText!
-                                ? IconButton(
-                                    onPressed: () {
-                                      setState(() {
-                                        passwordVisible = !passwordVisible;
-                                      });
-                                    },
-                                    icon: SizedBox(
-                                      height: 16,
-                                      width: 16,
-                                      child: passwordVisible
-                                          ? Image.asset(
-                                              AppIconAssets.eyeSlashIcon,
-                                            )
-                                          : Image.asset(
-                                              AppIconAssets.eyeIcon,
-                                            ),
-                                    ),
-                                  )
-                                : (widget.suffixIcon),
-                            hintText: widget.hintText,
-                            hintStyle: textTheme.displayMedium!.copyWith(
-                              color: widget.hintColor ?? ColorsPallete.gray70,
-                              fontSize: 12,
-                            ),
-                          ),
-                        ),
+                  child: TextFormField(
+                    controller: widget.controller,
+                    textAlign: TextAlign.end,
+                    initialValue: widget.initialValue,
+                    onFieldSubmitted: (value) {
+                      if (widget.onSubmit != null) {
+                        widget.onSubmit!(value);
+                      }
+                    },
+                    onChanged: (value) {
+                      if (widget.onChange != null) {
+                        widget.onChange!(value);
+                      }
+                    },
+                    keyboardType: widget.inputType ?? TextInputType.text,
+                    obscureText: widget.obscureText! ? passwordVisible : widget.obscureText!,
+                    enabled: widget.enableInput,
+                    style: widget.textStyle ?? textTheme.displayMedium,
+                    inputFormatters: widget.inputFormateurs ?? [],
+                    cursorColor: ColorsPallete.blue80,
+                    decoration: InputDecoration(
+                      border: InputBorder.none,
+                      suffixIcon: widget.obscureText!
+                          ? IconButton(
+                              onPressed: () {
+                                setState(() {
+                                  passwordVisible = !passwordVisible;
+                                });
+                              },
+                              icon: SizedBox(
+                                height: 16,
+                                width: 16,
+                                child: passwordVisible
+                                    ? Image.asset(
+                                        AppIconAssets.eyeSlashIcon,
+                                      )
+                                    : Image.asset(
+                                        AppIconAssets.eyeIcon,
+                                      ),
+                              ),
+                            )
+                          : (widget.suffixIcon),
+                      hintText: widget.hintText,
+                      hintStyle: textTheme.displayMedium!.copyWith(
+                        color: widget.hintColor ?? ColorsPallete.gray70,
+                        fontSize: 12,
+                      ),
+                    ),
+                  ),
                 ),
               ],
             ),
@@ -152,7 +144,7 @@ class _ExpandedTextFieldState extends State<ExpandedTextField> {
               color: widget.dividerColor ?? ColorsPallete.gray30,
               height: 1,
             ),
-          )
+          ),
         ],
       ),
     );

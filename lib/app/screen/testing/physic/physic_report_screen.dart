@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/models/testing/practice/boost.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
@@ -12,6 +13,7 @@ import 'package:provider/provider.dart';
 import '../../../../utils/common.dart';
 import '../../../features/testing/provider/physic_testing_provider.dart';
 import '../../../models/testing/physic/physic_report.dart';
+import '../../../models/testing/physic/pro_tips.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
@@ -34,8 +36,10 @@ class PhysicReportScreen extends StatefulWidget {
 class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
   late PhysicTestingProvider provider;
-  late PhysicReport physicReport;
-  late BoostModel boostModel;
+  PhysicReport? physicReport;
+  BoostModel? boostModel;
+  late ProTips proTips;
+  double average = 0;
 
   @override
   void initState() {
@@ -43,7 +47,9 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
     physicReport = provider.physicReport!;
-    boostModel = BoostModel(recommendation: physicReport.recommendation);
+    proTips = physicReport!.proTips;
+    average = physicReport!.reportAverageInPercent;
+    boostModel = BoostModel(recommendation: physicReport!.recommendation,subscription: Boost(imageUrl: "imageUrl"));
   }
 
   @override
@@ -70,12 +76,12 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                             padding: const EdgeInsets.all(8.0),
                             child: ListTile(
                               title: Text(
-                                'Conseil du pro',
+                                word.proAdvice,
                                 style: textTheme.displayLarge!
                                     .copyWith(fontWeight: FontWeight.bold),
                               ),
                               subtitle: Text(
-                                physicReport.proTips.tips,
+                                proTips.tips,
                                 style: textTheme.displaySmall!,
                                 maxLines: 2,
                                 overflow: TextOverflow.ellipsis,
@@ -83,31 +89,57 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                               leading: Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  _profileImage(physicReport.proTips.imageUrl),
-                                  Text(physicReport.proTips.name)
+                                  _profileImage(proTips.imageUrl),
+                                  Text(proTips.name)
                                 ],
                               ),
                             ),
                           ),
                         ),
                         const Gap(32),
-                        SliderProgression(physicReport.reportAverageInPercent, totalHcp),
+                        _buildSliderProgression(textTheme),
                         const Gap(16),
                         (widget.isSpeed) ? const SpeedBalanceScreen() : buildReportList()
                       ],
                     ),
                   ),
                 ),
-                Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: BoosterPage(
-                    suggestionMessage: word.subscriptionApp,
-                    recommendations: boostModel,
+                Visibility(
+                  visible: boostModel != null,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: BoosterPage(
+                      recommendationMessage: word.physicRecommendation,
+                      suggestionMessage: word.subscriptionApp,
+                      recommendations: boostModel,
+                      isSubscription: true,
+                    ),
                   ),
                 ),
               ],
             ),
           ))),
+    );
+  }
+
+  Row _buildSliderProgression(TextTheme textTheme) {
+    return Row(
+      mainAxisSize: MainAxisSize.min,
+      crossAxisAlignment: CrossAxisAlignment.start,
+      children: [
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+        ),
+        const Gap(4),
+        Expanded(
+          child: SliderProgression(average, totalHcp),
+        ),
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+        ),
+      ],
     );
   }
 
@@ -129,7 +161,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   }
 
   ListView buildReportList() {
-    List<TestStep> testSteps = physicReport.casesResult;
+    List<TestStep> testSteps = physicReport!.casesResult!;
     return ListView.builder(
       itemCount: testSteps.length,
       shrinkWrap: true,

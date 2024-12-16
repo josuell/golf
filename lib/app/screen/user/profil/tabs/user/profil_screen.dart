@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/library/favorite_tab_screen.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/user/edit_profil_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -125,10 +126,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                          end: Alignment.bottomCenter,
-                                          begin: Alignment.topCenter,
-                                          colors: [Colors.transparent, Colors.white.withOpacity(.9)])),
+                                    gradient: LinearGradient(
+                                      end: Alignment.bottomCenter,
+                                      begin: Alignment.topCenter,
+                                      colors: [Colors.transparent, Colors.white.withOpacity(.9)],
+                                    ),
+                                  ),
                                 )
                               ]),
                               Positioned(
@@ -374,7 +377,14 @@ class _ProfilScreenState extends State<ProfilScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 8.0),
                               child: CustomTextButton(
                                 text: word.updateInfo,
-                                onPressed: () {},
+                                onPressed: () {
+                                  pushWithoutNavBar(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const EditProfilScreen(),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                             Padding(

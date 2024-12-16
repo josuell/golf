@@ -153,9 +153,11 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                         child: Padding(
                           padding: const EdgeInsets.all(16.0),
                           child: BoosterPage(
+                            recommendationMessage: word.recommendation,
                             recommendations: testingProvider.recommendations,
                             suggestionMessage:
                             "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                            isSubscription: false,
                           ),
                         ),
                       )
@@ -170,7 +172,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     );
   }
 
-  /// Méthode pour défiler automatiquement jusqu'en bas
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -186,6 +187,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   @override
   void didUpdateWidget(covariant ScoringTestPracticeScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _scrollToBottom(); // Défilement en bas lorsque le widget est mis à jour
+    _scrollToBottom();
   }
 }

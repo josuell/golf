@@ -12,6 +12,10 @@
     "@recommendation": {
         "description": "Nous vous recommandons:"
     },
+    "physicRecommendation": "Je vous recommande:",
+    "@physicRecommendation": {
+        "description": "Je vous recommande::"
+    },
     "where": "Où",
     "@where": {
         "description": "Où"
@@ -75,6 +79,10 @@
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
         "description": "Entrer votre email"
+    },
+    "changeMyPassword": "Changer mon mot de passe",
+    "@changeMyPassword": {
+        "description": "Changer mon mot de passe"
     },
     "password": "Mot de passe",
     "@password": {
@@ -240,6 +248,10 @@
     "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
     "@newPasswordInstruction": {
         "description": "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "yourActualPassword": "Entrer votre mot de passe actuel",
+    "@yourActualPassword": {
+        "description": "Entrer votre mot de passe actuel"
     },
     "renterYourPassword": "Rentrez votre nouveau mot de passe",
     "@renterYourPassword": {
@@ -1088,6 +1100,10 @@
     "@validatePlanning":{
         "description":"Valider mon planning"
     },
+    "save":"Enregistrer",
+    "@save":{
+        "description":"Enregistrer"
+    },
     "saveChanges":"Enregistrer les modifications",
     "@saveChanges":{
         "description":"Enregistrer les modifications"
@@ -1281,9 +1297,25 @@
     "yourResult":"Votre résultat",
     "@yourResult":{
         "description":"Votre résultat"
+    },
+    "contactUsToChangeEmail":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :",
+    "@contactUsToChangeEmail":{
+        "description":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :"
     } ,
     "chooseTest":"Choisir votre test",
     "@chooseTest":{
         "description":"Choisir votre test"
+    },
+    "proAdvice":"Conseil du pro",
+    "@proAdvice":{
+        "description":"Conseil du pro"
+    },
+    "dropDownChoice":"Veuillez choisir une valeur",
+    "@dropDownChoice":{
+        "description":"Veuillez choisir une valeur"
+    },
+    "appSubScription":"Abonnes-toi à l’App",
+    "@appSubScription":{
+        "description":"Abonnes-toi à l’App"
     }
 }

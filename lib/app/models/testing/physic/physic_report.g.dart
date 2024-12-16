@@ -10,11 +10,21 @@ PhysicReport _$PhysicReportFromJson(Map<String, dynamic> json) => PhysicReport(
       reportAverageInPercent:
           (json['reportAverageInPercent'] as num).toDouble(),
       proTips: ProTips.fromJson(json['proTips'] as Map<String, dynamic>),
-      casesResult: (json['casesResult'] as List<dynamic>)
-          .map((e) => TestStep.fromJson(e as Map<String, dynamic>))
+      casesResult: (json['casesResult'] as List<dynamic>?)
+          ?.map((e) => TestStep.fromJson(e as Map<String, dynamic>))
           .toList(),
       recommendation: DetailRecommendation.fromJson(
           json['recommendation'] as Map<String, dynamic>),
+      speed: (json['speed'] as num?)?.toDouble(),
+      distanceCarry: json['distanceCarry'] == null
+          ? null
+          : SpeedDistance.fromJson(
+              json['distanceCarry'] as Map<String, dynamic>),
+      distanceTotal: json['distanceTotal'] == null
+          ? null
+          : SpeedDistance.fromJson(
+              json['distanceTotal'] as Map<String, dynamic>),
+      level: json['level'] as String?,
     );
 
 Map<String, dynamic> _$PhysicReportToJson(PhysicReport instance) =>
@@ -23,4 +33,8 @@ Map<String, dynamic> _$PhysicReportToJson(PhysicReport instance) =>
       'proTips': instance.proTips,
       'casesResult': instance.casesResult,
       'recommendation': instance.recommendation,
+      'speed': instance.speed,
+      'distanceCarry': instance.distanceCarry,
+      'distanceTotal': instance.distanceTotal,
+      'level': instance.level,
     };

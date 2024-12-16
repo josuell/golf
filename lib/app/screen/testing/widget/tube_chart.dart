@@ -17,6 +17,7 @@ class TubeChart extends StatefulWidget {
   final double? tubeSpace;
   final double? tubeWidth;
   final double? tubeIndicationHeight;
+  final bool? isPhysic;
   const TubeChart({
     super.key,
     required this.containerHeight,
@@ -31,7 +32,8 @@ class TubeChart extends StatefulWidget {
     this.tubeWidth = 20,
     this.tubeIndicationHeight = 25,
     this.fontFamilyBottom = 'roboto',
-    this.fontWeight
+    this.fontWeight,
+    this.isPhysic
   });
 
   @override
@@ -199,7 +201,7 @@ class _TubeChartState extends State<TubeChart> {
                                                 height: widget.tubeIndicationHeight,
                                                 width: widget.tubeWidth,
                                                 decoration: BoxDecoration(
-                                                  color: widget.primaryColor,
+                                                  color: (widget.isPhysic!=null && widget.isPhysic!)?(value<50)?ColorsPallete.red40:(value<75)?ColorsPallete.orange60:ColorsPallete.green90:widget.primaryColor,
                                                   borderRadius: BorderRadius.circular(8),
                                                 ),
                                               ),
