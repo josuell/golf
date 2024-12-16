@@ -1297,5 +1297,9 @@
     "contactUsToChangeEmail":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :",
     "@contactUsToChangeEmail":{
         "description":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :"
+    } ,
+    "chooseTest":"Choisir votre test",
+    "@chooseTest":{
+        "description":"Choisir votre test"
     }
 }

@@ -18,15 +18,12 @@ class PracticeSectorGame extends StatelessWidget {
     return Column(
       mainAxisAlignment: MainAxisAlignment.center,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 16),
-          child: image,
-        ),
+        image,
         const SizedBox(
           height: 10,
         ),
         Padding(
-          padding: const EdgeInsets.symmetric(horizontal: 12),
+          padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             title,
             textAlign: TextAlign.center,
@@ -36,6 +33,8 @@ class PracticeSectorGame extends StatelessWidget {
         const SizedBox(
           height: 16,
         ),
+
+
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
@@ -51,7 +50,7 @@ class PracticeSectorGame extends StatelessWidget {
             Text(
               value,
               textAlign: TextAlign.center,
-              style: textTheme.titleLarge!.copyWith(fontSize: 32, color: color),
+              style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
             ),
           ],
         ),

@@ -6,9 +6,9 @@ part 'recommendation-model.g.dart';
 class RecommendationModel {
   String uuid;
   String imageUrl;
-  int id;
-  List<String> specifications;
-  String name;
+  int? id;
+  List<String>? specifications;
+  String? name;
 
 
   RecommendationModel(

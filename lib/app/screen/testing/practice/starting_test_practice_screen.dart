@@ -72,27 +72,27 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: Consumer<TestingProvider>(
-        builder: (context, provider, child) {
-          SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
-              if (provider.hasError) {
-                provider.resetErrorValue();
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  autoCloseOnPrimaryButtonClicked: true,
-                );
-              }
-            },
-          );
-          return LoaderWrapper(
-            isLoading: provider.isLoading,
-            child: AnnotatedRegion<SystemUiOverlayStyle>(
-              value: SystemUiOverlayStyle.dark,
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<TestingProvider>(
+          builder: (context, provider, child) {
+            SchedulerBinding.instance.addPostFrameCallback(
+              (_) {
+                if (provider.hasError) {
+                  provider.resetErrorValue();
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.ok,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
+            return LoaderWrapper(
+              isLoading: provider.isLoading,
               child: SingleChildScrollView(
                 child: Column(
                   children: [
@@ -153,9 +153,9 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                   ],
                 ),
               ),
-            ),
-          );
-        },
+            );
+          },
+        ),
       ),
     );
   }

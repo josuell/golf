@@ -1,5 +1,6 @@
 import 'dart:io';
 import 'package:country_picker/country_picker.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -9,6 +10,7 @@ import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
@@ -39,17 +41,33 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
   bool onEditError = false;
   final ImagePicker _picker = ImagePicker();
   bool isEditableMode = false;
+  String _selectedHcp = "";
 
   @override
   void initState() {
     super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      QuestionProvider questionProvider = Provider.of<QuestionProvider>(context, listen: false);
+      ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+      if (questionProvider.questionModel!.hcp!.isEmpty) {
+        questionProvider.getQuestion().then((value) {
+          setState(() {
+            _selectedHcp = profilProvider.profil.userParameters["hcp"].toString();
+          });
+        });
+      } else {
+        setState(() {
+          _selectedHcp = profilProvider.profil.userParameters["hcp"].toString();
+        });
+      }
+    });
   }
 
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
+    return Consumer2<ProfilProvider, QuestionProvider>(builder: (context, profilProvider, questionProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback((_) {
         if (onEditError) {
           setState(() {
@@ -176,6 +194,68 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                 ExpandedDateTextField(
                                   initialValue: DateTime.now(),
                                   onValueChanged: (String value) {},
+                                ),
+                                ExpandedTextsBloc(
+                                  leading: Expanded(
+                                    child: Text(
+                                      word.hcp,
+                                      style: textTheme.displayMedium,
+                                    ),
+                                  ),
+                                  ending: SizedBox(
+                                    width: 40,
+                                    child: DropdownButtonHideUnderline(
+                                      child: DropdownButtonFormField2<String>(
+                                        key: UniqueKey(),
+                                        isExpanded: false,
+                                        decoration: const InputDecoration(
+                                          border: InputBorder.none,
+                                          contentPadding: EdgeInsets.all(0),
+                                        ),
+                                        items: questionProvider.questionModel!.hcp!
+                                            .map(
+                                              (
+                                                element,
+                                              ) =>
+                                                  DropdownMenuItem<String>(
+                                                value: element.toString(),
+                                                child: Text(
+                                                  element.toString(),
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme.displayMedium!.copyWith(
+                                                    color: ColorsPallete.blue80,
+                                                  ),
+                                                ),
+                                              ),
+                                            )
+                                            .toList(),
+                                        value: _selectedHcp,
+                                        onChanged: (value) {
+                                          setState(() {
+                                            _selectedHcp = value!;
+                                          });
+                                        },
+                                        iconStyleData: const IconStyleData(icon: SizedBox()),
+                                        dropdownStyleData: DropdownStyleData(
+                                          elevation: 0,
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(16),
+                                            color: Colors.white,
+                                          ),
+                                        ),
+                                        buttonStyleData: ButtonStyleData(
+                                          height: 48,
+                                          width: double.maxFinite,
+                                          padding: const EdgeInsets.symmetric(horizontal: 0),
+                                          decoration: BoxDecoration(
+                                            borderRadius: BorderRadius.circular(16),
+                                            color: Colors.transparent,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                  ),
+                                  height: 50,
                                 ),
                                 ExpandedTextField(
                                   labelText: word.city,
