@@ -170,7 +170,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     );
   }
 
-  /// Méthode pour défiler automatiquement jusqu'en bas
   void _scrollToBottom() {
     WidgetsBinding.instance.addPostFrameCallback((_) {
       if (_scrollController.hasClients) {
@@ -186,6 +185,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   @override
   void didUpdateWidget(covariant ScoringTestPracticeScreen oldWidget) {
     super.didUpdateWidget(oldWidget);
-    _scrollToBottom(); // Défilement en bas lorsque le widget est mis à jour
+    _scrollToBottom();
   }
 }

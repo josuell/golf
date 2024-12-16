@@ -18,59 +18,56 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Consumer<PhysicTestingProvider>(
-        builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-          return SingleChildScrollView(
-            padding: const EdgeInsets.all(16.0),
-            child: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                speedContainer(
-                  mesure: provider.speed.toInt(),
-                  unite: "mph",
-                  color: ColorsPallete.blue20,
-                  isTop: false,
-                  title: 'Votre vitesse',
-                  message:
-                  "Les informations de vitesse vous donne votre potentiel max au Drive en lien avec votre catégorie d’âge!",
+    return Consumer<PhysicTestingProvider>(
+      builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+        return SingleChildScrollView(
+          padding: const EdgeInsets.all(16.0),
+          child: Column(
+            children: [
+              speedContainer(
+                mesure: provider.speed.toInt(),
+                unite: "mph",
+                color: ColorsPallete.blue20,
+                isTop: false,
+                title: 'Votre vitesse',
+                message:
+                "Les informations de vitesse vous donne votre potentiel max au Drive en lien avec votre catégorie d’âge!",
+              ),
+              Visibility(
+                visible: provider.showSpeedDetail == null,
+                child: IconButton(
+                  onPressed: () {
+                    provider.showTheSpeedDetail();
+                  },
+                  icon: const Icon(Icons.keyboard_arrow_down,
+                      color: Colors.white, size: 24),
                 ),
-                Visibility(
-                  visible: provider.showSpeedDetail == null,
-                  child: IconButton(
-                    onPressed: () {
-                      provider.showTheSpeedDetail();
-                    },
-                    icon: const Icon(Icons.keyboard_arrow_down,
-                        color: Colors.white, size: 24),
-                  ),
+              ),
+              Visibility(
+                visible: provider.showSpeedDetail != null,
+                child: IconButton(
+                  onPressed: () {
+                    provider.hideTheSpeedDetail();
+                  },
+                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24),
                 ),
-                Visibility(
-                  visible: provider.showSpeedDetail != null,
-                  child: IconButton(
-                    onPressed: () {
-                      provider.hideTheSpeedDetail();
-                    },
-                    icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24),
-                  ),
+              ),
+              Visibility(
+                visible: provider.showSpeedDetail != null && provider.showSpeedDetail!,
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    detailSpeedTest("carry", provider.getDistanceCarry(),
+                        provider.getDriverCarry(), provider.getIronSeven()),
+                    detailSpeedTest("total", provider.distanceTotal.toInt(),
+                        provider.getDriverTotal(), provider.getIronSeven()),
+                  ],
                 ),
-                Visibility(
-                  visible: provider.showSpeedDetail != null && provider.showSpeedDetail!,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      detailSpeedTest("carry", provider.getDistanceCarry(),
-                          provider.getDriverCarry(), provider.getIronSeven()),
-                      detailSpeedTest("total", provider.distanceTotal.toInt(),
-                          provider.getDriverTotal(), provider.getIronSeven()),
-                    ],
-                  ),
-                )
-              ],
-            ),
-          );
-        },
-      ),
+              )
+            ],
+          ),
+        );
+      },
     );
   }
 

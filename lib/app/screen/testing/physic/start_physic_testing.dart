@@ -73,50 +73,54 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: Consumer<PhysicTestingProvider>(
-        builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-          return (provider.isLoading)
-              ? const Center(child: Loader())
-              : AnnotatedRegion<SystemUiOverlayStyle>(
-                  value: SystemUiOverlayStyle.dark,
-                  child: SafeArea(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          CustomAppBar(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<PhysicTestingProvider>(
+          builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+            return (provider.isLoading)
+                ? const Center(child: Loader())
+                : SafeArea(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: CustomAppBar(
                             title: word.chooseTest,
                           ),
-                          const Gap(13),
-                          SafeArea(
-                            bottom: false,
-                            child: CustomBetterPlayer(
-                              controller: _betterPlayerController,
-                            ),
+                        ),
+                        const Gap(13),
+                        SafeArea(
+                          bottom: false,
+                          child: CustomBetterPlayer(
+                            controller: _betterPlayerController,
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
-                                  child: Text(
-                                    physicTests.description ?? "",
-                                    style: Theme.of(context)
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                                child: Text(
+                                  physicTests.description ?? "",
+                                  style: Theme.of(context)
                                         .textTheme
                                         .displayLarge!
                                         .copyWith(fontWeight: FontWeight.bold),
-                                  ),
                                 ),
-                                screenListTestPhysic(provider),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                              ),
+                              screenListTestPhysic(provider),
+                            ],
+                          ),
+                        )
+                      ],
                     ),
-                  ));
-        },
+                  ),
+                );
+          },
+        ),
       ),
     );
   }
@@ -155,12 +159,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                 },
                 child: Column(
                   children: [
-                    Expanded(
-                      child: SizedBox(
-                        height: 75,
-                        width: 75,
-                        child: Image.network(gridItems[index].imageUrl),
-                      ),
+                    SizedBox(
+                      height: 75,
+                      width: 75,
+                      child: Image.network(gridItems[index].imageUrl),
                     ),
                     const Gap(8),
                     Center(

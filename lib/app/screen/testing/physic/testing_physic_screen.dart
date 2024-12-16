@@ -240,10 +240,18 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          ),
+          const Gap(4),
           Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
-          Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          ),
         ],
       ),
     );

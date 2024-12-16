@@ -7,7 +7,6 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_data.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -236,29 +235,28 @@ class _SpeedTestState extends State<SpeedTest> {
                                   fontWeight: FontWeight.bold, color: Colors.white),
                             ),
                             onPressed: () async {
-                              Navigator.push(
-                                  context,
-                                  MaterialPageRoute(
-                                      builder: (_) => const SpeedBalanceScreen()));
-
                               // Navigator.push(
                               //     context,
                               //     MaterialPageRoute(
-                              //         builder: (_) => const PhysicReportScreen(
-                              //               title: "vitesse",
-                              //               totalHcpLevel: [
-                              //                 'Négatif',
-                              //                 '0Hcp',
-                              //                 '5Hcp',
-                              //                 '10Hcp',
-                              //                 '15Hcp',
-                              //                 '20Hcp',
-                              //                 '25Hcp',
-                              //                 '30Hcp',
-                              //                 '36Hcp',
-                              //               ],
-                              //               isSpeed: true,
-                              //             )));
+                              //         builder: (_) => const SpeedBalanceScreen()));
+                              Navigator.push(
+                                  context,
+                                  MaterialPageRoute(
+                                      builder: (_) => const PhysicReportScreen(
+                                            title: "vitesse",
+                                            totalHcpLevel: [
+                                              'Négatif',
+                                              '0Hcp',
+                                              '5Hcp',
+                                              '10Hcp',
+                                              '15Hcp',
+                                              '20Hcp',
+                                              '25Hcp',
+                                              '30Hcp',
+                                              '36Hcp',
+                                            ],
+                                            isSpeed: true,
+                                          )));
                             }),
                       )
                     ],
