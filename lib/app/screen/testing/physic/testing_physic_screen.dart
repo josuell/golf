@@ -240,10 +240,18 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       padding: const EdgeInsets.symmetric(vertical: 16.0),
       child: Row(
         mainAxisSize: MainAxisSize.min,
+        crossAxisAlignment: CrossAxisAlignment.start,
         children: [
-          Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          ),
+          const Gap(4),
           Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
-          Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          Padding(
+            padding: const EdgeInsets.symmetric(vertical: 8.0),
+            child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+          ),
         ],
       ),
     );
@@ -286,6 +294,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel scoreRange) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
@@ -294,6 +303,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           value: scoreRange.selectedValue ?? scoreRange
               .getDropdownList()
               .first,
+          hint: Text(word.dropDownChoice,style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue80,fontWeight: FontWeight.bold)),
           icon: _buildArrowDown(),
           iconSize: 24,
           style: Theme

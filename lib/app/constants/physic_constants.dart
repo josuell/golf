@@ -1,8 +1,3 @@
-
-
-import '../models/testing/physic/test_step.dart';
-import '../models/testing/practice/practice_home_model.dart';
-
 class PhysicConstants {
   static const int speedId = 0;
   static const int balanceId = 1;
@@ -16,4 +11,7 @@ class PhysicConstants {
   static const String flexibility = "souplesse";
   static const String coordination = "coordination";
 
+  static const String ironSevenKey = "7 - iron";
+  static const String driverTotalKey = "Driver (Total)";
+  static const String driverCarryKey = "Driver (Carry)";
 }

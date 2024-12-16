@@ -1301,5 +1301,13 @@
     "chooseTest":"Choisir votre test",
     "@chooseTest":{
         "description":"Choisir votre test"
+    },
+    "proAdvice":"Conseil du pro",
+    "@proAdvice":{
+        "description":"Conseil du pro"
+    },
+    "dropDownChoice":"Veuillez choisir une valeur",
+    "@dropDownChoice":{
+        "description":"Veuillez choisir une valeur"
     }
 }

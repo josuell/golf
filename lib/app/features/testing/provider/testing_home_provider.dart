@@ -8,13 +8,29 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/string_utils.dart';
 
+import '../../../models/testing/physic/physic_refact.dart';
+
 class TestingHomeProvider with ChangeNotifier {
   bool isLoading = false;
   bool hasError = false;
   TestingHomeService service = TestingHomeService();
+  List<PhysicRefact> resultPhysic =[];
   TestingHomeModel testingHome = TestingHomeModel(
     practice: [],
   );
+
+  Future<void> getAverageTestingPhysic() async {
+    changeLoading(true);
+    try{
+       resultPhysic = await service.getPhysicTestingHomeData();
+    }
+    catch(e){
+      rethrow;
+    }
+    finally{
+      changeLoading(false);
+    }
+  }
 
   List<PercentTestingModel> practicePercentList = [];
 
