@@ -29,15 +29,14 @@ class PhysicsHomeScreen extends StatefulWidget {
 
 class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
   List<PhysicRefact>? result;
-  int hcp=0;
-
+  int hcp = 0;
 
   @override
-  void initState(){
+  void initState() {
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
+    hcp = (int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       await provider.getAverageTestingPhysic();
     });
@@ -54,7 +53,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
-
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())
@@ -78,7 +76,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   ),
                                 ),
                                 percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName,percent: physic.average);
+                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName, percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
                                 value: 57.6,
@@ -89,8 +87,8 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 text: word.startTest,
                                 onPressed: () {
                                   var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then((onValue)=> pushWithNavBar(context, MaterialPageRoute(builder: (_)=>StartPhysicTesting(test :provider.tests))));
-
+                                  provider.getSkillList().then((onValue) =>
+                                      pushWithNavBar(context, MaterialPageRoute(builder: (_) => StartPhysicTesting(test: provider.tests))));
                                 },
                               ),
                               const Gap(16),
@@ -102,33 +100,29 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                         color: Colors.white,
                         padding: const EdgeInsets.symmetric(horizontal: 16),
                         child: ListView.builder(
-                          itemCount: provider.resultPhysic.length,
-                          shrinkWrap: true,
-                          physics:const NeverScrollableScrollPhysics(),
-                          itemBuilder: (BuildContext ctx,int index){
-                          return Column(
-                            children: [
-                              statScreen(
-                                  title:provider.resultPhysic[index].typeTestName,
-                                  average:provider.resultPhysic[index].average,
-                                  textColor:ColorsPallete.blue70,
-                                  topChartTitle:(index==0)?"Hcp":"",
-                                  nameImage: provider.resultPhysic[index].imageUrl??'',
-                                  dataStat:
-                                  provider.resultPhysic[index].data.map((stat) {
-                                    return StatsValueModel(reference: stat.reference, value: stat.value, index: (index==0)?'mph':'%');
-                                  }).toList(),
-                                  barem: hcp,
-                                  bottomChartTitle: "",
-
-                                  dataReference: (index==0)?[0, 5, 10, 20, 25, 30, 36]:[0, 20,40,50,70,90,100],
-                                  spaceBetweenTube: (index==1)?35:68
-                              ),
-                              const Gap(24),
-                            ],
-                          );
-                        }
-                        ),
+                            itemCount: provider.resultPhysic.length,
+                            shrinkWrap: true,
+                            physics: const NeverScrollableScrollPhysics(),
+                            itemBuilder: (BuildContext ctx, int index) {
+                              return Column(
+                                children: [
+                                  statScreen(
+                                      title: provider.resultPhysic[index].typeTestName,
+                                      average: provider.resultPhysic[index].average,
+                                      textColor: ColorsPallete.blue70,
+                                      topChartTitle: (index == 0) ? "Hcp" : "",
+                                      nameImage: provider.resultPhysic[index].imageUrl ?? '',
+                                      dataStat: provider.resultPhysic[index].data.map((stat) {
+                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? 'mph' : '%');
+                                      }).toList(),
+                                      barem: hcp,
+                                      bottomChartTitle: "",
+                                      dataReference: (index == 0) ? [0, 5, 10, 20, 25, 30, 36] : [0, 20, 40, 50, 70, 90, 100],
+                                      spaceBetweenTube: (index == 1) ? 35 : 68),
+                                  const Gap(24),
+                                ],
+                              );
+                            }),
                       ),
                     ],
                   ),
@@ -138,18 +132,18 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
     );
   }
 
-  Widget statScreen(
-      {required String title,
-      required double average,
-      required double spaceBetweenTube,
-      required Color textColor,
-      required String topChartTitle,
-      required String nameImage,
-      required String bottomChartTitle,
-      required int barem,
-      required List<StatsValueModel> dataStat,
-      required List<int> dataReference,
-      }) {
+  Widget statScreen({
+    required String title,
+    required double average,
+    required double spaceBetweenTube,
+    required Color textColor,
+    required String topChartTitle,
+    required String nameImage,
+    required String bottomChartTitle,
+    required int barem,
+    required List<StatsValueModel> dataStat,
+    required List<int> dataReference,
+  }) {
     return SizedBox(
       height: 300,
       width: MediaQuery.of(context).size.width,
@@ -161,9 +155,16 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               title: title,
               value: "$average%",
               color: textColor,
-              indicatorColors: (average<50)?ColorsPallete.red40:(average<75)?ColorsPallete.orange60:ColorsPallete.green90,
-              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor,fontFamily: 'Red hat Display'),
-              image:Image.network(nameImage,fit: BoxFit.contain,),
+              indicatorColors: (average < 50)
+                  ? ColorsPallete.red40
+                  : (average < 75)
+                      ? ColorsPallete.orange60
+                      : ColorsPallete.green90,
+              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor, fontFamily: 'Red hat Display'),
+              image: Image.network(
+                nameImage,
+                fit: BoxFit.contain,
+              ),
             ),
           ),
           Flexible(
@@ -175,7 +176,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
               topYAxis: topChartTitle,
               bottomYAxis: bottomChartTitle,
               barremPosition: barem,
-primaryColor: textColor,
+              primaryColor: textColor,
               refenceValues: dataReference,
               tubeSpace: spaceBetweenTube,
             ),
