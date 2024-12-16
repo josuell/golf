@@ -8,7 +8,6 @@ import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -81,44 +80,44 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
             return (provider.isLoading)
                 ? const Center(child: Loader())
                 : SafeArea(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
-                          child: CustomAppBar(
-                            title: word.chooseTest,
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: CustomAppBar(
+                              title: word.chooseTest,
+                            ),
                           ),
-                        ),
-                        const Gap(13),
-                        SafeArea(
-                          bottom: false,
-                          child: CustomBetterPlayer(
-                            controller: _betterPlayerController,
+                          const Gap(13),
+                          SafeArea(
+                            bottom: false,
+                            child: CustomBetterPlayer(
+                              controller: _betterPlayerController,
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 24.0, bottom: 16),
-                                child: Text(
-                                  physicTests.description ?? "",
-                                  style: Theme.of(context)
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                                  child: Text(
+                                    physicTests.description ?? "",
+                                    style: Theme.of(context)
                                         .textTheme
                                         .displayLarge!
                                         .copyWith(fontWeight: FontWeight.bold),
+                                  ),
                                 ),
-                              ),
-                              screenListTestPhysic(provider),
-                            ],
-                          ),
-                        )
-                      ],
+                                screenListTestPhysic(provider),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                );
+                  );
           },
         ),
       ),
@@ -127,9 +126,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
 
   Widget screenListTestPhysic(PhysicTestingProvider provider) {
     bool hasOddCount = physicTests.sectors.length % 2 != 0;
-
     final lastItem = hasOddCount ? physicTests.sectors.last : null;
-
     final gridItems = hasOddCount
         ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1)
         : physicTests.sectors;
@@ -155,7 +152,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  redirectToTestingPhysic(provider,index);
+                  redirectToTestingPhysic(provider, index);
                 },
                 child: Column(
                   children: [
@@ -199,7 +196,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  redirectToTestingPhysic(provider,PhysicConstants.coordinationId);
+                  redirectToTestingPhysic(provider, PhysicConstants.coordinationId);
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -234,14 +231,13 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     );
   }
 
-  void redirectToTestingPhysic(PhysicTestingProvider provider,int index) {
+  void redirectToTestingPhysic(PhysicTestingProvider provider, int index) {
     if (index == PhysicConstants.speedId) {
       provider.getSpeedData().then((onValue) {
-        pushWithoutNavBar(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
+        Navigator.push(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
       });
-
     } else {
-      pushWithoutNavBar(
+      Navigator.push(
           context, MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)));
     }
   }

@@ -39,11 +39,11 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool _isLastStep = false;
   bool _isFirstStep = true;
   double percentage = 0;
-  String? selectedValue;
   late TestStep currentStep;
   List<TestStep> testSteps = [];
   late PhysicTestingProvider provider;
   String skillName = "";
+  bool isReadyToNext = false;
 
   @override
   void initState() {
@@ -52,8 +52,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     provider.getStepListBySkill(skillName).then((onValue) {
       testSteps = provider.stepList;
-        setCurrentData();
-        _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
+      setCurrentData();
+      _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
     });
   }
 
@@ -79,6 +79,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void _nextSteps() {
     setState(() {
       if (!_isLastStep) {
+        isReadyToNext = false;
         _currentIndex++;
         setCurrentData();
         updateIsLastStep();
@@ -141,14 +142,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme
-        .of(context)
-        .textTheme;
+    TextTheme textTheme = Theme.of(context).textTheme;
     return Scaffold(
       body: Consumer<PhysicTestingProvider>(
         builder: (BuildContext context, provider, Widget? child) {
           SchedulerBinding.instance.addPostFrameCallback(
-                (_) {
+            (_) {
               if (provider.hasError) {
                 provider.resetErrorValue();
                 DialogUtils.showMessageDialog(
@@ -164,20 +163,20 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           return (provider.isLoading)
               ? const Center(child: Loader())
               : LoaderWrapper(
-            isLoading: provider.isLoading,
-            child: SafeArea(
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    _buildAppBar(currentStep.title),
-                    _buildVideoPlayer(),
-                    _buildTestContent(textTheme),
-                    _buildFooter(word),
-                  ],
-                ),
-              ),
-            ),
-          );
+                  isLoading: provider.isLoading,
+                  child: SafeArea(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          _buildAppBar(currentStep.title),
+                          _buildVideoPlayer(),
+                          _buildTestContent(textTheme),
+                          _buildFooter(word),
+                        ],
+                      ),
+                    ),
+                  ),
+                );
         },
       ),
     );
@@ -187,10 +186,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return Padding(
       padding: const EdgeInsets.only(bottom: 13),
       child: SizedBox(
-        width: MediaQuery
-            .of(context)
-            .size
-            .width,
+        width: MediaQuery.of(context).size.width,
         child: CustomAppBar(
           title: title,
         ),
@@ -250,7 +246,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+            child:
+                Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
           ),
         ],
       ),
@@ -275,7 +272,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return _buildWidgetList(
-            (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
+        (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
   }
 
   Row _buildDropdowns() {
@@ -298,29 +295,34 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
-        BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
-          value: scoreRange.selectedValue ?? scoreRange
-              .getDropdownList()
-              .first,
-          hint: Text(word.dropDownChoice,style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue80,fontWeight: FontWeight.bold)),
+          value: scoreRange.selectedValue,
+          hint: Padding(
+            padding: const EdgeInsets.all(16.0),
+            child: Text(word.dropDownChoice,
+                style: Theme.of(context)
+                    .textTheme
+                    .displayLarge!
+                    .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold)),
+          ),
           icon: _buildArrowDown(),
           iconSize: 24,
-          style: Theme
-              .of(context)
+          style: Theme.of(context)
               .textTheme
               .displayLarge!
               .copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (String? value) {
             setState(() {
+              isReadyToNext = true;
               scoreRange.selectedValue = value;
               currentStep.setPercentage();
             });
           },
           isExpanded: true,
           items:
-          scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
+              scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
           }).toList(),
         ),
@@ -361,12 +363,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  CustomCircularProgress customCircularProgress(TextTheme textTheme,
-      AppLocalizations word, ScoreRangeModel scoreRange) {
-    double availableWidth = MediaQuery
-        .of(context)
-        .size
-        .width * 0.4;
+  CustomCircularProgress customCircularProgress(
+      TextTheme textTheme, AppLocalizations word, ScoreRangeModel scoreRange) {
+    double availableWidth = MediaQuery.of(context).size.width * 0.4;
     double itemSize = availableWidth / 2.5;
     return CustomCircularProgress(
       radius: itemSize,
@@ -376,7 +375,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       percent: scoreRange.getPercentage(),
       labelIndicator: "%",
       labelIndicatorStyle:
-      textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
+          textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
       backgroundColor: ColorsPallete.blue,
       labelValueStyle: textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
       title: word.yourResult,
@@ -411,8 +410,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         borderColor: ColorsPallete.blue80,
         text: Text(
           word.previous.toUpperCase(),
-          style: Theme
-              .of(context)
+          style: Theme.of(context)
               .textTheme
               .displayLarge!
               .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
@@ -427,10 +425,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Expanded _buildNextButton(AppLocalizations word) {
     return Expanded(
       child: CustomTextButton(
-        backgroundColor: ColorsPallete.green60,
+        backgroundColor: isReadyToNext ? ColorsPallete.green60 : ColorsPallete.gray10,
         text: word.next.toUpperCase(),
         onPressed: () {
-          _nextSteps();
+          if (isReadyToNext) _nextSteps();
         },
       ),
     );
@@ -461,4 +459,3 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 }
-
