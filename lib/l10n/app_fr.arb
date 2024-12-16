@@ -15,6 +15,7 @@
     "createMyAccount": "Je crée mon compte",
     "createAccountInfo": "Créer votre compte pour accéder à toutes les fonctionalités d'InsideGolf",
     "enterEmail": "Entrer votre email",
+    "changeMyPassword": "Changer mon mot de passe",
     "password": "Mot de passe",
     "yourFirstName": "Votre prénom",
     "yourName": "Votre nom",
@@ -56,6 +57,7 @@
     "createYourNewPassword": "Créer votre nouveau mot de passe",
     "createYourNewPasswordInstruction": "Merci de rentrer un nouveau mot de passe, celui-ci doit comprendre au ",
     "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
+    "yourActualPassword": "Entrer votre mot de passe actuel",
     "renterYourPassword": "Rentrez votre nouveau mot de passe",
     "confirmNewPassword": "Confirmer votre nouveau mot de passe",
     "resetNewPasswordSuccess": "Votre mot de passe a été changé avec succès!",
@@ -263,6 +265,7 @@
     "chooseSector":"Choisissez le secteur",
     "chooseTheme":"Choisissez le thème",
     "validatePlanning":"Valider mon planning",
+    "save":"Enregistrer",
     "saveChanges":"Enregistrer les modifications",
     "dayAndHour":"Jour et heure",
     "putting":"Putting",
@@ -305,5 +308,6 @@
     "endSpeedTest":"voir le resultat du test",
     "subscriptionApp":"Abonnes-toi à l’App",
     "yourResult":"Votre résultat",
-    "chooseTest":"Choisir votre test"
+    "chooseTest":"Choisir votre test",
+    "contactUsToChangeEmail":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :"
 }
