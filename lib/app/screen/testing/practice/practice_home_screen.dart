@@ -40,7 +40,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
 
   void initPracticeData(TestingHomeProvider provider) {
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
+    hcp = (int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0);
     if (!provider.isLoading) {
       if (provider.practicePercentList.isNotEmpty) {
         puttingAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;
@@ -114,7 +114,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       pushWithoutNavBar(
                                         context,
                                         MaterialPageRoute(
-                                            settings: RouteSettings(name: word.start),
+                                          settings: RouteSettings(name: word.start),
                                           builder: (_) => const HomeTestPractice(),
                                         ),
                                       );
@@ -125,7 +125,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                               ),
                             ),
                           ),
-                          Container (
+                          Container(
                             color: Colors.white,
                             padding: const EdgeInsets.symmetric(horizontal: 16),
                             child: Column(
@@ -222,7 +222,6 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           ),
                                         ),
                                       ),
-
                                       Flexible(
                                         flex: 4,
                                         child: TubeChart(
@@ -254,8 +253,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                             color: ColorsPallete.blue30,
                                             image: Image.asset(
                                               AppImageAssets.putter4,
-                                              fit: BoxFit.cover
-                                              ,
+                                              fit: BoxFit.cover,
                                             ),
                                           ),
                                         ),

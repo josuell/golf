@@ -1,3 +1,4 @@
+import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 
@@ -86,5 +87,22 @@ class FormatStringUtils {
     final String timeFormatter = formatTime(dateTime);
     final String formatter = "$dateFormatterString, $timeFormatter";
     return formatter;
+  }
+
+  static String formattedDateString(String dateString) {
+    DateTime date = DateTime.parse(dateString);
+    var outputFormat = DateFormat("dd/MM/yyyy");
+    var outputDate = outputFormat.format(date);
+
+    return outputDate;
+  }
+
+  static getCountryName(String countryCode) {
+    try {
+      var country = CountryCode.fromCountryCode(countryCode);
+      return country.name ?? "";
+    } catch (error) {
+      return "";
+    }
   }
 }

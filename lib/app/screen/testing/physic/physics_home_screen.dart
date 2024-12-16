@@ -36,7 +36,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
+    hcp = (int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       await provider.getAverageTestingPhysic();
     });
@@ -87,9 +87,11 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 text: word.startTest,
                                 onPressed: () {
                                   var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then((onValue) =>
-                                      pushWithoutNavBar(context, MaterialPageRoute(settings: RouteSettings(name: word.startPhysicTesting)
-                                          ,builder: (_) => StartPhysicTesting(test: provider.tests))));
+                                  provider.getSkillList().then((onValue) => pushWithoutNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                          settings: RouteSettings(name: word.startPhysicTesting),
+                                          builder: (_) => StartPhysicTesting(test: provider.tests))));
                                 },
                               ),
                               const Gap(16),

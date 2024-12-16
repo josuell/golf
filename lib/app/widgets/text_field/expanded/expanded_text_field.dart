@@ -63,6 +63,15 @@ class _ExpandedTextFieldState extends State<ExpandedTextField> {
   InputFormType inputFormType = InputFormType.normal;
   String errorMessage = "";
   Map<InputFormType, String>? validatorValue;
+  TextEditingController controller = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    if (widget.initialValue != null) {
+      controller.text = widget.initialValue!;
+    }
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -86,9 +95,8 @@ class _ExpandedTextFieldState extends State<ExpandedTextField> {
                 ),
                 Expanded(
                   child: TextFormField(
-                    controller: widget.controller,
+                    controller: widget.controller ?? controller,
                     textAlign: TextAlign.end,
-                    initialValue: widget.initialValue,
                     onFieldSubmitted: (value) {
                       if (widget.onSubmit != null) {
                         widget.onSubmit!(value);
