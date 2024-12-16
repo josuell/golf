@@ -1,7 +1,11 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/home/testing_home_end_point.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/testing_home_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/performance_data.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
+
+import '../../../../models/testing/home/stats_value_model.dart';
+import '../../../../models/testing/physic/physic_refact.dart';
 
 class TestingHomeService {
   final DioClient _api = DioClient();
@@ -12,6 +16,29 @@ class TestingHomeService {
             (method) => method.get(TestingHomeEndPoint.testingHome),
           );
       return TestingHomeModel.fromJson(response.data);
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<List<PhysicRefact>> getPhysicTestingHomeData() async {
+    try {
+      Response response = await _api.dio().then(
+            (method) => method.get('${TestingHomeEndPoint.testingPhysicHome}/report'),
+          );
+    var performance = PerformanceData.fromJson(response.data);
+      List<PhysicRefact> result = [];
+      for (var entry in performance.categories.entries) {
+        result.add(PhysicRefact(typeTestName: entry.key,imageUrl: entry.value.imageUrl, average: entry.value.average, data: (entry.value.data).map((item) {
+          return StatsValueModel(
+            reference: item.testName,
+            situationType: null,
+            value: item.value.toDouble(),
+            index: null,
+          );
+        }).toList()));
+      }
+return result;
     } catch (e) {
       throw Exception(e);
     }

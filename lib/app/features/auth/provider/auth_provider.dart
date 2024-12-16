@@ -156,7 +156,6 @@ class AuthProvider with ChangeNotifier {
           'email',
         ],
       );
-      print(result);
       onLoading(false);
       // } on DioException catch (e) {
       //   if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {

@@ -1,12 +1,17 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_level.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/test_step.dart';
 
-class PhysicTestingProvider with ChangeNotifier{
+import '../../../models/testing/physic/speed/speed_data.dart';
+
+class PhysicTestingProvider with ChangeNotifier {
   late PhysicModel tests;
   List<TestStep> stepList = [];
   bool? showSpeedDetail;
@@ -14,6 +19,12 @@ class PhysicTestingProvider with ChangeNotifier{
   bool hasError = false;
   final PhysicService physicService = PhysicService();
   PhysicReport? physicReport;
+  SpeedData? speedData;
+  List<SpeedMetadata> categories = [];
+  List<String> speeds = [];
+  double distanceTotal = 0;
+  double speed = 0;
+  SpeedMetadata? category;
 
   void showTheSpeedDetail() {
     showSpeedDetail = true;
@@ -22,10 +33,53 @@ class PhysicTestingProvider with ChangeNotifier{
 
   resetErrorValue() => hasError = !hasError;
 
+  //setCategories() => categories = speedData!.getCategories();
+  setCategories() => categories = speedData!.metaData;
+
+  setCategory(SpeedMetadata category) => this.category = category;
+
+  setDistanceTotal(double distance) => distanceTotal = distanceTotal;
+
+  setSpeedFromString(String speed) => this.speed = double.parse(speed);
+
+  setDistanceFromString(String speed) => distanceTotal = double.parse(speed);
+
+  setListSpeeds() {
+    speeds = category!.speeds.keys.toList();
+  }
+
+  List<String> getListSpeeds() => speeds;
+
+  //int getDistanceCarry() => distanceTotal.toInt() - 15;
+  int getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt();
+  //int getDriverCarry() => getValueByType(PhysicConstants.driverCarryKey);
+  int getDriverCarry() => int.parse(physicReport!.distanceCarry!.driveMax);
+
+  //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
+  int getIronSeven() => int.parse(physicReport!.distanceCarry!.ironMax) ;
+
+  int getValueByType(String type) {
+    print("type $type");
+    String speedKey = speed.toString();
+    print("speedKey $speedKey");
+    List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
+    print("speedLevels $speedLevels");
+    SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
+    //double driver = double.parse(speedLevel!.value);
+    //print("driver ${speedLevel!.value}");
+    //return driver.toInt();
+    return 0;
+  }
+
+  int getDriverTotal() => getValueByType(PhysicConstants.driverTotalKey);
+
+  //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
+
   hideTheSpeedDetail() {
     showSpeedDetail = null;
     notifyListeners();
   }
+
   setLoading(bool onLoading) {
     isLoading = onLoading;
     notifyListeners();
@@ -39,6 +93,17 @@ class PhysicTestingProvider with ChangeNotifier{
     try {
       startLoading();
       stepList = await physicService.getStepListBySkill(skillName);
+    } on Exception catch (e) {
+      throw Exception(e);
+    } finally {
+      stopLoading();
+    }
+  }
+
+  Future<void> getSpeedData() async {
+    try {
+      startLoading();
+      speedData = await physicService.getSpeedData();
     } on Exception catch (e) {
       throw Exception(e);
     } finally {
@@ -69,71 +134,47 @@ class PhysicTestingProvider with ChangeNotifier{
     }
   }
 
-  setPhysicReport(PhysicReport report) {
-// Example JSON
-    String jsonString = '''{
-  "reportAverageInPercent": 20,
-  "proTips": {
-    "imageUrl": "/uploads/telechargement-1-png-1733821285",
-    "tips": "Vous êtes un joueur souple, cependant vous pourrez améliorer certaine rotation....",
-    "name": "Fred"
-  },
-  "casesResult": [
-    {
-
-      "imageUrl": "/uploads/coaching-png-1733399843",
-      "title": "Test équilibre N°1",
-      "testName": "Se tenir debout les pieds ensemble avec les yeux fermés",
-      "percentage": 30
-    },
-    {
-      "imageUrl": "/uploads/chipping-png-1733399843",
-      "title": "Test équilibre N°2",
-      "testName": "Faites un tour complet de 180° et arrêtez puis, faites un autre tour complet de l’autre côté. (3 tours et revenir face et 5 tour max)",
-      "percentage": 30
-    },
-    {
-      "imageUrl": "/uploads/bunker2-png-1733399843",
-      "title": "Test équilibre N°3",
-      "testName": "Tenez‐vous sur une jambe le plus longtemps possible, sans prendre appui ou reposer le pieds au sol",
-      "percentage": 0
-    },
-    {
-      "imageUrl": "",
-      "title": "Test équilibre N°4",
-      "testName": "Débout les yeux fermés avec un pied levé",
-      "percentage": 0
-    },
-    {
-      "imageUrl": "/uploads/bunker2-png-1733399843",
-      "title": "Test équilibre N°5",
-      "testName": "Test sur un pieds, planche avant et planche arrière",
-      "percentage": 40
-    },
-    {
-      "imageUrl": "/uploads/bunker-png-1733399843",
-      "title": "Test équilibre N°6",
-      "testName": "Sauter de droite à gauche sur 1 pieds pendant 30 secondes en tenant une pause de stabilité pour relancer le saut suivant.",
-      "percentage": 20
+  Future<void> saveSpeedTesting() async {
+    try {
+      startLoading();
+      physicReport =
+          await physicService.saveSpeedTesting(speed, distanceTotal, category!.category);
+    } catch (e) {
+      hasError = true;
+      rethrow;
+    } finally {
+      stopLoading();
     }
-  ],
-  "recommendation": {
-    "uuid": "1ef45a11-5b69-6346-ac69-0b4586ed0cea",
-    "imageUrl": "/uploads/images/perfect-chipping-png"
   }
-}''';
 
-// Convert JSON to Map
-    Map<String, dynamic> jsonMap = jsonDecode(jsonString);
+  setPhysicReport() {
+    String jsonString = '''{
+    "reportAverageInPercent":36,
+    "speed": 60,
+    "level": "36Hcp",
+    "distanceCarry": {
+      "distance": 140,
+      "driveMax": "202",
+      "ironMax": "137"
+    },
+    "distanceTotal": {
+      "distance": 125,
+      "driveMax": "229",
+      "ironMax": "137"
+    },
+    "proTips": {
+      "imageUrl": "https://spin360.madiapps.com/uploads/telechargement-png-1733991486",
+      "tips": "Vous avez un vitesse moyenne ou plus haute que la moyenne. Ceci traduit des fautes techniques et un corps qui ne joue pas assez par rapport à l'action des mains. Il est nécessaire de repasser par les étapes techniques et vivre ensuite la vitesse, la formation swing speed semble la plus adaptée à votre résultat, à vous de jouer.",
+      "name": "https://spin360.madiapps.comJean 2"
+    },
+    "recommendation": {
+      "uuid": "1ef45a11-5b69-6346-ac69-0b4586ed0cea",
+      "imageUrl": "https://spin360.madiapps.com/uploads/images/perfect-chipping-png"
+    }
+  }''';
 
-// Create PhysicReport instance from JSON
-    //PhysicReport report = PhysicReport.fromJson(jsonMap);
-    physicReport = report;
+    Map<String, dynamic> json = jsonDecode(jsonString);
 
-// You can now use 'report' in your application
-    print("PHYSIC ${physicReport!.reportAverageInPercent}"); // Output: 20
-    print("PHYSIC ${physicReport!.proTips.name}"); // Output: Fred
-    print(
-        "PHYSIC ${physicReport!.casesResult[0].testName}"); // Output: Se tenir debout les pieds ensemble avec les yeux fermés
+    physicReport = PhysicReport.fromJson(json);
   }
 }

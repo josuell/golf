@@ -55,13 +55,13 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           labelIndicator: "%",
           labelIndicatorStyle: Theme.of(context)
               .textTheme
-              .labelSmall!
-              .copyWith(color: Colors.white, fontSize: 12.8),
+              .displaySmall!
+              .copyWith(color: Colors.white, fontSize: 12),
           backgroundColor: ColorsPallete.blue,
           labelValueStyle: Theme.of(context)
               .textTheme
-              .titleSmall!
-              .copyWith(color: Colors.white, fontSize: 30),
+              .titleLarge!
+              .copyWith(color: Colors.white, fontSize:((test.percentage!)==100)?28: 32),
           alignmentText: true,
           isAlignedHorizontally: true,
           color: ColorsPallete.purple60,

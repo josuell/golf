@@ -89,7 +89,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     ),
                   ),
                 ),
-              if (boost.recommendation != null)
+              if (boost.recommendation != null && boost.boost!=null)
                 Padding(
                   padding: const EdgeInsets.all(8.0),
                   child: Column(
@@ -112,7 +112,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     ],
                   ),
                 ),
-              Expanded(
+              if (boost.boost != null)Expanded(
                 child: InkWell(
                   onTap: () {
                     SpeedTrainingModel speedTraining = SpeedTrainingModel(

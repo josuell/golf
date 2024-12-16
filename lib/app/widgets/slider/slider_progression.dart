@@ -22,6 +22,7 @@ class _SliderProgressionState extends State<SliderProgression> {
     _sliderValue = widget.maProgression;
     hcpLevel = widget.totalHcpLevel;
   }
+
   @override
   void didUpdateWidget(covariant SliderProgression oldWidget) {
     super.didUpdateWidget(oldWidget);
@@ -31,11 +32,13 @@ class _SliderProgressionState extends State<SliderProgression> {
       });
     }
   }
+
+
   @override
   Widget build(BuildContext context) {
     return
       SizedBox(
-        height: 30,
+        height: 50,
         child: Stack(
           alignment: Alignment.topCenter,
           children: [
@@ -59,11 +62,7 @@ class _SliderProgressionState extends State<SliderProgression> {
                   value: _sliderValue,
                   min: 0,
                   max: 100,
-                  onChanged: (value) {
-                    setState(() {
-
-                    });
-                  },
+                  onChanged: (value) {},
                 ),
               ),
             ),
