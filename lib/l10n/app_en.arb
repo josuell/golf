@@ -76,6 +76,10 @@
     "@enterEmail": {
         "description": "Entrer votre email"
     },
+    "changeMyPassword": "Changer mon mot de passe",
+    "@changeMyPassword": {
+        "description": "Changer mon mot de passe"
+    },
     "password": "Mot de passe",
     "@password": {
         "description": "Mot de passe"
@@ -240,6 +244,10 @@
     "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
     "@newPasswordInstruction": {
         "description": "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "yourActualPassword": "Entrer votre mot de passe actuel",
+    "@yourActualPassword": {
+        "description": "Entrer votre mot de passe actuel"
     },
     "renterYourPassword": "Rentrez votre nouveau mot de passe",
     "@renterYourPassword": {
@@ -1088,6 +1096,10 @@
     "@validatePlanning":{
         "description":"Valider mon planning"
     },
+    "save":"Enregistrer",
+    "@save":{
+        "description":"Enregistrer"
+    },
     "saveChanges":"Enregistrer les modifications",
     "@saveChanges":{
         "description":"Enregistrer les modifications"
@@ -1281,6 +1293,10 @@
     "yourResult":"Votre résultat",
     "@yourResult":{
         "description":"Votre résultat"
+    },
+    "contactUsToChangeEmail":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :",
+    "@contactUsToChangeEmail":{
+        "description":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :"
     } ,
     "chooseTest":"Choisir votre test",
     "@chooseTest":{

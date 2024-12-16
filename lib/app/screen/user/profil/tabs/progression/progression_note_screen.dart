@@ -382,11 +382,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   }) {
     setState(() {
       if (note.advices.length <= 1) {
-        if (note.advices.isEmpty) {
-          note.advices.add(text);
-        } else {
-          note.advices[index] = text;
-        }
+        note.advices.add(text);
       } else {
         note.advices[index] = text;
       }
@@ -476,7 +472,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
+              initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.last : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _position!.details!,
@@ -605,7 +601,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _movement!.details!.advices.length >= 2 ? _movement!.details!.advices.last : "",
+              initialText: _movement!.details!.advices.isNotEmpty ? _movement!.details!.advices.last : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _movement!.details!,
@@ -733,7 +729,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _exercise!.details!.advices.length >= 2 ? _exercise!.details!.advices.last : "",
+              initialText: _exercise!.details!.advices.isNotEmpty ? _exercise!.details!.advices.last : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _exercise!.details!,
