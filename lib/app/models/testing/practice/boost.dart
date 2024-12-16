@@ -3,13 +3,13 @@ import 'package:json_annotation/json_annotation.dart';
 part 'boost.g.dart';
 @JsonSerializable()
 class Boost{
-  int id;
-  String uuid;
+  int? id;
+  String? uuid;
   String imageUrl;
-  String title;
-  bool isActive;
+  String? title;
+  bool? isActive;
 
-  Boost({required this.id,required this.uuid,required this.imageUrl,required this.title,required this.isActive});
+  Boost({ this.id, this.uuid,required this.imageUrl, this.title, this.isActive});
 
   factory Boost.fromJson(Map<String, dynamic> json)=> _$BoostFromJson(json);
 //

@@ -470,6 +470,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                   "country": profilModel.country,
                                                 });
                                               }
+                                              profilProvider.editProfil(data);
                                             }
                                           },
                                         ),

@@ -87,8 +87,11 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 text: word.startTest,
                                 onPressed: () {
                                   var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then((onValue) =>
-                                      pushWithNavBar(context, MaterialPageRoute(builder: (_) => StartPhysicTesting(test: provider.tests))));
+                                  provider.getSkillList().then((onValue) => pushWithoutNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                          settings: RouteSettings(name: word.startPhysicTesting),
+                                          builder: (_) => StartPhysicTesting(test: provider.tests))));
                                 },
                               ),
                               const Gap(16),

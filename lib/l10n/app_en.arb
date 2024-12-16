@@ -12,6 +12,10 @@
     "@recommendation": {
         "description": "Nous vous recommandons:"
     },
+    "physicRecommendation": "Je vous recommande:",
+    "@physicRecommendation": {
+        "description": "Je vous recommande::"
+    },
     "where": "Où",
     "@where": {
         "description": "Où"
@@ -1309,5 +1313,13 @@
     "dropDownChoice":"Veuillez choisir une valeur",
     "@dropDownChoice":{
         "description":"Veuillez choisir une valeur"
+    },
+    "appSubScription":"Abonnes-toi à l’App",
+    "@appSubScription":{
+        "description":"Abonnes-toi à l’App"
+    },
+    "startPhysicTesting":"start physic testing",
+    "@startPhysicTesting":{
+        "description":"start physic testing"
     }
 }
