@@ -1,5 +1,6 @@
 import 'package:calendar_date_picker2/calendar_date_picker2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:intl/intl.dart';
@@ -29,6 +30,18 @@ class ExpandedDateTextField extends StatefulWidget {
 class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
   bool dateFieldValidate = false;
   TextEditingController dateInputController = TextEditingController();
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      if (widget.initialValue != null) {
+        setState(() {
+          dateInputController.text = widget.initialValue!.toString();
+        });
+      }
+    });
+  }
 
   @override
   Widget build(BuildContext context) {

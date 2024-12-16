@@ -1,4 +1,5 @@
 import 'package:country_code_picker/country_code_picker.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:intl/intl.dart';
 
 class ProfilModel {
@@ -9,6 +10,7 @@ class ProfilModel {
   final String? phone;
   String imageUrl;
   final int? age;
+  final DateTime? birthDate;
   final String? country;
   final String? city;
   final String? subscription;
@@ -24,6 +26,7 @@ class ProfilModel {
       phone: json["phone"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
       age: json["age"] ?? 0,
+      birthDate: DateTimeUtils.parseStringToDateTime(json["date"]),
       country: json["countryCode"] ?? "",
       city: json["city"] ?? "",
       subscription: json["subscription"] ?? "",
@@ -33,16 +36,17 @@ class ProfilModel {
   }
 
   ProfilModel({
-    required this.email,
-    required this.firstname,
-    required this.lastname,
-    required this.uuid,
-    required this.phone,
-    required this.imageUrl,
-    required this.age,
-    required this.country,
-    required this.city,
-    required this.subscription,
+    this.email = "",
+    this.firstname = "",
+    this.lastname = "",
+    this.uuid = "",
+    this.phone = "",
+    this.imageUrl = "",
+    this.birthDate,
+    this.age = 0,
+    this.country = "",
+    this.city = "",
+    this.subscription = "",
     this.createdAt,
     required this.userParameters,
   });

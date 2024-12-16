@@ -11,6 +11,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
+import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
@@ -42,6 +43,9 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
   final ImagePicker _picker = ImagePicker();
   bool isEditableMode = false;
   String _selectedHcp = "";
+  ProfilModel profilModel = ProfilModel(
+    userParameters: {"hcp": 0},
+  );
 
   @override
   void initState() {
@@ -192,8 +196,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                   onChange: (value) {},
                                 ),
                                 ExpandedDateTextField(
-                                  initialValue: DateTime.now(),
-                                  onValueChanged: (String value) {},
+                                  initialValue: profilProvider.profil.birthDate,
+                                  onValueChanged: (value) {},
                                 ),
                                 ExpandedTextsBloc(
                                   leading: Expanded(
@@ -203,11 +207,11 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                     ),
                                   ),
                                   ending: SizedBox(
-                                    width: 40,
+                                    width: 70,
                                     child: DropdownButtonHideUnderline(
                                       child: DropdownButtonFormField2<String>(
                                         key: UniqueKey(),
-                                        isExpanded: false,
+                                        isDense: false,
                                         decoration: const InputDecoration(
                                           border: InputBorder.none,
                                           contentPadding: EdgeInsets.all(0),
@@ -235,7 +239,13 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                             _selectedHcp = value!;
                                           });
                                         },
-                                        iconStyleData: const IconStyleData(icon: SizedBox()),
+                                        iconStyleData: const IconStyleData(
+                                          icon: Icon(
+                                            FontAwesomeIcons.chevronDown,
+                                            size: 16,
+                                            color: ColorsPallete.blue80,
+                                          ),
+                                        ),
                                         dropdownStyleData: DropdownStyleData(
                                           elevation: 0,
                                           decoration: BoxDecoration(
@@ -245,8 +255,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                         ),
                                         buttonStyleData: ButtonStyleData(
                                           height: 48,
-                                          width: double.maxFinite,
-                                          padding: const EdgeInsets.symmetric(horizontal: 0),
+                                          width: 0,
+                                          padding: const EdgeInsets.symmetric(horizontal: 10),
                                           decoration: BoxDecoration(
                                             borderRadius: BorderRadius.circular(16),
                                             color: Colors.transparent,

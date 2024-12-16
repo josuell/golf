@@ -14,18 +14,7 @@ class ProfilProvider with ChangeNotifier {
   bool loadingTraining = false;
   bool loadingAnalyse = false;
 
-  ProfilModel profil = ProfilModel(
-      email: "",
-      firstname: "",
-      lastname: "",
-      uuid: "",
-      phone: "",
-      imageUrl: "",
-      age: 0,
-      city: "",
-      country: "",
-      subscription: "",
-      userParameters: {"hcp": 0});
+  ProfilModel profil = ProfilModel(userParameters: {"hcp": 0});
   final ProfilService _service = ProfilService();
 
   List<ProgressionNoteModel> progressionNoteList = [];
@@ -72,6 +61,7 @@ class ProfilProvider with ChangeNotifier {
         phone: "",
         imageUrl: "",
         age: 0,
+        birthDate: DateTime.now(),
         city: "",
         country: "",
         subscription: "",

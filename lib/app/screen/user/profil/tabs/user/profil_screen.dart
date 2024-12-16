@@ -126,10 +126,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                          end: Alignment.bottomCenter,
-                                          begin: Alignment.topCenter,
-                                          colors: [Colors.transparent, Colors.white.withOpacity(.9)])),
+                                    gradient: LinearGradient(
+                                      end: Alignment.bottomCenter,
+                                      begin: Alignment.topCenter,
+                                      colors: [Colors.transparent, Colors.white.withOpacity(.9)],
+                                    ),
+                                  ),
                                 )
                               ]),
                               Positioned(
