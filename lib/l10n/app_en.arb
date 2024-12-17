@@ -8,6 +8,10 @@
     "@endingTest": {
         "description": "Terminer le test"
     },
+    "ending": "Terminer",
+    "@ending": {
+        "description": "Terminer"
+    },
     "recommendation": "Nous vous recommandons:",
     "@recommendation": {
         "description": "Nous vous recommandons:"

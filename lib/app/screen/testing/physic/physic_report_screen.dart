@@ -121,6 +121,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: BoosterPage(
+                      textButton: word.ending,
                       goPopUntil: PhysicConstants.startPhysicTesting,
                       recommendationMessage: word.physicRecommendation,
                       suggestionMessage: word.subscriptionApp,

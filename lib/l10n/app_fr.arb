@@ -315,5 +315,6 @@
     "dropDownChoice":"Veuillez choisir une valeur",
     "appSubScription":"Abonnes-toi à l’App",
     "physicRecommendation": "Je vous recommande:",
-    "bilan":"Bilan"
+    "bilan":"Bilan",
+    "ending": "Terminer"
 }

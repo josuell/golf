@@ -21,9 +21,10 @@ class BoosterPage extends StatefulWidget {
   final BoostModel? recommendations;
   final bool isSubscription;
   final String recommendationMessage;
+  final String textButton;
   final String goPopUntil;
 
-  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.isSubscription,required this.goPopUntil, super.key});
+  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.textButton,required this.isSubscription,required this.goPopUntil, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -53,7 +54,7 @@ class _BoosterPageState extends State<BoosterPage> {
               backgroundColor: ColorsPallete.green60,
               borderColor: Colors.transparent,
               text: Text(
-                word.endingTest.toUpperCase(),
+                widget.textButton.toUpperCase(),
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
