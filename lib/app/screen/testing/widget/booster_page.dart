@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
@@ -10,6 +9,7 @@ import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
+import '../../../constants/physic_constants.dart';
 import '../../../features/testing/provider/testing_provider.dart';
 import '../../../models/testing/practice/boost.dart';
 import '../../../models/testing/practice/boost_model.dart';
@@ -62,6 +62,15 @@ class _BoosterPageState extends State<BoosterPage> {
                     testingProvider.resetTestOptions();
 
                     Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+                    // int count = 0;
+                    // Navigator.popUntil(context, (route) {
+                    //   if(count < 3) {
+                    //     count++;
+                    //     return true;
+                    //   } else {
+                    //     return false;
+                    //   }
+                    // });
                   });
 
 

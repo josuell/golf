@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../utils/common.dart';
@@ -41,6 +42,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   BoostModel? boostModel;
   late ProTips proTips;
   double average = 0;
+    bool showAllText=false;
 
   @override
   void initState() {
@@ -52,6 +54,8 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     average = physicReport!.reportAverageInPercent;
     boostModel = BoostModel(recommendation: physicReport!.recommendation,subscription: Boost(imageUrl: "imageUrl"));
   }
+
+
 
   @override
   Widget build(BuildContext context) {
@@ -72,27 +76,35 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
                       children: [
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              title: Text(
-                                word.proAdvice,
-                                style: textTheme.displayLarge!
-                                    .copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              subtitle: Text(
-                                proTips.tips,
-                                style: textTheme.displaySmall!,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              leading: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _profileImage(proTips.imageUrl),
-                                  Text(proTips.name)
-                                ],
+                        GestureDetector(
+                          onDoubleTap: (){
+                            setState(() {
+                             showAllText = !showAllText;
+                             print("on double tap :$showAllText");
+                            });
+                          },
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ListTile(
+                                title: Text(
+                                  word.proAdvice,
+                                  style: textTheme.displayLarge!
+                                      .copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: Text(
+                                  proTips.tips,
+                                  style: textTheme.displaySmall!,
+                                  maxLines: showAllText?null:1,
+                                  overflow: showAllText?  TextOverflow.visible:TextOverflow.ellipsis,
+                                ),
+                                leading: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _profileImage(proTips.imageUrl),
+                                    Text(proTips.name)
+                                  ],
+                                ),
                               ),
                             ),
                           ),
