@@ -37,7 +37,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp = (int.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0);
+    hcp = (int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       await provider.getAverageTestingPhysic();
     });

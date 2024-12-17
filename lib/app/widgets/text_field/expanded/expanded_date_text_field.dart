@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:intl/intl.dart';
 
 class ExpandedDateTextField extends StatefulWidget {
@@ -37,7 +38,7 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (widget.initialValue != null) {
         setState(() {
-          dateInputController.text = widget.initialValue!.toString();
+          dateInputController.text = FormatStringUtils.formattedDateString(widget.initialValue!.toString());
         });
       }
     });
@@ -90,6 +91,7 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
                       textAlign: TextAlign.end,
                       style: textTheme.displayMedium,
                       decoration: const InputDecoration(
+                        hintText: "DD/MM/YYYY",
                         border: OutlineInputBorder(
                           borderSide: BorderSide.none,
                         ),

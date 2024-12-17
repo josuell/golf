@@ -14,7 +14,7 @@ class ProfilProvider with ChangeNotifier {
   bool loadingTraining = false;
   bool loadingAnalyse = false;
 
-  ProfilModel profil = ProfilModel(userParameters: {"hcp": 0});
+  ProfilModel profil = ProfilModel();
   final ProfilService _service = ProfilService();
 
   List<ProgressionNoteModel> progressionNoteList = [];
@@ -54,18 +54,19 @@ class ProfilProvider with ChangeNotifier {
 
   resetProfil() {
     profil = ProfilModel(
-        email: "",
-        firstname: "",
-        lastname: "",
-        uuid: "",
-        phone: "",
-        imageUrl: "",
-        age: 0,
-        birthDate: DateTime.now(),
-        city: "",
-        country: "",
-        subscription: "",
-        userParameters: {"hcp": 0});
+      email: "",
+      firstname: "",
+      lastname: "",
+      uuid: "",
+      phone: "",
+      imageUrl: "",
+      age: 0,
+      birthDate: DateTime.now(),
+      city: "",
+      country: "",
+      subscription: "",
+      userParameters: UserParametersModel(hcp: 1.0),
+    );
   }
 
   Future<void> editProfilImage(String imagePath) async {
@@ -73,6 +74,18 @@ class ProfilProvider with ChangeNotifier {
       onLoading(true);
       var imageUrl = await _service.editProfilImage(imagePath);
       profil.imageUrl = imageUrl;
+      notifyListeners();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> editProfil(Map<String, dynamic> data) async {
+    try {
+      onLoading(true);
+      await _service.editProfil(data);
       notifyListeners();
     } catch (error) {
       throw Exception(error);
