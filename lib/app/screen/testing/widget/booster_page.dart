@@ -57,17 +57,16 @@ class _BoosterPageState extends State<BoosterPage> {
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                if(widget.goPopUntil.compareTo(word.start)==0){
                   TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                   await provider.getTestingHomeData(context).then((value) {
                     testingProvider.resetTestOptions();
-                    Navigator.of(context).popUntil(ModalRoute.withName(widget.goPopUntil));
+
+                    Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
                   });
-                }
-                else{
-                  Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+
+
                   // Navigator.of(context).pop();
-                }
+
               })
         ],
       );
