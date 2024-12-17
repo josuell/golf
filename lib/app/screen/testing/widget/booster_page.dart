@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
@@ -56,11 +57,16 @@ class _BoosterPageState extends State<BoosterPage> {
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                await provider.getTestingHomeData(context).then((value) {
-                  testingProvider.resetTestOptions();
-                  Navigator.of(context).popUntil(ModalRoute.withName(widget.goPopUntil));
-                });
+                  TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                  await provider.getTestingHomeData(context).then((value) {
+                    testingProvider.resetTestOptions();
+
+                    Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+                  });
+
+
+                  // Navigator.of(context).pop();
+
               })
         ],
       );

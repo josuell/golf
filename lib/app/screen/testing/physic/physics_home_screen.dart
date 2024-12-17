@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
@@ -36,10 +37,15 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp = (int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0);
+    hcp =  (profilProvider.profil.userParameters!=null?(int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0):0);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       await provider.getAverageTestingPhysic();
     });
+  }
+
+  @override
+  void didUpdateWidget(covariant PhysicsHomeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
   }
 
   @override
@@ -90,7 +96,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   provider.getSkillList().then((onValue) => pushWithoutNavBar(
                                       context,
                                       MaterialPageRoute(
-                                          settings: RouteSettings(name: word.startPhysicTesting),
+                                          settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
                                           builder: (_) => StartPhysicTesting(test: provider.tests))));
                                 },
                               ),
