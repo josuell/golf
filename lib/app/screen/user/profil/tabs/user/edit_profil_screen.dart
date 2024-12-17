@@ -53,6 +53,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
     profilModel = ProfilModel(
+      imageUrl: profilProvider.profil.imageUrl,
       lastname: profilProvider.profil.lastname,
       firstname: profilProvider.profil.firstname,
       birthDate: profilProvider.profil.birthDate,
@@ -234,7 +235,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                               initialValue: profilModel.birthDate,
                                               onValueChanged: (value) {
                                                 setState(() {
-                                                  profilModel.birthDate = DateTime.tryParse(value);
+                                                  profilModel.birthDate = value;
                                                   isEdited = true;
                                                 });
                                               },
@@ -432,44 +433,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                               ? ColorsPallete.green60
                                               : ColorsPallete.gray50,
                                           onPressed: () {
-                                            ProfilModel recentInfo = profilProvider.profil;
                                             if (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty) {
-                                              Map<String, dynamic> data = {};
-                                              if (profilModel.lastname != recentInfo.lastname) {
-                                                data.addAll({
-                                                  "lastname": profilModel.lastname,
-                                                });
-                                              }
-                                              if (profilModel.firstname != recentInfo.firstname) {
-                                                data.addAll({
-                                                  "firstname": profilModel.firstname,
-                                                });
-                                              }
-                                              if (profilModel.birthDate != recentInfo.birthDate) {
-                                                data.addAll({
-                                                  "birthdate": profilModel.birthDate,
-                                                });
-                                              }
-                                              if (profilModel.userParameters!.hcp != recentInfo.userParameters!.hcp) {
-                                                data.addAll({
-                                                  "hcp": profilModel.userParameters!.hcp,
-                                                });
-                                              }
-                                              if (profilModel.phone != recentInfo.phone) {
-                                                data.addAll({
-                                                  "phone": profilModel.phone,
-                                                });
-                                              }
-                                              if (profilModel.city != recentInfo.city) {
-                                                data.addAll({
-                                                  "city": profilModel.city,
-                                                });
-                                              }
-                                              if (profilModel.country != recentInfo.country) {
-                                                data.addAll({
-                                                  "country": profilModel.country,
-                                                });
-                                              }
+                                              Map<String, dynamic> data = createPostData(profilProvider);
                                               profilProvider.editProfil(data);
                                             }
                                           },
@@ -489,6 +454,47 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         ),
       );
     });
+  }
+
+  Map<String, dynamic> createPostData(ProfilProvider profilProvider) {
+    Map<String, dynamic> data = {};
+    ProfilModel recentInfo = profilProvider.profil;
+    if (profilModel.lastname != recentInfo.lastname) {
+      data.addAll({
+        "lastname": profilModel.lastname,
+      });
+    }
+    if (profilModel.firstname != recentInfo.firstname) {
+      data.addAll({
+        "firstname": profilModel.firstname,
+      });
+    }
+    if (profilModel.birthDate != recentInfo.birthDate) {
+      data.addAll({
+        "birthdate": profilModel.birthDate,
+      });
+    }
+    if (profilModel.userParameters!.hcp != recentInfo.userParameters!.hcp) {
+      data.addAll({
+        "hcp": profilModel.userParameters!.hcp,
+      });
+    }
+    if (profilModel.phone != recentInfo.phone) {
+      data.addAll({
+        "phone": profilModel.phone,
+      });
+    }
+    if (profilModel.city != recentInfo.city) {
+      data.addAll({
+        "city": profilModel.city,
+      });
+    }
+    if (profilModel.country != recentInfo.country) {
+      data.addAll({
+        "country": profilModel.country,
+      });
+    }
+    return data;
   }
 
   void errorDialog(String message, {void Function()? onCallback}) {

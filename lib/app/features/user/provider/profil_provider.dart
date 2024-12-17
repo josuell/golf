@@ -61,7 +61,7 @@ class ProfilProvider with ChangeNotifier {
       phone: "",
       imageUrl: "",
       age: 0,
-      birthDate: DateTime.now(),
+      birthDate: "",
       city: "",
       country: "",
       subscription: "",

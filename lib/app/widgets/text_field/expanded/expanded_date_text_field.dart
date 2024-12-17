@@ -7,9 +7,9 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:intl/intl.dart';
 
 class ExpandedDateTextField extends StatefulWidget {
-  final void Function(String value) onValueChanged;
+  final void Function(String valueParsed) onValueChanged;
   final void Function(bool hasError)? fieldValidatorStatus;
-  final DateTime? initialValue;
+  final String? initialValue;
   final double? height;
   final Color? dividerColor;
   final bool? addDivider;
@@ -68,7 +68,9 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
         });
 
         widget.onValueChanged(apiDateFormat);
-        widget.fieldValidatorStatus!(dateFieldValidate);
+        if (widget.fieldValidatorStatus != null) {
+          widget.fieldValidatorStatus!(dateFieldValidate);
+        }
       },
       child: SizedBox(
         height: widget.height,
