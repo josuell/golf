@@ -102,7 +102,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                           child: Column(
                             children: [
                               Padding(
-                                padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                                padding: const EdgeInsets.only(top: 8.0, bottom: 16),
                                 child: Text(
                                   physicTests.description ?? "",
                                   style: Theme.of(context)
@@ -158,6 +158,8 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                   redirectToTestingPhysic(provider,index);
                 },
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
                       height: 75,
@@ -191,7 +193,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
             padding: const EdgeInsets.only(top: 16.0),
             child: Container(
               width: double.infinity,
-              // height: 130,
+              height: 130,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
@@ -203,6 +205,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
                       height: 75,

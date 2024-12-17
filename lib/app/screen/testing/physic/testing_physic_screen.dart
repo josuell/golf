@@ -443,19 +443,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         text: word.validate.toUpperCase(),
         onPressed: () {
           provider.saveTesting(testSteps, skillName).then((onValue) {
-            redirectToPhysicReport();
+            redirectToPhysicReport(word);
           });
         },
       ),
     );
   }
 
-  void redirectToPhysicReport() {
+  void redirectToPhysicReport(AppLocalizations word) {
     pushScreen(
       context,
-      screen: const PhysicReportScreen(
-        title: "Bilan",
-        totalHcpLevel: ['', '', ''],
+      screen: PhysicReportScreen(
+        title: "${word.bilan} $skillName",
+        totalHcpLevel:const ['', '', ''],
         isSpeed: false,
       ),
     );
