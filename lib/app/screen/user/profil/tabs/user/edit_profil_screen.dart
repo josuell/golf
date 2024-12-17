@@ -46,6 +46,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
   ProfilModel profilModel = ProfilModel();
   TextEditingController countryController = TextEditingController();
   bool isEdited = false;
+  Future<void>? queue;
 
   @override
   void initState() {
@@ -53,12 +54,14 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
     profilModel = ProfilModel(
+      email: profilProvider.profil.imageUrl,
+      imageUrl: profilProvider.profil.imageUrl,
       lastname: profilProvider.profil.lastname,
       firstname: profilProvider.profil.firstname,
       birthDate: profilProvider.profil.birthDate,
       phone: profilProvider.profil.phone,
-      country: profilProvider.profil.phone,
-      city: profilProvider.profil.phone,
+      country: profilProvider.profil.country,
+      city: profilProvider.profil.city,
       userParameters: UserParametersModel(
         hcp: profilProvider.profil.userParameters!.hcp,
       ),
@@ -100,6 +103,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               });
               if (pickedImage != null) {
                 profilProvider.editProfilImage(pickedImage!.path);
+              } else {
+                queue;
               }
             },
           );
@@ -232,9 +237,10 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                             ),
                                             ExpandedDateTextField(
                                               initialValue: profilModel.birthDate,
-                                              onValueChanged: (value) {
+                                              onValueChanged: (value, datePicked) {
                                                 setState(() {
-                                                  profilModel.birthDate = DateTime.tryParse(value);
+                                                  profilModel.birthDate = value;
+                                                  profilModel.age = (DateTime.now().year - datePicked.year);
                                                   isEdited = true;
                                                 });
                                               },
@@ -358,6 +364,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                               child: ExpandedTextField(
                                                 controller: countryController,
                                                 enableInput: false,
+                                                initialValue:
+                                                    profilModel.country!.isEmpty ? "" : FormatStringUtils.getCountryName(profilModel.country!),
                                                 labelText: word.country,
                                                 hintText: word.yourCountry,
                                                 onChange: (value) {},
@@ -432,45 +440,14 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                               ? ColorsPallete.green60
                                               : ColorsPallete.gray50,
                                           onPressed: () {
-                                            ProfilModel recentInfo = profilProvider.profil;
                                             if (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty) {
-                                              Map<String, dynamic> data = {};
-                                              if (profilModel.lastname != recentInfo.lastname) {
-                                                data.addAll({
-                                                  "lastname": profilModel.lastname,
+                                              Map<String, dynamic> data = createPostData(profilProvider);
+                                              setState(() {
+                                                queue = profilProvider.editProfil(data, profil: profilModel).then((value) {
+                                                  // ignore: use_build_context_synchronously
+                                                  Navigator.of(context).pop();
                                                 });
-                                              }
-                                              if (profilModel.firstname != recentInfo.firstname) {
-                                                data.addAll({
-                                                  "firstname": profilModel.firstname,
-                                                });
-                                              }
-                                              if (profilModel.birthDate != recentInfo.birthDate) {
-                                                data.addAll({
-                                                  "birthdate": profilModel.birthDate,
-                                                });
-                                              }
-                                              if (profilModel.userParameters!.hcp != recentInfo.userParameters!.hcp) {
-                                                data.addAll({
-                                                  "hcp": profilModel.userParameters!.hcp,
-                                                });
-                                              }
-                                              if (profilModel.phone != recentInfo.phone) {
-                                                data.addAll({
-                                                  "phone": profilModel.phone,
-                                                });
-                                              }
-                                              if (profilModel.city != recentInfo.city) {
-                                                data.addAll({
-                                                  "city": profilModel.city,
-                                                });
-                                              }
-                                              if (profilModel.country != recentInfo.country) {
-                                                data.addAll({
-                                                  "country": profilModel.country,
-                                                });
-                                              }
-                                              profilProvider.editProfil(data);
+                                              });
                                             }
                                           },
                                         ),
@@ -489,6 +466,47 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         ),
       );
     });
+  }
+
+  Map<String, dynamic> createPostData(ProfilProvider profilProvider) {
+    Map<String, dynamic> data = {};
+    ProfilModel recentInfo = profilProvider.profil;
+    if (profilModel.lastname != recentInfo.lastname) {
+      data.addAll({
+        "lastname": profilModel.lastname,
+      });
+    }
+    if (profilModel.firstname != recentInfo.firstname) {
+      data.addAll({
+        "firstname": profilModel.firstname,
+      });
+    }
+    if (profilModel.birthDate != recentInfo.birthDate) {
+      data.addAll({
+        "birthdate": profilModel.birthDate,
+      });
+    }
+    if (profilModel.userParameters!.hcp != recentInfo.userParameters!.hcp) {
+      data.addAll({
+        "hcp": profilModel.userParameters!.hcp,
+      });
+    }
+    if (profilModel.phone != recentInfo.phone) {
+      data.addAll({
+        "phone": profilModel.phone,
+      });
+    }
+    if (profilModel.city != recentInfo.city) {
+      data.addAll({
+        "city": profilModel.city,
+      });
+    }
+    if (profilModel.country != recentInfo.country) {
+      data.addAll({
+        "country": profilModel.country,
+      });
+    }
+    return data;
   }
 
   void errorDialog(String message, {void Function()? onCallback}) {

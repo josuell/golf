@@ -6,6 +6,7 @@ import 'package:flutter_facebook_auth/flutter_facebook_auth.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:google_sign_in/google_sign_in.dart';
 import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
+import 'package:inside_golf_mobile/app/constants/status_code_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/service/auth_service.dart';
 import 'package:inside_golf_mobile/app/models/user/token.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -305,6 +306,31 @@ class AuthProvider with ChangeNotifier {
     } catch (e) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> changePassword(BuildContext context, {required Map<String, String> data}) async {
+    try {
+      onLoading(true);
+      await authService.changePassword(data);
+      onLoading(false);
+    } on DioException catch (error) {
+      if (error.response!.data["message"].toString().toLowerCase().contains(
+            StatusCodeConstants.wrongCurrentPassword.toLowerCase(),
+          )) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.wrongCurrentPassword;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      throw Exception();
     } finally {
       onLoading(false);
     }

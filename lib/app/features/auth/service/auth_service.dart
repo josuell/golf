@@ -60,6 +60,14 @@ class AuthService {
     return response.statusCode;
   }
 
+  Future<dynamic> changePassword(Map<String, String> data) async {
+    Response response = await api
+        .dio()
+        .then((methode) => methode.post(AuthEndPoint.changePassword, data: data))
+        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    return response.statusCode;
+  }
+
   Future<void> deleteFirebaseToken(String token) async {
     try {
       print(token);
