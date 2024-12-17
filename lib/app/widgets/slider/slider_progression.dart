@@ -108,9 +108,11 @@ class _SliderProgressionState extends State<SliderProgression> {
     );
   }
 }
+
 class CustomTrackShape extends SliderTrackShape {
   @override
-  void paint(PaintingContext context,
+  void paint(
+      PaintingContext context,
       Offset offset, {
         required Animation<double> enableAnimation,
         bool isDiscrete = false,
@@ -122,6 +124,7 @@ class CustomTrackShape extends SliderTrackShape {
         required Offset thumbCenter,
       }) {
     final double trackHeight = sliderTheme.trackHeight ?? 4.0;
+    final double thumbRadius = sliderTheme.thumbShape!.getPreferredSize(isEnabled,isDiscrete).width / 2;
     final double trackLeft = offset.dx;
     final double trackTop = offset.dy + (parentBox.size.height - trackHeight) / 2;
     final double trackWidth = parentBox.size.width - 2 * trackLeft;
@@ -134,20 +137,25 @@ class CustomTrackShape extends SliderTrackShape {
       ..color = sliderTheme.inactiveTrackColor!
       ..style = PaintingStyle.fill;
 
+    // Dessiner le track inactif avec des coins arrondis
     final inactiveTrackRect = RRect.fromLTRBR(
       trackLeft, trackTop, trackLeft + trackWidth, trackTop + trackHeight,
-      Radius.circular(trackHeight / 2),
+      Radius.circular(trackHeight / 2),  // Coins arrondis
     );
     context.canvas.drawRRect(inactiveTrackRect, inactiveTrackPaint);
 
-    final activeTrackWidth = thumbCenter.dx - trackLeft;
+    // Calculer la largeur du track actif en fonction de la position du thumb
+    double activeTrackWidth = thumbCenter.dx - trackLeft;
+    // Limiter la largeur du track actif pour éviter que le thumb dépasse
+    activeTrackWidth = activeTrackWidth.clamp(thumbRadius, trackWidth - thumbRadius);
+
     final activeTrackRect = RRect.fromLTRBR(
       trackLeft, trackTop, trackLeft + activeTrackWidth, trackTop + trackHeight,
-      Radius.circular(trackHeight / 2), // Coins arrondis
+      Radius.circular(trackHeight / 2),  // Coins arrondis
     );
     context.canvas.drawRRect(activeTrackRect, activeTrackPaint);
   }
-
+/*todo trouve un moyen de donne en parametre la largeur de l'ecran pour -+6 dans trackwidth et left*/
   @override
   Rect getPreferredRect({
     required RenderBox parentBox,
@@ -156,10 +164,11 @@ class CustomTrackShape extends SliderTrackShape {
     bool? isEnabled,
     bool? isDiscrete,
   }) {
-    final double trackWidth = parentBox.size.width - 2 * sliderTheme.trackHeight!;
-    final double trackLeft = sliderTheme.trackHeight!;
-    final double trackTop = (parentBox.size.height - sliderTheme.trackHeight!) / 2;
+    final double trackHeight = sliderTheme.trackHeight ?? 16.0;
+    final double trackWidth = parentBox.size.width-6;
+    final double trackLeft = offset.dx+6;
+    final double trackTop = (parentBox.size.height - trackHeight) / 2;
 
-    return Rect.fromLTWH(trackLeft + offset.dx, trackTop + offset.dy, trackWidth, sliderTheme.trackHeight!);
+    return Rect.fromLTWH(trackLeft, trackTop, trackWidth, trackHeight);
   }
 }
