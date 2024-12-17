@@ -43,12 +43,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<TestStep> testSteps = [];
   late PhysicTestingProvider provider;
   String skillName = "";
+  String skillLabel = "";
   bool isReadyToNext = false;
 
   @override
   void initState() {
     super.initState();
-    skillName = getSkillName();
+    skillName = getSkillNameAndSetLabel();
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     provider.getStepListBySkill(skillName).then((onValue) {
       testSteps = provider.stepList;
@@ -57,15 +58,22 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     });
   }
 
-  String getSkillName() {
+  void _setLabel(String label) => skillLabel = label;
+
+  String getSkillNameAndSetLabel() {
+    AppLocalizations word = AppLocalizations.of(context)!;
     switch (widget.physicSkillId) {
       case PhysicConstants.balanceId:
+        _setLabel(word.stability);
         return PhysicConstants.balance;
       case PhysicConstants.powerId:
+        _setLabel(word.power);
         return PhysicConstants.power;
       case PhysicConstants.flexibilityId:
+        _setLabel(word.flexibility);
         return PhysicConstants.flexibility;
       case PhysicConstants.coordinationId:
+        _setLabel(word.coordination);
         return PhysicConstants.coordination;
       default:
         return "";
@@ -91,6 +99,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void _previousSteps() {
     setState(() {
+      isReadyToNext = true;
       _currentIndex--;
       setCurrentData();
       updateIsLastStep();
@@ -441,19 +450,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         text: word.validate.toUpperCase(),
         onPressed: () {
           provider.saveTesting(testSteps, skillName).then((onValue) {
-            redirectToPhysicReport();
+            redirectToPhysicReport(word);
           });
         },
       ),
     );
   }
 
-  void redirectToPhysicReport() {
+  void redirectToPhysicReport(AppLocalizations word) {
     pushScreen(
       context,
-      screen: const PhysicReportScreen(
-        title: "Bilan",
-        totalHcpLevel: ['', '', ''],
+      screen: PhysicReportScreen(
+        title: "${word.report} $skillLabel ",
+        totalHcpLevel: const ['', '', ''],
         isSpeed: false,
       ),
     );

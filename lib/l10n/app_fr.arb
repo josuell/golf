@@ -314,5 +314,6 @@
     "dropDownChoice":"Veuillez choisir une valeur",
     "appSubScription":"Abonnes-toi à l’App",
     "physicRecommendation": "Je vous recommande:",
-    "startPhysicTesting":"start physic testing"
+    "startPhysicTesting":"start physic testing",
+    "report":"Bilan"
 }
