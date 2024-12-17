@@ -148,6 +148,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
         Expanded(
           child: SliderProgression(average, totalHcp),
         ),
+        const Gap(4),
         Padding(
           padding: const EdgeInsets.symmetric(vertical: 8.0),
           child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),

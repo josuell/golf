@@ -248,6 +248,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           ),
           const Gap(4),
           Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
+          const Gap(4),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
