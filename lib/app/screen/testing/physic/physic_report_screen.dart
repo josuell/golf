@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
@@ -109,7 +110,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: BoosterPage(
-                      goPopUntil: word.startPhysicTesting,
+                      goPopUntil: PhysicConstants.startPhysicTesting,
                       recommendationMessage: word.physicRecommendation,
                       suggestionMessage: word.subscriptionApp,
                       recommendations: boostModel,

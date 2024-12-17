@@ -50,18 +50,17 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           lineWidth: 8,
           textPadding: const EdgeInsets.all(0),
           percent: test.percentage! / 100,
-          // test.percentage,
           labelValue: test.percentage!.toInt().toString(),
           labelIndicator: "%",
           labelIndicatorStyle: Theme.of(context)
               .textTheme
               .displaySmall!
-              .copyWith(color: Colors.white, fontSize: 12),
+              .copyWith(color: Colors.white),
           backgroundColor: ColorsPallete.blue,
           labelValueStyle: Theme.of(context)
               .textTheme
               .titleLarge!
-              .copyWith(color: Colors.white, fontSize:((test.percentage!)==100)?28: 32),
+              .copyWith(color: Colors.white, fontSize:((test.percentage!)==100)?28: 30),
           alignmentText: true,
           isAlignedHorizontally: true,
           color: ColorsPallete.purple60,
