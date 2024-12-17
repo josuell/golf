@@ -315,5 +315,7 @@
     "appSubScription":"Abonnes-toi à l’App",
     "physicRecommendation": "Je vous recommande:",
     "startPhysicTesting":"start physic testing",
-    "report":"Bilan"
+    "report":"Bilan",
+    "man":"Homme",
+    "woman": "Femme"
 }

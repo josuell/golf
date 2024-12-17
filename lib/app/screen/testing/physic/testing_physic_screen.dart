@@ -46,6 +46,11 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   String skillLabel = "";
   bool isReadyToNext = false;
 
+  List<String> genders = [];
+  String selectedGender = "";
+  int selectedGenderId = 0;
+  List<ScoreRangeModel> scoreRanges = [];
+
   @override
   void initState() {
     super.initState();
@@ -55,20 +60,25 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    skillName = getSkillNameAndSetLabel();
+    AppLocalizations word = AppLocalizations.of(context)!;
+    genders = [word.man, word.woman];
+    selectedGender = genders.first;
+    skillName = getSkillNameAndSetLabel(word);
     provider.getStepListBySkill(skillName).then((onValue) {
       setState(() {
         testSteps = provider.stepList;
         setCurrentData();
         _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
+        scoreRanges = currentStep.metaData!;
       });
     });
   }
 
   void _setLabel(String label) => skillLabel = label.toLowerCase();
 
-  String getSkillNameAndSetLabel() {
-    AppLocalizations word = AppLocalizations.of(context)!;
+  bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
+
+  String getSkillNameAndSetLabel(AppLocalizations word) {
     switch (widget.physicSkillId) {
       case PhysicConstants.balanceId:
         _setLabel(word.stability);
@@ -114,7 +124,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     });
   }
 
-  void setCurrentData() => currentStep = testSteps[_currentIndex];
+  void setCurrentData() {
+    currentStep = testSteps[_currentIndex];
+    scoreRanges = currentStep.metaData!;
+  }
 
   void resetPercentage() {
     setState(() {
@@ -272,8 +285,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   List<Widget> _buildWidgetList(Widget Function(ScoreRangeModel) buildWidget) {
     List<Widget> widgets = [];
-    List<ScoreRangeModel> scoreRanges = currentStep.metaData!;
-
     for (int i = 0; i < scoreRanges.length; i++) {
       widgets.add(buildWidget(scoreRanges[i]));
       if (i < scoreRanges.length - 1) {
@@ -287,14 +298,27 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
     AppLocalizations word = AppLocalizations.of(context)!;
+    if (isSkillPower()) {
+      return [customCircularProgress(textTheme, word, scoreRanges[selectedGenderId])];
+    }
     return _buildWidgetList(
         (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
   }
 
-  Row _buildDropdowns() {
+  Widget _buildDropdowns() {
+    List<Widget> dropdownList = _buildDropdownsList();
+    print("dropdownlist $dropdownList");
+    if (isSkillPower()) {
+      return Column(children: [
+        _buildDropdownGender(),
+        const SizedBox(height: 16),
+        dropdownHideUnderline(scoreRanges[selectedGenderId]),
+      ]);
+    }
     return Row(
-        mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-        children: _buildDropdownsList());
+      mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+      children: dropdownList,
+    );
   }
 
   Expanded _buildDropdown(ScoreRangeModel scoreRange) {
@@ -306,22 +330,22 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel scoreRange) {
+  DropdownButtonHideUnderline _buildDropdownGender() {
+    return dropdownHideUnderline(null);
+  }
+
+  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel? scoreRange) {
     AppLocalizations word = AppLocalizations.of(context)!;
+    bool isRangeNotNull = scoreRange != null;
+    List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
+
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
-          value: scoreRange.selectedValue,
-          hint: Padding(
-            padding: const EdgeInsets.all(16.0),
-            child: Text(word.dropDownChoice,
-                style: Theme.of(context)
-                    .textTheme
-                    .displayLarge!
-                    .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold)),
-          ),
+          value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
+          hint: hint(word),
           icon: _buildArrowDown(),
           iconSize: 24,
           style: Theme.of(context)
@@ -332,17 +356,32 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           onChanged: (String? value) {
             setState(() {
               isReadyToNext = true;
-              scoreRange.selectedValue = value;
-              currentStep.setPercentage();
+              if (isRangeNotNull) {
+                scoreRange.selectedValue = value;
+                currentStep.setPercentage();
+              } else {
+                selectedGender = value!;
+                selectedGenderId = genders.indexOf(value);
+              }
             });
           },
           isExpanded: true,
-          items:
-              scoreRange.getDropdownList().map<DropdownMenuItem<String>>((String value) {
+          items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
           }).toList(),
         ),
       ),
+    );
+  }
+
+  Padding hint(AppLocalizations word) {
+    return Padding(
+      padding: const EdgeInsets.all(16.0),
+      child: Text(word.dropDownChoice,
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold)),
     );
   }
 
@@ -380,7 +419,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   CustomCircularProgress customCircularProgress(
-      TextTheme textTheme, AppLocalizations word, ScoreRangeModel scoreRange) {
+    TextTheme textTheme,
+    AppLocalizations word,
+    ScoreRangeModel scoreRange,
+  ) {
     double availableWidth = MediaQuery.of(context).size.width * 0.4;
     double itemSize = availableWidth / 2.5;
     return CustomCircularProgress(
