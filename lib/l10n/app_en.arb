@@ -193,6 +193,10 @@
     "@userNotCreatedError": {
         "description": "Votre compte n'a pas été créé. Veuillez réessayer!"
     },
+    "wrongCurrentPassword": "Le mot de passe actuel est incorrect!",
+    "@wrongCurrentPassword": {
+        "description": "Le mot de passe actuel est incorrect!"
+    },
     "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement!",
     "@unexpectedError": {
         "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"

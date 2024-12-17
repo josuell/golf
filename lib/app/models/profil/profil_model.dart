@@ -24,7 +24,7 @@ class ProfilModel {
       phone: json["phone"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
       age: json["age"] ?? 0,
-      birthDate: json["birthdate"],
+      birthDate: json["birthdate"] ?? "",
       country: json["countryCode"] ?? "",
       city: json["city"] ?? "",
       subscription: json["subscription"] ?? "",
@@ -59,7 +59,16 @@ class UserParametersModel {
 
   factory UserParametersModel.fromJson(Map<String, dynamic> json) {
     return UserParametersModel(
-      hcp: double.tryParse(json["hcp"].toString()),
+      hcp: _limitHcp(double.tryParse(json["hcp"].toString())!),
     );
+  }
+
+  static double _limitHcp(double hcp) {
+    if (hcp >= 53.9) {
+      return 53.9;
+    } else if (hcp <= -7) {
+      return -7;
+    }
+    return hcp;
   }
 }

@@ -334,6 +334,30 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                       : (isPasswordFieldValidate && isConfirmPasswordFieldValidate);
                   if (_formPasswordKey.currentState!.validate() && isFormFieldValidate) {
                     if (widget.isChangingPassword!) {
+                      await authProvider
+                          .changePassword(
+                            context,
+                            data: {
+                              "current_password": actualPassword,
+                              "new_password": password,
+                              "confirm_password": confirmPassword,
+                            },
+                          )
+                          .then(
+                            (value) => successDialog(
+                              word.resetNewPasswordSuccess,
+                              onCallback: () {
+                                Future.delayed(const Duration(milliseconds: 700), () {
+                                  Navigator.of(context).pop();
+                                });
+                              },
+                            ),
+                          )
+                          .onError(
+                            (error, stackTrace) => errorDialog(
+                              authProvider.errorMessage,
+                            ),
+                          );
                     } else {
                       await authProvider
                           .resetPassword(

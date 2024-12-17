@@ -53,7 +53,7 @@ class ProfilService {
     try {
       Response response = await api
           .dio()
-          .then((request) => request.post(ProfilEndPoint.editProfilImage, data: data))
+          .then((request) => request.post(ProfilEndPoint.editProfil, data: data))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return response.data;
     } on DioException catch (error) {

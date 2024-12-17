@@ -3,11 +3,10 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:intl/intl.dart';
 
 class ExpandedDateTextField extends StatefulWidget {
-  final void Function(String valueParsed) onValueChanged;
+  final void Function(String valueParsed, DateTime dateTime) onValueChanged;
   final void Function(bool hasError)? fieldValidatorStatus;
   final String? initialValue;
   final double? height;
@@ -32,16 +31,28 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
   bool dateFieldValidate = false;
   TextEditingController dateInputController = TextEditingController();
 
+  String _parseDate(String dateString) {
+    DateTime date = DateTime.tryParse(dateString)!;
+    String formattedDateString = DateFormat("dd/MM/yyyy").format(date);
+    return formattedDateString;
+  }
+
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       if (widget.initialValue != null) {
         setState(() {
-          dateInputController.text = FormatStringUtils.formattedDateString(widget.initialValue!.toString());
+          dateInputController.text = _parseDate(widget.initialValue!);
         });
       }
     });
+  }
+
+  String _formatDateWithTimeZone(DateTime date) {
+    String timeZoneOffset = date.timeZoneOffset.inHours >= 0 ? '+00:00' : '-00:00';
+
+    return '${date.toIso8601String().split('.')[0]}$timeZoneOffset';
   }
 
   @override
@@ -54,7 +65,7 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
         List<DateTime?>? datePicked = await datePicker(word, textTheme);
         setState(() {
           if (datePicked != null) {
-            apiDateFormat = DateFormat("yyyy/MM/dd", "fr_FR").format(datePicked[0]!);
+            apiDateFormat = _formatDateWithTimeZone(datePicked[0]!);
             String formattedDateString = DateFormat("dd/MM/yyyy", "fr_FR").format(datePicked[0]!);
             dateFieldValidate = true;
             dateInputController.text = formattedDateString;
@@ -67,7 +78,7 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
           }
         });
 
-        widget.onValueChanged(apiDateFormat);
+        widget.onValueChanged(apiDateFormat, datePicked![0]!);
         if (widget.fieldValidatorStatus != null) {
           widget.fieldValidatorStatus!(dateFieldValidate);
         }

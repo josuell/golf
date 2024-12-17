@@ -39,6 +39,22 @@ class ProfilProvider with ChangeNotifier {
     }
   }
 
+  void setProfil(ProfilModel profil) {
+    this.profil = ProfilModel(
+      imageUrl: profil.imageUrl,
+      lastname: profil.lastname,
+      firstname: profil.firstname,
+      birthDate: profil.birthDate,
+      phone: profil.phone,
+      country: profil.country,
+      city: profil.city,
+      userParameters: UserParametersModel(
+        hcp: profil.userParameters!.hcp,
+      ),
+    );
+    notifyListeners();
+  }
+
   Future<void> getProfil(BuildContext context) async {
     try {
       onLoading(true);
@@ -76,18 +92,20 @@ class ProfilProvider with ChangeNotifier {
       profil.imageUrl = imageUrl;
       notifyListeners();
     } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);
     }
   }
 
-  Future<void> editProfil(Map<String, dynamic> data) async {
+  Future<void> editProfil(Map<String, dynamic> data, {ProfilModel? profil}) async {
     try {
       onLoading(true);
       await _service.editProfil(data);
-      notifyListeners();
+      setProfil(profil!);
     } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);
