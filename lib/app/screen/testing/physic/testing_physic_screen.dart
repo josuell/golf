@@ -49,16 +49,23 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   @override
   void initState() {
     super.initState();
-    skillName = getSkillNameAndSetLabel();
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+    skillName = getSkillNameAndSetLabel();
     provider.getStepListBySkill(skillName).then((onValue) {
-      testSteps = provider.stepList;
-      setCurrentData();
-      _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
+      setState(() {
+        testSteps = provider.stepList;
+        setCurrentData();
+        _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
+      });
     });
   }
 
-  void _setLabel(String label) => skillLabel = label;
+  void _setLabel(String label) => skillLabel = label.toLowerCase();
 
   String getSkillNameAndSetLabel() {
     AppLocalizations word = AppLocalizations.of(context)!;

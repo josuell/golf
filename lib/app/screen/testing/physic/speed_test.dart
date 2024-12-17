@@ -256,7 +256,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                   //   redirectToPhysicReport();
                                   // });
                                   provider.setPhysicReport();
-                                  redirectToPhysicReport();
+                                  redirectToPhysicReport(word);
                                 }
                               }),
                         )
@@ -270,12 +270,12 @@ class _SpeedTestState extends State<SpeedTest> {
     );
   }
 
-  void redirectToPhysicReport() {
+  void redirectToPhysicReport(AppLocalizations word) {
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (_) => const PhysicReportScreen(
-                  title: "vitesse",
+            builder: (_) =>  PhysicReportScreen(
+                  title: "${word.report} ${word.speed} ",
                   totalHcpLevel: [
                     'Négatif',
                     '0Hcp',
