@@ -35,6 +35,7 @@ class _SliderProgressionState extends State<SliderProgression> {
 
   @override
   Widget build(BuildContext context) {
+    int reduxSize = MediaQuery.of(context).size.width.toInt();
     return SizedBox(
       height: 50,
       child: Stack(
@@ -54,8 +55,9 @@ class _SliderProgressionState extends State<SliderProgression> {
                 inactiveTickMarkColor: Colors.white,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8.0),
                 overlayShape: SliderComponentShape.noOverlay,
-                trackShape: CustomTrackShape(),
+                trackShape: CustomTrackShape(reduxSize~/55),
               ),
+
               child: Slider(
                 value: _sliderValue,
                 min: 0,
@@ -110,6 +112,9 @@ class _SliderProgressionState extends State<SliderProgression> {
 }
 
 class CustomTrackShape extends SliderTrackShape {
+  final int reduceSize;
+  CustomTrackShape(this.reduceSize);
+
   @override
   void paint(
       PaintingContext context,
@@ -137,25 +142,22 @@ class CustomTrackShape extends SliderTrackShape {
       ..color = sliderTheme.inactiveTrackColor!
       ..style = PaintingStyle.fill;
 
-    // Dessiner le track inactif avec des coins arrondis
     final inactiveTrackRect = RRect.fromLTRBR(
       trackLeft, trackTop, trackLeft + trackWidth, trackTop + trackHeight,
-      Radius.circular(trackHeight / 2),  // Coins arrondis
+      Radius.circular(trackHeight / 2),
     );
     context.canvas.drawRRect(inactiveTrackRect, inactiveTrackPaint);
 
-    // Calculer la largeur du track actif en fonction de la position du thumb
     double activeTrackWidth = thumbCenter.dx - trackLeft;
-    // Limiter la largeur du track actif pour éviter que le thumb dépasse
     activeTrackWidth = activeTrackWidth.clamp(thumbRadius, trackWidth - thumbRadius);
 
     final activeTrackRect = RRect.fromLTRBR(
       trackLeft, trackTop, trackLeft + activeTrackWidth, trackTop + trackHeight,
-      Radius.circular(trackHeight / 2),  // Coins arrondis
+      Radius.circular(trackHeight / 2),
     );
     context.canvas.drawRRect(activeTrackRect, activeTrackPaint);
   }
-/*todo trouve un moyen de donne en parametre la largeur de l'ecran pour -+6 dans trackwidth et left*/
+
   @override
   Rect getPreferredRect({
     required RenderBox parentBox,
@@ -165,10 +167,12 @@ class CustomTrackShape extends SliderTrackShape {
     bool? isDiscrete,
   }) {
     final double trackHeight = sliderTheme.trackHeight ?? 16.0;
-    final double trackWidth = parentBox.size.width-6;
-    final double trackLeft = offset.dx+6;
+    final double trackWidth = parentBox.size.width-(reduceSize*2.2);
+    final double trackLeft = offset.dx+reduceSize;
     final double trackTop = (parentBox.size.height - trackHeight) / 2;
 
     return Rect.fromLTWH(trackLeft, trackTop, trackWidth, trackHeight);
   }
+
+
 }
