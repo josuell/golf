@@ -86,7 +86,9 @@ class PhysicService {
         });
       }
       Dio dio = await _api.dio();
+      print("alefa $testingData");
       Response response = await dio.post(endPoint, data: testingData);
+      print("response $response");
       if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);
       return null;
     } catch (e) {
