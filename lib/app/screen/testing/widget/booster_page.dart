@@ -67,6 +67,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
+                print("run");
                 TestingHomeProvider provider =
                     Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
