@@ -62,15 +62,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     testingProvider.resetTestOptions();
 
                     Navigator.popUntil(context,ModalRoute.withName(widget.goPopUntil));
-                    // int count = 0;
-                    // Navigator.popUntil(context, (route) {
-                    //   if(count < 3) {
-                    //     count++;
-                    //     return true;
-                    //   } else {
-                    //     return false;
-                    //   }
-                    // });
+
                   });
 
 

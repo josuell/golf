@@ -53,7 +53,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     average = physicReport!.reportAverage;
     boostModel = BoostModel(
         recommendation: physicReport!.recommendation,
-        subscription: Boost(imageUrl: "imageUrl"));
+        subscription: physicReport!.subscription);
   }
 
   @override

@@ -4,6 +4,8 @@ import 'package:inside_golf_mobile/app/models/testing/physic/test_step.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:json_annotation/json_annotation.dart';
 
+import '../practice/boost.dart';
+
 part 'physic_report.g.dart';
 
 @JsonSerializable()
@@ -13,6 +15,7 @@ class PhysicReport {
   final List<TestStep>? casesResult;
   /*todo:  miova class BoostModel*/
   final DetailRecommendation recommendation;
+  final Boost subscription;
   final double? speed;
   final SpeedDistance? distanceCarry;
   final SpeedDistance? distanceTotal;
@@ -22,6 +25,7 @@ class PhysicReport {
       required this.proTips,
       required this.casesResult,
       required this.recommendation,
+      required this.subscription,
       this.speed,
       this.distanceCarry,
       this.distanceTotal});
