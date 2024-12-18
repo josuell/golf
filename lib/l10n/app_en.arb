@@ -8,6 +8,10 @@
     "@endingTest": {
         "description": "Terminer le test"
     },
+    "ending": "Terminer",
+    "@ending": {
+        "description": "Terminer"
+    },
     "recommendation": "Nous vous recommandons:",
     "@recommendation": {
         "description": "Nous vous recommandons:"
@@ -743,6 +747,10 @@
     "@fileTooLarge": {
         "description": "L'image ne doit pas dépasser 10 Mb"
     },
+    "bilan":"Bilan",
+    "@bilan": {
+        "description": "Bilan"
+    },
     "permissionsSettingsMessage" : "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application",
     "@permissionsSettingsMessage": {
         "description": "Veuillez accepté les permissions necessaire pour continuer à utiliser l'application"
@@ -1310,9 +1318,9 @@
     "@chooseTest":{
         "description":"Choisir votre test"
     },
-    "proAdvice":"Conseil du pro",
+    "proAdvice":"Conseils du pro",
     "@proAdvice":{
-        "description":"Conseil du pro"
+        "description":"Conseils du pro"
     },
     "dropDownChoice":"Veuillez choisir une valeur",
     "@dropDownChoice":{
@@ -1322,4 +1330,5 @@
     "@appSubScription":{
         "description":"Abonnes-toi à l’App"
     }
+
 }

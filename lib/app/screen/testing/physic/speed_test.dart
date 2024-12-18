@@ -38,9 +38,6 @@ class _SpeedTestState extends State<SpeedTest> {
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     speedData = provider.speedData!;
     provider.setCategories();
-
-    // selectedCategory = provider.categories.first;
-    // selectedSpeed = provider.speeds.first;
     _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
   }
 
@@ -251,10 +248,6 @@ class _SpeedTestState extends State<SpeedTest> {
                               onPressed: () async {
                                 if (_formKey.currentState!.validate()) {
                                   print("Distance value ${controller.text}");
-                                  // provider.setDistanceFromString(controller.text);
-                                  // provider.saveSpeedTesting().then((onValue) {
-                                  //   redirectToPhysicReport();
-                                  // });
                                   provider.setPhysicReport();
                                   redirectToPhysicReport();
                                 }
