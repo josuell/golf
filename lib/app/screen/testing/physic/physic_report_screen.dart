@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
-import 'package:inside_golf_mobile/app/models/testing/practice/boost.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
@@ -53,7 +52,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     average = physicReport!.reportAverage;
     boostModel = BoostModel(
         recommendation: physicReport!.recommendation,
-        subscription: Boost(imageUrl: "imageUrl"));
+        subscription: physicReport!.subscription);
   }
 
   @override
@@ -143,9 +142,9 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       children: [
         percentageText(textTheme, "0%"),
         const Gap(4),
-        if (average > -1)
+        // if (average > -1)
           Expanded(
-            child: SliderProgression(average, totalHcp),
+            child: SliderProgression(maProgression: average,totalHcpLevel:  totalHcp,isSpeed: widget.isSpeed,),
           ),
         percentageText(textTheme, "100%")
       ],

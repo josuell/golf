@@ -149,6 +149,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           child: ListTile(
             title: Text(
               title,
+              textAlign: TextAlign.center,
               style: Theme.of(context)
                   .textTheme
                   .displayLarge!
@@ -156,6 +157,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             ),
             subtitle: Text(
               message,
+              textAlign: TextAlign.center,
               style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
             ),
           ),
@@ -169,6 +171,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             children: [
               Text(
                 mesure,
+                textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
                     .titleSmall!
@@ -176,6 +179,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
               ),
               Text(
                 unite,
+                textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
                     .displaySmall!

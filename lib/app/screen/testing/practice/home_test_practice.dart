@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/practice/testing_practice_home_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/starting_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -33,7 +34,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations word = AppLocalizations.of(context)!;
+    AppLocalizations? word = AppLocalizations.of(context);
     return Scaffold(
         appBar: AppBar(
           toolbarHeight: 0,
@@ -50,7 +51,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                   testingProvider.resetErrorValue();
                   DialogUtils.showMessageDialog(
                     context,
-                    text: word.taskUnresolved,
+                    text: word!.taskUnresolved,
                     dialogType: DialogType.error,
                     primaryButtonText: word.ok,
                     autoCloseOnPrimaryButtonClicked: true,
@@ -73,7 +74,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                           width: MediaQuery.of(context).size.width,
                           child: CustomAppBar(
                             // isWhite: true,
-                            title: word.chooseYourTest,
+                            title: word?.chooseYourTest,
                           ),
                         ),
                       ),
