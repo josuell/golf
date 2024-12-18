@@ -3,8 +3,11 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/practice/practice_home_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -23,7 +26,14 @@ class BoosterPage extends StatefulWidget {
   final String textButton;
   final String goPopUntil;
 
-  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.textButton,required this.isSubscription,required this.goPopUntil, super.key});
+  const BoosterPage(
+      {required this.recommendationMessage,
+      required this.recommendations,
+      required this.suggestionMessage,
+      required this.isSubscription,
+      required this.goPopUntil,
+      super.key,
+      required this.textButton});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -53,36 +63,28 @@ class _BoosterPageState extends State<BoosterPage> {
               backgroundColor: ColorsPallete.green60,
               borderColor: Colors.transparent,
               text: Text(
-                widget.textButton.toUpperCase(),
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                word.endingTest.toUpperCase(),
+                style: const TextStyle(
+                    fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                  TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                  await provider.getTestingHomeData(context).then((value) {
-                    testingProvider.resetTestOptions();
-
-                    Navigator.popUntil(context,ModalRoute.withName(widget.goPopUntil));
-                    // int count = 0;
-                    // Navigator.popUntil(context, (route) {
-                    //   if(count < 3) {
-                    //     count++;
-                    //     return true;
-                    //   } else {
-                    //     return false;
-                    //   }
-                    // });
-                  });
-
-
-                  // Navigator.of(context).pop();
-
+                print("run");
+                TestingHomeProvider provider =
+                    Provider.of<TestingHomeProvider>(context, listen: false);
+                await provider.getTestingHomeData(context).then((value) {
+                  testingProvider.resetTestOptions();
+                });
+                for (var i = 0; i < 3; i++) {
+                  Navigator.of(context).pop();
+                }
               })
         ],
       );
     });
   }
 
-  Row _buildBoost(DetailRecommendation? recommendation, Boost? boost, bool isSubscription, AppLocalizations word) {
+  Row _buildBoost(DetailRecommendation? recommendation, Boost? boost,
+      bool isSubscription, AppLocalizations word) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -109,7 +111,10 @@ class _BoosterPageState extends State<BoosterPage> {
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            wordSpacing: 2.0,
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -140,7 +145,11 @@ class _BoosterPageState extends State<BoosterPage> {
                   height: 60,
                   color: ColorsPallete.blue80,
                 ),
-                Center(child: Text(word.where, style: const TextStyle(color: ColorsPallete.blue80, fontWeight: FontWeight.bold))),
+                Center(
+                    child: Text(word.where,
+                        style: const TextStyle(
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.bold))),
                 Container(
                   width: 1,
                   height: 60,
@@ -154,10 +163,17 @@ class _BoosterPageState extends State<BoosterPage> {
             child: InkWell(
               onTap: () {
                 if (isSubscription) {
-                  Navigator.of(context).push(MaterialPageRoute(builder: (_) => const SubscriptionScreen(isFromPhysic: true,)));
+                  Navigator.of(context).push(MaterialPageRoute(
+                      builder: (_) => const SubscriptionScreen(
+                            isFromPhysic: true,
+                          )));
                 } else {
-                  SpeedTrainingModel speedTraining =
-                      SpeedTrainingModel(id: boost.id!, uuid: boost.uuid!, imageUrl: boost.imageUrl, title: boost.title!, isActive: boost.isActive!);
+                  SpeedTrainingModel speedTraining = SpeedTrainingModel(
+                      id: boost.id!,
+                      uuid: boost.uuid!,
+                      imageUrl: boost.imageUrl,
+                      title: boost.title!,
+                      isActive: boost.isActive!);
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => SubThemeScreen(
                             speedTraining: speedTraining,
@@ -176,7 +192,10 @@ class _BoosterPageState extends State<BoosterPage> {
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            wordSpacing: 2.0,
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
