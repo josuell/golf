@@ -316,6 +316,7 @@
   "categoryHint": "Choisir votre catégorie",
   "resultHint": "Votre résultat suite au test",
   "appSubScription": "Abonnes-toi à l’App",
+  "startPhysicTesting": "start physic testing",
   "physicRecommendation": "Je vous recommande:",
   "uploadVideoError": "L'import de la vidéo a échoué! Veuillez réessayer!",
   "retry": "Réessayer",

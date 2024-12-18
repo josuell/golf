@@ -193,8 +193,6 @@
     "description": "Votre compte n'a pas été créé. Veuillez réessayer!"
   },
   "wrongCurrentPassword": "Le mot de passe actuel est incorrect!",
-
-  "wrongCurrentPassword": "Le mot de passe actuel est incorrect!",
   "@wrongCurrentPassword": {
     "description": "Le mot de passe actuel est incorrect!"
   },
