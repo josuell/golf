@@ -1,86 +1,86 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
+import '../../../widgets/avatar/network_circle_avatar.dart';
 
 class IndexEstime extends StatefulWidget {
-  final double? indexEstime;
-
-  const IndexEstime({this.indexEstime, super.key});
+  const IndexEstime({super.key});
 
   @override
   State<IndexEstime> createState() => _IndexEstimeState();
 }
 
 class _IndexEstimeState extends State<IndexEstime> {
-  double? myIndex = 0.0;
-
   @override
   void initState() {
     super.initState();
-    myIndex = widget.indexEstime;
   }
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      mainAxisAlignment: MainAxisAlignment.spaceBetween,
-      children: [
-        Stack(
-          children: [
-            Container(
-              width: 79,
-              height: 78,
-              decoration: BoxDecoration(
-                  color: ColorsPallete.green60,
-                  shape: BoxShape.circle,
-                  border: Border.all(color: ColorsPallete.green90, width: 2)),
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Text(
-                    (myIndex != null) ? "$myIndex" : "-",
-                    style: const TextStyle(
-                      fontSize: 18,
-                      color: Colors.white,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const Text(
-                    "Hcp",
-                    style: TextStyle(
-                      fontWeight: FontWeight.bold,
-                      color: Colors.white,
-                    ),
-                  ),
-                ],
-              ),
-            ),
-            Positioned(
-              right: 0,
-              top: 0,
-              child: Container(
-                width: 30,
-                height: 30,
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return Consumer<TestingProvider>(builder: (context, provider, _) {
+      return Column(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        children: [
+          Stack(
+            children: [
+              Container(
+                width: 83,
+                height: 78,
                 decoration: BoxDecoration(
-                    color: ColorsPallete.blue10,
+                    color: ColorsPallete.green60,
                     shape: BoxShape.circle,
                     border: Border.all(color: ColorsPallete.green90, width: 2)),
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    Image.asset('assets/images/putter-1.png')
+                    Text(
+                      (provider.getHCP() != null)
+                          ? provider.getHCPString()
+                          : "-",
+                      style: Theme.of(context).textTheme.titleMedium!.copyWith(
+                          color: Colors.white,
+                          fontWeight: FontWeight.bold,
+                          fontSize: provider.getHCPFontSize()),
+                    ),
+                    Text(
+                      word.hcp,
+                      style: Theme.of(context)
+                          .textTheme
+                          .displayMedium!
+                          .copyWith(
+                              color: Colors.white, fontWeight: FontWeight.bold),
+                    ),
                   ],
                 ),
               ),
-            ),
-          ],
-        ),
-        const Text(
-          "Index estimé",
-          style: TextStyle(
-              fontWeight: FontWeight.bold, color: ColorsPallete.blue80),
-        )
-      ],
-    );
+              Positioned(
+                right: 0,
+                top: 0,
+                child: NetworkCircleAvatar(
+                    borderColor: ColorsPallete.green90,
+                    size: 24,
+                    imageUrl:
+                        Provider.of<ProfilProvider>(context, listen: false)
+                            .profil
+                            .imageUrl),
+              ),
+            ],
+          ),
+          Text(
+            word.indexEstime,
+            style: Theme.of(context)
+                .textTheme
+                .displayLarge!
+                .copyWith(fontWeight: FontWeight.bold),
+          )
+        ],
+      );
+    });
   }
 }

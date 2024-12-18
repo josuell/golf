@@ -2,7 +2,7 @@ import 'dart:async';
 
 import 'package:app_links/app_links.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
-import 'package:country_code_picker/country_code_picker.dart';
+import 'package:country_picker/country_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
@@ -19,7 +19,8 @@ import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart
 import 'package:inside_golf_mobile/app/features/helper/provider/audio_provider.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/practice/testing_practice_home_provider.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/training_fault_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
@@ -141,7 +142,10 @@ void main() async {
           create: (context) => TestingProvider(),
         ),
         ChangeNotifierProvider(
-          create: (context) => TestingPracticeHomeProvider(),
+          create: (context) => TestingHomeProvider(),
+        ),
+        ChangeNotifierProvider(
+          create: (context) => PhysicTestingProvider(),
         )
       ],
       child: const InsideGolfApp(),

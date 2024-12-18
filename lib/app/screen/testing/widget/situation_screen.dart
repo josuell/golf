@@ -2,35 +2,43 @@ import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/common.dart';
 
 class SituationScreen extends StatefulWidget {
-  final List<String> situations;
+  final List<Map<String, String>>? situations;
+  final Function(String value) onItemSelected;
 
-  const SituationScreen(this.situations, {super.key});
+  const SituationScreen(this.situations, this.onItemSelected, {super.key});
 
   @override
   State<SituationScreen> createState() => _SituationScreenState();
 }
 
 class _SituationScreenState extends State<SituationScreen> {
-  late List<String> situationType;
+  List<String> situationValues = [];
   late String situationModel;
 
   @override
   void initState() {
     super.initState();
-    situationType = widget.situations;
-    situationModel = situationType.first;
+
+    situationValues = widget.situations!.map((map) => map["value"]!).toList();
+    situationModel = situationValues.first;
+
+    int idKey = situationValues.indexOf(situationModel);
+    String key = getKeyByValue(idKey);
+    widget.onItemSelected(key);
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-         Text(
-          "Types de situations",
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white,fontWeight: FontWeight.bold),
+        Text(
+          word.typeSituation,
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         const Gap(8),
         Container(
@@ -54,19 +62,19 @@ class _SituationScreenState extends State<SituationScreen> {
               borderRadius: const BorderRadius.all(Radius.circular(16)),
               onChanged: (String? value) {
                 setState(() {
-                  situationModel = value!;
+                  situationModel = value ?? situationModel;
+                  int idKey = situationValues.indexOf(value!);
+                  String key = getKeyByValue(idKey);
+                  widget.onItemSelected(key);
                 });
               },
               isExpanded: true,
-              items: situationType.map<DropdownMenuItem<String>>(
-                  (String value) {
+              items: situationValues.map((entry) {
                 return DropdownMenuItem<String>(
-                  value: value,
+                  value: entry,
                   child: Padding(
                     padding: const EdgeInsets.only(left: 16.0),
-                    child: Container(
-                        alignment: Alignment.centerLeft,
-                        child: Text(value)),
+                    child: Container(alignment: Alignment.centerLeft, child: Text(entry)),
                   ),
                 );
               }).toList(),
@@ -75,5 +83,10 @@ class _SituationScreenState extends State<SituationScreen> {
         )
       ],
     );
+  }
+
+  String getKeyByValue(int idKey) {
+    List<String> situationKeys = widget.situations!.map((map) => map["key"]!).toList();
+    return situationKeys[idKey];
   }
 }

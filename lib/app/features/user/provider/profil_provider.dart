@@ -14,18 +14,7 @@ class ProfilProvider with ChangeNotifier {
   bool loadingTraining = false;
   bool loadingAnalyse = false;
 
-  ProfilModel profil = ProfilModel(
-      email: "",
-      firstname: "",
-      lastname: "",
-      uuid: "",
-      phone: "",
-      imageUrl: "",
-      age: 0,
-      city: "",
-      country: "",
-      subscription: "",
-      userParameters: {"hcp": 0});
+  ProfilModel profil = ProfilModel();
   final ProfilService _service = ProfilService();
 
   List<ProgressionNoteModel> progressionNoteList = [];
@@ -50,6 +39,22 @@ class ProfilProvider with ChangeNotifier {
     }
   }
 
+  void setProfil(ProfilModel profil) {
+    this.profil = ProfilModel(
+      imageUrl: profil.imageUrl,
+      lastname: profil.lastname,
+      firstname: profil.firstname,
+      birthDate: profil.birthDate,
+      phone: profil.phone,
+      country: profil.country,
+      city: profil.city,
+      userParameters: UserParametersModel(
+        hcp: profil.userParameters!.hcp,
+      ),
+    );
+    notifyListeners();
+  }
+
   Future<void> getProfil(BuildContext context) async {
     try {
       onLoading(true);
@@ -65,17 +70,19 @@ class ProfilProvider with ChangeNotifier {
 
   resetProfil() {
     profil = ProfilModel(
-        email: "",
-        firstname: "",
-        lastname: "",
-        uuid: "",
-        phone: "",
-        imageUrl: "",
-        age: 0,
-        city: "",
-        country: "",
-        subscription: "",
-        userParameters: {"hcp": 0});
+      email: "",
+      firstname: "",
+      lastname: "",
+      uuid: "",
+      phone: "",
+      imageUrl: "",
+      age: 0,
+      birthDate: "",
+      city: "",
+      country: "",
+      subscription: "",
+      userParameters: UserParametersModel(hcp: 1.0),
+    );
   }
 
   Future<void> editProfilImage(String imagePath) async {
@@ -85,6 +92,20 @@ class ProfilProvider with ChangeNotifier {
       profil.imageUrl = imageUrl;
       notifyListeners();
     } catch (error) {
+      hasError = true;
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> editProfil(Map<String, dynamic> data, {ProfilModel? profil}) async {
+    try {
+      onLoading(true);
+      await _service.editProfil(data);
+      setProfil(profil!);
+    } catch (error) {
+      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);

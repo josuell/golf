@@ -1,19 +1,19 @@
-import 'package:country_code_picker/country_code_picker.dart';
-import 'package:intl/intl.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class ProfilModel {
-  final String email;
-  final String firstname;
-  final String lastname;
-  final String uuid;
-  final String? phone;
+  late String email;
+  late String firstname;
+  late String lastname;
+  late String uuid;
+  late String? phone;
   String imageUrl;
-  final int? age;
-  final String? country;
-  final String? city;
-  final String? subscription;
-  final String? createdAt;
-  final Map<String, dynamic> userParameters;
+  late int? age;
+  late String? birthDate;
+  late String? country;
+  late String? city;
+  late String? subscription;
+  late String? createdAt;
+  late UserParametersModel? userParameters;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -24,46 +24,51 @@ class ProfilModel {
       phone: json["phone"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
       age: json["age"] ?? 0,
+      birthDate: json["birthdate"] ?? "",
       country: json["countryCode"] ?? "",
       city: json["city"] ?? "",
       subscription: json["subscription"] ?? "",
-      createdAt: json["createdAt"],
-      userParameters: json["userParameters"] ?? {"hcp": 1},
+      createdAt: FormatStringUtils.formattedDateString(json["createdAt"] ?? DateTime.now().toString()),
+      userParameters: UserParametersModel.fromJson(json["userParameters"]),
     );
   }
 
   ProfilModel({
-    required this.email,
-    required this.firstname,
-    required this.lastname,
-    required this.uuid,
-    required this.phone,
-    required this.imageUrl,
-    required this.age,
-    required this.country,
-    required this.city,
-    required this.subscription,
+    this.email = "",
+    this.firstname = "",
+    this.lastname = "",
+    this.uuid = "",
+    this.phone = "",
+    this.imageUrl = "",
+    this.birthDate,
+    this.age = 0,
+    this.country = "",
+    this.city = "",
+    this.subscription = "",
     this.createdAt,
-    required this.userParameters,
+    this.userParameters,
+  });
+}
+
+class UserParametersModel {
+  double? hcp;
+
+  UserParametersModel({
+    this.hcp = 1.0,
   });
 
-  formattedDate() {
-    if (createdAt == null) {
-      return "";
-    }
-    DateTime date = DateTime.parse(createdAt!);
-    var outputFormat = DateFormat("dd/MM/yyyy");
-    var outputDate = outputFormat.format(date);
-
-    return outputDate;
+  factory UserParametersModel.fromJson(Map<String, dynamic> json) {
+    return UserParametersModel(
+      hcp: _limitHcp(double.tryParse(json["hcp"].toString())!),
+    );
   }
 
-  getCountryName() {
-    try {
-      var country = CountryCode.fromCountryCode(this.country ?? "");
-      return country.name ?? "Inconnue";
-    } catch (error) {
-      return "Inconnue";
+  static double _limitHcp(double hcp) {
+    if (hcp >= 53.9) {
+      return 53.9;
+    } else if (hcp <= -7) {
+      return -7;
     }
+    return hcp;
   }
 }

@@ -4,6 +4,26 @@
     "@welcome": {
         "description": "Bienvenue dans InsideGolf !"
     },
+    "endingTest": "Terminer le test",
+    "@endingTest": {
+        "description": "Terminer le test"
+    },
+    "recommendation": "Nous vous recommandons:",
+    "@recommendation": {
+        "description": "Nous vous recommandons:"
+    },
+    "physicRecommendation": "Je vous recommande:",
+    "@physicRecommendation": {
+        "description": "Je vous recommande::"
+    },
+    "where": "Où",
+    "@where": {
+        "description": "Où"
+    },
+    "booster": "Je veux booster mon ",
+    "@booster": {
+        "description": "Je veux booster mon "
+    },
     "welcome2": "Bienvenue dans ",
     "@welcome2": {
         "description": "Bienvenue dans "
@@ -59,6 +79,10 @@
     "enterEmail": "Entrer votre email",
     "@enterEmail": {
         "description": "Entrer votre email"
+    },
+    "changeMyPassword": "Changer mon mot de passe",
+    "@changeMyPassword": {
+        "description": "Changer mon mot de passe"
     },
     "password": "Mot de passe",
     "@password": {
@@ -169,6 +193,10 @@
     "@userNotCreatedError": {
         "description": "Votre compte n'a pas été créé. Veuillez réessayer!"
     },
+    "wrongCurrentPassword": "Le mot de passe actuel est incorrect!",
+    "@wrongCurrentPassword": {
+        "description": "Le mot de passe actuel est incorrect!"
+    },
     "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement!",
     "@unexpectedError": {
         "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
@@ -224,6 +252,10 @@
     "newPasswordInstruction" : "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre.",
     "@newPasswordInstruction": {
         "description": "minimum 8 caractères, un majuscule, un caractère spécial et un chiffre."
+    },
+    "yourActualPassword": "Entrer votre mot de passe actuel",
+    "@yourActualPassword": {
+        "description": "Entrer votre mot de passe actuel"
     },
     "renterYourPassword": "Rentrez votre nouveau mot de passe",
     "@renterYourPassword": {
@@ -1072,6 +1104,10 @@
     "@validatePlanning":{
         "description":"Valider mon planning"
     },
+    "save":"Enregistrer",
+    "@save":{
+        "description":"Enregistrer"
+    },
     "saveChanges":"Enregistrer les modifications",
     "@saveChanges":{
         "description":"Enregistrer les modifications"
@@ -1205,5 +1241,85 @@
     "totalTime":"Temps total",
     "@totalTime":{
         "description":"Temps total"
+    },
+    "chooseYourTest":"Choisissez votre test",
+    "@chooseYourTest":{
+        "description":"Choisissez votre test"
+    },
+    "indexEstime":"Index estimé",
+    "@indexEstime":{
+        "description":"Index estimé"
+    },
+    "hcp":"Hcp",
+    "@hcp":{
+        "description":"Hcp"
+    },
+    "ball":"Balle",
+    "@ball":{
+        "description":"Balle"
+    },
+    "typeSituation":"Types de situations",
+    "@typeSituation":{
+        "description":"Types de situations"
+    },
+    "validateTour":"Valider le Tour",
+    "@validateTour":{
+        "description":"Valider Tour"
+    },
+    "validateScore":"Valider mes scores",
+    "@validateScore":{
+        "description":"Valider mes scores"
+    },
+    "totalCoup":"Total de coups",
+    "@totalCoup":{
+        "description":"Total de coups"
+    },
+    "totalPoint":"Total de points",
+    "@totalPoint":{
+        "description":"Total de points"
+    },
+    "out":"Out",
+    "@out":{
+        "description":"Out"
+    },
+    "ballIn":"In",
+    "@ballIn":{
+        "description":"In"
+    },
+    "round":"Tour",
+    "@round":{
+        "description":"Tour"
+    },
+    "endSpeedTest":"voir le resultat du test",
+    "@endSpeedTest":{
+        "description":"voir le resultat du test"
+    },
+    "subscriptionApp":"Abonnes-toi à l’App",
+    "@subscriptionApp":{
+        "description":"Abonnes-toi à l’App"
+    },
+    "yourResult":"Votre résultat",
+    "@yourResult":{
+        "description":"Votre résultat"
+    },
+    "contactUsToChangeEmail":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :",
+    "@contactUsToChangeEmail":{
+        "description":"Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :"
+    } ,
+    "chooseTest":"Choisir votre test",
+    "@chooseTest":{
+        "description":"Choisir votre test"
+    },
+    "proAdvice":"Conseil du pro",
+    "@proAdvice":{
+        "description":"Conseil du pro"
+    },
+    "dropDownChoice":"Veuillez choisir une valeur",
+    "@dropDownChoice":{
+        "description":"Veuillez choisir une valeur"
+    },
+    "appSubScription":"Abonnes-toi à l’App",
+    "@appSubScription":{
+        "description":"Abonnes-toi à l’App"
     }
 }

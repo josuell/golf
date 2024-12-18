@@ -9,6 +9,8 @@ import 'package:inside_golf_mobile/app/models/training/program/sub_program_detai
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:path_provider/path_provider.dart';
 
+import '../../../models/testing/practice/recommendation-model.dart';
+
 class ProgramProvider with ChangeNotifier {
   final ProgramService _service = ProgramService();
 
@@ -38,6 +40,19 @@ class ProgramProvider with ChangeNotifier {
   void changeLoading(bool loading) {
     isLoading = loading;
     notifyListeners();
+  }
+
+  Future<void> changeProgramFromTest(List<RecommendationModel> program) async {
+    programsFromSearch.clear();
+    for (var recommendationProgram in program) {
+      programs.add(ProgramModel(
+          id: recommendationProgram.id!,
+          name: recommendationProgram.name!,
+          imageUrl: recommendationProgram.imageUrl,
+          specifications: recommendationProgram.specifications!,
+          uuid: recommendationProgram.uuid));
+    }
+    programsFromSearch = programs;
   }
 
   void setErrorValue({
@@ -159,7 +174,8 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> changeVideAcquiredValue({required StepVideoModel video, bool? isAcquired = false}) async {
+  Future<void> changeVideAcquiredValue(
+      {required StepVideoModel video, bool? isAcquired = false}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(

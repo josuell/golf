@@ -129,11 +129,11 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
             }
           },
         );
-        return PopScope(
-          canPop: false,
-          child: Scaffold(
-            key: _scaffoldKey,
-            body: SafeArea(
+        return Scaffold(
+          key: _scaffoldKey,
+          body: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.dark,
+            child: SafeArea(
                 child: !provider.isLoading && provider.trainingFaultDetails.videoUrl != null && isInitialised
                     ? Column(
                         children: [

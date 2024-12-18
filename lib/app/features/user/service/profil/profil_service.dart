@@ -22,8 +22,14 @@ class ProfilService {
 
   Future<ProfilModel> getProfil() async {
     try {
-      Response response =
-          await api.dio().then((method) => method.get(ProfilEndPoint.profil)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      Response response = await api
+          .dio()
+          .then(
+            (method) => method.get(ProfilEndPoint.profil),
+          )
+          .timeout(const Duration(
+            seconds: ConstantValue.timeoutDuration,
+          ));
       return ProfilModel.fromJson(response.data);
     } on DioException catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
@@ -38,6 +44,18 @@ class ProfilService {
           .then((request) => request.post(ProfilEndPoint.editProfilImage, data: formData))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return response.data["imageUrl"];
+    } on DioException catch (error) {
+      throw Exception(error);
+    }
+  }
+
+  Future<void> editProfil(Map<String, dynamic> data) async {
+    try {
+      Response response = await api
+          .dio()
+          .then((request) => request.post(ProfilEndPoint.editProfil, data: data))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return response.data;
     } on DioException catch (error) {
       throw Exception(error);
     }

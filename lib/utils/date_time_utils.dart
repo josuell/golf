@@ -18,4 +18,9 @@ class DateTimeUtils {
 
     return Duration(minutes: minutes, seconds: seconds);
   }
+
+  static DateTime parseStringToDateTime(String dateTimeString) {
+    DateTime parsedDateTime = DateTime.parse(dateTimeString);
+    return parsedDateTime;
+  }
 }

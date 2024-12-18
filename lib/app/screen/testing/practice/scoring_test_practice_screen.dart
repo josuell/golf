@@ -1,50 +1,59 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
-import 'package:inside_golf_mobile/app/screen/testing/widget/mise_en_jeu_screen.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/tee_shot_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
-import '../../../models/testing/option_model.dart';
-import '../widget/video_title.dart';
+import 'package:provider/provider.dart';
+import '../../../../utils/common.dart';
+import '../../../../utils/dialog_utils.dart';
+import '../../../models/testing/practice/option_model.dart';
+import '../../../widgets/bar/custom_app_bar.dart';
+import '../../../widgets/dialog/message_dialog.dart';
+import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
-  final String testName;
-  final bool isPlayGame;
   final OptionModel exerciseTest;
+  final String titleTest;
+  final BetterPlayerController previousController;
 
-  const ScoringTestPracticeScreen(this.testName, this.exerciseTest, this.isPlayGame, {super.key});
+  const ScoringTestPracticeScreen({
+    required this.exerciseTest,
+    required this.titleTest,
+    required this.previousController,
+    super.key,
+  });
 
   @override
   State<ScoringTestPracticeScreen> createState() => _ScoringTestPracticeScreenState();
 }
-
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
+  BetterPlayerController? _previousController;
   late OptionModel test;
-  bool playGame = false;
   late String testName;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
     super.initState();
     test = widget.exerciseTest;
-    playGame = widget.isPlayGame;
-    testName = widget.testName;
+    testName = widget.exerciseTest.name;
+    _previousController = widget.previousController;
+
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network, '',
-      // provider.subProgramDetails!.video!.videoUrl!,
+      BetterPlayerDataSourceType.network,
+      test.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
     );
+
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: true,
-        showPlaceholderUntilPlay: true,
         autoDispose: false,
-        // placeholder: CustomCachedImage(
-        //   imageUrl: provider.subProgramDetails!.video!.thumbnail!,
-        //   defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-        //   fit: BoxFit.contain,
-        // ),
+        showPlaceholderUntilPlay: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -58,40 +67,127 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _previousController!.addEventsListener(_previousControllerListener);
+      _scrollToBottom();
+    });
   }
 
   @override
   void dispose() {
-    _betterPlayerController!.pause();
     _betterPlayerController!.dispose();
-    // _betterPlayerController!.removeEventsListener(_previousControllerListener);
+    _previousController!.removeEventsListener(_previousControllerListener);
     super.dispose();
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
   }
 
   @override
   Widget build(BuildContext context) {
+    AppLocalizations word = AppLocalizations.of(context)!;
+
     return Scaffold(
-      body: SafeArea(
-        child: Stack(
-          children: [
-            SingleChildScrollView(
-              child: Column(
-                children: [
-                  VideoTitle(
-                    "url",
-                    title: "$testName - ${test.nomOption} ${(test.situationChoosen != null) ? " - " "${test.situationChoosen!.nameCourse}" : ""}",
+      body: Consumer<TestingProvider>(
+        builder: (context, testingProvider, child) {
+          SchedulerBinding.instance.addPostFrameCallback(
+                (_) {
+              if (testingProvider.hasError) {
+                testingProvider.resetErrorValue();
+                DialogUtils.showMessageDialog(
+                  context,
+                  text: word.taskUnresolved,
+                  dialogType: DialogType.error,
+                  primaryButtonText: word.ok,
+                  autoCloseOnPrimaryButtonClicked: true,
+                );
+              }
+
+              if (testingProvider.recommendations != null) {
+                _scrollToBottom();
+              }
+            },
+          );
+
+          return SafeArea(
+            child: Stack(
+              children: [
+                SingleChildScrollView(
+                  controller: _scrollController,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 13.0),
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: CustomAppBar(
+                                title:
+                                "${testingProvider.optionModel?.nameTestSelected} - $testName",
+                                onPressed: () {
+                                  testingProvider.resetTestOptions();
+                                },
+                              ),
+                            ),
+                          ),
+                          SafeArea(
+                            bottom: false,
+                            child: CustomBetterPlayer(
+                              controller: _betterPlayerController!,
+                            ),
+                          ),
+                        ],
+                      ),
+                      (testingProvider.isTeeShot != null &&
+                          testingProvider.isTeeShot!)
+                          ? const TeeShotScreen()
+                          : MyScore(testingProvider.optionModel),
+                      Visibility(
+                        visible: testingProvider.recommendations != null,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: BoosterPage(
+                            goPopUntil: word.start,
+                            recommendationMessage: word.recommendation,
+                            recommendations: testingProvider.recommendations,
+                            suggestionMessage:
+                            "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                            isSubscription: false,
+                          ),
+                        ),
+                      )
+                    ],
                   ),
-                  (playGame) ? const MiseEnJeuScreen() : MyScore(test.situationChoosen!),
-                  Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Visibility(visible: true, child: BoosterPage(testName)),
-                  )
-                ],
-              ),
-            )
-          ],
-        ),
+                ),
+              ],
+            ),
+          );
+        },
       ),
     );
+  }
+
+  void _scrollToBottom() {
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant ScoringTestPracticeScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _scrollToBottom();
   }
 }

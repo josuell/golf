@@ -9,7 +9,7 @@ class HomeHeaderPage extends StatefulWidget {
   final Widget thumbnail;
   final List<PercentTestingModel> percentValue;
   final String title;
-  final double value;
+  final double? value;
   final String index;
   const HomeHeaderPage({
     super.key,
@@ -50,8 +50,10 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
 
     return Container(
       color: ColorsPallete.blue80,
-      height: 270,
+      height: MediaQuery.of(context).size.height / 3.95,
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
+        crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Expanded(
             flex: 3,
@@ -60,6 +62,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                 Expanded(
                   child: PageView.builder(
                     itemCount: pages.length,
+                    padEnds: false,
                     onPageChanged: (value) {
                       setState(() {
                         pageIndex = value;
@@ -68,6 +71,7 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                     itemBuilder: (context, pageIndex) {
                       return GridView.builder(
                         itemCount: pages[pageIndex].length,
+                        padding: EdgeInsets.zero,
                         gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                           crossAxisCount: 2,
                         ),
@@ -76,17 +80,18 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                         itemBuilder: (context, gridIndex) {
                           PercentTestingModel model = pages[pageIndex][gridIndex];
                           return CustomCircularProgress(
-                            labelValue: model.value.toString(),
+                            labelValue: model.value == null ? "-" : model.value!.toStringAsFixed(1),
                             radius: itemSize,
-                            percent: model.value / 100,
+                            percent: model.percent != null ? model.percent! / 100 : 0,
                             labelIndicator: model.label,
                             labelValueStyle: textTheme.titleLarge!.copyWith(
-                              fontSize: 30,
+                              fontSize: 23,
                               color: Colors.white,
                             ),
                             labelIndicatorStyle: textTheme.displaySmall!.copyWith(
                               color: Colors.white,
                               fontSize: 8,
+                              fontWeight: FontWeight.bold
                             ),
                             color: model.color,
                             backgroundColor: ColorsPallete.blue50,

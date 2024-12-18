@@ -1,27 +1,39 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:inside_golf_mobile/app/screen/testing/models/tube_chart_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class TubeChart extends StatefulWidget {
   final double containerHeight;
-  final List<TubeChartModel> dataValues;
+  final List<StatsValueModel> dataValues;
   final List<int> refenceValues;
-  final int maxYAxisValue;
-  final int minYAxisValue;
+  final String topYAxis;
+  final String bottomYAxis;
+  final String fontFamilyBottom;
+  final FontWeight? fontWeight;
   final int barremPosition;
   final Color? primaryColor;
   final Color? secondaryColor;
+  final double? tubeSpace;
+  final double? tubeWidth;
+  final double? tubeIndicationHeight;
+  final bool? isPhysic;
   const TubeChart({
     super.key,
     required this.containerHeight,
     required this.dataValues,
-    required this.maxYAxisValue,
-    required this.minYAxisValue,
+    required this.topYAxis,
+    required this.bottomYAxis,
     required this.refenceValues,
     required this.barremPosition,
     this.primaryColor = ColorsPallete.orange60,
     this.secondaryColor = ColorsPallete.blue,
+    this.tubeSpace = 35,
+    this.tubeWidth = 20,
+    this.tubeIndicationHeight = 25,
+    this.fontFamilyBottom = 'roboto',
+    this.fontWeight,
+    this.isPhysic
   });
 
   @override
@@ -33,19 +45,21 @@ class _TubeChartState extends State<TubeChart> {
   final ScrollController _firstController = ScrollController();
   final ScrollController _secondController = ScrollController();
   final ScrollController _thirdController = ScrollController();
-  List<TubeChartModel> _dataValues = [];
+  List<StatsValueModel> _dataValues = [];
   List<int> _referenceValues = [];
-  int _maxYAxisValue = 0;
-  int _minYAxisValue = 0;
+  String _topYAxis = "";
+  String _bottomYAxis = "";
+  String _fontFamilyBottom = "";
   double _dataValuesHeight = 300;
 
   @override
   void initState() {
     super.initState();
     containerHeight = widget.containerHeight;
-    _maxYAxisValue = widget.maxYAxisValue;
-    _minYAxisValue = widget.minYAxisValue;
+    _topYAxis = widget.topYAxis;
+    _bottomYAxis = widget.bottomYAxis;
     _dataValues = widget.dataValues;
+    _fontFamilyBottom = widget.fontFamilyBottom;
     _referenceValues = widget.refenceValues;
     _firstController.addListener(() {
       if (_secondController.hasClients && !_secondController.position.isScrollingNotifier.value) {
@@ -80,7 +94,7 @@ class _TubeChartState extends State<TubeChart> {
                 children: _referenceValues.reversed.map((value) {
                   return Text(
                     value.toString(),
-                    style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                    style: textTheme.displaySmall!.copyWith(fontSize: 12),
                   );
                 }).toList(),
               ),
@@ -105,102 +119,103 @@ class _TubeChartState extends State<TubeChart> {
                       padding: EdgeInsets.zero,
                       controller: _thirdController,
                       children: List.generate(_dataValues.length, (index) {
-                        return Container(
-                          alignment: Alignment.center,
-                          width: 35,
-                          child: RichText(
-                            overflow: TextOverflow.clip,
-                            textAlign: TextAlign.center,
-                            text: TextSpan(
-                              text: "${_dataValues[index].xUpLabel} ",
-                              style: textTheme.displaySmall!.copyWith(
-                                fontSize: 8,
-                                color: widget.primaryColor,
-                              ),
-                              children: [
-                                TextSpan(
-                                  text: _dataValues[index].index.toString(),
-                                  style: textTheme.displaySmall!.copyWith(
-                                    fontSize: 8,
-                                    color: widget.primaryColor,
+                        return _dataValues[index].value == null
+                            ? Container(width: widget.tubeSpace)
+                            : Container(
+                                alignment: Alignment.bottomCenter,
+                                width: widget.tubeSpace,
+                                child: RichText(
+                                  overflow: TextOverflow.clip,
+                                  textAlign: TextAlign.center,
+                                  text: TextSpan(
+                                    text: _dataValues[index].value!.toStringAsFixed(1),
+                                    style: textTheme.displaySmall!.copyWith(
+                                      fontSize: 9,
+                                      color: widget.primaryColor,
+                                        fontFamily: "Roboto"
+                                    ),
+                                    children: [
+                                      TextSpan(
+                                        text: _dataValues[index].index.toString(),
+                                        style: textTheme.displaySmall!.copyWith(
+                                          fontSize: 9,
+                                          color: widget.primaryColor,
+                                            fontFamily: "Roboto"
+                                        ),
+                                      )
+                                    ],
                                   ),
-                                )
-                              ],
-                            ),
-                          ),
-                        );
+                                ),
+                              );
                       }).toList(),
                     ),
                   ),
                 ),
                 Positioned(
-                  top: 30,
+                  top: 35,
                   left: 20,
                   right: 0,
                   bottom: 45,
-                  child: SizedBox(
-                    width: constraints.maxWidth,
-                    height: constraints.maxHeight,
-                    child: LayoutBuilder(
-                      builder: (context, tubeConstraints) {
-                        if (_dataValuesHeight != tubeConstraints.maxHeight) {
-                          SchedulerBinding.instance.addPostFrameCallback((_) {
-                            setState(() {
-                              _dataValuesHeight = tubeConstraints.maxHeight;
-                            });
+                  child: LayoutBuilder(
+                    builder: (context, tubeConstraints) {
+                      if (_dataValuesHeight != tubeConstraints.maxHeight) {
+                        SchedulerBinding.instance.addPostFrameCallback((_) {
+                          setState(() {
+                            _dataValuesHeight = tubeConstraints.maxHeight;
                           });
-                        }
-                        return Stack(
-                          children: [
-                            Positioned.fill(
-                              child: ListView.builder(
-                                scrollDirection: Axis.horizontal,
-                                itemCount: _dataValues.length,
-                                controller: _firstController,
-                                shrinkWrap: true,
-                                physics: const AlwaysScrollableScrollPhysics(
-                                  parent: ClampingScrollPhysics(),
-                                ),
-                                itemBuilder: (context, index) {
-                                  double value = _dataValues[index].value.toDouble();
-                                  double barHeight = (value / 30) * (tubeConstraints.maxHeight);
-                                  return SizedBox(
-                                    width: 35,
-                                    child: Stack(
-                                      alignment: Alignment.bottomCenter,
-                                      children: [
-                                        Container(
-                                          width: 15,
-                                          clipBehavior: Clip.antiAlias,
-                                          height: double.maxFinite,
-                                          decoration: BoxDecoration(
-                                            color: widget.secondaryColor!,
-                                            borderRadius: BorderRadius.circular(10),
-                                          ),
-                                        ),
-                                        // Purple bar positioned according to the value
-                                        Positioned(
-                                          bottom: valuePosition(barHeight, tubeConstraints.maxHeight),
-                                          child: Container(
-                                            clipBehavior: Clip.antiAlias,
-                                            height: 25,
-                                            width: 15,
-                                            decoration: BoxDecoration(
-                                              color: widget.primaryColor,
-                                              borderRadius: BorderRadius.circular(10),
-                                            ),
-                                          ),
-                                        ),
-                                      ],
-                                    ),
-                                  );
-                                },
+                        });
+                      }
+                      return Stack(
+                        children: [
+                          Positioned.fill(
+                            child: ListView.builder(
+                              scrollDirection: Axis.horizontal,
+                              itemCount: _dataValues.length,
+                              controller: _firstController,
+                              shrinkWrap: true,
+                              physics: const AlwaysScrollableScrollPhysics(
+                                parent: ClampingScrollPhysics(),
                               ),
+                              itemBuilder: (context, index) {
+                                double? value = _dataValues[index].value;
+                                return SizedBox(
+                                  width: widget.tubeSpace,
+                                  child: Stack(
+                                    alignment: Alignment.bottomCenter,
+                                    children: [
+                                      Container(
+                                        width: widget.tubeWidth,
+                                        clipBehavior: Clip.antiAlias,
+                                        height: double.maxFinite,
+                                        decoration: BoxDecoration(
+                                          color: widget.secondaryColor!,
+                                          borderRadius: BorderRadius.circular(10),
+                                        ),
+                                      ),
+                                      // Purple bar positioned according to the value
+                                      value != null
+                                          ? Positioned(
+                                              bottom: valuePosition(value, tubeConstraints.maxHeight),
+                                              child: Container(
+                                                clipBehavior: Clip.antiAlias,
+                                                height: widget.tubeIndicationHeight,
+                                                width: widget.tubeWidth,
+                                                decoration: BoxDecoration(
+                                                  color: (widget.isPhysic!=null && widget.isPhysic!)?(value<50)?ColorsPallete.red40:(value<75)?ColorsPallete.orange60:ColorsPallete.green90:widget.primaryColor,
+                                                  borderRadius: BorderRadius.circular(8),
+                                                ),
+                                              ),
+                                            )
+                                          : Container(),
+                                    ],
+                                  ),
+                                );
+                              },
                             ),
-                          ],
-                        );
-                      },
-                    ),
+                          ),
+                        ],
+                      );
+                    },
                   ),
                 ),
                 // Static X-axis (bottom) reference
@@ -218,12 +233,12 @@ class _TubeChartState extends State<TubeChart> {
                       children: List.generate(_dataValues.length, (index) {
                         return Container(
                           alignment: Alignment.center,
-                          width: 35,
+                          width: widget.tubeSpace,
                           child: Text(
-                            _dataValues[index].xDownLabel,
+                            _dataValues[index].reference,
                             maxLines: 3,
                             overflow: TextOverflow.clip,
-                            style: textTheme.displaySmall!.copyWith(fontSize: 8, color: ColorsPallete.orange60, height: 1),
+                            style: textTheme.displaySmall!.copyWith(fontSize: 12, color: widget.primaryColor, height: 1,fontFamily: _fontFamilyBottom,fontWeight: widget.fontWeight),
                             textAlign: TextAlign.center,
                           ),
                         );
@@ -238,8 +253,8 @@ class _TubeChartState extends State<TubeChart> {
                   child: Column(
                     children: [
                       Text(
-                        _maxYAxisValue.toString(),
-                        style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                        _topYAxis,
+                        style: textTheme.displaySmall!.copyWith(fontSize: 12),
                       ),
                       Expanded(
                         child: Container(
@@ -249,8 +264,8 @@ class _TubeChartState extends State<TubeChart> {
                         ),
                       ),
                       Text(
-                        _minYAxisValue.toString(),
-                        style: textTheme.displaySmall!.copyWith(fontSize: 8),
+                        _bottomYAxis,
+                        style: textTheme.displaySmall!.copyWith(fontSize: 12),
                       ),
                     ],
                   ),
@@ -258,11 +273,7 @@ class _TubeChartState extends State<TubeChart> {
                 Positioned(
                   right: 0,
                   left: 0,
-                  bottom: 68 +
-                      valuePosition(
-                        (widget.barremPosition / 30) * (_dataValuesHeight),
-                        _dataValuesHeight,
-                      ),
+                  bottom: 50 + ((_dataValuesHeight * widget.barremPosition.toDouble()) / widget.refenceValues.last),
                   child: Container(
                     width: double.maxFinite,
                     height: 1.5,
@@ -278,12 +289,13 @@ class _TubeChartState extends State<TubeChart> {
     });
   }
 
-  double valuePosition(double barHeight, double tubeHeight) {
-    if ((barHeight - 25) <= 0) {
+  double valuePosition(double value, double tubeHeight) {
+    double position = ((tubeHeight * value) / widget.refenceValues.last);
+    if (position <= widget.tubeIndicationHeight! / 3) {
       return 0;
-    } else if (barHeight - 25 >= tubeHeight) {
-      return (tubeHeight - (containerHeight / 5));
+    } else if (position >= tubeHeight) {
+      return tubeHeight - widget.tubeIndicationHeight!;
     }
-    return (barHeight - 25);
+    return position - (widget.tubeIndicationHeight! / 3);
   }
 }

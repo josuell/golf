@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/library/favorite_tab_screen.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/user/edit_profil_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
@@ -23,6 +24,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -125,10 +127,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 ),
                                 Container(
                                   decoration: BoxDecoration(
-                                      gradient: LinearGradient(
-                                          end: Alignment.bottomCenter,
-                                          begin: Alignment.topCenter,
-                                          colors: [Colors.transparent, Colors.white.withOpacity(.9)])),
+                                    gradient: LinearGradient(
+                                      end: Alignment.bottomCenter,
+                                      begin: Alignment.topCenter,
+                                      colors: [Colors.transparent, Colors.white.withOpacity(.9)],
+                                    ),
+                                  ),
                                 )
                               ]),
                               Positioned(
@@ -148,7 +152,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       Visibility(
                                           visible: profilProvider.profil.createdAt != null,
                                           child: Text(
-                                            "${word.membership} ${profilProvider.profil.formattedDate()}",
+                                            "${word.membership} ${profilProvider.profil.createdAt}",
                                             style: textTheme.labelLarge,
                                           ))
                                     ],
@@ -216,7 +220,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 Column(
                                   children: [
                                     Text(
-                                      (double.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0).toString(),
+                                      profilProvider.profil.userParameters!.hcp.toString(),
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(
@@ -340,7 +344,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.displayMedium,
                                     ),
                                     ending: Text(
-                                      profilProvider.profil.getCountryName(),
+                                      FormatStringUtils.getCountryName(profilProvider.profil.country!),
                                       style: textTheme.displayMedium,
                                     ),
                                     height: 50,
@@ -374,7 +378,14 @@ class _ProfilScreenState extends State<ProfilScreen> {
                               padding: const EdgeInsets.symmetric(vertical: 8.0),
                               child: CustomTextButton(
                                 text: word.updateInfo,
-                                onPressed: () {},
+                                onPressed: () {
+                                  pushWithoutNavBar(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const EditProfilScreen(),
+                                    ),
+                                  );
+                                },
                               ),
                             ),
                             Padding(

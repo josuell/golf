@@ -11,43 +11,38 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../models/testing/test_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 
 class HomeTestPractice extends StatefulWidget {
   const HomeTestPractice({super.key});
 
-
-
-
-
   @override
   State<HomeTestPractice> createState() => _HomeTestPracticeState();
 }
 
 class _HomeTestPracticeState extends State<HomeTestPractice> {
-  late List<TestModel> testType;
 
   @override
   void initState() {
     super.initState();
-
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      TestingProvider provider = Provider.of(context, listen: false);
+      provider.getPracticeHomeList();
+    });
   }
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations word = AppLocalizations.of(context)!;
-
+    AppLocalizations word = AppLocalizations.of(context);
     return Scaffold(
         appBar: AppBar(
           toolbarHeight: 0,
         ),
-        body: Consumer2<TestingProvider, TestingPracticeHomeProvider>(
+        body: Consumer<TestingProvider>(
           builder: (
             BuildContext context,
             TestingProvider testingProvider,
-            TestingPracticeHomeProvider testingPracticeHomeProvider,
             Widget? child,
           ) {
             SchedulerBinding.instance.addPostFrameCallback(
@@ -77,9 +72,9 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                         padding: const EdgeInsets.only(bottom: 13.0),
                         child: SizedBox(
                           width: MediaQuery.of(context).size.width,
-                          child: const CustomAppBar(
+                          child: CustomAppBar(
                             // isWhite: true,
-                            title: "Choisissez votre test",
+                            title: word.chooseYourTest,
                           ),
                         ),
                       ),
@@ -96,7 +91,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                             mainAxisExtent: 130,
                           ),
                           shrinkWrap: true,
-                          itemCount: testingPracticeHomeProvider.practiceHomeList.length,
+                          itemCount: testingProvider.practiceHomeList.length,
                           itemBuilder: (BuildContext context, int index) {
                             return Padding(
                               padding: const EdgeInsets.all(8.0),
@@ -109,7 +104,12 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 ),
                                 child: InkWell(
                                   onTap: () {
-                                    redirectOnTest(testingPracticeHomeProvider.practiceHomeList[index].link);
+                                    testingProvider.gameId = index;
+                                    redirectOnTest(
+                                        testingProvider
+                                            .practiceHomeList[index].link,
+                                        testingProvider
+                                            .practiceHomeList[index].icon);
                                   },
                                   child: Column(
                                     children: [
@@ -117,14 +117,13 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                         child: SizedBox(
                                             height: 75,
                                             width: 75,
-                                            child: Image.network(
-                                                testingPracticeHomeProvider
-                                                    .practiceHomeList[index].icon)),
+                                            child: Image.network(testingProvider
+                                                .practiceHomeList[index].icon)),
                                       ),
                                       Center(
                                         child: Text(
-                                         testingPracticeHomeProvider
-                                                    .practiceHomeList[index].title,
+                                          testingProvider
+                                              .practiceHomeList[index].title,
                                           maxLines: 2,
                                           textAlign: TextAlign.center,
                                           softWrap: true,
@@ -151,15 +150,16 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
         ));
   }
 
-  redirectOnTest(String testType) async {
+  redirectOnTest(String testType, String urlImage) async {
     var provider = Provider.of<TestingProvider>(context, listen: false);
     await provider.getTest(testType);
     if (provider.executedTest != null) {
+      provider.executedTest?.nameTest = testType;
       pushWithoutNavBar(
           context,
           MaterialPageRoute(
-              builder: (_) => StartingTestPracticeScreen(
-                  /*testType[index]*/ provider.executedTest!)));
+              builder: (_) =>
+                  StartingTestPracticeScreen(provider.executedTest!)));
     }
   }
 }

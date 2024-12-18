@@ -28,7 +28,7 @@ class TrainingFaultsScreen extends StatefulWidget {
   State<TrainingFaultsScreen> createState() => _TrainingFaultsScreenState();
 }
 
-class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with AutomaticKeepAliveClientMixin {
+class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   List<SectionTrainingFaultModel>? fromSearch;
   late BetterPlayerController _betterPlayerController;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
@@ -104,7 +104,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with Automa
 
   @override
   Widget build(BuildContext context) {
-    super.build(context);
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     return Consumer<TrainingFaultProvider>(
@@ -125,11 +124,12 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with Automa
             );
           }
         });
-        return PopScope(
-          canPop: false,
-          child: Scaffold(
-            key: _scaffoldKey,
-            body: SafeArea(
+        return Scaffold(
+          key: _scaffoldKey,
+          backgroundColor: Colors.white,
+          body: AnnotatedRegion<SystemUiOverlayStyle>(
+            value: SystemUiOverlayStyle.dark,
+            child: SafeArea(
               child: !provider.isLoading && provider.trainingFaultParams.videoUrl != null && isInitialised
                   ? Column(
                       children: [
@@ -270,7 +270,4 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> with Automa
       },
     );
   }
-
-  @override
-  bool get wantKeepAlive => true;
 }
