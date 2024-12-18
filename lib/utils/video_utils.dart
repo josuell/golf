@@ -10,6 +10,7 @@ class VideoUtils {
     required String videoUrl,
     required String defaultImageUrl,
     VideoModel? videoModel,
+
     /* 
         Add format when the video url has a special format
         Put null value when the video url is just a simple video url path.
@@ -22,7 +23,7 @@ class VideoUtils {
     bool? isLocalVideo = false,
   }) async {
     VideoData? videoInformation = await getMediaInformation(videoUrl);
-    int orientation = videoInformation!.orientation!;
+    int orientation = videoInformation!.orientation ?? 0;
     bool isPortrait = (videoOrientation(orientation) == "portrait");
 
     showGeneralDialog(

@@ -1357,5 +1357,9 @@
   "retry":"Réessayer",
   "@retry":{
     "description":"Réessayer"
+  },
+  "comingSoon":"Prochainement disponible",
+  "@comingSoon":{
+    "description":"Prochainement disponible"
   }
 }
