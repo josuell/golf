@@ -314,6 +314,7 @@
     "proAdvice":"Conseil du pro",
     "dropDownChoice":"Veuillez choisir une valeur",
     "appSubScription":"Abonnes-toi à l’App",
-    "physicRecommendation": "Je vous recommande:"
-
+    "physicRecommendation": "Je vous recommande:",
+    "uploadVideoError":"L'import de la vidéo a échoué! Veuillez réessayer!",
+    "retry":"Réessayer"
 }

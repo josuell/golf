@@ -1,3 +1,5 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -31,9 +33,12 @@ class VideoDetailsPreview extends StatefulWidget {
 }
 
 class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
+  bool isLocal = false;
+
   @override
-  void dispose() {
-    super.dispose();
+  void initState() {
+    super.initState();
+    isLocal = isLocalPath(widget.defaultImageUrl);
   }
 
   @override
@@ -42,6 +47,15 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
       return isLocked();
     }
     return unlockedAndToFullScreen();
+  }
+
+  bool isUrl(String input) {
+    final Uri uri = Uri.tryParse(input) ?? Uri();
+    return uri.hasScheme && (uri.scheme == 'http' || uri.scheme == 'https');
+  }
+
+  bool isLocalPath(String input) {
+    return !isUrl(input);
   }
 
   isLocked() {
@@ -53,9 +67,14 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
         children: [
           ClipRRect(
             borderRadius: BorderRadius.circular(16),
-            child: CustomCachedImage(
-              imageUrl: widget.defaultImageUrl,
-            ),
+            child: isLocal
+                ? Image.file(
+                    File(widget.defaultImageUrl),
+                    fit: BoxFit.cover,
+                  )
+                : CustomCachedImage(
+                    imageUrl: widget.defaultImageUrl,
+                  ),
           ),
           Container(
             decoration: BoxDecoration(
@@ -83,10 +102,15 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
       children: [
         ClipRRect(
           borderRadius: BorderRadius.circular(16),
-          child: CustomCachedImage(
-            imageUrl: widget.defaultImageUrl,
-            defaultImageErrorPath: AppImageAssets.golf,
-          ),
+          child: isLocal
+              ? Image.file(
+                  File(widget.defaultImageUrl),
+                  fit: BoxFit.cover,
+                )
+              : CustomCachedImage(
+                  imageUrl: widget.defaultImageUrl,
+                  defaultImageErrorPath: AppImageAssets.golf,
+                ),
         ),
         Positioned.fill(
           child: Center(

@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
@@ -207,6 +208,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                                   videoUrl: video.videoUrl!,
                                                   defaultImageUrl: video.thumbnail!,
                                                   videoModel: video,
+                                                  format: BetterPlayerVideoFormat.hls,
                                                 );
                                               },
                                             ),

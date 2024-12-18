@@ -1,16 +1,18 @@
+import 'dart:io';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/progression_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/secteur_container.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:inside_golf_mobile/app/widgets/button/import_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/video/video_thumbnail.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
 
@@ -34,7 +36,50 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
 
   Future<void> getProgressionData() async {
     ProgressionProvider progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
-    await progressionProvider.getObjective();
+    Future.wait(
+      [
+        progressionProvider.getObjective(),
+        progressionProvider.getVideoSwing(),
+      ],
+    );
+  }
+
+  Future<void> uploadVideo(
+    ProgressionProvider provider, {
+    required File video,
+    required File thumbnail,
+  }) async {
+    await provider.uploadVideo(video, thumbnail).then((value) {
+      provider.getVideoSwing();
+    }).catchError((value) {
+      DialogUtils.showMessageDialog(
+        context,
+        text: AppLocalizations.of(context)!.uploadVideoError,
+        dialogType: DialogType.error,
+        primaryButtonText: AppLocalizations.of(context)!.retry,
+        addCancelButton: true,
+        primaryButtonAction: (context) {
+          uploadVideo(provider, video: video, thumbnail: thumbnail);
+        },
+      );
+    });
+  }
+
+  Future<void> removeVideo(ProgressionProvider provider, {required String uuid}) async {
+    await provider.removeVideo(uuid).then((value) {
+      provider.getVideoSwing();
+    }).catchError((value) {
+      DialogUtils.showMessageDialog(
+        context,
+        text: AppLocalizations.of(context)!.uploadVideoError,
+        dialogType: DialogType.error,
+        primaryButtonText: AppLocalizations.of(context)!.retry,
+        addCancelButton: true,
+        primaryButtonAction: (context) {
+          removeVideo(provider, uuid: uuid);
+        },
+      );
+    });
   }
 
   @override
@@ -81,19 +126,52 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
                           const SizedBox(
                             height: 20,
                           ),
-                          SingleChildScrollView(
-                            scrollDirection: Axis.horizontal,
-                            child: Row(
-                              mainAxisAlignment: MainAxisAlignment.spaceAround,
-                              children: [
-                                const VideoThumbnail(),
-                                const SizedBox(
-                                  width: 20,
-                                ),
-                                ImportVideoButton(onImportVideo: () {})
-                              ],
+                          GridView(
+                            shrinkWrap: true,
+                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                              crossAxisCount: 2,
+                              mainAxisSpacing: 10,
+                              crossAxisSpacing: 10,
                             ),
-                          )
+                            children: [
+                              UploadVideoButton(
+                                openCamera: true,
+                                enableThumbnailClicked: true,
+                                isVideoUploaded: true,
+                                video: progressionProvider.swingVideos.isNotEmpty
+                                    ? UnderSubThemeModel(
+                                        videoUuid: progressionProvider.swingVideos.first.uuid,
+                                        videoUrl: progressionProvider.swingVideos.first.videoUrl,
+                                        videoThumbnail: progressionProvider.swingVideos.first.videoThumbnail,
+                                      )
+                                    : null,
+                                onCapturing: (video, thumbnail) {
+                                  uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
+                                },
+                                onDelete: (video) {
+                                  removeVideo(progressionProvider, uuid: video!.uuid!);
+                                },
+                              ),
+                              UploadVideoButton(
+                                openCamera: true,
+                                enableThumbnailClicked: true,
+                                isVideoUploaded: true,
+                                video: progressionProvider.swingVideos.length >= 2
+                                    ? UnderSubThemeModel(
+                                        videoUuid: progressionProvider.swingVideos.last.uuid,
+                                        videoUrl: progressionProvider.swingVideos.last.videoUrl,
+                                        videoThumbnail: progressionProvider.swingVideos.last.videoThumbnail,
+                                      )
+                                    : null,
+                                onCapturing: (video, thumbnail) {
+                                  uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
+                                },
+                                onDelete: (video) {
+                                  removeVideo(progressionProvider, uuid: video!.videoUuid!);
+                                },
+                              ),
+                            ],
+                          ),
                         ],
                       ),
                     ),
@@ -173,6 +251,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
   Widget monthlyProgress(TextTheme theme, AppLocalizations word) {
     return defaultContainer(
         child: Column(
+      crossAxisAlignment: CrossAxisAlignment.start,
       children: [
         Text(
           word.monthlyProgress,

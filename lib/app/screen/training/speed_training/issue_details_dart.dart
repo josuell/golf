@@ -224,6 +224,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                                   videoUrl: solution.video.videoUrl!,
                                                   defaultImageUrl: solution.video.thumbnail!,
                                                   videoModel: solution.video,
+                                                  format: BetterPlayerVideoFormat.hls,
                                                 );
                                               },
                                             ),

@@ -1321,5 +1321,13 @@
     "appSubScription":"Abonnes-toi à l’App",
     "@appSubScription":{
         "description":"Abonnes-toi à l’App"
+    },
+    "uploadVideoError":"L'import de la vidéo a échoué! Veuillez réessayer!",
+    "@uploadVideoError":{
+        "description":"L'import de la vidéo a échoué! Veuillez réessayer!"
+    },
+    "retry":"Réessayer",
+    "@retry":{
+        "description":"Réessayer"
     }
 }

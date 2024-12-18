@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/progression/progression_end_point.dart';
 import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/progression_video_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 
@@ -99,8 +100,50 @@ class ProgressionService {
             }),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
 
-      print('lasa');
+  Future<List<ProgressionVideoModel>> getVideoSwing() async {
+    try {
+      Response response = await api
+          .dio()
+          .then(
+            (method) => method.get(ProgressionEndPoint.getVideoSwing),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return (response.data["videos"] as List).map((json) => ProgressionVideoModel.fromJson(json)).toList();
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> uploadVideo(FormData data) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProgressionEndPoint.uploadVideo, data: data),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      print("passed");
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> removeVideo(String uuid) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProgressionEndPoint.removeVideo, data: {
+              "uuid": uuid,
+            }),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      print("passed");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

@@ -10,6 +10,7 @@ class CustomBetterPlayer extends StatefulWidget {
   final bool? isDisposed;
   final String? thumbnailUrl;
   final bool? autoInitialized;
+  final bool? isPortrait;
   const CustomBetterPlayer({
     super.key,
     required this.controller,
@@ -17,6 +18,7 @@ class CustomBetterPlayer extends StatefulWidget {
     this.widgetKey,
     this.thumbnailUrl,
     this.autoInitialized = true,
+    this.isPortrait = false,
   });
 
   @override
@@ -45,7 +47,7 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
   @override
   Widget build(BuildContext context) {
     return AspectRatio(
-      aspectRatio: 16 / 9,
+      aspectRatio: widget.isPortrait! ? 9 / 16 : 16 / 9,
       child: _isInitialized
           ? BetterPlayer(
               key: widget.widgetKey,

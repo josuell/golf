@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
@@ -465,6 +466,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                               videoUrl: videosProvider.top10[index].videoUrl!,
                               defaultImageUrl: videosProvider.top10[index].thumbnail!,
                               video: videosProvider.top10[index],
+                              format: BetterPlayerVideoFormat.hls,
                             )),
                       ),
                     );

@@ -228,6 +228,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
                                                 videoUrl: solution.video.videoUrl!,
                                                 defaultImageUrl: solution.video.thumbnail!,
                                                 videoModel: solution.video,
+                                                format: BetterPlayerVideoFormat.hls,
                                               );
                                             },
                                           ),
