@@ -316,7 +316,7 @@
     "appSubScription":"Abonnes-toi à l’App",
     "physicRecommendation": "Je vous recommande:",
     "uploadVideoError":"L'import de la vidéo a échoué! Veuillez réessayer!",
-    "retry":"Réessayer"
+    "retry":"Réessayer",
     "bilan":"Bilan",
     "ending": "Terminer"
 }
