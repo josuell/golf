@@ -25,7 +25,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           child: Column(
             children: [
               speedContainer(
-                mesure: provider.speed.toInt(),
+                mesure: provider.getSpeedString(),
                 unite: "mph",
                 color: ColorsPallete.blue20,
                 isTop: false,
@@ -59,7 +59,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   children: [
                     detailSpeedTest("carry", provider.getDistanceCarry(),
                         provider.getDriverCarry(), provider.getIronSeven()),
-                    detailSpeedTest("total", provider.distanceTotal.toInt(),
+                    detailSpeedTest("total", provider.getDistanceTotalString(),
                         provider.getDriverTotal(), provider.getIronSeven()),
                   ],
                 ),
@@ -71,7 +71,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  Widget detailSpeedTest(String type, int distance, int driver, int ironSeven) {
+  Widget detailSpeedTest(String type,String distance,String driver,String ironSeven) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -136,7 +136,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   Widget speedContainer({
     required String title,
     required String message,
-    required int mesure,
+    required String mesure,
     required String unite,
     required Color color,
     required bool isTop,
@@ -168,7 +168,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                "$mesure",
+                mesure,
                 style: Theme.of(context)
                     .textTheme
                     .titleSmall!

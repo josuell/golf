@@ -13,7 +13,7 @@ class TestStep {
   double? score;
   double? percentage;
   NewVideoModel? video;
-  final List<ScoreRangeModel>? metaData;
+  List<ScoreRangeModel>? metaData;
 
   String? selectedValue1;
   String? selectedValue2;
@@ -30,12 +30,20 @@ class TestStep {
 
   factory TestStep.fromJson(Map<String, dynamic> json) => _$TestStepFromJson(json);
 
-  void setPercentage() {
+  void setPercentage({int? genderId}) {
     double result = 0;
-    for (var scoreRange in metaData!) {
-      result += scoreRange.getScore();
+    int length = metaData!.length;
+    if (genderId != null) {
+      result = metaData![genderId].getScore();
+      print("result $result");
+      length = 1;
+    } else {
+      for (var scoreRange in metaData!) {
+        result += scoreRange.getScore();
+      }
     }
     score = result;
-    percentage = (result / metaData!.length) * 10;
+    percentage = (result / length) * 10;
+    print("percentage $percentage");
   }
 }

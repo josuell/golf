@@ -1,5 +1,6 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
@@ -11,7 +12,9 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/dialog_utils.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
+import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 import '../../../widgets/loader/loader.dart';
@@ -64,7 +67,6 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
 
   @override
   void dispose() {
-    // Ensure the video is paused when the widget is disposed of
     _betterPlayerController.pause();
     _betterPlayerController.dispose();
     super.dispose();
@@ -76,48 +78,62 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     return Scaffold(
       body: Consumer<PhysicTestingProvider>(
         builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-          return (provider.isLoading)
-              ? const Center(child: Loader())
-              : SafeArea(
-            child: SingleChildScrollView(
-              child: Column(
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 8.0),
-                    child: CustomAppBar(
-                      title: word.chooseTest,
-                    ),
-                  ),
-                  const Gap(13),
-                  SafeArea(
-                    bottom: false,
-                    child: CustomBetterPlayer(
-                      controller: _betterPlayerController,
-                    ),
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.all(16),
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(top: 8.0, bottom: 16),
-                          child: Text(
-                            physicTests.description ?? "",
-                            style: Theme.of(context)
-                                .textTheme
-                                .displayLarge!
-                                .copyWith(fontWeight: FontWeight.bold),
+          SchedulerBinding.instance.addPostFrameCallback(
+                  (timeStamp) {
+                if (provider.hasError) {
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.unexpectedError,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
+            return (provider.isLoading)
+                ? const Center(child: Loader())
+                : SafeArea(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: CustomAppBar(
+                              title: word.chooseTest,
+                            ),
                           ),
-                        ),
-                        screenListTestPhysic(provider),
-                      ],
+                          const Gap(13),
+                          SafeArea(
+                            bottom: false,
+                            child: CustomBetterPlayer(
+                              controller: _betterPlayerController,
+                            ),
+                          ),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8.0, bottom: 16),
+                                  child: Text(
+                                    physicTests.description ?? "",
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayLarge!
+                                        .copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                ),
+                                screenListTestPhysic(provider),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  )
-                ],
-              ),
-            ),
-          );
-        },
+                  );
+          },
+
       ),
     );
   }
@@ -150,7 +166,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  _onItemTap(provider, index);  // Pause video before navigation
+                  redirectToTestingPhysic(provider, index);
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -196,7 +212,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               ),
               child: InkWell(
                 onTap: () {
-                  _onItemTap(provider, PhysicConstants.coordinationId);  // Pause video before navigation
+                  redirectToTestingPhysic(provider, PhysicConstants.coordinationId);
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
@@ -232,7 +248,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     );
   }
 
-  void _onItemTap(PhysicTestingProvider provider, int index) {
+  void redirectToTestingPhysic(PhysicTestingProvider provider, int index) {
     // Pause the video before navigation
     _betterPlayerController.pause();
 

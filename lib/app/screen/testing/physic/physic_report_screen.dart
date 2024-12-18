@@ -50,8 +50,10 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     totalHcp = widget.totalHcpLevel;
     physicReport = provider.physicReport!;
     proTips = physicReport!.proTips;
-    average = physicReport!.reportAverageInPercent;
-    boostModel = BoostModel(recommendation: physicReport!.recommendation,subscription: Boost(imageUrl: "imageUrl"));
+    average = physicReport!.reportAverage;
+    boostModel = BoostModel(
+        recommendation: physicReport!.recommendation,
+        subscription: Boost(imageUrl: "imageUrl"));
   }
 
   @override
@@ -139,21 +141,29 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-        ),
+        percentageText(textTheme, "0%"),
         const Gap(4),
-        Expanded(
-          child: SliderProgression(average, totalHcp),
-        ),
-        const Gap(4),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-        ),
+        if (average > -1)
+          Expanded(
+            child: SliderProgression(average, totalHcp),
+          ),
+        percentageText(textTheme, "100%")
       ],
     );
+  }
+
+  Widget percentageText(TextTheme textTheme, String percentage) {
+    if (widget.isSpeed) {
+      return const SizedBox.shrink();
+    } else {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Text(
+          percentage,
+          style: textTheme.labelSmall!.copyWith(color: Colors.white),
+        ),
+      );
+    }
   }
 
   SizedBox _buildAppBar(BuildContext context) {
