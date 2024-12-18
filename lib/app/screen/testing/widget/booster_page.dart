@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
@@ -21,9 +20,10 @@ class BoosterPage extends StatefulWidget {
   final BoostModel? recommendations;
   final bool isSubscription;
   final String recommendationMessage;
+  final String textButton;
   final String goPopUntil;
 
-  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.isSubscription,required this.goPopUntil, super.key});
+  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.textButton,required this.isSubscription,required this.goPopUntil, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -53,7 +53,7 @@ class _BoosterPageState extends State<BoosterPage> {
               backgroundColor: ColorsPallete.green60,
               borderColor: Colors.transparent,
               text: Text(
-                word.endingTest.toUpperCase(),
+                widget.textButton.toUpperCase(),
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
@@ -61,7 +61,16 @@ class _BoosterPageState extends State<BoosterPage> {
                   await provider.getTestingHomeData(context).then((value) {
                     testingProvider.resetTestOptions();
 
-                    Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+                    Navigator.popUntil(context,ModalRoute.withName(widget.goPopUntil));
+                    // int count = 0;
+                    // Navigator.popUntil(context, (route) {
+                    //   if(count < 3) {
+                    //     count++;
+                    //     return true;
+                    //   } else {
+                    //     return false;
+                    //   }
+                    // });
                   });
 
 

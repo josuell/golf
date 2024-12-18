@@ -12,7 +12,6 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
@@ -248,6 +247,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           ),
           const Gap(4),
           Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
+          const Gap(4),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
@@ -443,21 +443,21 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         text: word.validate.toUpperCase(),
         onPressed: () {
           provider.saveTesting(testSteps, skillName).then((onValue) {
-            redirectToPhysicReport();
+            redirectToPhysicReport(word);
           });
         },
       ),
     );
   }
 
-  void redirectToPhysicReport() {
-    pushScreen(
+  void redirectToPhysicReport(AppLocalizations word) {
+    Navigator.push(
       context,
-      screen: const PhysicReportScreen(
-        title: "Bilan",
-        totalHcpLevel: ['', '', ''],
+      MaterialPageRoute(builder: (_) =>  PhysicReportScreen(
+        title: "${word.bilan} $skillName",
+        totalHcpLevel:const ['', '', ''],
         isSpeed: false,
-      ),
+      ),)
     );
   }
 }
