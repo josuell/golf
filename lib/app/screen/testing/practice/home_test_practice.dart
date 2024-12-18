@@ -34,7 +34,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations word = AppLocalizations.of(context);
+    AppLocalizations? word = AppLocalizations.of(context);
     return Scaffold(
         appBar: AppBar(
           toolbarHeight: 0,
@@ -51,7 +51,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                   testingProvider.resetErrorValue();
                   DialogUtils.showMessageDialog(
                     context,
-                    text: word.taskUnresolved,
+                    text: word!.taskUnresolved,
                     dialogType: DialogType.error,
                     primaryButtonText: word.ok,
                     autoCloseOnPrimaryButtonClicked: true,
@@ -74,7 +74,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                           width: MediaQuery.of(context).size.width,
                           child: CustomAppBar(
                             // isWhite: true,
-                            title: word.chooseYourTest,
+                            title: word?.chooseYourTest,
                           ),
                         ),
                       ),
