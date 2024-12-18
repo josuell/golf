@@ -76,6 +76,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
 
+  bool isSkillFlexibility() => widget.physicSkillId == PhysicConstants.flexibilityId;
+
   String getSkillNameAndSetLabel(AppLocalizations word) {
     switch (widget.physicSkillId) {
       case PhysicConstants.balanceId:
@@ -318,7 +320,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       return Column(children: [
         _buildDropdownGender(word),
         const SizedBox(height: 16),
-        dropdownHideUnderline(scoreRanges[selectedGenderId], word.resultHint),
+        dropdownHideUnderline(scoreRanges[selectedGenderId],
+            getHintText(scoreRanges[selectedGenderId], word.resultHint)),
       ]);
     }
     return Row(
@@ -332,7 +335,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return Expanded(
       child: SizedBox(
         height: 48,
-        child: dropdownHideUnderline(scoreRange, word.resultHint),
+        child:
+            dropdownHideUnderline(scoreRange, getHintText(scoreRange, word.resultHint)),
       ),
     );
   }
@@ -342,7 +346,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   String getHintText(ScoreRangeModel? scoreRange, String hint) {
     String hintText = hint;
-    if (scoreRange != null && scoreRange.description != null) {
+    if (scoreRange != null && scoreRange.description != null && isSkillFlexibility()) {
       hintText = scoreRange.description!;
     }
     return hintText;
@@ -352,15 +356,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ScoreRangeModel? scoreRange, String hintValue) {
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
-    String hintText = getHintText(scoreRange, hintValue);
-
     return DropdownButtonHideUnderline(
       child: Container(
         decoration:
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
           value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
-          hint: hint(hintText),
+          hint: hint(hintValue),
           icon: _buildArrowDown(),
           iconSize: 24,
           style: Theme.of(context)
@@ -522,7 +524,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
-
           provider.saveTesting(testSteps, skillName).then((onValue) {
             redirectToPhysicReport(word);
           });
@@ -534,11 +535,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void redirectToPhysicReport(AppLocalizations word) {
     Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) =>  PhysicReportScreen(
-          title: "${word.report} $skillLabel",
-          totalHcpLevel:const ['', '', ''],
-          isSpeed: false,
-        ),)
-    );
+        MaterialPageRoute(
+          builder: (_) => PhysicReportScreen(
+            title: "${word.report} $skillLabel",
+            totalHcpLevel: const ['', '', ''],
+            isSpeed: false,
+          ),
+        ));
   }
 }

@@ -92,23 +92,35 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                     BlendMode.srcIn,
                                   ),
                                 ),
-                                percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName, percent: physic.average);
+                                percentValue:
+                                    provider.resultPhysic.map((physic) {
+                                  return PercentTestingModel(
+                                      value: physic.average,
+                                      label: physic.typeTestName,
+                                      percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
-                                value: 57.6,
+                                value: provider.avaragePhysic,
                                 index: "%",
                               ),
                               const Gap(16),
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
-                                  var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then((onValue) => pushWithoutNavBar(
-                                      context,
-                                      MaterialPageRoute(
-                                          settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
-                                          builder: (_) => StartPhysicTesting(test: provider.tests))));
+                                  var provider =
+                                      Provider.of<PhysicTestingProvider>(
+                                          context,
+                                          listen: false);
+                                  provider.getSkillList().then((onValue) =>
+                                      pushWithoutNavBar(
+                                          context,
+                                          MaterialPageRoute(
+                                              settings: const RouteSettings(
+                                                  name: PhysicConstants
+                                                      .startPhysicTesting),
+                                              builder: (_) =>
+                                                  StartPhysicTesting(
+                                                      test: provider.tests))));
                                 },
                               ),
                               const Gap(16),
@@ -127,13 +139,22 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               return Column(
                                 children: [
                                   statScreen(
-                                      title: provider.resultPhysic[index].typeTestName,
-                                      average: provider.resultPhysic[index].average,
+                                      title: provider
+                                          .resultPhysic[index].typeTestName,
+                                      average:
+                                          provider.resultPhysic[index].average,
                                       textColor: ColorsPallete.blue70,
                                       topChartTitle: (index == 0) ? "Mph" : "",
-                                      nameImage: provider.resultPhysic[index].imageUrl ?? '',
-                                      dataStat: provider.resultPhysic[index].data.map((stat) {
-                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? 'mph' : '%');
+                                      nameImage: provider
+                                              .resultPhysic[index].imageUrl ??
+                                          '',
+                                      dataStat: provider
+                                          .resultPhysic[index].data
+                                          .map((stat) {
+                                        return StatsValueModel(
+                                            reference: stat.reference,
+                                            value: stat.value,
+                                            index: (index == 0) ? 'mph' : '%');
                                       }).toList(),
                                       barem: provider.resultPhysic[index].average.toInt(),
                                       bottomChartTitle: "",
@@ -180,7 +201,10 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                   : (average < 75)
                       ? ColorsPallete.orange60
                       : ColorsPallete.green90,
-              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor, fontFamily: 'Red hat Display'),
+              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
+                  fontSize: 18,
+                  color: textColor,
+                  fontFamily: 'Red hat Display'),
               image: Image.network(
                 nameImage,
                 fit: BoxFit.contain,
