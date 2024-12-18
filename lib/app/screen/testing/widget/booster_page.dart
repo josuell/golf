@@ -1,6 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
@@ -24,6 +23,7 @@ class BoosterPage extends StatefulWidget {
   final BoostModel? recommendations;
   final bool isSubscription;
   final String recommendationMessage;
+  final String textButton;
   final String goPopUntil;
 
   const BoosterPage(
@@ -32,7 +32,8 @@ class BoosterPage extends StatefulWidget {
       required this.suggestionMessage,
       required this.isSubscription,
       required this.goPopUntil,
-      super.key});
+      super.key,
+      required this.textButton});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();

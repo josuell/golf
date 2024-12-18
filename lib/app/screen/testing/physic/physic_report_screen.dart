@@ -41,6 +41,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   BoostModel? boostModel;
   late ProTips proTips;
   double average = 0;
+    bool showAllText=false;
 
   @override
   void initState() {
@@ -49,8 +50,10 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     totalHcp = widget.totalHcpLevel;
     physicReport = provider.physicReport!;
     proTips = physicReport!.proTips;
-    average = physicReport!.reportAverageInPercent;
-    boostModel = BoostModel(recommendation: physicReport!.recommendation,subscription: Boost(imageUrl: "imageUrl"));
+    average = physicReport!.reportAverage;
+    boostModel = BoostModel(
+        recommendation: physicReport!.recommendation,
+        subscription: Boost(imageUrl: "imageUrl"));
   }
 
   @override
@@ -72,27 +75,35 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
                       children: [
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              title: Text(
-                                word.proAdvice,
-                                style: textTheme.displayLarge!
-                                    .copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              subtitle: Text(
-                                proTips.tips,
-                                style: textTheme.displaySmall!,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              leading: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _profileImage(proTips.imageUrl),
-                                  Text(proTips.name)
-                                ],
+                        GestureDetector(
+                          onDoubleTap: (){
+                            setState(() {
+                             showAllText = !showAllText;
+                             print("on double tap :$showAllText");
+                            });
+                          },
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ListTile(
+                                title: Text(
+                                  word.proAdvice,
+                                  style: textTheme.displayLarge!
+                                      .copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: Text(
+                                  proTips.tips,
+                                  style: textTheme.displaySmall!,
+                                  maxLines: showAllText?null:1,
+                                  overflow: showAllText?  TextOverflow.visible:TextOverflow.ellipsis,
+                                ),
+                                leading: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _profileImage(proTips.imageUrl),
+                                    Text(proTips.name)
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -110,6 +121,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: BoosterPage(
+                      textButton: word.ending,
                       goPopUntil: PhysicConstants.startPhysicTesting,
                       recommendationMessage: word.physicRecommendation,
                       suggestionMessage: word.subscriptionApp,
@@ -129,20 +141,29 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       mainAxisSize: MainAxisSize.min,
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-        ),
+        percentageText(textTheme, "0%"),
         const Gap(4),
-        Expanded(
-          child: SliderProgression(average, totalHcp),
-        ),
-        Padding(
-          padding: const EdgeInsets.symmetric(vertical: 8.0),
-          child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
-        ),
+        if (average > -1)
+          Expanded(
+            child: SliderProgression(average, totalHcp),
+          ),
+        percentageText(textTheme, "100%")
       ],
     );
+  }
+
+  Widget percentageText(TextTheme textTheme, String percentage) {
+    if (widget.isSpeed) {
+      return const SizedBox.shrink();
+    } else {
+      return Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8.0),
+        child: Text(
+          percentage,
+          style: textTheme.labelSmall!.copyWith(color: Colors.white),
+        ),
+      );
+    }
   }
 
   SizedBox _buildAppBar(BuildContext context) {

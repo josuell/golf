@@ -7,8 +7,7 @@ part of 'physic_report.dart';
 // **************************************************************************
 
 PhysicReport _$PhysicReportFromJson(Map<String, dynamic> json) => PhysicReport(
-      reportAverageInPercent:
-          (json['reportAverageInPercent'] as num).toDouble(),
+      reportAverage: (json['reportAverage'] as num).toDouble(),
       proTips: ProTips.fromJson(json['proTips'] as Map<String, dynamic>),
       casesResult: (json['casesResult'] as List<dynamic>?)
           ?.map((e) => TestStep.fromJson(e as Map<String, dynamic>))
@@ -24,17 +23,15 @@ PhysicReport _$PhysicReportFromJson(Map<String, dynamic> json) => PhysicReport(
           ? null
           : SpeedDistance.fromJson(
               json['distanceTotal'] as Map<String, dynamic>),
-      level: json['level'] as String?,
     );
 
 Map<String, dynamic> _$PhysicReportToJson(PhysicReport instance) =>
     <String, dynamic>{
-      'reportAverageInPercent': instance.reportAverageInPercent,
+      'reportAverage': instance.reportAverage,
       'proTips': instance.proTips,
       'casesResult': instance.casesResult,
       'recommendation': instance.recommendation,
       'speed': instance.speed,
       'distanceCarry': instance.distanceCarry,
       'distanceTotal': instance.distanceTotal,
-      'level': instance.level,
     };

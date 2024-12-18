@@ -18,7 +18,9 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import '../../../../utils/dialog_utils.dart';
 import '../../../features/user/provider/profil_provider.dart';
+import '../../../widgets/dialog/message_dialog.dart';
 import '../widget/tube_chart.dart';
 
 class PhysicsHomeScreen extends StatefulWidget {
@@ -62,6 +64,19 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
+        SchedulerBinding.instance.addPostFrameCallback(
+              (timeStamp) {
+            if (provider.hasError) {
+              DialogUtils.showMessageDialog(
+                context,
+                text: word.taskUnresolved,
+                dialogType: DialogType.error,
+                primaryButtonText: word.unexpectedError,
+                autoCloseOnPrimaryButtonClicked: true,
+              );
+            }
+          },
+        );
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())

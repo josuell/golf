@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -30,13 +31,14 @@ class _VideosState extends State<Videos> {
           width: 120,
           height: 120,
           child: VideoDetailsPreview(
-            defaultImageUrl: widget.videoData.videoThumbnail,
+            defaultImageUrl: widget.videoData.videoThumbnail!,
             isLocked: !widget.videoData.isEnabled!,
             onThumbnailClicked: () {
               VideoUtils.displayVideo(
                 context: context,
-                videoUrl: widget.videoData.videoUrl,
-                defaultImageUrl: widget.videoData.videoThumbnail,
+                videoUrl: widget.videoData.videoUrl!,
+                defaultImageUrl: widget.videoData.videoThumbnail!,
+                format: BetterPlayerVideoFormat.hls,
               );
             },
           ),
@@ -51,7 +53,7 @@ class _VideosState extends State<Videos> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Text(
-                  widget.videoData.title.isNotEmpty ? widget.videoData.title : widget.videoData.videoTitle,
+                  widget.videoData.title!.isNotEmpty ? widget.videoData.title! : widget.videoData.videoTitle!,
                   maxLines: 2,
                   overflow: TextOverflow.ellipsis,
                   style: textTheme.displayLarge!.copyWith(
@@ -73,7 +75,7 @@ class _VideosState extends State<Videos> {
                     ),
                     Text(
                       FormatStringUtils.formatDuration(
-                        widget.videoData.videoDuration,
+                        widget.videoData.videoDuration!,
                       ),
                       style: textTheme.labelLarge!.copyWith(
                         color: ColorsPallete.blue80,

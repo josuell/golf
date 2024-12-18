@@ -71,7 +71,7 @@ class _StepPlanVideosScreenState extends State<StepPlanVideosScreen> {
     setState(() {
       videoDataSearch = videoData
           .where(
-            (element) => element.title.toLowerCase().contains(text.toLowerCase()),
+            (element) => element.title!.toLowerCase().contains(text.toLowerCase()),
           )
           .toList();
     });

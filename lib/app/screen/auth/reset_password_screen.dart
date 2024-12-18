@@ -340,7 +340,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                             data: {
                               "current_password": actualPassword,
                               "new_password": password,
-                              "confirm_password": confirmPassword,
+                              "confirm_password": confirmPasswordController.text,
                             },
                           )
                           .then(

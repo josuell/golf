@@ -25,6 +25,7 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
+    double width = MediaQuery.of(context).size.width;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -60,7 +61,7 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           labelValueStyle: Theme.of(context)
               .textTheme
               .titleLarge!
-              .copyWith(color: Colors.white, fontSize:((test.percentage!)==100)?28: 30),
+              .copyWith(color: Colors.white, fontSize:((test.percentage!)==100)?width/14: width/11),
           alignmentText: true,
           isAlignedHorizontally: true,
           color: ColorsPallete.purple60,

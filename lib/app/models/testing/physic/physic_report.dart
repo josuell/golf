@@ -8,7 +8,7 @@ part 'physic_report.g.dart';
 
 @JsonSerializable()
 class PhysicReport {
-  final double reportAverageInPercent;
+  final double reportAverage;
   final ProTips proTips;
   final List<TestStep>? casesResult;
   /*todo:  miova class BoostModel*/
@@ -16,17 +16,15 @@ class PhysicReport {
   final double? speed;
   final SpeedDistance? distanceCarry;
   final SpeedDistance? distanceTotal;
-  final String? level;
 
   PhysicReport(
-      {required this.reportAverageInPercent,
+      {required this.reportAverage,
       required this.proTips,
       required this.casesResult,
       required this.recommendation,
       this.speed,
       this.distanceCarry,
-      this.distanceTotal,
-      this.level});
+      this.distanceTotal});
 
   factory PhysicReport.fromJson(Map<String, dynamic> json) =>
       _$PhysicReportFromJson(json);

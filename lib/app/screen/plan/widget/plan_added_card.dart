@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -156,13 +157,14 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       height: 90,
                       width: 90,
                       child: VideoDetailsPreview(
-                        defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail,
+                        defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
                         playIconSize: 30,
                         onThumbnailClicked: () {
                           VideoUtils.displayVideo(
                             context: context,
-                            videoUrl: widget.planCreatedModel.video!.videoUrl,
-                            defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail,
+                            videoUrl: widget.planCreatedModel.video!.videoUrl!,
+                            defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
+                            format: BetterPlayerVideoFormat.hls,
                           );
                         },
                       ),

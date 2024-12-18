@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
@@ -60,6 +61,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                       videoUrl: widget.stepPlan.video.videoUrl!,
                       defaultImageUrl: widget.stepPlan.video.thumbnail!,
                       videoModel: widget.stepPlan.video,
+                      format: BetterPlayerVideoFormat.hls,
                     );
                   },
                 ),
