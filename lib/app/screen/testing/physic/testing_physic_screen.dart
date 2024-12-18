@@ -47,7 +47,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool isReadyToNext = false;
 
   List<String> genders = [];
-  String selectedGender = "";
+  String? selectedGender;
   int selectedGenderId = 0;
   List<ScoreRangeModel> scoreRanges = [];
 
@@ -62,7 +62,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     super.didChangeDependencies();
     AppLocalizations word = AppLocalizations.of(context)!;
     genders = [word.man, word.woman];
-    selectedGender = genders.first;
     skillName = getSkillNameAndSetLabel(word);
     provider.getStepListBySkill(skillName).then((onValue) {
       setState(() {
@@ -101,6 +100,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void updateIsFirstStep() => _isFirstStep = _currentIndex == 0;
 
+  void updateIsReadyToNext() {
+    if (selectedGender != null) {
+      isReadyToNext = scoreRanges[selectedGenderId].selectedValue != null;
+    } else {
+      isReadyToNext = scoreRanges.every((range) => range.selectedValue != null);
+    }
+  }
+
   void _nextSteps() {
     setState(() {
       if (!_isLastStep) {
@@ -127,6 +134,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void setCurrentData() {
     currentStep = testSteps[_currentIndex];
     scoreRanges = currentStep.metaData!;
+    if (isSkillPower()) setScoreRangeByGender();
   }
 
   void resetPercentage() {
@@ -330,9 +338,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  DropdownButtonHideUnderline _buildDropdownGender() {
-    return dropdownHideUnderline(null);
-  }
+  DropdownButtonHideUnderline _buildDropdownGender() => dropdownHideUnderline(null);
 
   DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel? scoreRange) {
     AppLocalizations word = AppLocalizations.of(context)!;
@@ -355,14 +361,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (String? value) {
             setState(() {
-              isReadyToNext = true;
               if (isRangeNotNull) {
                 scoreRange.selectedValue = value;
-                currentStep.setPercentage();
               } else {
                 selectedGender = value!;
                 selectedGenderId = genders.indexOf(value);
+                setScoreRangeByGender();
               }
+              currentStep.setPercentage();
+              updateIsReadyToNext();
             });
           },
           isExpanded: true,
@@ -373,6 +380,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
     );
   }
+
+  void setScoreRangeByGender() => currentStep.metaData = [scoreRanges[selectedGenderId]];
 
   Padding hint(AppLocalizations word) {
     return Padding(
@@ -498,6 +507,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
+          for (var step in testSteps) {
+            print("step ${step.percentage}");
+          }
           provider.saveTesting(testSteps, skillName).then((onValue) {
             redirectToPhysicReport(word);
           });

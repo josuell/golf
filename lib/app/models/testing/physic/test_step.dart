@@ -13,7 +13,7 @@ class TestStep {
   double? score;
   double? percentage;
   NewVideoModel? video;
-  final List<ScoreRangeModel>? metaData;
+  List<ScoreRangeModel>? metaData;
 
   String? selectedValue1;
   String? selectedValue2;
