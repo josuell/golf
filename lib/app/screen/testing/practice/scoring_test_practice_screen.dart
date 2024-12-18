@@ -76,6 +76,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
 
   @override
   void dispose() {
+    _betterPlayerController?.pause();
     _betterPlayerController!.dispose();
     _previousController!.removeEventsListener(_previousControllerListener);
     super.dispose();
@@ -85,6 +86,11 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     if (event.betterPlayerEventType == BetterPlayerEventType.play) {
       _previousController!.pause();
     }
+  }
+
+  Future<bool> _onWillPop() async {
+    _betterPlayerController?.dispose();  // Pause the video manually
+    return true;
   }
 
   @override
@@ -113,60 +119,63 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
             },
           );
 
-          return SafeArea(
-            child: Stack(
-              children: [
-                SingleChildScrollView(
-                  controller: _scrollController,
-                  child: Column(
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 13.0),
-                            child: SizedBox(
-                              width: MediaQuery.of(context).size.width,
-                              child: CustomAppBar(
-                                title:
-                                "${testingProvider.optionModel?.nameTestSelected} - $testName",
-                                onPressed: () {
-                                  testingProvider.resetTestOptions();
-                                },
+          return WillPopScope(
+            onWillPop: _onWillPop,
+            child: SafeArea(
+              child: Stack(
+                children: [
+                  SingleChildScrollView(
+                    controller: _scrollController,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 13.0),
+                              child: SizedBox(
+                                width: MediaQuery.of(context).size.width,
+                                child: CustomAppBar(
+                                  title:
+                                  "${testingProvider.optionModel?.nameTestSelected} - $testName",
+                                  onPressed: () {
+                                    testingProvider.resetTestOptions();
+                                  },
+                                ),
                               ),
                             ),
-                          ),
-                          SafeArea(
-                            bottom: false,
-                            child: CustomBetterPlayer(
-                              controller: _betterPlayerController!,
+                            SafeArea(
+                              bottom: false,
+                              child: CustomBetterPlayer(
+                                controller: _betterPlayerController!,
+                              ),
+                            ),
+                          ],
+                        ),
+                        (testingProvider.isTeeShot != null &&
+                            testingProvider.isTeeShot!)
+                            ? const TeeShotScreen()
+                            : MyScore(testingProvider.optionModel),
+                        Visibility(
+                          visible: testingProvider.recommendations != null,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: BoosterPage(
+                              goPopUntil: word.start,
+                              textButton: word.endingTest,
+                              recommendationMessage: word.recommendation,
+                              recommendations: testingProvider.recommendations,
+                              suggestionMessage:
+                              "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                              isSubscription: false,
                             ),
                           ),
-                        ],
-                      ),
-                      (testingProvider.isTeeShot != null &&
-                          testingProvider.isTeeShot!)
-                          ? const TeeShotScreen()
-                          : MyScore(testingProvider.optionModel),
-                      Visibility(
-                        visible: testingProvider.recommendations != null,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16.0),
-                          child: BoosterPage(
-                            goPopUntil: word.start,
-                            textButton: word.endingTest,
-                            recommendationMessage: word.recommendation,
-                            recommendations: testingProvider.recommendations,
-                            suggestionMessage:
-                            "${word.booster} ${testingProvider.executedTest!.nameTest!}",
-                            isSubscription: false,
-                          ),
-                        ),
-                      )
-                    ],
+                        )
+                      ],
+                    ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           );
         },

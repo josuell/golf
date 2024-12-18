@@ -62,7 +62,7 @@ class _BoosterPageState extends State<BoosterPage> {
                   await provider.getTestingHomeData(context).then((value) {
                     testingProvider.resetTestOptions();
 
-                    Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+                    Navigator.popUntil(context,ModalRoute.withName(widget.goPopUntil));
                     // int count = 0;
                     // Navigator.popUntil(context, (route) {
                     //   if(count < 3) {

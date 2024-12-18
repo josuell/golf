@@ -452,13 +452,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void redirectToPhysicReport(AppLocalizations word) {
-    pushScreen(
+    Navigator.push(
       context,
-      screen: PhysicReportScreen(
+      MaterialPageRoute(builder: (_) =>  PhysicReportScreen(
         title: "${word.bilan} $skillName",
         totalHcpLevel:const ['', '', ''],
         isSpeed: false,
-      ),
+      ),)
     );
   }
 }

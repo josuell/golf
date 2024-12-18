@@ -54,8 +54,6 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     boostModel = BoostModel(recommendation: physicReport!.recommendation,subscription: Boost(imageUrl: "imageUrl"));
   }
 
-
-
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
