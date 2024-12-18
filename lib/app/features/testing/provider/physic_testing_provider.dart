@@ -52,11 +52,12 @@ class PhysicTestingProvider with ChangeNotifier {
 
   //int getDistanceCarry() => distanceTotal.toInt() - 15;
   int getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt();
+
   //int getDriverCarry() => getValueByType(PhysicConstants.driverCarryKey);
   int getDriverCarry() => int.parse(physicReport!.distanceCarry!.driveMax);
 
   //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
-  int getIronSeven() => int.parse(physicReport!.distanceCarry!.ironMax) ;
+  int getIronSeven() => int.parse(physicReport!.distanceCarry!.ironMax);
 
   int getValueByType(String type) {
     print("type $type");

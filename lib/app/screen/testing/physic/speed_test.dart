@@ -31,6 +31,7 @@ class _SpeedTestState extends State<SpeedTest> {
   final _formKey = GlobalKey<FormState>();
   SpeedMetadata? selectedCategory;
   String? selectedSpeed;
+  bool isReadyToValidate = false;
 
   @override
   void initState() {
@@ -38,11 +39,11 @@ class _SpeedTestState extends State<SpeedTest> {
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     speedData = provider.speedData!;
     provider.setCategories();
-
-    // selectedCategory = provider.categories.first;
-    // selectedSpeed = provider.speeds.first;
     _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
   }
+
+  void updateReadyToValidate() =>
+      isReadyToValidate = selectedCategory != null && selectedSpeed != null;
 
   void _initializeVideoPlayer(String urlVideo) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
@@ -167,13 +168,11 @@ class _SpeedTestState extends State<SpeedTest> {
                                                   fontWeight: FontWeight.bold,
                                                   fontSize: 18),
                                           validator: (String? value) {
-                                            if(value==null || value.isEmpty){
-                                              return 'Veuillez remplir ce champs';
-                                            }
-                                            else if (int.parse(value) < 0) {
+                                            if (value == null || value.isEmpty) {
+                                              return 'Veuillez remplir ce champ';
+                                            } else if (int.parse(value) < 0) {
                                               return 'Trop peu';
-                                            }
-                                            else if (int.parse(value) > 400) {
+                                            } else if (int.parse(value) > 400) {
                                               return 'Il doit être inférieur à 400';
                                             }
                                             return null;
@@ -241,7 +240,9 @@ class _SpeedTestState extends State<SpeedTest> {
                           padding:
                               const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
                           child: CustomButton(
-                              backgroundColor: ColorsPallete.green60,
+                              backgroundColor: isReadyToValidate
+                                  ? ColorsPallete.green60
+                                  : ColorsPallete.gray10,
                               borderColor: Colors.transparent,
                               text: Text(
                                 word.endSpeedTest.toUpperCase(),
@@ -249,14 +250,15 @@ class _SpeedTestState extends State<SpeedTest> {
                                     fontWeight: FontWeight.bold, color: Colors.white),
                               ),
                               onPressed: () async {
-                                if (_formKey.currentState!.validate()) {
+                                if (isReadyToValidate &&
+                                    _formKey.currentState!.validate()) {
                                   print("Distance value ${controller.text}");
-                                  // provider.setDistanceFromString(controller.text);
-                                  // provider.saveSpeedTesting().then((onValue) {
-                                  //   redirectToPhysicReport();
-                                  // });
-                                  provider.setPhysicReport();
-                                  redirectToPhysicReport(word);
+                                  provider.setDistanceFromString(controller.text);
+                                  provider.saveSpeedTesting().then((onValue) {
+                                    redirectToPhysicReport(word);
+                                  });
+                                  // provider.setPhysicReport();
+                                  // redirectToPhysicReport(word);
                                 }
                               }),
                         )
@@ -274,7 +276,7 @@ class _SpeedTestState extends State<SpeedTest> {
     Navigator.push(
         context,
         MaterialPageRoute(
-            builder: (_) =>  PhysicReportScreen(
+            builder: (_) => PhysicReportScreen(
                   title: "${word.report} ${word.speed} ",
                   totalHcpLevel: [
                     'Négatif',
@@ -299,7 +301,7 @@ class _SpeedTestState extends State<SpeedTest> {
         decoration:
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<SpeedMetadata>(
-          hint: dropdownText(word.dropDownChoice),
+          hint: dropdownText(word.categoryHint),
           value: selectedCategory,
           icon: const Padding(
             padding: EdgeInsets.only(right: 16.0),
@@ -319,6 +321,7 @@ class _SpeedTestState extends State<SpeedTest> {
               provider.setCategory(value!);
               provider.setListSpeeds();
               selectedCategory = value;
+              updateReadyToValidate();
             });
           },
           isExpanded: true,
@@ -364,6 +367,7 @@ class _SpeedTestState extends State<SpeedTest> {
             setState(() {
               provider.setSpeedFromString(value!);
               selectedSpeed = value;
+              updateReadyToValidate();
             });
           },
           isExpanded: true,
@@ -381,7 +385,15 @@ class _SpeedTestState extends State<SpeedTest> {
   Padding dropdownText(String value) {
     return Padding(
       padding: const EdgeInsets.only(left: 16.0),
-      child: Container(alignment: Alignment.centerLeft, child: Text(value,style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue80,fontWeight: FontWeight.bold),)),
+      child: Container(
+          alignment: Alignment.centerLeft,
+          child: Text(
+            value,
+            style: Theme.of(context)
+                .textTheme
+                .displayLarge!
+                .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
+          )),
     );
   }
 }

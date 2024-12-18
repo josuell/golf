@@ -207,7 +207,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         children: [
                           _buildAppBar(currentStep.title),
                           _buildVideoPlayer(),
-                          _buildTestContent(textTheme),
+                          _buildTestContent(word, textTheme),
                           _buildFooter(word),
                         ],
                       ),
@@ -240,7 +240,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  Container _buildTestContent(TextTheme textTheme) {
+  Container _buildTestContent(AppLocalizations word, TextTheme textTheme) {
     return Container(
       color: ColorsPallete.blue80,
       child: Padding(
@@ -249,7 +249,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           children: [
             _buildTestTitle(textTheme),
             _buildSliderProgression(textTheme),
-            _buildDropdowns(),
+            _buildDropdowns(word),
             _buildResultProgress(textTheme),
           ],
         ),
@@ -313,14 +313,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
   }
 
-  Widget _buildDropdowns() {
+  Widget _buildDropdowns(AppLocalizations word) {
     List<Widget> dropdownList = _buildDropdownsList();
     print("dropdownlist $dropdownList");
     if (isSkillPower()) {
       return Column(children: [
-        _buildDropdownGender(),
+        _buildDropdownGender(word),
         const SizedBox(height: 16),
-        dropdownHideUnderline(scoreRanges[selectedGenderId]),
+        dropdownHideUnderline(scoreRanges[selectedGenderId], word.resultHint),
       ]);
     }
     return Row(
@@ -330,17 +330,20 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   Expanded _buildDropdown(ScoreRangeModel scoreRange) {
+    AppLocalizations word = AppLocalizations.of(context)!;
     return Expanded(
       child: SizedBox(
         height: 48,
-        child: dropdownHideUnderline(scoreRange),
+        child: dropdownHideUnderline(scoreRange, word.resultHint),
       ),
     );
   }
 
-  DropdownButtonHideUnderline _buildDropdownGender() => dropdownHideUnderline(null);
+  DropdownButtonHideUnderline _buildDropdownGender(AppLocalizations word) =>
+      dropdownHideUnderline(null, word.categoryHint);
 
-  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel? scoreRange) {
+  DropdownButtonHideUnderline dropdownHideUnderline(
+      ScoreRangeModel? scoreRange, String hintText) {
     AppLocalizations word = AppLocalizations.of(context)!;
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
@@ -351,7 +354,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
           value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
-          hint: hint(word),
+          hint: hint(hintText),
           icon: _buildArrowDown(),
           iconSize: 24,
           style: Theme.of(context)
@@ -383,10 +386,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void setScoreRangeByGender() => currentStep.metaData = [scoreRanges[selectedGenderId]];
 
-  Padding hint(AppLocalizations word) {
+  Padding hint(String hintLabel) {
     return Padding(
       padding: const EdgeInsets.all(16.0),
-      child: Text(word.dropDownChoice,
+      child: Text(hintLabel,
           style: Theme.of(context)
               .textTheme
               .displayLarge!

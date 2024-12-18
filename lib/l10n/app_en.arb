@@ -1313,6 +1313,14 @@
   "@dropDownChoice": {
     "description": "Veuillez choisir une valeur"
   },
+  "categoryHint": "Choisir votre catégorie",
+  "@categoryHint": {
+    "description": "Choisir votre catégorie"
+  },
+  "resultHint": "Noter ici le résultats du test",
+  "@resultHint": {
+    "description": "Noter ici le résultats du test"
+  },
   "appSubScription": "Abonnes-toi à l’App",
   "@appSubScription": {
     "description": "Abonnes-toi à l’App"
