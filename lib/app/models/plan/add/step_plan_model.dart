@@ -30,33 +30,33 @@ class StepPlanModel {
   }
 
   int get totalVideoDuration {
-    return underSubTheme.fold(0, (sum, item) => sum + item.videoDuration);
+    return underSubTheme.fold(0, (sum, item) => sum + item.videoDuration!);
   }
 }
 
 class UnderSubThemeModel {
   int? id;
-  String uuid;
-  String title;
+  String? uuid;
+  String? title;
   int? videoId;
-  String videoUuid;
-  String videoTitle;
-  String videoUrl;
-  String videoThumbnail;
-  int videoDuration;
+  String? videoUuid;
+  String? videoTitle;
+  String? videoUrl;
+  String? videoThumbnail;
+  int? videoDuration;
   bool? isEnabled;
 
   UnderSubThemeModel({
-    required this.id,
-    required this.uuid,
-    required this.title,
+    this.id,
+    this.uuid,
+    this.title,
     this.videoId,
-    required this.videoUuid,
-    required this.videoTitle,
-    required this.videoUrl,
-    required this.videoThumbnail,
-    required this.videoDuration,
-    this.isEnabled,
+    this.videoUuid,
+    this.videoTitle,
+    this.videoUrl,
+    this.videoThumbnail,
+    this.videoDuration,
+    this.isEnabled = true,
   });
 
   factory UnderSubThemeModel.fromJson(Map<String, dynamic> json) {
@@ -64,12 +64,12 @@ class UnderSubThemeModel {
       id: json['id'] ?? 0,
       uuid: json['uuid'] ?? "",
       title: json['title'] ?? "",
-      videoId: json['videoId'],
-      videoUuid: json['videoUuid'],
-      videoTitle: json['videoTitle'],
-      videoUrl: json['videoUrl'],
-      videoThumbnail: json['videoThumbnail'],
-      videoDuration: json['videoDuration'],
+      videoId: json['videoId'] ?? 0,
+      videoUuid: json['videoUuid'] ?? "",
+      videoTitle: json['videoTitle'] ?? "",
+      videoUrl: json['videoUrl'] ?? "",
+      videoThumbnail: json['videoThumbnail'] ?? "",
+      videoDuration: json['videoDuration'] ?? 0,
       isEnabled: json['enabled'] ?? false,
     );
   }

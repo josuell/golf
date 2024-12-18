@@ -1,6 +1,10 @@
+import 'dart:io';
+
+import 'package:better_player/better_player.dart';
 import 'package:file_picker/file_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/menu_import_list_model.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
@@ -11,13 +15,17 @@ import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_previ
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
+import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:video_thumbnail/video_thumbnail.dart';
 
 class UploadVideoButton extends StatefulWidget {
-  final List<MenuImportListModel> menuImportData;
+  final List<MenuImportListModel>? menuImportData;
   final UnderSubThemeModel? video;
+  final bool? openCamera;
   final void Function(FilePickerResult?)? onHandleUpload;
-  final void Function(UnderSubThemeModel? video) onSelectVideo;
+  final void Function(File video, File thumbnail)? onCapturing;
+  final void Function(UnderSubThemeModel? video)? onSelectVideo;
   final void Function(UnderSubThemeModel? video)? onDelete;
   final void Function(UnderSubThemeModel? video)? onLongPress;
   final void Function()? onTap;
@@ -27,12 +35,13 @@ class UploadVideoButton extends StatefulWidget {
   final double? iconSized;
   final bool? enableThumbnailClicked;
   final bool? modeSelection;
+  final bool? isVideoUploaded;
 
   const UploadVideoButton({
     super.key,
     this.onHandleUpload,
-    required this.menuImportData,
-    required this.onSelectVideo,
+    this.menuImportData,
+    this.onSelectVideo,
     this.onDelete,
     this.height = 160,
     this.width = double.maxFinite,
@@ -43,6 +52,9 @@ class UploadVideoButton extends StatefulWidget {
     this.enableThumbnailClicked = false,
     this.modeSelection = false,
     this.onLongPress,
+    this.openCamera = false,
+    this.onCapturing,
+    this.isVideoUploaded = false,
   });
 
   @override
@@ -62,6 +74,26 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     modeSelection = widget.modeSelection!;
   }
 
+  Future<File> generatedThumbnail(String filePath) async {
+    String? thumbnailFile = await VideoThumbnail.thumbnailFile(
+      video: filePath,
+      thumbnailPath: (await getTemporaryDirectory()).path,
+      imageFormat: ImageFormat.JPEG,
+    );
+    File file = File(thumbnailFile!);
+    return file;
+  }
+
+  Future<void> openCamera() async {
+    XFile? videoCaptured = await ImagePicker().pickVideo(source: ImageSource.camera);
+    if (videoCaptured != null) {
+      File thumbnail = await generatedThumbnail(videoCaptured.path);
+      if (widget.onCapturing != null) {
+        widget.onCapturing!(File(videoCaptured.path), thumbnail);
+      }
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -69,9 +101,13 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
 
     return Consumer<PlanProvider>(builder: (context, planProvider, _) {
       return InkWell(
-        onTap: () {
-          if (!widget.enableThumbnailClicked! || (widget.enableThumbnailClicked! && video == null)) {
-            _dialogBuilder(widget.menuImportData, word);
+        onTap: () async {
+          if (widget.openCamera! && video == null) {
+            await openCamera();
+          } else {
+            if (!widget.enableThumbnailClicked! || (widget.enableThumbnailClicked! && video == null)) {
+              _dialogBuilder(widget.menuImportData!, word);
+            }
           }
         },
         onLongPress: () {
@@ -97,13 +133,27 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: VideoDetailsPreview(
-                          defaultImageUrl: video!.videoThumbnail,
-                          onThumbnailClicked: () {
-                            VideoUtils.displayVideo(
-                              context: context,
-                              videoUrl: video!.videoUrl,
-                              defaultImageUrl: video!.videoThumbnail,
-                            );
+                          defaultImageUrl: video!.videoThumbnail!,
+                          onThumbnailClicked: () async {
+                            String filename = video!.videoUrl!.split("/").last;
+                            var temp = await getTemporaryDirectory();
+                            bool fileExisted = File("${temp.path}/$filename").existsSync();
+                            if (fileExisted) {
+                              VideoUtils.displayVideo(
+                                context: context,
+                                videoUrl: video!.videoUrl!,
+                                defaultImageUrl: video!.videoThumbnail!,
+                                isLocalVideo: true,
+                                format: null,
+                              );
+                            } else {
+                              VideoUtils.displayVideo(
+                                context: context,
+                                videoUrl: video!.videoUrl!,
+                                defaultImageUrl: video!.videoThumbnail!,
+                                format: !widget.isVideoUploaded! ? BetterPlayerVideoFormat.hls : null,
+                              );
+                            }
                           },
                         ),
                       ),
@@ -116,7 +166,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                                 ? ClipRRect(
                                     borderRadius: BorderRadius.circular(16),
                                     child: CustomCachedImage(
-                                      imageUrl: video!.videoThumbnail,
+                                      imageUrl: video!.videoThumbnail!,
                                     ),
                                   )
                                 : Container(
@@ -228,7 +278,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
             setState(() {
               this.video = video;
             });
-            widget.onSelectVideo(video);
+            widget.onSelectVideo!(video);
             Navigator.of(ctx).pop();
           },
         );

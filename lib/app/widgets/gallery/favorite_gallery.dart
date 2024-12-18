@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
@@ -128,6 +129,7 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
                     videoUrl: widget.videoUrl,
                     defaultImageUrl: widget.imageUrl,
                     videoModel: widget.videoModel,
+                    format: BetterPlayerVideoFormat.hls,
                   );
                 },
               ),

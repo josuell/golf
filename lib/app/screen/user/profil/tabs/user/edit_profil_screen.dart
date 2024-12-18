@@ -40,7 +40,6 @@ class EditProfilScreen extends StatefulWidget {
 
 class _EditProfilScreenState extends State<EditProfilScreen> {
   bool isLoading = false;
-  File? pickedImage;
   bool onEditError = false;
   final ImagePicker _picker = ImagePicker();
   ProfilModel profilModel = ProfilModel();
@@ -70,7 +69,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
 
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (questionProvider.questionModel!.hcp!.isEmpty) {
+      if (questionProvider.questionModel == null) {
         setState(() {
           isLoading = true;
         });
@@ -101,11 +100,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
               setState(() {
                 onEditError = false;
               });
-              if (pickedImage != null) {
-                profilProvider.editProfilImage(pickedImage!.path);
-              } else {
-                queue;
-              }
+              queue;
             },
           );
         }
@@ -583,7 +578,11 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
 
           if (croppedImage != null) {
             try {
-              await profilProvider.editProfilImage(croppedImage.path);
+              setState(() {
+                queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
+                  profilModel.imageUrl = profilProvider.profil.imageUrl;
+                });
+              });
             } catch (error) {
               setState(() {
                 onEditError = true;
