@@ -104,11 +104,9 @@ class PhysicService {
         "category": category
       };
 
-      print("endPoint $endPoint");
-      print("testingdata $testingData");
-
       Dio dio = await _api.dio();
       Response response = await dio.post(endPoint, data: testingData);
+      print("response $response");
       if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);
       return null;
     } catch (e) {

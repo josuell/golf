@@ -16,6 +16,9 @@ BoostModel _$BoostModelFromJson(Map<String, dynamic> json) => BoostModel(
       boost: json['boost'] == null
           ? null
           : Boost.fromJson(json['boost'] as Map<String, dynamic>),
+      subscription: json['subscription'] == null
+          ? null
+          : Boost.fromJson(json['subscription'] as Map<String, dynamic>),
     );
 
 Map<String, dynamic> _$BoostModelToJson(BoostModel instance) =>
@@ -24,4 +27,5 @@ Map<String, dynamic> _$BoostModelToJson(BoostModel instance) =>
       'message': instance.message,
       'recommendation': instance.recommendation,
       'boost': instance.boost,
+      'subscription': instance.subscription,
     };

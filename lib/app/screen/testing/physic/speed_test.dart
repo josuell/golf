@@ -255,10 +255,9 @@ class _SpeedTestState extends State<SpeedTest> {
                                   print("Distance value ${controller.text}");
                                   provider.setDistanceFromString(controller.text);
                                   provider.saveSpeedTesting().then((onValue) {
+                                    //print("physic report ${provider.physicReport?.distanceCarry!.driveMax}");
                                     redirectToPhysicReport(word);
                                   });
-                                  // provider.setPhysicReport();
-                                  // redirectToPhysicReport(word);
                                 }
                               }),
                         )

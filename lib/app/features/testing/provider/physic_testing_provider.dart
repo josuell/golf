@@ -33,7 +33,6 @@ class PhysicTestingProvider with ChangeNotifier {
 
   resetErrorValue() => hasError = !hasError;
 
-  //setCategories() => categories = speedData!.getCategories();
   setCategories() => categories = speedData!.metaData;
 
   setCategory(SpeedMetadata category) => this.category = category;
@@ -50,14 +49,15 @@ class PhysicTestingProvider with ChangeNotifier {
 
   List<String> getListSpeeds() => speeds;
 
-  //int getDistanceCarry() => distanceTotal.toInt() - 15;
-  int getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt();
+  String getSpeedString() => speed.toInt().toString();
 
-  //int getDriverCarry() => getValueByType(PhysicConstants.driverCarryKey);
-  int getDriverCarry() => int.parse(physicReport!.distanceCarry!.driveMax);
+  String getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt().toString();
 
-  //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
-  int getIronSeven() => int.parse(physicReport!.distanceCarry!.ironMax);
+  String getDistanceTotalString() => distanceTotal.toInt().toString();
+
+  String getDriverCarry() => physicReport!.distanceCarry!.driveMax;
+
+  String getIronSeven() => physicReport!.distanceCarry!.ironMax;
 
   int getValueByType(String type) {
     print("type $type");
@@ -72,9 +72,7 @@ class PhysicTestingProvider with ChangeNotifier {
     return 0;
   }
 
-  int getDriverTotal() => getValueByType(PhysicConstants.driverTotalKey);
-
-  //int getIronSeven() => getValueByType(PhysicConstants.ironSevenKey);
+  String getDriverTotal() => physicReport!.distanceTotal!.distance.toInt().toString();
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;

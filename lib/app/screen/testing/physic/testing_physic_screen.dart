@@ -134,7 +134,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void setCurrentData() {
     currentStep = testSteps[_currentIndex];
     scoreRanges = currentStep.metaData!;
-    //if (isSkillPower()) setScoreRangeByGender();
   }
 
   void resetPercentage() {
@@ -342,11 +341,20 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   DropdownButtonHideUnderline _buildDropdownGender(AppLocalizations word) =>
       dropdownHideUnderline(null, word.categoryHint);
 
+  String getHintText(ScoreRangeModel? scoreRange, String hint) {
+    String hintText = hint;
+    if (scoreRange != null && scoreRange.description != null) {
+      hintText = scoreRange.description!;
+    }
+    return hintText;
+  }
+
   DropdownButtonHideUnderline dropdownHideUnderline(
-      ScoreRangeModel? scoreRange, String hintText) {
+      ScoreRangeModel? scoreRange, String hintValue) {
     AppLocalizations word = AppLocalizations.of(context)!;
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
+    String hintText = getHintText(scoreRange, hintValue);
 
     return DropdownButtonHideUnderline(
       child: Container(
@@ -387,16 +395,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  // void setScoreRangeByGender() => scoreRanges = [scoreRanges[selectedGenderId]];
-
-  Padding hint(String hintLabel) {
+  Padding hint(String hintText) {
     return Padding(
-      padding: const EdgeInsets.all(16.0),
-      child: Text(hintLabel,
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold)),
+      padding: const EdgeInsets.symmetric(horizontal: 16.0),
+      child: Text(
+        hintText,
+        style: Theme.of(context).textTheme.displayLarge!.copyWith(
+              color: ColorsPallete.blue80,
+              fontWeight: FontWeight.bold,
+            ),
+        maxLines: 3,
+        overflow: TextOverflow.ellipsis,
+        softWrap: true,
+      ),
     );
   }
 
