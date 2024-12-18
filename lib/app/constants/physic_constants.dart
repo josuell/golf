@@ -14,4 +14,6 @@ class PhysicConstants {
   static const String ironSevenKey = "7 - iron";
   static const String driverTotalKey = "Driver (Total)";
   static const String driverCarryKey = "Driver (Carry)";
+
+  static const String  startPhysicTesting="start_physic_testing";
 }

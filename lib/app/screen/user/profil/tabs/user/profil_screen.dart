@@ -24,6 +24,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -151,7 +152,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       Visibility(
                                           visible: profilProvider.profil.createdAt != null,
                                           child: Text(
-                                            "${word.membership} ${profilProvider.profil.formattedDate()}",
+                                            "${word.membership} ${profilProvider.profil.createdAt}",
                                             style: textTheme.labelLarge,
                                           ))
                                     ],
@@ -219,7 +220,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 Column(
                                   children: [
                                     Text(
-                                      (double.tryParse(profilProvider.profil.userParameters["hcp"].toString()) ?? 0).toString(),
+                                      profilProvider.profil.userParameters!.hcp.toString(),
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(
@@ -343,7 +344,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.displayMedium,
                                     ),
                                     ending: Text(
-                                      profilProvider.profil.getCountryName(),
+                                      FormatStringUtils.getCountryName(profilProvider.profil.country!),
                                       style: textTheme.displayMedium,
                                     ),
                                     height: 50,

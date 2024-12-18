@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
@@ -40,6 +41,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   BoostModel? boostModel;
   late ProTips proTips;
   double average = 0;
+    bool showAllText=false;
 
   @override
   void initState() {
@@ -73,27 +75,35 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     padding: const EdgeInsets.all(16.0),
                     child: Column(
                       children: [
-                        Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              title: Text(
-                                word.proAdvice,
-                                style: textTheme.displayLarge!
-                                    .copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              subtitle: Text(
-                                proTips.tips,
-                                style: textTheme.displaySmall!,
-                                maxLines: 2,
-                                overflow: TextOverflow.ellipsis,
-                              ),
-                              leading: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _profileImage(proTips.imageUrl),
-                                  Text(proTips.name)
-                                ],
+                        GestureDetector(
+                          onDoubleTap: (){
+                            setState(() {
+                             showAllText = !showAllText;
+                             print("on double tap :$showAllText");
+                            });
+                          },
+                          child: Card(
+                            child: Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: ListTile(
+                                title: Text(
+                                  word.proAdvice,
+                                  style: textTheme.displayLarge!
+                                      .copyWith(fontWeight: FontWeight.bold),
+                                ),
+                                subtitle: Text(
+                                  proTips.tips,
+                                  style: textTheme.displaySmall!,
+                                  maxLines: showAllText?null:1,
+                                  overflow: showAllText?  TextOverflow.visible:TextOverflow.ellipsis,
+                                ),
+                                leading: Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    _profileImage(proTips.imageUrl),
+                                    Text(proTips.name)
+                                  ],
+                                ),
                               ),
                             ),
                           ),
@@ -111,7 +121,8 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   child: Padding(
                     padding: const EdgeInsets.all(16.0),
                     child: BoosterPage(
-                      goPopUntil: word.startPhysicTesting,
+                      textButton: word.ending,
+                      goPopUntil: PhysicConstants.startPhysicTesting,
                       recommendationMessage: word.physicRecommendation,
                       suggestionMessage: word.subscriptionApp,
                       recommendations: boostModel,

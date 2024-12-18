@@ -5,5 +5,6 @@ class AuthEndPoint {
   static String appleSignin = '/api/user/apple/sign';
   static String sendMailToReset = '/password/forgot';
   static String resetPassword = '/api/user/reset/password';
+  static String changePassword = '/api/user/password/update';
   static String deleteFirebaseToken = '/api/user/delete/firebase/token';
 }

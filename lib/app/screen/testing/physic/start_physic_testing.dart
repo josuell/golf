@@ -75,12 +75,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: Consumer<PhysicTestingProvider>(
-          builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-            SchedulerBinding.instance.addPostFrameCallback(
+    return Scaffold(
+      body: Consumer<PhysicTestingProvider>(
+        builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+          SchedulerBinding.instance.addPostFrameCallback(
                   (timeStamp) {
                 if (provider.hasError) {
                   DialogUtils.showMessageDialog(
@@ -117,7 +115,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                             child: Column(
                               children: [
                                 Padding(
-                                  padding: const EdgeInsets.only(top: 24.0, bottom: 16),
+                                  padding: const EdgeInsets.only(top: 8.0, bottom: 16),
                                   child: Text(
                                     physicTests.description ?? "",
                                     style: Theme.of(context)
@@ -135,7 +133,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                     ),
                   );
           },
-        ),
+
       ),
     );
   }
@@ -171,6 +169,8 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                   redirectToTestingPhysic(provider, index);
                 },
                 child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
                       height: 75,
@@ -204,7 +204,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
             padding: const EdgeInsets.only(top: 16.0),
             child: Container(
               width: double.infinity,
-              // height: 130,
+              height: 130,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),
@@ -216,6 +216,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                 },
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
+                  crossAxisAlignment: CrossAxisAlignment.center,
                   children: [
                     SizedBox(
                       height: 75,
@@ -248,13 +249,22 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   void redirectToTestingPhysic(PhysicTestingProvider provider, int index) {
+    // Pause the video before navigation
+    _betterPlayerController.pause();
+
+    // Navigate to the corresponding screen
     if (index == PhysicConstants.speedId) {
       provider.getSpeedData().then((onValue) {
-        Navigator.push(context, MaterialPageRoute(builder: (_) => const SpeedTest()));
+        Navigator.push(
+          context,
+          MaterialPageRoute(builder: (_) => const SpeedTest()),
+        );
       });
     } else {
       Navigator.push(
-          context, MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)));
+        context,
+        MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)),
+      );
     }
   }
 }

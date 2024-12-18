@@ -20,9 +20,10 @@ class BoosterPage extends StatefulWidget {
   final BoostModel? recommendations;
   final bool isSubscription;
   final String recommendationMessage;
+  final String textButton;
   final String goPopUntil;
 
-  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.isSubscription,required this.goPopUntil, super.key});
+  const BoosterPage({required this.recommendationMessage,required this.recommendations, required this.suggestionMessage, required this.textButton,required this.isSubscription,required this.goPopUntil, super.key});
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -52,15 +53,29 @@ class _BoosterPageState extends State<BoosterPage> {
               backgroundColor: ColorsPallete.green60,
               borderColor: Colors.transparent,
               text: Text(
-                word.endingTest.toUpperCase(),
+                widget.textButton.toUpperCase(),
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                await provider.getTestingHomeData(context).then((value) {
-                  testingProvider.resetTestOptions();
-                  Navigator.of(context).popUntil(ModalRoute.withName(widget.goPopUntil));
-                });
+                  TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                  await provider.getTestingHomeData(context).then((value) {
+                    testingProvider.resetTestOptions();
+
+                    Navigator.popUntil(context,ModalRoute.withName(widget.goPopUntil));
+                    // int count = 0;
+                    // Navigator.popUntil(context, (route) {
+                    //   if(count < 3) {
+                    //     count++;
+                    //     return true;
+                    //   } else {
+                    //     return false;
+                    //   }
+                    // });
+                  });
+
+
+                  // Navigator.of(context).pop();
+
               })
         ],
       );

@@ -12,7 +12,6 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
@@ -280,6 +279,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           ),
           const Gap(4),
           Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
+          const Gap(4),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
             child:
@@ -536,13 +536,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void redirectToPhysicReport(AppLocalizations word) {
-    pushScreen(
-      context,
-      screen: PhysicReportScreen(
-        title: "${word.report} $skillLabel ",
-        totalHcpLevel: const ['', '', ''],
-        isSpeed: false,
-      ),
+    Navigator.push(
+        context,
+        MaterialPageRoute(builder: (_) =>  PhysicReportScreen(
+          title: "${word.report} $skillLabel",
+          totalHcpLevel:const ['', '', ''],
+          isSpeed: false,
+        ),)
     );
   }
 }
