@@ -16,7 +16,7 @@ class SubscriptionScreen extends StatefulWidget {
 
   const SubscriptionScreen({
     super.key,
-    this.isFromPhysic,
+    this.isFromPhysic = false,
   });
 
   @override
@@ -99,11 +99,10 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                           fit: BoxFit.cover,
                         ),
                       ),
-                      if(widget.isFromPhysic!)
+                      if (widget.isFromPhysic!)
                         Padding(
-                          padding: const EdgeInsets.symmetric(vertical:30.0),
+                          padding: const EdgeInsets.symmetric(vertical: 30.0),
                           child: CustomAppBar(
-
                             onPressed: () {
                               Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
                             },

@@ -7,4 +7,7 @@ class ProgressionEndPoint {
 
   static String getObjectives = "/api/progression/scoring/objective/get";
   static String sendObjective = "/api/progression/scoring/objective/post";
+  static String getVideoSwing = "/api/progression/swing/moment/get";
+  static String uploadVideo = "/api/progression/swing/moment/post";
+  static String removeVideo = "/api/progression/swing/moment/video/remove";
 }

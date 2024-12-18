@@ -1,9 +1,12 @@
+import 'dart:io';
+
 import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/progression/progression_service.dart';
 import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/progression_video_model.dart';
 
 class ProgressionProvider with ChangeNotifier {
   bool isLoading = false;
@@ -14,6 +17,7 @@ class ProgressionProvider with ChangeNotifier {
   ObjectiveModel objectiveModel = ObjectiveModel();
 
   List<ProgressionNoteModel> progressionNoteList = [];
+  List<ProgressionVideoModel> swingVideos = [];
   void setError(bool hasError) {
     this.hasError = hasError;
     notifyListeners();
@@ -109,6 +113,66 @@ class ProgressionProvider with ChangeNotifier {
       if (fetchError) {
         hasError = true;
       }
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> getVideoSwing() async {
+    try {
+      onLoading(true);
+      var result = await _service.getVideoSwing();
+      swingVideos = result;
+      notifyListeners();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> uploadVideo(File video, File thumbnail) async {
+    onLoading(true);
+    Map<String, dynamic> data = {};
+    FormData formData = FormData();
+
+    // Convert File to FormData
+    formData.files.add(
+      MapEntry(
+        "video[]",
+        MultipartFile.fromFileSync(video.path),
+      ),
+    );
+
+    formData.files.add(
+      MapEntry(
+        "thumbnail[]",
+        MultipartFile.fromFileSync(thumbnail.path),
+      ),
+    );
+
+    //Add form data settings to JSON
+    for (var element in formData.files) {
+      data.addAll({element.key: element.value});
+    }
+
+    final body = FormData.fromMap(data);
+    try {
+      await _service.uploadVideo(body);
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> removeVideo(String uuid) async {
+    try {
+      onLoading(true);
+      await _service.removeVideo(uuid);
+      notifyListeners();
+    } catch (error) {
       throw Exception(error);
     } finally {
       onLoading(false);

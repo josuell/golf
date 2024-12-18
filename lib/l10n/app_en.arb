@@ -1329,7 +1329,20 @@
   "@startPhysicTesting": {
     "description": "start physic testing"
   },
+  "ending": "Terminer",
+  "@ending": {
+    "description": "Terminer"
+  },
   "report": "Report",
+  "@report": {
+    "description": "Report"
+  },
   "man": "Man",
-  "woman": "Woman"
+  "@man": {
+    "description": "Man"
+  },
+  "woman": "Woman",
+  "@woman": {
+    "description": "Woman"
+  }
 }

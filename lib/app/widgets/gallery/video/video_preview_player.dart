@@ -11,13 +11,19 @@ class VideoPreviewPlayer extends StatefulWidget {
   final String videoUrl;
   final String? defaultImageUrl;
   final bool? autoPlay;
+  final bool? isLocalVideo;
   final VideoModel? video;
+  final bool? isPortrait;
+  final BetterPlayerVideoFormat? format;
   const VideoPreviewPlayer({
     super.key,
     this.defaultImageUrl,
     required this.videoUrl,
     this.autoPlay = true,
     this.video,
+    this.isLocalVideo = false,
+    this.isPortrait = false,
+    required this.format,
   });
 
   @override
@@ -30,9 +36,9 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
   @override
   void initState() {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network,
+      widget.isLocalVideo! ? BetterPlayerDataSourceType.file : BetterPlayerDataSourceType.network,
       widget.videoUrl,
-      videoFormat: BetterPlayerVideoFormat.hls,
+      videoFormat: !widget.isLocalVideo! ? widget.format : null,
       // cacheConfiguration: BetterPlayerCacheConfiguration(
       //   useCache: true,
       //   preCacheSize: 10 * 1024 * 1024,
@@ -44,7 +50,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       // ),
     );
     _betterPlayerController = BetterPlayerController(
-      const BetterPlayerConfiguration(
+      BetterPlayerConfiguration(
         autoPlay: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -52,6 +58,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
           DeviceOrientation.portraitUp,
           DeviceOrientation.portraitDown,
         ],
+        aspectRatio: widget.isPortrait! ? 9 / 16 : 16 / 9,
         deviceOrientationsOnFullScreen: [
           DeviceOrientation.landscapeLeft,
           DeviceOrientation.landscapeRight,
@@ -99,6 +106,23 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       body: Stack(
         alignment: Alignment.center,
         children: [
+          Positioned.fill(
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Center(
+                  child: AspectRatio(
+                    aspectRatio: widget.isPortrait! ? 9 / 16 : 16 / 9,
+                    child: CustomBetterPlayer(
+                      controller: _betterPlayerController,
+                      thumbnailUrl: widget.defaultImageUrl!,
+                      isPortrait: widget.isPortrait,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
           Positioned(
             left: 16,
             top: 50,
@@ -107,22 +131,6 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
               onPressed: () {
                 Navigator.of(context).pop();
               },
-            ),
-          ),
-          Positioned.fill(
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Center(
-                  child: AspectRatio(
-                    aspectRatio: 16 / 9,
-                    child: CustomBetterPlayer(
-                      controller: _betterPlayerController,
-                      thumbnailUrl: widget.defaultImageUrl!,
-                    ),
-                  ),
-                ),
-              ],
             ),
           ),
         ],

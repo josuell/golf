@@ -29,7 +29,7 @@ class ProfilModel {
       city: json["city"] ?? "",
       subscription: json["subscription"] ?? "",
       createdAt: FormatStringUtils.formattedDateString(json["createdAt"] ?? DateTime.now().toString()),
-      userParameters: UserParametersModel.fromJson(json["userParameters"]),
+      userParameters: json["userParameters"] != null ? UserParametersModel.fromJson(json["userParameters"]) : UserParametersModel(),
     );
   }
 
