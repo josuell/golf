@@ -37,7 +37,10 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp =  (profilProvider.profil.userParameters!=null?(int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0):0);
+    hcp = (profilProvider.profil.userParameters != null
+        ? (int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ??
+            0)
+        : 0);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       await provider.getAverageTestingPhysic();
     });
@@ -81,23 +84,35 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                     BlendMode.srcIn,
                                   ),
                                 ),
-                                percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName, percent: physic.average);
+                                percentValue:
+                                    provider.resultPhysic.map((physic) {
+                                  return PercentTestingModel(
+                                      value: physic.average,
+                                      label: physic.typeTestName,
+                                      percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
-                                value: 57.6,
+                                value: provider.avaragePhysic,
                                 index: "%",
                               ),
                               const Gap(16),
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
-                                  var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then((onValue) => pushWithoutNavBar(
-                                      context,
-                                      MaterialPageRoute(
-                                          settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
-                                          builder: (_) => StartPhysicTesting(test: provider.tests))));
+                                  var provider =
+                                      Provider.of<PhysicTestingProvider>(
+                                          context,
+                                          listen: false);
+                                  provider.getSkillList().then((onValue) =>
+                                      pushWithoutNavBar(
+                                          context,
+                                          MaterialPageRoute(
+                                              settings: const RouteSettings(
+                                                  name: PhysicConstants
+                                                      .startPhysicTesting),
+                                              builder: (_) =>
+                                                  StartPhysicTesting(
+                                                      test: provider.tests))));
                                 },
                               ),
                               const Gap(16),
@@ -116,17 +131,28 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               return Column(
                                 children: [
                                   statScreen(
-                                      title: provider.resultPhysic[index].typeTestName,
-                                      average: provider.resultPhysic[index].average,
+                                      title: provider
+                                          .resultPhysic[index].typeTestName,
+                                      average:
+                                          provider.resultPhysic[index].average,
                                       textColor: ColorsPallete.blue70,
                                       topChartTitle: (index == 0) ? "Hcp" : "",
-                                      nameImage: provider.resultPhysic[index].imageUrl ?? '',
-                                      dataStat: provider.resultPhysic[index].data.map((stat) {
-                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? 'mph' : '%');
+                                      nameImage: provider
+                                              .resultPhysic[index].imageUrl ??
+                                          '',
+                                      dataStat: provider
+                                          .resultPhysic[index].data
+                                          .map((stat) {
+                                        return StatsValueModel(
+                                            reference: stat.reference,
+                                            value: stat.value,
+                                            index: (index == 0) ? 'mph' : '%');
                                       }).toList(),
                                       barem: hcp,
                                       bottomChartTitle: "",
-                                      dataReference: (index == 0) ? [0, 5, 10, 20, 25, 30, 36] : [0, 20, 40, 50, 70, 90, 100],
+                                      dataReference: (index == 0)
+                                          ? [0, 5, 10, 20, 25, 30, 36]
+                                          : [0, 20, 40, 50, 70, 90, 100],
                                       spaceBetweenTube: (index == 1) ? 35 : 68),
                                   const Gap(24),
                                 ],
@@ -169,7 +195,10 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                   : (average < 75)
                       ? ColorsPallete.orange60
                       : ColorsPallete.green90,
-              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor, fontFamily: 'Red hat Display'),
+              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
+                  fontSize: 18,
+                  color: textColor,
+                  fontFamily: 'Red hat Display'),
               image: Image.network(
                 nameImage,
                 fit: BoxFit.contain,
