@@ -366,12 +366,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             setState(() {
               if (isRangeNotNull) {
                 scoreRange.selectedValue = value;
+                if (selectedGender != null) {
+                  currentStep.setPercentage(genderId: selectedGenderId);
+                } else {
+                  currentStep.setPercentage();
+                }
               } else {
                 selectedGender = value!;
                 selectedGenderId = genders.indexOf(value);
-                //setScoreRangeByGender();
               }
-              currentStep.setPercentage();
               updateIsReadyToNext();
             });
           },
@@ -384,7 +387,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
- // void setScoreRangeByGender() => scoreRanges = [scoreRanges[selectedGenderId]];
+  // void setScoreRangeByGender() => scoreRanges = [scoreRanges[selectedGenderId]];
 
   Padding hint(String hintLabel) {
     return Padding(
