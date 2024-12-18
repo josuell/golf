@@ -278,7 +278,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
           ),
           const Gap(4),
-          Expanded(child: SliderProgression(currentStep.percentage!, const ['', '', ''])),
+          Expanded(child: SliderProgression(maProgression:currentStep.percentage!,totalHcpLevel:  const ['', '', ''],isSpeed: false)),
           const Gap(4),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
@@ -314,7 +314,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Widget _buildDropdowns(AppLocalizations word) {
     List<Widget> dropdownList = _buildDropdownsList();
-    print("dropdownlist $dropdownList");
     if (isSkillPower()) {
       return Column(children: [
         _buildDropdownGender(word),
@@ -351,7 +350,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   DropdownButtonHideUnderline dropdownHideUnderline(
       ScoreRangeModel? scoreRange, String hintValue) {
-    AppLocalizations word = AppLocalizations.of(context)!;
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
     String hintText = getHintText(scoreRange, hintValue);
@@ -524,9 +522,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
-          for (var step in testSteps) {
-            print("step ${step.percentage}");
-          }
+
           provider.saveTesting(testSteps, skillName).then((onValue) {
             redirectToPhysicReport(word);
           });

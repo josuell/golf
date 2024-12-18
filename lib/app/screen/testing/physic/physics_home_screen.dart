@@ -19,7 +19,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import '../../../../utils/dialog_utils.dart';
-import '../../../features/user/provider/profil_provider.dart';
 import '../../../widgets/dialog/message_dialog.dart';
 import '../widget/tube_chart.dart';
 
@@ -32,14 +31,11 @@ class PhysicsHomeScreen extends StatefulWidget {
 
 class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
   List<PhysicRefact>? result;
-  int hcp = 0;
 
   @override
   void initState() {
     super.initState();
     var provider = Provider.of<TestingHomeProvider>(context, listen: false);
-    var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    hcp =  (profilProvider.profil.userParameters!=null?(int.tryParse(profilProvider.profil.userParameters!.hcp.toString()) ?? 0):0);
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) async {
       await provider.getAverageTestingPhysic();
     });
@@ -134,14 +130,14 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                       title: provider.resultPhysic[index].typeTestName,
                                       average: provider.resultPhysic[index].average,
                                       textColor: ColorsPallete.blue70,
-                                      topChartTitle: (index == 0) ? "Hcp" : "",
+                                      topChartTitle: (index == 0) ? "Mph" : "",
                                       nameImage: provider.resultPhysic[index].imageUrl ?? '',
                                       dataStat: provider.resultPhysic[index].data.map((stat) {
                                         return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? 'mph' : '%');
                                       }).toList(),
-                                      barem: hcp,
+                                      barem: provider.resultPhysic[index].average.toInt(),
                                       bottomChartTitle: "",
-                                      dataReference: (index == 0) ? [0, 5, 10, 20, 25, 30, 36] : [0, 20, 40, 50, 70, 90, 100],
+                                      dataReference: [0, 20, 40, 50, 70, 90, 100],
                                       spaceBetweenTube: (index == 1) ? 35 : 68),
                                   const Gap(24),
                                 ],

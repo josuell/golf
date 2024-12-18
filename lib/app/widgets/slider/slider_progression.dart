@@ -4,8 +4,9 @@ import 'package:gap/gap.dart';
 class SliderProgression extends StatefulWidget {
   final double maProgression;
   final List<String> totalHcpLevel;
+  final bool isSpeed;
 
-  const SliderProgression(this.maProgression, this.totalHcpLevel, {super.key});
+  const SliderProgression({required this.maProgression,required this.totalHcpLevel,required this.isSpeed, super.key});
 
   @override
   State<SliderProgression> createState() => _SliderProgressionState();
@@ -60,8 +61,8 @@ class _SliderProgressionState extends State<SliderProgression> {
 
               child: Slider(
                 value: _sliderValue,
-                min: 0,
-                max: 100,
+                min: -1,
+                max: widget.isSpeed?37:100,
                 onChanged: (value) {},
               ),
             ),
