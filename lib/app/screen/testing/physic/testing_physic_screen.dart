@@ -134,7 +134,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void setCurrentData() {
     currentStep = testSteps[_currentIndex];
     scoreRanges = currentStep.metaData!;
-    if (isSkillPower()) setScoreRangeByGender();
+    //if (isSkillPower()) setScoreRangeByGender();
   }
 
   void resetPercentage() {
@@ -369,7 +369,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               } else {
                 selectedGender = value!;
                 selectedGenderId = genders.indexOf(value);
-                setScoreRangeByGender();
+                //setScoreRangeByGender();
               }
               currentStep.setPercentage();
               updateIsReadyToNext();
@@ -384,7 +384,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  void setScoreRangeByGender() => currentStep.metaData = [scoreRanges[selectedGenderId]];
+ // void setScoreRangeByGender() => scoreRanges = [scoreRanges[selectedGenderId]];
 
   Padding hint(String hintLabel) {
     return Padding(

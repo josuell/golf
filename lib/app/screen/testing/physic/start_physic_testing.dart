@@ -1,5 +1,6 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
@@ -11,7 +12,9 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../../utils/dialog_utils.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
+import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 import '../../../widgets/loader/loader.dart';
@@ -77,6 +80,19 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       child: Scaffold(
         body: Consumer<PhysicTestingProvider>(
           builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+            SchedulerBinding.instance.addPostFrameCallback(
+                  (timeStamp) {
+                if (provider.hasError) {
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.unexpectedError,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
             return (provider.isLoading)
                 ? const Center(child: Loader())
                 : SafeArea(
