@@ -46,7 +46,8 @@ class PurchaseScreen extends StatefulWidget {
 }
 
 class _PurchaseScreenState<T> extends State<PurchaseScreen> {
-  bool isPromo = true;
+  bool isPromo = false;
+  bool isPromoCodeValidate = false;
   TextEditingController promoCode = TextEditingController();
   PriceModel? _selectedValue;
   String code = "";
@@ -54,7 +55,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
 
   final _formKey = GlobalKey<FormState>();
 
-  bool wrongPromoCode = false;
+  bool wrongPromoCode = true;
   BetterPlayerController? _previousController;
 
   @override
@@ -174,23 +175,12 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                         });
                                       },
                                       validator: (validator) {
-                                        // if (isPromo &&
-                                        //     (code ==
-                                        //         _selectedValue!.promoCode)) {
-                                        //   return {
-                                        //     InputFormType.success:
-                                        //         word.correctCodePromo,
-                                        //   };
-                                        // } else if (!isPromo) {
-                                        //   return {
-                                        //     InputFormType.error:
-                                        //         word.wrongPromoCode
-                                        //   };
-                                        // }
-
-                                        return {
-                                          InputFormType.normal: '',
-                                        };
+                                        if (validator!.toLowerCase() != _selectedValue!.promoCode!.toLowerCase()) {
+                                          return {
+                                            InputFormType.error: word.wrongPromoCode,
+                                          };
+                                        }
+                                        return {InputFormType.normal: ""};
                                       },
                                       fieldValidatorStatus: (hasError) {
                                         setState(() {
@@ -199,31 +189,28 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                       },
                                     ),
                                     Visibility(
-                                      visible: promoCode.text.isNotEmpty,
+                                      visible: promoCode.text.isNotEmpty || (!isPromoCodeValidate && isPromo),
                                       child: Column(
                                         children: [
                                           const SizedBox(
                                             height: 16,
                                           ),
                                           IgnorePointer(
-                                            ignoring: (code == _selectedValue!.promoCode),
+                                            ignoring: promoCode.text.isEmpty,
                                             child: CustomTextButton(
                                               text: word.validate,
-                                              backgroundColor:
-                                                  isPromo && (code == _selectedValue!.promoCode) ? ColorsPallete.gray40 : ColorsPallete.green60,
+                                              backgroundColor: promoCode.text.isEmpty ? ColorsPallete.gray40 : ColorsPallete.green60,
                                               onPressed: () {
-                                                code = promoCode.text;
-
-                                                bool isValidate = (code == _selectedValue!.promoCode);
-
-                                                if (_formKey.currentState!.validate() && isValidate) {
-                                                  setState(() {
-                                                    isPromo = true;
-                                                  });
-                                                } else {
-                                                  setState(() {
-                                                    isPromo = false;
-                                                  });
+                                                int ellapsedTime = DateTime.now().difference(_selectedValue!.promoExpireAt!).inSeconds;
+                                                if (!wrongPromoCode) {
+                                                  if ((ellapsedTime <= 0) || (_selectedValue!.timesRedeemed! >= _selectedValue!.promoCodeMaxUsage!)) {
+                                                    errorDialog(word.invalidPromoCode);
+                                                  } else {
+                                                    setState(() {
+                                                      isPromo = true;
+                                                      isPromoCodeValidate = true;
+                                                    });
+                                                  }
                                                 }
                                               },
                                             ),

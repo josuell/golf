@@ -1,3 +1,5 @@
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
+
 class PriceModel {
   final String? uuid;
   final int? interval;
@@ -6,8 +8,10 @@ class PriceModel {
   final String? promoCode;
   final double? promoPercent;
   final int? promoReductionRate;
-  final String? promoExpireAt;
+  final DateTime? promoExpireAt;
   final String? stripePriceId;
+  final int? timesRedeemed;
+  final int? promoCodeMaxUsage;
 
   PriceModel({
     this.uuid,
@@ -19,6 +23,8 @@ class PriceModel {
     this.promoReductionRate,
     this.promoExpireAt,
     this.stripePriceId,
+    this.timesRedeemed = 0,
+    this.promoCodeMaxUsage = 0,
   });
 
   factory PriceModel.fromJson(Map<String, dynamic> json) {
@@ -30,8 +36,10 @@ class PriceModel {
       promoCode: json["promoCode"] ?? "",
       promoPercent: double.tryParse(json["promoPrice"].toString()) ?? 0.0,
       promoReductionRate: json["promoReductionRate"] ?? 1,
-      promoExpireAt: json["promoExpireAt"] ?? "",
+      promoExpireAt: json["promoExpireAt"] != null ? DateTimeUtils.parseStringToDateTime(json["promoExpireAt"]) : DateTime.now(),
       stripePriceId: json["stripePriceId"] ?? "",
+      timesRedeemed: json["timesRedeemed"] ?? 0,
+      promoCodeMaxUsage: json["promoCodeMaxUsage"] ?? 0,
     );
   }
 
