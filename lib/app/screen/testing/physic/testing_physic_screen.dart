@@ -521,12 +521,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Expanded _buildValidateButton(AppLocalizations word) {
     return Expanded(
       child: CustomTextButton(
-        backgroundColor: ColorsPallete.green60,
+        backgroundColor: isReadyToNext ? ColorsPallete.green60 : ColorsPallete.gray10,
         text: word.validate.toUpperCase(),
         onPressed: () {
-          provider.saveTesting(testSteps, skillName).then((onValue) {
-            redirectToPhysicReport(word);
-          });
+          if (isReadyToNext){
+            provider.saveTesting(testSteps, skillName).then((onValue) {
+              redirectToPhysicReport(word);
+            });
+          }
         },
       ),
     );
