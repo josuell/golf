@@ -72,7 +72,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     });
   }
 
-  void _setLabel(String label) => skillLabel = label.toLowerCase();
+  void _setLabel(String label) => skillLabel = label;
 
   bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
 

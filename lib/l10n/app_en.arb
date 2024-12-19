@@ -1310,9 +1310,9 @@
   "@chooseTest": {
     "description": "Choisir votre test"
   },
-  "proAdvice": "Conseil du pro",
+  "proAdvice": "Conseil du Pro",
   "@proAdvice": {
-    "description": "Conseil du pro"
+    "description": "Conseil du Pro"
   },
   "dropDownChoice": "Veuillez choisir une valeur",
   "@dropDownChoice": {
