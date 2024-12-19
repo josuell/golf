@@ -39,20 +39,40 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
   void initPracticeData(TestingHomeProvider provider) {
     if (!provider.isLoading) {
       if (provider.practicePercentList.isNotEmpty) {
-        puttingAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.putting)).first.value;
-        autGreenAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.autGreen)).first.value;
-        attGreenAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.attGreen)).first.value;
-        faceOffAverageValue = provider.practicePercentList.where((element) => (element.gameSector == GameSector.faceoff)).first.value;
+        puttingAverageValue = provider.practicePercentList
+            .where((element) => (element.gameSector == GameSector.putting))
+            .first
+            .value;
+        autGreenAverageValue = provider.practicePercentList
+            .where((element) => (element.gameSector == GameSector.autGreen))
+            .first
+            .value;
+        attGreenAverageValue = provider.practicePercentList
+            .where((element) => (element.gameSector == GameSector.attGreen))
+            .first
+            .value;
+        faceOffAverageValue = provider.practicePercentList
+            .where((element) => (element.gameSector == GameSector.faceoff))
+            .first
+            .value;
       }
       if (provider.testingHome.practice.isNotEmpty) {
-        puttingListValue =
-            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.putting)).map((element) => element.statsValue).first;
-        autGreenListValue =
-            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.autGreen)).map((element) => element.statsValue).first;
-        attGreenListValue =
-            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.attGreen)).map((element) => element.statsValue).first;
-        faceOffListValue =
-            provider.testingHome.practice.where((element) => (element.gameSector == GameSector.faceoff)).map((element) => element.statsValue).first;
+        puttingListValue = provider.testingHome.practice
+            .where((element) => (element.gameSector == GameSector.putting))
+            .map((element) => element.statsValue)
+            .first;
+        autGreenListValue = provider.testingHome.practice
+            .where((element) => (element.gameSector == GameSector.autGreen))
+            .map((element) => element.statsValue)
+            .first;
+        attGreenListValue = provider.testingHome.practice
+            .where((element) => (element.gameSector == GameSector.attGreen))
+            .map((element) => element.statsValue)
+            .first;
+        faceOffListValue = provider.testingHome.practice
+            .where((element) => (element.gameSector == GameSector.faceoff))
+            .map((element) => element.statsValue)
+            .first;
       }
     }
   }
@@ -99,7 +119,9 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                     percentValue: provider.practicePercentList,
                                     title: word.practice,
                                     value: provider.calculateAverageHCP(
-                                      provider.practicePercentList.map((element) => element.value).toList(),
+                                      provider.practicePercentList
+                                          .map((element) => element.value)
+                                          .toList(),
                                     ),
                                     index: "HCP",
                                   ),
@@ -138,7 +160,9 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 2,
                                         child: PracticeSectorGame(
                                           title: word.putting,
-                                          value: puttingAverageValue == null ? "-" : "${puttingAverageValue!.toStringAsFixed(1)} hcp",
+                                          value: puttingAverageValue == null
+                                              ? "-"
+                                              : "${puttingAverageValue!.toStringAsFixed(1)} hcp",
                                           color: ColorsPallete.orange60,
                                           image: Image.asset(
                                             AppImageAssets.putter1,
@@ -153,8 +177,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: puttingListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[0].value!:0).toInt(),
-                                          refenceValues: PracticeConstantData.referenceValues,
+                                          barremPosition: ((provider
+                                                      .practicePercentList.isNotEmpty)
+                                                  ? provider.practicePercentList[0].value!
+                                                  : 0)
+                                              .toInt(),
+                                          refenceValues:
+                                              PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.orange60,
                                         ),
                                       ),
@@ -169,10 +198,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       Expanded(
                                         flex: 2,
                                         child: Padding(
-                                          padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                          padding:
+                                              const EdgeInsets.symmetric(vertical: 20.0),
                                           child: PracticeSectorGame(
                                             title: word.autGreenText,
-                                            value: autGreenAverageValue == null ? "-" : "${autGreenAverageValue!.toStringAsFixed(1)} hcp",
+                                            value: autGreenAverageValue == null
+                                                ? "-"
+                                                : "${autGreenAverageValue!.toStringAsFixed(1)} hcp",
                                             color: ColorsPallete.green60,
                                             image: Image.asset(
                                               AppImageAssets.putter2,
@@ -188,8 +220,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: autGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition:  ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[1].value!:0).toInt(),
-                                          refenceValues: PracticeConstantData.referenceValues,
+                                          barremPosition: ((provider
+                                                      .practicePercentList.isNotEmpty)
+                                                  ? provider.practicePercentList[1].value!
+                                                  : 0)
+                                              .toInt(),
+                                          refenceValues:
+                                              PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.green60,
                                           fontFamilyBottom: "Red Hat Display",
                                           fontWeight: FontWeight.bold,
@@ -206,10 +243,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       Expanded(
                                         flex: 2,
                                         child: Padding(
-                                          padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                          padding:
+                                              const EdgeInsets.symmetric(vertical: 20.0),
                                           child: PracticeSectorGame(
                                             title: word.attGreenText,
-                                            value: attGreenAverageValue == null ? "-" : "${attGreenAverageValue!.toStringAsFixed(1)} hcp",
+                                            value: attGreenAverageValue == null
+                                                ? "-"
+                                                : "${attGreenAverageValue!.toStringAsFixed(1)} hcp",
                                             color: ColorsPallete.purple60,
                                             image: Image.asset(
                                               AppImageAssets.putter3,
@@ -225,8 +265,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: attGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition:  ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[2].value!:0).toInt(),
-                                          refenceValues: PracticeConstantData.referenceValues,
+                                          barremPosition: ((provider
+                                                      .practicePercentList.isNotEmpty)
+                                                  ? provider.practicePercentList[2].value!
+                                                  : 0)
+                                              .toInt(),
+                                          refenceValues:
+                                              PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.purple60,
                                         ),
                                       ),
@@ -242,10 +287,13 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                       Expanded(
                                         flex: 2,
                                         child: Padding(
-                                          padding: const EdgeInsets.symmetric(vertical: 20.0),
+                                          padding:
+                                              const EdgeInsets.symmetric(vertical: 20.0),
                                           child: PracticeSectorGame(
                                             title: word.faceOff,
-                                            value: faceOffAverageValue == null ? "-" : "${faceOffAverageValue!.toStringAsFixed(1)} hcp",
+                                            value: faceOffAverageValue == null
+                                                ? "-"
+                                                : "${faceOffAverageValue!.toStringAsFixed(1)} hcp",
                                             color: ColorsPallete.blue30,
                                             image: Image.asset(
                                               AppImageAssets.putter4,
@@ -261,10 +309,14 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: faceOffListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[3].value!:0).toInt()
-                                          ,
+                                          barremPosition: ((provider
+                                                      .practicePercentList.isNotEmpty)
+                                                  ? provider.practicePercentList[3].value!
+                                                  : 0)
+                                              .toInt(),
                                           tubeSpace: 70,
-                                          refenceValues: PracticeConstantData.referenceValues,
+                                          refenceValues:
+                                              PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.blue30,
                                         ),
                                       ),
