@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:provider/provider.dart';
+import 'package:syncfusion_flutter_pdfviewer/pdfviewer.dart';
 
 class TrainingSheet extends StatefulWidget {
   final int stepPlanId;
@@ -32,7 +33,8 @@ class _TrainingSheetState extends State<TrainingSheet> {
 
   Future<void> _getPath() async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    String? path = await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
+    String? path =
+        await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
     setState(() {
       this.path = path;
     });
@@ -116,13 +118,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
       );
     }
     return Expanded(
-      child: PDFView(
-        filePath: path,
-        enableSwipe: true,
-        autoSpacing: false,
-        pageFling: false,
-        fitEachPage: true,
-      ),
-    );
+        child: SfPdfViewer.asset(path,
+            canShowPaginationDialog: true, initialZoomLevel: 0));
   }
 }
