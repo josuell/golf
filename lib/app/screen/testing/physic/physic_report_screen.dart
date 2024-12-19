@@ -23,7 +23,7 @@ class PhysicReportScreen extends StatefulWidget {
   final PhysicReport? physicReport;
 
   const PhysicReportScreen(
-      { required this.physicReport,
+      {required this.physicReport,
       required this.title,
       required this.totalHcpLevel,
       required this.isSpeed,
@@ -39,7 +39,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   BoostModel? boostModel;
   late ProTips proTips;
   double average = 0;
-    bool showAllText=false;
+  bool showAllText = false;
 
   @override
   void initState() {
@@ -73,9 +73,9 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     child: Column(
                       children: [
                         GestureDetector(
-                          onTap: (){
+                          onTap: () {
                             setState(() {
-                             showAllText = !showAllText;
+                              showAllText = !showAllText;
                             });
                           },
                           child: Card(
@@ -90,8 +90,10 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                                 subtitle: Text(
                                   proTips.tips,
                                   style: textTheme.displaySmall!,
-                                  maxLines: showAllText?null:1,
-                                  overflow: showAllText?  TextOverflow.visible:TextOverflow.ellipsis,
+                                  maxLines: showAllText ? null : 1,
+                                  overflow: showAllText
+                                      ? TextOverflow.visible
+                                      : TextOverflow.ellipsis,
                                 ),
                                 leading: Column(
                                   mainAxisSize: MainAxisSize.min,
@@ -140,9 +142,13 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
         percentageText(textTheme, "0%"),
         const Gap(4),
         // if (average > -1)
-          Expanded(
-            child: SliderProgression(maProgression: average,totalHcpLevel:  totalHcp,isSpeed: widget.isSpeed,),
+        Expanded(
+          child: SliderProgression(
+            maProgression: average,
+            totalHcpLevel: totalHcp,
+            isSpeed: widget.isSpeed,
           ),
+        ),
         percentageText(textTheme, "100%")
       ],
     );
