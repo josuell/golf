@@ -57,6 +57,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
         text: AppLocalizations.of(context)!.uploadVideoError,
         dialogType: DialogType.error,
         primaryButtonText: AppLocalizations.of(context)!.retry,
+        primaryButtonColor: ColorsPallete.blue80,
         addCancelButton: true,
         primaryButtonAction: (context) {
           uploadVideo(provider, video: video, thumbnail: thumbnail);
@@ -74,6 +75,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
         text: AppLocalizations.of(context)!.uploadVideoError,
         dialogType: DialogType.error,
         primaryButtonText: AppLocalizations.of(context)!.retry,
+        primaryButtonColor: ColorsPallete.blue80,
         addCancelButton: true,
         primaryButtonAction: (context) {
           removeVideo(provider, uuid: uuid);
@@ -149,7 +151,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
                                   uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
                                 },
                                 onDelete: (video) {
-                                  removeVideo(progressionProvider, uuid: video!.uuid!);
+                                  removeVideo(progressionProvider, uuid: video!.videoUuid!);
                                 },
                               ),
                               UploadVideoButton(

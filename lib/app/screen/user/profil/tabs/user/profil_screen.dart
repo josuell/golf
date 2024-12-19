@@ -333,7 +333,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.displayMedium,
                                     ),
                                     ending: Text(
-                                      profilProvider.profil.phone!,
+                                      FormatStringUtils.formatPhoneNumber(profilProvider.profil.phone!),
                                       style: textTheme.displayMedium,
                                     ),
                                     height: 50,

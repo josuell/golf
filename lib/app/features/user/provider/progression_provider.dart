@@ -140,14 +140,14 @@ class ProgressionProvider with ChangeNotifier {
     // Convert File to FormData
     formData.files.add(
       MapEntry(
-        "video[]",
+        "videos[]",
         MultipartFile.fromFileSync(video.path),
       ),
     );
 
     formData.files.add(
       MapEntry(
-        "thumbnail[]",
+        "videosThumbnail[]",
         MultipartFile.fromFileSync(thumbnail.path),
       ),
     );

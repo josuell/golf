@@ -21,6 +21,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/expanded/expanded_date_text_field.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/expanded/expanded_text_field.dart';
+import 'package:inside_golf_mobile/app/widgets/text_field/phone_number_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -318,17 +319,6 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 });
                                               },
                                             ),
-                                            ExpandedTextField(
-                                              labelText: word.phone,
-                                              hintText: word.phone,
-                                              initialValue: profilModel.phone,
-                                              onChange: (value) {
-                                                setState(() {
-                                                  profilModel.phone = value;
-                                                  isEdited = true;
-                                                });
-                                              },
-                                            ),
                                             InkWell(
                                               onTap: () {
                                                 showCountryPicker(
@@ -365,6 +355,24 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 hintText: word.yourCountry,
                                                 onChange: (value) {},
                                               ),
+                                            ),
+                                            const SizedBox(
+                                              height: 16,
+                                            ),
+                                            PhoneNumberTextField(
+                                              initialValue: profilModel.phone,
+                                              onValueChanged: (value) {
+                                                setState(() {
+                                                  profilModel.phone = value;
+                                                  isEdited = true;
+                                                });
+                                              },
+                                              onCountryCodeChanged: (value) {},
+                                              fieldValidatorStatus: (hasError) {},
+                                            ),
+                                            const Divider(
+                                              color: ColorsPallete.gray30,
+                                              height: 1,
                                             ),
                                             ExpandedTextsBloc(
                                               leading: Text(
@@ -488,7 +496,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     }
     if (profilModel.phone != recentInfo.phone) {
       data.addAll({
-        "phone": profilModel.phone,
+        "phone": profilModel.phone!.trim(),
       });
     }
     if (profilModel.city != recentInfo.city) {
