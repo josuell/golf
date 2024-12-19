@@ -2,6 +2,7 @@ import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/home/testing_home_end_point.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/testing_home_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/performance_data.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 import '../../../../models/testing/home/stats_value_model.dart';
@@ -16,6 +17,19 @@ class TestingHomeService {
             (method) => method.get(TestingHomeEndPoint.testingHome),
           );
       return TestingHomeModel.fromJson(response.data);
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
+  Future<PhysicReport> getBalanceData(String name) async {
+    try {
+      String url = '${TestingHomeEndPoint.testingBalance}/$name/result';
+      print('url : $url');
+      Response response = await _api.dio().then(
+            (method) => method.get(url),
+          );
+      return PhysicReport.fromJson(response.data);
     } catch (e) {
       throw Exception(e);
     }

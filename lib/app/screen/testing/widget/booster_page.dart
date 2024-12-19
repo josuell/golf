@@ -3,11 +3,8 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
-import 'package:inside_golf_mobile/app/screen/testing/practice/practice_home_screen.dart';
-import 'package:inside_golf_mobile/app/screen/testing/testing_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/speed_training/sub_theme_screen.dart';
-import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -63,12 +60,11 @@ class _BoosterPageState extends State<BoosterPage> {
               backgroundColor: ColorsPallete.green60,
               borderColor: Colors.transparent,
               text: Text(
-                word.endingTest.toUpperCase(),
+                widget.textButton.toUpperCase(),
                 style: const TextStyle(
                     fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                print("run");
                 TestingHomeProvider provider =
                     Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {

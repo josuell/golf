@@ -153,7 +153,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: puttingListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: (provider.practicePercentList[0].value!).toInt(),
+                                          barremPosition: ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[0].value!:0).toInt(),
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.orange60,
                                         ),
@@ -188,7 +188,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: autGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition:  (provider.practicePercentList[1].value!).toInt(),
+                                          barremPosition:  ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[1].value!:0).toInt(),
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.green60,
                                           fontFamilyBottom: "Red Hat Display",
@@ -225,7 +225,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: attGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition:  (provider.practicePercentList[2].value!).toInt(),
+                                          barremPosition:  ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[2].value!:0).toInt(),
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.purple60,
                                         ),
@@ -261,8 +261,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: faceOffListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: (provider.practicePercentList[3].value!).toInt()
-                                          // (provider.practicePercentList[3].percent != null ? provider.practicePercentList[3].percent! / 100 : 0).toInt()
+                                          barremPosition: ((provider.practicePercentList.isNotEmpty)?provider.practicePercentList[3].value!:0).toInt()
                                           ,
                                           tubeSpace: 70,
                                           refenceValues: PracticeConstantData.referenceValues,

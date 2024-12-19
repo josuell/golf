@@ -8,10 +8,8 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../utils/common.dart';
-import '../../../features/testing/provider/physic_testing_provider.dart';
 import '../../../models/testing/physic/physic_report.dart';
 import '../../../models/testing/physic/pro_tips.dart';
 import '../../../models/testing/physic/test_step.dart';
@@ -22,9 +20,11 @@ class PhysicReportScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
   final bool isSpeed;
+  final PhysicReport? physicReport;
 
   const PhysicReportScreen(
-      {required this.title,
+      { required this.physicReport,
+      required this.title,
       required this.totalHcpLevel,
       required this.isSpeed,
       super.key});
@@ -35,7 +35,6 @@ class PhysicReportScreen extends StatefulWidget {
 
 class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
-  late PhysicTestingProvider provider;
   PhysicReport? physicReport;
   BoostModel? boostModel;
   late ProTips proTips;
@@ -45,9 +44,8 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   @override
   void initState() {
     super.initState();
-    provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     totalHcp = widget.totalHcpLevel;
-    physicReport = provider.physicReport!;
+    physicReport = widget.physicReport;
     proTips = physicReport!.proTips;
     average = physicReport!.reportAverage;
     boostModel = BoostModel(
@@ -75,10 +73,9 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                     child: Column(
                       children: [
                         GestureDetector(
-                          onDoubleTap: (){
+                          onTap: (){
                             setState(() {
                              showAllText = !showAllText;
-                             print("on double tap :$showAllText");
                             });
                           },
                           child: Card(
