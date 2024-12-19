@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/home/testing_home_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/practice_stats_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/testing_home_model.dart';
+import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -15,6 +16,7 @@ class TestingHomeProvider with ChangeNotifier {
   bool hasError = false;
   TestingHomeService service = TestingHomeService();
   List<PhysicRefact> resultPhysic = [];
+  PhysicReport? physicReport;
   double avaragePhysic = 0.0;
   TestingHomeModel testingHome = TestingHomeModel(
     practice: [],
@@ -30,8 +32,22 @@ class TestingHomeProvider with ChangeNotifier {
       }
       avaragePhysic = sum / resultPhysic.length;
     } catch (e) {
+      setErrorState(true);
       rethrow;
     } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getBalance(String nameTest)async{
+    try{
+      changeLoading(true);
+    physicReport = await service.getBalanceData(nameTest);
+    }catch(e){
+      setErrorState(true);
+      rethrow;
+    }
+    finally{
       changeLoading(false);
     }
   }
