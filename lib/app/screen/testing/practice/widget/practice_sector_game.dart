@@ -38,15 +38,15 @@ class PracticeSectorGame extends StatelessWidget {
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-           if(indicatorColors!=null) Padding(
-             padding: const EdgeInsets.only(right: 8),
-             child: Container(
+            if(indicatorColors!=null) Padding(
+              padding: const EdgeInsets.only(right: 8),
+              child: Container(
                 width: 16,
                 height: 16,
                 decoration:
-                    BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
+                BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
               ),
-           ),
+            ),
             Text(
               value,
               textAlign: TextAlign.center,
@@ -54,6 +54,7 @@ class PracticeSectorGame extends StatelessWidget {
             ),
           ],
         ),
+
       ],
     );
   }

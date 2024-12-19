@@ -21,7 +21,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     return Consumer<PhysicTestingProvider>(
       builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
         return SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
+          // padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
               speedContainer(
@@ -31,7 +31,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                 isTop: false,
                 title: 'Votre vitesse',
                 message:
-                "Les informations de vitesse vous donne votre potentiel max au Drive en lien avec votre catégorie d’âge!",
+                provider.physicReport!.proTips.tips,
               ),
               Visibility(
                 visible: provider.showSpeedDetail == null,
@@ -70,7 +70,6 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
       },
     );
   }
-
   Widget detailSpeedTest(String type,String distance,String driver,String ironSeven) {
     return Column(
       mainAxisSize: MainAxisSize.min,
@@ -101,7 +100,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           ],
         ),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          // mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Expanded(
                 child: speedContainer(
@@ -147,6 +146,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
         Visibility(
           visible: isTop,
           child: ListTile(
+            contentPadding: EdgeInsets.zero,
             title: Text(
               title,
               textAlign: TextAlign.center,
@@ -191,9 +191,11 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
         Visibility(
           visible: !isTop,
           child: ListTile(
+            contentPadding: EdgeInsets.zero,
             title: Center(
               child: Text(
                 title,
+                textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
                     .displayLarge!
