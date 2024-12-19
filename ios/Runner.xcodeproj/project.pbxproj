@@ -9,6 +9,7 @@
 /* Begin PBXBuildFile section */
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
+		38F99F9A6C03517168F6EEAF /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2733EF1818F5843F4678ADF7 /* Pods_Runner.framework */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
 		74858FAF1ED2DC5600515810 /* AppDelegate.swift in Sources */ = {isa = PBXBuildFile; fileRef = 74858FAE1ED2DC5600515810 /* AppDelegate.swift */; };
 		97C146FC1CF9000F007C117D /* Main.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FA1CF9000F007C117D /* Main.storyboard */; };
@@ -16,7 +17,6 @@
 		97C147011CF9000F007C117D /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = 97C146FF1CF9000F007C117D /* LaunchScreen.storyboard */; };
 		9C41086C2BF7303D009952EC /* infoPlist.strings in Resources */ = {isa = PBXBuildFile; fileRef = 9C41086E2BF7303D009952EC /* infoPlist.strings */; };
 		A5BA31225AFE01DBA7D30BBD /* GoogleService-Info.plist in Resources */ = {isa = PBXBuildFile; fileRef = 39F2AB2DAA9B770218466121 /* GoogleService-Info.plist */; };
-		EB9EDD2E112D61E91247C420 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 2733EF1818F5843F4678ADF7 /* Pods_Runner.framework */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -80,7 +80,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				EB9EDD2E112D61E91247C420 /* Pods_Runner.framework in Frameworks */,
+				38F99F9A6C03517168F6EEAF /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
@@ -285,7 +285,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin";
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" embed_and_thin\n";
 		};
 		3CE59899AF86178AEDCA6F64 /* [CP] Copy Pods Resources */ = {
 			isa = PBXShellScriptBuildPhase;

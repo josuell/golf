@@ -48,8 +48,7 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return AspectRatio(
-      aspectRatio: widget.aspectRatio!,
+    return SizedBox(
       child: _isInitialized
           ? BetterPlayer(
               key: widget.widgetKey,

@@ -561,14 +561,12 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   title: morphotypesProvider.defaultMorphotypeCategory.title,
                   showBadge: false,
                   isLoading: true,
-                  index: 1,
                 )
               : SmallGallery(
                   imageUrl: morphotypesProvider.categories[index].imageUrl,
                   title: morphotypesProvider.categories[index].title,
                   showBadge: false,
                   isLoading: morphotypesProvider.isLoading,
-                  index: index + 1,
                   onTap: () {
                     pushScreenWithNavBar(
                       context,
@@ -595,7 +593,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   imageUrl: "imageUrl",
                   isLoading: true,
                   showBadge: false,
-                  index: 1,
                 )
               : SmallGallery(
                   onTap: () {
@@ -613,7 +610,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   imageUrl: videosProvider.freeCategoryList[index].imageUrl!,
                   title: videosProvider.freeCategoryList[index].title!,
                   showBadge: true,
-                  index: index + 1,
                   tag: Padding(
                     padding: const EdgeInsets.only(
                       top: 9,
@@ -661,7 +657,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     imageUrl: "imageUrl",
                     isLoading: true,
                     showBadge: false,
-                    index: 1,
                   )
                 : SmallGallery(
                     onTap: () {
@@ -679,7 +674,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                     imageUrl: coachProvider.coachList[index].imageUrl!,
                     title: coachProvider.coachList[index].firstname!,
                     showBadge: false,
-                    index: index + 1,
                   );
           },
         );
@@ -699,7 +693,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             imageUrl: videoCategories[index].imageUrl,
             title: videoCategories[index].title,
             showBadge: false,
-            index: index + 1,
             onTap: () {
               Provider.of<VideosProvider>(context, listen: false).setCustomVideoList(videoCategories[index]);
               pushScreenWithNavBar(

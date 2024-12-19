@@ -127,7 +127,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                           controller.clear();
                           widget.onCountryCodeChanged(isoCode);
                         },
-                        initialSelection: 'FR',
+                        initialSelection: isoCode,
                         flagWidth: 35,
                         showCountryOnly: false,
                         alignLeft: false,

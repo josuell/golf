@@ -26,6 +26,9 @@ class ProgressionScreen extends StatefulWidget {
 }
 
 class _ProgressionScreenState extends State<ProgressionScreen> {
+  bool isSelectionMode = false;
+  final ScrollController _scrollController = ScrollController();
+
   @override
   void initState() {
     super.initState();
@@ -85,6 +88,12 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
   }
 
   @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme theme = Theme.of(context).textTheme;
@@ -108,82 +117,108 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
             onRefresh: () async {
               getProgressionData();
             },
-            child: SingleChildScrollView(
-              child: Container(
-                margin: const EdgeInsets.only(top: 70),
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(horizontal: 12),
-                  child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
-                    defaultContainer(child: const SecteurContainer()),
-                    defaultContainer(child: const ScoringGoal()),
-                    currentLevelSection(theme, word),
-                    monthlyProgress(theme, word),
-                    defaultContainer(
-                      child: Column(
-                        children: [
-                          Text(
-                            word.momentSwing,
-                            style: theme.titleSmall,
-                          ),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                          GridView(
-                            shrinkWrap: true,
-                            gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              mainAxisSpacing: 10,
-                              crossAxisSpacing: 10,
-                            ),
+            child: ListView(
+              shrinkWrap: true,
+              key: const PageStorageKey('progression-screen-scroll-key'),
+              controller: _scrollController,
+              children: [
+                GestureDetector(
+                  onTap: () {
+                    setState(() {
+                      isSelectionMode = false;
+                    });
+                  },
+                  child: Container(
+                    margin: const EdgeInsets.only(top: 70),
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 12),
+                      child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
+                        defaultContainer(child: const SecteurContainer()),
+                        defaultContainer(child: const ScoringGoal()),
+                        currentLevelSection(theme, word),
+                        monthlyProgress(theme, word),
+                        defaultContainer(
+                          child: Column(
                             children: [
-                              UploadVideoButton(
-                                openCamera: true,
-                                enableThumbnailClicked: true,
-                                isVideoUploaded: true,
-                                video: progressionProvider.swingVideos.isNotEmpty
-                                    ? UnderSubThemeModel(
-                                        videoUuid: progressionProvider.swingVideos.first.uuid,
-                                        videoUrl: progressionProvider.swingVideos.first.videoUrl,
-                                        videoThumbnail: progressionProvider.swingVideos.first.videoThumbnail,
-                                      )
-                                    : null,
-                                onCapturing: (video, thumbnail) {
-                                  uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
-                                },
-                                onDelete: (video) {
-                                  removeVideo(progressionProvider, uuid: video!.videoUuid!);
-                                },
+                              Text(
+                                word.momentSwing,
+                                style: theme.titleSmall,
                               ),
-                              UploadVideoButton(
-                                openCamera: true,
-                                enableThumbnailClicked: true,
-                                isVideoUploaded: true,
-                                video: progressionProvider.swingVideos.length >= 2
-                                    ? UnderSubThemeModel(
-                                        videoUuid: progressionProvider.swingVideos.last.uuid,
-                                        videoUrl: progressionProvider.swingVideos.last.videoUrl,
-                                        videoThumbnail: progressionProvider.swingVideos.last.videoThumbnail,
-                                      )
-                                    : null,
-                                onCapturing: (video, thumbnail) {
-                                  uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
-                                },
-                                onDelete: (video) {
-                                  removeVideo(progressionProvider, uuid: video!.videoUuid!);
-                                },
+                              const SizedBox(
+                                height: 20,
+                              ),
+                              GridView(
+                                shrinkWrap: true,
+                                key: const PageStorageKey('progression-video-scroll-key'),
+                                physics: const NeverScrollableScrollPhysics(),
+                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 2,
+                                  mainAxisSpacing: 10,
+                                  crossAxisSpacing: 10,
+                                ),
+                                children: [
+                                  UploadVideoButton(
+                                    openCamera: true,
+                                    enableThumbnailClicked: true,
+                                    isVideoUploaded: true,
+                                    modeSelection: isSelectionMode,
+                                    video: progressionProvider.swingVideos.isNotEmpty
+                                        ? UnderSubThemeModel(
+                                            videoUuid: progressionProvider.swingVideos.first.uuid,
+                                            videoUrl: progressionProvider.swingVideos.first.videoUrl,
+                                            videoThumbnail: progressionProvider.swingVideos.first.videoThumbnail,
+                                          )
+                                        : null,
+                                    onSelectionMode: (mode) {
+                                      setState(() {
+                                        isSelectionMode = mode;
+                                      });
+                                    },
+                                    onCapturing: (video, thumbnail) {
+                                      uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
+                                    },
+                                    onDelete: (video) {
+                                      removeVideo(progressionProvider, uuid: video!.videoUuid!);
+                                    },
+                                  ),
+                                  UploadVideoButton(
+                                    openCamera: true,
+                                    enableThumbnailClicked: true,
+                                    isVideoUploaded: true,
+                                    modeSelection: isSelectionMode,
+                                    video: progressionProvider.swingVideos.length >= 2
+                                        ? UnderSubThemeModel(
+                                            videoUuid: progressionProvider.swingVideos.last.uuid,
+                                            videoUrl: progressionProvider.swingVideos.last.videoUrl,
+                                            videoThumbnail: progressionProvider.swingVideos.last.videoThumbnail,
+                                          )
+                                        : null,
+                                    onSelectionMode: (mode) {
+                                      setState(() {
+                                        isSelectionMode = mode;
+                                      });
+                                    },
+                                    onCapturing: (video, thumbnail) {
+                                      uploadVideo(progressionProvider, video: video, thumbnail: thumbnail);
+                                    },
+                                    onDelete: (video) {
+                                      removeVideo(progressionProvider, uuid: video!.videoUuid!);
+                                    },
+                                  ),
+                                ],
                               ),
                             ],
                           ),
-                        ],
-                      ),
+                        ),
+                        Container(
+                          margin: const EdgeInsets.symmetric(vertical: 25),
+                          child: const ShareWithFriendsButton(),
+                        )
+                      ]),
                     ),
-                    Container(
-                      margin: const EdgeInsets.symmetric(vertical: 25),
-                      child: const ShareWithFriendsButton(),
-                    )
-                  ]),
+                  ),
                 ),
-              ),
+              ],
             ),
           ),
         ),
