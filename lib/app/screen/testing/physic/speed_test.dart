@@ -312,6 +312,7 @@ class _SpeedTestState extends State<SpeedTest> {
               provider.setCategory(value!);
               provider.setListSpeeds();
               selectedCategory = value;
+              selectedSpeed = null;
               updateReadyToValidate();
             });
           },

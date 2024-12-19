@@ -44,6 +44,7 @@
   "emailSendedSuccess": "L'opération a été effectué avec succès!\nVeuillez consulter votre boîte E-mail",
   "userNotCreatedError": "Votre compte n'a pas été créé. Veuillez réessayer!",
   "wrongCurrentPassword": "Le mot de passe actuel est incorrect!",
+  "invalidPromoCode": "Votre code est invalide ou a expiré",
   "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement! ",
   "iExplore": "Je découvre",
   "explore": "Découvrir",
@@ -311,7 +312,7 @@
   "yourResult": "Votre résultat",
   "contactUsToChangeEmail": "Veuillez-nous contacter si vous souhaitez changer votre adresse mail à :",
   "chooseTest": "Choisir votre test",
-  "proAdvice": "Conseils du pro",
+  "proAdvice": "Conseils du Pro",
   "dropDownChoice": "Veuillez choisir une valeur",
   "categoryHint": "Choisir votre catégorie",
   "resultHint": "Votre résultat suite au test",
@@ -324,5 +325,6 @@
   "ending": "Terminer",
   "report": "Bilan",
   "man": "Homme",
-  "woman": "Femme"
+  "woman": "Femme",
+  "comingSoon":"Prochainement disponible"
 }

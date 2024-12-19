@@ -137,11 +137,11 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                           onThumbnailClicked: () async {
                             String filename = video!.videoUrl!.split("/").last;
                             var temp = await getTemporaryDirectory();
-                            bool fileExisted = File("${temp.path}/$filename").existsSync();
-                            if (fileExisted) {
+                            File file = File("${temp.path}/$filename");
+                            if (file.existsSync()) {
                               VideoUtils.displayVideo(
                                 context: context,
-                                videoUrl: video!.videoUrl!,
+                                videoUrl: file.path,
                                 defaultImageUrl: video!.videoThumbnail!,
                                 isLocalVideo: true,
                                 format: null,

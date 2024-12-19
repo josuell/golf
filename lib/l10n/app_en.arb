@@ -1032,6 +1032,10 @@
   "@noGoal": {
     "description": "Pas d'objectif"
   },
+  "invalidPromoCode": "Votre code est invalide ou a expiré",
+  "@invalidPromoCode": {
+    "description": "Votre code est invalide ou a expiré"
+  },
   "wrongPromoCode": "Code éronné",
   "@wrongPromoCode": {
     "description": "Code éronné"
@@ -1310,9 +1314,9 @@
   "@chooseTest": {
     "description": "Choisir votre test"
   },
-  "proAdvice": "Conseil du pro",
+  "proAdvice": "Conseil du Pro",
   "@proAdvice": {
-    "description": "Conseil du pro"
+    "description": "Conseil du Pro"
   },
   "dropDownChoice": "Veuillez choisir une valeur",
   "@dropDownChoice": {
@@ -1357,5 +1361,9 @@
   "retry":"Réessayer",
   "@retry":{
     "description":"Réessayer"
+  },
+  "comingSoon":"Prochainement disponible",
+  "@comingSoon":{
+    "description":"Prochainement disponible"
   }
 }
