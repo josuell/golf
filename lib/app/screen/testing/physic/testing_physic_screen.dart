@@ -123,6 +123,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void _previousSteps() {
+
     setState(() {
       isReadyToNext = true;
       _currentIndex--;
@@ -153,7 +154,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        autoDispose: false,
+        // autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -171,6 +172,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   @override
   void dispose() {
+
     _betterPlayerController?.pause();
     _betterPlayerController?.dispose();
     super.dispose();
@@ -519,11 +521,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   Expanded _buildValidateButton(AppLocalizations word) {
+
     return Expanded(
       child: CustomTextButton(
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
+
           provider.saveTesting(testSteps, skillName).then((onValue) {
             redirectToPhysicReport(word);
           });
@@ -542,5 +546,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             isSpeed: false,
           ),
         ));
+
   }
 }

@@ -55,7 +55,7 @@ class _SpeedTestState extends State<SpeedTest> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        autoDispose: false,
+        // autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [

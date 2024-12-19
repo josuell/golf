@@ -78,7 +78,6 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                           onDoubleTap: (){
                             setState(() {
                              showAllText = !showAllText;
-                             print("on double tap :$showAllText");
                             });
                           },
                           child: Card(
