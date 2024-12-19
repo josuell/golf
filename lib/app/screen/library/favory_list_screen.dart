@@ -202,17 +202,14 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                       ? Expanded(
                           child: RefreshIndicator(
                             onRefresh: widget.onRefresh,
-                            child: const SingleChildScrollView(
-                              physics: AlwaysScrollableScrollPhysics(
-                                parent: BouncingScrollPhysics(),
+                            child: Padding(
+                              padding: const EdgeInsets.only(
+                                left: 16,
+                                right: 16,
+                                bottom: 50,
                               ),
-                              child: Padding(
-                                padding: EdgeInsets.only(
-                                  left: 16,
-                                  right: 16,
-                                  bottom: 50,
-                                ),
-                                child: NoDataBloc(),
+                              child: NoDataBloc(
+                                text: word.comingSoon,
                               ),
                             ),
                           ),

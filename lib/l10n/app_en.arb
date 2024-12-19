@@ -1032,6 +1032,10 @@
   "@noGoal": {
     "description": "Pas d'objectif"
   },
+  "invalidPromoCode": "Votre code est invalide ou a expiré",
+  "@invalidPromoCode": {
+    "description": "Votre code est invalide ou a expiré"
+  },
   "wrongPromoCode": "Code éronné",
   "@wrongPromoCode": {
     "description": "Code éronné"
@@ -1357,5 +1361,9 @@
   "retry":"Réessayer",
   "@retry":{
     "description":"Réessayer"
+  },
+  "comingSoon":"Prochainement disponible",
+  "@comingSoon":{
+    "description":"Prochainement disponible"
   }
 }

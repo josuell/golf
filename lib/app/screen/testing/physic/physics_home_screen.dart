@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_pr
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_refact.dart';
 import 'package:inside_golf_mobile/app/screen/testing/models/percent_testing_model.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_testing.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
@@ -58,7 +59,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
         SchedulerBinding.instance.addPostFrameCallback(
-              (timeStamp) {
+          (timeStamp) {
             if (provider.hasError) {
               DialogUtils.showMessageDialog(
                 context,
@@ -92,12 +93,8 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                     BlendMode.srcIn,
                                   ),
                                 ),
-                                percentValue:
-                                    provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(
-                                      value: physic.average,
-                                      label: physic.typeTestName,
-                                      percent: physic.average);
+                                percentValue: provider.resultPhysic.map((physic) {
+                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName, percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
                                 value: provider.avaragePhysic,
@@ -107,20 +104,12 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
-                                  var provider =
-                                      Provider.of<PhysicTestingProvider>(
-                                          context,
-                                          listen: false);
-                                  provider.getSkillList().then((onValue) =>
-                                      pushWithoutNavBar(
-                                          context,
-                                          MaterialPageRoute(
-                                              settings: const RouteSettings(
-                                                  name: PhysicConstants
-                                                      .startPhysicTesting),
-                                              builder: (_) =>
-                                                  StartPhysicTesting(
-                                                      test: provider.tests))));
+                                  var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+                                  provider.getSkillList().then((onValue) => pushWithoutNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                          settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
+                                          builder: (_) => StartPhysicTesting(test: provider.tests))));
                                 },
                               ),
                               const Gap(16),
@@ -139,26 +128,20 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               return Column(
                                 children: [
                                   statScreen(
-                                      title: provider
-                                          .resultPhysic[index].typeTestName,
-                                      average:
-                                          provider.resultPhysic[index].average,
+                                    provider: provider,
+                                      word: word,
+                                      indexTest: index,
+                                      title: provider.resultPhysic[index].typeTestName,
+                                      average: provider.resultPhysic[index].average,
                                       textColor: ColorsPallete.blue70,
                                       topChartTitle: (index == 0) ? "Mph" : "",
-                                      nameImage: provider
-                                              .resultPhysic[index].imageUrl ??
-                                          '',
-                                      dataStat: provider
-                                          .resultPhysic[index].data
-                                          .map((stat) {
-                                        return StatsValueModel(
-                                            reference: stat.reference,
-                                            value: stat.value,
-                                            index: (index == 0) ? 'mph' : '%');
+                                      nameImage: provider.resultPhysic[index].imageUrl ?? '',
+                                      dataStat: provider.resultPhysic[index].data.map((stat) {
+                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? 'mph' : '%');
                                       }).toList(),
                                       barem: provider.resultPhysic[index].average.toInt(),
                                       bottomChartTitle: "",
-                                      dataReference: [0, 20, 40, 50, 70, 90, 100],
+                                      dataReference: index == 0 ? [0, 20, 40, 50, 70, 90, 100, 120] : [0, 20, 40, 50, 70, 90, 100],
                                       spaceBetweenTube: (index == 1) ? 35 : 68),
                                   const Gap(24),
                                 ],
@@ -174,6 +157,9 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
   }
 
   Widget statScreen({
+    required TestingHomeProvider provider ,
+    required AppLocalizations word,
+    required int indexTest,
     required String title,
     required double average,
     required double spaceBetweenTube,
@@ -192,22 +178,51 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         children: [
           Expanded(
             flex: 2,
-            child: PracticeSectorGame(
-              title: title,
-              value: "$average%",
-              color: textColor,
-              indicatorColors: (average < 50)
-                  ? ColorsPallete.red40
-                  : (average < 75)
-                      ? ColorsPallete.orange60
-                      : ColorsPallete.green90,
-              titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
-                  fontSize: 18,
-                  color: textColor,
-                  fontFamily: 'Red hat Display'),
-              image: Image.network(
-                nameImage,
-                fit: BoxFit.contain,
+            child: InkWell(
+              onTap: () {
+                provider.getBalance(title.toLowerCase()).then((onValue){
+                Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                        builder: (_) => indexTest == 0
+                            ? PhysicReportScreen(
+                          physicReport: provider.physicReport,
+                                title: "${word.report} ${word.speed} ",
+                                totalHcpLevel: const [
+                                  'Négatif',
+                                  '0Hcp',
+                                  '5Hcp',
+                                  '10Hcp',
+                                  '15Hcp',
+                                  '20Hcp',
+                                  '25Hcp',
+                                  '30Hcp',
+                                  '36Hcp',
+                                ],
+                                isSpeed: true,
+                              )
+                            : PhysicReportScreen(
+                          physicReport: provider.physicReport,
+                                title: "${word.report} $title ",
+                                totalHcpLevel: const ['', '', ''],
+                                isSpeed: false,
+                              )));
+                });
+              },
+              child: PracticeSectorGame(
+                title: title,
+                value: "$average%",
+                color: textColor,
+                indicatorColors: (average < 50)
+                    ? ColorsPallete.red40
+                    : (average < 75)
+                        ? ColorsPallete.orange60
+                        : ColorsPallete.green90,
+                titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor, fontFamily: 'Red hat Display'),
+                image: Image.network(
+                  nameImage,
+                  fit: BoxFit.contain,
+                ),
               ),
             ),
           ),

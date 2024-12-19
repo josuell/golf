@@ -3,7 +3,8 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 class NoDataBloc extends StatelessWidget {
-  const NoDataBloc({super.key});
+  final String? text;
+  const NoDataBloc({super.key, this.text});
 
   @override
   Widget build(BuildContext context) {
@@ -21,7 +22,7 @@ class NoDataBloc extends StatelessWidget {
       ),
       child: Center(
         child: Text(
-          word.noData,
+          text ?? word.noData,
           textAlign: TextAlign.center,
           style: textTheme.displayMedium,
         ),

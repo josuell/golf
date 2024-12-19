@@ -123,6 +123,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void _previousSteps() {
+
     setState(() {
       isReadyToNext = true;
       _currentIndex--;
@@ -153,7 +154,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        autoDispose: false,
+        // autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -171,6 +172,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   @override
   void dispose() {
+
     _betterPlayerController?.pause();
     _betterPlayerController?.dispose();
     super.dispose();
@@ -519,6 +521,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   Expanded _buildValidateButton(AppLocalizations word) {
+
     return Expanded(
       child: CustomTextButton(
         backgroundColor: isReadyToNext ? ColorsPallete.green60 : ColorsPallete.gray10,
@@ -539,10 +542,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         context,
         MaterialPageRoute(
           builder: (_) => PhysicReportScreen(
+            physicReport: provider.physicReport,
             title: "${word.report} $skillLabel",
             totalHcpLevel: const ['', '', ''],
             isSpeed: false,
           ),
         ));
+
   }
 }

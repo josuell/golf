@@ -113,7 +113,7 @@ class ProgressionService {
             (method) => method.get(ProgressionEndPoint.getVideoSwing),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return (response.data["videos"] as List).map((json) => ProgressionVideoModel.fromJson(json)).toList();
+      return response.data["videos"] != null ? (response.data["videos"] as List).map((json) => ProgressionVideoModel.fromJson(json)).toList() : [];
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
@@ -121,12 +121,7 @@ class ProgressionService {
 
   Future<void> uploadVideo(FormData data) async {
     try {
-      await api
-          .dio()
-          .then(
-            (method) => method.post(ProgressionEndPoint.uploadVideo, data: data),
-          )
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      await api.dio().then((method) => method.post(ProgressionEndPoint.uploadVideo, data: data));
       print("passed");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");

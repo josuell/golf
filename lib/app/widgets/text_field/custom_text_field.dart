@@ -32,6 +32,7 @@ class CustomTextField extends StatefulWidget {
   final List<TextInputFormatter>? inputFormateurs;
   final Widget? prefixIcon;
   final EdgeInsets? contentPadding;
+  final bool? checkValidatorOnChange;
 
   const CustomTextField({
     Key? key,
@@ -61,6 +62,7 @@ class CustomTextField extends StatefulWidget {
     this.prefixIcon,
     this.activateErrorBorder = false,
     this.contentPadding = const EdgeInsets.all(16),
+    this.checkValidatorOnChange = true,
   }) : super(key: key);
 
   @override
@@ -124,10 +126,13 @@ class _CustomTextFieldState extends State<CustomTextField> {
             if (widget.onSubmit != null) {
               widget.onSubmit!(value);
             }
+            validator(value);
           },
           onChanged: (value) {
             widget.onChange(value);
-            validator(value);
+            if (widget.checkValidatorOnChange!) {
+              validator(value);
+            }
           },
           keyboardType: widget.inputType ?? TextInputType.text,
           obscureText: widget.obscureText! ? passwordVisible : widget.obscureText!,
