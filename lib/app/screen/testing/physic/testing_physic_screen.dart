@@ -527,7 +527,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         backgroundColor: ColorsPallete.green60,
         text: word.validate.toUpperCase(),
         onPressed: () {
-
           provider.saveTesting(testSteps, skillName).then((onValue) {
             redirectToPhysicReport(word);
           });
@@ -541,6 +540,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         context,
         MaterialPageRoute(
           builder: (_) => PhysicReportScreen(
+            physicReport: provider.physicReport,
             title: "${word.report} $skillLabel",
             totalHcpLevel: const ['', '', ''],
             isSpeed: false,
