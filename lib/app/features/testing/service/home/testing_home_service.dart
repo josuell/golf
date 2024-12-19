@@ -29,6 +29,7 @@ class TestingHomeService {
       Response response = await _api.dio().then(
             (method) => method.get(url),
           );
+      print('response get balance : $response');
       return PhysicReport.fromJson(response.data);
     } catch (e) {
       throw Exception(e);

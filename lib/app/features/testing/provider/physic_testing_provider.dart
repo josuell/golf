@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
@@ -66,9 +65,7 @@ class PhysicTestingProvider with ChangeNotifier {
     List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
     print("speedLevels $speedLevels");
     SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
-    //double driver = double.parse(speedLevel!.value);
-    //print("driver ${speedLevel!.value}");
-    //return driver.toInt();
+
     return 0;
   }
 

@@ -1,7 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/practice/testing_practice_home_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/starting_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';

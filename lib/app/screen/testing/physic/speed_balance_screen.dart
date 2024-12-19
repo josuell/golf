@@ -21,7 +21,6 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     return Consumer<PhysicTestingProvider>(
       builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
         return SingleChildScrollView(
-          // padding: const EdgeInsets.all(16.0),
           child: Column(
             children: [
               speedContainer(
@@ -31,7 +30,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                 isTop: false,
                 title: 'Votre vitesse',
                 message:
-                provider.physicReport!.proTips.tips,
+                provider.physicReport?.proTips.tips??'',
               ),
               Visibility(
                 visible: provider.showSpeedDetail == null,

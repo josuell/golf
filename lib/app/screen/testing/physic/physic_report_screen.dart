@@ -57,80 +57,81 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: AnnotatedRegion<SystemUiOverlayStyle>(
-          value: SystemUiOverlayStyle.dark,
-          child: SafeArea(
-              child: SingleChildScrollView(
-            child: Column(
-              children: [
-                _buildAppBar(context),
-                const Gap(24),
-                Container(
-                  color: ColorsPallete.blue80,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: Column(
-                      children: [
-                        GestureDetector(
-                          onTap: () {
-                            setState(() {
-                              showAllText = !showAllText;
-                            });
-                          },
-                          child: Card(
-                            child: Padding(
-                              padding: const EdgeInsets.all(8.0),
-                              child: ListTile(
-                                title: Text(
-                                  word.proAdvice,
-                                  style: textTheme.displayLarge!
-                                      .copyWith(fontWeight: FontWeight.bold),
-                                ),
-                                subtitle: Text(
-                                  proTips.tips,
-                                  style: textTheme.displaySmall!,
-                                  maxLines: showAllText ? null : 1,
-                                  overflow: showAllText
-                                      ? TextOverflow.visible
-                                      : TextOverflow.ellipsis,
-                                ),
-                                leading: Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    _profileImage(proTips.imageUrl),
-                                    Text(proTips.name)
-                                  ],
-                                ),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: SafeArea(
+            child: SingleChildScrollView(
+          child: Column(
+            children: [
+              _buildAppBar(context),
+              const Gap(24),
+              Container(
+                color: ColorsPallete.blue80,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: Column(
+                    children: [
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            showAllText = !showAllText;
+                          });
+                        },
+                        child: Card(
+                          child: Padding(
+                            padding: const EdgeInsets.all(8.0),
+                            child: ListTile(
+                              title: Text(
+                                word.proAdvice,
+                                style: textTheme.displayLarge!
+                                    .copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              subtitle: Text(
+                                proTips.tips,
+                                style: textTheme.displaySmall!,
+                                maxLines: showAllText ? null : 1,
+                                overflow: showAllText
+                                    ? TextOverflow.visible
+                                    : TextOverflow.ellipsis,
+                              ),
+                              leading: Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  _profileImage(proTips.imageUrl),
+                                  Text(proTips.name)
+                                ],
                               ),
                             ),
                           ),
                         ),
-                        const Gap(32),
-                        _buildSliderProgression(textTheme),
-                        const Gap(16),
-                        (widget.isSpeed) ? const SpeedBalanceScreen() : buildReportList()
-                      ],
-                    ),
+                      ),
+                      const Gap(32),
+                      _buildSliderProgression(textTheme),
+                      const Gap(16),
+                      (widget.isSpeed) ? const SpeedBalanceScreen() : buildReportList()
+                    ],
                   ),
                 ),
-                Visibility(
-                  visible: boostModel != null,
-                  child: Padding(
-                    padding: const EdgeInsets.all(16.0),
-                    child: BoosterPage(
-                      textButton: word.ending,
-                      goPopUntil: PhysicConstants.startPhysicTesting,
-                      recommendationMessage: word.physicRecommendation,
-                      suggestionMessage: word.subscriptionApp,
-                      recommendations: boostModel,
-                      isSubscription: true,
-                    ),
+              ),
+              Visibility(
+                visible: boostModel != null,
+                child: Padding(
+                  padding: const EdgeInsets.all(16.0),
+                  child: BoosterPage(
+                    textButton: word.ending,
+                    goPopUntil: PhysicConstants.startPhysicTesting,
+                    recommendationMessage: word.physicRecommendation,
+                    suggestionMessage: word.subscriptionApp,
+                    recommendations: boostModel,
+                    isSubscription: true,
                   ),
                 ),
-              ],
-            ),
-          ))),
+              ),
+            ],
+          ),
+        )),
+      ),
     );
   }
 

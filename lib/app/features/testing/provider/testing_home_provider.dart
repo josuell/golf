@@ -43,6 +43,7 @@ class TestingHomeProvider with ChangeNotifier {
     try{
       changeLoading(true);
     physicReport = await service.getBalanceData(nameTest);
+    print('physicreport : ${physicReport!.distanceCarry}');
     }catch(e){
       setErrorState(true);
       rethrow;
