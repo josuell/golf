@@ -13,7 +13,6 @@ class VideoPreviewPlayer extends StatefulWidget {
   final bool? autoPlay;
   final bool? isLocalVideo;
   final VideoModel? video;
-  final bool? isPortrait;
   final BetterPlayerVideoFormat? format;
   const VideoPreviewPlayer({
     super.key,
@@ -22,7 +21,6 @@ class VideoPreviewPlayer extends StatefulWidget {
     this.autoPlay = true,
     this.video,
     this.isLocalVideo = false,
-    this.isPortrait = false,
     required this.format,
   });
 
@@ -127,7 +125,6 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
                   child: CustomBetterPlayer(
                     controller: _betterPlayerController,
                     thumbnailUrl: widget.defaultImageUrl!,
-                    isPortrait: widget.isPortrait,
                   ),
                 ),
               ],
