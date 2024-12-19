@@ -30,22 +30,38 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        Row(
-          children: [
-            buildCheckCircleIcon(),
-            const SizedBox(width: 16),
-            Column(
-              crossAxisAlignment: CrossAxisAlignment.start,
-              children: [
-                Text(
-                  test.title,
-                  style: textTheme.displayLarge!
-                      .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+        // Partie gauche
+        Expanded(
+          child: Row(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              buildCheckCircleIcon(),
+              const SizedBox(width: 16),
+              Expanded(
+                child: Column(
+                  mainAxisSize: MainAxisSize.min,
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  children: [
+                    Text(
+                      test.title,
+                      style: textTheme.displayLarge!.copyWith(
+                          color: Colors.white, fontWeight: FontWeight.bold),
+                      overflow: TextOverflow.ellipsis,  // Pour éviter le débordement du texte
+                      maxLines: 1,  // Limite le texte à une ligne
+                    ),
+                    Text(
+                      test.testName,
+                      maxLines: 4, // Limite à deux lignes
+                      overflow: TextOverflow.ellipsis,  // Pour éviter le débordement
+                      style: textTheme.displayLarge!.copyWith(color: Colors.white),
+                    ),
+                  ],
                 ),
-              ],
-            ),
-          ],
+              ),
+            ],
+          ),
         ),
+        // Partie droite avec le progress bar
         CustomCircularProgress(
           radius: 40,
           lineWidth: 8,
@@ -53,15 +69,14 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           percent: test.percentage! / 100,
           labelValue: test.percentage!.toInt().toString(),
           labelIndicator: "%",
-          labelIndicatorStyle: Theme.of(context)
-              .textTheme
-              .displaySmall!
-              .copyWith(color: Colors.white),
+          labelIndicatorStyle: Theme.of(context).textTheme.displaySmall!.copyWith(
+            color: Colors.white,
+          ),
           backgroundColor: ColorsPallete.blue,
-          labelValueStyle: Theme.of(context)
-              .textTheme
-              .titleLarge!
-              .copyWith(color: Colors.white, fontSize:((test.percentage!)==100)?width/14: width/11),
+          labelValueStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
+            color: Colors.white,
+            fontSize: (test.percentage! == 100) ? width / 14 : width / 11,
+          ),
           alignmentText: true,
           isAlignedHorizontally: true,
           color: ColorsPallete.purple60,

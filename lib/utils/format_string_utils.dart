@@ -1,6 +1,7 @@
 import 'package:country_code_picker/country_code_picker.dart';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class FormatStringUtils {
   static Map<String, String> formatFullName(String? fullName) {
@@ -104,5 +105,16 @@ class FormatStringUtils {
     } catch (error) {
       return "";
     }
+  }
+
+  static String formatPhoneNumber(String phoneNumber) {
+    PhoneNumber regionCode = PhoneNumber.parse(phoneNumber);
+    String format = regionCode.formatNsn();
+    return "+${regionCode.countryCode} $format";
+  }
+
+  static PhoneNumber parseStringToPhoneNumber(String phoneNumber) {
+    PhoneNumber regionCode = PhoneNumber.parse(phoneNumber);
+    return regionCode;
   }
 }

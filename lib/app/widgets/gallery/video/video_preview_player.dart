@@ -32,6 +32,8 @@ class VideoPreviewPlayer extends StatefulWidget {
 
 class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
   late BetterPlayerController _betterPlayerController;
+  bool isPortrait = false;
+  double aspectRatio = 16 / 9;
 
   @override
   void initState() {
@@ -50,7 +52,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       // ),
     );
     _betterPlayerController = BetterPlayerController(
-      BetterPlayerConfiguration(
+      const BetterPlayerConfiguration(
         autoPlay: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -58,7 +60,6 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
           DeviceOrientation.portraitUp,
           DeviceOrientation.portraitDown,
         ],
-        aspectRatio: widget.isPortrait! ? 9 / 16 : 16 / 9,
         deviceOrientationsOnFullScreen: [
           DeviceOrientation.landscapeLeft,
           DeviceOrientation.landscapeRight,
@@ -66,11 +67,21 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-
+    _betterPlayerController.addEventsListener(_videoResolution);
     if (widget.video != null) {
       _betterPlayerController.videoPlayerController!.addListener(_durationChanged);
     }
     super.initState();
+  }
+
+  void _videoResolution(BetterPlayerEvent event) async {
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
+      final videoInfo = _betterPlayerController.videoPlayerController?.value;
+      if (videoInfo != null) {
+        aspectRatio = videoInfo.size!.aspectRatio;
+        _betterPlayerController.setOverriddenAspectRatio(aspectRatio);
+      }
+    }
   }
 
   void disposeController() {
@@ -112,7 +123,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
               children: [
                 Center(
                   child: AspectRatio(
-                    aspectRatio: widget.isPortrait! ? 9 / 16 : 16 / 9,
+                    aspectRatio: aspectRatio,
                     child: CustomBetterPlayer(
                       controller: _betterPlayerController,
                       thumbnailUrl: widget.defaultImageUrl!,
