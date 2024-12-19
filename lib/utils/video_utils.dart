@@ -5,6 +5,15 @@ import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_player.dart';
 
 class VideoUtils {
+  static bool _isUrl(String input) {
+    final Uri uri = Uri.tryParse(input) ?? Uri();
+    return uri.hasScheme && (uri.scheme == 'http' || uri.scheme == 'https');
+  }
+
+  static bool isLocalPath(String input) {
+    return !_isUrl(input);
+  }
+
   static Future<void> displayVideo({
     required BuildContext context,
     required String videoUrl,
@@ -22,8 +31,12 @@ class VideoUtils {
     required BetterPlayerVideoFormat? format,
     bool? isLocalVideo = false,
   }) async {
-    VideoData? videoInformation = await getMediaInformation(videoUrl);
-    int orientation = videoInformation!.orientation ?? 0;
+    int orientation = 0;
+    if (isLocalPath(videoUrl)) {
+      VideoData? videoInformation = await getMediaInformation(videoUrl);
+      orientation = videoInformation!.orientation ?? 0;
+    }
+
     bool isPortrait = (videoOrientation(orientation) == "portrait");
 
     showGeneralDialog(

@@ -24,7 +24,7 @@ class PriceModel {
     this.promoExpireAt,
     this.stripePriceId,
     this.timesRedeemed = 0,
-    this.promoCodeMaxUsage = 0,
+    this.promoCodeMaxUsage,
   });
 
   factory PriceModel.fromJson(Map<String, dynamic> json) {
@@ -39,7 +39,7 @@ class PriceModel {
       promoExpireAt: json["promoExpireAt"] != null ? DateTimeUtils.parseStringToDateTime(json["promoExpireAt"]) : DateTime.now(),
       stripePriceId: json["stripePriceId"] ?? "",
       timesRedeemed: json["timesRedeemed"] ?? 0,
-      promoCodeMaxUsage: json["promoCodeMaxUsage"] ?? 0,
+      promoCodeMaxUsage: json["promoCodeMaxUsage"],
     );
   }
 

@@ -6,17 +6,20 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
+import 'package:phone_numbers_parser/phone_numbers_parser.dart';
 
 class PhoneNumberTextField extends StatefulWidget {
   final void Function(String countryCode) onCountryCodeChanged;
   final void Function(String value) onValueChanged;
   final void Function(bool hasError)? fieldValidatorStatus;
+  final String? initialValue;
 
   const PhoneNumberTextField({
     super.key,
     required this.onValueChanged,
     this.fieldValidatorStatus,
     required this.onCountryCodeChanged,
+    this.initialValue,
   });
 
   @override
@@ -29,10 +32,21 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
   String dialCode = "+33";
   List<LibPhonenumberTextFormatter> allPhonenumberTextFormatter = [];
   late LibPhonenumberTextFormatter nationalFormat;
+  TextEditingController controller = TextEditingController();
+
+  void parseInitialValue() {
+    PhoneNumber phoneNumber = PhoneNumber.parse(widget.initialValue!);
+    isoCode = phoneNumber.isoCode.name;
+    dialCode = "+${phoneNumber.countryCode}";
+    controller.text = phoneNumber.formatNsn();
+  }
 
   @override
   void initState() {
     super.initState();
+    if (widget.initialValue != null) {
+      parseInitialValue();
+    }
     allPhonenumberTextFormatter = phoneNumberTextFormat();
     phonenumberTextFormatter();
   }
@@ -110,6 +124,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                           phonenumberTextFormatter(
                             nationalCode: countryCode.code,
                           );
+                          controller.clear();
                           widget.onCountryCodeChanged(isoCode);
                         },
                         initialSelection: 'FR',
@@ -128,6 +143,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
             ),
             Expanded(
               child: CustomTextField(
+                controller: controller,
                 hintText: word.phoneNumber,
                 maxLength: 15,
                 inputType: TextInputType.phone,

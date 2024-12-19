@@ -203,7 +203,10 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                               onPressed: () {
                                                 int ellapsedTime = DateTime.now().difference(_selectedValue!.promoExpireAt!).inSeconds;
                                                 if (!wrongPromoCode) {
-                                                  if ((ellapsedTime <= 0) || (_selectedValue!.timesRedeemed! >= _selectedValue!.promoCodeMaxUsage!)) {
+                                                  if ((_selectedValue!.promoCodeMaxUsage != null) && ellapsedTime <= 0 ||
+                                                      (_selectedValue!.timesRedeemed! >= _selectedValue!.promoCodeMaxUsage!)) {
+                                                    errorDialog(word.invalidPromoCode);
+                                                  } else if ((_selectedValue!.promoCodeMaxUsage == null) && (ellapsedTime <= 0)) {
                                                     errorDialog(word.invalidPromoCode);
                                                   } else {
                                                     setState(() {
