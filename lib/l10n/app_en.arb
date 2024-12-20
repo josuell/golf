@@ -196,7 +196,6 @@
   "@wrongCurrentPassword": {
     "description": "Le mot de passe actuel est incorrect!"
   },
-
   "unexpectedError": "Une erreur est survenue! Veuillez réessayer ultérieurement!",
   "@unexpectedError": {
     "description": "Une erreur est survenue! Veuillez réessayer ultérieurement!"
@@ -1354,16 +1353,36 @@
   "@woman": {
     "description": "Woman"
   },
-  "uploadVideoError":"L'import de la vidéo a échoué! Veuillez réessayer!",
-  "@uploadVideoError":{
-    "description":"L'import de la vidéo a échoué! Veuillez réessayer!"
+  "uploadVideoError": "L'import de la vidéo a échoué! Veuillez réessayer!",
+  "@uploadVideoError": {
+    "description": "L'import de la vidéo a échoué! Veuillez réessayer!"
   },
-  "retry":"Réessayer",
-  "@retry":{
-    "description":"Réessayer"
+  "retry": "Réessayer",
+  "@retry": {
+    "description": "Réessayer"
   },
-  "comingSoon":"Prochainement disponible",
-  "@comingSoon":{
-    "description":"Prochainement disponible"
+  "comingSoon": "Prochainement disponible",
+  "@comingSoon": {
+    "description": "Prochainement disponible"
+  },
+  "yourSpeed": "Votre vitesse",
+  "@yourSpeed": {
+    "description": "Votre vitesse"
+  },
+  "meters": "mètres",
+  "@meters": {
+    "description": "mètres"
+  },
+  "recent": "Actuel",
+  "@recent": {
+    "description": "Actuel"
+  },
+  "maxPotential": "Potentiel max",
+  "@maxPotential": {
+    "description": "Potentiel max"
+  },
+  "ironSeven": "Fer 7",
+  "@ironSeven": {
+    "description": "Fer 7"
   }
 }

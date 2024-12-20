@@ -43,4 +43,8 @@ class PhysicReport {
   String getIronSeven() => distanceCarry!.ironMax;
 
   String getDriverTotal() => distanceTotal!.driveMax;
+
+  String getCarryTooltip() => distanceCarry!.toolTip;
+
+  String getTotalTooltip() => distanceTotal!.toolTip;
 }
