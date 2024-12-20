@@ -149,7 +149,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
                               ),
                               GridView(
                                 shrinkWrap: true,
-                                key: const PageStorageKey('progression-video-scroll-key'),
+                                key: const PageStorageKey("upload-video-progression-key"),
                                 physics: const NeverScrollableScrollPhysics(),
                                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                                   crossAxisCount: 2,

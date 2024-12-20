@@ -17,6 +17,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
+import 'package:video_compress/video_compress.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
 class UploadVideoButton extends StatefulWidget {
@@ -66,6 +67,9 @@ class UploadVideoButton extends StatefulWidget {
 class _UploadVideoButtonState extends State<UploadVideoButton> {
   UnderSubThemeModel? video;
   bool modeSelection = false;
+  double compressingProgress = 0;
+  bool isCompressing = false;
+  bool isUploading = false;
 
   @override
   void initState() {
@@ -93,16 +97,34 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     );
     if (videoCaptured != null) {
       var temp = await getTemporaryDirectory();
-      File sourceFile = File(videoCaptured.path);
-      File destinationFile = File("${temp.path}/${videoCaptured.name}");
-      await sourceFile.copy(destinationFile.path);
-      File thumbnail = await generatedThumbnail(destinationFile.path);
       setState(() {
-        video = null;
+        isCompressing = true;
       });
-      if (widget.onCapturing != null) {
-        widget.onCapturing!(destinationFile, thumbnail);
-      }
+      compressVideo(videoCaptured.path).then((sourceFile) async {
+        File destinationFile = File("${temp.path}/${videoCaptured.name}");
+        await sourceFile.copy(destinationFile.path);
+        File thumbnail = await generatedThumbnail(destinationFile.path);
+        setState(() {
+          isUploading = true;
+          video = null;
+        });
+        if (widget.onCapturing != null) {
+          widget.onCapturing!(destinationFile, thumbnail);
+        }
+      });
+    }
+  }
+
+  Future<File> compressVideo(String path) async {
+    try {
+      MediaInfo? mediaInfo = await VideoCompress.compressVideo(
+        path,
+        quality: VideoQuality.MediumQuality,
+        deleteOrigin: true,
+      );
+      return mediaInfo!.file!;
+    } catch (e) {
+      throw Exception();
     }
   }
 
@@ -192,7 +214,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                                   ),
                           ),
                           Visibility(
-                            visible: video == null,
+                            visible: video == null && !isCompressing,
                             child: Positioned.fill(
                               child: Column(
                                 mainAxisAlignment: MainAxisAlignment.center,
@@ -304,6 +326,17 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                         color: Colors.white,
                         size: 12,
                       ),
+                    ),
+                  ),
+                ),
+              ),
+              Visibility(
+                visible: isCompressing && video == null,
+                child: Positioned.fill(
+                  child: Center(
+                    child: Text(
+                      isUploading ? "Uploading..." : "Compressing...",
+                      style: textTheme.displayMedium!.copyWith(color: Colors.white),
                     ),
                   ),
                 ),

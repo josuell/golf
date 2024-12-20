@@ -201,10 +201,11 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                               text: word.validate,
                                               backgroundColor: promoCode.text.isEmpty ? ColorsPallete.gray40 : ColorsPallete.green60,
                                               onPressed: () {
-                                                int ellapsedTime = DateTime.now().difference(_selectedValue!.promoExpireAt!).inSeconds;
-                                                if (!wrongPromoCode) {
-                                                  if ((_selectedValue!.promoCodeMaxUsage != null) && ellapsedTime <= 0 ||
-                                                      (_selectedValue!.timesRedeemed! >= _selectedValue!.promoCodeMaxUsage!)) {
+                                                int ellapsedTime = _selectedValue!.promoExpireAt!.difference(DateTime.now()).inSeconds;
+                                                if (_formKey.currentState!.validate()) {
+                                                  if (((_selectedValue!.promoCodeMaxUsage != null) && ellapsedTime <= 0) ||
+                                                      ((_selectedValue!.promoCodeMaxUsage != null) &&
+                                                          (_selectedValue!.timesRedeemed! >= _selectedValue!.promoCodeMaxUsage!))) {
                                                     errorDialog(word.invalidPromoCode);
                                                   } else if ((_selectedValue!.promoCodeMaxUsage == null) && (ellapsedTime <= 0)) {
                                                     errorDialog(word.invalidPromoCode);
