@@ -30,6 +30,7 @@ class StartPhysicTesting extends StatefulWidget {
 
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
+
   late PhysicModel physicTests;
 
   @override
@@ -79,61 +80,57 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       body: Consumer<PhysicTestingProvider>(
         builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
           SchedulerBinding.instance.addPostFrameCallback(
-                  (timeStamp) {
-                if (provider.hasError) {
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.unexpectedError,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
-                }
-              },
-            );
-            return (provider.isLoading)
-                ? const Center(child: Loader())
-                : SafeArea(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8.0),
-                            child: CustomAppBar(
-                              title: word.chooseTest,
-                            ),
+            (timeStamp) {
+              if (provider.hasError) {
+                DialogUtils.showMessageDialog(
+                  context,
+                  text: word.taskUnresolved,
+                  dialogType: DialogType.error,
+                  primaryButtonText: word.unexpectedError,
+                  autoCloseOnPrimaryButtonClicked: true,
+                );
+              }
+            },
+          );
+          return (provider.isLoading)
+              ? const Center(child: Loader())
+              : SafeArea(
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Padding(
+                          padding: const EdgeInsets.only(bottom: 8.0),
+                          child: CustomAppBar(
+                            title: word.chooseTest,
                           ),
-                          const Gap(13),
-                          SafeArea(
-                            bottom: false,
-                            child: CustomBetterPlayer(
-                              controller: _betterPlayerController,
-                            ),
+                        ),
+                        const Gap(13),
+                        SafeArea(
+                          bottom: false,
+                          child: CustomBetterPlayer(
+                            controller: _betterPlayerController,
                           ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8.0, bottom: 16),
-                                  child: Text(
-                                    physicTests.description ?? "",
-                                    style: Theme.of(context)
-                                        .textTheme
-                                        .displayLarge!
-                                        .copyWith(fontWeight: FontWeight.bold),
-                                  ),
+                        ),
+                        Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.only(top: 8.0, bottom: 16),
+                                child: Text(
+                                  physicTests.description ?? "",
+                                  style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                                 ),
-                                screenListTestPhysic(provider),
-                              ],
-                            ),
-                          )
-                        ],
-                      ),
+                              ),
+                              screenListTestPhysic(provider),
+                            ],
+                          ),
+                        )
+                      ],
                     ),
-                  );
-          },
-
+                  ),
+                );
+        },
       ),
     );
   }
@@ -141,9 +138,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   Widget screenListTestPhysic(PhysicTestingProvider provider) {
     bool hasOddCount = physicTests.sectors.length % 2 != 0;
     final lastItem = hasOddCount ? physicTests.sectors.last : null;
-    final gridItems = hasOddCount
-        ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1)
-        : physicTests.sectors;
+    final gridItems = hasOddCount ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1) : physicTests.sectors;
 
     return Column(
       children: [
@@ -254,13 +249,22 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       provider.getSpeedData().then((onValue) {
         Navigator.push(
           context,
-          MaterialPageRoute(builder: (_) => const SpeedTest()),
+          MaterialPageRoute(
+            builder: (_) => SpeedTest(
+              previousController: _betterPlayerController,
+            ),
+          ),
         );
       });
     } else {
       Navigator.push(
         context,
-        MaterialPageRoute(builder: (_) => TestingPhysicScreen(index)),
+        MaterialPageRoute(
+          builder: (_) => TestingPhysicScreen(
+            physicSkillId: index,
+            previousController: _betterPlayerController,
+          ),
+        ),
       );
     }
   }

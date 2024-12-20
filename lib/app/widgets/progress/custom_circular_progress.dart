@@ -17,22 +17,25 @@ class CustomCircularProgress extends StatefulWidget {
   final double? percent;
   final bool? alignmentText;
   final bool? isAlignedHorizontally;
-  const CustomCircularProgress(
-      {super.key,
-      required this.labelValue,
-      this.labelIndicator,
-      this.color = ColorsPallete.blue60,
-      this.title = "",
-      this.backgroundColor = ColorsPallete.gray10,
-      this.textPadding,
-      this.labelValueStyle,
-      this.titleStyle,
-      this.labelIndicatorStyle,
-      this.radius = 70,
-      this.lineWidth = 17,
-      this.percent = 0.78,
-      this.alignmentText = false,
-      this.isAlignedHorizontally = false});
+  final EdgeInsetsGeometry? padding;
+  const CustomCircularProgress({
+    super.key,
+    required this.labelValue,
+    this.labelIndicator,
+    this.color = ColorsPallete.blue60,
+    this.title = "",
+    this.backgroundColor = ColorsPallete.gray10,
+    this.textPadding,
+    this.labelValueStyle,
+    this.titleStyle,
+    this.labelIndicatorStyle,
+    this.radius = 70,
+    this.lineWidth = 17,
+    this.percent = 0.78,
+    this.alignmentText = false,
+    this.isAlignedHorizontally = false,
+    this.padding,
+  });
 
   @override
   State<CustomCircularProgress> createState() => _CustomCircularProgressState();
@@ -68,7 +71,7 @@ class _CustomCircularProgressState extends State<CustomCircularProgress> {
           rotateLinearGradient: true,
           circularStrokeCap: CircularStrokeCap.round,
           center: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 16),
+            padding: widget.padding ?? const EdgeInsets.symmetric(horizontal: 16),
             child: _buildMainContent(textTheme, isTitleOnTop),
           ),
         ),

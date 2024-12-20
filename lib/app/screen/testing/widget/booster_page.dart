@@ -61,12 +61,10 @@ class _BoosterPageState extends State<BoosterPage> {
               borderColor: Colors.transparent,
               text: Text(
                 widget.textButton.toUpperCase(),
-                style: const TextStyle(
-                    fontWeight: FontWeight.bold, color: Colors.white),
+                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                TestingHomeProvider provider =
-                    Provider.of<TestingHomeProvider>(context, listen: false);
+                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
                 });
@@ -79,8 +77,7 @@ class _BoosterPageState extends State<BoosterPage> {
     });
   }
 
-  Row _buildBoost(DetailRecommendation? recommendation, Boost? boost,
-      bool isSubscription, AppLocalizations word) {
+  Row _buildBoost(DetailRecommendation? recommendation, Boost? boost, bool isSubscription, AppLocalizations word) {
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -88,12 +85,16 @@ class _BoosterPageState extends State<BoosterPage> {
           Expanded(
             child: InkWell(
               onTap: () async {
-                Navigator.of(context).push(MaterialPageRoute(
+                Navigator.of(context).push(
+                  MaterialPageRoute(
                     builder: (_) => ProgramDetailsScreen(
-                        isFromTest: true,
-                        subProgramTitle: recommendation.name!,
-                        subProgramID: recommendation.id!,
-                        subProgramUuid: recommendation.uuid)));
+                      isFromTest: true,
+                      subProgramTitle: recommendation.name ?? "",
+                      subProgramID: recommendation.id ?? 0,
+                      subProgramUuid: recommendation.uuid,
+                    ),
+                  ),
+                );
               },
               child: Column(
                 mainAxisSize: MainAxisSize.min,
@@ -107,10 +108,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            wordSpacing: 2.0,
-                            color: ColorsPallete.blue80,
-                            fontWeight: FontWeight.bold),
+                        style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -141,11 +139,7 @@ class _BoosterPageState extends State<BoosterPage> {
                   height: 60,
                   color: ColorsPallete.blue80,
                 ),
-                Center(
-                    child: Text(word.where,
-                        style: const TextStyle(
-                            color: ColorsPallete.blue80,
-                            fontWeight: FontWeight.bold))),
+                Center(child: Text(word.where, style: const TextStyle(color: ColorsPallete.blue80, fontWeight: FontWeight.bold))),
                 Container(
                   width: 1,
                   height: 60,
@@ -164,12 +158,8 @@ class _BoosterPageState extends State<BoosterPage> {
                             isFromPhysic: true,
                           )));
                 } else {
-                  SpeedTrainingModel speedTraining = SpeedTrainingModel(
-                      id: boost.id!,
-                      uuid: boost.uuid!,
-                      imageUrl: boost.imageUrl,
-                      title: boost.title!,
-                      isActive: boost.isActive!);
+                  SpeedTrainingModel speedTraining =
+                      SpeedTrainingModel(id: boost.id!, uuid: boost.uuid!, imageUrl: boost.imageUrl, title: boost.title!, isActive: boost.isActive!);
                   Navigator.of(context).push(MaterialPageRoute(
                       builder: (_) => SubThemeScreen(
                             speedTraining: speedTraining,
@@ -188,10 +178,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            wordSpacing: 2.0,
-                            color: ColorsPallete.blue80,
-                            fontWeight: FontWeight.bold),
+                        style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
