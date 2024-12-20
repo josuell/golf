@@ -67,7 +67,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         hcp: profilProvider.profil.userParameters!.hcp,
       ),
     );
-    countryController.text = FormatStringUtils.getCountryName(profilModel.country!);
+    countryController.text = profilModel.country!.isNotEmpty ? FormatStringUtils.getCountryName(profilModel.country!) : "";
 
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -244,7 +244,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 },
                                               ),
                                               ExpandedDateTextField(
-                                                initialValue: profilModel.birthDate,
+                                                initialValue: profilModel.birthDate!.isNotEmpty ? profilModel.birthDate : null,
                                                 onValueChanged: (value, datePicked) {
                                                   setState(() {
                                                     profilModel.birthDate = value;
@@ -372,7 +372,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 height: 16,
                                               ),
                                               PhoneNumberTextField(
-                                                initialValue: profilModel.phone,
+                                                initialValue: profilModel.phone!.isNotEmpty ? profilModel.phone : null,
                                                 onValueChanged: (value) {
                                                   setState(() {
                                                     profilModel.phone = value;

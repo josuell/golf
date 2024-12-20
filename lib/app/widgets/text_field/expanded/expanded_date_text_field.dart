@@ -62,7 +62,11 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
     return GestureDetector(
       onTap: () async {
         String apiDateFormat = "";
-        List<DateTime?>? datePicked = await datePicker(word, textTheme);
+        DateTime? date;
+        if (widget.initialValue != null) {
+          date = DateTime.tryParse(widget.initialValue!)!;
+        }
+        List<DateTime?>? datePicked = await datePicker(word, textTheme, currentDate: date);
         setState(() {
           if (datePicked != null) {
             apiDateFormat = _formatDateWithTimeZone(datePicked[0]!);
@@ -127,12 +131,13 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
     );
   }
 
-  Future<List<DateTime?>?> datePicker(AppLocalizations word, TextTheme textTheme) async {
+  Future<List<DateTime?>?> datePicker(AppLocalizations word, TextTheme textTheme, {DateTime? currentDate}) async {
     List<DateTime?>? dateSelected = await showCalendarDatePicker2Dialog(
       context: context,
       dialogBackgroundColor: Colors.white,
       config: CalendarDatePicker2WithActionButtonsConfig(
         calendarType: CalendarDatePicker2Type.single,
+        currentDate: currentDate,
         centerAlignModePicker: true,
         selectedDayHighlightColor: ColorsPallete.blue80,
         selectedRangeHighlightColor: ColorsPallete.blue80,
