@@ -74,7 +74,7 @@ class _SpeedTestState extends State<SpeedTest> {
   @override
   void dispose() {
     _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
+    // _betterPlayerController!.dispose();
     super.dispose();
   }
 
@@ -108,10 +108,6 @@ class _SpeedTestState extends State<SpeedTest> {
                             controller: _betterPlayerController!,
                           ),
                         ),
-                      ],
-                    ),
-                    Column(
-                      children: [
                         Container(
                           color: ColorsPallete.blue80,
                           child: Padding(
@@ -126,7 +122,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                       Expanded(child: categoryDropdown()),
                                       const Gap(16),
                                       Tooltip(
-                                        message: "",
+                                        message: provider.speedData?.categoryInformation!,
                                         triggerMode: TooltipTriggerMode.tap,
                                         child: SizedBox(
                                           width: 24,
@@ -142,46 +138,74 @@ class _SpeedTestState extends State<SpeedTest> {
                                   child: Row(
                                     children: [
                                       Expanded(
-                                          child: Container(
-                                        decoration: BoxDecoration(
-                                            color: Colors.white,
-                                            borderRadius: BorderRadius.circular(16)),
-                                        child: TextFormField(
-                                          controller: controller,
-                                          decoration: InputDecoration(
-                                              focusedBorder: OutlineInputBorder(
-                                                borderRadius: BorderRadius.circular(16.0),
+                                        child: Column(
+                                          children: [
+                                            Container(
+                                              height: 45,
+                                              decoration: BoxDecoration(
+                                                color: Colors.white,
+                                                borderRadius: BorderRadius.circular(16),
                                               ),
-                                              enabledBorder: OutlineInputBorder(
-                                                borderRadius: BorderRadius.circular(16.0),
+                                              child: TextFormField(
+                                                controller: controller,
+                                                decoration: InputDecoration(
+                                                  focusedBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
+                                                  ),
+                                                  enabledBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
+                                                  ),
+                                                  errorBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
+                                                    borderSide: const BorderSide(
+                                                      color: Colors.transparent,
+                                                    ),
+                                                  ),
+                                                  focusedErrorBorder: OutlineInputBorder(
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
+                                                    borderSide: const BorderSide(
+                                                      color: Colors.transparent,
+                                                    ),
+                                                  ),
+                                                  hintText:
+                                                      'Votre distance TOTAL au driver',
+                                                  hintStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .displayLarge!
+                                                      .copyWith(
+                                                          fontWeight: FontWeight.bold),
+                                                ),
+                                                keyboardType: TextInputType.number,
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displayLarge!
+                                                    .copyWith(
+                                                        fontWeight: FontWeight.bold,
+                                                        fontSize: 18),
+                                                validator: (String? value) {
+                                                  if (value == null || value.isEmpty) {
+                                                    return 'Veuillez remplir ce champ';
+                                                  } else if (int.parse(value) < 0) {
+                                                    return 'Trop peu';
+                                                  } else if (int.parse(value) > 400) {
+                                                    return 'Il doit être inférieur à 400';
+                                                  }
+                                                  return null;
+                                                },
                                               ),
-                                              hintText: 'Votre distance TOTAL au driver',
-                                              hintStyle: Theme.of(context)
-                                                  .textTheme
-                                                  .displayLarge!
-                                                  .copyWith(fontWeight: FontWeight.bold)),
-                                          keyboardType: TextInputType.number,
-                                          style: Theme.of(context)
-                                              .textTheme
-                                              .displayLarge!
-                                              .copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                  fontSize: 18),
-                                          validator: (String? value) {
-                                            if (value == null || value.isEmpty) {
-                                              return 'Veuillez remplir ce champ';
-                                            } else if (int.parse(value) < 0) {
-                                              return 'Trop peu';
-                                            } else if (int.parse(value) > 400) {
-                                              return 'Il doit être inférieur à 400';
-                                            }
-                                            return null;
-                                          },
+                                            ),
+                                          ],
                                         ),
-                                      )),
+
+                                        // Un bouton pour soumettre le formulaire
+                                      ),
                                       const Gap(16),
                                       Tooltip(
-                                        message: "",
+                                        message: provider.speedData?.distanceInformation!,
                                         triggerMode: TooltipTriggerMode.tap,
                                         child: SizedBox(
                                           width: 24,
@@ -201,7 +225,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                         Expanded(child: speedDropdown()),
                                         const Gap(16),
                                         Tooltip(
-                                          message: "",
+                                          message: provider.speedData?.speedInformation!,
                                           triggerMode: TooltipTriggerMode.tap,
                                           child: SizedBox(
                                             width: 24,
@@ -225,8 +249,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                           fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  "La vitesse est la base de votre potentiel de distance, plus la vitesse est haute, plus vous serez en mesure de produire des coups différents  et de vous donnez des opportunités  pour scorer bas !"
-                                  " Les résultats ne prénnent pas en compte les conditions extérieurs de parcours. L’objectif est de connaître de manière factuelle votre potentiel sans valeur ajoutée ( vent, roule des fairway..etc ",
+                                  provider.speedData!.description!,
                                   style: Theme.of(context)
                                       .textTheme
                                       .displaySmall!
@@ -236,31 +259,28 @@ class _SpeedTestState extends State<SpeedTest> {
                             ),
                           ),
                         ),
-                        Padding(
-                          padding:
-                              const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
-                          child: CustomButton(
-                              backgroundColor: isReadyToValidate
-                                  ? ColorsPallete.green60
-                                  : ColorsPallete.gray10,
-                              borderColor: Colors.transparent,
-                              text: Text(
-                                word.endSpeedTest.toUpperCase(),
-                                style: const TextStyle(
-                                    fontWeight: FontWeight.bold, color: Colors.white),
-                              ),
-                              onPressed: () async {
-                                if (isReadyToValidate &&
-                                    _formKey.currentState!.validate()) {
-                                  print("Distance value ${controller.text}");
-                                  provider.setDistanceFromString(controller.text);
-                                  provider.saveSpeedTesting().then((onValue) {
-                                    redirectToPhysicReport(word);
-                                  });
-                                }
-                              }),
-                        )
                       ],
+                    ),
+                    Padding(
+                      padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
+                      child: CustomButton(
+                          backgroundColor: isReadyToValidate
+                              ? ColorsPallete.green60
+                              : ColorsPallete.gray10,
+                          borderColor: Colors.transparent,
+                          text: Text(
+                            word.endSpeedTest.toUpperCase(),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, color: Colors.white),
+                          ),
+                          onPressed: () async {
+                            if (isReadyToValidate && _formKey.currentState!.validate()) {
+                              provider.setDistanceFromString(controller.text);
+                              provider.saveSpeedTesting().then((onValue) {
+                                redirectToPhysicReport(word);
+                              });
+                            }
+                          }),
                     )
                   ],
                 ),
@@ -275,7 +295,7 @@ class _SpeedTestState extends State<SpeedTest> {
         context,
         MaterialPageRoute(
             builder: (_) => PhysicReportScreen(
-              physicReport: provider.physicReport,
+                  physicReport: provider.physicReport,
                   title: "${word.report} ${word.speed} ",
                   totalHcpLevel: const [
                     'Négatif',

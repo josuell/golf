@@ -12,6 +12,11 @@ class SpeedData {
   String? testName;
   NewVideoModel? video;
   List<SpeedMetadata> metaData;
+  String? description;
+  String? categoryInformation;
+  String? distanceInformation;
+  String? speedInformation;
+
 
   SpeedData({
     required this.uuid,

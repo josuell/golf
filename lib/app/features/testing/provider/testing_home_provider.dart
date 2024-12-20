@@ -39,20 +39,28 @@ class TestingHomeProvider with ChangeNotifier {
     }
   }
 
-  Future<void> getBalance(String nameTest)async{
-    try{
+  Future<void> getBalance(String nameTest) async {
+    try {
       changeLoading(true);
-    physicReport = await service.getBalanceData(nameTest);
-    }catch(e){
+      physicReport = await service.getBalanceData(nameTest);
+      print('physicreport : ${physicReport!.distanceCarry}');
+    } catch (e) {
       setErrorState(true);
       rethrow;
-    }
-    finally{
+    } finally {
       changeLoading(false);
     }
   }
 
   List<PercentTestingModel> practicePercentList = [];
+
+  int getBarremPosition(int index) {
+    int percentage = 0;
+    if (practicePercentList.isNotEmpty && practicePercentList[index].value != null) {
+      percentage = practicePercentList[index].value!.toInt();
+    }
+    return percentage;
+  }
 
   void setErrorState(bool hasError) {
     this.hasError = hasError;
@@ -67,11 +75,9 @@ class TestingHomeProvider with ChangeNotifier {
   double? calculateAverageHCP(List<double?> hcpList) {
     List totalList = hcpList.where((element) => element != null).toList();
     if (totalList.isNotEmpty) {
-      double totalHCP = hcpList
-          .where((element) => element != null)
-          .reduce((a, b) => a! + b!)!;
-      double average =
-          totalHCP / hcpList.where((element) => element != null).length;
+      double totalHCP =
+          hcpList.where((element) => element != null).reduce((a, b) => a! + b!)!;
+      double average = totalHCP / hcpList.where((element) => element != null).length;
       return average;
     }
     return null;
@@ -185,6 +191,7 @@ class TestingHomeProvider with ChangeNotifier {
     try {
       changeLoading(true);
       testingHome = await service.getTestingHomeData();
+      print("testingHome $testingHome");
       setPercentListData(context, testingHome);
     } catch (e) {
       setErrorState(true);

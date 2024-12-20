@@ -1,77 +1,93 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
-import 'package:provider/provider.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../models/testing/physic/physic_report.dart';
 
 class SpeedBalanceScreen extends StatefulWidget {
-  const SpeedBalanceScreen({super.key});
+  final PhysicReport physicReport;
+
+  const SpeedBalanceScreen(this.physicReport, {super.key});
 
   @override
   State<SpeedBalanceScreen> createState() => _SpeedBalanceScreenState();
 }
 
 class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
+  late PhysicReport physicReport;
+  bool isExpanded = false;
 
+  @override
+  void initState() {
+    physicReport = widget.physicReport;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<PhysicTestingProvider>(
-      builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-        return SingleChildScrollView(
-          padding: const EdgeInsets.all(16.0),
-          child: Column(
-            children: [
-              speedContainer(
-                mesure: provider.getSpeedString(),
-                unite: "mph",
-                color: ColorsPallete.blue20,
-                isTop: false,
-                title: 'Votre vitesse',
-                message:
-                "Les informations de vitesse vous donne votre potentiel max au Drive en lien avec votre catégorie d’âge!",
-              ),
-              Visibility(
-                visible: provider.showSpeedDetail == null,
-                child: IconButton(
-                  onPressed: () {
-                    provider.showTheSpeedDetail();
-                  },
-                  icon: const Icon(Icons.keyboard_arrow_down,
-                      color: Colors.white, size: 24),
-                ),
-              ),
-              Visibility(
-                visible: provider.showSpeedDetail != null,
-                child: IconButton(
-                  onPressed: () {
-                    provider.hideTheSpeedDetail();
-                  },
-                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24),
-                ),
-              ),
-              Visibility(
-                visible: provider.showSpeedDetail != null && provider.showSpeedDetail!,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    detailSpeedTest("carry", provider.getDistanceCarry(),
-                        provider.getDriverCarry(), provider.getIronSeven()),
-                    detailSpeedTest("total", provider.getDistanceTotalString(),
-                        provider.getDriverTotal(), provider.getIronSeven()),
-                  ],
-                ),
-              )
-            ],
+    AppLocalizations word = AppLocalizations.of(context)!;
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          speedContainer(
+            mesure: physicReport.getSpeedString(),
+            unit: "mph",
+            color: ColorsPallete.blue20,
+            isTop: false,
+            title: word.yourSpeed,
+            message: physicReport.speedDescription!,
           ),
-        );
-      },
+          arrowToggle(),
+          Visibility(
+            visible: isExpanded,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                detailSpeedTest(
+                  word,
+                  "carry",
+                  physicReport.getDistanceCarry(),
+                  physicReport.getDriverCarry(),
+                  physicReport.getIronSeven(),
+                  physicReport.getCarryTooltip(),
+                ),
+                detailSpeedTest(
+                  word,
+                  "total",
+                  physicReport.getDistanceTotalString(),
+                  physicReport.getDriverTotal(),
+                  physicReport.getIronSeven(),
+                  physicReport.getTotalTooltip(),
+                ),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
 
-  Widget detailSpeedTest(String type,String distance,String driver,String ironSeven) {
+  Visibility arrowToggle() {
+    return Visibility(
+      visible: isExpanded != null,
+      child: IconButton(
+        onPressed: () {
+          setState(() {
+            isExpanded = !isExpanded;
+          });
+        },
+        icon: Icon(
+          isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+          color: Colors.white,
+          size: 24,
+        ),
+      ),
+    );
+  }
+
+  Widget detailSpeedTest(AppLocalizations word, String type, String distance,
+      String driver, String ironSeven, String tooltip) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -86,10 +102,10 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             const Gap(8),
-            const Tooltip(
-              message: "",
+            Tooltip(
+              message: tooltip,
               triggerMode: TooltipTriggerMode.tap,
-              child: SizedBox(
+              child: const SizedBox(
                 width: 24,
                 child: Icon(
                   FontAwesomeIcons.circleQuestion,
@@ -100,31 +116,34 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             ),
           ],
         ),
+        const SizedBox(
+          height: 7,
+        ),
         Row(
-          mainAxisAlignment: MainAxisAlignment.spaceEvenly,
+          // mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Expanded(
                 child: speedContainer(
-                    title: "Actuel",
+                    title: word.recent,
                     message: "Drive",
+                    unit: word.meters,
                     mesure: distance,
-                    unite: "mètres",
                     color: ColorsPallete.orange60,
                     isTop: true)),
             Expanded(
                 child: speedContainer(
-                    title: "Potentiel max",
+                    title: word.maxPotential,
                     message: "Drive",
+                    unit: word.meters,
                     mesure: driver,
-                    unite: "mètres",
                     color: ColorsPallete.green60,
                     isTop: true)),
             Expanded(
                 child: speedContainer(
-                    title: "Potentiel max",
-                    message: "Fer 7",
+                    title: word.maxPotential,
+                    message: word.ironSeven,
                     mesure: ironSeven,
-                    unite: "mètres",
+                    unit: word.meters,
                     color: ColorsPallete.green60,
                     isTop: true)),
           ],
@@ -133,34 +152,42 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  Widget speedContainer({
-    required String title,
-    required String message,
-    required String mesure,
-    required String unite,
-    required Color color,
-    required bool isTop,
-  }) {
+  Column titleContent(String title, String message) {
+    return Column(
+      children: [
+        Text(
+          title,
+          textAlign: TextAlign.center,
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+        ),
+        const SizedBox(
+          height: 2,
+        ),
+        Text(
+          message,
+          textAlign: TextAlign.center,
+          style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
+        ),
+      ],
+    );
+  }
+
+  Widget speedContainer(
+      {required String title,
+      required String message,
+      required String mesure,
+      required String unit,
+      required Color color,
+      required bool isTop}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Visibility(
-          visible: isTop,
-          child: ListTile(
-            title: Text(
-              title,
-              textAlign: TextAlign.center,
-              style: Theme.of(context)
-                  .textTheme
-                  .displayLarge!
-                  .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
-            ),
-            subtitle: Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
-            ),
-          ),
+        if (isTop) titleContent(title, message),
+        const SizedBox(
+          height: 4,
         ),
         Container(
           width: 83,
@@ -172,13 +199,11 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
               Text(
                 mesure,
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall!
-                    .copyWith(color: Colors.white),
+                style:
+                    Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
               ),
               Text(
-                unite,
+                unit,
                 textAlign: TextAlign.center,
                 style: Theme.of(context)
                     .textTheme
@@ -188,26 +213,92 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             ],
           ),
         ),
-        Visibility(
-          visible: !isTop,
-          child: ListTile(
-            title: Center(
-              child: Text(
-                title,
-                style: Theme.of(context)
-                    .textTheme
-                    .displayLarge!
-                    .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
-              ),
-            ),
-            subtitle: Text(
-              message,
-              textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
-            ),
-          ),
+        const SizedBox(
+          height: 4,
         ),
+        if (!isTop) titleContent(title, message),
       ],
     );
   }
+
+// Widget speedContainer({
+//   required String title,
+//   required String message,
+//   required String mesure,
+//   required String unite,
+//   required Color color,
+//   required bool isTop,
+// }) {
+//   return Column(
+//     mainAxisSize: MainAxisSize.min,
+//     children: [
+//       Visibility(
+//         visible: isTop,
+//         child: ListTile(
+//           contentPadding: EdgeInsets.zero,
+//           title: Text(
+//             title,
+//             textAlign: TextAlign.center,
+//             style: Theme.of(context)
+//                 .textTheme
+//                 .displayLarge!
+//                 .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+//           ),
+//           subtitle: Text(
+//             message,
+//             textAlign: TextAlign.center,
+//             style:
+//                 Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
+//           ),
+//         ),
+//       ),
+//       Container(
+//         width: 83,
+//         height: 78,
+//         decoration: BoxDecoration(color: color, shape: BoxShape.circle),
+//         child: Column(
+//           mainAxisAlignment: MainAxisAlignment.center,
+//           children: [
+//             Text(
+//               mesure,
+//               textAlign: TextAlign.center,
+//               style:
+//                   Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
+//             ),
+//             Text(
+//               unite,
+//               textAlign: TextAlign.center,
+//               style: Theme.of(context)
+//                   .textTheme
+//                   .displaySmall!
+//                   .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+//             ),
+//           ],
+//         ),
+//       ),
+//       Visibility(
+//         visible: !isTop,
+//         child: ListTile(
+//           contentPadding: EdgeInsets.zero,
+//           title: Center(
+//             child: Text(
+//               title,
+//               textAlign: TextAlign.center,
+//               style: Theme.of(context)
+//                   .textTheme
+//                   .displayLarge!
+//                   .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+//             ),
+//           ),
+//           subtitle: Text(
+//             message,
+//             textAlign: TextAlign.center,
+//             style:
+//                 Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
+//           ),
+//         ),
+//       ),
+//     ],
+//   );
+// }
 }
