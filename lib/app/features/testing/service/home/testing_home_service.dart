@@ -45,7 +45,8 @@ class TestingHomeService {
       var performance = PerformanceData.fromJson(response.data);
       List<PhysicRefact> result = [];
       for (var entry in performance.categories.entries) {
-        result.add(PhysicRefact(
+        result.add(
+          PhysicRefact(
             typeTestName: entry.key,
             imageUrl: entry.value.imageUrl,
             average: entry.value.average,
@@ -56,7 +57,9 @@ class TestingHomeService {
                 value: item.value.toDouble(),
                 index: null,
               );
-            }).toList()));
+            }).toList(),
+          ),
+        );
       }
       return result;
     } catch (e) {

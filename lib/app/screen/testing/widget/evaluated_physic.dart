@@ -25,7 +25,6 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
-    double width = MediaQuery.of(context).size.width;
     return Row(
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
@@ -44,15 +43,14 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
                   children: [
                     Text(
                       test.title,
-                      style: textTheme.displayLarge!.copyWith(
-                          color: Colors.white, fontWeight: FontWeight.bold),
-                      overflow: TextOverflow.ellipsis,  // Pour éviter le débordement du texte
-                      maxLines: 1,  // Limite le texte à une ligne
+                      style: textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                      overflow: TextOverflow.ellipsis,
+                      maxLines: 1,
                     ),
                     Text(
                       test.testName,
-                      maxLines: 4, // Limite à deux lignes
-                      overflow: TextOverflow.ellipsis,  // Pour éviter le débordement
+                      maxLines: 4,
+                      overflow: TextOverflow.ellipsis,
                       style: textTheme.displayLarge!.copyWith(color: Colors.white),
                     ),
                   ],
@@ -61,7 +59,9 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
             ],
           ),
         ),
-        // Partie droite avec le progress bar
+        const SizedBox(
+          width: 16,
+        ),
         CustomCircularProgress(
           radius: 40,
           lineWidth: 8,
@@ -70,13 +70,13 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
           labelValue: test.percentage!.toInt().toString(),
           labelIndicator: "%",
           labelIndicatorStyle: Theme.of(context).textTheme.displaySmall!.copyWith(
-            color: Colors.white,
-          ),
+                color: Colors.white,
+              ),
           backgroundColor: ColorsPallete.blue,
-          labelValueStyle: Theme.of(context).textTheme.titleLarge!.copyWith(
-            color: Colors.white,
-            fontSize: (test.percentage! == 100) ? width / 14 : width / 11,
-          ),
+          padding: EdgeInsets.zero,
+          labelValueStyle: Theme.of(context).textTheme.titleMedium!.copyWith(
+                color: Colors.white,
+              ),
           alignmentText: true,
           isAlignedHorizontally: true,
           color: ColorsPallete.purple60,

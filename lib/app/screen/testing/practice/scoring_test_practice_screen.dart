@@ -17,18 +17,19 @@ import '../../../widgets/gallery/video/custom_better_player.dart';
 class ScoringTestPracticeScreen extends StatefulWidget {
   final OptionModel exerciseTest;
   final String titleTest;
-  final BetterPlayerController previousController;
+  final BetterPlayerController? previousController;
 
   const ScoringTestPracticeScreen({
     required this.exerciseTest,
     required this.titleTest,
-    required this.previousController,
+    this.previousController,
     super.key,
   });
 
   @override
   State<ScoringTestPracticeScreen> createState() => _ScoringTestPracticeScreenState();
 }
+
 class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
   BetterPlayerController? _previousController;
@@ -41,7 +42,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     super.initState();
     test = widget.exerciseTest;
     testName = widget.exerciseTest.name;
-    _previousController = widget.previousController;
 
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
       BetterPlayerDataSourceType.network,
@@ -69,17 +69,12 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     );
 
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      _previousController!.addEventsListener(_previousControllerListener);
       _scrollToBottom();
     });
-  }
-
-  @override
-  void dispose() {
-    _betterPlayerController?.pause();
-    _betterPlayerController!.dispose();
-    _previousController!.removeEventsListener(_previousControllerListener);
-    super.dispose();
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
@@ -88,8 +83,16 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
     }
   }
 
+  @override
+  void dispose() {
+    _previousController!.removeEventsListener(_previousControllerListener);
+    _betterPlayerController?.pause();
+    _betterPlayerController!.dispose();
+    super.dispose();
+  }
+
   Future<bool> _onWillPop() async {
-    _betterPlayerController?.dispose();  // Pause the video manually
+    _betterPlayerController?.dispose(); // Pause the video manually
     return true;
   }
 
@@ -101,7 +104,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
       body: Consumer<TestingProvider>(
         builder: (context, testingProvider, child) {
           SchedulerBinding.instance.addPostFrameCallback(
-                (_) {
+            (_) {
               if (testingProvider.hasError) {
                 testingProvider.resetErrorValue();
                 DialogUtils.showMessageDialog(
@@ -136,8 +139,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                               child: SizedBox(
                                 width: MediaQuery.of(context).size.width,
                                 child: CustomAppBar(
-                                  title:
-                                  "${testingProvider.optionModel?.nameTestSelected} - $testName",
+                                  title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
                                   onPressed: () {
                                     testingProvider.resetTestOptions();
                                   },
@@ -152,8 +154,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                             ),
                           ],
                         ),
-                        (testingProvider.isTeeShot != null &&
-                            testingProvider.isTeeShot!)
+                        (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
                             ? const TeeShotScreen()
                             : MyScore(testingProvider.optionModel),
                         Visibility(
@@ -165,9 +166,9 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                               textButton: word.endingTest,
                               recommendationMessage: word.recommendation,
                               recommendations: testingProvider.recommendations,
-                              suggestionMessage:
-                              "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                              suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
                               isSubscription: false,
+                              previousController: _betterPlayerController,
                             ),
                           ),
                         )

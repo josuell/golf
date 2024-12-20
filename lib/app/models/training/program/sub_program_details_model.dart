@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/models/training/program/program_plan_mode
 
 class SubProgramDetailsModel {
   final int? id;
+  final String? name;
   final String? uuid;
   final String? imageUrl;
   final String? objectif;
@@ -21,6 +22,7 @@ class SubProgramDetailsModel {
 
   SubProgramDetailsModel({
     this.id,
+    this.name,
     this.uuid,
     this.imageUrl,
     this.objectif,
@@ -46,6 +48,7 @@ class SubProgramDetailsModel {
   factory SubProgramDetailsModel.fromJson(Map<String, dynamic> json) {
     return SubProgramDetailsModel(
       id: json["id"] ?? 0,
+      name: json["name"] ?? "",
       uuid: json["uuid"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
       objectif: json["objectif"] ?? "",

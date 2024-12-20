@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
@@ -21,13 +22,16 @@ class PhysicReportScreen extends StatefulWidget {
   final List<String> totalHcpLevel;
   final bool isSpeed;
   final PhysicReport? physicReport;
+  final BetterPlayerController? previousController;
 
-  const PhysicReportScreen(
-      {required this.physicReport,
-      required this.title,
-      required this.totalHcpLevel,
-      required this.isSpeed,
-      super.key});
+  const PhysicReportScreen({
+    required this.physicReport,
+    required this.title,
+    required this.totalHcpLevel,
+    required this.isSpeed,
+    super.key,
+    this.previousController,
+  });
 
   @override
   State<PhysicReportScreen> createState() => _PhysicReportScreenState();
@@ -35,6 +39,7 @@ class PhysicReportScreen extends StatefulWidget {
 
 class _PhysicReportScreenState extends State<PhysicReportScreen> {
   List<String> totalHcp = [];
+  BetterPlayerController? _previousController;
   PhysicReport? physicReport;
   BoostModel? boostModel;
   late ProTips proTips;
@@ -48,9 +53,28 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     physicReport = widget.physicReport;
     proTips = physicReport!.proTips;
     average = physicReport!.reportAverage;
-    boostModel = BoostModel(
-        recommendation: physicReport!.recommendation,
-        subscription: physicReport!.subscription);
+    boostModel = BoostModel(recommendation: physicReport!.recommendation, subscription: physicReport!.subscription);
+
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      _previousController!.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
+    super.dispose();
   }
 
   @override
@@ -84,23 +108,17 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                             child: ListTile(
                               title: Text(
                                 word.proAdvice,
-                                style: textTheme.displayLarge!
-                                    .copyWith(fontWeight: FontWeight.bold),
+                                style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                               ),
                               subtitle: Text(
                                 proTips.tips,
                                 style: textTheme.displaySmall!,
                                 maxLines: showAllText ? null : 1,
-                                overflow: showAllText
-                                    ? TextOverflow.visible
-                                    : TextOverflow.ellipsis,
+                                overflow: showAllText ? TextOverflow.visible : TextOverflow.ellipsis,
                               ),
                               leading: Column(
                                 mainAxisSize: MainAxisSize.min,
-                                children: [
-                                  _profileImage(proTips.imageUrl),
-                                  Text(proTips.name)
-                                ],
+                                children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
                               ),
                             ),
                           ),
@@ -109,9 +127,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                       const Gap(32),
                       _buildSliderProgression(textTheme),
                       const Gap(16),
-                      (widget.isSpeed)
-                          ? SpeedBalanceScreen(physicReport!)
-                          : buildReportList()
+                      (widget.isSpeed) ? SpeedBalanceScreen(physicReport!) : buildReportList()
                     ],
                   ),
                 ),
@@ -196,8 +212,11 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       physics: const NeverScrollableScrollPhysics(),
       itemBuilder: (BuildContext context, int index) {
         return Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child: EvaluatedPhysic(test: testSteps[index]));
+          padding: const EdgeInsets.symmetric(vertical: 8.0),
+          child: EvaluatedPhysic(
+            test: testSteps[index],
+          ),
+        );
       },
     );
   }

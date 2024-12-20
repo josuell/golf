@@ -21,6 +21,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
 
   @override
   void initState() {
+    super.initState();
     physicReport = widget.physicReport;
   }
 
@@ -86,8 +87,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  Widget detailSpeedTest(AppLocalizations word, String type, String distance,
-      String driver, String ironSeven, String tooltip) {
+  Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String ironSeven, String tooltip) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -96,10 +96,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           children: [
             Text(
               "Distance $type",
-              style: Theme.of(context)
-                  .textTheme
-                  .displayLarge!
-                  .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+              style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             const Gap(8),
             Tooltip(
@@ -124,20 +121,10 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           children: [
             Expanded(
                 child: speedContainer(
-                    title: word.recent,
-                    message: "Drive",
-                    unit: word.meters,
-                    mesure: distance,
-                    color: ColorsPallete.orange60,
-                    isTop: true)),
+                    title: word.recent, message: "Drive", unit: word.meters, mesure: distance, color: ColorsPallete.orange60, isTop: true)),
             Expanded(
                 child: speedContainer(
-                    title: word.maxPotential,
-                    message: "Drive",
-                    unit: word.meters,
-                    mesure: driver,
-                    color: ColorsPallete.green60,
-                    isTop: true)),
+                    title: word.maxPotential, message: "Drive", unit: word.meters, mesure: driver, color: ColorsPallete.green60, isTop: true)),
             Expanded(
                 child: speedContainer(
                     title: word.maxPotential,
@@ -158,10 +145,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
         Text(
           title,
           textAlign: TextAlign.center,
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
         ),
         const SizedBox(
           height: 2,
@@ -176,12 +160,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   }
 
   Widget speedContainer(
-      {required String title,
-      required String message,
-      required String mesure,
-      required String unit,
-      required Color color,
-      required bool isTop}) {
+      {required String title, required String message, required String mesure, required String unit, required Color color, required bool isTop}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -199,16 +178,12 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
               Text(
                 mesure,
                 textAlign: TextAlign.center,
-                style:
-                    Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
+                style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
               ),
               Text(
                 unit,
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .displaySmall!
-                    .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
+                style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
               ),
             ],
           ),

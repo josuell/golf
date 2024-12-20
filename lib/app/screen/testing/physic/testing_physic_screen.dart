@@ -24,8 +24,13 @@ import '../../../widgets/progress/custom_circular_progress.dart';
 
 class TestingPhysicScreen extends StatefulWidget {
   final int physicSkillId;
+  final BetterPlayerController? previousController;
 
-  const TestingPhysicScreen(this.physicSkillId, {super.key});
+  const TestingPhysicScreen({
+    super.key,
+    required this.physicSkillId,
+    required this.previousController,
+  });
 
   @override
   State<TestingPhysicScreen> createState() => _TestingPhysicScreenState();
@@ -33,12 +38,15 @@ class TestingPhysicScreen extends StatefulWidget {
 
 class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool isDualDropdown = false;
+
   BetterPlayerController? _betterPlayerController;
+  BetterPlayerController? _previousController;
+
   int _currentIndex = 0;
   bool _isLastStep = false;
   bool _isFirstStep = true;
   double percentage = 0;
-  late TestStep currentStep;
+  TestStep? currentStep;
   List<TestStep> testSteps = [];
   late PhysicTestingProvider provider;
   String skillName = "";
@@ -54,6 +62,16 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void initState() {
     super.initState();
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      provider.getStepListBySkill(skillName).then((onValue) {
+        setState(() {
+          testSteps = provider.stepList;
+          setCurrentData();
+          _initializeVideoPlayer(currentStep!.video?.videoUrl ?? '');
+          scoreRanges = currentStep!.metaData!;
+        });
+      });
+    });
   }
 
   @override
@@ -62,14 +80,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     genders = [word.man, word.woman];
     skillName = getSkillNameAndSetLabel(word);
-    provider.getStepListBySkill(skillName).then((onValue) {
-      setState(() {
-        testSteps = provider.stepList;
-        setCurrentData();
-        _initializeVideoPlayer(currentStep.video?.videoUrl ?? '');
-        scoreRanges = currentStep.metaData!;
-      });
-    });
   }
 
   void _setLabel(String label) => skillLabel = label;
@@ -123,7 +133,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void _previousSteps() {
-
     setState(() {
       isReadyToNext = true;
       _currentIndex--;
@@ -135,7 +144,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void setCurrentData() {
     currentStep = testSteps[_currentIndex];
-    scoreRanges = currentStep.metaData!;
+    scoreRanges = currentStep!.metaData!;
   }
 
   void resetPercentage() {
@@ -154,7 +163,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        // autoDispose: false,
+        autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -168,11 +177,23 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
   }
 
   @override
   void dispose() {
-
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
     _betterPlayerController?.pause();
     _betterPlayerController?.dispose();
     super.dispose();
@@ -199,7 +220,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               }
             },
           );
-          return (provider.isLoading)
+          return (provider.isLoading && currentStep == null)
               ? const Center(child: Loader())
               : LoaderWrapper(
                   isLoading: provider.isLoading,
@@ -207,7 +228,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     child: SingleChildScrollView(
                       child: Column(
                         children: [
-                          _buildAppBar(currentStep.title),
+                          _buildAppBar(currentStep != null ? currentStep!.title : ""),
                           _buildVideoPlayer(),
                           _buildTestContent(word, textTheme),
                           _buildFooter(word),
@@ -236,9 +257,11 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   SafeArea _buildVideoPlayer() {
     return SafeArea(
       bottom: false,
-      child: CustomBetterPlayer(
-        controller: _betterPlayerController!,
-      ),
+      child: _betterPlayerController != null
+          ? CustomBetterPlayer(
+              controller: _betterPlayerController!,
+            )
+          : Container(),
     );
   }
 
@@ -261,7 +284,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Text _buildTestTitle(TextTheme textTheme) {
     return Text(
-      currentStep.testName,
+      currentStep != null ? currentStep!.testName : "",
       style: textTheme.titleLarge!.copyWith(
         fontWeight: FontWeight.bold,
         color: Colors.white,
@@ -282,12 +305,17 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             child: Text("0%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
           ),
           const Gap(4),
-          Expanded(child: SliderProgression(maProgression:currentStep.percentage!,totalHcpLevel:  const ['', '', ''],isSpeed: false)),
+          Expanded(
+            child: SliderProgression(
+              maProgression: currentStep != null ? currentStep!.percentage! : 0,
+              totalHcpLevel: const ['', '', ''],
+              isSpeed: false,
+            ),
+          ),
           const Gap(4),
           Padding(
             padding: const EdgeInsets.symmetric(vertical: 8.0),
-            child:
-                Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
+            child: Text("100%", style: textTheme.labelSmall!.copyWith(color: Colors.white)),
           ),
         ],
       ),
@@ -312,8 +340,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (isSkillPower()) {
       return [customCircularProgress(textTheme, word, scoreRanges[selectedGenderId])];
     }
-    return _buildWidgetList(
-        (scoreRange) => customCircularProgress(textTheme, word, scoreRange));
+    return _buildWidgetList((scoreRange) => customCircularProgress(textTheme, word, scoreRange));
   }
 
   Widget _buildDropdowns(AppLocalizations word) {
@@ -322,8 +349,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       return Column(children: [
         _buildDropdownGender(word),
         const SizedBox(height: 16),
-        dropdownHideUnderline(scoreRanges[selectedGenderId],
-            getHintText(scoreRanges[selectedGenderId], word.resultHint)),
+        dropdownHideUnderline(scoreRanges[selectedGenderId], getHintText(scoreRanges[selectedGenderId], word.resultHint)),
       ]);
     }
     return Row(
@@ -337,14 +363,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return Expanded(
       child: SizedBox(
         height: 48,
-        child:
-            dropdownHideUnderline(scoreRange, getHintText(scoreRange, word.resultHint)),
+        child: dropdownHideUnderline(scoreRange, getHintText(scoreRange, word.resultHint)),
       ),
     );
   }
 
-  DropdownButtonHideUnderline _buildDropdownGender(AppLocalizations word) =>
-      dropdownHideUnderline(null, word.categoryHint);
+  DropdownButtonHideUnderline _buildDropdownGender(AppLocalizations word) => dropdownHideUnderline(null, word.categoryHint);
 
   String getHintText(ScoreRangeModel? scoreRange, String hint) {
     String hintText = hint;
@@ -354,32 +378,27 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return hintText;
   }
 
-  DropdownButtonHideUnderline dropdownHideUnderline(
-      ScoreRangeModel? scoreRange, String hintValue) {
+  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
     return DropdownButtonHideUnderline(
       child: Container(
-        decoration:
-            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
           value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
           hint: hint(hintValue),
           icon: _buildArrowDown(),
           iconSize: 24,
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (String? value) {
             setState(() {
               if (isRangeNotNull) {
                 scoreRange.selectedValue = value;
                 if (selectedGender != null) {
-                  currentStep.setPercentage(genderId: selectedGenderId);
+                  currentStep!.setPercentage(genderId: selectedGenderId);
                 } else {
-                  currentStep.setPercentage();
+                  currentStep!.setPercentage();
                 }
               } else {
                 selectedGender = value!;
@@ -436,12 +455,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Center _buildResultProgress(TextTheme textTheme) {
     return Center(
       child: Column(
-        children: [
-          const Gap(16.3),
-          Row(
-              mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-              children: _buildCircularProgressList(textTheme))
-        ],
+        children: [const Gap(16.3), Row(mainAxisAlignment: MainAxisAlignment.spaceEvenly, children: _buildCircularProgressList(textTheme))],
       ),
     );
   }
@@ -460,8 +474,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       labelValue: scoreRange.getPercentageString(),
       percent: scoreRange.getPercentage(),
       labelIndicator: "%",
-      labelIndicatorStyle:
-          textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
+      labelIndicatorStyle: textTheme.labelSmall!.copyWith(color: Colors.white, fontSize: 12.8),
       backgroundColor: ColorsPallete.blue,
       labelValueStyle: textTheme.titleLarge!.copyWith(color: Colors.white, fontSize: 36),
       title: word.yourResult,
@@ -496,10 +509,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         borderColor: ColorsPallete.blue80,
         text: Text(
           word.previous.toUpperCase(),
-          style: Theme.of(context)
-              .textTheme
-              .displayLarge!
-              .copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         onPressed: () {
           _previousSteps();
@@ -521,13 +531,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   Expanded _buildValidateButton(AppLocalizations word) {
-
     return Expanded(
       child: CustomTextButton(
         backgroundColor: isReadyToNext ? ColorsPallete.green60 : ColorsPallete.gray10,
         text: word.validate.toUpperCase(),
         onPressed: () {
-          if (isReadyToNext){
+          if (isReadyToNext) {
             provider.saveTesting(testSteps, skillName).then((onValue) {
               redirectToPhysicReport(word);
             });
@@ -542,12 +551,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         context,
         MaterialPageRoute(
           builder: (_) => PhysicReportScreen(
+            previousController: _betterPlayerController,
             physicReport: provider.physicReport,
             title: "${word.report} $skillLabel",
             totalHcpLevel: const ['', '', ''],
             isSpeed: false,
           ),
         ));
-
   }
 }

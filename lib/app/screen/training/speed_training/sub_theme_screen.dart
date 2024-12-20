@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
@@ -15,17 +16,18 @@ import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-import '../../../features/testing/provider/testing_home_provider.dart';
-import '../../../features/testing/provider/testing_provider.dart';
-
 class SubThemeScreen extends StatefulWidget {
   final SpeedTrainingModel speedTraining;
   final bool? isFromTest;
+  final BetterPlayerController? previousController;
+  final BuildContext? specificContext;
 
   const SubThemeScreen({
     super.key,
     this.isFromTest,
     required this.speedTraining,
+    this.previousController,
+    this.specificContext,
   });
 
   @override
@@ -33,12 +35,32 @@ class SubThemeScreen extends StatefulWidget {
 }
 
 class _SubThemeScreenState extends State<SubThemeScreen> {
+  BetterPlayerController? _previousController;
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
       fetchSubThemes();
     });
+
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
+  }
+
+  @override
+  void dispose() {
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
+    super.dispose();
   }
 
   fetchSubThemes({bool refetch = false}) async {
@@ -85,15 +107,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
                     title: widget.speedTraining.title,
                     onPressed: () async {
                       if (widget.isFromTest != null && widget.isFromTest!) {
-                        TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                        TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
-                        await provider.getTestingHomeData(context).then((value) {
-                          testprovider.resetTestOptions();
-                          if (!context.mounted) {
-                            return;
-                          }
-                          Navigator.of(context).popUntil(ModalRoute.withName(word.start));
-                        });
+                        Navigator.of(context).popUntil(ModalRoute.withName(word.start));
                       }
                     },
                   ),
