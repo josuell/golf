@@ -1,3 +1,4 @@
+import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
@@ -22,15 +23,18 @@ class BoosterPage extends StatefulWidget {
   final String recommendationMessage;
   final String textButton;
   final String goPopUntil;
+  final BetterPlayerController? previousController;
 
-  const BoosterPage(
-      {required this.recommendationMessage,
-      required this.recommendations,
-      required this.suggestionMessage,
-      required this.isSubscription,
-      required this.goPopUntil,
-      super.key,
-      required this.textButton});
+  const BoosterPage({
+    required this.recommendationMessage,
+    required this.recommendations,
+    required this.suggestionMessage,
+    required this.isSubscription,
+    required this.goPopUntil,
+    super.key,
+    required this.textButton,
+    this.previousController,
+  });
 
   @override
   State<BoosterPage> createState() => _BoosterPageState();
@@ -92,6 +96,7 @@ class _BoosterPageState extends State<BoosterPage> {
                       subProgramTitle: recommendation.name ?? "",
                       subProgramID: recommendation.id ?? 0,
                       subProgramUuid: recommendation.uuid,
+                      previousController: widget.previousController,
                     ),
                   ),
                 );
@@ -151,20 +156,37 @@ class _BoosterPageState extends State<BoosterPage> {
         if (boost != null)
           Expanded(
             child: InkWell(
-              onTap: () {
+              onTap: () async {
+                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
+                await provider.getTestingHomeData(context);
+                testprovider.resetTestOptions();
                 if (isSubscription) {
-                  Navigator.of(context).push(MaterialPageRoute(
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
                       builder: (_) => const SubscriptionScreen(
-                            isFromPhysic: true,
-                          )));
+                        isFromPhysic: true,
+                      ),
+                    ),
+                  );
                 } else {
-                  SpeedTrainingModel speedTraining =
-                      SpeedTrainingModel(id: boost.id!, uuid: boost.uuid!, imageUrl: boost.imageUrl, title: boost.title!, isActive: boost.isActive!);
-                  Navigator.of(context).push(MaterialPageRoute(
+                  SpeedTrainingModel speedTraining = SpeedTrainingModel(
+                    id: boost.id!,
+                    uuid: boost.uuid!,
+                    imageUrl: boost.imageUrl,
+                    title: boost.title!,
+                    isActive: boost.isActive!,
+                  );
+                  Navigator.of(context).push(
+                    MaterialPageRoute(
                       builder: (_) => SubThemeScreen(
-                            speedTraining: speedTraining,
-                            isFromTest: true,
-                          )));
+                        specificContext: context,
+                        speedTraining: speedTraining,
+                        isFromTest: true,
+                        previousController: widget.previousController,
+                      ),
+                    ),
+                  );
                 }
               },
               child: Column(

@@ -1,5 +1,3 @@
-import 'dart:convert';
-
 import 'package:flutter/cupertino.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
@@ -54,7 +52,7 @@ class PhysicTestingProvider with ChangeNotifier {
     print("speedKey $speedKey");
     List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
     print("speedLevels $speedLevels");
-    SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
+    // SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
     return 0;
   }
 
@@ -120,8 +118,7 @@ class PhysicTestingProvider with ChangeNotifier {
   Future<void> saveSpeedTesting() async {
     try {
       startLoading();
-      physicReport =
-          await physicService.saveSpeedTesting(speed, distanceTotal, category!.category);
+      physicReport = await physicService.saveSpeedTesting(speed, distanceTotal, category!.category);
     } catch (e) {
       hasError = true;
       rethrow;

@@ -34,12 +34,15 @@ class ProgramDetailsScreen extends StatefulWidget {
   final int subProgramID;
   final String subProgramUuid;
   final bool? isFromTest;
+
+  final BetterPlayerController? previousController;
   const ProgramDetailsScreen({
     super.key,
     required this.subProgramTitle,
     required this.subProgramID,
     required this.subProgramUuid,
     this.isFromTest,
+    this.previousController,
   });
 
   @override
@@ -56,6 +59,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   int? maxLines = 6;
   bool isDisposed = false;
   final int currentTabIndex = ConstantValue.trainingIndex;
+  BetterPlayerController? _previousController;
 
   @override
   void initState() {
@@ -66,6 +70,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       await fetchDetails();
     });
     super.initState();
+
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
   }
 
   Future<void> fetchDetails({bool refetch = false}) async {
@@ -97,7 +106,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
-      _betterPlayerController!.addEventsListener(_previousControllerListener);
+      _betterPlayerController!.addEventsListener(_globalControllerListener);
     });
   }
 
@@ -106,16 +115,27 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
         (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
-        _betterPlayerController!.pause();
+        _previousController!.pause();
       }
+    }
+  }
+
+  void _globalControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+      _betterPlayerController!.pause();
     }
   }
 
   @override
   void dispose() {
+    if (widget.previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
     _betterPlayerController!.pause();
     _betterPlayerController!.dispose();
-    _betterPlayerController!.removeEventsListener(_previousControllerListener);
+    _betterPlayerController!.removeEventsListener(_globalControllerListener);
     super.dispose();
   }
 

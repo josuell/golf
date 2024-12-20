@@ -18,8 +18,13 @@ import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class StartingTestPracticeScreen extends StatefulWidget {
   final TestModel choosingTest;
+  final BetterPlayerController? previousController;
 
-  const StartingTestPracticeScreen(this.choosingTest, {super.key});
+  const StartingTestPracticeScreen({
+    super.key,
+    required this.choosingTest,
+    this.previousController,
+  });
 
   @override
   State<StartingTestPracticeScreen> createState() => _StartingTestPracticeScreenState();
@@ -27,6 +32,7 @@ class StartingTestPracticeScreen extends StatefulWidget {
 
 class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen> {
   BetterPlayerController? _betterPlayerController;
+  BetterPlayerController? _previousController;
   late TestModel test;
   List<TestingModel> models = [];
   String urlVideo = "";
@@ -60,10 +66,23 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+    _previousController = widget.previousController;
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+      _previousController!.pause();
+    }
   }
 
   @override
   void dispose() {
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
     _betterPlayerController!.pause();
     _betterPlayerController!.dispose();
     super.dispose();
