@@ -5,71 +5,76 @@ import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
+import '../../../models/testing/physic/physic_report.dart';
 
 class SpeedBalanceScreen extends StatefulWidget {
-  const SpeedBalanceScreen({super.key});
+  final PhysicReport physicReport;
+
+  const SpeedBalanceScreen(this.physicReport, {super.key});
 
   @override
   State<SpeedBalanceScreen> createState() => _SpeedBalanceScreenState();
 }
 
 class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
+  late PhysicReport physicReport;
+  bool isExpanded = false;
 
+  @override
+  void initState() {
+    physicReport = widget.physicReport;
+  }
 
   @override
   Widget build(BuildContext context) {
-    return Consumer<PhysicTestingProvider>(
-      builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-        return SingleChildScrollView(
-          child: Column(
-            children: [
-              speedContainer(
-                mesure: provider.getSpeedString(),
-                unite: "mph",
-                color: ColorsPallete.blue20,
-                isTop: false,
-                title: 'Votre vitesse',
-                message:
-                provider.physicReport?.proTips.tips??'',
-              ),
-              Visibility(
-                visible: provider.showSpeedDetail == null,
-                child: IconButton(
-                  onPressed: () {
-                    provider.showTheSpeedDetail();
-                  },
-                  icon: const Icon(Icons.keyboard_arrow_down,
-                      color: Colors.white, size: 24),
-                ),
-              ),
-              Visibility(
-                visible: provider.showSpeedDetail != null,
-                child: IconButton(
-                  onPressed: () {
-                    provider.hideTheSpeedDetail();
-                  },
-                  icon: const Icon(Icons.keyboard_arrow_up, color: Colors.white, size: 24),
-                ),
-              ),
-              Visibility(
-                visible: provider.showSpeedDetail != null && provider.showSpeedDetail!,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    detailSpeedTest("carry", provider.getDistanceCarry(),
-                        provider.getDriverCarry(), provider.getIronSeven()),
-                    detailSpeedTest("total", provider.getDistanceTotalString(),
-                        provider.getDriverTotal(), provider.getIronSeven()),
-                  ],
-                ),
-              )
-            ],
+    return SingleChildScrollView(
+      child: Column(
+        children: [
+          speedContainer(
+            mesure: physicReport.getSpeedString(),
+            unite: "mph",
+            color: ColorsPallete.blue20,
+            isTop: false,
+            title: 'Votre vitesse',
+            message: physicReport.proTips.tips ?? '',
           ),
-        );
-      },
+          arrowToggle(),
+          Visibility(
+            visible: isExpanded,
+            child: Column(
+              mainAxisSize: MainAxisSize.min,
+              children: [
+                detailSpeedTest("carry", physicReport.getDistanceCarry(),
+                    physicReport.getDriverCarry(), physicReport.getIronSeven()),
+                detailSpeedTest("total", physicReport.getDistanceTotalString(),
+                    physicReport.getDriverTotal(), physicReport.getIronSeven()),
+              ],
+            ),
+          )
+        ],
+      ),
     );
   }
-  Widget detailSpeedTest(String type,String distance,String driver,String ironSeven) {
+
+  Visibility arrowToggle() {
+    return Visibility(
+      visible: isExpanded != null,
+      child: IconButton(
+        onPressed: () {
+          setState(() {
+            isExpanded = !isExpanded;
+          });
+        },
+        icon: Icon(
+          isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+          color: Colors.white,
+          size: 24,
+        ),
+      ),
+    );
+  }
+
+  Widget detailSpeedTest(String type, String distance, String driver, String ironSeven) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -157,7 +162,8 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             subtitle: Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
+              style:
+                  Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
             ),
           ),
         ),
@@ -171,10 +177,8 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
               Text(
                 mesure,
                 textAlign: TextAlign.center,
-                style: Theme.of(context)
-                    .textTheme
-                    .titleSmall!
-                    .copyWith(color: Colors.white),
+                style:
+                    Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
               ),
               Text(
                 unite,
@@ -204,7 +208,8 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             subtitle: Text(
               message,
               textAlign: TextAlign.center,
-              style: Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
+              style:
+                  Theme.of(context).textTheme.displaySmall!.copyWith(color: Colors.white),
             ),
           ),
         ),

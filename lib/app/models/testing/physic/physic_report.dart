@@ -31,4 +31,16 @@ class PhysicReport {
 
   factory PhysicReport.fromJson(Map<String, dynamic> json) =>
       _$PhysicReportFromJson(json);
+
+  String getSpeedString() => speed!.toInt().toString();
+
+  String getDistanceCarry() => distanceCarry!.distance.toInt().toString();
+
+  String getDistanceTotalString() => distanceTotal!.distance.toInt().toString();
+
+  String getDriverCarry() => distanceCarry!.driveMax;
+
+  String getIronSeven() => distanceCarry!.ironMax;
+
+  String getDriverTotal() => distanceTotal!.driveMax;
 }

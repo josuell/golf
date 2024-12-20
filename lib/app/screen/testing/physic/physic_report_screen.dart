@@ -109,7 +109,9 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                       const Gap(32),
                       _buildSliderProgression(textTheme),
                       const Gap(16),
-                      (widget.isSpeed) ? const SpeedBalanceScreen() : buildReportList()
+                      (widget.isSpeed)
+                          ? SpeedBalanceScreen(physicReport!)
+                          : buildReportList()
                     ],
                   ),
                 ),

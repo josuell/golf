@@ -48,16 +48,6 @@ class PhysicTestingProvider with ChangeNotifier {
 
   List<String> getListSpeeds() => speeds;
 
-  String getSpeedString() => speed.toInt().toString();
-
-  String getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt().toString();
-
-  String getDistanceTotalString() => distanceTotal.toInt().toString();
-
-  String getDriverCarry() => physicReport!.distanceCarry!.driveMax;
-
-  String getIronSeven() => physicReport!.distanceCarry!.ironMax;
-
   int getValueByType(String type) {
     print("type $type");
     String speedKey = speed.toString();
@@ -65,11 +55,8 @@ class PhysicTestingProvider with ChangeNotifier {
     List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
     print("speedLevels $speedLevels");
     SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
-
     return 0;
   }
-
-  String getDriverTotal() => physicReport!.distanceTotal!.driveMax;
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;
