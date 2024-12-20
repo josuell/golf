@@ -11,6 +11,7 @@ SpeedDistance _$SpeedDistanceFromJson(Map<String, dynamic> json) =>
       (json['distance'] as num).toInt(),
       json['driveMax'] as String,
       json['ironMax'] as String,
+      json['toolTip'] as String,
     );
 
 Map<String, dynamic> _$SpeedDistanceToJson(SpeedDistance instance) =>
@@ -18,4 +19,5 @@ Map<String, dynamic> _$SpeedDistanceToJson(SpeedDistance instance) =>
       'distance': instance.distance,
       'driveMax': instance.driveMax,
       'ironMax': instance.ironMax,
+      'toolTip': instance.toolTip,
     };

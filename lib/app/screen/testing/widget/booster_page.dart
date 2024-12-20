@@ -91,7 +91,7 @@ class _BoosterPageState extends State<BoosterPage> {
                 Navigator.of(context).push(MaterialPageRoute(
                     builder: (_) => ProgramDetailsScreen(
                         isFromTest: true,
-                        subProgramTitle: recommendation.specifications!,
+                        subProgramTitle: recommendation.name!,
                         subProgramID: recommendation.id!,
                         subProgramUuid: recommendation.uuid)));
               },

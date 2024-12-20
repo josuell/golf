@@ -16,6 +16,7 @@ class TestingHomeService {
       Response response = await _api.dio().then(
             (method) => method.get(TestingHomeEndPoint.testingHome),
           );
+      print('testing home data : $response');
       return TestingHomeModel.fromJson(response.data);
     } catch (e) {
       throw Exception(e);
@@ -25,10 +26,11 @@ class TestingHomeService {
   Future<PhysicReport> getBalanceData(String name) async {
     try {
       String url = '${TestingHomeEndPoint.testingBalance}/$name/result';
-      print('url : $url');
+      print("URL $url");
       Response response = await _api.dio().then(
             (method) => method.get(url),
           );
+      print('response get balance : $response');
       return PhysicReport.fromJson(response.data);
     } catch (e) {
       throw Exception(e);
@@ -40,19 +42,23 @@ class TestingHomeService {
       Response response = await _api.dio().then(
             (method) => method.get('${TestingHomeEndPoint.testingPhysicHome}/report'),
           );
-    var performance = PerformanceData.fromJson(response.data);
+      var performance = PerformanceData.fromJson(response.data);
       List<PhysicRefact> result = [];
       for (var entry in performance.categories.entries) {
-        result.add(PhysicRefact(typeTestName: entry.key,imageUrl: entry.value.imageUrl, average: entry.value.average, data: (entry.value.data).map((item) {
-          return StatsValueModel(
-            reference: item.testName,
-            situationType: null,
-            value: item.value.toDouble(),
-            index: null,
-          );
-        }).toList()));
+        result.add(PhysicRefact(
+            typeTestName: entry.key,
+            imageUrl: entry.value.imageUrl,
+            average: entry.value.average,
+            data: (entry.value.data).map((item) {
+              return StatsValueModel(
+                reference: item.testName,
+                situationType: null,
+                value: item.value.toDouble(),
+                index: null,
+              );
+            }).toList()));
       }
-return result;
+      return result;
     } catch (e) {
       throw Exception(e);
     }

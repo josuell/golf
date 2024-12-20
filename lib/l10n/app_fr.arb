@@ -326,5 +326,10 @@
   "report": "Bilan",
   "man": "Homme",
   "woman": "Femme",
-  "comingSoon":"Prochainement disponible"
+  "comingSoon": "Prochainement disponible",
+  "yourSpeed": "Votre vitesse",
+  "meters": "mètres",
+  "recent": "Actuel",
+  "maxPotential": "Potentiel max",
+  "ironSeven" : "Fer 7"
 }

@@ -1,7 +1,6 @@
 import 'dart:convert';
 
 import 'package:flutter/cupertino.dart';
-import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
@@ -49,16 +48,6 @@ class PhysicTestingProvider with ChangeNotifier {
 
   List<String> getListSpeeds() => speeds;
 
-  String getSpeedString() => speed.toInt().toString();
-
-  String getDistanceCarry() => physicReport!.distanceCarry!.distance.toInt().toString();
-
-  String getDistanceTotalString() => distanceTotal.toInt().toString();
-
-  String getDriverCarry() => physicReport!.distanceCarry!.driveMax;
-
-  String getIronSeven() => physicReport!.distanceCarry!.ironMax;
-
   int getValueByType(String type) {
     print("type $type");
     String speedKey = speed.toString();
@@ -66,13 +55,8 @@ class PhysicTestingProvider with ChangeNotifier {
     List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
     print("speedLevels $speedLevels");
     SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
-    //double driver = double.parse(speedLevel!.value);
-    //print("driver ${speedLevel!.value}");
-    //return driver.toInt();
     return 0;
   }
-
-  String getDriverTotal() => physicReport!.distanceTotal!.driveMax;
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;
@@ -144,36 +128,5 @@ class PhysicTestingProvider with ChangeNotifier {
     } finally {
       stopLoading();
     }
-  }
-
-  setPhysicReport() {
-    String jsonString = '''{
-    "reportAverageInPercent":36,
-    "speed": 60,
-    "level": "36Hcp",
-    "distanceCarry": {
-      "distance": 140,
-      "driveMax": "202",
-      "ironMax": "137"
-    },
-    "distanceTotal": {
-      "distance": 125,
-      "driveMax": "229",
-      "ironMax": "137"
-    },
-    "proTips": {
-      "imageUrl": "https://spin360.madiapps.com/uploads/telechargement-png-1733991486",
-      "tips": "Vous avez un vitesse moyenne ou plus haute que la moyenne. Ceci traduit des fautes techniques et un corps qui ne joue pas assez par rapport à l'action des mains. Il est nécessaire de repasser par les étapes techniques et vivre ensuite la vitesse, la formation swing speed semble la plus adaptée à votre résultat, à vous de jouer.",
-      "name": "https://spin360.madiapps.comJean 2"
-    },
-    "recommendation": {
-      "uuid": "1ef45a11-5b69-6346-ac69-0b4586ed0cea",
-      "imageUrl": "https://spin360.madiapps.com/uploads/images/perfect-chipping-png"
-    }
-  }''';
-
-    Map<String, dynamic> json = jsonDecode(jsonString);
-
-    physicReport = PhysicReport.fromJson(json);
   }
 }
