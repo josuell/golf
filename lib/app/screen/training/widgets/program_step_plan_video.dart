@@ -178,7 +178,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                                       borderRadius: BorderRadius.circular(15),
                                     ),
                                     contentPadding: EdgeInsets.zero,
-                                    insetPadding: const EdgeInsets.symmetric(vertical: 10, horizontal: 0),
+                                    insetPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
                                     content: TrainingSheet(stepPlanId: widget.stepPlan.id),
                                   );
                                 },

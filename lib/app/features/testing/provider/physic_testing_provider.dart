@@ -72,7 +72,7 @@ class PhysicTestingProvider with ChangeNotifier {
     return 0;
   }
 
-  String getDriverTotal() => physicReport!.distanceTotal!.distance.toInt().toString();
+  String getDriverTotal() => physicReport!.distanceTotal!.driveMax;
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;

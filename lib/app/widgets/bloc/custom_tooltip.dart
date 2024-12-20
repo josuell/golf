@@ -10,6 +10,8 @@ class CustomToolTip extends StatelessWidget {
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
     return Tooltip(
+      showDuration : const Duration(minutes: 1),
+      enableTapToDismiss: true,
       message: message,
       triggerMode: TooltipTriggerMode.tap,
       decoration: BoxDecoration(

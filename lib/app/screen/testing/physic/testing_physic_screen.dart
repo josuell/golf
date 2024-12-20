@@ -72,7 +72,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     });
   }
 
-  void _setLabel(String label) => skillLabel = label.toLowerCase();
+  void _setLabel(String label) => skillLabel = label;
 
   bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
 
@@ -524,12 +524,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
     return Expanded(
       child: CustomTextButton(
-        backgroundColor: ColorsPallete.green60,
+        backgroundColor: isReadyToNext ? ColorsPallete.green60 : ColorsPallete.gray10,
         text: word.validate.toUpperCase(),
         onPressed: () {
-          provider.saveTesting(testSteps, skillName).then((onValue) {
-            redirectToPhysicReport(word);
-          });
+          if (isReadyToNext){
+            provider.saveTesting(testSteps, skillName).then((onValue) {
+              redirectToPhysicReport(word);
+            });
+          }
         },
       ),
     );
