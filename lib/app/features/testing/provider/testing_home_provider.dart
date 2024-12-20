@@ -54,6 +54,14 @@ class TestingHomeProvider with ChangeNotifier {
 
   List<PercentTestingModel> practicePercentList = [];
 
+  int getBarremPosition(int index) {
+    int percentage = 0;
+    if (practicePercentList.isNotEmpty && practicePercentList[index].value != null) {
+      percentage = practicePercentList[index].value!.toInt();
+    }
+    return percentage;
+  }
+
   void setErrorState(bool hasError) {
     this.hasError = hasError;
     notifyListeners();

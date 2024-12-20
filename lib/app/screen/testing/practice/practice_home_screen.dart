@@ -220,11 +220,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: autGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: ((provider
-                                                      .practicePercentList.isNotEmpty)
-                                                  ? provider.practicePercentList[1].value!
-                                                  : 0)
-                                              .toInt(),
+                                          barremPosition: provider.getBarremPosition(1),
                                           refenceValues:
                                               PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.green60,
@@ -265,11 +261,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           dataValues: attGreenListValue,
                                           topYAxis: "36",
                                           bottomYAxis: "-7",
-                                          barremPosition: ((provider
-                                                      .practicePercentList.isNotEmpty)
-                                                  ? provider.practicePercentList[2].value!
-                                                  : 0)
-                                              .toInt(),
+                                          barremPosition: provider.getBarremPosition(2),
                                           refenceValues:
                                               PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.purple60,
