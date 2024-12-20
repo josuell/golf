@@ -34,6 +34,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
   bool isDisposed = false;
+  bool videoInitialised = false;
 
   final int currentTabIndex = ConstantValue.trainingIndex;
 
@@ -77,7 +78,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-    _betterPlayerController.addEventsListener(_previousControllerListener);
+    if (_betterPlayerController.isVideoInitialized()!) {
+      _betterPlayerController.addEventsListener(_previousControllerListener);
+    }
     setState(() {
       isInitialised = true;
     });
@@ -90,15 +93,20 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
       }
+      setState(() {
+        videoInitialised = true;
+      });
     }
   }
 
   @override
   void dispose() {
     isDisposed = true;
+    if (_betterPlayerController.isVideoInitialized()!) {
+      _betterPlayerController.removeEventsListener(_previousControllerListener);
+    }
     _betterPlayerController.pause();
     _betterPlayerController.dispose();
-    _betterPlayerController.removeEventsListener(_previousControllerListener);
     super.dispose();
   }
 
@@ -133,8 +141,11 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
               child: !provider.isLoading && provider.trainingFaultParams.videoUrl != null && isInitialised
                   ? Column(
                       children: [
-                        CustomAppBar(
-                          title: AppLocalizations.of(context)!.trainingFault,
+                        IgnorePointer(
+                          ignoring: !videoInitialised,
+                          child: CustomAppBar(
+                            title: AppLocalizations.of(context)!.trainingFault,
+                          ),
                         ),
                         const SizedBox(
                           height: 16,
@@ -231,14 +242,13 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                                       return TrainingFaultWidget(
                                                         fault: fault,
                                                         onFaultPressed: () {
-                                                          _betterPlayerController.pause();
                                                           pushWithNavBar(
                                                             context,
                                                             MaterialPageRoute(
                                                               builder: (_) => TrainingFaultDetailsScreen(
                                                                 fault: fault,
                                                                 isFromHome: false,
-                                                                previousController: _betterPlayerController,
+                                                                // previousController: _betterPlayerController,
                                                               ),
                                                             ),
                                                           );

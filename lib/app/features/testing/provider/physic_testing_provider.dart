@@ -12,7 +12,7 @@ class PhysicTestingProvider with ChangeNotifier {
   late PhysicModel tests;
   List<TestStep> stepList = [];
   bool? showSpeedDetail;
-  bool isLoading = false;
+  bool isLoading = true;
   bool hasError = false;
   final PhysicService physicService = PhysicService();
   PhysicReport? physicReport;

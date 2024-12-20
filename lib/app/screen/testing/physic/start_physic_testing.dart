@@ -5,7 +5,6 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
-import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -20,9 +19,7 @@ import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/loader/loader.dart';
 
 class StartPhysicTesting extends StatefulWidget {
-  final PhysicModel test;
-
-  const StartPhysicTesting({required this.test, super.key});
+  const StartPhysicTesting({super.key});
 
   @override
   State<StartPhysicTesting> createState() => _StartPhysicTestingState();
@@ -30,14 +27,16 @@ class StartPhysicTesting extends StatefulWidget {
 
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
-
-  late PhysicModel physicTests;
+  bool isInitialized = false;
 
   @override
   void initState() {
     super.initState();
-    physicTests = widget.test;
-    initVideo(physicTests.video.videoUrl);
+    var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+    SchedulerBinding.instance.addPostFrameCallback((_) async {
+      await provider.getSkillList();
+      initVideo(provider.tests.video.videoUrl);
+    });
   }
 
   void initVideo(String url) {
@@ -50,7 +49,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        autoDispose: false,
+        autoDispose: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -64,12 +63,27 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+    setState(() {
+      isInitialized = true;
+    });
+  }
+
+  @override
+  void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
+    print("object");
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
+  void didChangeDependencies() {
+    print("ito");
+    super.didChangeDependencies();
   }
 
   @override
   void dispose() {
-    _betterPlayerController.pause();
-    _betterPlayerController.dispose();
+    // _betterPlayerController.pause();
+    // _betterPlayerController.dispose();
     super.dispose();
   }
 
@@ -92,7 +106,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               }
             },
           );
-          return (provider.isLoading)
+          return !isInitialized
               ? const Center(child: Loader())
               : SafeArea(
                   child: SingleChildScrollView(
@@ -102,6 +116,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                           padding: const EdgeInsets.only(bottom: 8.0),
                           child: CustomAppBar(
                             title: word.chooseTest,
+                            autoPop: false,
+                            onPressed: () {
+                              Navigator.of(context).pop();
+                            },
                           ),
                         ),
                         const Gap(13),
@@ -118,7 +136,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                               Padding(
                                 padding: const EdgeInsets.only(top: 8.0, bottom: 16),
                                 child: Text(
-                                  physicTests.description ?? "",
+                                  provider.tests.description ?? "",
                                   style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                                 ),
                               ),
@@ -136,9 +154,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   Widget screenListTestPhysic(PhysicTestingProvider provider) {
-    bool hasOddCount = physicTests.sectors.length % 2 != 0;
-    final lastItem = hasOddCount ? physicTests.sectors.last : null;
-    final gridItems = hasOddCount ? physicTests.sectors.sublist(0, physicTests.sectors.length - 1) : physicTests.sectors;
+    bool hasOddCount = provider.tests.sectors.length % 2 != 0;
+    final lastItem = hasOddCount ? provider.tests.sectors.last : null;
+    final gridItems = hasOddCount ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1) : provider.tests.sectors;
 
     return Column(
       children: [

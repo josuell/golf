@@ -58,7 +58,7 @@ class _SpeedTestState extends State<SpeedTest> {
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: true,
-        autoDispose: false,
+        autoDispose: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -89,8 +89,8 @@ class _SpeedTestState extends State<SpeedTest> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
+    // _betterPlayerController!.pause();
+    // _betterPlayerController!.dispose();
     super.dispose();
   }
 

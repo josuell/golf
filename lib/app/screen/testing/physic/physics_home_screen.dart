@@ -4,7 +4,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_refact.dart';
@@ -99,16 +98,13 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
-                                  var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
-                                  provider.getSkillList().then(
-                                        (onValue) => pushWithoutNavBar(
-                                          context,
-                                          MaterialPageRoute(
-                                            settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
-                                            builder: (_) => StartPhysicTesting(test: provider.tests),
-                                          ),
-                                        ),
-                                      );
+                                  pushWithoutNavBar(
+                                    context,
+                                    MaterialPageRoute(
+                                      settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
+                                      builder: (_) => const StartPhysicTesting(),
+                                    ),
+                                  );
                                 },
                               ),
                               const Gap(16),
