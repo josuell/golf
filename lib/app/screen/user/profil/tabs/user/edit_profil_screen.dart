@@ -382,6 +382,9 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 onCountryCodeChanged: (value) {},
                                                 fieldValidatorStatus: (hasError) {},
                                               ),
+                                              const SizedBox(
+                                                height: 16,
+                                              ),
                                               const Divider(
                                                 color: ColorsPallete.gray30,
                                                 height: 1,

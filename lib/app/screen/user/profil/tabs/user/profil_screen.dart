@@ -220,7 +220,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 Column(
                                   children: [
                                     Text(
-                                      profilProvider.profil.userParameters!.hcp.toString(),
+                                      profilProvider.profil.userParameters != null ? profilProvider.profil.userParameters!.hcp.toString() : "1.0",
                                       style: textTheme.titleSmall,
                                     ),
                                     Text(

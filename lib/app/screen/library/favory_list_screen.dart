@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
@@ -35,6 +36,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
   List<bool> _sectionSelectedList = [];
   final List<FavoriteModel> _favoriteList = [];
   final List<FavoriteModel> _searchList = [];
+  final ScrollController _scrollController = ScrollController();
 
   void initList(ProfilProvider profilProvider) {
     List<FavoriteModel> favList = [];
@@ -140,8 +142,18 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
   @override
   void initState() {
     super.initState();
-    ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-    initList(profilProvider);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      widget.onRefresh().then((value) {
+        ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+        initList(profilProvider);
+      });
+    });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   @override
@@ -192,256 +204,257 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
               const SizedBox(
                 height: 16,
               ),
-              (profilProvider.loadingTraining || profilProvider.loadingAnalyse)
+              ((profilProvider.loadingTraining || profilProvider.loadingAnalyse))
                   ? const Expanded(
                       child: Center(
                         child: Loader(),
                       ),
                     )
-                  : _favoriteList.isEmpty
-                      ? Expanded(
-                          child: RefreshIndicator(
-                            onRefresh: widget.onRefresh,
-                            child: Padding(
-                              padding: const EdgeInsets.only(
-                                left: 16,
-                                right: 16,
-                                bottom: 50,
+                  : Expanded(
+                      child: _favoriteList.isEmpty
+                          ? RefreshIndicator(
+                              onRefresh: widget.onRefresh,
+                              edgeOffset: 50,
+                              child: ListView(
+                                physics: const AlwaysScrollableScrollPhysics(),
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 16,
+                                      right: 16,
+                                      bottom: 50,
+                                    ),
+                                    child: SizedBox(
+                                      height: MediaQuery.of(context).size.height - 300,
+                                      child: NoDataBloc(
+                                        text: word.comingSoon,
+                                      ),
+                                    ),
+                                  ),
+                                ],
                               ),
-                              child: NoDataBloc(
-                                text: word.comingSoon,
-                              ),
-                            ),
-                          ),
-                        )
-                      : Expanded(
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(
-                                  horizontal: 16,
-                                ),
-                                child: showDeleting
-                                    ? SizedBox(
-                                        height: 35,
-                                        child: Row(
-                                          children: [
-                                            Expanded(
-                                              child: CustomButton(
-                                                borderColor: ColorsPallete.gray20,
-                                                backgroundColor: ColorsPallete.gray20,
-                                                radius: 50,
-                                                height: 35,
-                                                text: Text(
-                                                  word.cancel.toUpperCase(),
-                                                  textAlign: TextAlign.center,
-                                                  style: textTheme.displaySmall!.copyWith(
-                                                    fontWeight: FontWeight.bold,
-                                                    color: ColorsPallete.blue80,
+                            )
+                          : Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(
+                                    horizontal: 16,
+                                  ),
+                                  child: showDeleting
+                                      ? SizedBox(
+                                          height: 35,
+                                          child: Row(
+                                            children: [
+                                              Expanded(
+                                                child: CustomButton(
+                                                  borderColor: ColorsPallete.gray20,
+                                                  backgroundColor: ColorsPallete.gray20,
+                                                  radius: 50,
+                                                  height: 35,
+                                                  text: Text(
+                                                    word.cancel.toUpperCase(),
+                                                    textAlign: TextAlign.center,
+                                                    style: textTheme.displaySmall!.copyWith(
+                                                      fontWeight: FontWeight.bold,
+                                                      color: ColorsPallete.blue80,
+                                                    ),
                                                   ),
-                                                ),
-                                                onPressed: () {
-                                                  setState(() {
-                                                    showDeleting = false;
-                                                    _selectedVideos.clear();
-                                                    _sectionSelectedList.map((element) => false);
-                                                  });
-                                                },
-                                              ),
-                                            ),
-                                            const VerticalDivider(
-                                              width: 30,
-                                            ),
-                                            IgnorePointer(
-                                              ignoring: _selectedVideos.isEmpty,
-                                              child: InkWell(
-                                                onTap: () async {
-                                                  await profilProvider
-                                                      .removeFavorite(
-                                                          data: _selectedVideos
-                                                              .map((element) => {element.keys.first: element.values.first.uuid})
-                                                              .toList())
-                                                      .then((value) {
+                                                  onPressed: () {
                                                     setState(() {
-                                                      _deleteVideos();
                                                       showDeleting = false;
+                                                      _selectedVideos.clear();
+                                                      _sectionSelectedList.map((element) => false);
                                                     });
-                                                  });
-                                                },
-                                                child: _selectedVideos.isNotEmpty
-                                                    ? SvgPicture.asset(
-                                                        AppIconAssets.deleteIcon,
-                                                        height: 35,
-                                                      )
-                                                    : SvgPicture.asset(
-                                                        AppIconAssets.deleteIconDisable,
-                                                        height: 35,
-                                                      ),
+                                                  },
+                                                ),
                                               ),
-                                            )
-                                          ],
-                                        ),
-                                      )
-                                    : CustomButton(
-                                        borderColor: ColorsPallete.blue80,
-                                        backgroundColor: ColorsPallete.blue80,
-                                        radius: 50,
-                                        height: 35,
-                                        text: Text(
-                                          word.select.toUpperCase(),
-                                          textAlign: TextAlign.center,
-                                          style: textTheme.displaySmall!.copyWith(
-                                            fontWeight: FontWeight.bold,
-                                            color: Colors.white,
+                                              const VerticalDivider(
+                                                width: 30,
+                                              ),
+                                              IgnorePointer(
+                                                ignoring: _selectedVideos.isEmpty,
+                                                child: InkWell(
+                                                  onTap: () async {
+                                                    await profilProvider
+                                                        .removeFavorite(
+                                                            data: _selectedVideos
+                                                                .map((element) => {element.keys.first: element.values.first.uuid})
+                                                                .toList())
+                                                        .then((value) {
+                                                      setState(() {
+                                                        _deleteVideos();
+                                                        showDeleting = false;
+                                                      });
+                                                    });
+                                                  },
+                                                  child: _selectedVideos.isNotEmpty
+                                                      ? SvgPicture.asset(
+                                                          AppIconAssets.deleteIcon,
+                                                          height: 35,
+                                                        )
+                                                      : SvgPicture.asset(
+                                                          AppIconAssets.deleteIconDisable,
+                                                          height: 35,
+                                                        ),
+                                                ),
+                                              )
+                                            ],
                                           ),
-                                        ),
-                                        onPressed: () {
-                                          setState(() {
-                                            _sectionSelectedList = List.generate(_favoriteList.length, (index) => false);
-                                            showDeleting = true;
-                                          });
-                                        },
-                                      ),
-                              ),
-                              const SizedBox(
-                                height: 20,
-                              ),
-                              Expanded(
-                                child: _searchList.isEmpty
-                                    ? const Padding(
-                                        padding: EdgeInsets.symmetric(
-                                          horizontal: 16,
-                                        ),
-                                        child: NoDataBloc(),
-                                      )
-                                    : RefreshIndicator(
-                                        onRefresh: widget.onRefresh,
-                                        child: SingleChildScrollView(
-                                          child: Padding(
-                                            padding: const EdgeInsets.symmetric(
-                                              horizontal: 16,
+                                        )
+                                      : CustomButton(
+                                          borderColor: ColorsPallete.blue80,
+                                          backgroundColor: ColorsPallete.blue80,
+                                          radius: 50,
+                                          height: 35,
+                                          text: Text(
+                                            word.select.toUpperCase(),
+                                            textAlign: TextAlign.center,
+                                            style: textTheme.displaySmall!.copyWith(
+                                              fontWeight: FontWeight.bold,
+                                              color: Colors.white,
                                             ),
-                                            child: RefreshIndicator(
-                                              onRefresh: widget.onRefresh,
-                                              child: ListView.builder(
-                                                  itemCount: _searchList.length,
-                                                  shrinkWrap: true,
-                                                  physics: const NeverScrollableScrollPhysics(),
-                                                  itemBuilder: (context, index) {
-                                                    FavoriteModel favorite = _searchList[index];
-                                                    return favorite.items!.isEmpty
-                                                        ? Container()
-                                                        : Column(
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
-                                                            children: [
-                                                              SizedBox(
-                                                                height: 33,
-                                                                child: Row(
-                                                                  children: [
-                                                                    Expanded(
-                                                                      child: Text(
-                                                                        favoriteTitle(
-                                                                          word,
-                                                                          favorite.type!,
-                                                                        ),
-                                                                        style: textTheme.titleSmall,
+                                          ),
+                                          onPressed: () {
+                                            setState(() {
+                                              _sectionSelectedList = List.generate(_favoriteList.length, (index) => false);
+                                              showDeleting = true;
+                                            });
+                                          },
+                                        ),
+                                ),
+                                const SizedBox(
+                                  height: 20,
+                                ),
+                                Expanded(
+                                  child: _searchList.isEmpty
+                                      ? const Padding(
+                                          padding: EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                          ),
+                                          child: NoDataBloc(),
+                                        )
+                                      : Padding(
+                                          padding: const EdgeInsets.symmetric(
+                                            horizontal: 16,
+                                          ),
+                                          child: RefreshIndicator(
+                                            onRefresh: widget.onRefresh,
+                                            child: ListView.builder(
+                                                key: const PageStorageKey("favorite-scroll-list"),
+                                                controller: _scrollController,
+                                                itemCount: _searchList.length,
+                                                physics: const AlwaysScrollableScrollPhysics(),
+                                                itemBuilder: (context, index) {
+                                                  FavoriteModel favorite = _searchList[index];
+                                                  return favorite.items!.isEmpty
+                                                      ? Container()
+                                                      : Column(
+                                                          crossAxisAlignment: CrossAxisAlignment.start,
+                                                          children: [
+                                                            SizedBox(
+                                                              height: 33,
+                                                              child: Row(
+                                                                children: [
+                                                                  Expanded(
+                                                                    child: Text(
+                                                                      favoriteTitle(
+                                                                        word,
+                                                                        favorite.type!,
                                                                       ),
+                                                                      style: textTheme.titleSmall,
                                                                     ),
-                                                                    showDeleting
-                                                                        ? Container(
-                                                                            clipBehavior: Clip.antiAlias,
-                                                                            width: 33,
-                                                                            height: 33,
-                                                                            decoration: BoxDecoration(
-                                                                              borderRadius: BorderRadius.circular(50),
-                                                                              color: Colors.white,
-                                                                            ),
-                                                                            child: Transform.scale(
-                                                                              scale: 1.5,
-                                                                              child: Checkbox(
-                                                                                value: _selectedVideos
-                                                                                    .map((element) => element.values.first)
-                                                                                    .toList()
-                                                                                    .toSet()
-                                                                                    .containsAll(favorite.items!),
-                                                                                activeColor: ColorsPallete.blue80,
-                                                                                tristate: true,
-                                                                                fillColor: const WidgetStatePropertyAll(
-                                                                                  ColorsPallete.gray20,
-                                                                                ),
-                                                                                checkColor: Colors.white,
-                                                                                side: BorderSide.none,
-                                                                                shape: RoundedRectangleBorder(
-                                                                                  borderRadius: BorderRadius.circular(50),
-                                                                                ),
-                                                                                onChanged: (value) {
-                                                                                  setState(() {
-                                                                                    showDeleting = true;
-                                                                                    _multipleToggleChecked(
-                                                                                      index,
-                                                                                      favorite,
-                                                                                    );
-                                                                                  });
-                                                                                },
+                                                                  ),
+                                                                  showDeleting
+                                                                      ? Container(
+                                                                          clipBehavior: Clip.antiAlias,
+                                                                          width: 33,
+                                                                          height: 33,
+                                                                          decoration: BoxDecoration(
+                                                                            borderRadius: BorderRadius.circular(50),
+                                                                            color: Colors.white,
+                                                                          ),
+                                                                          child: Transform.scale(
+                                                                            scale: 1.5,
+                                                                            child: Checkbox(
+                                                                              value: _selectedVideos
+                                                                                  .map((element) => element.values.first)
+                                                                                  .toList()
+                                                                                  .toSet()
+                                                                                  .containsAll(favorite.items!),
+                                                                              activeColor: ColorsPallete.blue80,
+                                                                              tristate: true,
+                                                                              fillColor: const WidgetStatePropertyAll(
+                                                                                ColorsPallete.gray20,
                                                                               ),
+                                                                              checkColor: Colors.white,
+                                                                              side: BorderSide.none,
+                                                                              shape: RoundedRectangleBorder(
+                                                                                borderRadius: BorderRadius.circular(50),
+                                                                              ),
+                                                                              onChanged: (value) {
+                                                                                setState(() {
+                                                                                  showDeleting = true;
+                                                                                  _multipleToggleChecked(
+                                                                                    index,
+                                                                                    favorite,
+                                                                                  );
+                                                                                });
+                                                                              },
                                                                             ),
-                                                                          )
-                                                                        : Container(),
-                                                                  ],
-                                                                ),
+                                                                          ),
+                                                                        )
+                                                                      : Container(),
+                                                                ],
                                                               ),
-                                                              const SizedBox(
-                                                                height: 20,
+                                                            ),
+                                                            const SizedBox(
+                                                              height: 20,
+                                                            ),
+                                                            GridView.builder(
+                                                              shrinkWrap: true,
+                                                              itemCount: favorite.items!.length,
+                                                              physics: const NeverScrollableScrollPhysics(),
+                                                              gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                                                                crossAxisCount: 2,
+                                                                mainAxisSpacing: 16,
+                                                                crossAxisSpacing: 16,
+                                                                childAspectRatio: .85,
                                                               ),
-                                                              GridView.builder(
-                                                                shrinkWrap: true,
-                                                                itemCount: favorite.items!.length,
-                                                                physics: const NeverScrollableScrollPhysics(),
-                                                                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-                                                                  crossAxisCount: 2,
-                                                                  mainAxisSpacing: 16,
-                                                                  crossAxisSpacing: 16,
-                                                                  childAspectRatio: .85,
-                                                                ),
-                                                                itemBuilder: (context, itemIndex) {
-                                                                  VideoModel video = favorite.items![itemIndex];
-                                                                  return FavoriteGallery(
-                                                                    imageUrl: video.thumbnail!,
-                                                                    videoUrl: video.videoUrl!,
-                                                                    title: video.title!,
-                                                                    duration: video.duration,
-                                                                    createdDate: video.dateTimeZoneModel!.dateTime!,
-                                                                    showCheckbox: showDeleting,
-                                                                    isChecked: _selectedVideos
-                                                                        .map((element) => element.values.first)
-                                                                        .toList()
-                                                                        .contains(video),
-                                                                    onChange: (isChecked) {
-                                                                      setState(() {
-                                                                        _singleToggleChecked(
-                                                                          isChecked,
-                                                                          video,
-                                                                          favorite.type!,
-                                                                        );
-                                                                      });
-                                                                    },
-                                                                  );
-                                                                },
-                                                              ),
-                                                              const SizedBox(
-                                                                height: 25,
-                                                              )
-                                                            ],
-                                                          );
-                                                  }),
-                                            ),
+                                                              itemBuilder: (context, itemIndex) {
+                                                                VideoModel video = favorite.items![itemIndex];
+                                                                return FavoriteGallery(
+                                                                  imageUrl: video.thumbnail!,
+                                                                  videoUrl: video.videoUrl!,
+                                                                  title: video.title!,
+                                                                  duration: video.duration,
+                                                                  createdDate: video.dateTimeZoneModel!.dateTime!,
+                                                                  showCheckbox: showDeleting,
+                                                                  isChecked:
+                                                                      _selectedVideos.map((element) => element.values.first).toList().contains(video),
+                                                                  onChange: (isChecked) {
+                                                                    setState(() {
+                                                                      _singleToggleChecked(
+                                                                        isChecked,
+                                                                        video,
+                                                                        favorite.type!,
+                                                                      );
+                                                                    });
+                                                                  },
+                                                                );
+                                                              },
+                                                            ),
+                                                            const SizedBox(
+                                                              height: 25,
+                                                            )
+                                                          ],
+                                                        );
+                                                }),
                                           ),
                                         ),
-                                      ),
-                              ),
-                            ],
-                          ),
-                        ),
+                                ),
+                              ],
+                            ),
+                    )
             ],
           ),
         ),
