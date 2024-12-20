@@ -26,6 +26,7 @@ class TestingHomeService {
   Future<PhysicReport> getBalanceData(String name) async {
     try {
       String url = '${TestingHomeEndPoint.testingBalance}/$name/result';
+      print("URL $url");
       Response response = await _api.dio().then(
             (method) => method.get(url),
           );
