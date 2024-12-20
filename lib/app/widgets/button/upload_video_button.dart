@@ -36,6 +36,7 @@ class UploadVideoButton extends StatefulWidget {
   final bool? enableThumbnailClicked;
   final bool? modeSelection;
   final bool? isVideoUploaded;
+  final void Function(bool selectionMode)? onSelectionMode;
 
   const UploadVideoButton({
     super.key,
@@ -55,6 +56,7 @@ class UploadVideoButton extends StatefulWidget {
     this.openCamera = false,
     this.onCapturing,
     this.isVideoUploaded = false,
+    this.onSelectionMode,
   });
 
   @override
@@ -85,11 +87,21 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
   }
 
   Future<void> openCamera() async {
-    XFile? videoCaptured = await ImagePicker().pickVideo(source: ImageSource.camera);
+    XFile? videoCaptured = await ImagePicker().pickVideo(
+      source: ImageSource.camera,
+      maxDuration: const Duration(seconds: 60),
+    );
     if (videoCaptured != null) {
-      File thumbnail = await generatedThumbnail(videoCaptured.path);
+      var temp = await getTemporaryDirectory();
+      File sourceFile = File(videoCaptured.path);
+      File destinationFile = File("${temp.path}/${videoCaptured.name}");
+      await sourceFile.copy(destinationFile.path);
+      File thumbnail = await generatedThumbnail(destinationFile.path);
+      setState(() {
+        video = null;
+      });
       if (widget.onCapturing != null) {
-        widget.onCapturing!(File(videoCaptured.path), thumbnail);
+        widget.onCapturing!(destinationFile, thumbnail);
       }
     }
   }
@@ -118,6 +130,9 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
             setState(() {
               modeSelection = true;
             });
+            if (widget.onSelectionMode != null) {
+              widget.onSelectionMode!(modeSelection);
+            }
           }
         },
         child: Container(
@@ -233,8 +248,38 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                   top: 5,
                   right: 5,
                   child: SizedBox(
-                    height: 20,
-                    width: 20,
+                    height: 30,
+                    width: 30,
+                    child: IconButton(
+                      onPressed: () {
+                        setState(() {
+                          modeSelection = false;
+                        });
+                        if (widget.onSelectionMode != null) {
+                          widget.onSelectionMode!(modeSelection);
+                        }
+                      },
+                      style: IconButton.styleFrom(
+                        backgroundColor: ColorsPallete.blue80,
+                      ),
+                      padding: EdgeInsets.zero,
+                      icon: const Icon(
+                        FontAwesomeIcons.xmark,
+                        color: Colors.white,
+                        size: 15,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              Visibility(
+                visible: modeSelection && widget.enableThumbnailClicked!,
+                child: Positioned(
+                  top: 5,
+                  left: 5,
+                  child: SizedBox(
+                    height: 30,
+                    width: 30,
                     child: IconButton(
                       onPressed: () {
                         if (widget.onDelete != null) {
@@ -246,15 +291,18 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                         setState(() {
                           modeSelection = false;
                         });
+                        if (widget.onSelectionMode != null) {
+                          widget.onSelectionMode!(modeSelection);
+                        }
                       },
                       style: IconButton.styleFrom(
                         backgroundColor: ColorsPallete.red40,
                       ),
                       padding: EdgeInsets.zero,
                       icon: const Icon(
-                        FontAwesomeIcons.xmark,
+                        FontAwesomeIcons.trash,
                         color: Colors.white,
-                        size: 15,
+                        size: 12,
                       ),
                     ),
                   ),

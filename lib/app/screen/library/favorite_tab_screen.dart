@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/screen/library/favory_list_screen.dart';
@@ -33,15 +32,15 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTicker
     isTraining = widget.isFromTraining;
     _tabController = TabController(length: 2, vsync: this);
 
-    SchedulerBinding.instance.addPostFrameCallback((_) async {
-      Future.wait([
-        getData(false),
-        getData(true),
-      ]);
-    });
+    // SchedulerBinding.instance.addPostFrameCallback((_) async {
+    //   Future.wait([
+    //     getData(isTraining: true),
+    //     getData(isTraining: false),
+    //   ]);
+    // });
   }
 
-  Future<void> getData(bool isTraining) async {
+  Future<void> getData({required bool isTraining}) async {
     var profilProvider = Provider.of<ProfilProvider>(context, listen: false);
     await profilProvider.getFavorites(isTraining: isTraining);
   }
@@ -103,7 +102,7 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTicker
                       text: word.training,
                       widget: FavoriteListScreen(
                         onRefresh: () async {
-                          getData(true);
+                          getData(isTraining: true);
                         },
                         isTraining: true,
                       ),
@@ -112,7 +111,7 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTicker
                       text: word.myAnalasisVideo,
                       widget: FavoriteListScreen(
                         onRefresh: () async {
-                          getData(false);
+                          getData(isTraining: false);
                         },
                         isTraining: false,
                       ),

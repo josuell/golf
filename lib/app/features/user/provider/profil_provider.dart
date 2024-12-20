@@ -45,6 +45,7 @@ class ProfilProvider with ChangeNotifier {
       lastname: profil.lastname,
       firstname: profil.firstname,
       birthDate: profil.birthDate,
+      age: profil.age,
       phone: profil.phone,
       country: profil.country,
       city: profil.city,
@@ -166,7 +167,6 @@ class ProfilProvider with ChangeNotifier {
       body = data
           .map((element) => {
                 "uuid": element.values.first,
-                "type": element.keys.first.trainingTypeKey,
               })
           .toList();
 

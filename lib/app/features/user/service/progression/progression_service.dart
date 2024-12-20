@@ -121,7 +121,7 @@ class ProgressionService {
 
   Future<void> uploadVideo(FormData data) async {
     try {
-      await api.dio().then((method) => method.post(ProgressionEndPoint.uploadVideo, data: data));
+      await api.dio().then((method) => method.post(ProgressionEndPoint.uploadVideo, data: data)).timeout(const Duration(minutes: 5));
       print("passed");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");

@@ -13,7 +13,6 @@ class VideoPreviewPlayer extends StatefulWidget {
   final bool? autoPlay;
   final bool? isLocalVideo;
   final VideoModel? video;
-  final bool? isPortrait;
   final BetterPlayerVideoFormat? format;
   const VideoPreviewPlayer({
     super.key,
@@ -22,7 +21,6 @@ class VideoPreviewPlayer extends StatefulWidget {
     this.autoPlay = true,
     this.video,
     this.isLocalVideo = false,
-    this.isPortrait = false,
     required this.format,
   });
 
@@ -68,13 +66,14 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
       betterPlayerDataSource: betterPlayerDataSource,
     );
     _betterPlayerController.addEventsListener(_videoResolution);
+
     if (widget.video != null) {
       _betterPlayerController.videoPlayerController!.addListener(_durationChanged);
     }
     super.initState();
   }
 
-  void _videoResolution(BetterPlayerEvent event) async {
+  _videoResolution(BetterPlayerEvent event) async {
     if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
       final videoInfo = _betterPlayerController.videoPlayerController?.value;
       if (videoInfo != null) {
@@ -82,20 +81,6 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
         _betterPlayerController.setOverriddenAspectRatio(aspectRatio);
       }
     }
-  }
-
-  void disposeController() {
-    if (widget.video != null) {
-      _betterPlayerController.videoPlayerController!.removeListener(_durationChanged);
-    }
-    _betterPlayerController.pause();
-    _betterPlayerController.dispose();
-  }
-
-  @override
-  void dispose() {
-    disposeController();
-    super.dispose();
   }
 
   void _durationChanged() async {
@@ -110,6 +95,21 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
     }
   }
 
+  void disposeController() {
+    if (widget.video != null) {
+      _betterPlayerController.videoPlayerController!.removeListener(_durationChanged);
+    }
+    _betterPlayerController.removeEventsListener(_videoResolution);
+    _betterPlayerController.pause();
+    _betterPlayerController.dispose();
+  }
+
+  @override
+  void dispose() {
+    disposeController();
+    super.dispose();
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -122,13 +122,9 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
               mainAxisAlignment: MainAxisAlignment.center,
               children: [
                 Center(
-                  child: AspectRatio(
-                    aspectRatio: aspectRatio,
-                    child: CustomBetterPlayer(
-                      controller: _betterPlayerController,
-                      thumbnailUrl: widget.defaultImageUrl!,
-                      isPortrait: widget.isPortrait,
-                    ),
+                  child: CustomBetterPlayer(
+                    controller: _betterPlayerController,
+                    thumbnailUrl: widget.defaultImageUrl!,
                   ),
                 ),
               ],

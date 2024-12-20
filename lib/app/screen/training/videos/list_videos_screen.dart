@@ -56,6 +56,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
   List<VideoModel> globalListSearch = [];
   bool _isLoading = false;
   TrainingType trainingType = TrainingType.free;
+  final ScrollController _scrollController = ScrollController();
 
   @override
   void initState() {
@@ -186,6 +187,8 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                         child: globalListSearch.isEmpty && !_isLoading
                             ? const NoDataBloc()
                             : ListView.builder(
+                                key: const PageStorageKey("list-video-scroll"),
+                                controller: _scrollController,
                                 itemCount: globalListSearch.length,
                                 physics: const AlwaysScrollableScrollPhysics(
                                   parent: BouncingScrollPhysics(),

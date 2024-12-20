@@ -31,14 +31,6 @@ class VideoUtils {
     required BetterPlayerVideoFormat? format,
     bool? isLocalVideo = false,
   }) async {
-    int orientation = 0;
-    if (isLocalPath(videoUrl)) {
-      VideoData? videoInformation = await getMediaInformation(videoUrl);
-      orientation = videoInformation!.orientation ?? 0;
-    }
-
-    bool isPortrait = (videoOrientation(orientation) == "portrait");
-
     showGeneralDialog(
       context: context,
       pageBuilder: (context, animation, secondaryAnimation) {
@@ -47,7 +39,6 @@ class VideoUtils {
           videoUrl: videoUrl,
           video: videoModel,
           isLocalVideo: isLocalVideo,
-          isPortrait: isPortrait,
           format: format,
         );
       },

@@ -62,17 +62,20 @@ class SmallGallery extends StatelessWidget {
                     : const SizedBox.expand(),
               ),
             ),
-            Positioned(
-              bottom: -20,
-              left: -10,
-              child: Skeletonizer(
-                enabled: isLoading!,
-                child: Skeleton.ignore(
-                  child: Text(
-                    index.toString(),
-                    style: textTheme.titleLarge!.copyWith(
-                      fontSize: 136,
-                      color: ColorsPallete.white,
+            Visibility(
+              visible: index != null,
+              child: Positioned(
+                bottom: -20,
+                left: -10,
+                child: Skeletonizer(
+                  enabled: isLoading!,
+                  child: Skeleton.ignore(
+                    child: Text(
+                      index.toString(),
+                      style: textTheme.titleLarge!.copyWith(
+                        fontSize: 136,
+                        color: ColorsPallete.white,
+                      ),
                     ),
                   ),
                 ),
