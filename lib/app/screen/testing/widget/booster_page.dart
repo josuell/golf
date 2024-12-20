@@ -72,6 +72,7 @@ class _BoosterPageState extends State<BoosterPage> {
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
                 });
+                await provider.getAverageTestingPhysic();
                 for (var i = 0; i < 3; i++) {
                   Navigator.of(context).pop();
                 }

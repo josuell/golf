@@ -1,0 +1,137 @@
+{
+  "practice": [
+    {
+      "gameSector": 1,
+      "elements": [
+        { "case": "1m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "1,5m", "situation": 1, "hcp": 14, "index": "hcp" },
+        { "case": "2m", "situation": 1, "hcp": 16, "index": "hcp" },
+        { "case": "3m", "situation": 1, "hcp": 16, "index": "hcp" },
+        { "case": "3m à 9m", "situation": 1, "hcp": 10, "index": "hcp" },
+        { "case": "Putt en pentes", "situation": 2, "hcp": -4, "index": "hcp" },
+        { "case": "Putt +10m long", "situation": 1, "hcp": 4, "index": "hcp" },
+        { "case": "Circuit 9T", "situation": 1, "hcp": 36, "index": "hcp" },
+        { "case": "Circuit 18T", "situation": 1, "hcp": 36, "index": "hcp" }
+      ]
+    },
+    {
+      "gameSector": 2,
+      "elements": [
+        { "case": "10m", "situation": null, "hcp": null, "index": "hcp" },
+        {
+          "case": "20m (Test chip roulé)",
+          "situation": 3,
+          "hcp": -8,
+          "index": "hcp"
+        },
+        {
+          "case": "30m (Test chip roulé)",
+          "situation": 3,
+          "hcp": 40,
+          "index": "hcp"
+        },
+        {
+          "case": "10m (Test chip levé)",
+          "situation": 4,
+          "hcp": 39,
+          "index": "hcp"
+        },
+        {
+          "case": "15m (Test chip levé)",
+          "situation": 4,
+          "hcp": 38,
+          "index": "hcp"
+        },
+        {
+          "case": "20m (Test chip levé)",
+          "situation": 4,
+          "hcp": 39,
+          "index": "hcp"
+        },
+        {
+          "case": "25m (Test chip levé)",
+          "situation": 3,
+          "hcp": 5,
+          "index": "hcp"
+        },
+        {
+          "case": "10m (Test chip lobé)",
+          "situation": null,
+          "hcp": null,
+          "index": "hcp"
+        },
+        {
+          "case": "15m (Test chip lobé)",
+          "situation": null,
+          "hcp": null,
+          "index": "hcp"
+        },
+        {
+          "case": "25m (Test chip lobé)",
+          "situation": null,
+          "hcp": null,
+          "index": "hcp"
+        },
+        { "case": "9T", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "5m", "situation": 1, "hcp": -8, "index": "hcp" },
+        { "case": "10m", "situation": 1, "hcp": -8, "index": "hcp" },
+        { "case": "15m", "situation": 1, "hcp": -8, "index": "hcp" },
+        { "case": "20m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "25m", "situation": 2, "hcp": -8, "index": "hcp" },
+        { "case": "30m", "situation": null, "hcp": null, "index": "hcp" }
+      ]
+    },
+    {
+      "gameSector": 3,
+      "elements": [
+        { "case": "30m", "situation": 4, "hcp": -8, "index": "hcp" },
+        { "case": "40m", "situation": 3, "hcp": 21, "index": "hcp" },
+        { "case": "50m", "situation": null, "hcp": null, "index": "hcp" },
+        {
+          "case": "Test de 50m à 70m",
+          "situation": 3,
+          "hcp": -8,
+          "index": "hcp"
+        },
+        {
+          "case": "Test de 70m à 90m",
+          "situation": 3,
+          "hcp": -8,
+          "index": "hcp"
+        },
+        { "case": "Test 1", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "Test 2", "situation": 3, "hcp": 7.5, "index": "hcp" },
+        { "case": "Test 3", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "80m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "90m", "situation": 3, "hcp": -7, "index": "hcp" },
+        { "case": "100m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "110m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "120m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "130m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "140m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "150m", "situation": 3, "hcp": 12, "index": "hcp" },
+        { "case": "160m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "170m", "situation": null, "hcp": null, "index": "hcp" },
+        { "case": "180m", "situation": 4, "hcp": 16, "index": "hcp" }
+      ]
+    },
+    {
+      "gameSector": 4,
+      "elements": [
+        {
+          "case": "Test driver",
+          "situation": null,
+          "hcp": null,
+          "index": "hcp"
+        },
+        {
+          "case": "Test hybride",
+          "situation": null,
+          "hcp": null,
+          "index": "hcp"
+        },
+        { "case": "Test bois", "situation": null, "hcp": null, "index": "hcp" }
+      ]
+    }
+  ]
+}
