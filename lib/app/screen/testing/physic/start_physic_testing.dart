@@ -249,10 +249,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   void redirectToTestingPhysic(PhysicTestingProvider provider, int index) {
-    // Pause the video before navigation
     _betterPlayerController.pause();
-
-    // Navigate to the corresponding screen
     if (index == PhysicConstants.speedId) {
       provider.getSpeedData().then((onValue) {
         Navigator.push(

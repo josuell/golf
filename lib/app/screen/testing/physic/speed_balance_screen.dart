@@ -1,9 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
-import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
-import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../models/testing/physic/physic_report.dart';
@@ -38,7 +36,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             color: ColorsPallete.blue20,
             isTop: false,
             title: word.yourSpeed,
-            message: physicReport.proTips.tips ?? '',
+            message: physicReport.speedDescription!,
           ),
           arrowToggle(),
           Visibility(
@@ -118,6 +116,9 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             ),
           ],
         ),
+        const SizedBox(
+          height: 7,
+        ),
         Row(
           // mainAxisAlignment: MainAxisAlignment.start,
           children: [
@@ -162,6 +163,9 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
               .displayLarge!
               .copyWith(color: Colors.white, fontWeight: FontWeight.bold),
         ),
+        const SizedBox(
+          height: 2,
+        ),
         Text(
           message,
           textAlign: TextAlign.center,
@@ -182,6 +186,9 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
       mainAxisSize: MainAxisSize.min,
       children: [
         if (isTop) titleContent(title, message),
+        const SizedBox(
+          height: 4,
+        ),
         Container(
           width: 83,
           height: 78,
@@ -190,7 +197,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                unit,
+                mesure,
                 textAlign: TextAlign.center,
                 style:
                     Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
@@ -205,6 +212,9 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
               ),
             ],
           ),
+        ),
+        const SizedBox(
+          height: 4,
         ),
         if (!isTop) titleContent(title, message),
       ],

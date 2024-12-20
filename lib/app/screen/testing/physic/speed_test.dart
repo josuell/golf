@@ -42,7 +42,8 @@ class _SpeedTestState extends State<SpeedTest> {
     _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
   }
 
-  void updateReadyToValidate() => isReadyToValidate = selectedCategory != null && selectedSpeed != null;
+  void updateReadyToValidate() =>
+      isReadyToValidate = selectedCategory != null && selectedSpeed != null;
 
   void _initializeVideoPlayer(String urlVideo) {
     BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
@@ -125,7 +126,8 @@ class _SpeedTestState extends State<SpeedTest> {
                                         triggerMode: TooltipTriggerMode.tap,
                                         child: SizedBox(
                                           width: 24,
-                                          child: SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                          child:
+                                              SvgPicture.asset(AppIconAssets.toolTipIcon),
                                         ),
                                       ),
                                     ],
@@ -148,41 +150,51 @@ class _SpeedTestState extends State<SpeedTest> {
                                                 controller: controller,
                                                 decoration: InputDecoration(
                                                   focusedBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.circular(16.0),
-
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
                                                   ),
                                                   enabledBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.circular(16.0),
-
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
                                                   ),
                                                   errorBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.circular(16.0),
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
                                                     borderSide: const BorderSide(
                                                       color: Colors.transparent,
-                                                      // width: 2.0,
                                                     ),
                                                   ),
                                                   focusedErrorBorder: OutlineInputBorder(
-                                                    borderRadius: BorderRadius.circular(16.0),
+                                                    borderRadius:
+                                                        BorderRadius.circular(16.0),
                                                     borderSide: const BorderSide(
-                                                      color: Colors.transparent, // Bordure rouge quand le champ est en focus et invalide
-                                                      // width: 2.0,
+                                                      color: Colors.transparent,
                                                     ),
                                                   ),
-                                                  hintText: 'Votre distance TOTAL au driver',
-                                                  hintStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                                  hintText:
+                                                      'Votre distance TOTAL au driver',
+                                                  hintStyle: Theme.of(context)
+                                                      .textTheme
+                                                      .displayLarge!
+                                                      .copyWith(
+                                                          fontWeight: FontWeight.bold),
                                                 ),
                                                 keyboardType: TextInputType.number,
-                                                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 18),
+                                                style: Theme.of(context)
+                                                    .textTheme
+                                                    .displayLarge!
+                                                    .copyWith(
+                                                        fontWeight: FontWeight.bold,
+                                                        fontSize: 18),
                                                 validator: (String? value) {
                                                   if (value == null || value.isEmpty) {
-                                                    return 'Veuillez remplir ce champ'; // Message d'erreur si le champ est vide
+                                                    return 'Veuillez remplir ce champ';
                                                   } else if (int.parse(value) < 0) {
-                                                    return 'Trop peu'; // Message d'erreur si la valeur est trop faible
+                                                    return 'Trop peu';
                                                   } else if (int.parse(value) > 400) {
-                                                    return 'Il doit être inférieur à 400'; // Message d'erreur si la valeur dépasse 400
+                                                    return 'Il doit être inférieur à 400';
                                                   }
-                                                  return null; // Aucune erreur si tout est valide
+                                                  return null;
                                                 },
                                               ),
                                             ),
@@ -197,7 +209,8 @@ class _SpeedTestState extends State<SpeedTest> {
                                         triggerMode: TooltipTriggerMode.tap,
                                         child: SizedBox(
                                           width: 24,
-                                          child: SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                          child:
+                                              SvgPicture.asset(AppIconAssets.toolTipIcon),
                                         ),
                                       ),
                                     ],
@@ -216,7 +229,8 @@ class _SpeedTestState extends State<SpeedTest> {
                                           triggerMode: TooltipTriggerMode.tap,
                                           child: SizedBox(
                                             width: 24,
-                                            child: SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                            child: SvgPicture.asset(
+                                                AppIconAssets.toolTipIcon),
                                           ),
                                         ),
                                       ],
@@ -229,10 +243,17 @@ class _SpeedTestState extends State<SpeedTest> {
                                   style: Theme.of(context)
                                       .textTheme
                                       .displayLarge!
-                                      .copyWith(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
+                                      .copyWith(
+                                          fontSize: 16,
+                                          color: Colors.white,
+                                          fontWeight: FontWeight.bold),
                                 ),
                                 Text(
-                                  provider.speedData!.description!,style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 12.8, color: Colors.white),
+                                  provider.speedData!.description!,
+                                  style: Theme.of(context)
+                                      .textTheme
+                                      .displaySmall!
+                                      .copyWith(fontSize: 12.8, color: Colors.white),
                                 ),
                               ],
                             ),
@@ -243,11 +264,14 @@ class _SpeedTestState extends State<SpeedTest> {
                     Padding(
                       padding: const EdgeInsets.symmetric(horizontal: 16.0, vertical: 24),
                       child: CustomButton(
-                          backgroundColor: isReadyToValidate ? ColorsPallete.green60 : ColorsPallete.gray10,
+                          backgroundColor: isReadyToValidate
+                              ? ColorsPallete.green60
+                              : ColorsPallete.gray10,
                           borderColor: Colors.transparent,
                           text: Text(
                             word.endSpeedTest.toUpperCase(),
-                            style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                            style: const TextStyle(
+                                fontWeight: FontWeight.bold, color: Colors.white),
                           ),
                           onPressed: () async {
                             if (isReadyToValidate && _formKey.currentState!.validate()) {
@@ -293,7 +317,8 @@ class _SpeedTestState extends State<SpeedTest> {
     List<SpeedMetadata> categories = provider.categories;
     return DropdownButtonHideUnderline(
       child: Container(
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        decoration:
+            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<SpeedMetadata>(
           hint: dropdownText(word.categoryHint),
           value: selectedCategory,
@@ -305,7 +330,10 @@ class _SpeedTestState extends State<SpeedTest> {
             ),
           ),
           iconSize: 24,
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (SpeedMetadata? value) {
             setState(() {
@@ -322,7 +350,8 @@ class _SpeedTestState extends State<SpeedTest> {
               value: value,
               child: Padding(
                 padding: const EdgeInsets.only(left: 16.0),
-                child: Container(alignment: Alignment.centerLeft, child: Text(value.category)),
+                child: Container(
+                    alignment: Alignment.centerLeft, child: Text(value.category)),
               ),
             );
           }).toList(),
@@ -336,7 +365,8 @@ class _SpeedTestState extends State<SpeedTest> {
     List<String> speeds = provider.category != null ? provider.getListSpeeds() : [""];
     return DropdownButtonHideUnderline(
       child: Container(
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
+        decoration:
+            BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
         child: DropdownButton<String>(
           value: selectedSpeed,
           hint: dropdownText(word.dropDownChoice),
@@ -348,7 +378,10 @@ class _SpeedTestState extends State<SpeedTest> {
             ),
           ),
           iconSize: 24,
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+          style: Theme.of(context)
+              .textTheme
+              .displayLarge!
+              .copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
           onChanged: (String? value) {
             setState(() {
@@ -376,7 +409,10 @@ class _SpeedTestState extends State<SpeedTest> {
           alignment: Alignment.centerLeft,
           child: Text(
             value,
-            style: Theme.of(context).textTheme.displayLarge!.copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
+            style: Theme.of(context)
+                .textTheme
+                .displayLarge!
+                .copyWith(color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
           )),
     );
   }

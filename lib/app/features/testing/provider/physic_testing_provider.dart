@@ -129,35 +129,4 @@ class PhysicTestingProvider with ChangeNotifier {
       stopLoading();
     }
   }
-
-  setPhysicReport() {
-    String jsonString = '''{
-    "reportAverageInPercent":36,
-    "speed": 60,
-    "level": "36Hcp",
-    "distanceCarry": {
-      "distance": 140,
-      "driveMax": "202",
-      "ironMax": "137"
-    },
-    "distanceTotal": {
-      "distance": 125,
-      "driveMax": "229",
-      "ironMax": "137"
-    },
-    "proTips": {
-      "imageUrl": "https://spin360.madiapps.com/uploads/telechargement-png-1733991486",
-      "tips": "Vous avez un vitesse moyenne ou plus haute que la moyenne. Ceci traduit des fautes techniques et un corps qui ne joue pas assez par rapport à l'action des mains. Il est nécessaire de repasser par les étapes techniques et vivre ensuite la vitesse, la formation swing speed semble la plus adaptée à votre résultat, à vous de jouer.",
-      "name": "https://spin360.madiapps.comJean 2"
-    },
-    "recommendation": {
-      "uuid": "1ef45a11-5b69-6346-ac69-0b4586ed0cea",
-      "imageUrl": "https://spin360.madiapps.com/uploads/images/perfect-chipping-png"
-    }
-  }''';
-
-    Map<String, dynamic> json = jsonDecode(jsonString);
-
-    physicReport = PhysicReport.fromJson(json);
-  }
 }
