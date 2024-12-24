@@ -179,36 +179,41 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 String titleReport = isIndexTestFirst ? "${word.report} ${word.speed}" : "${word.report} $title ";
                 provider.getBalance(title.toLowerCase()).then((onValue) {
                   Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                          builder: (_) => PhysicReportScreen(
-                                physicReport: provider.physicReport,
-                                title: titleReport,
-                                totalHcpLevel: const [
-                                  'Négatif',
-                                  '0Hcp',
-                                  '5Hcp',
-                                  '10Hcp',
-                                  '15Hcp',
-                                  '20Hcp',
-                                  '25Hcp',
-                                  '30Hcp',
-                                  '36Hcp',
-                                ],
-                                isSpeed: isIndexTestFirst,
-                              )));
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => PhysicReportScreen(
+                        physicReport: provider.physicReport,
+                        title: titleReport,
+                        totalHcpLevel: const [
+                          'Négatif',
+                          '0Hcp',
+                          '5Hcp',
+                          '10Hcp',
+                          '15Hcp',
+                          '20Hcp',
+                          '25Hcp',
+                          '30Hcp',
+                          '36Hcp',
+                        ],
+                        isSpeed: isIndexTestFirst,
+                      ),
+                    ),
+                  );
                 });
               },
               child: PracticeSectorGame(
                 title: title,
-                value: "$average%",
+                value: "${average < 100 ? average.toStringAsFixed(1) : average.toStringAsFixed(0)}%",
                 color: textColor,
                 indicatorColors: (average < 50)
                     ? ColorsPallete.red40
                     : (average < 75)
                         ? ColorsPallete.orange60
                         : ColorsPallete.green90,
-                titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 18, color: textColor, fontFamily: 'Red hat Display'),
+                titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
+                      fontSize: 18,
+                      color: textColor,
+                    ),
                 image: Image.network(
                   nameImage,
                   fit: BoxFit.contain,
