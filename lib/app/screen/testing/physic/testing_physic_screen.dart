@@ -194,8 +194,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    // _betterPlayerController?.pause();
-    // _betterPlayerController?.dispose();
     super.dispose();
   }
 
@@ -225,20 +223,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               : LoaderWrapper(
                   isLoading: provider.isLoading,
                   child: SafeArea(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          _buildAppBar(currentStep != null ? currentStep!.title : ""),
-                          _buildVideoPlayer(),
-                          _buildTestContent(word, textTheme),
-                          _buildFooter(word),
-                        ],
-                      ),
+                    child: Column(
+                      children: [
+                        _buildAppBar(currentStep != null ? currentStep!.title : ""),
+                        _buildVideoPlayer(),
+                        Expanded(child: _buildTestContent(word, textTheme)),
+
+                      ],
                     ),
                   ),
                 );
         },
       ),
+      bottomNavigationBar:  _buildFooter(word),
     );
   }
 
@@ -270,13 +267,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       color: ColorsPallete.blue80,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _buildTestTitle(textTheme),
-            _buildSliderProgression(textTheme),
-            _buildDropdowns(word),
-            _buildResultProgress(textTheme),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              _buildTestTitle(textTheme),
+              _buildSliderProgression(textTheme),
+              _buildDropdowns(word),
+              _buildResultProgress(textTheme),
+            ],
+          ),
         ),
       ),
     );
@@ -490,7 +489,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Padding _buildFooter(AppLocalizations word) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 25.64, horizontal: 16),
+      padding: const EdgeInsets.only(left: 16.0,right: 16.0, bottom: 64,top: 24),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceAround,

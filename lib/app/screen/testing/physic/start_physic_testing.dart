@@ -70,20 +70,16 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
 
   @override
   void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
-    print("object");
     super.didUpdateWidget(oldWidget);
   }
 
   @override
   void didChangeDependencies() {
-    print("ito");
     super.didChangeDependencies();
   }
 
   @override
   void dispose() {
-    // _betterPlayerController.pause();
-    // _betterPlayerController.dispose();
     super.dispose();
   }
 
