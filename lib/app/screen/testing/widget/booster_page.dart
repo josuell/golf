@@ -128,7 +128,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         borderRadius: BorderRadius.circular(16),
                         child: Image.network(
                           recommendation.imageUrl,
-                          fit: BoxFit.fill,
+                          fit: BoxFit.cover,
                         ),
                       ))
                 ],
