@@ -37,6 +37,8 @@ class SubscriptionService {
 
   Future<Map<String, dynamic>> activateProgram({
     required String programUuid,
+    required String promoCode,
+    required double reducedPrice,
   }) async {
     try {
       Response response = await api.dio().then(
@@ -45,6 +47,8 @@ class SubscriptionService {
               data: {
                 "sub_program_uuid": programUuid,
                 "subscribed": true,
+                "promoCodeUsed": promoCode,
+                "reducedPrice": reducedPrice,
               },
             ),
           );

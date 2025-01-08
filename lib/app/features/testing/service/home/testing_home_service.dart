@@ -42,31 +42,27 @@ class TestingHomeService {
       Response response = await _api.dio().then(
             (method) => method.get('${TestingHomeEndPoint.testingPhysicHome}/report'),
           );
-      if ((response.data as List).isNotEmpty) {
-        var performance = PerformanceData.fromJson(response.data);
-        List<PhysicRefact> result = [];
-        for (var entry in performance.categories.entries) {
-          result.add(
-            PhysicRefact(
-              typeTestName: entry.key,
-              imageUrl: entry.value.imageUrl,
-              average: entry.value.average,
-              data: (entry.value.data).map((item) {
-                return StatsValueModel(
-                  reference: item.testName,
-                  situationType: null,
-                  value: item.value.toDouble(),
-                  index: null,
-                );
-              }).toList(),
-            ),
-          );
-        }
-
-        return result;
-      } else {
-        return [];
+      var performance = PerformanceData.fromJson(response.data);
+      List<PhysicRefact> result = [];
+      for (var entry in performance.categories.entries) {
+        result.add(
+          PhysicRefact(
+            typeTestName: entry.key,
+            imageUrl: entry.value.imageUrl,
+            average: entry.value.average,
+            data: (entry.value.data).map((item) {
+              return StatsValueModel(
+                reference: item.testName,
+                situationType: null,
+                value: item.value.toDouble(),
+                index: null,
+              );
+            }).toList(),
+          ),
+        );
       }
+
+      return result;
     } catch (e) {
       throw Exception(e);
     }

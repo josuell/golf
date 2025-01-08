@@ -360,7 +360,11 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         customerID: widget.offerModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider.activateProgram(widget.subProgramDetails!.uuid!);
+      await subscriptionProvider.activateProgram(
+        programUuid: widget.subProgramDetails!.uuid!,
+        promoCode: _selectedValue!.promoCode ?? "",
+        reducedPrice: priceF,
+      );
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
@@ -408,6 +412,9 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     SubscriptionProvider subscriptionProvider,
     ProgramProvider programProvider,
   ) async {
+    double priceF = (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
+        ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
+        : _selectedValue!.price;
     Future.delayed(const Duration(seconds: 2), () {
       errorDialog(
         word.errorOnActivateProgram,
@@ -415,7 +422,9 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         onCallback: () async {
           await subscriptionProvider
               .activateProgram(
-            widget.subProgramDetails!.uuid!,
+            programUuid: widget.subProgramDetails!.uuid!,
+            promoCode: _selectedValue!.promoCode ?? "",
+            reducedPrice: priceF,
           )
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {

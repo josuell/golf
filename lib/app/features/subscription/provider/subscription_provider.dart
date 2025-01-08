@@ -52,9 +52,17 @@ class SubscriptionProvider with ChangeNotifier {
     }
   }
 
-  Future<void> activateProgram(String programUuid) async {
+  Future<void> activateProgram({
+    required String programUuid,
+    required String promoCode,
+    required double reducedPrice,
+  }) async {
     try {
-      await _subscriptionService.activateProgram(programUuid: programUuid);
+      await _subscriptionService.activateProgram(
+        programUuid: programUuid,
+        promoCode: promoCode,
+        reducedPrice: reducedPrice,
+      );
       onLoading(false);
     } catch (e) {
       throw Exception("Activate Error");
