@@ -96,30 +96,21 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     children: [
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            showAllText = !showAllText;
-                          });
-                        },
-                        child: Card(
-                          child: Padding(
-                            padding: const EdgeInsets.all(8.0),
-                            child: ListTile(
-                              title: Text(
-                                word.proAdvice,
-                                style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                              ),
-                              subtitle: Text(
-                                proTips.tips,
-                                style: textTheme.displaySmall!,
-                                maxLines: showAllText ? null : 1,
-                                overflow: showAllText ? TextOverflow.visible : TextOverflow.ellipsis,
-                              ),
-                              leading: Column(
-                                mainAxisSize: MainAxisSize.min,
-                                children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
-                              ),
+                      Card(
+                        child: Padding(
+                          padding: const EdgeInsets.all(8.0),
+                          child: ListTile(
+                            title: Text(
+                              word.proAdvice,
+                              style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                            ),
+                            subtitle: Text(
+                              proTips.tips,
+                              style: textTheme.displaySmall!,
+                            ),
+                            leading: Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
                             ),
                           ),
                         ),

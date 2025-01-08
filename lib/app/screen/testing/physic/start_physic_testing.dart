@@ -86,65 +86,68 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Scaffold(
-      body: Consumer<PhysicTestingProvider>(
-        builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
-          SchedulerBinding.instance.addPostFrameCallback(
-            (timeStamp) {
-              if (provider.hasError) {
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.unexpectedError,
-                  autoCloseOnPrimaryButtonClicked: true,
-                );
-              }
-            },
-          );
-          return !isInitialized
-              ? const Center(child: Loader())
-              : SafeArea(
-                  child: SingleChildScrollView(
-                    child: Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 8.0),
-                          child: CustomAppBar(
-                            title: word.chooseTest,
-                            autoPop: false,
-                            onPressed: () {
-                              Navigator.of(context).pop();
-                            },
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<PhysicTestingProvider>(
+          builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+            SchedulerBinding.instance.addPostFrameCallback(
+              (timeStamp) {
+                if (provider.hasError) {
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.unexpectedError,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
+            return !isInitialized
+                ? const Center(child: Loader())
+                : SafeArea(
+                    child: SingleChildScrollView(
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 8.0),
+                            child: CustomAppBar(
+                              title: word.chooseTest,
+                              autoPop: false,
+                              onPressed: () {
+                                Navigator.of(context).pop();
+                              },
+                            ),
                           ),
-                        ),
-                        const Gap(13),
-                        SafeArea(
-                          bottom: false,
-                          child: CustomBetterPlayer(
-                            controller: _betterPlayerController,
+                          const Gap(13),
+                          SafeArea(
+                            bottom: false,
+                            child: CustomBetterPlayer(
+                              controller: _betterPlayerController,
+                            ),
                           ),
-                        ),
-                        Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(top: 8.0, bottom: 16),
-                                child: Text(
-                                  provider.tests.description ?? "",
-                                  style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                          Padding(
+                            padding: const EdgeInsets.all(16),
+                            child: Column(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.only(top: 8.0, bottom: 16),
+                                  child: Text(
+                                    provider.tests.description ?? "",
+                                    style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                  ),
                                 ),
-                              ),
-                              screenListTestPhysic(provider),
-                            ],
-                          ),
-                        )
-                      ],
+                                screenListTestPhysic(provider),
+                              ],
+                            ),
+                          )
+                        ],
+                      ),
                     ),
-                  ),
-                );
-        },
+                  );
+          },
+        ),
       ),
     );
   }

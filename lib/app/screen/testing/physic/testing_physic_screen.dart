@@ -201,41 +201,44 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: Consumer<PhysicTestingProvider>(
-        builder: (BuildContext context, provider, Widget? child) {
-          SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
-              if (provider.hasError) {
-                provider.resetErrorValue();
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  autoCloseOnPrimaryButtonClicked: true,
-                );
-              }
-            },
-          );
-          return (provider.isLoading && currentStep == null)
-              ? const Center(child: Loader())
-              : LoaderWrapper(
-                  isLoading: provider.isLoading,
-                  child: SafeArea(
-                    child: Column(
-                      children: [
-                        _buildAppBar(currentStep != null ? currentStep!.title : ""),
-                        _buildVideoPlayer(),
-                        Expanded(child: _buildTestContent(word, textTheme)),
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<PhysicTestingProvider>(
+          builder: (BuildContext context, provider, Widget? child) {
+            SchedulerBinding.instance.addPostFrameCallback(
+              (_) {
+                if (provider.hasError) {
+                  provider.resetErrorValue();
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.ok,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
+            return (provider.isLoading && currentStep == null)
+                ? const Center(child: Loader())
+                : LoaderWrapper(
+                    isLoading: provider.isLoading,
+                    child: SafeArea(
+                      child: Column(
+                        children: [
+                          _buildAppBar(currentStep != null ? currentStep!.title : ""),
+                          _buildVideoPlayer(),
+                          Expanded(child: _buildTestContent(word, textTheme)),
 
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
-                );
-        },
+                  );
+          },
+        ),
+        bottomNavigationBar:  _buildFooter(word),
       ),
-      bottomNavigationBar:  _buildFooter(word),
     );
   }
 

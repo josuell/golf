@@ -71,7 +71,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
 
   Visibility arrowToggle() {
     return Visibility(
-      visible: isExpanded != null,
+      visible: isExpanded,
       child: IconButton(
         onPressed: () {
           setState(() {
