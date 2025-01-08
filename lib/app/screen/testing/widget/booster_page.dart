@@ -68,14 +68,15 @@ class _BoosterPageState extends State<BoosterPage> {
                 style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
               ),
               onPressed: () async {
-                TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+               /* TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
                 });
-                await provider.getAverageTestingPhysic();
+                await provider.getAverageTestingPhysic();*/
                 for (var i = 0; i < 3; i++) {
                   Navigator.of(context).pop();
                 }
+                // Navigator.of(context).popUntil(ModalRoute.withName(widget.goPopUntil));
               })
         ],
       );
