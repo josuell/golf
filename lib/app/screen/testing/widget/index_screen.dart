@@ -46,19 +46,21 @@ class _IndexScreenState extends State<IndexScreen> {
                   ],
                 ),
                 Expanded(
-                  /*todo eto le ngeza b le total point*/
                   child: CustomCircularProgress(
                     radius: 40,
                     lineWidth: 10,
+                    padding: EdgeInsets.zero,
                     percent: double.parse((testingProvider.getPercentage()).toString()),
                     textPadding: const EdgeInsets.all(0.0),
                     labelValue: testingProvider.points.toString(),
                     labelIndicator: "",
                     labelIndicatorStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 32),
                     backgroundColor: ColorsPallete.blue10,
-                     title: (testingProvider.optionModel!=null && testingProvider.optionModel!.isStroke)?word.totalCoup:word.totalPoint,
+                    title: (testingProvider.optionModel != null && testingProvider.optionModel!.isStroke) ? word.totalCoup : word.totalPoint,
                     titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                    color: (testingProvider.optionModel!=null && testingProvider.optionModel!.isStroke)?ColorsPallete.orange90:ColorsPallete.green60,
+                    color: (testingProvider.optionModel != null && testingProvider.optionModel!.isStroke)
+                        ? ColorsPallete.orange90
+                        : ColorsPallete.green60,
                   ),
                 )
               ],
