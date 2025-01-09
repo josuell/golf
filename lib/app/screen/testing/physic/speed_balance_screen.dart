@@ -69,20 +69,17 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  Visibility arrowToggle() {
-    return Visibility(
-      visible: isExpanded,
-      child: IconButton(
-        onPressed: () {
-          setState(() {
-            isExpanded = !isExpanded;
-          });
-        },
-        icon: Icon(
-          isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-          color: Colors.white,
-          size: 24,
-        ),
+  IconButton arrowToggle() {
+    return IconButton(
+      onPressed: () {
+        setState(() {
+          isExpanded = !isExpanded;
+        });
+      },
+      icon: Icon(
+        isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
+        color: Colors.white,
+        size: 24,
       ),
     );
   }
