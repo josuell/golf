@@ -46,6 +46,7 @@ class _IndexScreenState extends State<IndexScreen> {
                   ],
                 ),
                 Expanded(
+                  /*todo eto le ngeza b le total point*/
                   child: CustomCircularProgress(
                     radius: 40,
                     lineWidth: 10,
