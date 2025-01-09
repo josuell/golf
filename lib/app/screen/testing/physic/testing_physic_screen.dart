@@ -85,6 +85,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void _setLabel(String label) => skillLabel = label;
 
   bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
+  bool isGenderSelected() => isSkillPower() && _currentIndex!=0;
 
   bool isSkillFlexibility() => widget.physicSkillId == PhysicConstants.flexibilityId;
 
@@ -121,24 +122,24 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void _nextSteps() {
     setState(() {
-      if (!_isLastStep) {
-        isReadyToNext = false;
+      if (!_isLastStep ) {
         _currentIndex++;
         setCurrentData();
         updateIsLastStep();
         updateIsFirstStep();
         resetPercentage();
+           updateIsReadyToNext();
       }
     });
   }
 
   void _previousSteps() {
     setState(() {
-      isReadyToNext = true;
       _currentIndex--;
       setCurrentData();
       updateIsLastStep();
       updateIsFirstStep();
+      updateIsReadyToNext();
     });
   }
 
@@ -393,7 +394,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           iconSize: 24,
           style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: (String? value) {
+          onChanged:!isGenderSelected()? (String? value) {
             setState(() {
               if (isRangeNotNull) {
                 scoreRange.selectedValue = value;
@@ -408,7 +409,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
               }
               updateIsReadyToNext();
             });
-          },
+          }:null,
           isExpanded: true,
           items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
