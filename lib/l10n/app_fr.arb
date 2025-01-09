@@ -331,5 +331,9 @@
   "meters": "mètres",
   "recent": "Actuel",
   "maxPotential": "Potentiel max",
-  "ironSeven" : "Fer 7"
+  "ironSeven" : "Fer 7",
+  "distance": "Distance",
+  "drive": "Drive",
+  "mph": "mph",
+  "carry": "carry"
 }

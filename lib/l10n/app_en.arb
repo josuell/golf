@@ -1384,5 +1384,21 @@
   "ironSeven": "Fer 7",
   "@ironSeven": {
     "description": "Fer 7"
+  },
+  "distance": "Distance",
+  "@distance": {
+    "description": "Distance"
+  },
+  "drive": "Drive",
+  "@drive": {
+    "description": "Drive"
+  },
+  "carry": "carry",
+  "@carry": {
+    "description": "carry"
+  },
+  "mph": "mph",
+  "@mph": {
+    "description": "mph"
   }
 }
