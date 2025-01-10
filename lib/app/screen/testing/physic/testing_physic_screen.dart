@@ -57,7 +57,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   String? selectedGender;
   int selectedGenderId = 0;
   List<ScoreRangeModel> scoreRanges = [];
-  bool isGenderSelected = false;
+  bool isSkillPowerAndGenderSelected = false;
 
   @override
   void initState() {
@@ -108,7 +108,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     }
   }
 
-  void updateIsGenderSelected() => isGenderSelected = isSkillPower() && _currentIndex != 0;
+  void updateIsGenderSelected() => isSkillPowerAndGenderSelected = isSkillPower() && _currentIndex != 0;
 
   void updateIsLastStep() => _isLastStep = _currentIndex == testSteps.length - 1;
 
@@ -397,8 +397,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           iconSize: 24,
           style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: !isGenderSelected
-              ? (String? value) {
+          onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
+              ? null
+              : (String? value) {
                   setState(() {
                     if (isRangeNotNull) {
                       scoreRange.selectedValue = value;
@@ -413,8 +414,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                     }
                     updateIsReadyToNext();
                   });
-                }
-              : null,
+                },
           isExpanded: true,
           items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
