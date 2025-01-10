@@ -57,6 +57,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   String? selectedGender;
   int selectedGenderId = 0;
   List<ScoreRangeModel> scoreRanges = [];
+  bool isSkillPowerAndGenderSelected = false;
 
   @override
   void initState() {
@@ -85,7 +86,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void _setLabel(String label) => skillLabel = label;
 
   bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
-  bool isGenderSelected() => isSkillPower() && _currentIndex!=0;
 
   bool isSkillFlexibility() => widget.physicSkillId == PhysicConstants.flexibilityId;
 
@@ -108,6 +108,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     }
   }
 
+  void updateIsGenderSelected() => isSkillPowerAndGenderSelected = isSkillPower() && _currentIndex != 0;
+
   void updateIsLastStep() => _isLastStep = _currentIndex == testSteps.length - 1;
 
   void updateIsFirstStep() => _isFirstStep = _currentIndex == 0;
@@ -122,13 +124,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   void _nextSteps() {
     setState(() {
-      if (!_isLastStep ) {
+      if (!_isLastStep) {
         _currentIndex++;
         setCurrentData();
         updateIsLastStep();
         updateIsFirstStep();
         resetPercentage();
-           updateIsReadyToNext();
+        updateIsReadyToNext();
+        updateIsGenderSelected();
       }
     });
   }
@@ -140,6 +143,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       updateIsLastStep();
       updateIsFirstStep();
       updateIsReadyToNext();
+      updateIsGenderSelected();
     });
   }
 
@@ -164,7 +168,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        autoDispose: true,
+        autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -231,14 +235,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                           _buildAppBar(currentStep != null ? currentStep!.title : ""),
                           _buildVideoPlayer(),
                           Expanded(child: _buildTestContent(word, textTheme)),
-
                         ],
                       ),
                     ),
                   );
           },
         ),
-        bottomNavigationBar:  _buildFooter(word),
+        bottomNavigationBar: _buildFooter(word),
       ),
     );
   }
@@ -394,22 +397,24 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           iconSize: 24,
           style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged:!isGenderSelected()? (String? value) {
-            setState(() {
-              if (isRangeNotNull) {
-                scoreRange.selectedValue = value;
-                if (selectedGender != null) {
-                  currentStep!.setPercentage(genderId: selectedGenderId);
-                } else {
-                  currentStep!.setPercentage();
-                }
-              } else {
-                selectedGender = value!;
-                selectedGenderId = genders.indexOf(value);
-              }
-              updateIsReadyToNext();
-            });
-          }:null,
+          onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
+              ? null
+              : (String? value) {
+                  setState(() {
+                    if (isRangeNotNull) {
+                      scoreRange.selectedValue = value;
+                      if (selectedGender != null) {
+                        currentStep!.setPercentage(genderId: selectedGenderId);
+                      } else {
+                        currentStep!.setPercentage();
+                      }
+                    } else {
+                      selectedGender = value!;
+                      selectedGenderId = genders.indexOf(value);
+                    }
+                    updateIsReadyToNext();
+                  });
+                },
           isExpanded: true,
           items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
@@ -493,7 +498,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Padding _buildFooter(AppLocalizations word) {
     return Padding(
-      padding: const EdgeInsets.only(left: 16.0,right: 16.0, bottom: 64,top: 24),
+      padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 64, top: 24),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceAround,
