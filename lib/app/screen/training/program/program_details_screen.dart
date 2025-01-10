@@ -34,14 +34,14 @@ class ProgramDetailsScreen extends StatefulWidget {
   final int subProgramID;
   final String subProgramUuid;
   final bool? isFromTest;
-
   final BetterPlayerController? previousController;
+
   const ProgramDetailsScreen({
     super.key,
     required this.subProgramTitle,
     required this.subProgramID,
     required this.subProgramUuid,
-    this.isFromTest,
+    this.isFromTest = false,
     this.previousController,
   });
 
@@ -53,6 +53,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   bool isPushed = false;
   BetterPlayerController? _betterPlayerController;
   bool isOnScreen = true;
+  bool activateBackButton = false;
+  bool forcePlay = false;
 
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
@@ -80,9 +82,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
   Future<void> fetchDetails({bool refetch = false}) async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
     await provider.getSubProgramDetails(widget.subProgramUuid).then((value) {
-      setState(() {
-        isInitialised = true;
-      });
       BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
         BetterPlayerDataSourceType.network,
         provider.subProgramDetails!.video!.videoUrl!,
@@ -90,7 +89,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       );
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(
-          autoPlay: true,
+          autoPlay: false,
           showPlaceholderUntilPlay: true,
           autoDispose: false,
           autoDetectFullscreenDeviceOrientation: true,
@@ -106,6 +105,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
+      setState(() {
+        isInitialised = true;
+      });
       _betterPlayerController!.addEventsListener(_globalControllerListener);
     });
   }
@@ -124,12 +126,19 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
         (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
         (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
-      _betterPlayerController!.pause();
+      if (currentTabIndex != ConstantValue.currentTabIndex) {
+        _betterPlayerController!.pause();
+      }
+    } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController!.play();
+      setState(() {
+        forcePlay = true;
+      });
     }
   }
 
   @override
-  void dispose() {
+  void dispose() async {
     if (widget.previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
@@ -179,8 +188,9 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                           visible: programProvider.subProgramDetails!.video!.videoUrl!.isEmpty,
                           child: CustomAppBar(
                             isWhite: false,
+                            autoPop: widget.isFromTest!,
                             onPressed: () async {
-                              if (widget.isFromTest != null && widget.isFromTest!) {
+                              if (widget.isFromTest!) {
                                 if (!context.mounted) {
                                   TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                                   TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);

@@ -70,7 +70,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -90,7 +90,9 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
+        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
       _previousPlayerController!.pause();
     }
   }

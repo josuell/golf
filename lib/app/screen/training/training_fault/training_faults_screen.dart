@@ -34,7 +34,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
   bool isDisposed = false;
-  bool videoInitialised = false;
+  bool forcePlay = false;
 
   final int currentTabIndex = ConstantValue.trainingIndex;
 
@@ -63,7 +63,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -78,9 +78,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
-    if (_betterPlayerController.isVideoInitialized()!) {
-      _betterPlayerController.addEventsListener(_previousControllerListener);
-    }
+    _betterPlayerController.addEventsListener(_previousControllerListener);
+
     setState(() {
       isInitialised = true;
     });
@@ -93,18 +92,18 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
       }
+    } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
       setState(() {
-        videoInitialised = true;
+        forcePlay = true;
       });
     }
   }
 
   @override
   void dispose() {
-    isDisposed = true;
-    if (_betterPlayerController.isVideoInitialized()!) {
-      _betterPlayerController.removeEventsListener(_previousControllerListener);
-    }
+    _betterPlayerController.removeEventsListener(_previousControllerListener);
+
     _betterPlayerController.pause();
     _betterPlayerController.dispose();
     super.dispose();
@@ -141,11 +140,8 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
               child: !provider.isLoading && provider.trainingFaultParams.videoUrl != null && isInitialised
                   ? Column(
                       children: [
-                        IgnorePointer(
-                          ignoring: !videoInitialised,
-                          child: CustomAppBar(
-                            title: AppLocalizations.of(context)!.trainingFault,
-                          ),
+                        CustomAppBar(
+                          title: AppLocalizations.of(context)!.trainingFault,
                         ),
                         const SizedBox(
                           height: 16,
@@ -248,7 +244,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                                                               builder: (_) => TrainingFaultDetailsScreen(
                                                                 fault: fault,
                                                                 isFromHome: false,
-                                                                // previousController: _betterPlayerController,
+                                                                previousController: _betterPlayerController,
                                                               ),
                                                             ),
                                                           );

@@ -35,6 +35,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
   final int currentTabIndex = ConstantValue.trainingIndex;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -51,6 +52,11 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
       }
+    } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
+      setState(() {
+        forcePlay = true;
+      });
     }
   }
 
@@ -77,7 +83,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
