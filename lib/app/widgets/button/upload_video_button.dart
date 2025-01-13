@@ -17,7 +17,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 import 'package:path_provider/path_provider.dart';
 import 'package:provider/provider.dart';
-import 'package:video_compress/video_compress.dart';
 import 'package:video_thumbnail/video_thumbnail.dart';
 
 class UploadVideoButton extends StatefulWidget {
@@ -100,7 +99,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
       setState(() {
         isCompressing = true;
       });
-      compressVideo(videoCaptured.path).then((sourceFile) async {
+      VideoUtils.compressVideo(videoCaptured.path).then((sourceFile) async {
         File destinationFile = File("${temp.path}/${videoCaptured.name}");
         await sourceFile.copy(destinationFile.path);
         File thumbnail = await generatedThumbnail(destinationFile.path);
@@ -112,19 +111,6 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
           widget.onCapturing!(destinationFile, thumbnail);
         }
       });
-    }
-  }
-
-  Future<File> compressVideo(String path) async {
-    try {
-      MediaInfo? mediaInfo = await VideoCompress.compressVideo(
-        path,
-        quality: VideoQuality.MediumQuality,
-        deleteOrigin: true,
-      );
-      return mediaInfo!.file!;
-    } catch (e) {
-      throw Exception();
     }
   }
 

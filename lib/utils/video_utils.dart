@@ -1,8 +1,11 @@
+import 'dart:io';
+
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_video_info/flutter_video_info.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_player.dart';
+import 'package:video_compress/video_compress.dart';
 
 class VideoUtils {
   static bool _isUrl(String input) {
@@ -64,5 +67,18 @@ class VideoUtils {
     final videoInfo = FlutterVideoInfo();
     var info = await videoInfo.getVideoInfo(path);
     return info;
+  }
+
+  static Future<File> compressVideo(String path) async {
+    try {
+      MediaInfo? mediaInfo = await VideoCompress.compressVideo(
+        path,
+        quality: VideoQuality.MediumQuality,
+        deleteOrigin: true,
+      );
+      return mediaInfo!.file!;
+    } catch (e) {
+      throw Exception();
+    }
   }
 }
