@@ -82,13 +82,15 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 thumbnail: SvgPicture.asset(
                                   AppIconAssets.physicIcon,
                                   height: 73,
-                                  colorFilter: const ColorFilter.mode(
-                                    Colors.white,
+                                  colorFilter:  const ColorFilter.mode(
+                                  Colors.white,
                                     BlendMode.srcIn,
                                   ),
                                 ),
                                 percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName, percent: physic.average);
+                                  return PercentTestingModel(value: physic.average,
+                                      color: (physic.average<25)?ColorsPallete.red40:(physic.average<50)?ColorsPallete.orange60 :(physic.average<75)?ColorsPallete.yellow80:ColorsPallete.green90,
+                                      label: physic.typeTestName, percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
                                 value: provider.avaragePhysic,

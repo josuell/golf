@@ -155,16 +155,19 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   Widget screenListTestPhysic(PhysicTestingProvider provider) {
     bool hasOddCount = provider.tests.sectors.length % 2 != 0;
     final lastItem = hasOddCount ? provider.tests.sectors.last : null;
-    final gridItems = hasOddCount ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1) : provider.tests.sectors;
+    final gridItems = hasOddCount
+        ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1)
+        : provider.tests.sectors;
+    final double itemHeight = MediaQuery.of(context).size.width / 3;
 
     return Column(
       children: [
         GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            mainAxisExtent: 130, // Hauteur des éléments
+            mainAxisSpacing: MediaQuery.of(context).size.width / 30,
+            mainAxisExtent: itemHeight,
           ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -216,7 +219,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
             padding: const EdgeInsets.only(top: 16.0),
             child: Container(
               width: double.infinity,
-              height: 130,
+              height: itemHeight,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),

@@ -96,23 +96,43 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: ListTile(
-                            title: Text(
-                              word.proAdvice,
-                              style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                      GestureDetector(
+                        onTap: () {
+                          setState(() {
+                            showAllText = !showAllText;
+                          });
+                        },
+                        child: Stack(
+                          children: [
+                            Card(
+                              child: Padding(
+                                padding: const EdgeInsets.all(8.0),
+                                child: ListTile(
+                                  title: Text(
+                                    word.proAdvice,
+                                    style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                  subtitle: Text(
+                                    proTips.tips,
+                                    style: textTheme.displaySmall!,
+                                    maxLines: showAllText ? 1 : null,
+                                    overflow: showAllText ? TextOverflow.ellipsis : TextOverflow.visible,
+                                  ),
+                                  leading: Column(
+                                    mainAxisSize: MainAxisSize.min,
+                                    children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
+                                  ),
+                                ),
+                              ),
                             ),
-                            subtitle: Text(
-                              proTips.tips,
-                              style: textTheme.displaySmall!,
+                            Positioned(
+                              top: 10,
+                              right: 10,
+                              child: Icon(
+                                (showAllText) ? Icons.keyboard_arrow_down_rounded : Icons.keyboard_arrow_up,
+                              ),
                             ),
-                            leading: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
-                            ),
-                          ),
+                          ],
                         ),
                       ),
                       const Gap(32),
@@ -153,10 +173,13 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
         const Gap(4),
         // if (average > -1)
         Expanded(
-          child: SliderProgression(
-            maProgression: average,
-            totalHcpLevel: totalHcp,
-            isSpeed: widget.isSpeed,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: SliderProgression(
+              maProgression: average,
+              totalHcpLevel: totalHcp,
+              isSpeed: widget.isSpeed,
+            ),
           ),
         ),
         percentageText(textTheme, "100%")

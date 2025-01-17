@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -17,7 +18,6 @@ class SpeedBalanceScreen extends StatefulWidget {
 
 class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   late PhysicReport physicReport;
-  bool isExpanded = false;
 
   @override
   void initState() {
@@ -39,10 +39,10 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             title: word.yourSpeed,
             message: physicReport.speedDescription!,
           ),
-          arrowToggle(),
-          Visibility(
-            visible: isExpanded,
-            child: Column(
+          CollapsibleBloc(
+iconColor: Colors.white,
+            iconSize: 20,
+            content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 detailSpeedTest(
@@ -50,16 +50,18 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   word.carry,
                   physicReport.getDistanceCarry(),
                   physicReport.getDriverCarry(),
-                  physicReport.getIronSeven(),
                   physicReport.getCarryTooltip(),
+                  ironSeven:physicReport.getIronSeven(),
                 ),
+                const Gap(20),
                 detailSpeedTest(
                   word,
                   word.total,
                   physicReport.getDistanceTotalString(),
                   physicReport.getDriverTotal(),
-                  physicReport.getIronSeven(),
                   physicReport.getTotalTooltip(),
+                  // physicReport.getIronSeven(),
+                  ironSeven: null
                 ),
               ],
             ),
@@ -69,22 +71,8 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  IconButton arrowToggle() {
-    return IconButton(
-      onPressed: () {
-        setState(() {
-          isExpanded = !isExpanded;
-        });
-      },
-      icon: Icon(
-        isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-        color: Colors.white,
-        size: 24,
-      ),
-    );
-  }
 
-  Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String ironSeven, String tooltip) {
+  Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String tooltip, {String? ironSeven}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -92,7 +80,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "${word.distance} $type",
+              "${word.distance} $type".toUpperCase(),
               style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             const Gap(8),
@@ -122,14 +110,17 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             Expanded(
                 child: speedContainer(
                     title: word.maxPotential, message: word.drive, unit: word.meters, mesure: driver, color: ColorsPallete.green60, isTop: true)),
-            Expanded(
-                child: speedContainer(
-                    title: word.maxPotential,
-                    message: word.ironSeven,
-                    mesure: ironSeven,
-                    unit: word.meters,
-                    color: ColorsPallete.green60,
-                    isTop: true)),
+            Visibility(
+              visible: (ironSeven!=null),
+              child: Expanded(
+                  child: speedContainer(
+                      title: word.maxPotential,
+                      message: word.ironSeven,
+                      mesure: ironSeven,
+                      unit: word.meters,
+                      color: ColorsPallete.green60,
+                      isTop: true)),
+            ),
           ],
         )
       ],
@@ -157,7 +148,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   }
 
   Widget speedContainer(
-      {required String title, required String message, required String mesure, required String unit, required Color color, required bool isTop}) {
+      {required String title, required String message,  String? mesure, required String unit, required Color color, required bool isTop}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -173,7 +164,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                mesure,
+                mesure??'',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
               ),
