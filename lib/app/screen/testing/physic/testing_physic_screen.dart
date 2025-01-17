@@ -57,6 +57,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   String? selectedGender;
   int selectedGenderId = 0;
   List<ScoreRangeModel> scoreRanges = [];
+  bool isSkillPowerAndGenderSelected = false;
 
   @override
   void initState() {
@@ -107,6 +108,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     }
   }
 
+  void updateIsGenderSelected() => isSkillPowerAndGenderSelected = isSkillPower() && _currentIndex != 0;
+
   void updateIsLastStep() => _isLastStep = _currentIndex == testSteps.length - 1;
 
   void updateIsFirstStep() => _isFirstStep = _currentIndex == 0;
@@ -122,23 +125,25 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   void _nextSteps() {
     setState(() {
       if (!_isLastStep) {
-        isReadyToNext = false;
         _currentIndex++;
         setCurrentData();
         updateIsLastStep();
         updateIsFirstStep();
         resetPercentage();
+        updateIsReadyToNext();
+        updateIsGenderSelected();
       }
     });
   }
 
   void _previousSteps() {
     setState(() {
-      isReadyToNext = true;
       _currentIndex--;
       setCurrentData();
       updateIsLastStep();
       updateIsFirstStep();
+      updateIsReadyToNext();
+      updateIsGenderSelected();
     });
   }
 
@@ -163,7 +168,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         showPlaceholderUntilPlay: true,
-        autoDispose: true,
+        autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -194,8 +199,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    // _betterPlayerController?.pause();
-    // _betterPlayerController?.dispose();
     super.dispose();
   }
 
@@ -203,41 +206,42 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: Consumer<PhysicTestingProvider>(
-        builder: (BuildContext context, provider, Widget? child) {
-          SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
-              if (provider.hasError) {
-                provider.resetErrorValue();
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  autoCloseOnPrimaryButtonClicked: true,
-                );
-              }
-            },
-          );
-          return (provider.isLoading && currentStep == null)
-              ? const Center(child: Loader())
-              : LoaderWrapper(
-                  isLoading: provider.isLoading,
-                  child: SafeArea(
-                    child: SingleChildScrollView(
+    return AnnotatedRegion<SystemUiOverlayStyle>(
+      value: SystemUiOverlayStyle.dark,
+      child: Scaffold(
+        body: Consumer<PhysicTestingProvider>(
+          builder: (BuildContext context, provider, Widget? child) {
+            SchedulerBinding.instance.addPostFrameCallback(
+              (_) {
+                if (provider.hasError) {
+                  provider.resetErrorValue();
+                  DialogUtils.showMessageDialog(
+                    context,
+                    text: word.taskUnresolved,
+                    dialogType: DialogType.error,
+                    primaryButtonText: word.ok,
+                    autoCloseOnPrimaryButtonClicked: true,
+                  );
+                }
+              },
+            );
+            return (provider.isLoading && currentStep == null)
+                ? const Center(child: Loader())
+                : LoaderWrapper(
+                    isLoading: provider.isLoading,
+                    child: SafeArea(
                       child: Column(
                         children: [
                           _buildAppBar(currentStep != null ? currentStep!.title : ""),
                           _buildVideoPlayer(),
-                          _buildTestContent(word, textTheme),
-                          _buildFooter(word),
+                          Expanded(child: _buildTestContent(word, textTheme)),
                         ],
                       ),
                     ),
-                  ),
-                );
-        },
+                  );
+          },
+        ),
+        bottomNavigationBar: _buildFooter(word),
       ),
     );
   }
@@ -270,13 +274,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       color: ColorsPallete.blue80,
       child: Padding(
         padding: const EdgeInsets.all(16.0),
-        child: Column(
-          children: [
-            _buildTestTitle(textTheme),
-            _buildSliderProgression(textTheme),
-            _buildDropdowns(word),
-            _buildResultProgress(textTheme),
-          ],
+        child: SingleChildScrollView(
+          child: Column(
+            children: [
+              _buildTestTitle(textTheme),
+              _buildSliderProgression(textTheme),
+              _buildDropdowns(word),
+              _buildResultProgress(textTheme),
+            ],
+          ),
         ),
       ),
     );
@@ -391,22 +397,24 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           iconSize: 24,
           style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: (String? value) {
-            setState(() {
-              if (isRangeNotNull) {
-                scoreRange.selectedValue = value;
-                if (selectedGender != null) {
-                  currentStep!.setPercentage(genderId: selectedGenderId);
-                } else {
-                  currentStep!.setPercentage();
-                }
-              } else {
-                selectedGender = value!;
-                selectedGenderId = genders.indexOf(value);
-              }
-              updateIsReadyToNext();
-            });
-          },
+          onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
+              ? null
+              : (String? value) {
+                  setState(() {
+                    if (isRangeNotNull) {
+                      scoreRange.selectedValue = value;
+                      if (selectedGender != null) {
+                        currentStep!.setPercentage(genderId: selectedGenderId);
+                      } else {
+                        currentStep!.setPercentage();
+                      }
+                    } else {
+                      selectedGender = value!;
+                      selectedGenderId = genders.indexOf(value);
+                    }
+                    updateIsReadyToNext();
+                  });
+                },
           isExpanded: true,
           items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
             return dropdownMenuItem(value);
@@ -490,7 +498,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   Padding _buildFooter(AppLocalizations word) {
     return Padding(
-      padding: const EdgeInsets.symmetric(vertical: 25.64, horizontal: 16),
+      padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 64, top: 24),
       child: Row(
         mainAxisSize: MainAxisSize.min,
         mainAxisAlignment: MainAxisAlignment.spaceAround,

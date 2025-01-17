@@ -45,6 +45,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isInitialised = false;
   int currentTabIndex = ConstantValue.trainingIndex;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -71,7 +72,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -95,6 +96,11 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       if (currentTabIndex != ConstantValue.currentTabIndex) {
         _betterPlayerController.pause();
       }
+    } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
+      setState(() {
+        forcePlay = true;
+      });
     }
   }
 

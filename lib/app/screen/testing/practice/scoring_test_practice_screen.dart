@@ -85,15 +85,10 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
 
   @override
   void dispose() {
+    super.dispose();
     _previousController!.removeEventsListener(_previousControllerListener);
     _betterPlayerController?.pause();
     _betterPlayerController!.dispose();
-    super.dispose();
-  }
-
-  Future<bool> _onWillPop() async {
-    _betterPlayerController?.dispose(); // Pause the video manually
-    return true;
   }
 
   @override
@@ -122,8 +117,8 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
             },
           );
 
-          return WillPopScope(
-            onWillPop: _onWillPop,
+          return PopScope(
+            canPop:true,
             child: SafeArea(
               child: Stack(
                 children: [

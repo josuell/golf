@@ -71,11 +71,11 @@ class _BoosterPageState extends State<BoosterPage> {
                 TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
-                });
-                await provider.getAverageTestingPhysic();
+                 provider.getAverageTestingPhysic();
                 for (var i = 0; i < 3; i++) {
                   Navigator.of(context).pop();
                 }
+                });
               })
         ],
       );
@@ -128,7 +128,7 @@ class _BoosterPageState extends State<BoosterPage> {
                         borderRadius: BorderRadius.circular(16),
                         child: Image.network(
                           recommendation.imageUrl,
-                          fit: BoxFit.fill,
+                          fit: BoxFit.cover,
                         ),
                       ))
                 ],

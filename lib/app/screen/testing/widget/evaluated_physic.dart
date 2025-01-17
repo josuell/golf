@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 import '../../../models/testing/physic/test_step.dart';
+import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
 
 class EvaluatedPhysic extends StatefulWidget {
@@ -29,12 +30,11 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
       crossAxisAlignment: CrossAxisAlignment.center,
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
-        // Partie gauche
         Expanded(
           child: Row(
             mainAxisSize: MainAxisSize.min,
             children: [
-              buildCheckCircleIcon(),
+              test.imageUrl.isNotEmpty?_profileImage(test.imageUrl):buildCheckCircleIcon(),
               const SizedBox(width: 16),
               Expanded(
                 child: Column(
@@ -49,8 +49,8 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
                     ),
                     Text(
                       test.testName,
-                      maxLines: 4,
-                      overflow: TextOverflow.ellipsis,
+                      // maxLines: 4,
+                      // overflow: TextOverflow.ellipsis,
                       style: textTheme.displayLarge!.copyWith(color: Colors.white),
                     ),
                   ],
@@ -84,11 +84,19 @@ class _EvaluatedPhysicState extends State<EvaluatedPhysic> {
       ],
     );
   }
+  NetworkCircleAvatar _profileImage(String imageUrl) {
+    return NetworkCircleAvatar(
+      size: 37,
+      borderColor: ColorsPallete.white,
+      imageUrl: imageUrl,
+    );
+  }
 
   Icon buildCheckCircleIcon() {
     return const Icon(
       Icons.check_circle,
       color: ColorsPallete.green60,
-    );
+    )
+    ;
   }
 }
