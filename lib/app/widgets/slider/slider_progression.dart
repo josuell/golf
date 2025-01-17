@@ -20,7 +20,7 @@ class _SliderProgressionState extends State<SliderProgression> {
   @override
   void initState() {
     super.initState();
-    _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?36:widget.maProgression:widget.maProgression;
+    _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?37:widget.maProgression:widget.maProgression;
     hcpLevel = widget.totalHcpLevel;
   }
 
@@ -29,7 +29,7 @@ class _SliderProgressionState extends State<SliderProgression> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.maProgression != widget.maProgression) {
       setState(() {
-        _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?36:widget.maProgression:widget.maProgression;
+        _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?37:widget.maProgression:widget.maProgression;
       });
     }
   }

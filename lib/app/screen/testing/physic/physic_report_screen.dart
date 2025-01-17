@@ -153,10 +153,13 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
         const Gap(4),
         // if (average > -1)
         Expanded(
-          child: SliderProgression(
-            maProgression: average,
-            totalHcpLevel: totalHcp,
-            isSpeed: widget.isSpeed,
+          child: Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 8.0),
+            child: SliderProgression(
+              maProgression: average,
+              totalHcpLevel: totalHcp,
+              isSpeed: widget.isSpeed,
+            ),
           ),
         ),
         percentageText(textTheme, "100%")

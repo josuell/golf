@@ -50,8 +50,8 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   word.carry,
                   physicReport.getDistanceCarry(),
                   physicReport.getDriverCarry(),
-                  physicReport.getIronSeven(),
                   physicReport.getCarryTooltip(),
+                  ironSeven:physicReport.getIronSeven(),
                 ),
                 const Gap(20),
                 detailSpeedTest(
@@ -59,8 +59,9 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   word.total,
                   physicReport.getDistanceTotalString(),
                   physicReport.getDriverTotal(),
-                  physicReport.getIronSeven(),
                   physicReport.getTotalTooltip(),
+                  // physicReport.getIronSeven(),
+                  ironSeven: null
                 ),
               ],
             ),
@@ -85,7 +86,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String ironSeven, String tooltip) {
+  Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String tooltip, {String? ironSeven}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -123,14 +124,17 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             Expanded(
                 child: speedContainer(
                     title: word.maxPotential, message: word.drive, unit: word.meters, mesure: driver, color: ColorsPallete.green60, isTop: true)),
-            Expanded(
-                child: speedContainer(
-                    title: word.maxPotential,
-                    message: word.ironSeven,
-                    mesure: ironSeven,
-                    unit: word.meters,
-                    color: ColorsPallete.green60,
-                    isTop: true)),
+            Visibility(
+              visible: (ironSeven!=null),
+              child: Expanded(
+                  child: speedContainer(
+                      title: word.maxPotential,
+                      message: word.ironSeven,
+                      mesure: ironSeven,
+                      unit: word.meters,
+                      color: ColorsPallete.green60,
+                      isTop: true)),
+            ),
           ],
         )
       ],
@@ -158,7 +162,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   }
 
   Widget speedContainer(
-      {required String title, required String message, required String mesure, required String unit, required Color color, required bool isTop}) {
+      {required String title, required String message,  String? mesure, required String unit, required Color color, required bool isTop}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -174,7 +178,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                mesure,
+                mesure??'',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
               ),
