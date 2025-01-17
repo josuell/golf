@@ -53,6 +53,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   physicReport.getIronSeven(),
                   physicReport.getCarryTooltip(),
                 ),
+                const Gap(20),
                 detailSpeedTest(
                   word,
                   word.total,
@@ -92,7 +93,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Text(
-              "${word.distance} $type",
+              "${word.distance} $type".toUpperCase(),
               style: Theme.of(context).textTheme.displayLarge!.copyWith(color: Colors.white, fontWeight: FontWeight.bold),
             ),
             const Gap(8),
