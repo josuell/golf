@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:gap/gap.dart';
+import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -17,7 +18,6 @@ class SpeedBalanceScreen extends StatefulWidget {
 
 class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   late PhysicReport physicReport;
-  bool isExpanded = false;
 
   @override
   void initState() {
@@ -39,10 +39,10 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
             title: word.yourSpeed,
             message: physicReport.speedDescription!,
           ),
-          arrowToggle(),
-          Visibility(
-            visible: isExpanded,
-            child: Column(
+          CollapsibleBloc(
+iconColor: Colors.white,
+            iconSize: 20,
+            content: Column(
               mainAxisSize: MainAxisSize.min,
               children: [
                 detailSpeedTest(
@@ -71,20 +71,6 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
     );
   }
 
-  IconButton arrowToggle() {
-    return IconButton(
-      onPressed: () {
-        setState(() {
-          isExpanded = !isExpanded;
-        });
-      },
-      icon: Icon(
-        isExpanded ? Icons.keyboard_arrow_up : Icons.keyboard_arrow_down,
-        color: Colors.white,
-        size: 24,
-      ),
-    );
-  }
 
   Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String tooltip, {String? ironSeven}) {
     return Column(
