@@ -15,49 +15,15 @@ class ProAdvicesWidget extends StatefulWidget {
   State<ProAdvicesWidget> createState() => _ProAdvicesWidgetState();
 }
 
-class _ProAdvicesWidgetState extends State<ProAdvicesWidget> with TickerProviderStateMixin {
+class _ProAdvicesWidgetState extends State<ProAdvicesWidget> {
   bool showAllText = false;
-
-  late Animation<double> expandAnimation;
-  late AnimationController expandController;
-
-  @override
-  void initState() {
-    super.initState();
-    prepareAnimations();
-  }
-
-  void prepareAnimations() {
-    expandController = AnimationController(
-      vsync: this,
-      animationBehavior: AnimationBehavior.preserve,
-      lowerBound: 0.5,
-      upperBound: 1.0,
-      duration: const Duration(
-        milliseconds: 300,
-      ),
-    );
-    expandAnimation = CurvedAnimation(
-      parent: expandController,
-      curve: Curves.fastOutSlowIn,
-    );
-    expandController.value = 0.5;
-  }
 
   void _runExpandCheck() {
     if (showAllText) {
       showAllText = false;
-      expandController.forward();
     } else {
       showAllText = true;
-      expandController.reverse();
     }
-  }
-
-  @override
-  void dispose() {
-    expandController.dispose();
-    super.dispose();
   }
 
   @override
@@ -117,7 +83,12 @@ class _ProAdvicesWidgetState extends State<ProAdvicesWidget> with TickerProvider
                     borderColor: ColorsPallete.blue80,
                     imageUrl: widget.proTips.imageUrl,
                   ),
-                  Text(widget.proTips.name),
+                  Text(
+                    widget.proTips.name,
+                    style: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -133,7 +104,7 @@ class _ProAdvicesWidgetState extends State<ProAdvicesWidget> with TickerProvider
                     : Tween<double>(begin: 0, end: 1).animate(anim),
                 child: FadeTransition(opacity: anim, child: child),
               ),
-              child: !showAllText
+              child: showAllText
                   ? Icon(
                       FontAwesomeIcons.chevronUp,
                       key: const ValueKey('icon2'),
