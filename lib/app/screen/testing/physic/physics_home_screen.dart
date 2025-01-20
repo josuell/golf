@@ -82,15 +82,23 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 thumbnail: SvgPicture.asset(
                                   AppIconAssets.physicIcon,
                                   height: 73,
-                                  colorFilter:  const ColorFilter.mode(
-                                  Colors.white,
+                                  colorFilter: const ColorFilter.mode(
+                                    Colors.white,
                                     BlendMode.srcIn,
                                   ),
                                 ),
                                 percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average,
-                                      color: (physic.average<25)?ColorsPallete.red40:(physic.average<50)?ColorsPallete.orange60 :(physic.average<75)?ColorsPallete.yellow80:ColorsPallete.green90,
-                                      label: physic.typeTestName, percent: physic.average);
+                                  return PercentTestingModel(
+                                      value: physic.average,
+                                      color: (physic.average < 25)
+                                          ? ColorsPallete.red40
+                                          : (physic.average < 50)
+                                              ? ColorsPallete.orange60
+                                              : (physic.average < 75)
+                                                  ? ColorsPallete.yellow80
+                                                  : ColorsPallete.green90,
+                                      label: physic.typeTestName,
+                                      percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
                                 value: provider.avaragePhysic,
@@ -186,17 +194,19 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                       builder: (_) => PhysicReportScreen(
                         physicReport: provider.physicReport,
                         title: titleReport,
-                        totalHcpLevel: const [
-                          'Négatif',
-                          '0Hcp',
-                          '5Hcp',
-                          '10Hcp',
-                          '15Hcp',
-                          '20Hcp',
-                          '25Hcp',
-                          '30Hcp',
-                          '36Hcp',
-                        ],
+                        totalHcpLevel: isIndexTestFirst
+                            ? const [
+                                'Négatif',
+                                '0Hcp',
+                                '5Hcp',
+                                '10Hcp',
+                                '15Hcp',
+                                '20Hcp',
+                                '25Hcp',
+                                '30Hcp',
+                                '36Hcp',
+                              ]
+                            : const ['', '', ''],
                         isSpeed: isIndexTestFirst,
                       ),
                     ),
