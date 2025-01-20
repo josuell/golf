@@ -7,6 +7,7 @@ import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart'
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/pro_advices_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
@@ -14,7 +15,6 @@ import '../../../../utils/common.dart';
 import '../../../models/testing/physic/physic_report.dart';
 import '../../../models/testing/physic/pro_tips.dart';
 import '../../../models/testing/physic/test_step.dart';
-import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
 class PhysicReportScreen extends StatefulWidget {
@@ -96,45 +96,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     children: [
-                      GestureDetector(
-                        onTap: () {
-                          setState(() {
-                            showAllText = !showAllText;
-                          });
-                        },
-                        child: Stack(
-                          children: [
-                            Card(
-                              child: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: ListTile(
-                                  title: Text(
-                                    word.proAdvice,
-                                    style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                  subtitle: Text(
-                                    proTips.tips,
-                                    style: textTheme.displaySmall!,
-                                    maxLines: showAllText ? 1 : null,
-                                    overflow: showAllText ? TextOverflow.ellipsis : TextOverflow.visible,
-                                  ),
-                                  leading: Column(
-                                    mainAxisSize: MainAxisSize.min,
-                                    children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
-                                  ),
-                                ),
-                              ),
-                            ),
-                            Positioned(
-                              top: 10,
-                              right: 10,
-                              child: Icon(
-                                (showAllText) ? Icons.keyboard_arrow_down_rounded : Icons.keyboard_arrow_up,
-                              ),
-                            ),
-                          ],
-                        ),
-                      ),
+                      ProAdvicesWidget(proTips: proTips),
                       const Gap(32),
                       _buildSliderProgression(textTheme),
                       const Gap(16),
@@ -207,14 +169,6 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       child: CustomAppBar(
         title: widget.title,
       ),
-    );
-  }
-
-  NetworkCircleAvatar _profileImage(String imageUrl) {
-    return NetworkCircleAvatar(
-      size: 37,
-      borderColor: ColorsPallete.blue80,
-      imageUrl: imageUrl,
     );
   }
 
