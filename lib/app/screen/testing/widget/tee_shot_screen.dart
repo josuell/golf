@@ -46,7 +46,7 @@ class _TeeShotScreenState extends State<TeeShotScreen> {
               Padding(
                 padding: const EdgeInsets.all(8.0),
                 child: CustomButton(
-                    backgroundColor: ColorsPallete.green80,
+                    backgroundColor: ColorsPallete.green60,
                     borderColor: Colors.transparent,
                     text: Text(
                       word.validateScore.toUpperCase(),

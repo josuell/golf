@@ -199,6 +199,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
+    _betterPlayerController?.pause();
     super.dispose();
   }
 

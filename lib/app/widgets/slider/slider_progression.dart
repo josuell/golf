@@ -169,7 +169,7 @@ class CustomTrackShape extends SliderTrackShape {
   }) {
     final double trackHeight = sliderTheme.trackHeight ?? 16.0;
     final double trackWidth = parentBox.size.width-(reduceSize*(reduceSize/4));
-    final double trackLeft = offset.dx+reduceSize-(reduceSize/4);
+    final double trackLeft = offset.dx+(reduceSize/4);
     final double trackTop = (parentBox.size.height - trackHeight) / 2;
 
     return Rect.fromLTWH(trackLeft, trackTop, trackWidth, trackHeight);

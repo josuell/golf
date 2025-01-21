@@ -21,6 +21,7 @@ class PhysicReportScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
   final bool isSpeed;
+  final bool? isFromHome;
   final PhysicReport? physicReport;
   final BetterPlayerController? previousController;
 
@@ -29,6 +30,7 @@ class PhysicReportScreen extends StatefulWidget {
     required this.title,
     required this.totalHcpLevel,
     required this.isSpeed,
+    this.isFromHome,
     super.key,
     this.previousController,
   });
@@ -111,6 +113,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: BoosterPage(
                     textButton: word.ending,
+                    isOnlyPop: widget.isFromHome,
                     goPopUntil: PhysicConstants.startPhysicTesting,
                     recommendationMessage: word.physicRecommendation,
                     suggestionMessage: word.subscriptionApp,
