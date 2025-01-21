@@ -80,6 +80,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
 
   @override
   void dispose() {
+    _betterPlayerController.pause();
     super.dispose();
   }
 

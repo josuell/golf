@@ -292,6 +292,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Text _buildTestTitle(TextTheme textTheme) {
     return Text(
       currentStep != null ? currentStep!.testName : "",
+      textAlign: TextAlign.center,
       style: textTheme.titleLarge!.copyWith(
         fontWeight: FontWeight.bold,
         color: Colors.white,
