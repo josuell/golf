@@ -50,6 +50,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
         autoPlay: true,
         showPlaceholderUntilPlay: true,
         autoDispose: true,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -66,22 +67,6 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     setState(() {
       isInitialized = true;
     });
-  }
-
-  @override
-  void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
-    super.didUpdateWidget(oldWidget);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
-  @override
-  void dispose() {
-    _betterPlayerController.pause();
-    super.dispose();
   }
 
   @override

@@ -59,6 +59,7 @@ class _SpeedTestState extends State<SpeedTest> {
       const BetterPlayerConfiguration(
         autoPlay: true,
         autoDispose: true,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -199,7 +200,6 @@ class _SpeedTestState extends State<SpeedTest> {
                                         ),
                                       ],
                                     ),
-
                                   ),
                                   const Gap(16),
                                   Tooltip(
@@ -236,10 +236,8 @@ class _SpeedTestState extends State<SpeedTest> {
                             const Gap(32),
                             Text(
                               'Précisions :',
-                              style: Theme.of(context)
-                                  .textTheme
-                                  .displayLarge!
-                                  .copyWith(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
+                              style:
+                                  Theme.of(context).textTheme.displayLarge!.copyWith(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
                             ),
                             Text(
                               provider.speedData!.description!,
@@ -251,13 +249,12 @@ class _SpeedTestState extends State<SpeedTest> {
                     ),
                   ),
                 ),
-
               ],
             ),
           ),
         ),
         bottomNavigationBar: Padding(
-          padding: const EdgeInsets.only(left: 16.0,right: 16.0, bottom: 64,top: 24),
+          padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 64, top: 24),
           child: CustomButton(
             backgroundColor: isReadyToValidate ? ColorsPallete.green60 : ColorsPallete.gray10,
             borderColor: Colors.transparent,
