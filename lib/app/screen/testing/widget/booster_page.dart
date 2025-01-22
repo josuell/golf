@@ -20,7 +20,7 @@ class BoosterPage extends StatefulWidget {
   final String suggestionMessage;
   final BoostModel? recommendations;
   final bool isSubscription;
-  final bool? isOnlyPop;
+  final bool isOnlyPop;
   final String recommendationMessage;
   final String textButton;
   final String goPopUntil;
@@ -33,7 +33,7 @@ class BoosterPage extends StatefulWidget {
     required this.isSubscription,
     required this.goPopUntil,
     super.key,
-    this.isOnlyPop,
+    this.isOnlyPop =false,
     required this.textButton,
     this.previousController,
   });
@@ -74,7 +74,7 @@ class _BoosterPageState extends State<BoosterPage> {
                 await provider.getTestingHomeData(context).then((value) {
                   testingProvider.resetTestOptions();
                  provider.getAverageTestingPhysic();
-                  if(widget.isOnlyPop!=null && widget.isOnlyPop!){
+                  if(widget.isOnlyPop){
                    Navigator.of(context).pop();
                   }else{
                     for (var i = 0; i < 3; i++) {

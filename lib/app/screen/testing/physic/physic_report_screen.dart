@@ -21,7 +21,7 @@ class PhysicReportScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
   final bool isSpeed;
-  final bool? isFromHome;
+  final bool isFromHome;
   final PhysicReport? physicReport;
   final BetterPlayerController? previousController;
 
@@ -30,7 +30,7 @@ class PhysicReportScreen extends StatefulWidget {
     required this.title,
     required this.totalHcpLevel,
     required this.isSpeed,
-    this.isFromHome,
+    this.isFromHome =false,
     super.key,
     this.previousController,
   });
