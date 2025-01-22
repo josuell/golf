@@ -69,6 +69,22 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   @override
+  void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
+    super.didUpdateWidget(oldWidget);
+  }
+
+  @override
+  void didChangeDependencies() {
+    super.didChangeDependencies();
+  }
+
+  @override
+  void dispose() {
+    _betterPlayerController.pause();
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(

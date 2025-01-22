@@ -16,7 +16,7 @@ class ProAdvicesWidget extends StatefulWidget {
 }
 
 class _ProAdvicesWidgetState extends State<ProAdvicesWidget> {
-  bool showAllText = false;
+  bool showAllText = true;
 
   void _runExpandCheck() {
     if (showAllText) {
@@ -94,8 +94,9 @@ class _ProAdvicesWidgetState extends State<ProAdvicesWidget> {
             ),
           ),
           Positioned(
-            top: 20,
-            right: 20,
+            // top: 20,
+            bottom: 20,
+            right: 10,
             child: AnimatedSwitcher(
               duration: const Duration(milliseconds: 300),
               transitionBuilder: (child, anim) => RotationTransition(

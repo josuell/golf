@@ -89,6 +89,7 @@ class _SpeedTestState extends State<SpeedTest> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
+    _betterPlayerController?.pause();
     super.dispose();
   }
 
