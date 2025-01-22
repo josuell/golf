@@ -92,6 +92,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
           autoPlay: false,
           showPlaceholderUntilPlay: true,
           autoDispose: false,
+          allowedScreenSleep: false,
           autoDetectFullscreenDeviceOrientation: true,
           autoDetectFullscreenAspectRatio: true,
           deviceOrientationsAfterFullScreen: [

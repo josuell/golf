@@ -73,6 +73,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
         autoPlay: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
+        allowedScreenSleep: false,
         deviceOrientationsAfterFullScreen: [
           DeviceOrientation.portraitUp,
           DeviceOrientation.portraitDown,
