@@ -94,9 +94,7 @@ class _SpeedTestState extends State<SpeedTest> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
-      _previousController!.pause();
-    }
+    _previousController!.pause();
   }
 
   @override

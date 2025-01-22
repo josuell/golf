@@ -19,7 +19,11 @@ import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/loader/loader.dart';
 
 class StartPhysicTesting extends StatefulWidget {
-  const StartPhysicTesting({super.key});
+  final BetterPlayerController? previousController;
+  const StartPhysicTesting({
+    super.key,
+    this.previousController,
+  });
 
   @override
   State<StartPhysicTesting> createState() => _StartPhysicTestingState();
@@ -27,6 +31,7 @@ class StartPhysicTesting extends StatefulWidget {
 
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
+  BetterPlayerController? _previousController;
   bool isInitialized = false;
   bool forcePlay = false;
 
@@ -34,6 +39,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   void initState() {
     super.initState();
     var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+    if (widget.previousController != null) {
+      _previousController = widget.previousController;
+    }
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await provider.getSkillList();
       initVideo(provider.tests.video.videoUrl);
@@ -69,6 +77,13 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       isInitialized = true;
     });
     _betterPlayerController.addEventsListener(_betterPlayerControllerListener);
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
+  }
+
+  void _previousControllerListener(BetterPlayerEvent event) {
+    _previousController!.pause();
   }
 
   void _betterPlayerControllerListener(BetterPlayerEvent event) {
@@ -83,6 +98,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   @override
   void dispose() {
     _betterPlayerController.removeEventsListener(_betterPlayerControllerListener);
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
     super.dispose();
   }
 

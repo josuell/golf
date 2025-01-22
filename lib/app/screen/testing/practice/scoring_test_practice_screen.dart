@@ -96,7 +96,9 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   void dispose() {
     super.dispose();
     _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
-    _previousController!.removeEventsListener(_previousControllerListener);
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
   }
 
   @override
