@@ -1,5 +1,6 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
@@ -37,6 +38,7 @@ class _SpeedTestState extends State<SpeedTest> {
   SpeedMetadata? selectedCategory;
   String? selectedSpeed;
   bool isReadyToValidate = false;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -44,7 +46,9 @@ class _SpeedTestState extends State<SpeedTest> {
     provider = Provider.of<PhysicTestingProvider>(context, listen: false);
     speedData = provider.speedData!;
     provider.setCategories();
-    _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      _initializeVideoPlayer(speedData.video?.videoUrl ?? '');
+    });
   }
 
   void updateReadyToValidate() => isReadyToValidate = selectedCategory != null && selectedSpeed != null;
@@ -57,7 +61,7 @@ class _SpeedTestState extends State<SpeedTest> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         autoDispose: true,
         allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
@@ -77,6 +81,16 @@ class _SpeedTestState extends State<SpeedTest> {
     if (_previousController != null) {
       _previousController!.addEventsListener(_previousControllerListener);
     }
+    _betterPlayerController!.addEventsListener(_betterPlayerControllerListener);
+  }
+
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController!.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
@@ -87,10 +101,10 @@ class _SpeedTestState extends State<SpeedTest> {
 
   @override
   void dispose() {
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController?.pause();
     super.dispose();
   }
 
@@ -115,12 +129,26 @@ class _SpeedTestState extends State<SpeedTest> {
                     ),
                   ),
                 ),
-                SafeArea(
-                  bottom: false,
-                  child: CustomBetterPlayer(
-                    controller: _betterPlayerController!,
-                  ),
-                ),
+                _betterPlayerController != null
+                    ? SafeArea(
+                        bottom: false,
+                        child: CustomBetterPlayer(
+                          controller: _betterPlayerController!,
+                        ),
+                      )
+                    : AspectRatio(
+                        aspectRatio: 16 / 9,
+                        child: Container(
+                          color: Colors.black,
+                          height: double.maxFinite,
+                          width: double.maxFinite,
+                          child: const Center(
+                            child: CircularProgressIndicator(
+                              color: Colors.white,
+                            ),
+                          ),
+                        ),
+                      ),
                 Expanded(
                   child: Container(
                     color: ColorsPallete.blue80,
