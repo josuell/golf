@@ -73,6 +73,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: false,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [

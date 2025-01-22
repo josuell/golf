@@ -65,6 +65,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       const BetterPlayerConfiguration(
         autoPlay: false,
         autoDispose: false,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [

@@ -58,6 +58,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   int selectedGenderId = 0;
   List<ScoreRangeModel> scoreRanges = [];
   bool isSkillPowerAndGenderSelected = false;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -166,9 +167,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         showPlaceholderUntilPlay: true,
-        autoDispose: false,
+        allowedScreenSleep: false,
+        autoDispose: true,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -186,6 +188,16 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (_previousController != null) {
       _previousController!.addEventsListener(_previousControllerListener);
     }
+    _betterPlayerController!.addEventsListener(_betterPlayerControllerListener);
+  }
+
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController!.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
@@ -199,7 +211,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController?.pause();
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
     super.dispose();
   }
 
@@ -266,7 +278,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           ? CustomBetterPlayer(
               controller: _betterPlayerController!,
             )
-          : Container(),
+          : AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Container(
+                color: Colors.black,
+                height: double.maxFinite,
+                width: double.maxFinite,
+                child: const Center(
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
     );
   }
 

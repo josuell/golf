@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -28,6 +28,7 @@ class StartPhysicTesting extends StatefulWidget {
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
   bool isInitialized = false;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -47,9 +48,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         showPlaceholderUntilPlay: true,
         autoDispose: true,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -66,21 +68,21 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     setState(() {
       isInitialized = true;
     });
+    _betterPlayerController.addEventsListener(_betterPlayerControllerListener);
   }
 
-  @override
-  void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
-    super.didUpdateWidget(oldWidget);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   @override
   void dispose() {
-    _betterPlayerController.pause();
+    _betterPlayerController.removeEventsListener(_betterPlayerControllerListener);
     super.dispose();
   }
 
@@ -156,9 +158,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   Widget screenListTestPhysic(PhysicTestingProvider provider) {
     bool hasOddCount = provider.tests.sectors.length % 2 != 0;
     final lastItem = hasOddCount ? provider.tests.sectors.last : null;
-    final gridItems = hasOddCount
-        ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1)
-        : provider.tests.sectors;
+    final gridItems = hasOddCount ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1) : provider.tests.sectors;
     final double itemHeight = MediaQuery.of(context).size.width / 3;
 
     return Column(

@@ -84,6 +84,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: false,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
