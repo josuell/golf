@@ -69,21 +69,6 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   @override
-  void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
-    super.didUpdateWidget(oldWidget);
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-  }
-
-  @override
-  void dispose() {
-    super.dispose();
-  }
-
-  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
@@ -155,9 +140,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   Widget screenListTestPhysic(PhysicTestingProvider provider) {
     bool hasOddCount = provider.tests.sectors.length % 2 != 0;
     final lastItem = hasOddCount ? provider.tests.sectors.last : null;
-    final gridItems = hasOddCount
-        ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1)
-        : provider.tests.sectors;
+    final gridItems = hasOddCount ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1) : provider.tests.sectors;
     final double itemHeight = MediaQuery.of(context).size.width / 3;
 
     return Column(
