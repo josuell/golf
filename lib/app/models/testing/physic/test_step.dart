@@ -35,7 +35,6 @@ class TestStep {
     int length = metaData!.length;
     if (genderId != null) {
       result = metaData![genderId].getScore();
-      print("result $result");
       length = 1;
     } else {
       for (var scoreRange in metaData!) {
@@ -44,6 +43,5 @@ class TestStep {
     }
     score = result;
     percentage = (result / length) * 10;
-    print("percentage $percentage");
   }
 }

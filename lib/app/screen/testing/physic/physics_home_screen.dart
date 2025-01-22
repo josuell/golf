@@ -192,6 +192,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                     context,
                     MaterialPageRoute(
                       builder: (_) => PhysicReportScreen(
+                        isFromHome: true,
                         physicReport: provider.physicReport,
                         title: titleReport,
                         totalHcpLevel: isIndexTestFirst
