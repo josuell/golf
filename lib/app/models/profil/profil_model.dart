@@ -13,6 +13,8 @@ class ProfilModel {
   late String? city;
   late String? subscription;
   late String? createdAt;
+  late int? trainingCount;
+  late int? trainingElapsedTime;
   late UserParametersModel? userParameters;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
@@ -28,6 +30,8 @@ class ProfilModel {
       country: json["countryCode"] ?? "",
       city: json["city"] ?? "",
       subscription: json["subscription"] ?? "",
+      trainingCount: json["trainingCount"] ?? 0,
+      trainingElapsedTime: json["trainingElapsedTime"] ?? 0,
       createdAt: FormatStringUtils.formattedDateString(json["createdAt"] ?? DateTime.now().toString()),
       userParameters: json["userParameters"] != null ? UserParametersModel.fromJson(json["userParameters"]) : UserParametersModel(),
     );
@@ -46,6 +50,8 @@ class ProfilModel {
     this.city = "",
     this.subscription = "",
     this.createdAt,
+    this.trainingCount,
+    this.trainingElapsedTime,
     this.userParameters,
   });
 }
