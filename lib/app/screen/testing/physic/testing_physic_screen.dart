@@ -339,7 +339,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             child: SliderProgression(
               maProgression: currentStep != null ? currentStep!.percentage! : 0,
               totalHcpLevel: const ['', '', ''],
-              isSpeed: false,
             ),
           ),
           const Gap(4),

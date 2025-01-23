@@ -197,7 +197,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                         title: titleReport,
                         totalHcpLevel: isIndexTestFirst
                             ? const [
-                                'Négatif',
+                                '',
                                 '0Hcp',
                                 '5Hcp',
                                 '10Hcp',
@@ -205,7 +205,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 '20Hcp',
                                 '25Hcp',
                                 '30Hcp',
-                                '36Hcp',
+                                '36 et +',
                               ]
                             : const ['', '', ''],
                         isSpeed: isIndexTestFirst,

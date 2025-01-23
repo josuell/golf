@@ -17,6 +17,7 @@ PhysicReport _$PhysicReportFromJson(Map<String, dynamic> json) => PhysicReport(
       subscription: json['subscription'] == null
           ? null
           : Boost.fromJson(json['subscription'] as Map<String, dynamic>),
+      hcp: (json['hcp'] as num?)?.toDouble(),
       speed: (json['speed'] as num?)?.toDouble(),
       speedDescription: json['speedDescription'] as String?,
       distanceCarry: json['distanceCarry'] == null
@@ -37,6 +38,7 @@ Map<String, dynamic> _$PhysicReportToJson(PhysicReport instance) =>
       'recommendation': instance.recommendation,
       'subscription': instance.subscription,
       'speed': instance.speed,
+      'hcp': instance.hcp,
       'speedDescription': instance.speedDescription,
       'distanceCarry': instance.distanceCarry,
       'distanceTotal': instance.distanceTotal,
