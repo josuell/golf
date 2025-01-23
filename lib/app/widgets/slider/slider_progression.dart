@@ -1,12 +1,12 @@
+
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class SliderProgression extends StatefulWidget {
   final double maProgression;
   final List<String> totalHcpLevel;
-  final bool isSpeed;
 
-  const SliderProgression({required this.maProgression,required this.totalHcpLevel,required this.isSpeed, super.key});
+  const SliderProgression({required this.maProgression,required this.totalHcpLevel, super.key});
 
   @override
   State<SliderProgression> createState() => _SliderProgressionState();
@@ -20,7 +20,7 @@ class _SliderProgressionState extends State<SliderProgression> {
   @override
   void initState() {
     super.initState();
-    _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?37:widget.maProgression:widget.maProgression;
+    _sliderValue = widget.maProgression;
     hcpLevel = widget.totalHcpLevel;
   }
 
@@ -29,7 +29,7 @@ class _SliderProgressionState extends State<SliderProgression> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.maProgression != widget.maProgression) {
       setState(() {
-        _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?37:widget.maProgression:widget.maProgression;
+        _sliderValue = widget.maProgression;
       });
     }
   }
@@ -61,8 +61,8 @@ class _SliderProgressionState extends State<SliderProgression> {
 
               child: Slider(
                 value: _sliderValue,
-                min: -1,
-                max: widget.isSpeed?37:100,
+                min: 0,
+                max: 100,
                 onChanged: (value) {},
               ),
             ),

@@ -5,6 +5,7 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/slider/speed_slider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/pro_advices_widget.dart';
@@ -30,7 +31,7 @@ class PhysicReportScreen extends StatefulWidget {
     required this.title,
     required this.totalHcpLevel,
     required this.isSpeed,
-    this.isFromHome =false,
+    this.isFromHome = false,
     super.key,
     this.previousController,
   });
@@ -136,16 +137,13 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       children: [
         percentageText(textTheme, "0%"),
         const Gap(4),
-        // if (average > -1)
         Expanded(
-          child: Padding(
-            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-            child: SliderProgression(
-              maProgression: average,
-              totalHcpLevel: totalHcp,
-              isSpeed: widget.isSpeed,
-            ),
-          ),
+          child: widget.isSpeed
+              ? SppedSlider(maProgression: physicReport!.hcp!, totalHcpLevel: totalHcp)
+              : SliderProgression(
+                  maProgression: average,
+                  totalHcpLevel: totalHcp,
+                ),
         ),
         percentageText(textTheme, "100%")
       ],

@@ -310,7 +310,7 @@ class _SpeedTestState extends State<SpeedTest> {
           physicReport: provider.physicReport,
           title: "${word.report} ${word.speed} ",
           totalHcpLevel: const [
-            'Négatif',
+            '',
             '0Hcp',
             '5Hcp',
             '10Hcp',
@@ -318,7 +318,7 @@ class _SpeedTestState extends State<SpeedTest> {
             '20Hcp',
             '25Hcp',
             '30Hcp',
-            '36Hcp',
+            '36 et +',
           ],
           isSpeed: true,
           previousController: _betterPlayerController,
