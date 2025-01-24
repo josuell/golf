@@ -1,6 +1,6 @@
 class ChartData {
   late String xValue;
-  late double yValue;
+  late double? yValue;
 
   ChartData({
     required this.xValue,
