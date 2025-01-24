@@ -223,7 +223,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                   width: MediaQuery.of(context).size.width,
                                   child: const CustomAppBar(
                                     isWhite: true,
-                                    // title: widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase(),
                                   ),
                                 ),
                               ),
