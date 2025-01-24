@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
 import 'package:inside_golf_mobile/main.dart';
 
 class NotificationTemplate {
-  @pragma('vm:entry-point')
+  // @pragma('vm:entry-point')
   static Future<void> notificationTapBackground(NotificationResponse notificationResponse) async {
     final String? payload = notificationResponse.payload;
     if (notificationResponse.payload != null) {
@@ -28,8 +28,8 @@ class NotificationTemplate {
     );
     await flutterLocalNotificationsPlugin.initialize(
       initializationsSettings,
-      onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
-      onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
+      // onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
+      // onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
     );
   }
 

@@ -5,11 +5,13 @@ class DurationText extends StatelessWidget {
   final int duration;
   final Color? color;
   final bool? showMinuteLabel;
+  final TextStyle? style;
   const DurationText({
     super.key,
     required this.duration,
     this.color,
     this.showMinuteLabel = true,
+    this.style,
   });
 
   @override
@@ -17,10 +19,11 @@ class DurationText extends StatelessWidget {
     return RichText(
       text: TextSpan(
         text: FormatStringUtils.formatDuration(duration),
-        style: Theme.of(context).textTheme.displayMedium!.copyWith(
-              fontWeight: FontWeight.w600,
-              color: color,
-            ),
+        style: style ??
+            Theme.of(context).textTheme.displayMedium!.copyWith(
+                  fontWeight: FontWeight.w600,
+                  color: color,
+                ),
         children: [
           showMinuteLabel!
               ? TextSpan(
