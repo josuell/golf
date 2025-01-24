@@ -170,7 +170,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         autoPlay: false,
         showPlaceholderUntilPlay: true,
         allowedScreenSleep: false,
-        autoDispose: true,
+        autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -206,10 +206,12 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   @override
   void dispose() {
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
+    _betterPlayerController!.pause();
+    _betterPlayerController!.dispose();
     super.dispose();
   }
 
@@ -578,16 +580,16 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void redirectToPhysicReport(AppLocalizations word) {
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => PhysicReportScreen(
-            previousController: _betterPlayerController,
-            physicReport: provider.physicReport,
-            title: "${word.report} $skillLabel",
-            totalHcpLevel: const ['', '', ''],
-            isSpeed: false,
-          ),
-        ));
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PhysicReportScreen(
+          previousController: _betterPlayerController,
+          physicReport: provider.physicReport,
+          title: "${word.report} $skillLabel",
+          totalHcpLevel: const ['', '', ''],
+          isSpeed: false,
+        ),
+      ),
+    );
   }
 }

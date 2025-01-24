@@ -63,6 +63,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
       phone: profilProvider.profil.phone,
       country: profilProvider.profil.country,
       city: profilProvider.profil.city,
+      trainingElapsedTime: profilProvider.profil.trainingElapsedTime,
+      trainingCount: profilProvider.profil.trainingCount,
       userParameters: UserParametersModel(
         hcp: profilProvider.profil.userParameters!.hcp,
       ),
