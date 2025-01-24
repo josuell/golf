@@ -139,7 +139,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
         const Gap(4),
         Expanded(
           child: widget.isSpeed
-              ? SppedSlider(maProgression: physicReport!.hcp!, totalHcpLevel: totalHcp)
+              ? SpeedSlider(maProgression: physicReport!.hcp!, totalHcpLevel: totalHcp)
               : SliderProgression(
                   maProgression: average,
                   totalHcpLevel: totalHcp,
