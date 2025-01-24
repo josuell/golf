@@ -55,6 +55,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
     profilModel = ProfilModel(
+      age: profilProvider.profil.age,
       email: profilProvider.profil.imageUrl,
       imageUrl: profilProvider.profil.imageUrl,
       lastname: profilProvider.profil.lastname,
