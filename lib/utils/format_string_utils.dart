@@ -110,7 +110,7 @@ class FormatStringUtils {
   static String formatPhoneNumber(String phoneNumber) {
     PhoneNumber regionCode = PhoneNumber.parse(phoneNumber);
     String format = regionCode.formatNsn();
-    return "+${regionCode.countryCode}$format";
+    return "+${regionCode.countryCode} $format";
   }
 
   static PhoneNumber parseStringToPhoneNumber(String phoneNumber) {

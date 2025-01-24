@@ -15,6 +15,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
 import 'package:syncfusion_flutter_charts/charts.dart';
 
@@ -30,10 +31,12 @@ class ProgressionScreen extends StatefulWidget {
 class _ProgressionScreenState extends State<ProgressionScreen> with TickerProviderStateMixin {
   bool isSelectionMode = false;
   final ScrollController _scrollController = ScrollController();
+  List<String> months = [];
 
   @override
   void initState() {
     super.initState();
+    months = getAbbreviatedMonths();
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await getProgressionData();
     });
@@ -93,6 +96,16 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+
+  List<String> getAbbreviatedMonths() {
+    List<String> abbreviatedMonths = [];
+    for (int i = 1; i <= 12; i++) {
+      // Use DateFormat to get the abbreviated month name
+      String abbreviatedMonth = DateFormat.MMM().format(DateTime(0, i));
+      abbreviatedMonths.add(abbreviatedMonth);
+    }
+    return abbreviatedMonths;
   }
 
   @override
@@ -307,43 +320,22 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
               maximum: 55,
               interval: 5,
             ),
-            legend: Legend(),
             series: <CartesianSeries>[
               LineSeries<ChartData, String>(
                 markerSettings: const MarkerSettings(isVisible: true),
-                dataSource: [
-                  ChartData(xValue: "Jan", yValue: 10),
-                  ChartData(xValue: "Fev", yValue: null),
-                  ChartData(xValue: "Mars", yValue: null),
-                  ChartData(xValue: "Avril", yValue: null),
-                  ChartData(xValue: "Mai", yValue: 12),
-                  ChartData(xValue: "Juin", yValue: null),
-                  ChartData(xValue: "Juill", yValue: null),
-                  ChartData(xValue: "Août", yValue: null),
-                  ChartData(xValue: "Sept", yValue: null),
-                  ChartData(xValue: "Oct", yValue: null),
-                  ChartData(xValue: "Nov", yValue: null),
-                  ChartData(xValue: "Dec", yValue: -6),
-                ],
+                dataSource: List.generate(
+                  months.length,
+                  (index) => ChartData(xValue: months[index], yValue: 5),
+                ),
                 xValueMapper: (data, _) => data.xValue,
                 yValueMapper: (data, _) => data.yValue,
               ),
               LineSeries<ChartData, String>(
-                markerSettings: MarkerSettings(isVisible: true),
-                dataSource: [
-                  ChartData(xValue: "Jan", yValue: 12),
-                  ChartData(xValue: "Fev", yValue: 5),
-                  ChartData(xValue: "Mars", yValue: 0),
-                  ChartData(xValue: "Avril", yValue: -5),
-                  ChartData(xValue: "Mai", yValue: 8),
-                  ChartData(xValue: "Juin", yValue: 9),
-                  ChartData(xValue: "Juill", yValue: -6),
-                  ChartData(xValue: "Août", yValue: 7),
-                  ChartData(xValue: "Sept", yValue: 5),
-                  ChartData(xValue: "Oct", yValue: 10),
-                  ChartData(xValue: "Nov", yValue: 10),
-                  ChartData(xValue: "Dec", yValue: 12),
-                ],
+                markerSettings: const MarkerSettings(isVisible: true),
+                dataSource: List.generate(
+                  months.length,
+                  (index) => ChartData(xValue: months[index], yValue: 15),
+                ),
                 xValueMapper: (data, _) => data.xValue,
                 yValueMapper: (data, _) => data.yValue,
               ),
