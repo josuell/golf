@@ -242,6 +242,7 @@ class _PurchaseCardState extends State<PurchaseCard> {
                     ending: Expanded(
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.end,
+                        mainAxisAlignment: MainAxisAlignment.center,
                         children: [
                           Text(
                             FormatStringUtils.formatCurrencyToEuro(

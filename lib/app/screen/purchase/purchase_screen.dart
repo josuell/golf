@@ -145,7 +145,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                     ),
                                   ],
                               isOffer: widget.isOffer,
-                              isPromo: promoCode.text.isNotEmpty && (code == _selectedValue!.promoCode),
+                              isPromo: isPromoCodeValidate,
                               imageUrl: widget.imageUrl,
                               onCallback: (price) {
                                 setState(() {
