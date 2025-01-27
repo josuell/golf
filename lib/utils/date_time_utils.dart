@@ -20,12 +20,12 @@ class DateTimeUtils {
   }
 
   static String formatSecondToHour(int totalSeconds) {
-    var minutes = totalSeconds ~/ 60;
-    final seconds = totalSeconds % 60;
+    int hours = totalSeconds ~/ 3600;
+    int minutes = (totalSeconds % 3600) ~/ 60;
 
-    final minutesFormat = minutes.toString().padLeft(2, '0');
-    final secondsFormat = seconds.toString().padLeft(2, '0');
-    return "${minutesFormat}h$secondsFormat";
+    final hourFormat = hours.toString().padLeft(2, '0');
+    final minuteFormat = minutes.toString().padLeft(2, '0');
+    return "${hourFormat}h$minuteFormat";
   }
 
   static DateTime parseStringToDateTime(String dateTimeString) {
