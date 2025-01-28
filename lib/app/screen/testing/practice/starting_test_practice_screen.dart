@@ -2,6 +2,7 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
@@ -104,7 +105,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
         body: Consumer<TestingProvider>(
           builder: (context, provider, child) {
@@ -191,7 +192,8 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                                 },
                               );
                             },
-                          )
+                          ),
+                          const Gap(28),
                         ],
                       ),
                     )
