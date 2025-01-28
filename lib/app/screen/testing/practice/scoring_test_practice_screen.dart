@@ -68,7 +68,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
         ),
         betterPlayerDataSource: betterPlayerDataSource,
       );
-      _scrollToBottom();
       _previousController = widget.previousController;
       if (_previousController != null) {
         _previousController!.addEventsListener(_previousControllerListener);
