@@ -264,7 +264,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        DateTimeUtils.formatSecondToHour(profilProvider.profil.trainingElapsedTime!),
+                                        DateTimeUtils.formatSecondToHour(profilProvider.profil.trainingElapsedTime??0),
                                         style: textTheme.titleSmall,
                                       ),
                                       Text(
