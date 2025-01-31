@@ -78,7 +78,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 60.0, left: 8, right: 8),
+                      padding: const EdgeInsets.only(top: 60.0, left: 12, right: 12),
                       child: GridView.builder(
                           gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
