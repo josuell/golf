@@ -70,7 +70,7 @@ class _SpeedSliderState extends State<SpeedSlider> {
                 inactiveTickMarkColor: Colors.white,
                 thumbShape: const RoundSliderThumbShape(enabledThumbRadius: 8.0),
                 overlayShape: SliderComponentShape.noOverlay,
-                trackShape: CustomTrackShape(reduceSize: (reduxSize ~/ 55).toDouble(), minus: 4, redux: 5,isGlobal: true),
+                trackShape: CustomTrackShape(reduceSize: (reduxSize ~/ 55).toDouble(), minus: 4, redux: 5, isGlobal: true),
               ),
               child: Slider(
                 value: _sliderValue,
@@ -128,4 +128,3 @@ class _SpeedSliderState extends State<SpeedSlider> {
     );
   }
 }
-
