@@ -188,7 +188,6 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   @override
   void initState() {
     super.initState();
-    print("It pass here");
     changeStatusBarColor();
     getConnectivity();
     listenDeepLink();
@@ -207,7 +206,6 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
 
   void handleMessage() {
     messageSubscription = FirebaseMessaging.onMessageOpenedApp.listen((message) {
-      print("Tonga ato");
       Navigator.of(navigatorKey.currentContext!).push(
         MaterialPageRoute(
           builder: (_) => const VideoHomeScreen(),

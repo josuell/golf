@@ -46,15 +46,6 @@ class PhysicTestingProvider with ChangeNotifier {
 
   List<String> getListSpeeds() => speeds;
 
-  int getValueByType(String type) {
-    print("type $type");
-    String speedKey = speed.toString();
-    print("speedKey $speedKey");
-    List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
-    print("speedLevels $speedLevels");
-    // SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
-    return 0;
-  }
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;

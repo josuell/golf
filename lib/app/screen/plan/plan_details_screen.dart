@@ -460,7 +460,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                             duration = await getLastTrackSaved();
                                             setState(() {
                                               durationString = FormatStringUtils.formatDuration(duration);
-                                              print("object");
                                             });
                                             nextVideo(
                                               provider.currentTraining!.videoUrl!,

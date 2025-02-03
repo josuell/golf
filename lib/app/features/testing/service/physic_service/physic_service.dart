@@ -29,7 +29,6 @@ class PhysicService {
 
   Future<SpeedData?> getSpeedData() async {
     final String endPoint = "${PhysicEndPoint.baseUrl}/${PhysicConstants.speed}";
-    print("ENDPOINT $endPoint");
     try {
       Dio dio = await _api.dio();
       Response response = await dio.get(endPoint);
@@ -86,9 +85,7 @@ class PhysicService {
         });
       }
       Dio dio = await _api.dio();
-      print("alefa $testingData");
       Response response = await dio.post(endPoint, data: testingData);
-      print("response $response");
       if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);
       return null;
     } catch (e) {
@@ -108,7 +105,6 @@ class PhysicService {
 
       Dio dio = await _api.dio();
       Response response = await dio.post(endPoint, data: testingData);
-      print("response $response");
       if (_isSuccessfulResponse(response)) return PhysicReport.fromJson(response.data);
       return null;
     } catch (e) {
