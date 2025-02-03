@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
-import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_level.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/test_step.dart';
 
