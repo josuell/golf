@@ -24,6 +24,18 @@
   "@booster": {
     "description": "Je veux booster mon "
   },
+  "speedTesting": "Test de vitesse",
+  "@speedTesting": {
+    "description": "Test de vitesse"
+  },
+  "totalDriver": "Votre distance TOTAL au driver",
+  "@totalDriver": {
+    "description": "Votre distance TOTAL au driver"
+  },
+  "fillBlanc": "Veuillez remplir ce champ",
+  "@fillBlanc": {
+    "description": "Veuillez remplir ce champ"
+  },
   "welcome2": "Bienvenue dans ",
   "@welcome2": {
     "description": "Bienvenue dans "
@@ -429,6 +441,14 @@
   "lesson": "Leçons",
   "@lesson": {
     "description": "Leçons"
+  },
+  "less": "Trop peu",
+  "@less": {
+    "description": "Trop peu"
+  },
+  "belowFourHundred": "Il doit être inférieur à 400",
+  "@belowFourHundred": {
+    "description": "Il doit être inférieur à 400"
   },
   "age": "Age",
   "@age": {
