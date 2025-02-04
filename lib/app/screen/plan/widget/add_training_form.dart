@@ -105,11 +105,11 @@ class _AddTrainingFormState extends State<AddTrainingForm> {
             (planModel!.theme != null) &&
             (planModel!.video != null);
       case PlanTrainingType.parcours:
-        return (planModel!.date != null) && (planModel!.duration != null) && (planModel!.theme != null) && (planModel!.video != null);
+        return (planModel!.date != null) && (planModel!.duration != null) && (planModel!.theme != null);
       case PlanTrainingType.physics:
         return (planModel!.date != null) && (planModel!.duration != null) && (planModel!.theme != null) && (planModel!.video != null);
       case PlanTrainingType.other:
-        return (planModel!.date != null) && (planModel!.duration != null) && (planModel!.theme != null) && (planModel!.video != null);
+        return (planModel!.date != null) && (planModel!.duration != null) && (planModel!.theme != null);
       default:
         return (planModel!.date != null) &&
             (planModel!.duration != null) &&

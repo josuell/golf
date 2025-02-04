@@ -334,7 +334,7 @@
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 			shellPath = /bin/sh;
-			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build\n";
+			shellScript = "/bin/sh \"$FLUTTER_ROOT/packages/flutter_tools/bin/xcode_backend.sh\" build\n$PODS_ROOT/FirebaseCrashlytics/upload-symbols --build-phase --validate -ai 1:769927311243:ios:a1783bf9d51f02dff0c98e -- $DWARF_DSYM_FOLDER_PATH/App.framework.dSYM\n$PODS_ROOT/FirebaseCrashlytics/upload-symbols --build-phase --validate -ai 1:769927311243:ios:a1783bf9d51f02dff0c98e -- $DWARF_DSYM_FOLDER_PATH/App.framework.dSYM\n";
 		};
 		FDAB6D3CCDCFF445E3AAA1A0 /* [CP] Check Pods Manifest.lock */ = {
 			isa = PBXShellScriptBuildPhase;
