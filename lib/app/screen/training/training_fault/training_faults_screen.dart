@@ -87,13 +87,10 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
-      if (currentTabIndex != ConstantValue.currentTabIndex) {
-        _betterPlayerController.pause();
-      }
-    } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+    if (currentTabIndex != ConstantValue.currentTabIndex) {
+      _betterPlayerController.pause();
+    }
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
       _betterPlayerController.play();
       setState(() {
         forcePlay = true;
