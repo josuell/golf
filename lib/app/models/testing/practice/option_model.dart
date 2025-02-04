@@ -39,7 +39,6 @@ bool isStroke;
     Map<String, List<int>> firstMap = metadata.metadata[0];
     List<int> firstList = firstMap.values.first;
     int maxPoints = firstList.last;
-    print("length ${firstMap.length}");
     maxScore = maxPoints * firstMap.length*(nbTour??1);
   }
 

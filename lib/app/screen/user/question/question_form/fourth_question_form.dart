@@ -113,7 +113,6 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
             physics: const NeverScrollableScrollPhysics(),
             itemCount: userProvider.gameSectorResponse.length,
             itemBuilder: (context, sectorIndex) {
-              print(sectorIndex);
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(

@@ -98,7 +98,6 @@ class ProfilService {
             (method) => method.post(ProfilEndPoint.removeFavorite, data: {"data": data}),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      print("Bonjour");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

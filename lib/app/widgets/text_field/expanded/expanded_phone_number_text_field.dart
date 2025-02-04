@@ -69,7 +69,7 @@ class _ExpandedPhoneNumberTextFieldState extends State<ExpandedPhoneNumberTextFi
           phoneNumberFormat: PhoneNumberFormat.international,
         ));
       } catch (e) {
-        print("error");
+        rethrow;
       }
     }
     return list;

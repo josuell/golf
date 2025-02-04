@@ -182,7 +182,6 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
                                                 ).existsSync()) {
                                                   state(() {
                                                     isDowloading = true;
-                                                    print(isDowloading);
                                                   });
                                                   audioProvider.setAudioKey(item.audioKey!);
                                                   await audioProvider
@@ -330,7 +329,6 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
               countDowntimeRecordingValue--;
               timeRecordingValue++;
             });
-            print(timeRecordingValue);
           } else {
             timer.cancel();
           }

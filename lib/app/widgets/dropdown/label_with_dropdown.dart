@@ -141,7 +141,6 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                   value: _selectedValue,
                   onChanged: (value) {
                     _selectedValue = value;
-                    print(_selectedValue);
                     for (var i = 0; i < widget.dropdownList.length; i++) {
                       if (widget.dropdownList[i] == value) {
                         setState(() {

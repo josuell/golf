@@ -139,10 +139,10 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                       title: provider.resultPhysic[index].typeTestName,
                                       average: provider.resultPhysic[index].average,
                                       textColor: ColorsPallete.blue70,
-                                      topChartTitle: (index == 0) ? "Mph" : "",
+                                      topChartTitle: (index == 0) ? word.mph : "",
                                       nameImage: provider.resultPhysic[index].imageUrl ?? '',
                                       dataStat: provider.resultPhysic[index].data.map((stat) {
-                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? 'mph' : '%');
+                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%');
                                       }).toList(),
                                       barem: provider.resultPhysic[index].average.toInt(),
                                       bottomChartTitle: "",

@@ -16,7 +16,6 @@ class TestingHomeService {
       Response response = await _api.dio().then(
             (method) => method.get(TestingHomeEndPoint.testingHome),
           );
-      print('testing home data : $response');
       return TestingHomeModel.fromJson(response.data);
     } catch (e) {
       throw Exception(e);
@@ -26,11 +25,9 @@ class TestingHomeService {
   Future<PhysicReport> getBalanceData(String name) async {
     try {
       String url = '${TestingHomeEndPoint.testingBalance}/$name/result';
-      print("URL $url");
       Response response = await _api.dio().then(
             (method) => method.get(url),
           );
-      print('response get balance : $response');
       return PhysicReport.fromJson(response.data);
     } catch (e) {
       throw Exception(e);

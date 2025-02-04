@@ -47,7 +47,6 @@ class AudioProvider with ChangeNotifier {
   }) async {
     Dio dio = Dio();
     try {
-      print("true");
       isDownloading = true;
       notifyListeners();
       await dio.download(

@@ -75,7 +75,7 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
           phoneNumberFormat: PhoneNumberFormat.international,
         ));
       } catch (e) {
-        print("error");
+        rethrow;
       }
     }
     return list;
