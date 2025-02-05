@@ -2,7 +2,6 @@ import 'package:flutter/cupertino.dart';
 import 'package:inside_golf_mobile/app/features/testing/service/physic_service/physic_service.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_model.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/physic_report.dart';
-import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_level.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/test_step.dart';
 
@@ -46,15 +45,6 @@ class PhysicTestingProvider with ChangeNotifier {
 
   List<String> getListSpeeds() => speeds;
 
-  int getValueByType(String type) {
-    print("type $type");
-    String speedKey = speed.toString();
-    print("speedKey $speedKey");
-    List<SpeedLevel>? speedLevels = category!.speeds[speedKey];
-    print("speedLevels $speedLevels");
-    // SpeedLevel? speedLevel = speedLevels?.firstWhere((level) => level.type == type);
-    return 0;
-  }
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;

@@ -70,7 +70,6 @@ class AuthService {
 
   Future<void> deleteFirebaseToken(String token) async {
     try {
-      print(token);
       await api.dio().then((methode) => methode.put(AuthEndPoint.deleteFirebaseToken, data: {
             "firebaseToken": [token],
           }));

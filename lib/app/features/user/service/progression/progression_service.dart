@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/progression/progression_end_point.dart';
+import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_video_model.dart';
@@ -90,6 +91,20 @@ class ProgressionService {
     }
   }
 
+  Future<MonthProgressionModel> getCurveProgressionStats() async {
+    try {
+      Response response = await api
+          .dio()
+          .then(
+            (method) => method.get(ProgressionEndPoint.getCurveProgressionStats),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return MonthProgressionModel.fromJson(response.data["data"]);
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
   Future<void> changeObjective(int id) async {
     try {
       await api
@@ -122,7 +137,6 @@ class ProgressionService {
   Future<void> uploadVideo(FormData data) async {
     try {
       await api.dio().then((method) => method.post(ProgressionEndPoint.uploadVideo, data: data)).timeout(const Duration(minutes: 5));
-      print("passed");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
@@ -138,7 +152,6 @@ class ProgressionService {
             }),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      print("passed");
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

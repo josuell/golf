@@ -53,13 +53,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
       BetterPlayerDataSourceType.network,
       provider.trainingFaultParams.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      // cacheConfiguration: BetterPlayerCacheConfiguration(
-      //   useCache: true,
-      //   preCacheSize: 10 * 1024 * 1024,
-      //   maxCacheSize: 10 * 1024 * 1024,
-      //   maxCacheFileSize: 10 * 1024 * 1024,
-      //   key: provider.trainingFaultParams.uuid!,
-      // ),
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
@@ -87,13 +80,10 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
-      if (currentTabIndex != ConstantValue.currentTabIndex) {
-        _betterPlayerController.pause();
-      }
-    } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+    if (currentTabIndex != ConstantValue.currentTabIndex) {
+      _betterPlayerController.pause();
+    }
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
       _betterPlayerController.play();
       setState(() {
         forcePlay = true;
@@ -126,7 +116,12 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
               primaryButtonText: word.yes,
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
+              secondaryButtonAction: (context) {
+                _betterPlayerController.pause();
+              },
               primaryButtonAction: (ctx) {
+                _betterPlayerController.pause();
+
                 _fetchData();
               },
             );

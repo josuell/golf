@@ -60,13 +60,6 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
       BetterPlayerDataSourceType.network,
       provider.trainingFaultDetails.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      // cacheConfiguration: BetterPlayerCacheConfiguration(
-      //   useCache: true,
-      //   preCacheSize: 10 * 1024 * 1024,
-      //   maxCacheSize: 10 * 1024 * 1024,
-      //   maxCacheFileSize: 10 * 1024 * 1024,
-      //   key: provider.trainingFaultDetails.uuid!,
-      // ),
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
@@ -91,11 +84,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
-      _previousPlayerController!.pause();
-    }
+    _previousPlayerController!.pause();
   }
 
   @override

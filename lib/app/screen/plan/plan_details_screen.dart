@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
+import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -55,18 +56,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     super.initState();
     profileProvider = Provider.of<ProfilProvider>(context, listen: false);
     planProvider = Provider.of<PlanProvider>(context, listen: false);
-    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network,
-      planProvider.currentTraining!.videoUrl!,
-      videoFormat: BetterPlayerVideoFormat.hls,
-      // cacheConfiguration: BetterPlayerCacheConfiguration(
-      //   useCache: true,
-      //   preCacheSize: 10 * 1024 * 1024,
-      //   maxCacheSize: 10 * 1024 * 1024,
-      //   maxCacheFileSize: 10 * 1024 * 1024,
-      //   key: planProvider.currentTraining!.uuid!,
-      // ),
-    );
+    final betterPlayerDataSource = initVideoResource(plan: planProvider.currentTraining);
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
         autoPlay: true,
@@ -107,6 +97,17 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     _betterPlayerController.pause();
     _betterPlayerController.dispose();
     super.dispose();
+  }
+
+  BetterPlayerDataSource? initVideoResource({PlanDetailsModel? plan}) {
+    if (plan!.videoUrl != null) {
+      return BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        plan.videoUrl!,
+        videoFormat: BetterPlayerVideoFormat.hls,
+      );
+    }
+    return null;
   }
 
   Future<void> initParameter() async {
@@ -160,13 +161,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       BetterPlayerDataSource(
         BetterPlayerDataSourceType.network,
         videoUrl,
-        // cacheConfiguration: BetterPlayerCacheConfiguration(
-        //   useCache: true,
-        //   preCacheSize: 10 * 1024 * 1024,
-        //   maxCacheSize: 10 * 1024 * 1024,
-        //   maxCacheFileSize: 10 * 1024 * 1024,
-        //   key: planProvider.currentTraining!.uuid!,
-        // ),
         placeholder: CustomCachedImage(
           imageUrl: planProvider.currentTraining!.videoThumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
@@ -258,10 +252,17 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                 const SizedBox(
                   height: 24,
                 ),
-                BetterPlayer(
-                  key: _betterPlayerKey,
-                  controller: _betterPlayerController,
-                ),
+                planProvider.currentTraining!.videoUrl != null
+                    ? BetterPlayer(
+                        key: _betterPlayerKey,
+                        controller: _betterPlayerController,
+                      )
+                    : AspectRatio(
+                        aspectRatio: 16 / 9,
+                        child: CustomCachedImage(
+                          imageUrl: planProvider.currentTraining!.videoThumbnail!,
+                        ),
+                      ),
                 Expanded(
                   child: Container(
                     color: ColorsPallete.blue80,
@@ -441,37 +442,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                         isSuccessful: true,
                                       )
                                           .then((onValue) {
-                                        DialogUtils.showMessageDialog(
-                                          context,
-                                          text: word.congratulationMessage,
-                                          dialogType: DialogType.success,
-                                          primaryButtonText: word.nextExercice,
-                                          autoCloseOnSencondButtonClicked: true,
-                                          autoCloseOnPrimaryButtonClicked: true,
-                                          primaryButtonIsVisible: (provider.trainingToDo.isNotEmpty),
-                                          primaryButtonColor: ColorsPallete.blue80,
-                                          secondaryButtonText: word.finishTraining,
-                                          secondaryButtonColor: ColorsPallete.green60,
-                                          primaryButtonAction: (ctx) async {
-                                            provider.changeTrainingStatus(
-                                              TrainingSuccessfulStatus.success,
-                                            );
-                                            provider.nextTraining();
-                                            duration = await getLastTrackSaved();
-                                            setState(() {
-                                              durationString = FormatStringUtils.formatDuration(duration);
-                                              print("object");
-                                            });
-                                            nextVideo(
-                                              provider.currentTraining!.videoUrl!,
-                                            );
-                                          },
-                                          secondaryButtonAction: (ctx) {
-                                            setState(() {
-                                              isTrainingFinished = true;
-                                            });
-                                          },
-                                        );
+                                        onPressSuccess(provider, word);
                                       });
                                     },
                                   ),
@@ -490,36 +461,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                         isSuccessful: false,
                                       )
                                           .then((onValue) {
-                                        DialogUtils.showMessageDialog(
-                                          context,
-                                          text: word.deceptionMessage,
-                                          dialogType: DialogType.info,
-                                          primaryButtonText: word.nextExercice,
-                                          autoCloseOnPrimaryButtonClicked: true,
-                                          autoCloseOnSencondButtonClicked: true,
-                                          primaryButtonIsVisible: (provider.trainingToDo.isNotEmpty),
-                                          primaryButtonColor: ColorsPallete.blue80,
-                                          secondaryButtonText: word.finishTraining,
-                                          secondaryButtonColor: ColorsPallete.green60,
-                                          primaryButtonAction: (ctx) async {
-                                            provider.changeTrainingStatus(
-                                              TrainingSuccessfulStatus.failed,
-                                            );
-                                            provider.nextTraining();
-                                            duration = await getLastTrackSaved();
-                                            setState(() {
-                                              durationString = FormatStringUtils.formatDuration(duration);
-                                            });
-                                            nextVideo(
-                                              provider.currentTraining!.videoUrl!,
-                                            );
-                                          },
-                                          secondaryButtonAction: (ctx) {
-                                            setState(() {
-                                              isTrainingFinished = true;
-                                            });
-                                          },
-                                        );
+                                        onPressFailed(provider, word);
                                       });
                                     },
                                   ),
@@ -538,5 +480,75 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
         ),
       );
     });
+  }
+
+  void onPressSuccess(PlanProvider provider, AppLocalizations word) {
+    DialogUtils.showMessageDialog(
+      context,
+      text: word.congratulationMessage,
+      dialogType: DialogType.success,
+      primaryButtonText: word.nextExercice,
+      autoCloseOnSencondButtonClicked: true,
+      autoCloseOnPrimaryButtonClicked: true,
+      primaryButtonIsVisible: (provider.trainingToDo.isNotEmpty),
+      primaryButtonColor: ColorsPallete.blue80,
+      secondaryButtonText: word.finishTraining,
+      secondaryButtonColor: ColorsPallete.green60,
+      primaryButtonAction: (ctx) async {
+        provider.changeTrainingStatus(
+          TrainingSuccessfulStatus.success,
+        );
+        provider.nextTraining();
+        duration = await getLastTrackSaved();
+        setState(() {
+          durationString = FormatStringUtils.formatDuration(duration);
+        });
+        if (provider.currentTraining!.videoUrl != null) {
+          nextVideo(
+            provider.currentTraining!.videoUrl!,
+          );
+        }
+      },
+      secondaryButtonAction: (ctx) {
+        setState(() {
+          isTrainingFinished = true;
+        });
+      },
+    );
+  }
+
+  void onPressFailed(PlanProvider provider, AppLocalizations word) {
+    DialogUtils.showMessageDialog(
+      context,
+      text: word.deceptionMessage,
+      dialogType: DialogType.info,
+      primaryButtonText: word.nextExercice,
+      autoCloseOnPrimaryButtonClicked: true,
+      autoCloseOnSencondButtonClicked: true,
+      primaryButtonIsVisible: (provider.trainingToDo.isNotEmpty),
+      primaryButtonColor: ColorsPallete.blue80,
+      secondaryButtonText: word.finishTraining,
+      secondaryButtonColor: ColorsPallete.green60,
+      primaryButtonAction: (ctx) async {
+        provider.changeTrainingStatus(
+          TrainingSuccessfulStatus.failed,
+        );
+        provider.nextTraining();
+        duration = await getLastTrackSaved();
+        setState(() {
+          durationString = FormatStringUtils.formatDuration(duration);
+        });
+        if (provider.currentTraining!.videoUrl != null) {
+          nextVideo(
+            provider.currentTraining!.videoUrl!,
+          );
+        }
+      },
+      secondaryButtonAction: (ctx) {
+        setState(() {
+          isTrainingFinished = true;
+        });
+      },
+    );
   }
 }

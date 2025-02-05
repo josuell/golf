@@ -101,7 +101,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                     value: provider.calculateAverageHCP(
                                       provider.practicePercentList.map((element) => element.value).toList(),
                                     ),
-                                    index: "HCP",
+                                    index: (word.hcp).toUpperCase(),
                                   ),
                                   const Gap(16),
                                   CustomTextButton(
@@ -138,7 +138,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                         flex: 2,
                                         child: PracticeSectorGame(
                                           title: word.putting,
-                                          value: puttingAverageValue == null ? "-" : "${puttingAverageValue!.toStringAsFixed(1)} hcp",
+                                          value: puttingAverageValue == null ? "-" : "${puttingAverageValue!.toStringAsFixed(1)} ${word.hcp}",
                                           color: ColorsPallete.orange60,
                                           image: Image.asset(
                                             AppImageAssets.putter1,
@@ -172,7 +172,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           padding: const EdgeInsets.symmetric(vertical: 20.0),
                                           child: PracticeSectorGame(
                                             title: word.autGreenText,
-                                            value: autGreenAverageValue == null ? "-" : "${autGreenAverageValue!.toStringAsFixed(1)} hcp",
+                                            value: autGreenAverageValue == null ? "-" : "${autGreenAverageValue!.toStringAsFixed(1)} ${word.hcp}",
                                             color: ColorsPallete.green60,
                                             image: Image.asset(
                                               AppImageAssets.putter2,
@@ -209,7 +209,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           padding: const EdgeInsets.symmetric(vertical: 20.0),
                                           child: PracticeSectorGame(
                                             title: word.attGreenText,
-                                            value: attGreenAverageValue == null ? "-" : "${attGreenAverageValue!.toStringAsFixed(1)} hcp",
+                                            value: attGreenAverageValue == null ? "-" : "${attGreenAverageValue!.toStringAsFixed(1)} ${word.hcp}",
                                             color: ColorsPallete.purple60,
                                             image: Image.asset(
                                               AppImageAssets.putter3,
@@ -245,7 +245,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           padding: const EdgeInsets.symmetric(vertical: 20.0),
                                           child: PracticeSectorGame(
                                             title: word.faceOff,
-                                            value: faceOffAverageValue == null ? "-" : "${faceOffAverageValue!.toStringAsFixed(1)} hcp",
+                                            value: faceOffAverageValue == null ? "-" : "${faceOffAverageValue!.toStringAsFixed(1)} ${word.hcp}",
                                             color: ColorsPallete.blue30,
                                             image: Image.asset(
                                               AppImageAssets.putter4,

@@ -49,31 +49,32 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
       appBar: AppBar(
         toolbarHeight: 0,
       ),
-      body: SafeArea(
-        child: Column(
-          children: [
-            Expanded(
-              child: Column(
-                children: [
-                  InlineCalendar(
-                    selectedDate: selectedDate,
-                    onSelectedDate: (DateTime date, DateTime start, DateTime end) {
-                      selectedDate = date;
-                      startWeek = startWeek;
-                      endWeek = end;
-                      _getTrainingOfTheDay();
-                    },
+      body: Column(
+        children: [
+          Expanded(
+            child: Column(
+              children: [
+                InlineCalendar(
+                  selectedDate: selectedDate,
+                  onSelectedDate: (DateTime date, DateTime start, DateTime end) {
+                    selectedDate = date;
+                    startWeek = startWeek;
+                    endWeek = end;
+                    _getTrainingOfTheDay();
+                  },
+                ),
+                Expanded(
+                  child: PlanHomeLayout(
+                    start: startWeek,
+                    end: endWeek,
                   ),
-                  Expanded(
-                    child: PlanHomeLayout(
-                      start: startWeek,
-                      end: endWeek,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
-            ExpandedBottomBar(
+          ),
+          SafeArea(
+            top: false,
+            child: ExpandedBottomBar(
               iconColor: ColorsPallete.blue80,
               iconSize: 23,
               child: Column(
@@ -116,9 +117,9 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                   ),
                 ],
               ),
-            )
-          ],
-        ),
+            ),
+          )
+        ],
       ),
     );
   }

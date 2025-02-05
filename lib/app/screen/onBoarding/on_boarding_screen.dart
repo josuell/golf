@@ -46,7 +46,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   void listenDeepLink() async {
     linkSubscription = _appLinks.uriLinkStream.listen((link) {
       SchedulerBinding.instance.addPostFrameCallback((_) async {
-        Uri? deepLink = await _appLinks.getLatestAppLink();
+        Uri? deepLink = await _appLinks.getLatestLink();
         if ((deepLink != null) && (deepLink.path == "/reset")) {
           String token = getResetPasswordToken(deepLink);
           resetModalBottomSheet(token: token, isEmailScreen: false);

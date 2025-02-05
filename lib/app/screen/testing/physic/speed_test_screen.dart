@@ -122,8 +122,8 @@ class _SpeedTestState extends State<SpeedTest> {
                   padding: const EdgeInsets.only(bottom: 13.0),
                   child: SizedBox(
                     width: MediaQuery.of(context).size.width,
-                    child: const CustomAppBar(
-                      title: "Test de vitesse",
+                    child: CustomAppBar(
+                      title: word.speedTesting,
                     ),
                   ),
                 ),
@@ -207,18 +207,18 @@ class _SpeedTestState extends State<SpeedTest> {
                                                   color: Colors.transparent,
                                                 ),
                                               ),
-                                              hintText: 'Votre distance TOTAL au driver',
+                                              hintText: word.totalDriver,
                                               hintStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                                             ),
                                             keyboardType: TextInputType.number,
                                             style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 18),
                                             validator: (String? value) {
                                               if (value == null || value.isEmpty) {
-                                                return 'Veuillez remplir ce champ';
+                                                return word.fillBlanc;
                                               } else if (int.parse(value) < 0) {
-                                                return 'Trop peu';
+                                                return word.less;
                                               } else if (int.parse(value) > 400) {
-                                                return 'Il doit être inférieur à 400';
+                                                return word.belowFourHundred;
                                               }
                                               return null;
                                             },

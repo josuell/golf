@@ -183,6 +183,7 @@ class PlanProvider with ChangeNotifier {
       planHours = await _planService.getTimePlanDuration();
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }
@@ -194,6 +195,7 @@ class PlanProvider with ChangeNotifier {
       trainingDataPlan = await _planService.getSectorThemePlan();
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }
@@ -238,6 +240,7 @@ class PlanProvider with ChangeNotifier {
       menuImportList = await _planService.getMenuImportList();
     } catch (e) {
       hasError = true;
+      throw Exception();
     } finally {
       changeLoading(false);
     }

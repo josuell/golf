@@ -44,6 +44,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
   bool showForm = true;
   bool isGetInfoLoading = true;
   UnderSubThemeModel? _underSubThemeModel;
+  bool hasError = false;
 
   @override
   void initState() {
@@ -69,6 +70,10 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
       ]).then((onValue) {
         setState(() {
           isGetInfoLoading = false;
+        });
+      }).catchError((value) {
+        setState(() {
+          hasError = true;
         });
       });
     });
@@ -104,7 +109,10 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
       builder: (context, planProvider, child) {
         SchedulerBinding.instance.addPostFrameCallback(
           (_) {
-            if (planProvider.hasError) {
+            if (planProvider.hasError || hasError) {
+              setState(() {
+                hasError = false;
+              });
               planProvider.resetError();
               DialogUtils.showMessageDialog(
                 context,
@@ -113,6 +121,11 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                 primaryButtonText: word.ok,
                 primaryButtonColor: ColorsPallete.green60,
                 autoCloseOnPrimaryButtonClicked: true,
+                primaryButtonAction: (context) {
+                  if (hasError) {
+                    Navigator.of(context).pop();
+                  }
+                },
               );
             }
           },
@@ -324,10 +337,10 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                                           date: DateTime.now(),
                                         ),
                                       ],
-                                    );
-
-                                    planProvider.clearPreCreatedPlanData();
-                                    Navigator.of(context).pop();
+                                    ).then((value) {
+                                      planProvider.clearPreCreatedPlanData();
+                                      Navigator.of(context).pop();
+                                    });
                                   });
                                 },
                               ),

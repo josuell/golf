@@ -43,7 +43,6 @@ class TestingHomeProvider with ChangeNotifier {
     try {
       changeLoading(true);
       physicReport = await service.getBalanceData(nameTest);
-      print('physicreport : ${physicReport!.distanceCarry}');
     } catch (e) {
       setErrorState(true);
       rethrow;
@@ -75,8 +74,7 @@ class TestingHomeProvider with ChangeNotifier {
   double? calculateAverageHCP(List<double?> hcpList) {
     List totalList = hcpList.where((element) => element != null).toList();
     if (totalList.isNotEmpty) {
-      double totalHCP =
-          hcpList.where((element) => element != null).reduce((a, b) => a! + b!)!;
+      double totalHCP = hcpList.where((element) => element != null).reduce((a, b) => a! + b!)!;
       double average = totalHCP / hcpList.where((element) => element != null).length;
       return average;
     }
@@ -100,8 +98,7 @@ class TestingHomeProvider with ChangeNotifier {
     }
   }
 
-  PercentTestingModel _setPercentTestingModel(
-      BuildContext context, PracticeStatsModel practice) {
+  PercentTestingModel _setPercentTestingModel(BuildContext context, PracticeStatsModel practice) {
     late PercentTestingModel model;
     switch (practice.gameSector) {
       case GameSector.putting:
@@ -114,8 +111,7 @@ class TestingHomeProvider with ChangeNotifier {
               practice.statsValue.map((value) => value.value).toList(),
             ),
           ),
-          label: StringUtils.gameSectorText(
-              practice.gameSector, AppLocalizations.of(context)!),
+          label: StringUtils.gameSectorText(practice.gameSector, AppLocalizations.of(context)!),
           color: ColorsPallete.orange60,
           gameSector: practice.gameSector,
         );
@@ -130,8 +126,7 @@ class TestingHomeProvider with ChangeNotifier {
               practice.statsValue.map((value) => value.value).toList(),
             ),
           ),
-          label: StringUtils.gameSectorText(
-              practice.gameSector, AppLocalizations.of(context)!),
+          label: StringUtils.gameSectorText(practice.gameSector, AppLocalizations.of(context)!),
           color: ColorsPallete.green50,
           gameSector: practice.gameSector,
         );
@@ -146,8 +141,7 @@ class TestingHomeProvider with ChangeNotifier {
               practice.statsValue.map((value) => value.value).toList(),
             ),
           ),
-          label: StringUtils.gameSectorText(
-              practice.gameSector, AppLocalizations.of(context)!),
+          label: StringUtils.gameSectorText(practice.gameSector, AppLocalizations.of(context)!),
           color: ColorsPallete.purple60,
           gameSector: practice.gameSector,
         );
@@ -162,8 +156,7 @@ class TestingHomeProvider with ChangeNotifier {
               practice.statsValue.map((value) => value.value).toList(),
             ),
           ),
-          label: StringUtils.gameSectorText(
-              practice.gameSector, AppLocalizations.of(context)!),
+          label: StringUtils.gameSectorText(practice.gameSector, AppLocalizations.of(context)!),
           color: ColorsPallete.blue30,
           gameSector: practice.gameSector,
         );
@@ -178,8 +171,7 @@ class TestingHomeProvider with ChangeNotifier {
               practice.statsValue.map((value) => value.value).toList(),
             ),
           ),
-          label: StringUtils.gameSectorText(
-              practice.gameSector, AppLocalizations.of(context)!),
+          label: StringUtils.gameSectorText(practice.gameSector, AppLocalizations.of(context)!),
           color: ColorsPallete.orange60,
           gameSector: practice.gameSector,
         );
@@ -191,7 +183,6 @@ class TestingHomeProvider with ChangeNotifier {
     try {
       changeLoading(true);
       testingHome = await service.getTestingHomeData();
-      print("testingHome $testingHome");
       setPercentListData(context, testingHome);
     } catch (e) {
       setErrorState(true);

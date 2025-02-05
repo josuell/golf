@@ -78,54 +78,52 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                       ),
                     ),
                     Padding(
-                      padding: const EdgeInsets.only(top: 60.0, left: 8, right: 8),
-                      child: Center(
-                        child: GridView.builder(
-                            gridDelegate:  SliverGridDelegateWithFixedCrossAxisCount(
-                              crossAxisCount: 2,
-                              crossAxisSpacing: 5.0,
-                              mainAxisSpacing: MediaQuery.of(context).size.width/30,
-                              // mainAxisExtent: 130,
-                            ),
-                            shrinkWrap: true,
-                            itemCount: testingProvider.practiceHomeList.length,
-                            itemBuilder: (BuildContext context, int index) {
-                              return Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Container(
-                                  decoration: BoxDecoration(
-                                    color: Colors.white,
-                                    borderRadius: BorderRadius.circular(16),
-                                    border: Border.all(color: ColorsPallete.blue80),
-                                  ),
-                                  child: InkWell(
-                                    onTap: () {
-                                      testingProvider.gameId = index;
-                                      redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon);
-                                    },
-                                    child: Column(
-                                      children: [
-                                        Expanded(
-                                          child: SizedBox(height: 75, width: 75, child: Image.network(testingProvider.practiceHomeList[index].icon)),
+                      padding: const EdgeInsets.only(top: 60.0, left: 12, right: 12),
+                      child: GridView.builder(
+                          gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
+                            crossAxisCount: 2,
+                            crossAxisSpacing: 5.0,
+                            mainAxisSpacing: 5.0,
+                            // mainAxisExtent: 130,
+                          ),
+                          shrinkWrap: true,
+                          itemCount: testingProvider.practiceHomeList.length,
+                          itemBuilder: (BuildContext context, int index) {
+                            return Padding(
+                              padding: const EdgeInsets.all(8.0),
+                              child: Container(
+                                decoration: BoxDecoration(
+                                  color: Colors.white,
+                                  borderRadius: BorderRadius.circular(16),
+                                  border: Border.all(color: ColorsPallete.blue80),
+                                ),
+                                child: InkWell(
+                                  onTap: () {
+                                    testingProvider.gameId = index;
+                                    redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon);
+                                  },
+                                  child: Column(
+                                    children: [
+                                      Expanded(
+                                        child: SizedBox(height: 75, width: 75, child: Image.network(testingProvider.practiceHomeList[index].icon)),
+                                      ),
+                                      Center(
+                                        child: Text(
+                                          testingProvider.practiceHomeList[index].title,
+                                          maxLines: 2,
+                                          textAlign: TextAlign.center,
+                                          softWrap: true,
+                                          overflow: TextOverflow.ellipsis,
+                                          style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                                         ),
-                                        Center(
-                                          child: Text(
-                                            testingProvider.practiceHomeList[index].title,
-                                            maxLines: 2,
-                                            textAlign: TextAlign.center,
-                                            softWrap: true,
-                                            overflow: TextOverflow.ellipsis,
-                                            style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
-                                          ),
-                                        ),
-                                        const Gap(10),
-                                      ],
-                                    ),
+                                      ),
+                                      const Gap(10),
+                                    ],
                                   ),
                                 ),
-                              );
-                            }),
-                      ),
+                              ),
+                            );
+                          }),
                     )
                   ],
                 ),

@@ -124,7 +124,6 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
     if (newDay > daysInNewMonth) {
       newDay = daysInNewMonth;
     }
-    print("datetime in switch month: ${DateTime(newYear, newMonth, newDay)}");
     return DateTime(newYear, newMonth, newDay);
   }
 
@@ -165,7 +164,6 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                     onPressed: () {
                       setState(() {
                         selectedMonth = subtractMonth(selectedMonth);
-                        print("left");
                       });
                     },
                     icon: const Icon(
@@ -259,7 +257,6 @@ class _CustomInlineCalendarState extends State<CustomInlineCalendar> {
                                         setState(() {
                                           selectedDate = date;
                                           months = months[selectedDate.month - 1];
-                                          print("selected month : ${selectedDate.year} ${months[selectedDate.month - 1]}");
                                         });
                                         final (startWeek, endWeek) = weekCorners();
                                         widget.onSelectedDate(selectedDate, startWeek, endWeek);

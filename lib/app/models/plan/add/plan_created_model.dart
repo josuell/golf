@@ -53,14 +53,18 @@ class PlanCreatedModel {
   }
 
   Map<String, dynamic> toJson() {
-    return {
+    final Map<String, dynamic> data = {
       'date': date.toString(),
       'duration': duration!.id,
       'navigation': navigation.trainingIndex,
       'sector': sectorPlanModel!.uuid,
       'theme': theme!.uuid,
-      'video': video!.videoUuid,
       'isWeekly': isWeekly
     };
+
+    if (video != null) {
+      data['video'] = video!.videoUuid;
+    }
+    return data;
   }
 }
