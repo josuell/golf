@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/progression/progression_service.dart';
+import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_video_model.dart';
@@ -13,6 +14,7 @@ class ProgressionProvider with ChangeNotifier {
   String errorMessage = "";
   bool hasError = false;
   final ProgressionService _service = ProgressionService();
+  MonthProgressionModel monthProgressionModel = MonthProgressionModel();
 
   ObjectiveModel objectiveModel = ObjectiveModel();
 
@@ -113,6 +115,19 @@ class ProgressionProvider with ChangeNotifier {
       if (fetchError) {
         hasError = true;
       }
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> getCurveProgressionStats() async {
+    try {
+      onLoading(true);
+      var result = await _service.getCurveProgressionStats();
+      monthProgressionModel = result;
+      notifyListeners();
+    } catch (error) {
       throw Exception(error);
     } finally {
       onLoading(false);
