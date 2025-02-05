@@ -26,7 +26,7 @@ class PlanAddedCard extends StatefulWidget {
     this.isEditable = true,
     this.onEdit,
     this.onDelete,
-    required this.video,
+    this.video,
   });
 
   @override
@@ -153,22 +153,24 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                     const SizedBox(
                       width: 16,
                     ),
-                    SizedBox(
-                      height: 90,
-                      width: 90,
-                      child: VideoDetailsPreview(
-                        defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
-                        playIconSize: 30,
-                        onThumbnailClicked: () {
-                          VideoUtils.displayVideo(
-                            context: context,
-                            videoUrl: widget.planCreatedModel.video!.videoUrl!,
-                            defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
-                            format: BetterPlayerVideoFormat.hls,
-                          );
-                        },
-                      ),
-                    ),
+                    widget.planCreatedModel.video != null
+                        ? SizedBox(
+                            height: 90,
+                            width: 90,
+                            child: VideoDetailsPreview(
+                              defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
+                              playIconSize: 30,
+                              onThumbnailClicked: () {
+                                VideoUtils.displayVideo(
+                                  context: context,
+                                  videoUrl: widget.planCreatedModel.video!.videoUrl!,
+                                  defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
+                                  format: BetterPlayerVideoFormat.hls,
+                                );
+                              },
+                            ),
+                          )
+                        : Container(),
                     const SizedBox(
                       width: 10,
                     ),
@@ -176,23 +178,24 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                       child: Column(
                         crossAxisAlignment: CrossAxisAlignment.start,
                         children: [
-                          Text(
-                            FormatStringUtils.formatDateToLong(
-                              widget.planCreatedModel.date!,
-                              Localizations.localeOf(context),
+                          RichText(
+                            text: TextSpan(
+                              children: [
+                                TextSpan(
+                                  text: FormatStringUtils.formatDateToLong(
+                                    widget.planCreatedModel.date!,
+                                    Localizations.localeOf(context),
+                                  ),
+                                  style: textStyle,
+                                ),
+                                TextSpan(
+                                  text: ' ${word.at} ${FormatStringUtils.formatTime(
+                                    widget.planCreatedModel.date!,
+                                  )}',
+                                  style: textStyle,
+                                ),
+                              ],
                             ),
-                            style: textStyle,
-                          ),
-                          const SizedBox(
-                            height: 4,
-                          ),
-                          Text(
-                            '${word.at} ${FormatStringUtils.formatTime(
-                              widget.planCreatedModel.date!,
-                            )}',
-                            maxLines: 1,
-                            overflow: TextOverflow.ellipsis,
-                            style: textStyle,
                           ),
                           const SizedBox(
                             height: 4,

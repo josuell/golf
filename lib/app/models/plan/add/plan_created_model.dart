@@ -63,7 +63,7 @@ class PlanCreatedModel {
     };
 
     if (video != null) {
-      data['video'] = video!.uuid;
+      data['video'] = video!.videoUuid;
     }
     return data;
   }

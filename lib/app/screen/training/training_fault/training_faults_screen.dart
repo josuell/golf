@@ -123,7 +123,12 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
               primaryButtonText: word.yes,
               primaryButtonColor: ColorsPallete.green60,
               secondaryButtonText: word.no,
+              secondaryButtonAction: (context) {
+                _betterPlayerController.pause();
+              },
               primaryButtonAction: (ctx) {
+                _betterPlayerController.pause();
+
                 _fetchData();
               },
             );
