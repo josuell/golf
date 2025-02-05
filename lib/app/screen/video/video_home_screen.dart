@@ -18,8 +18,18 @@ class _VideoHomeScreenState extends State<VideoHomeScreen> {
           padding: const EdgeInsets.only(left: 16, right: 16, bottom: 16),
           height: MediaQuery.of(context).size.height - 100,
           child: Center(
-            child: NoDataBloc(
-              text: AppLocalizations.of(context)!.comingSoon,
+            child: Column(
+              children: [
+                NoDataBloc(
+                  text: AppLocalizations.of(context)!.comingSoon,
+                ),
+                TextButton(
+                  onPressed: () {
+                    throw Exception("Test Exception");
+                  },
+                  child: const Text("Throw Test Exception"),
+                ),
+              ],
             ),
           ),
         ),

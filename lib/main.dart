@@ -1,9 +1,11 @@
 import 'dart:async';
+import 'dart:ui';
 
 import 'package:app_links/app_links.dart';
 import 'package:connectivity_plus/connectivity_plus.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:firebase_core/firebase_core.dart';
+import 'package:firebase_crashlytics/firebase_crashlytics.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -91,6 +93,12 @@ void main() async {
       );
     }
   });
+
+  FlutterError.onError = FirebaseCrashlytics.instance.recordFlutterFatalError;
+  PlatformDispatcher.instance.onError = (error, stack) {
+    FirebaseCrashlytics.instance.recordError(error, stack, fatal: true);
+    return true;
+  };
 
   runApp(
     MultiProvider(
@@ -217,7 +225,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   void listenDeepLink() async {
     linkSubscription = _appLinks.uriLinkStream.listen((link) {
       SchedulerBinding.instance.addPostFrameCallback((_) async {
-        Uri? deepLink = await _appLinks.getLatestAppLink();
+        Uri? deepLink = await _appLinks.getLatestLink();
         if ((deepLink != null) && (deepLink.path == "/share")) {
           Map<String, String> query = deepLink.queryParameters;
           // ignore: use_build_context_synchronously

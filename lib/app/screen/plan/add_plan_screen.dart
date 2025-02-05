@@ -122,7 +122,9 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                 primaryButtonColor: ColorsPallete.green60,
                 autoCloseOnPrimaryButtonClicked: true,
                 primaryButtonAction: (context) {
-                  Navigator.of(context).pop();
+                  if (hasError) {
+                    Navigator.of(context).pop();
+                  }
                 },
               );
             }
@@ -335,10 +337,10 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                                           date: DateTime.now(),
                                         ),
                                       ],
-                                    );
-
-                                    planProvider.clearPreCreatedPlanData();
-                                    Navigator.of(context).pop();
+                                    ).then((value) {
+                                      planProvider.clearPreCreatedPlanData();
+                                      Navigator.of(context).pop();
+                                    });
                                   });
                                 },
                               ),
