@@ -55,6 +55,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
     profilModel = ProfilModel(
+      age: profilProvider.profil.age,
       email: profilProvider.profil.imageUrl,
       imageUrl: profilProvider.profil.imageUrl,
       lastname: profilProvider.profil.lastname,
@@ -63,6 +64,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
       phone: profilProvider.profil.phone,
       country: profilProvider.profil.country,
       city: profilProvider.profil.city,
+      trainingElapsedTime: profilProvider.profil.trainingElapsedTime,
+      trainingCount: profilProvider.profil.trainingCount,
       userParameters: UserParametersModel(
         hcp: profilProvider.profil.userParameters!.hcp,
       ),

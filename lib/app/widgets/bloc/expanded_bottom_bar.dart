@@ -94,26 +94,12 @@ class _ExpandedBottomBarState extends State<ExpandedBottomBar> with TickerProvid
                           size: widget.iconSize ?? 14,
                           color: widget.iconColor ?? ColorsPallete.blue90,
                         )
-                      // ? SvgPicture.asset(
-                      //     key: const ValueKey('icon2'),
-                      //     AppIconAssets.chevronUp,
-                      //     width: widget.iconSize ?? 14,
-                      //     height: widget.iconSize ?? 14,
-                      //     fit: BoxFit.cover,
-                      //   )
                       : Icon(
                           FontAwesomeIcons.chevronDown,
                           key: const ValueKey('icon1'),
                           size: widget.iconSize ?? 14,
                           color: widget.iconColor ?? ColorsPallete.blue90,
                         ),
-                  // : SvgPicture.asset(
-                  //     key: const ValueKey('icon1'),
-                  //     AppIconAssets.chevronDown,
-                  //     width: widget.iconSize ?? 14,
-                  //     height: widget.iconSize ?? 14,
-                  //     fit: BoxFit.cover,
-                  //   ),
                 ),
                 onPressed: () {
                   setState(() {

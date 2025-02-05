@@ -80,10 +80,9 @@ class _HomeHeaderPageState extends State<HomeHeaderPage> {
                         itemBuilder: (context, gridIndex) {
                           PercentTestingModel model = pages[pageIndex][gridIndex];
                           return CustomCircularProgress(
-                            labelValue:
-                                model.value == null ? "-" : (model.value! < 100 ? model.value!.toStringAsFixed(1) : model.value!.toStringAsFixed(0)),
+                            labelValue: model.value == null ? "-" : (model.value! < 100 ? model.value!.toStringAsFixed(1) : "100"),
                             radius: itemSize,
-                            percent: model.percent != null ? model.percent! / 100 : 0,
+                            percent: model.percent != null ? ((model.percent! / 100) < 1 ? (model.percent! / 100) : 1) : 0,
                             labelIndicator: model.label,
                             labelValueStyle: textTheme.titleLarge!.copyWith(
                               fontSize: 23,

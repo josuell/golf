@@ -2,6 +2,7 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/scoring_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/expansion_tile_question.dart';
@@ -36,6 +37,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   late TestModel test;
   List<TestingModel> models = [];
   String urlVideo = "";
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -43,32 +45,44 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
     test = widget.choosingTest;
     models = test.testing;
     urlVideo = test.videoUrl!;
-    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network,
-      urlVideo,
-      videoFormat: BetterPlayerVideoFormat.hls,
-    );
-    _betterPlayerController = BetterPlayerController(
-      const BetterPlayerConfiguration(
-        autoPlay: true,
-        showPlaceholderUntilPlay: true,
-        autoDispose: false,
-        autoDetectFullscreenDeviceOrientation: true,
-        autoDetectFullscreenAspectRatio: true,
-        deviceOrientationsAfterFullScreen: [
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ],
-        deviceOrientationsOnFullScreen: [
-          DeviceOrientation.landscapeLeft,
-          DeviceOrientation.landscapeRight,
-        ],
-      ),
-      betterPlayerDataSource: betterPlayerDataSource,
-    );
-    _previousController = widget.previousController;
-    if (_previousController != null) {
-      _previousController!.addEventsListener(_previousControllerListener);
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        urlVideo,
+        videoFormat: BetterPlayerVideoFormat.hls,
+      );
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
+          autoPlay: false,
+          showPlaceholderUntilPlay: true,
+          autoDispose: true,
+          autoDetectFullscreenDeviceOrientation: true,
+          autoDetectFullscreenAspectRatio: true,
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ],
+          deviceOrientationsOnFullScreen: [
+            DeviceOrientation.landscapeLeft,
+            DeviceOrientation.landscapeRight,
+          ],
+        ),
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
+      _previousController = widget.previousController;
+      if (_previousController != null) {
+        _previousController!.addEventsListener(_previousControllerListener);
+      }
+      _betterPlayerController!.addEventsListener(_betterPlayerControllerListener);
+    });
+  }
+
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController!.play();
+      setState(() {
+        forcePlay = true;
+      });
     }
   }
 
@@ -83,8 +97,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
     super.dispose();
   }
 
@@ -92,7 +105,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
-      value: SystemUiOverlayStyle.dark,
+      value: SystemUiOverlayStyle.light,
       child: Scaffold(
         body: Consumer<TestingProvider>(
           builder: (context, provider, child) {
@@ -118,9 +131,23 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                     Stack(
                       alignment: Alignment.center,
                       children: [
-                        CustomBetterPlayer(
-                          controller: _betterPlayerController!,
-                        ),
+                        _betterPlayerController != null
+                            ? CustomBetterPlayer(
+                                controller: _betterPlayerController!,
+                              )
+                            : AspectRatio(
+                                aspectRatio: 16 / 9,
+                                child: Container(
+                                  color: Colors.black,
+                                  height: double.maxFinite,
+                                  width: double.maxFinite,
+                                  child: const Center(
+                                    child: CircularProgressIndicator(
+                                      color: Colors.white,
+                                    ),
+                                  ),
+                                ),
+                              ),
                         Positioned(
                           top: 40,
                           child: SizedBox(
@@ -165,7 +192,8 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                                 },
                               );
                             },
-                          )
+                          ),
+                          const Gap(28),
                         ],
                       ),
                     )

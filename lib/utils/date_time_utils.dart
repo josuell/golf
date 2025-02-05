@@ -19,6 +19,15 @@ class DateTimeUtils {
     return Duration(minutes: minutes, seconds: seconds);
   }
 
+  static String formatSecondToHour(int totalSeconds) {
+    int hours = totalSeconds ~/ 3600;
+    int minutes = (totalSeconds % 3600) ~/ 60;
+
+    final hourFormat = hours.toString().padLeft(2, '0');
+    final minuteFormat = minutes.toString().padLeft(2, '0');
+    return "${hourFormat}h$minuteFormat";
+  }
+
   static DateTime parseStringToDateTime(String dateTimeString) {
     DateTime parsedDateTime = DateTime.parse(dateTimeString);
     return parsedDateTime;

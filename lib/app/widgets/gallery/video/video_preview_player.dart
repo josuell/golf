@@ -52,6 +52,7 @@ class _VideoPreviewPlayerState extends State<VideoPreviewPlayer> {
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
         autoPlay: true,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [

@@ -36,44 +36,52 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   late OptionModel test;
   late String testName;
   final ScrollController _scrollController = ScrollController();
+  bool forcePlay = false;
 
   @override
   void initState() {
     super.initState();
     test = widget.exerciseTest;
     testName = widget.exerciseTest.name;
-
-    BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
-      BetterPlayerDataSourceType.network,
-      test.videoUrl,
-      videoFormat: BetterPlayerVideoFormat.hls,
-    );
-
-    _betterPlayerController = BetterPlayerController(
-      const BetterPlayerConfiguration(
-        autoPlay: true,
-        autoDispose: false,
-        showPlaceholderUntilPlay: true,
-        autoDetectFullscreenDeviceOrientation: true,
-        autoDetectFullscreenAspectRatio: true,
-        deviceOrientationsAfterFullScreen: [
-          DeviceOrientation.portraitUp,
-          DeviceOrientation.portraitDown,
-        ],
-        deviceOrientationsOnFullScreen: [
-          DeviceOrientation.landscapeLeft,
-          DeviceOrientation.landscapeRight,
-        ],
-      ),
-      betterPlayerDataSource: betterPlayerDataSource,
-    );
-
     SchedulerBinding.instance.addPostFrameCallback((_) {
-      _scrollToBottom();
+      BetterPlayerDataSource betterPlayerDataSource = BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        test.videoUrl,
+        videoFormat: BetterPlayerVideoFormat.hls,
+      );
+
+      _betterPlayerController = BetterPlayerController(
+        const BetterPlayerConfiguration(
+          autoPlay: false,
+          autoDispose: true,
+          showPlaceholderUntilPlay: true,
+          autoDetectFullscreenDeviceOrientation: true,
+          autoDetectFullscreenAspectRatio: true,
+          deviceOrientationsAfterFullScreen: [
+            DeviceOrientation.portraitUp,
+            DeviceOrientation.portraitDown,
+          ],
+          deviceOrientationsOnFullScreen: [
+            DeviceOrientation.landscapeLeft,
+            DeviceOrientation.landscapeRight,
+          ],
+        ),
+        betterPlayerDataSource: betterPlayerDataSource,
+      );
+      _previousController = widget.previousController;
+      if (_previousController != null) {
+        _previousController!.addEventsListener(_previousControllerListener);
+      }
+      _betterPlayerController!.addEventsListener(_betterPlayerControllerListener);
     });
-    _previousController = widget.previousController;
-    if (_previousController != null) {
-      _previousController!.addEventsListener(_previousControllerListener);
+  }
+
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController!.play();
+      setState(() {
+        forcePlay = true;
+      });
     }
   }
 
@@ -86,9 +94,10 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   @override
   void dispose() {
     super.dispose();
-    _previousController!.removeEventsListener(_previousControllerListener);
-    _betterPlayerController?.pause();
-    _betterPlayerController!.dispose();
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
   }
 
   @override
@@ -118,7 +127,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
           );
 
           return PopScope(
-            canPop:true,
+            canPop: true,
             child: SafeArea(
               child: Stack(
                 children: [
@@ -141,12 +150,26 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                                 ),
                               ),
                             ),
-                            SafeArea(
-                              bottom: false,
-                              child: CustomBetterPlayer(
-                                controller: _betterPlayerController!,
-                              ),
-                            ),
+                            _betterPlayerController != null
+                                ? SafeArea(
+                                    bottom: false,
+                                    child: CustomBetterPlayer(
+                                      controller: _betterPlayerController!,
+                                    ),
+                                  )
+                                : AspectRatio(
+                                    aspectRatio: 16 / 9,
+                                    child: Container(
+                                      color: Colors.black,
+                                      height: double.maxFinite,
+                                      width: double.maxFinite,
+                                      child: const Center(
+                                        child: CircularProgressIndicator(
+                                          color: Colors.white,
+                                        ),
+                                      ),
+                                    ),
+                                  ),
                           ],
                         ),
                         (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)

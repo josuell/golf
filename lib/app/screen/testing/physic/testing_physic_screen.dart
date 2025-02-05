@@ -58,6 +58,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   int selectedGenderId = 0;
   List<ScoreRangeModel> scoreRanges = [];
   bool isSkillPowerAndGenderSelected = false;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -166,8 +167,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         showPlaceholderUntilPlay: true,
+        allowedScreenSleep: false,
         autoDispose: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -186,19 +188,30 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     if (_previousController != null) {
       _previousController!.addEventsListener(_previousControllerListener);
     }
+    _betterPlayerController!.addEventsListener(_betterPlayerControllerListener);
+  }
+
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController!.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
-      _previousController!.pause();
-    }
+    _previousController!.pause();
   }
 
   @override
   void dispose() {
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
+    _betterPlayerController!.pause();
+    _betterPlayerController!.dispose();
     super.dispose();
   }
 
@@ -265,7 +278,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           ? CustomBetterPlayer(
               controller: _betterPlayerController!,
             )
-          : Container(),
+          : AspectRatio(
+              aspectRatio: 16 / 9,
+              child: Container(
+                color: Colors.black,
+                height: double.maxFinite,
+                width: double.maxFinite,
+                child: const Center(
+                  child: CircularProgressIndicator(
+                    color: Colors.white,
+                  ),
+                ),
+              ),
+            ),
     );
   }
 
@@ -291,6 +316,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Text _buildTestTitle(TextTheme textTheme) {
     return Text(
       currentStep != null ? currentStep!.testName : "",
+      textAlign: TextAlign.center,
       style: textTheme.titleLarge!.copyWith(
         fontWeight: FontWeight.bold,
         color: Colors.white,
@@ -315,7 +341,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             child: SliderProgression(
               maProgression: currentStep != null ? currentStep!.percentage! : 0,
               totalHcpLevel: const ['', '', ''],
-              isSpeed: false,
             ),
           ),
           const Gap(4),
@@ -555,16 +580,16 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   void redirectToPhysicReport(AppLocalizations word) {
-    Navigator.push(
-        context,
-        MaterialPageRoute(
-          builder: (_) => PhysicReportScreen(
-            previousController: _betterPlayerController,
-            physicReport: provider.physicReport,
-            title: "${word.report} $skillLabel",
-            totalHcpLevel: const ['', '', ''],
-            isSpeed: false,
-          ),
-        ));
+    Navigator.of(context).push(
+      MaterialPageRoute(
+        builder: (_) => PhysicReportScreen(
+          previousController: _betterPlayerController,
+          physicReport: provider.physicReport,
+          title: "${word.report} $skillLabel",
+          totalHcpLevel: const ['', '', ''],
+          isSpeed: false,
+        ),
+      ),
+    );
   }
 }

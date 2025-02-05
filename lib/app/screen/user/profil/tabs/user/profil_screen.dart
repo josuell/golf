@@ -23,6 +23,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
+import 'package:inside_golf_mobile/utils/date_time_utils.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
@@ -241,7 +242,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        "24",
+                                        profilProvider.profil.trainingCount.toString(),
                                         style: textTheme.titleSmall,
                                       ),
                                       Text(
@@ -263,7 +264,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        "4h45",
+                                        DateTimeUtils.formatSecondToHour(profilProvider.profil.trainingElapsedTime!),
                                         style: textTheme.titleSmall,
                                       ),
                                       Text(

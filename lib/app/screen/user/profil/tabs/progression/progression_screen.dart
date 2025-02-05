@@ -4,6 +4,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/progression_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress.dart';
@@ -14,7 +15,9 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:intl/intl.dart';
 import 'package:provider/provider.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 
 import '../../../../../widgets/dialog/message_dialog.dart';
 
@@ -25,13 +28,15 @@ class ProgressionScreen extends StatefulWidget {
   State<ProgressionScreen> createState() => _ProgressionScreenState();
 }
 
-class _ProgressionScreenState extends State<ProgressionScreen> {
+class _ProgressionScreenState extends State<ProgressionScreen> with TickerProviderStateMixin {
   bool isSelectionMode = false;
   final ScrollController _scrollController = ScrollController();
+  List<String> months = [];
 
   @override
   void initState() {
     super.initState();
+    months = getAbbreviatedMonths();
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await getProgressionData();
     });
@@ -91,6 +96,16 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
   void dispose() {
     _scrollController.dispose();
     super.dispose();
+  }
+
+  List<String> getAbbreviatedMonths() {
+    List<String> abbreviatedMonths = [];
+    for (int i = 1; i <= 12; i++) {
+      // Use DateFormat to get the abbreviated month name
+      String abbreviatedMonth = DateFormat.MMM().format(DateTime(0, i));
+      abbreviatedMonths.add(abbreviatedMonth);
+    }
+    return abbreviatedMonths;
   }
 
   @override
@@ -287,18 +302,47 @@ class _ProgressionScreenState extends State<ProgressionScreen> {
 
   Widget monthlyProgress(TextTheme theme, AppLocalizations word) {
     return defaultContainer(
-        child: Column(
-      crossAxisAlignment: CrossAxisAlignment.start,
-      children: [
-        Text(
-          word.monthlyProgress,
-          style: theme.titleSmall,
-        ),
-        Text(
-          word.monthlyProgressDescription,
-          style: theme.labelLarge!.copyWith(fontWeight: FontWeight.bold),
-        ),
-      ],
-    ));
+      child: Column(
+        crossAxisAlignment: CrossAxisAlignment.start,
+        children: [
+          Text(
+            word.monthlyProgress,
+            style: theme.titleSmall,
+          ),
+          Text(
+            word.monthlyProgressDescription,
+            style: theme.labelLarge!.copyWith(fontWeight: FontWeight.bold),
+          ),
+          SfCartesianChart(
+            primaryXAxis: const CategoryAxis(),
+            primaryYAxis: const NumericAxis(
+              minimum: -10,
+              maximum: 55,
+              interval: 5,
+            ),
+            series: <CartesianSeries>[
+              LineSeries<ChartData, String>(
+                markerSettings: const MarkerSettings(isVisible: true),
+                dataSource: List.generate(
+                  months.length,
+                  (index) => ChartData(xValue: months[index], yValue: 5),
+                ),
+                xValueMapper: (data, _) => data.xValue,
+                yValueMapper: (data, _) => data.yValue,
+              ),
+              LineSeries<ChartData, String>(
+                markerSettings: const MarkerSettings(isVisible: true),
+                dataSource: List.generate(
+                  months.length,
+                  (index) => ChartData(xValue: months[index], yValue: 15),
+                ),
+                xValueMapper: (data, _) => data.xValue,
+                yValueMapper: (data, _) => data.yValue,
+              ),
+            ],
+          )
+        ],
+      ),
+    );
   }
 }

@@ -33,6 +33,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/question_provider.
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
+import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/services/notification/notification_service.dart';
 import 'package:inside_golf_mobile/services/notification/notification_template.dart';
@@ -45,6 +46,7 @@ import 'package:inside_golf_mobile/services/firebase_service.dart';
 
 import 'app/features/testing/provider/testing_provider.dart';
 
+@pragma('vm:entry-point')
 Future<void> _firebaseMessagingBackgroundHandler(RemoteMessage message) async {
   await Firebase.initializeApp();
 }
@@ -79,7 +81,7 @@ void main() async {
   notificationService.checkNotificationPermissionService();
   FirebaseMessaging.onBackgroundMessage(_firebaseMessagingBackgroundHandler);
 
-  FirebaseMessaging.onMessage.listen((RemoteMessage message) {
+  FirebaseMessaging.onMessage.listen((message) {
     if (message.notification != null) {
       notificationTemplate.showSimpleNotification(
         id: 0, // int.parse(message.messageId!),
@@ -165,6 +167,7 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   String defaultLocale = "";
 
   late StreamSubscription subscription;
+  late StreamSubscription<RemoteMessage> messageSubscription;
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
 
@@ -185,9 +188,11 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   @override
   void initState() {
     super.initState();
+    print("It pass here");
     changeStatusBarColor();
     getConnectivity();
     listenDeepLink();
+    handleMessage();
   }
 
   getConnectivity() {
@@ -197,6 +202,17 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
         setState(() => isAlertSet = true);
         isNotConnectedDialog();
       }
+    });
+  }
+
+  void handleMessage() {
+    messageSubscription = FirebaseMessaging.onMessageOpenedApp.listen((message) {
+      print("Tonga ato");
+      Navigator.of(navigatorKey.currentContext!).push(
+        MaterialPageRoute(
+          builder: (_) => const VideoHomeScreen(),
+        ),
+      );
     });
   }
 

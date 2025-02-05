@@ -2,50 +2,62 @@ import 'dart:convert';
 import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
+import 'package:flutter/material.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
+import 'package:inside_golf_mobile/app/screen/video/video_home_screen.dart';
+import 'package:inside_golf_mobile/main.dart';
 
 class NotificationTemplate {
+  // @pragma('vm:entry-point')
+  static Future<void> notificationTapBackground(NotificationResponse notificationResponse) async {
+    final String? payload = notificationResponse.payload;
+    if (notificationResponse.payload != null) {
+      debugPrint('notification payload: $payload');
+      refreshingList();
+      //router
+    }
+  }
+
   Future initialize(FlutterLocalNotificationsPlugin flutterLocalNotificationsPlugin) async {
     AndroidInitializationSettings androidInitialize = const AndroidInitializationSettings('mipmap/launcher_icon');
-
-    DarwinInitializationSettings initializationSettingsDarwin = DarwinInitializationSettings(
-      // ...
-      notificationCategories: [
-        DarwinNotificationCategory(
-          'demoCategory',
-          actions: <DarwinNotificationAction>[
-            DarwinNotificationAction.plain('id_1', 'Action 1'),
-            DarwinNotificationAction.plain(
-              'id_2',
-              'Action 2',
-              options: <DarwinNotificationActionOption>{
-                DarwinNotificationActionOption.destructive,
-              },
-            ),
-            DarwinNotificationAction.plain(
-              'id_3',
-              'Action 3',
-              options: <DarwinNotificationActionOption>{
-                DarwinNotificationActionOption.foreground,
-              },
-            ),
-          ],
-          options: <DarwinNotificationCategoryOption>{
-            DarwinNotificationCategoryOption.hiddenPreviewShowTitle,
-          },
-        )
-      ],
-    );
+    DarwinInitializationSettings initializationSettingsDarwin = const DarwinInitializationSettings();
 
     InitializationSettings initializationsSettings = InitializationSettings(
       android: androidInitialize,
       iOS: initializationSettingsDarwin,
     );
-    await flutterLocalNotificationsPlugin.initialize(initializationsSettings);
+    await flutterLocalNotificationsPlugin.initialize(
+      initializationsSettings,
+      // onDidReceiveNotificationResponse: onDidReceiveNotificationResponse,
+      // onDidReceiveBackgroundNotificationResponse: notificationTapBackground,
+    );
   }
 
-  Future showSimpleNotification(
-      {required int id, required String? title, required body, var payload, required FlutterLocalNotificationsPlugin flutterNotification}) async {
+  static Future refreshingList() async {
+    WidgetsBinding.instance.addPostFrameCallback((_) async {
+      Navigator.of(navigatorKey.currentContext!).push(
+        MaterialPageRoute(
+          builder: (_) => const VideoHomeScreen(),
+        ),
+      );
+    });
+  }
+
+  void onDidReceiveNotificationResponse(NotificationResponse notificationResponse) async {
+    final String? payload = notificationResponse.payload;
+    if (notificationResponse.payload != null) {
+      debugPrint('notification payload: $payload');
+      refreshingList();
+    }
+  }
+
+  Future showSimpleNotification({
+    required int id,
+    required String? title,
+    required body,
+    var payload,
+    required FlutterLocalNotificationsPlugin flutterNotification,
+  }) async {
     AndroidNotificationDetails androidNotificationDetails = const AndroidNotificationDetails(
       'hello', 'inside_golf_channel',
       playSound: true,

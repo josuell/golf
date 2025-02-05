@@ -5,7 +5,7 @@ import 'package:flutter/services.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
-import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test.dart';
+import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -19,7 +19,11 @@ import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/loader/loader.dart';
 
 class StartPhysicTesting extends StatefulWidget {
-  const StartPhysicTesting({super.key});
+  final BetterPlayerController? previousController;
+  const StartPhysicTesting({
+    super.key,
+    this.previousController,
+  });
 
   @override
   State<StartPhysicTesting> createState() => _StartPhysicTestingState();
@@ -27,12 +31,17 @@ class StartPhysicTesting extends StatefulWidget {
 
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
+  BetterPlayerController? _previousController;
   bool isInitialized = false;
+  bool forcePlay = false;
 
   @override
   void initState() {
     super.initState();
     var provider = Provider.of<PhysicTestingProvider>(context, listen: false);
+    if (widget.previousController != null) {
+      _previousController = widget.previousController;
+    }
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await provider.getSkillList();
       initVideo(provider.tests.video.videoUrl);
@@ -47,9 +56,10 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
-        autoPlay: true,
+        autoPlay: false,
         showPlaceholderUntilPlay: true,
         autoDispose: true,
+        allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
         deviceOrientationsAfterFullScreen: [
@@ -66,20 +76,31 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     setState(() {
       isInitialized = true;
     });
+    _betterPlayerController.addEventsListener(_betterPlayerControllerListener);
+    if (_previousController != null) {
+      _previousController!.addEventsListener(_previousControllerListener);
+    }
   }
 
-  @override
-  void didUpdateWidget(covariant StartPhysicTesting oldWidget) {
-    super.didUpdateWidget(oldWidget);
+  void _previousControllerListener(BetterPlayerEvent event) {
+    _previousController!.pause();
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   @override
   void dispose() {
+    _betterPlayerController.removeEventsListener(_betterPlayerControllerListener);
+    if (_previousController != null) {
+      _previousController!.removeEventsListener(_previousControllerListener);
+    }
     super.dispose();
   }
 
@@ -156,15 +177,16 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     bool hasOddCount = provider.tests.sectors.length % 2 != 0;
     final lastItem = hasOddCount ? provider.tests.sectors.last : null;
     final gridItems = hasOddCount ? provider.tests.sectors.sublist(0, provider.tests.sectors.length - 1) : provider.tests.sectors;
+    final double itemHeight = MediaQuery.of(context).size.width / 3;
 
     return Column(
       children: [
         GridView.builder(
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+          gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
             crossAxisCount: 2,
             crossAxisSpacing: 16,
-            mainAxisSpacing: 16,
-            mainAxisExtent: 130, // Hauteur des éléments
+            mainAxisSpacing: MediaQuery.of(context).size.width / 30,
+            mainAxisExtent: itemHeight,
           ),
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
@@ -216,7 +238,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
             padding: const EdgeInsets.only(top: 16.0),
             child: Container(
               width: double.infinity,
-              height: 130,
+              height: itemHeight,
               decoration: BoxDecoration(
                 color: Colors.white,
                 borderRadius: BorderRadius.circular(16),

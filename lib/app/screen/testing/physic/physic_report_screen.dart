@@ -5,8 +5,10 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/boost_model.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_balance_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/slider/speed_slider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/evaluated_physic.dart';
+import 'package:inside_golf_mobile/app/screen/testing/widget/pro_advices_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
@@ -14,13 +16,13 @@ import '../../../../utils/common.dart';
 import '../../../models/testing/physic/physic_report.dart';
 import '../../../models/testing/physic/pro_tips.dart';
 import '../../../models/testing/physic/test_step.dart';
-import '../../../widgets/avatar/network_circle_avatar.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
 
 class PhysicReportScreen extends StatefulWidget {
   final String title;
   final List<String> totalHcpLevel;
   final bool isSpeed;
+  final bool isFromHome;
   final PhysicReport? physicReport;
   final BetterPlayerController? previousController;
 
@@ -29,6 +31,7 @@ class PhysicReportScreen extends StatefulWidget {
     required this.title,
     required this.totalHcpLevel,
     required this.isSpeed,
+    this.isFromHome = false,
     super.key,
     this.previousController,
   });
@@ -96,25 +99,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: Column(
                     children: [
-                      Card(
-                        child: Padding(
-                          padding: const EdgeInsets.all(8.0),
-                          child: ListTile(
-                            title: Text(
-                              word.proAdvice,
-                              style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-                            ),
-                            subtitle: Text(
-                              proTips.tips,
-                              style: textTheme.displaySmall!,
-                            ),
-                            leading: Column(
-                              mainAxisSize: MainAxisSize.min,
-                              children: [_profileImage(proTips.imageUrl), Text(proTips.name)],
-                            ),
-                          ),
-                        ),
-                      ),
+                      ProAdvicesWidget(proTips: proTips),
                       const Gap(32),
                       _buildSliderProgression(textTheme),
                       const Gap(16),
@@ -129,6 +114,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
                   padding: const EdgeInsets.all(16.0),
                   child: BoosterPage(
                     textButton: word.ending,
+                    isOnlyPop: widget.isFromHome,
                     goPopUntil: PhysicConstants.startPhysicTesting,
                     recommendationMessage: word.physicRecommendation,
                     suggestionMessage: word.subscriptionApp,
@@ -151,13 +137,13 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       children: [
         percentageText(textTheme, "0%"),
         const Gap(4),
-        // if (average > -1)
         Expanded(
-          child: SliderProgression(
-            maProgression: average,
-            totalHcpLevel: totalHcp,
-            isSpeed: widget.isSpeed,
-          ),
+          child: widget.isSpeed
+              ? SpeedSlider(maProgression: physicReport!.hcp!, totalHcpLevel: totalHcp)
+              : SliderProgression(
+                  maProgression: average,
+                  totalHcpLevel: totalHcp,
+                ),
         ),
         percentageText(textTheme, "100%")
       ],
@@ -184,14 +170,6 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       child: CustomAppBar(
         title: widget.title,
       ),
-    );
-  }
-
-  NetworkCircleAvatar _profileImage(String imageUrl) {
-    return NetworkCircleAvatar(
-      size: 37,
-      borderColor: ColorsPallete.blue80,
-      imageUrl: imageUrl,
     );
   }
 

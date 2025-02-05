@@ -39,6 +39,7 @@ class ProgressionNoteScreen extends StatefulWidget {
 
 class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   bool modeSelection = false;
+  final ScrollController _scrollController = ScrollController();
   ProgressionNoteModel? _position = ProgressionNoteModel(
     noteType: ProgressionNoteType.position,
     details: NoteModel(
@@ -71,6 +72,12 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
       await getData();
     });
+  }
+
+  @override
+  void dispose() {
+    _scrollController.dispose();
+    super.dispose();
   }
 
   Future<void> getData() async {
@@ -157,65 +164,65 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                         ),
                       )
                     : Expanded(
-                        child: SingleChildScrollView(
-                          key: const PageStorageKey("scrol-key"),
-                          child: Column(
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
-                                child: Container(
-                                  padding: const EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: ColorsPallete.blue,
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          SizedBox(
-                                            height: 50,
-                                            child: Image.asset(
-                                              widget.imageUrl,
-                                            ),
+                        child: ListView(
+                          shrinkWrap: true,
+                          controller: _scrollController,
+                          key: const PageStorageKey("main-scroll-key"),
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: ColorsPallete.blue,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        SizedBox(
+                                          height: 50,
+                                          child: Image.asset(
+                                            widget.imageUrl,
                                           ),
-                                          Text(
-                                            StringUtils.gameSectorText(
-                                              widget.sector,
-                                              word,
-                                            ),
-                                            style: textTheme.titleSmall,
+                                        ),
+                                        Text(
+                                          StringUtils.gameSectorText(
+                                            widget.sector,
+                                            word,
                                           ),
-                                        ],
-                                      ),
-                                      position(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      movement(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      exerciseAndDrill(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                    ],
-                                  ),
+                                          style: textTheme.titleSmall,
+                                        ),
+                                      ],
+                                    ),
+                                    position(
+                                      planProvider,
+                                      progressionProvider,
+                                      textTheme,
+                                      word,
+                                    ),
+                                    movement(
+                                      planProvider,
+                                      progressionProvider,
+                                      textTheme,
+                                      word,
+                                    ),
+                                    exerciseAndDrill(
+                                      planProvider,
+                                      progressionProvider,
+                                      textTheme,
+                                      word,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 30,
-                              ),
-                            ],
-                          ),
+                            ),
+                            const SizedBox(
+                              height: 30,
+                            )
+                          ],
                         ),
                       ),
               ],
@@ -245,7 +252,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         crossAxisCount: 3,
         crossAxisSpacing: 16,
       ),
-      key: PageStorageKey("scrol-key-$key"),
+      key: const PageStorageKey("scrol-key-grid"),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       children: [
@@ -384,7 +391,11 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
       if (note.advices.isEmpty) {
         note.advices.add(text);
       } else {
-        note.advices[index] = text;
+        if (note.advices.length <= 1) {
+          note.advices.add(text);
+        } else {
+          note.advices[index] = text;
+        }
       }
     });
   }

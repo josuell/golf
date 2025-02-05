@@ -1,12 +1,12 @@
+
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 
 class SliderProgression extends StatefulWidget {
   final double maProgression;
   final List<String> totalHcpLevel;
-  final bool isSpeed;
 
-  const SliderProgression({required this.maProgression,required this.totalHcpLevel,required this.isSpeed, super.key});
+  const SliderProgression({required this.maProgression,required this.totalHcpLevel, super.key});
 
   @override
   State<SliderProgression> createState() => _SliderProgressionState();
@@ -20,7 +20,7 @@ class _SliderProgressionState extends State<SliderProgression> {
   @override
   void initState() {
     super.initState();
-    _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?36:widget.maProgression:widget.maProgression;
+    _sliderValue = widget.maProgression;
     hcpLevel = widget.totalHcpLevel;
   }
 
@@ -29,7 +29,7 @@ class _SliderProgressionState extends State<SliderProgression> {
     super.didUpdateWidget(oldWidget);
     if (oldWidget.maProgression != widget.maProgression) {
       setState(() {
-        _sliderValue = (widget.isSpeed)?(widget.maProgression>36)?36:widget.maProgression:widget.maProgression;
+        _sliderValue = widget.maProgression.clamp(0, 100);
       });
     }
   }
@@ -61,8 +61,8 @@ class _SliderProgressionState extends State<SliderProgression> {
 
               child: Slider(
                 value: _sliderValue,
-                min: -1,
-                max: widget.isSpeed?37:100,
+                min: 0,
+                max: 100,
                 onChanged: (value) {},
               ),
             ),
@@ -130,10 +130,12 @@ class CustomTrackShape extends SliderTrackShape {
         required Offset thumbCenter,
       }) {
     final double trackHeight = sliderTheme.trackHeight ?? 4.0;
-    final double thumbRadius = sliderTheme.thumbShape!.getPreferredSize(isEnabled,isDiscrete).width / 2;
-    final double trackLeft = offset.dx;
+    final double thumbRadius = sliderTheme.thumbShape!.getPreferredSize(isEnabled, isDiscrete).width / 2;
+
+    // Ajustement pour correspondre à la piste visible
+    final double trackLeft = offset.dx + thumbRadius;
     final double trackTop = offset.dy + (parentBox.size.height - trackHeight) / 2;
-    final double trackWidth = parentBox.size.width - 2 * trackLeft;
+    final double trackWidth = parentBox.size.width - 2 * thumbRadius;
 
     final Paint activeTrackPaint = Paint()
       ..color = sliderTheme.activeTrackColor!
@@ -143,14 +145,16 @@ class CustomTrackShape extends SliderTrackShape {
       ..color = sliderTheme.inactiveTrackColor!
       ..style = PaintingStyle.fill;
 
+    // Dessiner la piste inactive
     final inactiveTrackRect = RRect.fromLTRBR(
       trackLeft, trackTop, trackLeft + trackWidth, trackTop + trackHeight,
       Radius.circular(trackHeight / 2),
     );
     context.canvas.drawRRect(inactiveTrackRect, inactiveTrackPaint);
 
+    // Dessiner la piste active
     double activeTrackWidth = thumbCenter.dx - trackLeft;
-    activeTrackWidth = activeTrackWidth.clamp(thumbRadius, trackWidth - thumbRadius);
+    activeTrackWidth = activeTrackWidth.clamp(0, trackWidth);
 
     final activeTrackRect = RRect.fromLTRBR(
       trackLeft, trackTop, trackLeft + activeTrackWidth, trackTop + trackHeight,
@@ -168,12 +172,14 @@ class CustomTrackShape extends SliderTrackShape {
     bool? isDiscrete,
   }) {
     final double trackHeight = sliderTheme.trackHeight ?? 16.0;
-    final double trackWidth = parentBox.size.width-(reduceSize*(reduceSize/4));
-    final double trackLeft = offset.dx+reduceSize-(reduceSize/4);
+    final double thumbRadius = sliderTheme.thumbShape!.getPreferredSize(isEnabled ?? true, isDiscrete ?? false).width / 1.4;
+
+    // Ajuster les bords gauche et droit pour que le pouce reste dans les limites
+    final double trackLeft = offset.dx + thumbRadius;
+    final double trackWidth = parentBox.size.width - 2 * thumbRadius;
     final double trackTop = (parentBox.size.height - trackHeight) / 2;
 
     return Rect.fromLTWH(trackLeft, trackTop, trackWidth, trackHeight);
   }
-
 
 }

@@ -88,7 +88,17 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   ),
                                 ),
                                 percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(value: physic.average, label: physic.typeTestName, percent: physic.average);
+                                  return PercentTestingModel(
+                                      value: physic.average,
+                                      color: (physic.average < 25)
+                                          ? ColorsPallete.red40
+                                          : (physic.average < 50)
+                                              ? ColorsPallete.orange60
+                                              : (physic.average < 75)
+                                                  ? ColorsPallete.yellow80
+                                                  : ColorsPallete.green90,
+                                      label: physic.typeTestName,
+                                      percent: physic.average);
                                 }).toList(),
                                 title: word.physical,
                                 value: provider.avaragePhysic,
@@ -182,19 +192,22 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                     context,
                     MaterialPageRoute(
                       builder: (_) => PhysicReportScreen(
+                        isFromHome: true,
                         physicReport: provider.physicReport,
                         title: titleReport,
-                        totalHcpLevel: const [
-                          'Négatif',
-                          '0Hcp',
-                          '5Hcp',
-                          '10Hcp',
-                          '15Hcp',
-                          '20Hcp',
-                          '25Hcp',
-                          '30Hcp',
-                          '36Hcp',
-                        ],
+                        totalHcpLevel: isIndexTestFirst
+                            ? const [
+                                '',
+                                '0Hcp',
+                                '5Hcp',
+                                '10Hcp',
+                                '15Hcp',
+                                '20Hcp',
+                                '25Hcp',
+                                '30Hcp',
+                                '36 et +',
+                              ]
+                            : const ['', '', ''],
                         isSpeed: isIndexTestFirst,
                       ),
                     ),

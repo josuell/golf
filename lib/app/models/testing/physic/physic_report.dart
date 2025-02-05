@@ -16,6 +16,7 @@ class PhysicReport {
   final DetailRecommendation recommendation;
   final Boost? subscription;
   final double? speed;
+  final double? hcp;
   final String? speedDescription;
   final SpeedDistance? distanceCarry;
   final SpeedDistance? distanceTotal;
@@ -26,6 +27,7 @@ class PhysicReport {
       required this.casesResult,
       required this.recommendation,
       required this.subscription,
+        this.hcp,
       this.speed,
       this.speedDescription,
       this.distanceCarry,
