@@ -33,6 +33,7 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
     _isInitialized = widget.autoInitialized!;
     _betterPlayerController = widget.controller;
     _betterPlayerController.setOverriddenFit(BoxFit.contain);
+    _betterPlayerController.setVolume(0);
     _betterPlayerController.setBetterPlayerControlsConfiguration(
       const BetterPlayerControlsConfiguration(
         enableQualities: true,
