@@ -4,6 +4,7 @@ import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/progression/progression_service.dart';
+import 'package:inside_golf_mobile/app/models/progression/current_hcp_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
@@ -15,6 +16,7 @@ class ProgressionProvider with ChangeNotifier {
   bool hasError = false;
   final ProgressionService _service = ProgressionService();
   MonthProgressionModel monthProgressionModel = MonthProgressionModel();
+  CurrentHCPModel currentHCP = CurrentHCPModel();
 
   ObjectiveModel objectiveModel = ObjectiveModel();
 
@@ -115,6 +117,19 @@ class ProgressionProvider with ChangeNotifier {
       if (fetchError) {
         hasError = true;
       }
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> getCurrentHCP() async {
+    try {
+      onLoading(true);
+      var result = await _service.getCurrentHCP();
+      currentHCP = result;
+      notifyListeners();
+    } catch (error) {
       throw Exception(error);
     } finally {
       onLoading(false);
