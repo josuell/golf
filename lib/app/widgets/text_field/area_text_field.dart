@@ -47,33 +47,46 @@ class _AreaTextFieldState extends State<AreaTextField> {
           const SizedBox(
             height: 5,
           ),
-          TextFormField(
-            controller: widget.controller,
-            initialValue: widget.initialText,
-            onFieldSubmitted: (value) {
-              if (widget.onSubmit != null) {
-                widget.onSubmit!(value);
-              }
-            },
-            onChanged: (value) {
-              if (widget.onChange != null) {
-                widget.onChange!(value);
-              }
-            },
-            maxLines: 10,
-            minLines: 4,
-            style: widget.textStyle ?? textTheme.displayMedium,
-            textInputAction: TextInputAction.done,
-            decoration: InputDecoration(
-              hintText: widget.hintText,
-              border: OutlineInputBorder(
-                borderSide: BorderSide.none,
-                borderRadius: BorderRadius.circular(16),
+          Stack(
+            children: [
+              TextFormField(
+                controller: widget.controller,
+                initialValue: widget.initialText,
+                // onFieldSubmitted: ,
+                onChanged: (value) {
+                  initialValue = value;
+                  if (widget.onChange != null) {
+
+                    widget.onChange!(value);
+                  }
+                },
+                maxLines: null,
+                // minLines: 4,
+                style: widget.textStyle ?? textTheme.displayMedium,
+                keyboardType: TextInputType.multiline,
+                textInputAction: TextInputAction.newline,
+                decoration: InputDecoration(
+                  hintText: widget.hintText,
+                  border: OutlineInputBorder(
+                    borderSide: BorderSide.none,
+                    borderRadius: BorderRadius.circular(16),
+                  ),
+                  fillColor: Colors.white,
+                  filled: true,
+                  hintStyle: widget.textStyle ?? textTheme.displayMedium,
+                ),
               ),
-              fillColor: Colors.white,
-              filled: true,
-              hintStyle: widget.textStyle ?? textTheme.displayMedium,
-            ),
+              Positioned(
+                right: 1,
+                child: IconButton(
+                    onPressed: () {
+                      if (widget.onSubmit != null) {
+                        widget.onSubmit!(initialValue!);
+                      }
+                    },
+                    icon: const Icon(Icons.send)),
+              ),
+            ],
           ),
         ],
       ),
