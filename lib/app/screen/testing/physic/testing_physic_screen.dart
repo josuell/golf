@@ -240,18 +240,15 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
             );
             return (provider.isLoading && currentStep == null)
                 ? const Center(child: Loader())
-                : LoaderWrapper(
-                    isLoading: provider.isLoading,
-                    child: SafeArea(
-                      child: Column(
-                        children: [
-                          _buildAppBar(currentStep != null ? currentStep!.title : ""),
-                          _buildVideoPlayer(),
-                          Expanded(child: _buildTestContent(word, textTheme)),
-                        ],
-                      ),
-                    ),
-                  );
+                : SafeArea(
+                  child: Column(
+                    children: [
+                      _buildAppBar(currentStep != null ? currentStep!.title : ""),
+                      _buildVideoPlayer(),
+                      Expanded(child: _buildTestContent(word, textTheme)),
+                    ],
+                  ),
+                );
           },
         ),
         bottomNavigationBar: _buildFooter(word),
