@@ -9,7 +9,6 @@ import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_scree
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
