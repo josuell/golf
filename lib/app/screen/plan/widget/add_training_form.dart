@@ -28,7 +28,7 @@ class AddTrainingForm extends StatefulWidget {
     required this.navigationType,
     required this.onCallback,
     this.planCreatedModel,
-    required this.video,
+    this.video,
   });
 
   @override

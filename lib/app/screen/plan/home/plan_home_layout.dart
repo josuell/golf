@@ -60,10 +60,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
         return LoaderWrapper(
           isLoading: planProvider.isLoading,
           child: Container(
-            padding: const EdgeInsets.symmetric(
-              horizontal: 16,
-              vertical: 20,
-            ),
+            padding: const EdgeInsets.only(left: 16, right: 16, top: 20, bottom: 0),
             color: ColorsPallete.blue80,
             child: Column(
               children: [

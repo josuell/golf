@@ -39,7 +39,7 @@ class PriceModel {
       promoExpireAt: json["promoExpireAt"] != null ? DateTimeUtils.parseStringToDateTime(json["promoExpireAt"]) : DateTime.now(),
       stripePriceId: json["stripePriceId"] ?? "",
       timesRedeemed: json["timesRedeemed"] ?? 0,
-      promoCodeMaxUsage: json["promoCodeMaxUsage"],
+      promoCodeMaxUsage: json["promoCodeMaxUsageInteger"],
     );
   }
 

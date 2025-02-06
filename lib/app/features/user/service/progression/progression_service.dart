@@ -1,6 +1,7 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/progression/progression_end_point.dart';
+import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/objective_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_video_model.dart';
@@ -85,6 +86,20 @@ class ProgressionService {
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
       return ObjectiveModel.fromJson(response.data["objectifId"]);
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<MonthProgressionModel> getCurveProgressionStats() async {
+    try {
+      Response response = await api
+          .dio()
+          .then(
+            (method) => method.get(ProgressionEndPoint.getCurveProgressionStats),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      return MonthProgressionModel.fromJson(response.data["data"]);
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }

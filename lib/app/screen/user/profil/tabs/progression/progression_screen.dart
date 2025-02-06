@@ -2,8 +2,10 @@ import 'dart:io';
 
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/progression_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/progression/chart_data.dart';
 import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -48,6 +50,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
       [
         progressionProvider.getObjective(),
         progressionProvider.getVideoSwing(),
+        progressionProvider.getCurveProgressionStats(),
       ],
     );
   }
@@ -101,7 +104,6 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
   List<String> getAbbreviatedMonths() {
     List<String> abbreviatedMonths = [];
     for (int i = 1; i <= 12; i++) {
-      // Use DateFormat to get the abbreviated month name
       String abbreviatedMonth = DateFormat.MMM().format(DateTime(0, i));
       abbreviatedMonths.add(abbreviatedMonth);
     }
@@ -151,7 +153,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
                         defaultContainer(child: const SecteurContainer()),
                         defaultContainer(child: const ScoringGoal()),
                         currentLevelSection(theme, word),
-                        monthlyProgress(theme, word),
+                        monthlyProgress(theme, word, monthProgression: progressionProvider.monthProgressionModel),
                         defaultContainer(
                           child: Column(
                             children: [
@@ -300,7 +302,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
     );
   }
 
-  Widget monthlyProgress(TextTheme theme, AppLocalizations word) {
+  Widget monthlyProgress(TextTheme theme, AppLocalizations word, {required MonthProgressionModel monthProgression}) {
     return defaultContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -313,36 +315,144 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
             word.monthlyProgressDescription,
             style: theme.labelLarge!.copyWith(fontWeight: FontWeight.bold),
           ),
-          SfCartesianChart(
-            primaryXAxis: const CategoryAxis(),
-            primaryYAxis: const NumericAxis(
-              minimum: -10,
-              maximum: 55,
-              interval: 5,
-            ),
-            series: <CartesianSeries>[
-              LineSeries<ChartData, String>(
-                markerSettings: const MarkerSettings(isVisible: true),
-                dataSource: List.generate(
-                  months.length,
-                  (index) => ChartData(xValue: months[index], yValue: 5),
-                ),
-                xValueMapper: (data, _) => data.xValue,
-                yValueMapper: (data, _) => data.yValue,
+          Column(
+            crossAxisAlignment: CrossAxisAlignment.end,
+            children: [
+              Stack(
+                children: [
+                  SfCartesianChart(
+                    primaryXAxis: CategoryAxis(
+                      labelStyle: theme.displaySmall!.copyWith(
+                        color: ColorsPallete.gray60,
+                      ),
+                    ),
+                    primaryYAxis: NumericAxis(
+                      minimum: -10,
+                      maximum: 55,
+                      interval: 5,
+                      labelStyle: theme.displaySmall!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ColorsPallete.gray60,
+                      ),
+                    ),
+                    series: getSeries(monthProgression: monthProgression),
+                  ),
+                  Positioned(
+                    left: 10,
+                    bottom: 10,
+                    child: Text(
+                      "Hcp",
+                      style: theme.displaySmall!.copyWith(
+                        fontWeight: FontWeight.bold,
+                        color: ColorsPallete.gray60,
+                      ),
+                    ),
+                  ),
+                ],
               ),
-              LineSeries<ChartData, String>(
-                markerSettings: const MarkerSettings(isVisible: true),
-                dataSource: List.generate(
-                  months.length,
-                  (index) => ChartData(xValue: months[index], yValue: 15),
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 8),
+                child: Row(
+                  mainAxisAlignment: MainAxisAlignment.end,
+                  children: [
+                    ...[
+                      if (monthProgression.practice != null)
+                        Row(
+                          children: [
+                            Container(
+                              width: 25,
+                              height: 3,
+                              color: ColorsPallete.blue80,
+                            ),
+                            const Gap(5),
+                            Text(
+                              word.practice,
+                              style: theme.displaySmall!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      if (monthProgression.parcours != null)
+                        Row(
+                          children: [
+                            Container(
+                              width: 25,
+                              height: 3,
+                              color: ColorsPallete.blue30,
+                            ),
+                            const Gap(5),
+                            Text(
+                              word.practice,
+                              style: theme.displaySmall!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                      if (monthProgression.physique != null)
+                        Row(
+                          children: [
+                            Container(
+                              width: 25,
+                              height: 3,
+                              color: ColorsPallete.green,
+                            ),
+                            const Gap(5),
+                            Text(
+                              word.practice,
+                              style: theme.displaySmall!.copyWith(
+                                fontWeight: FontWeight.bold,
+                                fontSize: 12,
+                              ),
+                            ),
+                          ],
+                        ),
+                    ]
+                  ],
                 ),
-                xValueMapper: (data, _) => data.xValue,
-                yValueMapper: (data, _) => data.yValue,
               ),
             ],
           )
         ],
       ),
     );
+  }
+
+  List<CartesianSeries> getSeries({required MonthProgressionModel monthProgression}) {
+    List<CartesianSeries> series = [];
+    if (monthProgression.practice != null) {
+      series.addAll(getMonthSeries(monthProgression.practice!, ColorsPallete.blue80));
+    }
+    if (monthProgression.parcours != null) {
+      series.addAll(getMonthSeries(monthProgression.parcours!, ColorsPallete.blue30));
+    }
+    if (monthProgression.physique != null) {
+      series.addAll(getMonthSeries(monthProgression.physique!, ColorsPallete.green));
+    }
+    return series;
+  }
+
+  List<LineSeries<ChartData, String>> getMonthSeries(List<MonthAverageModel> monthAverages, Color? color) {
+    List<LineSeries<ChartData, String>> series = [];
+    series.add(
+      LineSeries<ChartData, String>(
+        color: color,
+        markerSettings: MarkerSettings(
+          isVisible: true,
+          borderColor: color,
+        ),
+        dataSource: List.generate(
+          months.length,
+          (index) => ChartData(xValue: months[index], yValue: monthAverages[index].hcp),
+        ),
+        xValueMapper: (ChartData data, _) => data.xValue,
+        yValueMapper: (ChartData data, _) => data.yValue,
+      ),
+    );
+
+    return series;
   }
 }
