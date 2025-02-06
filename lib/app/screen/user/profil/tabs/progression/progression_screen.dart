@@ -6,6 +6,7 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/progression_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/add/step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/chart_data.dart';
+import 'package:inside_golf_mobile/app/models/progression/current_hcp_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/mounth_progression_model.dart';
 import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -13,6 +14,7 @@ import 'package:inside_golf_mobile/app/widgets/progress/custom_circular_progress
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/score_goal.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/widgets/secteur_container.dart';
+import 'package:inside_golf_mobile/utils/calcul_utils.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/app/widgets/button/share_friends_button.dart';
 import 'package:inside_golf_mobile/app/widgets/divider/default_divider.dart';
@@ -51,6 +53,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
         progressionProvider.getObjective(),
         progressionProvider.getVideoSwing(),
         progressionProvider.getCurveProgressionStats(),
+        progressionProvider.getCurrentHCP(),
       ],
     );
   }
@@ -152,7 +155,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
                       child: Column(crossAxisAlignment: CrossAxisAlignment.start, mainAxisAlignment: MainAxisAlignment.start, children: [
                         defaultContainer(child: const SecteurContainer()),
                         defaultContainer(child: const ScoringGoal()),
-                        currentLevelSection(theme, word),
+                        currentLevelSection(theme, word, currentHCP: progressionProvider.currentHCP),
                         monthlyProgress(theme, word, monthProgression: progressionProvider.monthProgressionModel),
                         defaultContainer(
                           child: Column(
@@ -260,7 +263,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
     );
   }
 
-  Widget currentLevelSection(TextTheme theme, AppLocalizations word) {
+  Widget currentLevelSection(TextTheme theme, AppLocalizations word, {required CurrentHCPModel currentHCP}) {
     return defaultContainer(
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
@@ -280,7 +283,8 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
               children: [
                 Expanded(
                   child: CustomCircularProgress(
-                    labelValue: "28",
+                    labelValue: currentHCP.practice != null ? currentHCP.practice!.toString() : "-",
+                    percent: currentHCP.practice != null ? (CalculUtils.changeHCPtoPercent(currentHCP.practice)! / 100) : 0,
                     labelIndicator: "HCP",
                     color: ColorsPallete.blue80,
                     title: word.practice,
@@ -288,7 +292,8 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
                 ),
                 Expanded(
                   child: CustomCircularProgress(
-                    labelValue: "31",
+                    labelValue: currentHCP.course != null ? currentHCP.course!.toString() : "-",
+                    percent: currentHCP.course != null ? (CalculUtils.changeHCPtoPercent(currentHCP.course)! / 100) : 0,
                     labelIndicator: "HCP",
                     title: word.course,
                     color: ColorsPallete.blue30,

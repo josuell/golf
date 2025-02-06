@@ -13,6 +13,7 @@ import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.da
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/utils/calcul_utils.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -98,7 +99,7 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                     ),
                                     percentValue: provider.practicePercentList,
                                     title: word.practice,
-                                    value: provider.calculateAverageHCP(
+                                    value: CalculUtils.calculateAverageHCP(
                                       provider.practicePercentList.map((element) => element.value).toList(),
                                     ),
                                     index: (word.hcp).toUpperCase(),

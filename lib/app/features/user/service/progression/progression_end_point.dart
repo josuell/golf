@@ -9,4 +9,5 @@ class ProgressionEndPoint {
   static String uploadVideo = "/api/progression/swing/moment/post";
   static String removeVideo = "/api/progression/swing/moment/video/remove";
   static String getCurveProgressionStats = "/api/testing/user/progress/curve";
+  static String getCurrentHCP = "/api/testing/user/current/handicap";
 }
