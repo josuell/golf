@@ -55,7 +55,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
         const BetterPlayerConfiguration(
           autoPlay: false,
           showPlaceholderUntilPlay: true,
-          autoDispose: true,
+          autoDispose: false,
           autoDetectFullscreenDeviceOrientation: true,
           autoDetectFullscreenAspectRatio: true,
           deviceOrientationsAfterFullScreen: [
@@ -94,10 +94,12 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
 
   @override
   void dispose() {
+    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
+    _betterPlayerController!.pause();
+    _betterPlayerController!.dispose();
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
     super.dispose();
   }
 
@@ -168,6 +170,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                             child: ExpansionTileQuestion(test.description, test.subDescription),
                           ),
                           ListView.builder(
+                            key: const PageStorageKey('test'),
                             itemCount: models.length,
                             physics: const NeverScrollableScrollPhysics(),
                             shrinkWrap: true,
@@ -176,9 +179,9 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                               return TestButton(
                                 models[index],
                                 onStartTest: (situation, optionId) async {
-                                  await provider.getTestDetail(situation.uuid).then((value) {
+                                  _betterPlayerController!.pause();
+                                  provider.getTestDetail(situation.uuid).then((value) {
                                     provider.setupTestOptions(situation, index, optionId, models[index].title);
-                                    _betterPlayerController!.pause();
                                     Navigator.of(context).push(
                                       MaterialPageRoute(
                                         builder: (_) => ScoringTestPracticeScreen(
