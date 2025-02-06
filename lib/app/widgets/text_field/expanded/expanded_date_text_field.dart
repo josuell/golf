@@ -137,6 +137,7 @@ class _ExpandedDateTextFieldState extends State<ExpandedDateTextField> {
       dialogBackgroundColor: Colors.white,
       config: CalendarDatePicker2WithActionButtonsConfig(
         calendarType: CalendarDatePicker2Type.single,
+        firstDate: DateTime(1900),
         currentDate: currentDate,
         centerAlignModePicker: true,
         selectedDayHighlightColor: ColorsPallete.blue80,

@@ -81,6 +81,7 @@ class _DateTextFieldState extends State<DateTextField> {
       config: CalendarDatePicker2WithActionButtonsConfig(
         calendarType: CalendarDatePicker2Type.single,
         centerAlignModePicker: true,
+        firstDate: DateTime(1900),
         selectedDayHighlightColor: ColorsPallete.blue80,
         selectedRangeHighlightColor: ColorsPallete.blue80,
         todayTextStyle: textTheme.displayMedium!.copyWith(
