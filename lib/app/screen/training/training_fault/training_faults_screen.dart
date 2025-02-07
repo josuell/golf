@@ -180,7 +180,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                             child: ListView(
                               children: [
                                 CustomBetterPlayer(
-                                  isDisposed: isDisposed,
                                   controller: _betterPlayerController,
                                   thumbnailUrl: provider.trainingFaultParams.thumbnail!,
                                 ),
