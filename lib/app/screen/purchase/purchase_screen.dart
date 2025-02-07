@@ -168,7 +168,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                       labelText: word.reductionCode,
                                       tooltipMessage: "Misy tooltip",
                                       showInfoIcon: false,
-                                      enableInput: !(code == _selectedValue!.promoCode),
+                                      enableInput: !isPromo,
                                       onChange: (value) {
                                         setState(() {
                                           promoCode.text = value;
