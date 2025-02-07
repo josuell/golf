@@ -144,7 +144,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                               title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
                               onPressed: () {
                                 _betterPlayerController!.pause();
-                                testingProvider.resetTestOptions();
                               },
                             ),
                           ),
