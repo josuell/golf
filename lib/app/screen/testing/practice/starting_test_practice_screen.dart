@@ -180,6 +180,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                                 models[index],
                                 onStartTest: (situation, optionId) async {
                                   _betterPlayerController!.pause();
+                                  provider.resetTestOptions();
                                   provider.getTestDetail(situation.uuid).then((value) {
                                     provider.setupTestOptions(situation, index, optionId, models[index].title);
                                     Navigator.of(context).push(
