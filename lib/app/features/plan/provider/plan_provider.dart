@@ -150,7 +150,7 @@ class PlanProvider with ChangeNotifier {
       }
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -183,7 +183,7 @@ class PlanProvider with ChangeNotifier {
       planHours = await _planService.getTimePlanDuration();
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -195,7 +195,7 @@ class PlanProvider with ChangeNotifier {
       trainingDataPlan = await _planService.getSectorThemePlan();
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -240,7 +240,7 @@ class PlanProvider with ChangeNotifier {
       menuImportList = await _planService.getMenuImportList();
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -258,7 +258,7 @@ class PlanProvider with ChangeNotifier {
       await _planService.createPlan(list);
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -273,7 +273,7 @@ class PlanProvider with ChangeNotifier {
       );
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -285,7 +285,7 @@ class PlanProvider with ChangeNotifier {
       await _planService.updateProgress(uuid: plan.uuid!, countDown: countDown);
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
@@ -311,7 +311,7 @@ class PlanProvider with ChangeNotifier {
       this.percentPlan = percentPlan;
     } catch (e) {
       hasError = true;
-      throw Exception();
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
