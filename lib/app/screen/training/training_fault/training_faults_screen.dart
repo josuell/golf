@@ -81,7 +81,9 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
 
   void _previousControllerListener(BetterPlayerEvent event) {
     if (currentTabIndex != ConstantValue.currentTabIndex) {
-      _betterPlayerController.pause();
+      if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
+        _betterPlayerController.pause();
+      }
     }
     if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
       _betterPlayerController.play();
@@ -94,7 +96,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
   @override
   void dispose() {
     _betterPlayerController.removeEventsListener(_previousControllerListener);
-
     _betterPlayerController.pause();
     _betterPlayerController.dispose();
     super.dispose();
@@ -179,7 +180,6 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
                             child: ListView(
                               children: [
                                 CustomBetterPlayer(
-                                  isDisposed: isDisposed,
                                   controller: _betterPlayerController,
                                   thumbnailUrl: provider.trainingFaultParams.thumbnail!,
                                 ),
