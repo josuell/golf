@@ -75,7 +75,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       String currentTimeZone = await FlutterTimezone.getLocalTimezone();
       await profilProvider.sendTimezone(currentTimeZone);
     } catch (e) {
-      throw Exception();
+      throw Exception(e);
     }
   }
 
