@@ -161,11 +161,11 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       BetterPlayerDataSource(
         BetterPlayerDataSourceType.network,
         videoUrl,
-        placeholder: CustomCachedImage(
-          imageUrl: planProvider.currentTraining!.videoThumbnail!,
-          defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-          fit: BoxFit.contain,
-        ),
+        // placeholder: CustomCachedImage(
+        //   imageUrl: planProvider.currentTraining!.videoThumbnail!,
+        //   defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
+        //   fit: BoxFit.contain,
+        // ),
       ),
     );
   }
