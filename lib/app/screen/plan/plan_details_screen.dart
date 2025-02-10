@@ -50,6 +50,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
   late BetterPlayerController _betterPlayerController;
   bool isTrainingFinished = false;
   final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -59,8 +60,8 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     final betterPlayerDataSource = initVideoResource(plan: planProvider.currentTraining);
     _betterPlayerController = BetterPlayerController(
       BetterPlayerConfiguration(
-        autoPlay: true,
-        autoDispose: false,
+        autoPlay: false,
+        autoDispose: true,
         placeholder: CustomCachedImage(
           imageUrl: planProvider.currentTraining!.videoThumbnail!,
           defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
@@ -79,6 +80,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       ),
       betterPlayerDataSource: betterPlayerDataSource,
     );
+
     _betterPlayerController.setOverriddenFit(BoxFit.contain);
     _betterPlayerController.setBetterPlayerControlsConfiguration(
       const BetterPlayerControlsConfiguration(
@@ -88,15 +90,21 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       ),
     );
     SchedulerBinding.instance.addPostFrameCallback((_) async {
+      _betterPlayerController.addEventsListener((_betterPlayerControllerListener));
       await initParameter();
     });
   }
 
-  @override
-  void dispose() {
-    _betterPlayerController.pause();
-    _betterPlayerController.dispose();
-    super.dispose();
+  void _betterPlayerControllerListener(BetterPlayerEvent event) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
+      _betterPlayerController.pause();
+    }
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   BetterPlayerDataSource? initVideoResource({PlanDetailsModel? plan}) {
@@ -161,11 +169,6 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       BetterPlayerDataSource(
         BetterPlayerDataSourceType.network,
         videoUrl,
-        // placeholder: CustomCachedImage(
-        //   imageUrl: planProvider.currentTraining!.videoThumbnail!,
-        //   defaultImageErrorPath: "${ConstantValue.baseUrl}/image/image.png",
-        //   fit: BoxFit.contain,
-        // ),
       ),
     );
   }
