@@ -30,7 +30,7 @@ class MonthAverageModel {
   factory MonthAverageModel.fromJson(Map<String, dynamic> json) {
     return MonthAverageModel(
       month: json['month_average'] ?? "",
-      hcp: json['hcp_average'],
+      hcp: json['hcp_average'] != null ? double.parse(json['hcp_average'].toString()) : null,
     );
   }
 }

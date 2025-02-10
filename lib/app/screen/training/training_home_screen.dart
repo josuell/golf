@@ -64,12 +64,8 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
       QuestionProvider questionProvider = Provider.of<QuestionProvider>(context, listen: false);
-      questionProvider.getQuestion().then((value) {
-        setState(() {
-          fetchData();
-        });
-      });
-
+      questionProvider.getQuestion();
+      fetchData();
     });
   }
 
@@ -79,7 +75,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
       String currentTimeZone = await FlutterTimezone.getLocalTimezone();
       await profilProvider.sendTimezone(currentTimeZone);
     } catch (e) {
-      throw Exception();
+      throw Exception(e);
     }
   }
 
@@ -102,7 +98,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         videosProvider.getFreeCategories(),
         videosProvider.getTop10(),
         videosProvider.getCustomSectionList(),
-      ])/*.then((value) => print("Request done"))*/;
+      ]) /*.then((value) => print("Request done"))*/;
     } catch (e) {
       setState(() {
         fetchDataHasError = true;
@@ -144,8 +140,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
             },
           );
         });
-      }
-      else {
+      } else {
         showQuestionDialog(Provider.of<QuestionProvider>(context, listen: false), word);
       }
       return LoaderWrapper(
@@ -717,7 +712,10 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
 
   void showQuestionDialog(QuestionProvider userProvider, AppLocalizations word) {
     SchedulerBinding.instance.addPostFrameCallback((_) async {
-      if (userProvider.questionModel != null && !isQuestionOnScreen && !(userProvider.questionModel!.isAnsweredQuestion!)&& !userProvider.isLoading) {
+      if (userProvider.questionModel != null &&
+          !isQuestionOnScreen &&
+          !(userProvider.questionModel!.isAnsweredQuestion!) &&
+          !userProvider.isLoading) {
         isQuestionOnScreen = true;
 
         showDialog(

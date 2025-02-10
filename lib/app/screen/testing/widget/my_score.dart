@@ -24,7 +24,7 @@ class MyScore extends StatefulWidget {
 }
 
 class _MyScoreState extends State<MyScore> {
-  late OptionModel? option;
+  late OptionModel option;
   Map<String, int> selectedScores = {};
   List<Map<String, int?>> listSelectedScores = [];
   List<Map<String,List<int>>> metaData = [];
@@ -36,12 +36,12 @@ class _MyScoreState extends State<MyScore> {
   @override
   void initState() {
     super.initState();
-    option = widget.option;
-    nbTour = option!.nbTour ?? 1;
-    metaData = option!.metadata.metadata;
+    option = widget.option!;
+    nbTour = option.nbTour ?? 1;
+    metaData = option.metadata.metadata;
       listSelectedScores = [
         for (int i = 0; i < nbTour; i++)
-          for (var map in option!.metadata.metadata) {for (var entry in map.entries) entry.key: null}
+          for (var map in option.metadata.metadata) {for (var entry in map.entries) entry.key: null}
       ];
     areToursValid = List<bool>.filled(nbTour, false);
   }

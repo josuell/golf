@@ -214,7 +214,6 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                             children: [
                               CustomBetterPlayer(
                                 controller: _betterPlayerController!,
-                                autoInitialized: true,
                                 thumbnailUrl: programProvider.subProgramDetails!.video!.thumbnail!,
                               ),
                               Positioned(

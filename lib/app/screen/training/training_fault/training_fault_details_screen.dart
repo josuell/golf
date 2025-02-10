@@ -39,6 +39,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   final int currentTabIndex = ConstantValue.trainingIndex;
   bool isInitialised = false;
+  bool forcePlay = false;
 
   @override
   void initState() {
@@ -81,6 +82,19 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
     setState(() {
       isInitialised = true;
     });
+    _betterPlayerController.addEventsListener(_autoPlay);
+  }
+
+  void _autoPlay(BetterPlayerEvent event) {
+    if (currentTabIndex != ConstantValue.currentTabIndex) {
+      _betterPlayerController.pause();
+    }
+    if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
+      _betterPlayerController.play();
+      setState(() {
+        forcePlay = true;
+      });
+    }
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {

@@ -168,7 +168,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                       labelText: word.reductionCode,
                                       tooltipMessage: "Misy tooltip",
                                       showInfoIcon: false,
-                                      enableInput: !(code == _selectedValue!.promoCode),
+                                      enableInput: !isPromo,
                                       onChange: (value) {
                                         setState(() {
                                           promoCode.text = value;
@@ -349,9 +349,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     ProgramProvider programProvider,
   ) async {
     try {
-      double priceF = (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
-          ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
-          : _selectedValue!.price;
+      double priceF = isPromo ? (_selectedValue!.price - currencyWithPromo(_selectedValue!)) : _selectedValue!.price;
       await subscriptionProvider.initPaymentSheet(
         currency: "eur",
         amount: priceF,
