@@ -32,9 +32,9 @@ class TestingProvider with ChangeNotifier {
     return hcpString;
   }
 
-  double getHCPFontSize() {
+  double getHCPFontSize(String hcpString) {
     double fontSize = 28;
-    if (hcpString.length>3) {
+    if (hcpString.length > 3 || hcpString.contains("36-54")) {
       fontSize = 22;
     }
     return fontSize;
