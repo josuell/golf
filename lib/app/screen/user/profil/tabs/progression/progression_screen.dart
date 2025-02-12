@@ -283,7 +283,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
               children: [
                 Expanded(
                   child: CustomCircularProgress(
-                    labelValue: currentHCP.practice != null ? currentHCP.practice!.toString() : "-",
+                    labelValue: currentHCP.practice != null ? currentHCP.practice!.toStringAsFixed(1) : "-",
                     percent: currentHCP.practice != null ? (CalculUtils.changeHCPtoPercent(currentHCP.practice)! / 100) : 0,
                     labelIndicator: "HCP",
                     color: ColorsPallete.blue80,
@@ -292,7 +292,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
                 ),
                 Expanded(
                   child: CustomCircularProgress(
-                    labelValue: currentHCP.course != null ? currentHCP.course!.toString() : "-",
+                    labelValue: currentHCP.course != null ? currentHCP.course!.toStringAsFixed(1) : "-",
                     percent: currentHCP.course != null ? (CalculUtils.changeHCPtoPercent(currentHCP.course)! / 100) : 0,
                     labelIndicator: "HCP",
                     title: word.course,
