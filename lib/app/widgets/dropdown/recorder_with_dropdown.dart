@@ -326,7 +326,7 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
     return Timer.periodic(
       const Duration(seconds: 1),
       (timer) {
-        if (countDowntimeRecordingValue > 0) {
+        if (countDowntimeRecordingValue > 1) {
           setState(() {
             countDowntimeRecordingValue--;
             timeRecordingValue++;
