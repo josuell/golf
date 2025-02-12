@@ -315,47 +315,60 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
   Future<void> _recordAudio(String filePath) async {
     if (!isRecording) {
       isRecording = true;
-      await _audioRecorder.start(
-        const RecordConfig(
-          encoder: AudioEncoder.wav,
-        ),
-        path: filePath,
-      );
-      timeRecording = Timer.periodic(
-        const Duration(seconds: 1),
-        (timer) {
-          if (countDowntimeRecordingValue > 0) {
-            setState(() {
-              countDowntimeRecordingValue--;
-              timeRecordingValue++;
-            });
-          } else {
-            setState(() {
-              isRecording = false;
-            });
-            timer.cancel();
-          }
-        },
-      );
+      _startRecording(filePath);
     } else {
       isRecording = false;
-      countDowntimeRecordingValue = 0;
-
-      String? file = await _audioRecorder.stop();
-      if (timeRecording != null) {
-        timeRecording!.cancel();
-      }
-      widget.onRecorded(
-        AudioModel(
-          localPath: file,
-          audioKey: file!.split("/").last,
-          duration: timeRecordingValue,
-        ),
-      );
-      setState(() {
-        timeRecordingValue = 0;
-      });
+      _stopRecording();
     }
+  }
+
+  Timer _startCountdown() {
+    return Timer.periodic(
+      const Duration(seconds: 1),
+      (timer) {
+        if (countDowntimeRecordingValue > 0) {
+          setState(() {
+            countDowntimeRecordingValue--;
+            timeRecordingValue++;
+          });
+        } else {
+          setState(() {
+            isRecording = false;
+          });
+          _stopRecording();
+          timer.cancel();
+        }
+      },
+    );
+  }
+
+  Future<void> _startRecording(String filePath) async {
+    await _audioRecorder.start(
+      const RecordConfig(
+        encoder: AudioEncoder.wav,
+      ),
+      path: filePath,
+    );
+    timeRecording = _startCountdown();
+  }
+
+  Future<void> _stopRecording() async {
+    countDowntimeRecordingValue = 0;
+
+    if (timeRecording != null) {
+      timeRecording!.cancel();
+    }
+    String? file = await _audioRecorder.stop();
+    widget.onRecorded(
+      AudioModel(
+        localPath: file,
+        audioKey: file!.split("/").last,
+        duration: timeRecordingValue,
+      ),
+    );
+    setState(() {
+      timeRecordingValue = 0;
+    });
   }
 
   @override
