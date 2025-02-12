@@ -80,7 +80,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                     Padding(
                       padding: const EdgeInsets.only(top: 60.0, left: 12, right: 12),
                       child: GridView.builder(
-                          gridDelegate:const SliverGridDelegateWithFixedCrossAxisCount(
+                          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                             crossAxisCount: 2,
                             crossAxisSpacing: 5.0,
                             mainAxisSpacing: 5.0,
@@ -99,6 +99,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                 ),
                                 child: InkWell(
                                   onTap: () {
+                                    testingProvider.resetTestOptions();
                                     testingProvider.gameId = index;
                                     redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon);
                                   },
