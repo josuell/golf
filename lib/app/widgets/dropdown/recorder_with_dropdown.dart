@@ -330,6 +330,9 @@ class _RecorderWithDropdownState extends State<RecorderWithDropdown> with Ticker
               timeRecordingValue++;
             });
           } else {
+            setState(() {
+              isRecording = false;
+            });
             timer.cancel();
           }
         },
