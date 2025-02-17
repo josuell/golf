@@ -116,6 +116,7 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(true);
       subProgramDetails = await _service.getSubProgramDetails(subProgramUuid: uuid);
     } catch (error) {
+      subProgramDetails = null;
       setErrorValue(hasError: true);
     } finally {
       changeLoading(false);
@@ -174,8 +175,7 @@ class ProgramProvider with ChangeNotifier {
     }
   }
 
-  Future<void> changeVideAcquiredValue(
-      {required StepVideoModel video, bool? isAcquired = false}) async {
+  Future<void> changeVideAcquiredValue({required StepVideoModel video, bool? isAcquired = false}) async {
     try {
       changeLoading(true);
       responseAcquiredVideo = await _service.makeVideoAcquired(
