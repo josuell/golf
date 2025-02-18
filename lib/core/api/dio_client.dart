@@ -16,6 +16,8 @@ class DioClient {
   int tokenUtilsIndex = 0;
   int refreshTokenUtilsIndex = 1;
 
+  int _retryAttempt = 1;
+
   final prefs = SharedPreferencesUtils.instance;
 
   Future<void> accessToken() async {
@@ -62,6 +64,9 @@ class DioClient {
           await refreshToken();
           return handler.resolve(await _retry(error.requestOptions));
         }
+      } else if (error.response!.data['message'].toString().contains("Connection reset by peer") && _retryAttempt < 3) {
+        _retryAttempt += 1;
+        return handler.resolve(await _retry(error.requestOptions));
       } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 2)) {
       } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 3)) {}
       return handler.next(error);
