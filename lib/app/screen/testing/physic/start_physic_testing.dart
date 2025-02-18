@@ -7,6 +7,7 @@ import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/speed_test_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/testing_physic_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
 
@@ -32,6 +33,7 @@ class StartPhysicTesting extends StatefulWidget {
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
   BetterPlayerController? _previousController;
+  ScrollController _scrollController = ScrollController();
   bool isInitialized = false;
   bool forcePlay = false;
 
@@ -58,7 +60,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       const BetterPlayerConfiguration(
         autoPlay: false,
         showPlaceholderUntilPlay: true,
-        autoDispose: true,
+        autoDispose: false,
         allowedScreenSleep: false,
         autoDetectFullscreenDeviceOrientation: true,
         autoDetectFullscreenAspectRatio: true,
@@ -101,6 +103,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
+    _betterPlayerController.dispose();
     super.dispose();
   }
 
@@ -111,7 +114,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       value: SystemUiOverlayStyle.dark,
       child: Scaffold(
         body: Consumer<PhysicTestingProvider>(
-          builder: (BuildContext context, PhysicTestingProvider provider, Widget? child) {
+          builder: ( context, provider, _) {
             SchedulerBinding.instance.addPostFrameCallback(
               (timeStamp) {
                 if (provider.hasError) {
@@ -127,46 +130,49 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
             );
             return !isInitialized
                 ? const Center(child: Loader())
-                : SafeArea(
-                    child: SingleChildScrollView(
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.only(bottom: 8.0),
-                            child: CustomAppBar(
-                              title: word.chooseTest,
-                              autoPop: false,
-                              onPressed: () {
-                                Navigator.of(context).pop();
-                              },
+                : LoaderWrapper(
+                  isLoading: provider.isLoading,
+                  child: SafeArea(
+                      child: ListView(
+                        controller: _scrollController,
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.only(bottom: 8.0),
+                              child: CustomAppBar(
+                                title: word.chooseTest,
+                                autoPop: false,
+                                onPressed: () {
+                                  Navigator.of(context).pop();
+                                },
+                              ),
                             ),
-                          ),
-                          const Gap(13),
-                          SafeArea(
-                            bottom: false,
-                            child: CustomBetterPlayer(
-                              controller: _betterPlayerController,
+                            const Gap(13),
+                            SafeArea(
+                              bottom: false,
+                              child: CustomBetterPlayer(
+                                key: UniqueKey(),
+                                controller: _betterPlayerController,
+                              ),
                             ),
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(16),
-                            child: Column(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(top: 8.0, bottom: 16),
-                                  child: Text(
-                                    provider.tests.description ?? "",
-                                    style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                            Padding(
+                              padding: const EdgeInsets.all(16),
+                              child: Column(
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(top: 8.0, bottom: 16),
+                                    child: Text(
+                                      provider.tests.description ?? "",
+                                      style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                                    ),
                                   ),
-                                ),
-                                screenListTestPhysic(provider),
-                              ],
-                            ),
-                          )
-                        ],
+                                  screenListTestPhysic(provider),
+                                ],
+                              ),
+                            )
+                          ],
+                        ),
                       ),
-                    ),
-                  );
+                );
           },
         ),
       ),
@@ -296,6 +302,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
         );
       });
     } else {
+      _betterPlayerController.pause();
       Navigator.push(
         context,
         MaterialPageRoute(
