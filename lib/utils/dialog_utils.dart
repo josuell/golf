@@ -1,3 +1,4 @@
+import 'package:another_flushbar/flushbar.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -32,6 +33,25 @@ class DialogUtils {
       default:
         return ColorsPallete.green60;
     }
+  }
+
+  static void snackBar(
+    BuildContext context, {
+    required String message,
+    final Color? backgroundColor = ColorsPallete.red70,
+    final Color? forgroundColor = Colors.white,
+    final DialogType? dialogType = DialogType.error,
+  }) {
+    Flushbar(
+      message: message,
+      messageSize: 14,
+      maxWidth: MediaQuery.of(context).size.width - 15,
+      padding: const EdgeInsets.symmetric(horizontal: 15, vertical: 15),
+      backgroundColor: dialogColor(dialogType!),
+      borderRadius: BorderRadius.circular(10),
+      duration: const Duration(seconds: 3),
+      animationDuration: const Duration(milliseconds: 500),
+    ).show(context);
   }
 
   static void showMessageDialog(
