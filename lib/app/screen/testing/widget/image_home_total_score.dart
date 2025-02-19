@@ -33,9 +33,12 @@ class ImageHomeTotalScore extends StatelessWidget {
           children: [
             Text(
               title,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: titleStyle ??
                   textTheme.titleMedium!.copyWith(
                     color: Colors.white,
+                    fontSize: 24,
                   ),
             ),
             const Padding(

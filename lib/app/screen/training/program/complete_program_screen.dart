@@ -232,8 +232,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             const SizedBox(
                                               width: 8,
                                             ),
-                                            DurationText(
-                                              duration: widget.subProgramDetails.programDuration(),
+                                            Expanded(
+                                              child: DurationText(
+                                                duration: widget.subProgramDetails.programDuration(),
+                                              ),
                                             ),
                                           ],
                                         ),
