@@ -74,7 +74,7 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTicker
     AppLocalizations word = AppLocalizations.of(context)!;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(.9),
+        textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
         Future.delayed(const Duration(seconds: 3), () {

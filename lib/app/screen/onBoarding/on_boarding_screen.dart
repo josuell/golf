@@ -73,7 +73,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     var utilsProvider = Provider.of<HelperProvider>(context, listen: false);
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(.9),
+        textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
         return Scaffold(

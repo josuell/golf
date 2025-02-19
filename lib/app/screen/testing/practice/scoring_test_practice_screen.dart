@@ -128,7 +128,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
 
           return MediaQuery(
             data: MediaQuery.of(context).copyWith(
-              textScaler: const TextScaler.linear(.9),
+              textScaler: const TextScaler.linear(.95),
             ),
             child: PopScope(
               canPop: true,

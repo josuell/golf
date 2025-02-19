@@ -52,7 +52,7 @@ class _SignupScreenState extends State<SignupScreen> {
 
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(.9),
+        textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
         return IgnorePointer(

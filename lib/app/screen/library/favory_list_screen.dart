@@ -162,7 +162,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(.9),
+        textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
         if (_favoriteList.isEmpty) {

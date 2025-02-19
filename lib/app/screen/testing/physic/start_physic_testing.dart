@@ -114,7 +114,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
       value: SystemUiOverlayStyle.dark,
       child: MediaQuery(
         data: MediaQuery.of(context).copyWith(
-          textScaler: const TextScaler.linear(.9),
+          textScaler: const TextScaler.linear(.95),
         ),
         child: Scaffold(
           body: Consumer<PhysicTestingProvider>(
