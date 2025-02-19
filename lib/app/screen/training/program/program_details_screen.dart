@@ -165,7 +165,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
           key: _scaffoldKey,
           body: AnnotatedRegion<SystemUiOverlayStyle>(
             value: SystemUiOverlayStyle.light,
-            child: programProvider.isLoading
+            child: programProvider.isLoading && !isInitialised
                 ? const Center(
                     child: Loader(),
                   )
