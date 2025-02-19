@@ -10,7 +10,13 @@ class PracticeSectorGame extends StatelessWidget {
   final TextStyle? titleStyle;
 
   const PracticeSectorGame(
-      {super.key, required this.title, required this.value, this.color = ColorsPallete.orange60, required this.image, this.titleStyle,this.indicatorColors});
+      {super.key,
+      required this.title,
+      required this.value,
+      this.color = ColorsPallete.orange60,
+      required this.image,
+      this.titleStyle,
+      this.indicatorColors});
 
   @override
   Widget build(BuildContext context) {
@@ -33,28 +39,30 @@ class PracticeSectorGame extends StatelessWidget {
         const SizedBox(
           height: 16,
         ),
-
-
         Row(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            if(indicatorColors!=null) Padding(
-              padding: const EdgeInsets.only(right: 8),
-              child: Container(
-                width: 16,
-                height: 16,
-                decoration:
-                BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
+            if (indicatorColors != null)
+              Padding(
+                padding: const EdgeInsets.only(right: 8),
+                child: Container(
+                  width: 16,
+                  height: 16,
+                  decoration: BoxDecoration(
+                    color: indicatorColors,
+                    shape: BoxShape.circle,
+                  ),
+                ),
               ),
-            ),
-            Text(
-              value,
-              textAlign: TextAlign.center,
-              style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
+            Expanded(
+              child: Text(
+                value,
+                textAlign: TextAlign.center,
+                style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
+              ),
             ),
           ],
         ),
-
       ],
     );
   }

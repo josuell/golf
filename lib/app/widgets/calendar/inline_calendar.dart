@@ -121,6 +121,8 @@ class _InlineCalendarState extends State<InlineCalendar> {
             ),
             Text(
               "${months[selectedDate.month - 1]} ${selectedDate.year}",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: textTheme.titleMedium,
             ),
             IconButton(
@@ -174,6 +176,8 @@ class _InlineCalendarState extends State<InlineCalendar> {
                                       children: [
                                         Text(
                                           days[dayIndex].substring(0, 3),
+                                          overflow: TextOverflow.visible,
+                                          maxLines: 1,
                                           style: textTheme.bodyMedium!.copyWith(
                                             color: isSelected ? Colors.white : ColorsPallete.gray60,
                                             fontSize: 14,
