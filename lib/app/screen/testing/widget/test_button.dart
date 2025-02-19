@@ -46,11 +46,13 @@ class _TestButtonState extends State<TestButton> {
           Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                title,
-                maxLines: 1,
-                overflow: TextOverflow.ellipsis,
-                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+              Expanded(
+                child: Text(
+                  title,
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                  style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                ),
               ),
               Padding(
                 padding: const EdgeInsets.only(bottom: 8.0),
@@ -69,7 +71,7 @@ class _TestButtonState extends State<TestButton> {
               ),
             ],
           ),
-          allSituations.length<=1
+          allSituations.length <= 1
               ? Container()
               : Container(
                   height: 40, // si possible
@@ -113,17 +115,20 @@ class _TestButtonState extends State<TestButton> {
               backgroundColor: ColorsPallete.green60,
               text: Text(
                 word.start.toUpperCase(),
-                style: Theme.of(context).textTheme.displayLarge!.copyWith(backgroundColor: Colors.transparent,color: Colors.white, fontWeight: FontWeight.bold),
+                style: Theme.of(context)
+                    .textTheme
+                    .displayLarge!
+                    .copyWith(backgroundColor: Colors.transparent, color: Colors.white, fontWeight: FontWeight.bold),
               ),
               onPressed: () {
                 if (situation != null) {
                   widget.onStartTest!(situation!, optionId);
-                }else if(allSituations.length==1){
+                } else if (allSituations.length == 1) {
                   situation = allSituations.first;
                   optionId = allSituations.indexOf(situation!);
                   widget.option.levelSelected = situation;
                   widget.onStartTest!(situation!, optionId);
-              }else {
+                } else {
                   widget.onStartTest!;
                 }
               }),

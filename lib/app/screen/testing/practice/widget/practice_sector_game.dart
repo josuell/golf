@@ -48,12 +48,16 @@ class PracticeSectorGame extends StatelessWidget {
                 child: Container(
                   width: 16,
                   height: 16,
-                  decoration: BoxDecoration(
-                    color: indicatorColors,
-                    shape: BoxShape.circle,
-                  ),
+                  decoration: BoxDecoration(color: indicatorColors, shape: BoxShape.circle),
                 ),
               ),
+            Expanded(
+              child: Text(
+                value,
+                textAlign: TextAlign.center,
+                style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
+              ),
+            ),
             Expanded(
               child: Text(
                 value,
