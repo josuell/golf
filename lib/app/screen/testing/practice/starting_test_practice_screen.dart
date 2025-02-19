@@ -127,7 +127,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
             );
             return MediaQuery(
               data: MediaQuery.of(context).copyWith(
-                textScaler: const TextScaler.linear(1),
+                textScaler: const TextScaler.linear(.9),
               ),
               child: LoaderWrapper(
                 isLoading: provider.isLoading,

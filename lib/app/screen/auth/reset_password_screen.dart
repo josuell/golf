@@ -45,88 +45,93 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      return IgnorePointer(
-        ignoring: authProvider.isLoading,
-        child: AnimatedPadding(
-          padding: MediaQuery.of(context).viewInsets,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.decelerate,
-          child: Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height - 100,
-            child: Column(
-              children: [
-                Container(
-                  width: 140,
-                  height: 2,
-                  margin: const EdgeInsets.only(top: 30),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    color: ColorsPallete.blue80,
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.9),
+      ),
+      child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
+        return IgnorePointer(
+          ignoring: authProvider.isLoading,
+          child: AnimatedPadding(
+            padding: MediaQuery.of(context).viewInsets,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.decelerate,
+            child: Container(
+              color: Colors.white,
+              height: MediaQuery.of(context).size.height - 100,
+              child: Column(
+                children: [
+                  Container(
+                    width: 140,
+                    height: 2,
+                    margin: const EdgeInsets.only(top: 30),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      color: ColorsPallete.blue80,
+                    ),
                   ),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Expanded(
-                  child: LoaderWrapper(
-                    isLoading: authProvider.isLoading,
-                    child: SingleChildScrollView(
-                      child: Padding(
-                        padding: const EdgeInsets.all(16),
-                        child: Column(
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Text(
-                              titleText(word),
-                              style: textTheme.titleSmall!,
-                            ),
-                            const SizedBox(
-                              height: 5,
-                            ),
-                            Visibility(
-                              visible: widget.isEmailScreen,
-                              child: Text(
-                                word.resetPasswordInstruction,
-                                style: textTheme.displayLarge!,
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Expanded(
+                    child: LoaderWrapper(
+                      isLoading: authProvider.isLoading,
+                      child: SingleChildScrollView(
+                        child: Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Text(
+                                titleText(word),
+                                style: textTheme.titleSmall!,
                               ),
-                            ),
-                            Visibility(
-                              visible: !widget.isEmailScreen,
-                              child: Text.rich(
-                                TextSpan(
-                                  children: [
-                                    TextSpan(
-                                      text: word.createYourNewPasswordInstruction,
-                                      style: textTheme.displayLarge,
-                                    ),
-                                    TextSpan(
-                                      text: word.newPasswordInstruction,
-                                      style: textTheme.displayLarge!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                      ),
-                                    ),
-                                  ],
+                              const SizedBox(
+                                height: 5,
+                              ),
+                              Visibility(
+                                visible: widget.isEmailScreen,
+                                child: Text(
+                                  word.resetPasswordInstruction,
+                                  style: textTheme.displayLarge!,
                                 ),
                               ),
-                            ),
-                            widget.isEmailScreen ? sendMailForm(word, textTheme, authProvider) : resetPasswordForm(word, textTheme, authProvider),
-                            const SizedBox(
-                              height: 20,
-                            ),
-                          ],
+                              Visibility(
+                                visible: !widget.isEmailScreen,
+                                child: Text.rich(
+                                  TextSpan(
+                                    children: [
+                                      TextSpan(
+                                        text: word.createYourNewPasswordInstruction,
+                                        style: textTheme.displayLarge,
+                                      ),
+                                      TextSpan(
+                                        text: word.newPasswordInstruction,
+                                        style: textTheme.displayLarge!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                        ),
+                                      ),
+                                    ],
+                                  ),
+                                ),
+                              ),
+                              widget.isEmailScreen ? sendMailForm(word, textTheme, authProvider) : resetPasswordForm(word, textTheme, authProvider),
+                              const SizedBox(
+                                height: 20,
+                              ),
+                            ],
+                          ),
                         ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      }),
+    );
   }
 
   Widget sendMailForm(AppLocalizations word, TextTheme textTheme, AuthProvider authProvider) {

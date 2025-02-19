@@ -88,7 +88,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
       value: SystemUiOverlayStyle.dark,
       child: MediaQuery(
         data: MediaQuery.of(context).copyWith(
-          textScaler: const TextScaler.linear(1),
+          textScaler: const TextScaler.linear(.9),
         ),
         child: Scaffold(
           body: SafeArea(

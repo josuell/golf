@@ -99,7 +99,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(1),
+        textScaler: const TextScaler.linear(.9),
       ),
       child: Consumer2<ProfilProvider, QuestionProvider>(builder: (context, profilProvider, questionProvider, _) {
         SchedulerBinding.instance.addPostFrameCallback((_) {

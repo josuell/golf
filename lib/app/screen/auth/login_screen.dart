@@ -40,69 +40,74 @@ class _LoginScreenState extends State<LoginScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      return IgnorePointer(
-        ignoring: authProvider.isLoading,
-        child: AnimatedPadding(
-          padding: MediaQuery.of(context).viewInsets,
-          duration: const Duration(milliseconds: 300),
-          curve: Curves.decelerate,
-          child: Container(
-            color: Colors.white,
-            height: MediaQuery.of(context).size.height - 100,
-            child: Column(
-              children: [
-                Container(
-                  width: 140,
-                  height: 2,
-                  margin: const EdgeInsets.only(top: 30),
-                  decoration: BoxDecoration(
-                    borderRadius: BorderRadius.circular(30),
-                    color: ColorsPallete.blue80,
-                  ),
-                ),
-                const SizedBox(
-                  height: 5,
-                ),
-                Expanded(
-                    child: LoaderWrapper(
-                  isLoading: authProvider.isLoading,
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Column(
-                        crossAxisAlignment: CrossAxisAlignment.start,
-                        children: [
-                          Text(
-                            word.wantConnect,
-                            style: textTheme.titleSmall!.copyWith(
-                              color: ColorsPallete.blue80,
-                            ),
-                          ),
-                          const SizedBox(
-                            height: 8,
-                          ),
-                          Text(
-                            word.connectInstruction,
-                            style: textTheme.displayLarge!.copyWith(
-                              color: ColorsPallete.blue80,
-                            ),
-                          ),
-                          loginForm(word, textTheme),
-                          const SizedBox(
-                            height: 20,
-                          ),
-                        ],
-                      ),
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.9),
+      ),
+      child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
+        return IgnorePointer(
+          ignoring: authProvider.isLoading,
+          child: AnimatedPadding(
+            padding: MediaQuery.of(context).viewInsets,
+            duration: const Duration(milliseconds: 300),
+            curve: Curves.decelerate,
+            child: Container(
+              color: Colors.white,
+              height: MediaQuery.of(context).size.height - 100,
+              child: Column(
+                children: [
+                  Container(
+                    width: 140,
+                    height: 2,
+                    margin: const EdgeInsets.only(top: 30),
+                    decoration: BoxDecoration(
+                      borderRadius: BorderRadius.circular(30),
+                      color: ColorsPallete.blue80,
                     ),
                   ),
-                )),
-              ],
+                  const SizedBox(
+                    height: 5,
+                  ),
+                  Expanded(
+                      child: LoaderWrapper(
+                    isLoading: authProvider.isLoading,
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.all(16),
+                        child: Column(
+                          crossAxisAlignment: CrossAxisAlignment.start,
+                          children: [
+                            Text(
+                              word.wantConnect,
+                              style: textTheme.titleSmall!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 8,
+                            ),
+                            Text(
+                              word.connectInstruction,
+                              style: textTheme.displayLarge!.copyWith(
+                                color: ColorsPallete.blue80,
+                              ),
+                            ),
+                            loginForm(word, textTheme),
+                            const SizedBox(
+                              height: 20,
+                            ),
+                          ],
+                        ),
+                      ),
+                    ),
+                  )),
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      }),
+    );
   }
 
   Widget loginForm(

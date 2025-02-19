@@ -131,7 +131,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(1),
+        textScaler: const TextScaler.linear(.9),
       ),
       child: Scaffold(
         body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {

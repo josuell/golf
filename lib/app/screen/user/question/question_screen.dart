@@ -65,7 +65,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
     TextTheme textTheme = Theme.of(context).textTheme;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(1),
+        textScaler: const TextScaler.linear(.9),
       ),
       child: ScaleTransition(
         scale: _scaleAnimation,
