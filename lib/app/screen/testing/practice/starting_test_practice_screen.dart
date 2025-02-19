@@ -125,83 +125,88 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                 }
               },
             );
-            return LoaderWrapper(
-              isLoading: provider.isLoading,
-              child: SingleChildScrollView(
-                child: Column(
-                  children: [
-                    Stack(
-                      alignment: Alignment.center,
-                      children: [
-                        _betterPlayerController != null
-                            ? CustomBetterPlayer(
-                                controller: _betterPlayerController!,
-                              )
-                            : AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: Container(
-                                  color: Colors.black,
-                                  height: double.maxFinite,
-                                  width: double.maxFinite,
-                                  child: const Center(
-                                    child: CircularProgressIndicator(
-                                      color: Colors.white,
+            return MediaQuery(
+              data: MediaQuery.of(context).copyWith(
+                textScaler: const TextScaler.linear(1),
+              ),
+              child: LoaderWrapper(
+                isLoading: provider.isLoading,
+                child: SingleChildScrollView(
+                  child: Column(
+                    children: [
+                      Stack(
+                        alignment: Alignment.center,
+                        children: [
+                          _betterPlayerController != null
+                              ? CustomBetterPlayer(
+                                  controller: _betterPlayerController!,
+                                )
+                              : AspectRatio(
+                                  aspectRatio: 16 / 9,
+                                  child: Container(
+                                    color: Colors.black,
+                                    height: double.maxFinite,
+                                    width: double.maxFinite,
+                                    child: const Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
+                          Positioned(
+                            top: 40,
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: const CustomAppBar(
+                                isWhite: true,
                               ),
-                        Positioned(
-                          top: 40,
-                          child: SizedBox(
-                            width: MediaQuery.of(context).size.width,
-                            child: const CustomAppBar(
-                              isWhite: true,
                             ),
                           ),
-                        ),
-                      ],
-                    ),
-                    Padding(
-                      padding: const EdgeInsets.all(8.0),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                            child: ExpansionTileQuestion(test.description, test.subDescription),
-                          ),
-                          ListView.builder(
-                            key: const PageStorageKey('test'),
-                            itemCount: models.length,
-                            physics: const NeverScrollableScrollPhysics(),
-                            shrinkWrap: true,
-                            padding: const EdgeInsets.only(top: 21),
-                            itemBuilder: (ctx, index) {
-                              return TestButton(
-                                models[index],
-                                onStartTest: (situation, optionId) async {
-                                  _betterPlayerController!.pause();
-                                  provider.resetTestOptions();
-                                  provider.getTestDetail(situation.uuid).then((value) {
-                                    provider.setupTestOptions(situation, index, optionId, models[index].title);
-                                    Navigator.of(context).push(
-                                      MaterialPageRoute(
-                                        builder: (_) => ScoringTestPracticeScreen(
-                                          exerciseTest: provider.optionModel!,
-                                          titleTest: provider.executedTest!.videoTitle,
-                                          previousController: _betterPlayerController!,
-                                        ),
-                                      ),
-                                    );
-                                  });
-                                },
-                              );
-                            },
-                          ),
-                          const Gap(28),
                         ],
                       ),
-                    )
-                  ],
+                      Padding(
+                        padding: const EdgeInsets.all(8.0),
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                              child: ExpansionTileQuestion(test.description, test.subDescription),
+                            ),
+                            ListView.builder(
+                              key: const PageStorageKey('test'),
+                              itemCount: models.length,
+                              physics: const NeverScrollableScrollPhysics(),
+                              shrinkWrap: true,
+                              padding: const EdgeInsets.only(top: 21),
+                              itemBuilder: (ctx, index) {
+                                return TestButton(
+                                  models[index],
+                                  onStartTest: (situation, optionId) async {
+                                    _betterPlayerController!.pause();
+                                    provider.resetTestOptions();
+                                    provider.getTestDetail(situation.uuid).then((value) {
+                                      provider.setupTestOptions(situation, index, optionId, models[index].title);
+                                      Navigator.of(context).push(
+                                        MaterialPageRoute(
+                                          builder: (_) => ScoringTestPracticeScreen(
+                                            exerciseTest: provider.optionModel!,
+                                            titleTest: provider.executedTest!.videoTitle,
+                                            previousController: _betterPlayerController!,
+                                          ),
+                                        ),
+                                      );
+                                    });
+                                  },
+                                );
+                              },
+                            ),
+                            const Gap(28),
+                          ],
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             );

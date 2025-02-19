@@ -126,71 +126,76 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
             },
           );
 
-          return PopScope(
-            canPop: true,
-            child: SafeArea(
-              child: SingleChildScrollView(
-                controller: _scrollController,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 13.0),
-                          child: SizedBox(
-                            width: MediaQuery.of(context).size.width,
-                            child: CustomAppBar(
-                              title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
-                              onPressed: () {
-                                _betterPlayerController!.pause();
-                              },
+          return MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: const TextScaler.linear(1),
+            ),
+            child: PopScope(
+              canPop: true,
+              child: SafeArea(
+                child: SingleChildScrollView(
+                  controller: _scrollController,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 13.0),
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: CustomAppBar(
+                                title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
+                                onPressed: () {
+                                  _betterPlayerController!.pause();
+                                },
+                              ),
                             ),
                           ),
-                        ),
-                        _betterPlayerController != null
-                            ? SafeArea(
-                                bottom: false,
-                                child: CustomBetterPlayer(
-                                  controller: _betterPlayerController!,
-                                ),
-                              )
-                            : AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: Container(
-                                  color: Colors.black,
-                                  height: double.maxFinite,
-                                  width: double.maxFinite,
-                                  child: const Center(
-                                    child: CircularProgressIndicator(
-                                      color: Colors.white,
+                          _betterPlayerController != null
+                              ? SafeArea(
+                                  bottom: false,
+                                  child: CustomBetterPlayer(
+                                    controller: _betterPlayerController!,
+                                  ),
+                                )
+                              : AspectRatio(
+                                  aspectRatio: 16 / 9,
+                                  child: Container(
+                                    color: Colors.black,
+                                    height: double.maxFinite,
+                                    width: double.maxFinite,
+                                    child: const Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                      ],
-                    ),
-                    (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
-                        ? const TeeShotScreen()
-                        : MyScore(
-                            testingProvider.optionModel,
-                          ),
-                    Visibility(
-                      visible: testingProvider.recommendations != null,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: BoosterPage(
-                          goPopUntil: word.start,
-                          textButton: word.endingTest,
-                          recommendationMessage: word.recommendation,
-                          recommendations: testingProvider.recommendations,
-                          suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
-                          isSubscription: false,
-                          previousController: _betterPlayerController,
-                        ),
+                        ],
                       ),
-                    )
-                  ],
+                      (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
+                          ? const TeeShotScreen()
+                          : MyScore(
+                              testingProvider.optionModel,
+                            ),
+                      Visibility(
+                        visible: testingProvider.recommendations != null,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: BoosterPage(
+                            goPopUntil: word.start,
+                            textButton: word.endingTest,
+                            recommendationMessage: word.recommendation,
+                            recommendations: testingProvider.recommendations,
+                            suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                            isSubscription: false,
+                            previousController: _betterPlayerController,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),

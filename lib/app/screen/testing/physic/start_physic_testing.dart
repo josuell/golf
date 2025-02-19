@@ -112,29 +112,33 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: Consumer<PhysicTestingProvider>(
-          builder: ( context, provider, _) {
-            SchedulerBinding.instance.addPostFrameCallback(
-              (timeStamp) {
-                if (provider.hasError) {
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.unexpectedError,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
-                }
-              },
-            );
-            return !isInitialized
-                ? const Center(child: Loader())
-                : LoaderWrapper(
-                  isLoading: provider.isLoading,
-                  child: SafeArea(
-                      child: ListView(
-                        controller: _scrollController,
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(1),
+        ),
+        child: Scaffold(
+          body: Consumer<PhysicTestingProvider>(
+            builder: (context, provider, _) {
+              SchedulerBinding.instance.addPostFrameCallback(
+                (timeStamp) {
+                  if (provider.hasError) {
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.taskUnresolved,
+                      dialogType: DialogType.error,
+                      primaryButtonText: word.unexpectedError,
+                      autoCloseOnPrimaryButtonClicked: true,
+                    );
+                  }
+                },
+              );
+              return !isInitialized
+                  ? const Center(child: Loader())
+                  : LoaderWrapper(
+                      isLoading: provider.isLoading,
+                      child: SafeArea(
+                        child: ListView(
+                          controller: _scrollController,
                           children: [
                             Padding(
                               padding: const EdgeInsets.only(bottom: 8.0),
@@ -172,8 +176,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                           ],
                         ),
                       ),
-                );
-          },
+                    );
+            },
+          ),
         ),
       ),
     );

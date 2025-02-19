@@ -28,49 +28,48 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return SingleChildScrollView(
-      child: Column(
-        children: [
-          speedContainer(
-            mesure: physicReport.getSpeedString(),
-            unit: word.mph,
-            color: ColorsPallete.blue20,
-            isTop: false,
-            title: word.yourSpeed,
-            message: physicReport.speedDescription!,
-          ),
-          CollapsibleBloc(
-iconColor: Colors.white,
-            iconSize: 20,
-            content: Column(
-              mainAxisSize: MainAxisSize.min,
-              children: [
-                detailSpeedTest(
-                  word,
-                  word.carry,
-                  physicReport.getDistanceCarry(),
-                  physicReport.getDriverCarry(),
-                  physicReport.getCarryTooltip(),
-                  ironSeven:physicReport.getIronSeven(),
-                ),
-                const Gap(20),
-                detailSpeedTest(
-                  word,
-                  word.total,
-                  physicReport.getDistanceTotalString(),
-                  physicReport.getDriverTotal(),
-                  physicReport.getTotalTooltip(),
-                  // physicReport.getIronSeven(),
-                  ironSeven: null
-                ),
-              ],
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(1),
+      ),
+      child: SingleChildScrollView(
+        child: Column(
+          children: [
+            speedContainer(
+              mesure: physicReport.getSpeedString(),
+              unit: word.mph,
+              color: ColorsPallete.blue20,
+              isTop: false,
+              title: word.yourSpeed,
+              message: physicReport.speedDescription!,
             ),
-          )
-        ],
+            CollapsibleBloc(
+              iconColor: Colors.white,
+              iconSize: 20,
+              content: Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  detailSpeedTest(
+                    word,
+                    word.carry,
+                    physicReport.getDistanceCarry(),
+                    physicReport.getDriverCarry(),
+                    physicReport.getCarryTooltip(),
+                    ironSeven: physicReport.getIronSeven(),
+                  ),
+                  const Gap(20),
+                  detailSpeedTest(
+                      word, word.total, physicReport.getDistanceTotalString(), physicReport.getDriverTotal(), physicReport.getTotalTooltip(),
+                      // physicReport.getIronSeven(),
+                      ironSeven: null),
+                ],
+              ),
+            )
+          ],
+        ),
       ),
     );
   }
-
 
   Widget detailSpeedTest(AppLocalizations word, String type, String distance, String driver, String tooltip, {String? ironSeven}) {
     return Column(
@@ -111,7 +110,7 @@ iconColor: Colors.white,
                 child: speedContainer(
                     title: word.maxPotential, message: word.drive, unit: word.meters, mesure: driver, color: ColorsPallete.green60, isTop: true)),
             Visibility(
-              visible: (ironSeven!=null),
+              visible: (ironSeven != null),
               child: Expanded(
                   child: speedContainer(
                       title: word.maxPotential,
@@ -148,7 +147,7 @@ iconColor: Colors.white,
   }
 
   Widget speedContainer(
-      {required String title, required String message,  String? mesure, required String unit, required Color color, required bool isTop}) {
+      {required String title, required String message, String? mesure, required String unit, required Color color, required bool isTop}) {
     return Column(
       mainAxisSize: MainAxisSize.min,
       children: [
@@ -164,7 +163,7 @@ iconColor: Colors.white,
             mainAxisAlignment: MainAxisAlignment.center,
             children: [
               Text(
-                mesure??'',
+                mesure ?? '',
                 textAlign: TextAlign.center,
                 style: Theme.of(context).textTheme.titleSmall!.copyWith(color: Colors.white),
               ),
@@ -183,5 +182,4 @@ iconColor: Colors.white,
       ],
     );
   }
-
 }

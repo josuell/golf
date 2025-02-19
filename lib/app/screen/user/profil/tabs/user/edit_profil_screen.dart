@@ -97,397 +97,402 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Consumer2<ProfilProvider, QuestionProvider>(builder: (context, profilProvider, questionProvider, _) {
-      SchedulerBinding.instance.addPostFrameCallback((_) {
-        if (onEditError) {
-          setState(() {
-            onEditError = false;
-          });
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.editProfileImageError,
-            dialogType: DialogType.error,
-            primaryButtonAction: (ctx) {
-              setState(() {
-                onEditError = false;
-              });
-              queue;
-            },
-          );
-        }
-      });
-      return LoaderWrapper(
-        isLoading: profilProvider.isLoading,
-        child: Scaffold(
-          body: AnnotatedRegion<SystemUiOverlayStyle>(
-            value: SystemUiOverlayStyle.dark,
-            child: isLoading
-                ? const Center(
-                    child: Loader(),
-                  )
-                : SafeArea(
-                    child: Column(
-                      children: [
-                        const CustomAppBar(),
-                        const SizedBox(
-                          height: 16,
-                        ),
-                        Expanded(
-                          child: SingleChildScrollView(
-                            controller: _scrollController,
-                            child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.only(
-                                    left: 16,
-                                    bottom: 16,
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(1),
+      ),
+      child: Consumer2<ProfilProvider, QuestionProvider>(builder: (context, profilProvider, questionProvider, _) {
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          if (onEditError) {
+            setState(() {
+              onEditError = false;
+            });
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.editProfileImageError,
+              dialogType: DialogType.error,
+              primaryButtonAction: (ctx) {
+                setState(() {
+                  onEditError = false;
+                });
+                queue;
+              },
+            );
+          }
+        });
+        return LoaderWrapper(
+          isLoading: profilProvider.isLoading,
+          child: Scaffold(
+            body: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle.dark,
+              child: isLoading
+                  ? const Center(
+                      child: Loader(),
+                    )
+                  : SafeArea(
+                      child: Column(
+                        children: [
+                          const CustomAppBar(),
+                          const SizedBox(
+                            height: 16,
+                          ),
+                          Expanded(
+                            child: SingleChildScrollView(
+                              controller: _scrollController,
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(
+                                      left: 16,
+                                      bottom: 16,
+                                    ),
+                                    child: Text(
+                                      word.profil,
+                                      style: textTheme.titleMedium,
+                                    ),
                                   ),
-                                  child: Text(
-                                    word.profil,
-                                    style: textTheme.titleMedium,
-                                  ),
-                                ),
-                                SizedBox(
-                                  width: MediaQuery.of(context).size.width,
-                                  height: MediaQuery.of(context).size.height / 3,
-                                  child: Stack(
-                                    children: [
-                                      CustomCachedImage(
-                                        imageUrl: profilModel.imageUrl,
-                                        onErrorWidget: Image.asset(AppImageAssets.photo),
-                                        defaultImageErrorPath: AppImageAssets.photo,
-                                      ),
-                                      Positioned(
-                                        bottom: 10,
-                                        right: 10,
-                                        child: GestureDetector(
-                                          onTap: () {
-                                            DialogUtils.showMessageDialog(
-                                              context,
-                                              text: word.choosePhoto,
-                                              dialogType: DialogType.custom,
-                                              barrierDismissible: true,
-                                              customIcon: const Icon(
-                                                FontAwesomeIcons.camera,
-                                                size: 100,
-                                                color: ColorsPallete.green60,
+                                  SizedBox(
+                                    width: MediaQuery.of(context).size.width,
+                                    height: MediaQuery.of(context).size.height / 3,
+                                    child: Stack(
+                                      children: [
+                                        CustomCachedImage(
+                                          imageUrl: profilModel.imageUrl,
+                                          onErrorWidget: Image.asset(AppImageAssets.photo),
+                                          defaultImageErrorPath: AppImageAssets.photo,
+                                        ),
+                                        Positioned(
+                                          bottom: 10,
+                                          right: 10,
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              DialogUtils.showMessageDialog(
+                                                context,
+                                                text: word.choosePhoto,
+                                                dialogType: DialogType.custom,
+                                                barrierDismissible: true,
+                                                customIcon: const Icon(
+                                                  FontAwesomeIcons.camera,
+                                                  size: 100,
+                                                  color: ColorsPallete.green60,
+                                                ),
+                                                primaryButtonText: word.fromGallery,
+                                                primaryButtonColor: ColorsPallete.blue80,
+                                                secondaryButtonText: word.fromCamera,
+                                                secondaryButtonColor: ColorsPallete.blue80,
+                                                primaryButtonAction: (ctx) => editImage(
+                                                  source: ImageSource.gallery,
+                                                  profilProvider: profilProvider,
+                                                  word: word,
+                                                  context: context,
+                                                ),
+                                                secondaryButtonAction: (ctx) => editImage(
+                                                  source: ImageSource.camera,
+                                                  profilProvider: profilProvider,
+                                                  word: word,
+                                                  context: context,
+                                                ),
+                                              );
+                                            },
+                                            child: Container(
+                                              width: 50,
+                                              height: 50,
+                                              decoration: BoxDecoration(
+                                                color: ColorsPallete.blue80,
+                                                borderRadius: BorderRadius.circular(30),
                                               ),
-                                              primaryButtonText: word.fromGallery,
-                                              primaryButtonColor: ColorsPallete.blue80,
-                                              secondaryButtonText: word.fromCamera,
-                                              secondaryButtonColor: ColorsPallete.blue80,
-                                              primaryButtonAction: (ctx) => editImage(
-                                                source: ImageSource.gallery,
-                                                profilProvider: profilProvider,
-                                                word: word,
-                                                context: context,
-                                              ),
-                                              secondaryButtonAction: (ctx) => editImage(
-                                                source: ImageSource.camera,
-                                                profilProvider: profilProvider,
-                                                word: word,
-                                                context: context,
-                                              ),
-                                            );
-                                          },
-                                          child: Container(
-                                            width: 50,
-                                            height: 50,
-                                            decoration: BoxDecoration(
-                                              color: ColorsPallete.blue80,
-                                              borderRadius: BorderRadius.circular(30),
-                                            ),
-                                            child: const Center(
-                                              child: Icon(
-                                                FontAwesomeIcons.camera,
-                                                color: Colors.white,
-                                                size: 20,
-                                                weight: 50,
+                                              child: const Center(
+                                                child: Icon(
+                                                  FontAwesomeIcons.camera,
+                                                  color: Colors.white,
+                                                  size: 20,
+                                                  weight: 50,
+                                                ),
                                               ),
                                             ),
                                           ),
-                                        ),
-                                      )
-                                    ],
+                                        )
+                                      ],
+                                    ),
                                   ),
-                                ),
-                                GestureDetector(
-                                  onTap: () {
-                                    FocusScope.of(context).unfocus();
-                                  },
-                                  child: Padding(
-                                    padding: const EdgeInsets.all(12),
-                                    child: Column(
-                                      children: [
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(horizontal: 8),
-                                          child: Column(
-                                            children: [
-                                              ExpandedTextField(
-                                                labelText: word.name,
-                                                hintText: word.yourName,
-                                                initialValue: profilModel.lastname,
-                                                onChange: (value) {
-                                                  setState(() {
-                                                    profilModel.lastname = value;
-                                                    isEdited = true;
-                                                  });
-                                                },
-                                              ),
-                                              ExpandedTextField(
-                                                labelText: word.firstName,
-                                                hintText: word.firstName,
-                                                initialValue: profilModel.firstname,
-                                                onChange: (value) {
-                                                  setState(() {
-                                                    profilModel.firstname = value;
-                                                    isEdited = true;
-                                                  });
-                                                },
-                                              ),
-                                              ExpandedDateTextField(
-                                                initialValue: profilModel.birthDate!.isNotEmpty ? profilModel.birthDate : null,
-                                                onValueChanged: (value, datePicked) {
-                                                  setState(() {
-                                                    profilModel.birthDate = value;
-                                                    profilModel.age = (DateTime.now().year - datePicked.year);
-                                                    isEdited = true;
-                                                  });
-                                                },
-                                              ),
-                                              ExpandedTextsBloc(
-                                                leading: Expanded(
-                                                  child: Text(
-                                                    word.hcp,
-                                                    style: textTheme.displayMedium,
-                                                  ),
+                                  GestureDetector(
+                                    onTap: () {
+                                      FocusScope.of(context).unfocus();
+                                    },
+                                    child: Padding(
+                                      padding: const EdgeInsets.all(12),
+                                      child: Column(
+                                        children: [
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(horizontal: 8),
+                                            child: Column(
+                                              children: [
+                                                ExpandedTextField(
+                                                  labelText: word.name,
+                                                  hintText: word.yourName,
+                                                  initialValue: profilModel.lastname,
+                                                  onChange: (value) {
+                                                    setState(() {
+                                                      profilModel.lastname = value;
+                                                      isEdited = true;
+                                                    });
+                                                  },
                                                 ),
-                                                ending: SizedBox(
-                                                  width: 70,
-                                                  child: DropdownButtonHideUnderline(
-                                                    child: DropdownButtonFormField2<double>(
-                                                      decoration: const InputDecoration(
-                                                        border: InputBorder.none,
-                                                        contentPadding: EdgeInsets.all(0),
-                                                      ),
-                                                      items: questionProvider.questionModel!.hcp!
-                                                          .map(
-                                                            (
-                                                              element,
-                                                            ) =>
-                                                                DropdownMenuItem<double>(
-                                                              value: element,
-                                                              child: Text(
-                                                                element.toString(),
-                                                                textAlign: TextAlign.center,
-                                                                style: textTheme.displayMedium!.copyWith(
-                                                                  color: ColorsPallete.blue80,
+                                                ExpandedTextField(
+                                                  labelText: word.firstName,
+                                                  hintText: word.firstName,
+                                                  initialValue: profilModel.firstname,
+                                                  onChange: (value) {
+                                                    setState(() {
+                                                      profilModel.firstname = value;
+                                                      isEdited = true;
+                                                    });
+                                                  },
+                                                ),
+                                                ExpandedDateTextField(
+                                                  initialValue: profilModel.birthDate!.isNotEmpty ? profilModel.birthDate : null,
+                                                  onValueChanged: (value, datePicked) {
+                                                    setState(() {
+                                                      profilModel.birthDate = value;
+                                                      profilModel.age = (DateTime.now().year - datePicked.year);
+                                                      isEdited = true;
+                                                    });
+                                                  },
+                                                ),
+                                                ExpandedTextsBloc(
+                                                  leading: Expanded(
+                                                    child: Text(
+                                                      word.hcp,
+                                                      style: textTheme.displayMedium,
+                                                    ),
+                                                  ),
+                                                  ending: SizedBox(
+                                                    width: 70,
+                                                    child: DropdownButtonHideUnderline(
+                                                      child: DropdownButtonFormField2<double>(
+                                                        decoration: const InputDecoration(
+                                                          border: InputBorder.none,
+                                                          contentPadding: EdgeInsets.all(0),
+                                                        ),
+                                                        items: questionProvider.questionModel!.hcp!
+                                                            .map(
+                                                              (
+                                                                element,
+                                                              ) =>
+                                                                  DropdownMenuItem<double>(
+                                                                value: element,
+                                                                child: Text(
+                                                                  element.toString(),
+                                                                  textAlign: TextAlign.center,
+                                                                  style: textTheme.displayMedium!.copyWith(
+                                                                    color: ColorsPallete.blue80,
+                                                                  ),
                                                                 ),
                                                               ),
-                                                            ),
-                                                          )
-                                                          .toList(),
-                                                      value: profilModel.userParameters!.hcp!,
-                                                      onChanged: (value) {
+                                                            )
+                                                            .toList(),
+                                                        value: profilModel.userParameters!.hcp!,
+                                                        onChanged: (value) {
+                                                          setState(() {
+                                                            profilModel.userParameters!.hcp = value;
+                                                            isEdited = true;
+                                                          });
+                                                        },
+                                                        iconStyleData: const IconStyleData(
+                                                          icon: Icon(
+                                                            FontAwesomeIcons.chevronDown,
+                                                            size: 16,
+                                                            color: ColorsPallete.blue80,
+                                                          ),
+                                                        ),
+                                                        dropdownStyleData: DropdownStyleData(
+                                                          elevation: 0,
+                                                          decoration: BoxDecoration(
+                                                            borderRadius: BorderRadius.circular(16),
+                                                            color: Colors.white,
+                                                          ),
+                                                        ),
+                                                        buttonStyleData: ButtonStyleData(
+                                                          height: 48,
+                                                          width: 0,
+                                                          padding: const EdgeInsets.symmetric(horizontal: 10),
+                                                          decoration: BoxDecoration(
+                                                            borderRadius: BorderRadius.circular(16),
+                                                            color: Colors.transparent,
+                                                          ),
+                                                        ),
+                                                      ),
+                                                    ),
+                                                  ),
+                                                  height: 50,
+                                                ),
+                                                ExpandedTextField(
+                                                  labelText: word.city,
+                                                  hintText: word.yourCity,
+                                                  initialValue: profilModel.city,
+                                                  onChange: (value) {
+                                                    setState(() {
+                                                      profilModel.city = value;
+                                                      isEdited = true;
+                                                    });
+                                                  },
+                                                ),
+                                                InkWell(
+                                                  onTap: () {
+                                                    showCountryPicker(
+                                                      context: context,
+                                                      showPhoneCode: false,
+                                                      showSearch: false,
+                                                      useSafeArea: true,
+                                                      useRootNavigator: true,
+                                                      onSelect: (country) {
                                                         setState(() {
-                                                          profilModel.userParameters!.hcp = value;
+                                                          profilModel.country = country.countryCode;
+                                                          countryController.text = FormatStringUtils.getCountryName(country.countryCode);
                                                           isEdited = true;
                                                         });
                                                       },
-                                                      iconStyleData: const IconStyleData(
-                                                        icon: Icon(
-                                                          FontAwesomeIcons.chevronDown,
-                                                          size: 16,
-                                                          color: ColorsPallete.blue80,
+                                                      countryListTheme: CountryListThemeData(
+                                                        flagSize: 25,
+                                                        backgroundColor: Colors.white,
+                                                        bottomSheetHeight: MediaQuery.of(context).size.height / 2,
+                                                        padding: const EdgeInsets.all(16),
+                                                        borderRadius: const BorderRadius.only(
+                                                          topLeft: Radius.circular(20.0),
+                                                          topRight: Radius.circular(20.0),
                                                         ),
                                                       ),
-                                                      dropdownStyleData: DropdownStyleData(
-                                                        elevation: 0,
-                                                        decoration: BoxDecoration(
-                                                          borderRadius: BorderRadius.circular(16),
-                                                          color: Colors.white,
-                                                        ),
-                                                      ),
-                                                      buttonStyleData: ButtonStyleData(
-                                                        height: 48,
-                                                        width: 0,
-                                                        padding: const EdgeInsets.symmetric(horizontal: 10),
-                                                        decoration: BoxDecoration(
-                                                          borderRadius: BorderRadius.circular(16),
-                                                          color: Colors.transparent,
-                                                        ),
-                                                      ),
-                                                    ),
-                                                  ),
-                                                ),
-                                                height: 50,
-                                              ),
-                                              ExpandedTextField(
-                                                labelText: word.city,
-                                                hintText: word.yourCity,
-                                                initialValue: profilModel.city,
-                                                onChange: (value) {
-                                                  setState(() {
-                                                    profilModel.city = value;
-                                                    isEdited = true;
-                                                  });
-                                                },
-                                              ),
-                                              InkWell(
-                                                onTap: () {
-                                                  showCountryPicker(
-                                                    context: context,
-                                                    showPhoneCode: false,
-                                                    showSearch: false,
-                                                    useSafeArea: true,
-                                                    useRootNavigator: true,
-                                                    onSelect: (country) {
-                                                      setState(() {
-                                                        profilModel.country = country.countryCode;
-                                                        countryController.text = FormatStringUtils.getCountryName(country.countryCode);
-                                                        isEdited = true;
-                                                      });
-                                                    },
-                                                    countryListTheme: CountryListThemeData(
-                                                      flagSize: 25,
-                                                      backgroundColor: Colors.white,
-                                                      bottomSheetHeight: MediaQuery.of(context).size.height / 2,
-                                                      padding: const EdgeInsets.all(16),
-                                                      borderRadius: const BorderRadius.only(
-                                                        topLeft: Radius.circular(20.0),
-                                                        topRight: Radius.circular(20.0),
-                                                      ),
-                                                    ),
-                                                  );
-                                                },
-                                                child: ExpandedTextField(
-                                                  controller: countryController,
-                                                  enableInput: false,
-                                                  initialValue:
-                                                      profilModel.country!.isEmpty ? "" : FormatStringUtils.getCountryName(profilModel.country!),
-                                                  labelText: word.country,
-                                                  hintText: word.yourCountry,
-                                                  onChange: (value) {},
-                                                ),
-                                              ),
-                                              const SizedBox(
-                                                height: 16,
-                                              ),
-                                              PhoneNumberTextField(
-                                                initialValue: profilModel.phone!.isNotEmpty ? profilModel.phone : null,
-                                                onValueChanged: (value) {
-                                                  setState(() {
-                                                    profilModel.phone = value;
-                                                    isEdited = true;
-                                                  });
-                                                },
-                                                onCountryCodeChanged: (value) {},
-                                                fieldValidatorStatus: (hasError) {},
-                                              ),
-                                              const SizedBox(
-                                                height: 16,
-                                              ),
-                                              const Divider(
-                                                color: ColorsPallete.gray30,
-                                                height: 1,
-                                              ),
-                                              ExpandedTextsBloc(
-                                                leading: Text(
-                                                  word.password,
-                                                  style: textTheme.displayMedium,
-                                                ),
-                                                ending: InkWell(
-                                                  onTap: () {
-                                                    showModalBottomSheet(
-                                                      isScrollControlled: true,
-                                                      context: (context),
-                                                      clipBehavior: Clip.antiAlias,
-                                                      isDismissible: false,
-                                                      shape: const RoundedRectangleBorder(
-                                                        borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
-                                                      ),
-                                                      builder: (_) {
-                                                        return const ResetPasswordScreen(
-                                                          isEmailScreen: false,
-                                                          isChangingPassword: true,
-                                                        );
-                                                      },
                                                     );
                                                   },
-                                                  child: Text(
-                                                    word.changeMyPassword,
-                                                    style: textTheme.displayLarge!.copyWith(
-                                                      fontWeight: FontWeight.bold,
-                                                      decoration: TextDecoration.underline,
-                                                      decorationColor: ColorsPallete.blue90,
-                                                    ),
+                                                  child: ExpandedTextField(
+                                                    controller: countryController,
+                                                    enableInput: false,
+                                                    initialValue:
+                                                        profilModel.country!.isEmpty ? "" : FormatStringUtils.getCountryName(profilModel.country!),
+                                                    labelText: word.country,
+                                                    hintText: word.yourCountry,
+                                                    onChange: (value) {},
                                                   ),
                                                 ),
-                                                height: 50,
-                                              ),
-                                              const SizedBox(
-                                                height: 16,
-                                              ),
-                                              Text.rich(
-                                                TextSpan(
-                                                  children: [
-                                                    TextSpan(
-                                                      text: word.contactUsToChangeEmail,
-                                                      style: textTheme.displayMedium!.copyWith(color: Colors.black),
-                                                    ),
-                                                    TextSpan(
-                                                      text: ConstantValue.supportEmail,
+                                                const SizedBox(
+                                                  height: 16,
+                                                ),
+                                                PhoneNumberTextField(
+                                                  initialValue: profilModel.phone!.isNotEmpty ? profilModel.phone : null,
+                                                  onValueChanged: (value) {
+                                                    setState(() {
+                                                      profilModel.phone = value;
+                                                      isEdited = true;
+                                                    });
+                                                  },
+                                                  onCountryCodeChanged: (value) {},
+                                                  fieldValidatorStatus: (hasError) {},
+                                                ),
+                                                const SizedBox(
+                                                  height: 16,
+                                                ),
+                                                const Divider(
+                                                  color: ColorsPallete.gray30,
+                                                  height: 1,
+                                                ),
+                                                ExpandedTextsBloc(
+                                                  leading: Text(
+                                                    word.password,
+                                                    style: textTheme.displayMedium,
+                                                  ),
+                                                  ending: InkWell(
+                                                    onTap: () {
+                                                      showModalBottomSheet(
+                                                        isScrollControlled: true,
+                                                        context: (context),
+                                                        clipBehavior: Clip.antiAlias,
+                                                        isDismissible: false,
+                                                        shape: const RoundedRectangleBorder(
+                                                          borderRadius: BorderRadius.vertical(top: Radius.circular(30)),
+                                                        ),
+                                                        builder: (_) {
+                                                          return const ResetPasswordScreen(
+                                                            isEmailScreen: false,
+                                                            isChangingPassword: true,
+                                                          );
+                                                        },
+                                                      );
+                                                    },
+                                                    child: Text(
+                                                      word.changeMyPassword,
                                                       style: textTheme.displayLarge!.copyWith(
                                                         fontWeight: FontWeight.bold,
                                                         decoration: TextDecoration.underline,
                                                         decorationColor: ColorsPallete.blue90,
                                                       ),
                                                     ),
-                                                  ],
+                                                  ),
+                                                  height: 50,
                                                 ),
-                                              ),
-                                              const SizedBox(
-                                                height: 16,
-                                              )
-                                            ],
+                                                const SizedBox(
+                                                  height: 16,
+                                                ),
+                                                Text.rich(
+                                                  TextSpan(
+                                                    children: [
+                                                      TextSpan(
+                                                        text: word.contactUsToChangeEmail,
+                                                        style: textTheme.displayMedium!.copyWith(color: Colors.black),
+                                                      ),
+                                                      TextSpan(
+                                                        text: ConstantValue.supportEmail,
+                                                        style: textTheme.displayLarge!.copyWith(
+                                                          fontWeight: FontWeight.bold,
+                                                          decoration: TextDecoration.underline,
+                                                          decorationColor: ColorsPallete.blue90,
+                                                        ),
+                                                      ),
+                                                    ],
+                                                  ),
+                                                ),
+                                                const SizedBox(
+                                                  height: 16,
+                                                )
+                                              ],
+                                            ),
                                           ),
-                                        ),
-                                        Padding(
-                                          padding: const EdgeInsets.symmetric(vertical: 8.0),
-                                          child: CustomTextButton(
-                                            text: word.save,
-                                            backgroundColor: (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty)
-                                                ? ColorsPallete.green60
-                                                : ColorsPallete.gray50,
-                                            onPressed: () {
-                                              if (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty) {
-                                                Map<String, dynamic> data = createPostData(profilProvider);
-                                                setState(() {
-                                                  queue = profilProvider.editProfil(data, profil: profilModel).then((value) {
-                                                    // ignore: use_build_context_synchronously
-                                                    Navigator.of(context).pop();
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                            child: CustomTextButton(
+                                              text: word.save,
+                                              backgroundColor: (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty)
+                                                  ? ColorsPallete.green60
+                                                  : ColorsPallete.gray50,
+                                              onPressed: () {
+                                                if (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty) {
+                                                  Map<String, dynamic> data = createPostData(profilProvider);
+                                                  setState(() {
+                                                    queue = profilProvider.editProfil(data, profil: profilModel).then((value) {
+                                                      // ignore: use_build_context_synchronously
+                                                      Navigator.of(context).pop();
+                                                    });
                                                   });
-                                                });
-                                              }
-                                            },
+                                                }
+                                              },
+                                            ),
                                           ),
-                                        ),
-                                      ],
+                                        ],
+                                      ),
                                     ),
                                   ),
-                                ),
-                              ],
+                                ],
+                              ),
                             ),
                           ),
-                        ),
-                      ],
+                        ],
+                      ),
                     ),
-                  ),
+            ),
           ),
-        ),
-      );
-    });
+        );
+      }),
+    );
   }
 
   Map<String, dynamic> createPostData(ProfilProvider profilProvider) {

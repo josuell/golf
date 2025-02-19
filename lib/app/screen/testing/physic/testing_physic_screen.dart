@@ -220,37 +220,42 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     TextTheme textTheme = Theme.of(context).textTheme;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: Consumer<PhysicTestingProvider>(
-          builder: (BuildContext context, provider, Widget? child) {
-            SchedulerBinding.instance.addPostFrameCallback(
-              (_) {
-                if (provider.hasError) {
-                  provider.resetErrorValue();
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.ok,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
-                }
-              },
-            );
-            return (provider.isLoading && currentStep == null)
-                ? const Center(child: Loader())
-                : SafeArea(
-                  child: Column(
-                    children: [
-                      _buildAppBar(currentStep != null ? currentStep!.title : ""),
-                      _buildVideoPlayer(),
-                      Expanded(child: _buildTestContent(word, textTheme)),
-                    ],
-                  ),
-                );
-          },
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(1),
         ),
-        bottomNavigationBar: _buildFooter(word),
+        child: Scaffold(
+          body: Consumer<PhysicTestingProvider>(
+            builder: (BuildContext context, provider, Widget? child) {
+              SchedulerBinding.instance.addPostFrameCallback(
+                (_) {
+                  if (provider.hasError) {
+                    provider.resetErrorValue();
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.taskUnresolved,
+                      dialogType: DialogType.error,
+                      primaryButtonText: word.ok,
+                      autoCloseOnPrimaryButtonClicked: true,
+                    );
+                  }
+                },
+              );
+              return (provider.isLoading && currentStep == null)
+                  ? const Center(child: Loader())
+                  : SafeArea(
+                      child: Column(
+                        children: [
+                          _buildAppBar(currentStep != null ? currentStep!.title : ""),
+                          _buildVideoPlayer(),
+                          Expanded(child: _buildTestContent(word, textTheme)),
+                        ],
+                      ),
+                    );
+            },
+          ),
+          bottomNavigationBar: _buildFooter(word),
+        ),
       ),
     );
   }
