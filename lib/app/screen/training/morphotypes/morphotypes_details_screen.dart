@@ -62,13 +62,6 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
       BetterPlayerDataSourceType.network,
       widget.trajectory.details!.video!.videoUrl!,
       videoFormat: BetterPlayerVideoFormat.hls,
-      // cacheConfiguration: BetterPlayerCacheConfiguration(
-      //   useCache: true,
-      //   preCacheSize: 10 * 1024 * 1024,
-      //   maxCacheSize: 10 * 1024 * 1024,
-      //   maxCacheFileSize: 10 * 1024 * 1024,
-      //   key: widget.trajectory.details!.video!.uuid,
-      // ),
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
