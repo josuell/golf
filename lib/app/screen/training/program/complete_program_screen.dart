@@ -186,6 +186,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                       children: [
                                         Row(
                                           crossAxisAlignment: CrossAxisAlignment.center,
+                                          mainAxisAlignment: MainAxisAlignment.start,
                                           children: [
                                             SizedBox(
                                               height: 60,
@@ -219,8 +220,10 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                             const SizedBox(
                                               width: 8,
                                             ),
-                                            DurationText(
-                                              duration: widget.subProgramDetails.programDuration(),
+                                            Expanded(
+                                              child: DurationText(
+                                                duration: widget.subProgramDetails.programDuration(),
+                                              ),
                                             ),
                                           ],
                                         ),
