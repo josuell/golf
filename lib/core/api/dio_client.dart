@@ -64,7 +64,9 @@ class DioClient {
           await refreshToken();
           return handler.resolve(await _retry(error.requestOptions));
         }
-      } else if (error.response!.data['message'].toString().contains("Connection reset by peer") && _retryAttempt < 3) {
+      } else if ((error.response!.data['message'].toString().contains("Connection closed") ||
+              error.response!.data['message'].toString().contains("Connection reset by peer")) &&
+          _retryAttempt < 3) {
         _retryAttempt += 1;
         return handler.resolve(await _retry(error.requestOptions));
       } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 2)) {

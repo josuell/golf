@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/app/features/testing/provider/testing_provide
 import 'package:inside_golf_mobile/app/screen/testing/course/course_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physics_home_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/practice_home_screen.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_model.dart';
 import 'package:inside_golf_mobile/app/widgets/nav/custom_tab_view.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -45,16 +44,7 @@ class _TestingHomeScreenState extends State<TestingHomeScreen> with SingleTicker
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.setErrorState(false);
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.unexpectedError,
-            dialogType: DialogType.error,
-            primaryButtonColor: ColorsPallete.green60,
-            secondaryButtonText: word.no,
-            primaryButtonAction: (ctx) {
-              getData();
-            },
-          );
+          DialogUtils.snackBar(context, message: word.unexpectedError);
         }
       });
       return Scaffold(

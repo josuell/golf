@@ -18,8 +18,6 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
-import '../../../../utils/dialog_utils.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 import '../widget/tube_chart.dart';
 
 class PhysicsHomeScreen extends StatefulWidget {
@@ -52,43 +50,38 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
-        SchedulerBinding.instance.addPostFrameCallback(
-          (timeStamp) {
-            if (provider.hasError) {
-              DialogUtils.showMessageDialog(
-                context,
-                text: word.taskUnresolved,
-                dialogType: DialogType.error,
-                primaryButtonText: word.unexpectedError,
-                autoCloseOnPrimaryButtonClicked: true,
-              );
-            }
-          },
-        );
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())
-              : SingleChildScrollView(
-                  child: Column(
-                    children: [
-                      Container(
-                        color: ColorsPallete.blue80,
-                        child: Padding(
-                          padding: const EdgeInsets.symmetric(horizontal: 16),
-                          child: Column(
-                            children: [
-                              const Gap(75),
-                              HomeHeaderPage(
-                                thumbnail: SvgPicture.asset(
-                                  AppIconAssets.physicIcon,
-                                  height: 73,
-                                  colorFilter: const ColorFilter.mode(
-                                    Colors.white,
-                                    BlendMode.srcIn,
+              : RefreshIndicator(
+                  color: ColorsPallete.green50,
+                  backgroundColor: Colors.white,
+                  edgeOffset: 5,
+                  displacement: 50,
+                  onRefresh: () async {
+                    provider.getAverageTestingPhysic();
+                  },
+                  child: SingleChildScrollView(
+                    child: Column(
+                      children: [
+                        Container(
+                          color: ColorsPallete.blue80,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Column(
+                              children: [
+                                const Gap(75),
+                                HomeHeaderPage(
+                                  thumbnail: SvgPicture.asset(
+                                    AppIconAssets.physicIcon,
+                                    height: 73,
+                                    colorFilter: const ColorFilter.mode(
+                                      Colors.white,
+                                      BlendMode.srcIn,
+                                    ),
                                   ),
-                                ),
-                                percentValue: provider.resultPhysic.map((physic) {
-                                  return PercentTestingModel(
+                                  percentValue: provider.resultPhysic.map((physic) {
+                                    return PercentTestingModel(
                                       value: physic.average,
                                       color: (physic.average < 25)
                                           ? ColorsPallete.red40
@@ -98,62 +91,64 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                                   ? ColorsPallete.yellow80
                                                   : ColorsPallete.green90,
                                       label: physic.typeTestName,
-                                      percent: physic.average);
-                                }).toList(),
-                                title: word.physical,
-                                value: provider.avaragePhysic,
-                                index: "%",
-                              ),
-                              const Gap(16),
-                              CustomTextButton(
-                                text: word.startTest,
-                                onPressed: () {
-                                  pushWithoutNavBar(
-                                    context,
-                                    MaterialPageRoute(
-                                      settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
-                                      builder: (_) => const StartPhysicTesting(),
-                                    ),
-                                  );
-                                },
-                              ),
-                              const Gap(16),
-                            ],
+                                      percent: physic.average,
+                                    );
+                                  }).toList(),
+                                  title: word.physical,
+                                  value: provider.avaragePhysic,
+                                  index: "%",
+                                ),
+                                const Gap(16),
+                                CustomTextButton(
+                                  text: word.startTest,
+                                  onPressed: () {
+                                    pushWithoutNavBar(
+                                      context,
+                                      MaterialPageRoute(
+                                        settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
+                                        builder: (_) => const StartPhysicTesting(),
+                                      ),
+                                    );
+                                  },
+                                ),
+                                const Gap(16),
+                              ],
+                            ),
                           ),
                         ),
-                      ),
-                      Container(
-                        color: Colors.white,
-                        padding: const EdgeInsets.symmetric(horizontal: 16),
-                        child: ListView.builder(
-                            itemCount: provider.resultPhysic.length,
-                            shrinkWrap: true,
-                            physics: const NeverScrollableScrollPhysics(),
-                            itemBuilder: (BuildContext ctx, int index) {
-                              return Column(
-                                children: [
-                                  statScreen(
-                                      provider: provider,
-                                      word: word,
-                                      indexTest: index,
-                                      title: provider.resultPhysic[index].typeTestName,
-                                      average: provider.resultPhysic[index].average,
-                                      textColor: ColorsPallete.blue70,
-                                      topChartTitle: (index == 0) ? word.mph : "",
-                                      nameImage: provider.resultPhysic[index].imageUrl ?? '',
-                                      dataStat: provider.resultPhysic[index].data.map((stat) {
-                                        return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%');
-                                      }).toList(),
-                                      barem: provider.resultPhysic[index].average.toInt(),
-                                      bottomChartTitle: "",
-                                      dataReference: index == 0 ? [0, 20, 40, 50, 70, 90, 100, 120] : [0, 20, 40, 50, 70, 90, 100],
-                                      spaceBetweenTube: (index == 1) ? 35 : 68),
-                                  const Gap(24),
-                                ],
-                              );
-                            }),
-                      ),
-                    ],
+                        Container(
+                          color: Colors.white,
+                          padding: const EdgeInsets.symmetric(horizontal: 16),
+                          child: ListView.builder(
+                              itemCount: provider.resultPhysic.length,
+                              shrinkWrap: true,
+                              physics: const NeverScrollableScrollPhysics(),
+                              itemBuilder: (BuildContext ctx, int index) {
+                                return Column(
+                                  children: [
+                                    statScreen(
+                                        provider: provider,
+                                        word: word,
+                                        indexTest: index,
+                                        title: provider.resultPhysic[index].typeTestName,
+                                        average: provider.resultPhysic[index].average,
+                                        textColor: ColorsPallete.blue70,
+                                        topChartTitle: (index == 0) ? word.mph : "",
+                                        nameImage: provider.resultPhysic[index].imageUrl ?? '',
+                                        dataStat: provider.resultPhysic[index].data.map((stat) {
+                                          return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%');
+                                        }).toList(),
+                                        barem: provider.resultPhysic[index].average.toInt(),
+                                        bottomChartTitle: "",
+                                        dataReference: index == 0 ? [0, 20, 40, 50, 70, 90, 100, 120] : [0, 20, 40, 50, 70, 90, 100],
+                                        spaceBetweenTube: (index == 1) ? 35 : 68),
+                                    const Gap(24),
+                                  ],
+                                );
+                              }),
+                        ),
+                      ],
+                    ),
                   ),
                 ),
         );
