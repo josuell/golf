@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -78,20 +79,27 @@ class DialogUtils {
               child: (dialogType! == DialogType.custom && customIcon != null) ? customIcon : Image.asset(dialogIconPath(dialogType)),
             ),
             insetPadding: const EdgeInsets.symmetric(horizontal: 16),
-            content: SizedBox(
-              height: 100,
-              child: Center(
-                child: Text(
-                  text,
-                  textAlign: TextAlign.center,
-                  style: const TextStyle(
-                    fontSize: 20,
-                    color: ColorsPallete.blue80,
-                    fontWeight: FontWeight.bold,
-                    height: 1,
+            content: AnnotatedRegion<SystemUiOverlayStyle>(
+              value: SystemUiOverlayStyle.dark,
+              child: MediaQuery(
+                  data: MediaQuery.of(context).copyWith(
+                    textScaler: const TextScaler.linear(.95),
+                  ),
+              child: SizedBox(
+                height: 100,
+                child: Center(
+                  child: Text(
+                    text,
+                    textAlign: TextAlign.center,
+                    style: const TextStyle(
+                      fontSize: 20,
+                      color: ColorsPallete.blue80,
+                      fontWeight: FontWeight.bold,
+                      height: 1,
+                    ),
                   ),
                 ),
-              ),
+              )),
             ),
             contentPadding: const EdgeInsets.symmetric(horizontal: 30),
             actions: [
@@ -103,18 +111,25 @@ class DialogUtils {
                       width: double.maxFinite,
                       child: IgnorePointer(
                         ignoring: ignoring,
-                        child: CustomTextButton(
-                          text: primaryButtonText ?? "OK",
-                          backgroundColor: primaryButtonColor ?? dialogColor(dialogType),
-                          onPressed: () {
-                            ignoring = true;
-                            if (primaryButtonAction != null) {
-                              primaryButtonAction(ctx);
-                            }
-                            if (autoCloseOnPrimaryButtonClicked!) {
-                              Navigator.of(ctx).pop();
-                            }
-                          },
+                        child: AnnotatedRegion<SystemUiOverlayStyle>(
+                          value: SystemUiOverlayStyle.dark,
+                          child: MediaQuery(
+                              data: MediaQuery.of(context).copyWith(
+                                textScaler: const TextScaler.linear(.95),
+                              ),
+                          child: CustomTextButton(
+                            text: primaryButtonText ?? "OK",
+                            backgroundColor: primaryButtonColor ?? dialogColor(dialogType),
+                            onPressed: () {
+                              ignoring = true;
+                              if (primaryButtonAction != null) {
+                                primaryButtonAction(ctx);
+                              }
+                              if (autoCloseOnPrimaryButtonClicked!) {
+                                Navigator.of(ctx).pop();
+                              }
+                            },
+                          )),
                         ),
                       ),
                     ),
@@ -125,20 +140,27 @@ class DialogUtils {
                       margin: const EdgeInsets.only(top: 15),
                       child: IgnorePointer(
                         ignoring: ignoring,
-                        child: CustomTextButton(
-                          tertiaryBorderColor: tertiaryBorderColor,
-                          foregroundColor: tertiaryTextColor,
-                          text: tertiaryButtonText,
-                          backgroundColor: tertiaryButtonColor,
-                          onPressed: () {
-                            ignoring = true;
-                            if (tertiaryButtonAction != null) {
-                              tertiaryButtonAction(ctx);
-                            }
-                            if (autoCloseOnTertiaryButtonClicked!) {
-                              Navigator.of(ctx).pop();
-                            }
-                          },
+                        child: AnnotatedRegion<SystemUiOverlayStyle>(
+                          value: SystemUiOverlayStyle.dark,
+                          child: MediaQuery(
+                              data: MediaQuery.of(context).copyWith(
+                                textScaler: const TextScaler.linear(.95),
+                              ),
+                          child: CustomTextButton(
+                            tertiaryBorderColor: tertiaryBorderColor,
+                            foregroundColor: tertiaryTextColor,
+                            text: tertiaryButtonText,
+                            backgroundColor: tertiaryButtonColor,
+                            onPressed: () {
+                              ignoring = true;
+                              if (tertiaryButtonAction != null) {
+                                tertiaryButtonAction(ctx);
+                              }
+                              if (autoCloseOnTertiaryButtonClicked!) {
+                                Navigator.of(ctx).pop();
+                              }
+                            },
+                          )),
                         ),
                       ),
                     ),
@@ -150,18 +172,25 @@ class DialogUtils {
                     visible: secondaryButtonText!.isNotEmpty || addCancelButton!,
                     child: IgnorePointer(
                       ignoring: ignoring,
-                      child: CustomTextButton(
-                        text: addCancelButton! ? AppLocalizations.of(context)!.cancel : secondaryButtonText,
-                        backgroundColor: secondaryButtonColor,
-                        onPressed: () {
-                          ignoring = true;
-                          if (secondaryButtonAction != null) {
-                            secondaryButtonAction(ctx);
-                          }
-                          if (autoCloseOnSencondButtonClicked!) {
-                            Navigator.of(ctx).pop();
-                          }
-                        },
+                      child: AnnotatedRegion<SystemUiOverlayStyle>(
+                        value: SystemUiOverlayStyle.dark,
+                        child: MediaQuery(
+                            data: MediaQuery.of(context).copyWith(
+                              textScaler: const TextScaler.linear(.95),
+                            ),
+                        child: CustomTextButton(
+                          text: addCancelButton! ? AppLocalizations.of(context)!.cancel : secondaryButtonText,
+                          backgroundColor: secondaryButtonColor,
+                          onPressed: () {
+                            ignoring = true;
+                            if (secondaryButtonAction != null) {
+                              secondaryButtonAction(ctx);
+                            }
+                            if (autoCloseOnSencondButtonClicked!) {
+                              Navigator.of(ctx).pop();
+                            }
+                          },
+                        )),
                       ),
                     ),
                   ),

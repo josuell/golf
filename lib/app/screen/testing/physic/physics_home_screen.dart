@@ -218,12 +218,14 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 title: title,
                 value: "${average < 100 ? average.toStringAsFixed(1) : average.toStringAsFixed(0)}%",
                 color: textColor,
+                maxLineTitle: 1,
                 indicatorColors: (average < 50)
                     ? ColorsPallete.red40
                     : (average < 75)
                         ? ColorsPallete.orange60
                         : ColorsPallete.green90,
                 titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
+                  overflow: TextOverflow.ellipsis,
                       fontSize: 18,
                       color: textColor,
                     ),

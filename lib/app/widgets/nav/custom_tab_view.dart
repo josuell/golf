@@ -130,6 +130,8 @@ class _CustomTabViewState extends State<CustomTabView> {
                 child: Center(
                   child: Text(
                     item.text.toUpperCase(),
+                    maxLines: 1,
+                    overflow: TextOverflow.ellipsis,
                     textAlign: TextAlign.center,
                   ),
                 ),
