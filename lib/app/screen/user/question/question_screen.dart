@@ -31,6 +31,7 @@ class QuestionScreen extends StatefulWidget {
 class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
+  late ScrollController _scrollController;
 
   int questionIndex = 0;
   bool isValidate = false;
@@ -38,7 +39,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   @override
   void initState() {
     super.initState();
-
+    _scrollController = ScrollController();
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 800),
@@ -56,6 +57,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   @override
   void dispose() {
     _controller.dispose();
+    _scrollController.dispose();
     super.dispose();
   }
 
@@ -100,6 +102,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                       vertical: 16,
                     ),
                     child: SingleChildScrollView(
+                      controller: _scrollController,
                       child: currentQuestion(userProvider, widget.questionModel),
                     ),
                   ),
@@ -163,9 +166,11 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   }
 
   void nextButtonAction(QuestionProvider userProvider) {
+
     if (questionIndex == 0) {
       if (userProvider.objectifResponse > 0) {
         questionIndex++;
+
       }
     } else if (questionIndex == 1) {
       if (userProvider.trainingDayResponse.isNotEmpty) {
@@ -178,6 +183,13 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
     } else {
       questionIndex++;
     }
+    WidgetsBinding.instance.addPostFrameCallback((_) {
+      _scrollController.animateTo(
+        0.0,
+        duration: const Duration(milliseconds: 300),
+        curve: Curves.easeOut,
+      );
+    });
   }
 
   Color nextButtonColorStatus(QuestionProvider userProvider) {
