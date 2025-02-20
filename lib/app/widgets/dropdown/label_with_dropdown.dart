@@ -1,5 +1,6 @@
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
@@ -239,14 +240,22 @@ class _LabelWithDropdownState extends State<LabelWithDropdown> {
                                       ),
                                     )
                                   : Center(
-                                      child: Text(
-                                        e,
-                                        textAlign: TextAlign.center,
-                                        style:
-                                            textTheme.displayMedium!.copyWith(
-                                          fontWeight: FontWeight.bold,
-                                          color: ColorsPallete.blue80,
-                                        ),
+
+                                      child: AnnotatedRegion<SystemUiOverlayStyle>(
+                                        value: SystemUiOverlayStyle.dark,
+                                        child: MediaQuery(
+                                            data: MediaQuery.of(context).copyWith(
+                                              textScaler: const TextScaler.linear(.95),
+                                            ),
+                                        child: Text(
+                                          e,
+                                          textAlign: TextAlign.center,
+                                          style:
+                                              textTheme.displayMedium!.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                            color: ColorsPallete.blue80,
+                                          ),
+                                        )),
                                       ),
                                     ),
                             ))
