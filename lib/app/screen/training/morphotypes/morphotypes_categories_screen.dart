@@ -67,61 +67,79 @@ class _MorphotypesCategoriesScreenState extends State<MorphotypesCategoriesScree
             child: Column(
               children: [
                 CustomAppBar(title: word.morphotypes),
+                const SizedBox(height: 16),
                 Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: provider.getCategories,
-                    color: Colors.white,
-                    backgroundColor: ColorsPallete.green60,
-                    displacement: 0,
-                    edgeOffset: 10,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Builder(builder: (context) {
-                        final width = MediaQuery.of(context).size.width;
-                        const height = 214;
-                        const double spacing = 16;
-                        final aspectRatio = ((width - spacing) / 2) / height;
-                        if (provider.categories.isEmpty && !provider.isLoading) {
-                          return const NoDataBloc();
-                        }
-                        return GridView.builder(
-                            itemCount: provider.categories.length,
-                            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                crossAxisCount: 2, mainAxisSpacing: spacing, crossAxisSpacing: spacing, childAspectRatio: aspectRatio),
-                            itemBuilder: (context, index) {
-                              var category = provider.categories[index];
-                              return InsertWidget(
-                                  background: CustomCachedImage(
-                                    imageUrl: category.imageUrl,
-                                    onErrorWidget: Image.asset(
-                                      AppImageAssets.photo2,
-                                      fit: BoxFit.cover,
-                                    ),
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      children: [
+                        RefreshIndicator(
+                          onRefresh: provider.getCategories,
+                          color: Colors.white,
+                          backgroundColor: ColorsPallete.green60,
+                          displacement: 0,
+                          edgeOffset: 10,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Builder(builder: (context) {
+                              final width = MediaQuery.of(context).size.width;
+                              const height = 214;
+                              const double spacing = 16;
+                              final aspectRatio = ((width - spacing) / 2) / height;
+                              if (provider.categories.isEmpty && !provider.isLoading) {
+                                return const NoDataBloc();
+                              }
+                              return GridView.builder(
+                                  itemCount: provider.categories.length,
+                                  physics: const NeverScrollableScrollPhysics(),
+                                  shrinkWrap: true,
+                                  gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                    crossAxisCount: 2,
+                                    mainAxisSpacing: spacing,
+                                    crossAxisSpacing: spacing,
+                                    childAspectRatio: aspectRatio,
                                   ),
-                                  text: Padding(
-                                    padding: const EdgeInsets.all(8.0),
-                                    child: Center(
-                                      child: Text(
-                                        category.title,
-                                        textAlign: TextAlign.center,
-                                        overflow: TextOverflow.clip,
-                                        style: textTheme.titleSmall!.copyWith(
-                                          color: Colors.white,
-                                          fontWeight: FontWeight.bold,
+                                  itemBuilder: (context, index) {
+                                    var category = provider.categories[index];
+                                    return InsertWidget(
+                                      background: CustomCachedImage(
+                                        imageUrl: category.imageUrl,
+                                        onErrorWidget: Image.asset(
+                                          AppImageAssets.photo2,
+                                          fit: BoxFit.cover,
                                         ),
                                       ),
-                                    ),
-                                  ),
-                                  onInsertPressed: () {
-                                    pushScreenWithNavBar(
-                                        context,
-                                        MorphotypesScreen(
-                                          category: category,
-                                        ));
-                                  },
-                                  value: null);
-                            });
-                      }),
+                                      text: Padding(
+                                        padding: const EdgeInsets.all(8.0),
+                                        child: Center(
+                                          child: Text(
+                                            category.title,
+                                            textAlign: TextAlign.center,
+                                            overflow: TextOverflow.clip,
+                                            style: textTheme.titleSmall!.copyWith(
+                                              color: Colors.white,
+                                              fontWeight: FontWeight.bold,
+                                            ),
+                                          ),
+                                        ),
+                                      ),
+                                      onInsertPressed: () {
+                                        pushScreenWithNavBar(
+                                            context,
+                                            MorphotypesScreen(
+                                              category: category,
+                                            ));
+                                      },
+                                      value: null,
+                                    );
+                                  });
+                            }),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 50,
+                        )
+                      ],
                     ),
                   ),
                 )

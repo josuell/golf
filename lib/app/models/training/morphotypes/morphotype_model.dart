@@ -4,7 +4,7 @@ class MorphotypeModel {
   final int id;
   final String title;
   final String imageUrl;
-  List<TrajectoryModel>? trajectories;
+  List<TrajectoryModel>? trajectories = [];
   factory MorphotypeModel.fromJson(Map<String, dynamic> json) {
     return MorphotypeModel(id: json["id"] ?? 0, title: json["title"] ?? "", imageUrl: json["imageUrl"] ?? "");
   }
