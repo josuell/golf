@@ -78,14 +78,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     });
   }
 
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    AppLocalizations word = AppLocalizations.of(context)!;
-    genders = [word.man, word.woman];
-    skillName = getSkillNameAndSetLabel(word);
-  }
-
   void _setLabel(String label) => skillLabel = label;
 
   bool isSkillPower() => widget.physicSkillId == PhysicConstants.powerId;
@@ -221,6 +213,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+
+    genders = [word.man, word.woman];
+    skillName = getSkillNameAndSetLabel(word);
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
       child: MediaQuery(

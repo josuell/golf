@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_data.dart';
 import 'package:inside_golf_mobile/app/models/testing/physic/speed/speed_metadata.dart';
 import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_screen.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
@@ -39,6 +40,8 @@ class _SpeedTestState extends State<SpeedTest> {
   String? selectedSpeed;
   bool isReadyToValidate = false;
   bool forcePlay = false;
+
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
   @override
   void initState() {
@@ -94,7 +97,9 @@ class _SpeedTestState extends State<SpeedTest> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    _previousController!.pause();
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
+      _previousController!.pause();
+    }
   }
 
   @override
@@ -115,196 +120,203 @@ class _SpeedTestState extends State<SpeedTest> {
         data: MediaQuery.of(context).copyWith(
           textScaler: const TextScaler.linear(.95),
         ),
-        child: Scaffold(
-          body: SafeArea(
-            child: Form(
-              key: _formKey,
-              child: Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 13.0),
-                    child: SizedBox(
-                      width: MediaQuery.of(context).size.width,
-                      child: CustomAppBar(
-                        title: word.speedTesting,
-                      ),
-                    ),
-                  ),
-                  _betterPlayerController != null
-                      ? SafeArea(
-                          bottom: false,
-                          child: CustomBetterPlayer(
-                            controller: _betterPlayerController!,
-                          ),
-                        )
-                      : AspectRatio(
-                          aspectRatio: 16 / 9,
-                          child: Container(
-                            color: Colors.black,
-                            height: double.maxFinite,
-                            width: double.maxFinite,
-                            child: const Center(
-                              child: CircularProgressIndicator(
-                                color: Colors.white,
-                              ),
-                            ),
+        child: Consumer<PhysicTestingProvider>(builder: (context, provider, _) {
+          return LoaderWrapper(
+            isLoading: provider.isLoading,
+            child: Scaffold(
+              body: SafeArea(
+                child: Form(
+                  key: _formKey,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.only(bottom: 13.0),
+                        child: SizedBox(
+                          width: MediaQuery.of(context).size.width,
+                          child: CustomAppBar(
+                            title: word.speedTesting,
                           ),
                         ),
-                  Expanded(
-                    child: Container(
-                      color: ColorsPallete.blue80,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: SingleChildScrollView(
-                          child: Column(
-                            crossAxisAlignment: CrossAxisAlignment.start,
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 32.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(child: categoryDropdown()),
-                                    const Gap(16),
-                                    Tooltip(
-                                      message: provider.speedData?.categoryInformation!,
-                                      triggerMode: TooltipTriggerMode.tap,
-                                      child: SizedBox(
-                                        width: 24,
-                                        child: SvgPicture.asset(AppIconAssets.toolTipIcon),
-                                      ),
-                                    ),
-                                  ],
+                      ),
+                      _betterPlayerController != null
+                          ? SafeArea(
+                              bottom: false,
+                              child: CustomBetterPlayer(
+                                key: _betterPlayerKey,
+                                controller: _betterPlayerController!,
+                              ),
+                            )
+                          : AspectRatio(
+                              aspectRatio: 16 / 9,
+                              child: Container(
+                                color: Colors.black,
+                                height: double.maxFinite,
+                                width: double.maxFinite,
+                                child: const Center(
+                                  child: CircularProgressIndicator(
+                                    color: Colors.white,
+                                  ),
                                 ),
                               ),
-                              Padding(
-                                padding: const EdgeInsets.only(bottom: 32.0),
-                                child: Row(
-                                  children: [
-                                    Expanded(
-                                      child: Column(
-                                        children: [
-                                          Container(
-                                            height: 45,
-                                            decoration: BoxDecoration(
-                                              color: Colors.white,
-                                              borderRadius: BorderRadius.circular(16),
-                                            ),
-                                            child: TextFormField(
-                                              controller: controller,
-                                              decoration: InputDecoration(
-                                                focusedBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(16.0),
+                            ),
+                      Expanded(
+                        child: Container(
+                          color: ColorsPallete.blue80,
+                          child: Padding(
+                            padding: const EdgeInsets.all(16.0),
+                            child: SingleChildScrollView(
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 32.0),
+                                    child: Row(
+                                      children: [
+                                        Expanded(child: categoryDropdown()),
+                                        const Gap(16),
+                                        Tooltip(
+                                          message: provider.speedData?.categoryInformation!,
+                                          triggerMode: TooltipTriggerMode.tap,
+                                          child: SizedBox(
+                                            width: 24,
+                                            child: SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Padding(
+                                    padding: const EdgeInsets.only(bottom: 32.0),
+                                    child: Row(
+                                      children: [
+                                        Expanded(
+                                          child: Column(
+                                            children: [
+                                              Container(
+                                                height: 45,
+                                                decoration: BoxDecoration(
+                                                  color: Colors.white,
+                                                  borderRadius: BorderRadius.circular(16),
                                                 ),
-                                                enabledBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(16.0),
-                                                ),
-                                                errorBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(16.0),
-                                                  borderSide: const BorderSide(
-                                                    color: Colors.transparent,
+                                                child: TextFormField(
+                                                  controller: controller,
+                                                  decoration: InputDecoration(
+                                                    focusedBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(16.0),
+                                                    ),
+                                                    enabledBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(16.0),
+                                                    ),
+                                                    errorBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(16.0),
+                                                      borderSide: const BorderSide(
+                                                        color: Colors.transparent,
+                                                      ),
+                                                    ),
+                                                    focusedErrorBorder: OutlineInputBorder(
+                                                      borderRadius: BorderRadius.circular(16.0),
+                                                      borderSide: const BorderSide(
+                                                        color: Colors.transparent,
+                                                      ),
+                                                    ),
+                                                    hintText: word.totalDriver,
+                                                    hintStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                                                   ),
+                                                  keyboardType: TextInputType.number,
+                                                  style:
+                                                      Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 18),
+                                                  validator: (String? value) {
+                                                    if (value == null || value.isEmpty) {
+                                                      return word.fillBlanc;
+                                                    } else if (int.parse(value) < 0) {
+                                                      return word.less;
+                                                    } else if (int.parse(value) > 400) {
+                                                      return word.belowFourHundred;
+                                                    }
+                                                    return null;
+                                                  },
                                                 ),
-                                                focusedErrorBorder: OutlineInputBorder(
-                                                  borderRadius: BorderRadius.circular(16.0),
-                                                  borderSide: const BorderSide(
-                                                    color: Colors.transparent,
-                                                  ),
-                                                ),
-                                                hintText: word.totalDriver,
-                                                hintStyle: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
                                               ),
-                                              keyboardType: TextInputType.number,
-                                              style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 18),
-                                              validator: (String? value) {
-                                                if (value == null || value.isEmpty) {
-                                                  return word.fillBlanc;
-                                                } else if (int.parse(value) < 0) {
-                                                  return word.less;
-                                                } else if (int.parse(value) > 400) {
-                                                  return word.belowFourHundred;
-                                                }
-                                                return null;
-                                              },
+                                            ],
+                                          ),
+                                        ),
+                                        const Gap(16),
+                                        Tooltip(
+                                          message: provider.speedData?.distanceInformation!,
+                                          triggerMode: TooltipTriggerMode.tap,
+                                          child: SizedBox(
+                                            width: 24,
+                                            child: SvgPicture.asset(AppIconAssets.toolTipIcon),
+                                          ),
+                                        ),
+                                      ],
+                                    ),
+                                  ),
+                                  Visibility(
+                                    visible: selectedCategory != null,
+                                    child: Padding(
+                                      padding: const EdgeInsets.only(bottom: 32.0),
+                                      child: Row(
+                                        children: [
+                                          Expanded(child: speedDropdown()),
+                                          const Gap(16),
+                                          Tooltip(
+                                            message: provider.speedData?.speedInformation!,
+                                            triggerMode: TooltipTriggerMode.tap,
+                                            child: SizedBox(
+                                              width: 24,
+                                              child: SvgPicture.asset(AppIconAssets.toolTipIcon),
                                             ),
                                           ),
                                         ],
                                       ),
                                     ),
-                                    const Gap(16),
-                                    Tooltip(
-                                      message: provider.speedData?.distanceInformation!,
-                                      triggerMode: TooltipTriggerMode.tap,
-                                      child: SizedBox(
-                                        width: 24,
-                                        child: SvgPicture.asset(AppIconAssets.toolTipIcon),
-                                      ),
-                                    ),
-                                  ],
-                                ),
-                              ),
-                              Visibility(
-                                visible: selectedCategory != null,
-                                child: Padding(
-                                  padding: const EdgeInsets.only(bottom: 32.0),
-                                  child: Row(
-                                    children: [
-                                      Expanded(child: speedDropdown()),
-                                      const Gap(16),
-                                      Tooltip(
-                                        message: provider.speedData?.speedInformation!,
-                                        triggerMode: TooltipTriggerMode.tap,
-                                        child: SizedBox(
-                                          width: 24,
-                                          child: SvgPicture.asset(AppIconAssets.toolTipIcon),
-                                        ),
-                                      ),
-                                    ],
                                   ),
-                                ),
+                                  const Gap(32),
+                                  Text(
+                                    'Précisions :',
+                                    style: Theme.of(context)
+                                        .textTheme
+                                        .displayLarge!
+                                        .copyWith(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
+                                  ),
+                                  Text(
+                                    provider.speedData!.description!,
+                                    style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 12.8, color: Colors.white),
+                                  ),
+                                ],
                               ),
-                              const Gap(32),
-                              Text(
-                                'Précisions :',
-                                style: Theme.of(context)
-                                    .textTheme
-                                    .displayLarge!
-                                    .copyWith(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
-                              ),
-                              Text(
-                                provider.speedData!.description!,
-                                style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 12.8, color: Colors.white),
-                              ),
-                            ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
+                    ],
                   ),
-                ],
+                ),
+              ),
+              bottomNavigationBar: Padding(
+                padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 64, top: 24),
+                child: CustomButton(
+                  backgroundColor: isReadyToValidate ? ColorsPallete.green60 : ColorsPallete.gray10,
+                  borderColor: Colors.transparent,
+                  text: Text(
+                    word.endSpeedTest.toUpperCase(),
+                    style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
+                  ),
+                  onPressed: () async {
+                    if (isReadyToValidate && _formKey.currentState!.validate()) {
+                      provider.setDistanceFromString(controller.text);
+                      provider.saveSpeedTesting().then((onValue) {
+                        redirectToPhysicReport(word);
+                      });
+                    }
+                  },
+                ),
               ),
             ),
-          ),
-          bottomNavigationBar: Padding(
-            padding: const EdgeInsets.only(left: 16.0, right: 16.0, bottom: 64, top: 24),
-            child: CustomButton(
-              backgroundColor: isReadyToValidate ? ColorsPallete.green60 : ColorsPallete.gray10,
-              borderColor: Colors.transparent,
-              text: Text(
-                word.endSpeedTest.toUpperCase(),
-                style: const TextStyle(fontWeight: FontWeight.bold, color: Colors.white),
-              ),
-              onPressed: () async {
-                if (isReadyToValidate && _formKey.currentState!.validate()) {
-                  provider.setDistanceFromString(controller.text);
-                  provider.saveSpeedTesting().then((onValue) {
-                    redirectToPhysicReport(word);
-                  });
-                }
-              },
-            ),
-          ),
-        ),
+          );
+        }),
       ),
     );
   }

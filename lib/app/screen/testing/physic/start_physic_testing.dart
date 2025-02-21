@@ -33,9 +33,10 @@ class StartPhysicTesting extends StatefulWidget {
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
   BetterPlayerController? _previousController;
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
   bool isInitialized = false;
   bool forcePlay = false;
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
   @override
   void initState() {
@@ -85,7 +86,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    _previousController!.pause();
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
+      _previousController!.pause();
+    }
   }
 
   void _betterPlayerControllerListener(BetterPlayerEvent event) {
@@ -154,7 +157,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                             SafeArea(
                               bottom: false,
                               child: CustomBetterPlayer(
-                                key: UniqueKey(),
+                                key: _betterPlayerKey,
                                 controller: _betterPlayerController,
                               ),
                             ),

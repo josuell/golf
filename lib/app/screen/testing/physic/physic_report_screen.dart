@@ -65,9 +65,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
       _previousController!.pause();
     }
   }
