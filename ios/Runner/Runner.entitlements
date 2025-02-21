@@ -12,8 +12,8 @@
 	<array>
 		<string>applinks:preprod.in-sidegolf.com</string>
 		<string>webcredentials:preprod.in-sidegolf.com</string>
-		<string>applinks:spin360.madiapps.com</string>
-		<string>webcredentials:spin360.madiapps.com</string>
+		<string>webcredentials:in-sidegolf.com</string>
+		<string>applinks:in-sidegolf.com</string>
 	</array>
 	<key>com.apple.developer.in-app-payments</key>
 	<array>
