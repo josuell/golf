@@ -117,6 +117,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                       setState(() {
                         if (questionIndex < (ConstantValue.questionNumber - 1)) {
                           nextButtonAction(userProvider);
+                          scrollController.jumpTo(0.0);
                         } else {
                           if (activeSendResponseButton(userProvider)) {
                             userProvider.postQuestionResponse().then((value) {
@@ -151,6 +152,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                           if (questionIndex > 0) {
                             questionIndex--;
                           }
+                          scrollController.jumpTo(0.0);
                         });
                       },
                     ),
@@ -180,7 +182,6 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
     } else {
       questionIndex++;
     }
-    scrollController.jumpTo(0.0);
   }
 
   Color nextButtonColorStatus(QuestionProvider userProvider) {

@@ -8,7 +8,11 @@ class SituationScreen extends StatefulWidget {
   final List<Map<String, String>>? situations;
   final Function(String value) onItemSelected;
 
-  const SituationScreen(this.situations, this.onItemSelected, {super.key});
+  const SituationScreen({
+    super.key,
+    required this.situations,
+    required this.onItemSelected,
+  });
 
   @override
   State<SituationScreen> createState() => _SituationScreenState();

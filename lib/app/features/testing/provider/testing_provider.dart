@@ -269,7 +269,7 @@ class TestingProvider with ChangeNotifier {
     }
   }
 
-  void actionOnScoreValid(List<Map<String, int?>> listSelectedScores) {
+  Future<void> actionOnScoreValid(List<Map<String, int?>> listSelectedScores) async {
     List<int?> scores = [];
     for (var map in listSelectedScores) {
       scores.addAll(map.values);
@@ -278,7 +278,7 @@ class TestingProvider with ChangeNotifier {
     setPoints(scores);
     optionModel!.listSelectedScores = listSelectedScores;
     setTestReadyToFinish();
-    saveTesting();
+    await saveTesting();
   }
 
   void setHCPByGame(List<int?> scores) {

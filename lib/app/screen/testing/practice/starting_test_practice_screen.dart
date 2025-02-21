@@ -38,6 +38,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
   List<TestingModel> models = [];
   String urlVideo = "";
   bool forcePlay = false;
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
   @override
   void initState() {
@@ -94,9 +95,11 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
 
   @override
   void dispose() {
-    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
-    _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
+    if (_betterPlayerController != null) {
+      _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
+      _betterPlayerController!.pause();
+      _betterPlayerController!.dispose();
+    }
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
@@ -139,6 +142,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
                         children: [
                           _betterPlayerController != null
                               ? CustomBetterPlayer(
+                                  key: _betterPlayerKey,
                                   controller: _betterPlayerController!,
                                 )
                               : AspectRatio(
