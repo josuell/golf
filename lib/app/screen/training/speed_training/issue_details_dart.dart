@@ -129,120 +129,125 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
           }
         },
       );
-      return Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 0,
+      return MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(.95),
         ),
-        key: _scaffoldKey,
-        body: SafeArea(
-          child: !provider.isLoading && widget.issue.details != null && isInitialised
-              ? Column(
-                  children: [
-                    CustomAppBar(title: widget.issue.title),
-                    const SizedBox(
-                      height: 16,
-                    ),
-                    Expanded(
-                      child: RefreshIndicator(
-                        onRefresh: () async {
-                          fetchIssueDetails(refetch: true);
-                        },
-                        color: Colors.white,
-                        backgroundColor: ColorsPallete.green60,
-                        displacement: 0,
-                        edgeOffset: 10,
-                        child: SingleChildScrollView(
-                          physics: const AlwaysScrollableScrollPhysics(
-                            parent: BouncingScrollPhysics(),
-                          ),
-                          child: Column(
-                            children: [
-                              CustomBetterPlayer(
-                                controller: _betterPlayerController,
-                                thumbnailUrl: widget.issue.details!.thumbnail,
-                              ),
-                              Padding(
-                                padding: const EdgeInsets.all(16),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Text(
-                                      widget.issue.details?.subTitle ?? "",
-                                      style: textTheme.displayLarge!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: ColorsPallete.blue80,
-                                      ),
-                                    ),
-                                    Visibility(
-                                      visible: widget.issue.details!.description!.isNotEmpty,
-                                      child: Column(
-                                        children: [
-                                          const SizedBox(
-                                            height: 5,
-                                          ),
-                                          Text(
-                                            widget.issue.details!.description!,
-                                            style: textTheme.displayMedium,
-                                          ),
-                                        ],
-                                      ),
-                                    ),
-                                    const SizedBox(
-                                      height: 16,
-                                    ),
-                                    ListView.builder(
-                                        shrinkWrap: true,
-                                        physics: const NeverScrollableScrollPhysics(),
-                                        itemCount: widget.issue.details?.solutions.length,
-                                        itemBuilder: (context, index) {
-                                          if ((widget.issue.details == null || widget.issue.details!.solutions.isEmpty) && !provider.isLoading) {
-                                            return const NoDataBloc();
-                                          }
-                                          IssueSolution solution = widget.issue.details!.solutions[index];
-                                          return Container(
-                                            margin: const EdgeInsets.only(
-                                              bottom: 16,
-                                            ),
-                                            child: CorrectionListTile(
-                                              title: solution.title,
-                                              onFavorite: (isFavorite) {
-                                                setState(() {
-                                                  solution.video.setFavorite = isFavorite;
-                                                });
-                                              },
-                                              videoUrl: solution.video.videoUrl!,
-                                              thumbnail: solution.video.thumbnail!,
-                                              isFavorite: solution.video.isFavorite,
-                                              trainingType: TrainingType.speedTraining,
-                                              videoUuid: solution.video.uuid,
-                                              description: solution.description,
-                                              duration: solution.video.duration!,
-                                              onThumbnailClicked: () {
-                                                _betterPlayerController.pause();
-                                                VideoUtils.displayVideo(
-                                                  context: context,
-                                                  videoUrl: solution.video.videoUrl!,
-                                                  defaultImageUrl: solution.video.thumbnail!,
-                                                  videoModel: solution.video,
-                                                  format: BetterPlayerVideoFormat.hls,
-                                                );
-                                              },
-                                            ),
-                                          );
-                                        })
-                                  ],
+        child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
+          key: _scaffoldKey,
+          body: SafeArea(
+            child: !provider.isLoading && widget.issue.details != null && isInitialised
+                ? Column(
+                    children: [
+                      CustomAppBar(title: widget.issue.title),
+                      const SizedBox(
+                        height: 16,
+                      ),
+                      Expanded(
+                        child: RefreshIndicator(
+                          onRefresh: () async {
+                            fetchIssueDetails(refetch: true);
+                          },
+                          color: Colors.white,
+                          backgroundColor: ColorsPallete.green60,
+                          displacement: 0,
+                          edgeOffset: 10,
+                          child: SingleChildScrollView(
+                            physics: const AlwaysScrollableScrollPhysics(
+                              parent: BouncingScrollPhysics(),
+                            ),
+                            child: Column(
+                              children: [
+                                CustomBetterPlayer(
+                                  controller: _betterPlayerController,
+                                  thumbnailUrl: widget.issue.details!.thumbnail,
                                 ),
-                              )
-                            ],
+                                Padding(
+                                  padding: const EdgeInsets.all(16),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Text(
+                                        widget.issue.details?.subTitle ?? "",
+                                        style: textTheme.displayLarge!.copyWith(
+                                          fontWeight: FontWeight.bold,
+                                          color: ColorsPallete.blue80,
+                                        ),
+                                      ),
+                                      Visibility(
+                                        visible: widget.issue.details!.description!.isNotEmpty,
+                                        child: Column(
+                                          children: [
+                                            const SizedBox(
+                                              height: 5,
+                                            ),
+                                            Text(
+                                              widget.issue.details!.description!,
+                                              style: textTheme.displayMedium,
+                                            ),
+                                          ],
+                                        ),
+                                      ),
+                                      const SizedBox(
+                                        height: 16,
+                                      ),
+                                      ListView.builder(
+                                          shrinkWrap: true,
+                                          physics: const NeverScrollableScrollPhysics(),
+                                          itemCount: widget.issue.details?.solutions.length,
+                                          itemBuilder: (context, index) {
+                                            if ((widget.issue.details == null || widget.issue.details!.solutions.isEmpty) && !provider.isLoading) {
+                                              return const NoDataBloc();
+                                            }
+                                            IssueSolution solution = widget.issue.details!.solutions[index];
+                                            return Container(
+                                              margin: const EdgeInsets.only(
+                                                bottom: 16,
+                                              ),
+                                              child: CorrectionListTile(
+                                                title: solution.title,
+                                                onFavorite: (isFavorite) {
+                                                  setState(() {
+                                                    solution.video.setFavorite = isFavorite;
+                                                  });
+                                                },
+                                                videoUrl: solution.video.videoUrl!,
+                                                thumbnail: solution.video.thumbnail!,
+                                                isFavorite: solution.video.isFavorite,
+                                                trainingType: TrainingType.speedTraining,
+                                                videoUuid: solution.video.uuid,
+                                                description: solution.description,
+                                                duration: solution.video.duration!,
+                                                onThumbnailClicked: () {
+                                                  _betterPlayerController.pause();
+                                                  VideoUtils.displayVideo(
+                                                    context: context,
+                                                    videoUrl: solution.video.videoUrl!,
+                                                    defaultImageUrl: solution.video.thumbnail!,
+                                                    videoModel: solution.video,
+                                                    format: BetterPlayerVideoFormat.hls,
+                                                  );
+                                                },
+                                              ),
+                                            );
+                                          })
+                                    ],
+                                  ),
+                                )
+                              ],
+                            ),
                           ),
                         ),
                       ),
-                    ),
-                  ],
-                )
-              : const Center(
-                  child: Loader(),
-                ),
+                    ],
+                  )
+                : const Center(
+                    child: Loader(),
+                  ),
+          ),
         ),
       );
     });

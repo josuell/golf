@@ -84,6 +84,7 @@ class CorrectionListTile extends StatelessWidget {
                     ),
                     Column(
                       mainAxisAlignment: MainAxisAlignment.start,
+                      crossAxisAlignment: CrossAxisAlignment.start,
                       children: List.generate(
                         description.length,
                         (index) => Text(
