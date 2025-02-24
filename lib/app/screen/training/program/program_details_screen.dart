@@ -14,9 +14,9 @@ import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_bottom_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
-import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_column_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -159,7 +159,23 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
-          DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.errorOnLoadingPrograms,
+            dialogType: DialogType.error,
+            primaryButtonColor: ColorsPallete.green60,
+            secondaryButtonText: word.no,
+            autoCloseOnPrimaryButtonClicked: true,
+            autoCloseOnSencondButtonClicked: true,
+            primaryButtonAction: (ctx) {
+              fetchDetails(refetch: true);
+            },
+            secondaryButtonAction: (ctx) {
+              if (programProvider.subProgramDetails == null) {
+                Navigator.of(context).pop();
+              }
+            },
+          );
         }
       });
       return Scaffold(
@@ -174,63 +190,39 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                   children: [
                     Column(
                       children: [
-                        Visibility(
-                          visible: programProvider.subProgramDetails == null,
-                          child: const SafeArea(
-                            bottom: false,
-                            child: CustomAppBar(
-                              isWhite: false,
-                            ),
-                          ),
-                        ),
-                        Visibility(
-                          visible: programProvider.subProgramDetails != null && programProvider.subProgramDetails!.video!.videoUrl!.isEmpty,
-                          child: CustomAppBar(
-                            isWhite: false,
-                            autoPop: widget.isFromTest!,
-                            onPressed: () async {
-                              if (widget.isFromTest!) {
-                                if (!context.mounted) {
-                                  TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
-                                  TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
-                                  await provider.getTestingHomeData(context).then((value) {
-                                    testprovider.resetTestOptions();
-                                    if (!context.mounted) {
-                                      return;
+                        programProvider.subProgramDetails != null
+                            ? Visibility(
+                                visible: programProvider.subProgramDetails!.video!.videoUrl!.isEmpty,
+                                child: CustomAppBar(
+                                  isWhite: false,
+                                  autoPop: widget.isFromTest!,
+                                  onPressed: () async {
+                                    if (widget.isFromTest!) {
+                                      if (!context.mounted) {
+                                        TestingHomeProvider provider = Provider.of<TestingHomeProvider>(context, listen: false);
+                                        TestingProvider testprovider = Provider.of<TestingProvider>(context, listen: false);
+                                        await provider.getTestingHomeData(context).then((value) {
+                                          testprovider.resetTestOptions();
+                                          if (!context.mounted) {
+                                            return;
+                                          }
+                                          Navigator.of(context).popUntil(ModalRoute.withName(word.start));
+                                        });
+                                      }
                                     }
-                                    Navigator.of(context).popUntil(ModalRoute.withName(word.start));
-                                  });
-                                }
-                              }
-                            },
-                          ),
-                        ),
+                                  },
+                                ),
+                              )
+                            : const SafeArea(
+                                bottom: false,
+                                child: CustomAppBar(
+                                  isWhite: false,
+                                ),
+                              ),
                       ],
                     ),
-                    (programProvider.subProgramDetails == null)
-                        ? Expanded(
-                            child: RefreshIndicator(
-                              onRefresh: () async {
-                                fetchDetails(refetch: true);
-                              },
-                              color: Colors.white,
-                              backgroundColor: ColorsPallete.green60,
-                              displacement: 50,
-                              edgeOffset: 10,
-                              child: ListView(
-                                padding: EdgeInsets.zero,
-                                shrinkWrap: true,
-                                children: [
-                                  Container(
-                                    padding: EdgeInsets.symmetric(horizontal: 16),
-                                    width: 50,
-                                    height: MediaQuery.of(context).size.height - 160,
-                                    child: NoDataBloc(),
-                                  ),
-                                ],
-                              ),
-                            ),
-                          )
+                    programProvider.subProgramDetails == null
+                        ? Container()
                         : Expanded(
                             child: Column(
                             children: [
