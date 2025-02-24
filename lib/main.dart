@@ -225,8 +225,8 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   void listenDeepLink() async {
     linkSubscription = _appLinks.uriLinkStream.listen((link) {
       SchedulerBinding.instance.addPostFrameCallback((_) async {
-        Uri deepLink = link;
-        if (deepLink.path == "/share") {
+        Uri? deepLink = await _appLinks.getLatestLink();
+        if ((deepLink != null) && (deepLink.path == "/share")) {
           Map<String, String> query = deepLink.queryParameters;
           // ignore: use_build_context_synchronously
           bool hasToken = await Provider.of<AuthProvider>(context, listen: false).hasToken();
