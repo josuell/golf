@@ -5,7 +5,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
-import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/speed_training_provider.dart';
@@ -112,16 +111,6 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer6<CoachProvider, ProgramProvider, SpeedTrainingProvider, MorphotypesProvider, VideosProvider, TrainingFaultProvider>(
         builder: (context, coachProvider, programProvider, speedTrainingProvider, morphotypesProvider, videosProvider, trainingFaultProvider, _) {
-      if (Provider.of<HelperProvider>(context, listen: false).isRedirected) {
-        SchedulerBinding.instance.addPostFrameCallback((_) {
-          pushWithNavBar(
-            context,
-            MaterialPageRoute(
-              builder: (_) => Provider.of<HelperProvider>(context, listen: false).screenRedirection!,
-            ),
-          );
-        });
-      }
       if (Provider.of<QuestionProvider>(context, listen: false).onFetchQuestionError || fetchDataHasError) {
         SchedulerBinding.instance.addPostFrameCallback((_) {
           Provider.of<QuestionProvider>(context, listen: false).resetErrorState();

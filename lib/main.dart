@@ -16,7 +16,6 @@ import 'package:flutter_localizations/flutter_localizations.dart';
 import 'package:flutter_statusbarcolor_ns/flutter_statusbarcolor_ns.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
-import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/audio_provider.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
@@ -43,6 +42,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/core/theme/text_app_theme.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:internet_connection_checker/internet_connection_checker.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:inside_golf_mobile/services/firebase_service.dart';
 
@@ -231,18 +231,14 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
           // ignore: use_build_context_synchronously
           bool hasToken = await Provider.of<AuthProvider>(context, listen: false).hasToken();
           if (hasToken) {
-            // ignore: use_build_context_synchronously
-            HelperProvider helperProvider = Provider.of<HelperProvider>(context, listen: false);
-            helperProvider.redirectionTo(
-              ProgramDetailsScreen(
-                subProgramTitle: query["program_title"]!,
-                subProgramID: int.tryParse(query["program_id"]!)!,
-                subProgramUuid: query["program_uuid"]!,
+            pushWithNavBar(
+              navigatorKey.currentContext!,
+              MaterialPageRoute(
+                builder: (_) => ProgramDetailsScreen(
+                  subProgramTitle: query["program_title"]!,
+                  subProgramUuid: query["program_uuid"]!,
+                ),
               ),
-            );
-            // ignore: use_build_context_synchronously
-            helperProvider.persistentTabController!.jumpToTab(
-              BottomTabbarConstants.training,
             );
           }
         }

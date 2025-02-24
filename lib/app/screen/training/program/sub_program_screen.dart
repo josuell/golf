@@ -135,7 +135,6 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                                             MaterialPageRoute(
                                               builder: (_) => ProgramDetailsScreen(
                                                 subProgramTitle: subProgram.name,
-                                                subProgramID: subProgram.id,
                                                 subProgramUuid: subProgram.uuid,
                                               ),
                                             ),
