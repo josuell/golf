@@ -30,6 +30,7 @@ class ConstantValue {
   static const int trainingIndex = 2;
   static const int videoIndex = 3;
   static const int profilIndex = 4;
+  static const int detailsScreenIndex = 1;
 
   static int currentTabIndex = trainingIndex;
 }

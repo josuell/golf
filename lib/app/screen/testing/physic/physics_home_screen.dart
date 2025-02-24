@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
@@ -108,13 +109,16 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                               CustomTextButton(
                                 text: word.startTest,
                                 onPressed: () {
+                                  ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
                                   pushWithoutNavBar(
                                     context,
                                     MaterialPageRoute(
                                       settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
                                       builder: (_) => const StartPhysicTesting(),
                                     ),
-                                  );
+                                  ).then((value) {
+                                    ConstantValue.currentTabIndex = ConstantValue.testingIndex;
+                                  });
                                 },
                               ),
                               const Gap(16),
@@ -225,7 +229,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                         ? ColorsPallete.orange60
                         : ColorsPallete.green90,
                 titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
-                  overflow: TextOverflow.ellipsis,
+                      overflow: TextOverflow.ellipsis,
                       fontSize: 18,
                       color: textColor,
                     ),
