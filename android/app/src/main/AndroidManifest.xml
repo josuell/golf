@@ -87,24 +87,8 @@
                 <data android:scheme="https" />
 
                 <data 
-                    android:host="preprod.in-sidegolf.com" 
-                    android:pathPrefix="/reset.*"
-                />
-
-                <data 
-                    android:host="preprod.in-sidegolf.com" 
-                    android:pathPrefix="/invited"
-                />
-                
-                <data 
-                    android:host="preprod.in-sidegolf.com" 
-                    android:pathPrefix="/share.*"
-                />
-
-
-                <data 
                     android:host="in-sidegolf.com" 
-                    android:pathPrefix="/reset.*"
+                    android:pathPrefix="/reset"
                 />
 
                 <data 
@@ -114,31 +98,11 @@
                 
                 <data 
                     android:host="in-sidegolf.com" 
-                    android:pathPrefix="/share.*"
+                    android:pathPrefix="/share"
                 />
                 
             </intent-filter>
 
-            <intent-filter android:autoVerify="true">
-                <action android:name="android.intent.action.VIEW" />
-                <category android:name="android.intent.category.DEFAULT" />
-                <category android:name="android.intent.category.BROWSABLE" />
-                <data android:scheme="https" />
-                
-                <data 
-                    android:host="spin360.madiapps.com" 
-                    android:pathPrefix="/reset.*"
-                />
-
-                <data 
-                    android:host="spin360.madiapps.com" 
-                    android:pathPrefix="/invited"
-                />
-                
-                <data 
-                    android:host="spin360.madiapps.com" 
-                    android:pathPrefix="/share.*"
-                />
                 
             </intent-filter>
 
