@@ -4,14 +4,13 @@ import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_provider.dart';
 import 'package:inside_golf_mobile/app/screen/testing/practice/starting_test_practice_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/common.dart';
-import '../../../../utils/dialog_utils.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 
 class HomeTestPractice extends StatefulWidget {
   const HomeTestPractice({super.key});
@@ -32,7 +31,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
 
   @override
   Widget build(BuildContext context) {
-    AppLocalizations? word = AppLocalizations.of(context);
+    AppLocalizations word = AppLocalizations.of(context)!;
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
         textScaler: const TextScaler.linear(.95),
@@ -50,13 +49,26 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
               SchedulerBinding.instance.addPostFrameCallback(
                 (timeStamp) {
                   if (testingProvider.hasError) {
-                    testingProvider.resetErrorValue();
-                    DialogUtils.showMessageDialog(
+                    // testingProvider.resetErrorValue();
+                    /*DialogUtils.showMessageDialog(
                       context,
                       text: word!.taskUnresolved,
                       dialogType: DialogType.error,
                       primaryButtonText: word.ok,
                       autoCloseOnPrimaryButtonClicked: true,
+                    );*/
+                    // DialogUtils.snackBar(context, message: word.taskUnresolved);
+
+                    /*todo: test où s'affiche les toest d'erreur*/
+                    SnackBar(
+                      content: Text(word.taskUnresolved),
+                      action: SnackBarAction(
+                        label: word.retry,
+                        onPressed: () {
+                          testingProvider.resetErrorValue();
+                          testingProvider.getPracticeHomeList();
+                        },
+                      ),
                     );
                   }
                 },
@@ -76,7 +88,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                             width: MediaQuery.of(context).size.width,
                             child: CustomAppBar(
                               // isWhite: true,
-                              title: word?.chooseYourTest,
+                              title: word.chooseYourTest,
                             ),
                           ),
                         ),
@@ -105,7 +117,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                     onTap: () {
                                       testingProvider.resetTestOptions();
                                       testingProvider.gameId = index;
-                                      redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon);
+                                      redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon, word.taskUnresolved);
                                     },
                                     child: Column(
                                       children: [
@@ -139,7 +151,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
     );
   }
 
-  redirectOnTest(String testType, String urlImage) async {
+  redirectOnTest(String testType, String urlImage,String errorMessage) async {
     var provider = Provider.of<TestingProvider>(context, listen: false);
     await provider.getTest(testType);
     if (provider.executedTest != null) {

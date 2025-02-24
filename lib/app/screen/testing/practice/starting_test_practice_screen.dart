@@ -118,13 +118,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
               (_) {
                 if (provider.hasError) {
                   provider.resetErrorValue();
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.ok,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
+                  DialogUtils.snackBar(context, message: word.taskUnresolved);
                 }
               },
             );

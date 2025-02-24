@@ -61,13 +61,6 @@ class PracticeSectorGame extends StatelessWidget {
                 style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
               ),
             ),
-            Expanded(
-              child: Text(
-                value,
-                textAlign: TextAlign.center,
-                style: textTheme.titleLarge!.copyWith(fontSize: 28, color: color),
-              ),
-            ),
           ],
         ),
       ],
