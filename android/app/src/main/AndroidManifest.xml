@@ -103,9 +103,6 @@
                 
             </intent-filter>
 
-                
-            </intent-filter>
-
             <!-- Notification Metadata and Intent -->
             
             <meta-data
