@@ -33,9 +33,10 @@ class StartPhysicTesting extends StatefulWidget {
 class _StartPhysicTestingState extends State<StartPhysicTesting> {
   late BetterPlayerController _betterPlayerController;
   BetterPlayerController? _previousController;
-  ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController();
   bool isInitialized = false;
   bool forcePlay = false;
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
   @override
   void initState() {
@@ -85,7 +86,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    _previousController!.pause();
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
+      _previousController!.pause();
+    }
   }
 
   void _betterPlayerControllerListener(BetterPlayerEvent event) {
@@ -112,29 +115,33 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: Consumer<PhysicTestingProvider>(
-          builder: ( context, provider, _) {
-            SchedulerBinding.instance.addPostFrameCallback(
-              (timeStamp) {
-                if (provider.hasError) {
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.unexpectedError,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
-                }
-              },
-            );
-            return !isInitialized
-                ? const Center(child: Loader())
-                : LoaderWrapper(
-                  isLoading: provider.isLoading,
-                  child: SafeArea(
-                      child: ListView(
-                        controller: _scrollController,
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(.95),
+        ),
+        child: Scaffold(
+          body: Consumer<PhysicTestingProvider>(
+            builder: (context, provider, _) {
+              SchedulerBinding.instance.addPostFrameCallback(
+                (timeStamp) {
+                  if (provider.hasError) {
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.taskUnresolved,
+                      dialogType: DialogType.error,
+                      primaryButtonText: word.unexpectedError,
+                      autoCloseOnPrimaryButtonClicked: true,
+                    );
+                  }
+                },
+              );
+              return !isInitialized
+                  ? const Center(child: Loader())
+                  : LoaderWrapper(
+                      isLoading: provider.isLoading,
+                      child: SafeArea(
+                        child: ListView(
+                          controller: _scrollController,
                           children: [
                             Padding(
                               padding: const EdgeInsets.only(bottom: 8.0),
@@ -150,7 +157,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                             SafeArea(
                               bottom: false,
                               child: CustomBetterPlayer(
-                                key: UniqueKey(),
+                                key: _betterPlayerKey,
                                 controller: _betterPlayerController,
                               ),
                             ),
@@ -172,8 +179,9 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
                           ],
                         ),
                       ),
-                );
-          },
+                    );
+            },
+          ),
         ),
       ),
     );

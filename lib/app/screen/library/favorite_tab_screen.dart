@@ -72,57 +72,62 @@ class _FavoriteTabScreenState extends State<FavoriteTabScreen> with SingleTicker
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-    return Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
-      Future.delayed(const Duration(seconds: 3), () {
-        if (profilProvider.hasError) {
-          profilProvider.setError(false);
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.unexpectedError,
-            dialogType: DialogType.error,
-          );
-        }
-      });
-      return Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 0,
-        ),
-        body: SafeArea(
-          bottom: false,
-          child: Column(
-            children: [
-              CustomAppBar(
-                title: word.myFavorites,
-              ),
-              Expanded(
-                child: CustomTabView(
-                  controller: _tabController,
-                  items: [
-                    TabItem(
-                      text: word.training,
-                      widget: FavoriteListScreen(
-                        onRefresh: () async {
-                          getData(isTraining: true);
-                        },
-                        isTraining: true,
-                      ),
-                    ),
-                    TabItem(
-                      text: word.myAnalasisVideo,
-                      widget: FavoriteListScreen(
-                        onRefresh: () async {
-                          getData(isTraining: false);
-                        },
-                        isTraining: false,
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ],
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.95),
+      ),
+      child: Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
+        Future.delayed(const Duration(seconds: 3), () {
+          if (profilProvider.hasError) {
+            profilProvider.setError(false);
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.unexpectedError,
+              dialogType: DialogType.error,
+            );
+          }
+        });
+        return Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
           ),
-        ),
-      );
-    });
+          body: SafeArea(
+            bottom: false,
+            child: Column(
+              children: [
+                CustomAppBar(
+                  title: word.myFavorites,
+                ),
+                Expanded(
+                  child: CustomTabView(
+                    controller: _tabController,
+                    items: [
+                      TabItem(
+                        text: word.training,
+                        widget: FavoriteListScreen(
+                          onRefresh: () async {
+                            getData(isTraining: true);
+                          },
+                          isTraining: true,
+                        ),
+                      ),
+                      TabItem(
+                        text: word.myAnalasisVideo,
+                        widget: FavoriteListScreen(
+                          onRefresh: () async {
+                            getData(isTraining: false);
+                          },
+                          isTraining: false,
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+              ],
+            ),
+          ),
+        );
+      }),
+    );
   }
 }

@@ -96,96 +96,116 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
       });
       return LoaderWrapper(
         isLoading: provider.isLoading,
-        child: Scaffold(
-            appBar: AppBar(
-              toolbarHeight: 0,
-            ),
-            body: SafeArea(
-              child: Column(
-                children: [
-                  CustomAppBar(
-                    title: widget.speedTraining.title,
-                    onPressed: () async {
-                      if (widget.isFromTest != null && widget.isFromTest!) {
-                        Navigator.of(context).popUntil(ModalRoute.withName(word.start));
-                      }
-                    },
-                  ),
-                  Padding(
-                    padding: const EdgeInsets.only(bottom: 100),
-                    child: SingleChildScrollView(
-                      child: RefreshIndicator(
-                        onRefresh: () async {
-                          fetchSubThemes(refetch: true);
-                        },
-                        color: Colors.white,
-                        backgroundColor: ColorsPallete.green60,
-                        displacement: 0,
-                        edgeOffset: 10,
-                        child: Padding(
-                          padding: const EdgeInsets.all(16),
-                          child: Builder(builder: (context) {
-                            final width = MediaQuery.of(context).size.width;
-                            const height = 214;
-                            const double spacing = 16;
-                            final aspecRatio = ((width - spacing) / 2) / height;
-                            if (!provider.isLoading && (widget.speedTraining.subThemes == null || widget.speedTraining.subThemes!.isEmpty)) {
-                              return const NoDataBloc();
-                            }
-                            return GridView.builder(
-                                itemCount: widget.speedTraining.subThemes?.length ?? 0,
-                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
-                                    crossAxisCount: 2, crossAxisSpacing: spacing, mainAxisSpacing: spacing, childAspectRatio: aspecRatio),
-                                shrinkWrap: true,
-                                itemBuilder: (context, index) {
-                                  var subTheme = widget.speedTraining.subThemes![index];
-                                  return GestureDetector(
-                                    onTap: () {
-                                      pushScreenWithNavBar(
-                                          context,
-                                          IssueScreen(
-                                            subThemeModel: widget.speedTraining.subThemes![index],
-                                          ));
-                                    },
-                                    child: SizedBox(
-                                      height: 214,
-                                      child: Stack(
-                                        fit: StackFit.expand,
-                                        children: [
-                                          ClipRRect(
-                                            borderRadius: BorderRadius.circular(8),
-                                            child: CustomCachedImage(
-                                              imageUrl: subTheme.imageUrl,
-                                              onErrorWidget: Image.asset(
-                                                AppImageAssets.photo2,
-                                                fit: BoxFit.cover,
-                                              ),
+        child: MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(.95),
+          ),
+          child: Scaffold(
+              appBar: AppBar(
+                toolbarHeight: 0,
+              ),
+              body: SafeArea(
+                child: Column(
+                  children: [
+                    CustomAppBar(
+                      title: widget.speedTraining.title,
+                      onPressed: () async {
+                        if (widget.isFromTest != null && widget.isFromTest!) {
+                          Navigator.of(context).popUntil(ModalRoute.withName(word.start));
+                        }
+                      },
+                    ),
+                    const SizedBox(
+                      height: 16,
+                    ),
+                    Expanded(
+                      child: SingleChildScrollView(
+                        physics: const BouncingScrollPhysics(),
+                        child: Column(
+                          children: [
+                            RefreshIndicator(
+                              onRefresh: () async {
+                                fetchSubThemes(refetch: true);
+                              },
+                              color: Colors.white,
+                              backgroundColor: ColorsPallete.green60,
+                              displacement: 0,
+                              edgeOffset: 10,
+                              child: Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Builder(builder: (context) {
+                                  final width = MediaQuery.of(context).size.width;
+                                  const height = 214;
+                                  const double spacing = 16;
+                                  final aspecRatio = ((width - spacing) / 2) / height;
+                                  if (!provider.isLoading && (widget.speedTraining.subThemes == null || widget.speedTraining.subThemes!.isEmpty)) {
+                                    return const NoDataBloc();
+                                  }
+                                  return GridView.builder(
+                                      itemCount: widget.speedTraining.subThemes?.length ?? 0,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                        crossAxisCount: 2,
+                                        crossAxisSpacing: spacing,
+                                        mainAxisSpacing: spacing,
+                                        childAspectRatio: aspecRatio,
+                                      ),
+                                      shrinkWrap: true,
+                                      itemBuilder: (context, index) {
+                                        var subTheme = widget.speedTraining.subThemes![index];
+                                        return GestureDetector(
+                                          onTap: () {
+                                            pushScreenWithNavBar(
+                                                context,
+                                                IssueScreen(
+                                                  subThemeModel: widget.speedTraining.subThemes![index],
+                                                ));
+                                          },
+                                          child: SizedBox(
+                                            height: 214,
+                                            child: Stack(
+                                              fit: StackFit.expand,
+                                              children: [
+                                                ClipRRect(
+                                                  borderRadius: BorderRadius.circular(8),
+                                                  child: CustomCachedImage(
+                                                    imageUrl: subTheme.imageUrl,
+                                                    onErrorWidget: Image.asset(
+                                                      AppImageAssets.photo2,
+                                                      fit: BoxFit.cover,
+                                                    ),
+                                                  ),
+                                                ),
+                                                Positioned.fill(
+                                                  child: Center(
+                                                    child: Text(
+                                                      subTheme.title,
+                                                      style: textTheme.titleSmall!.copyWith(
+                                                        fontWeight: FontWeight.bold,
+                                                        color: Colors.white,
+                                                      ),
+                                                    ),
+                                                  ),
+                                                )
+                                              ],
                                             ),
                                           ),
-                                          Positioned.fill(
-                                            child: Center(
-                                              child: Text(
-                                                subTheme.title,
-                                                style: textTheme.titleSmall!.copyWith(
-                                                  fontWeight: FontWeight.bold,
-                                                  color: Colors.white,
-                                                ),
-                                              ),
-                                            ),
-                                          )
-                                        ],
-                                      ),
-                                    ),
-                                  );
-                                });
-                          }),
+                                        );
+                                      });
+                                }),
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 50,
+                            )
+                          ],
                         ),
                       ),
                     ),
-                  ),
-                ],
-              ),
-            )),
+                  ],
+                ),
+              )),
+        ),
       );
     });
   }

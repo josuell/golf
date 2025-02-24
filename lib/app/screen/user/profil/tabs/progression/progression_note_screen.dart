@@ -93,8 +93,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   }
 
   Future<void> getNote() async {
-    var progressionProvider =
-        Provider.of<ProgressionProvider>(context, listen: false);
+    var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     await progressionProvider.getNote(widget.sector).then((value) {
       setState(() {
         for (var element in progressionProvider.progressionNoteList) {
@@ -130,109 +129,112 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Scaffold(
-      body: Consumer2<PlanProvider, ProgressionProvider>(
-          builder: (context, planProvider, progressionProvider, _) {
-        Future.delayed(const Duration(seconds: 3), () {
-          if (planProvider.hasError || progressionProvider.hasError) {
-            planProvider.resetError();
-            progressionProvider.setError(false);
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.unexpectedError,
-              primaryButtonText: AppLocalizations.of(context)!.reload,
-              primaryButtonColor: ColorsPallete.blue80,
-              secondaryButtonText: AppLocalizations.of(context)!.close,
-              dialogType: DialogType.error,
-              primaryButtonAction: (context) {
-                getData();
-              },
-            );
-          }
-        });
-        return LoaderWrapper(
-          isLoading: progressionProvider.isLoading && !_isLoading,
-          child: SafeArea(
-            child: Column(
-              children: [
-                Padding(
-                  padding: const EdgeInsets.only(bottom: 16),
-                  child: CustomAppBar(title: word.myTrainingNote),
-                ),
-                _isLoading
-                    ? const Expanded(
-                        child: Center(
-                          child: Loader(),
-                        ),
-                      )
-                    : Expanded(
-                        child: ListView(
-                          shrinkWrap: true,
-                          controller: _scrollController,
-                          key: const PageStorageKey("main-scroll-key"),
-                          children: [
-                            Padding(
-                              padding:
-                                  const EdgeInsets.symmetric(horizontal: 16),
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: ColorsPallete.blue,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        SizedBox(
-                                          height: 50,
-                                          child: Image.asset(
-                                            widget.imageUrl,
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.95),
+      ),
+      child: Scaffold(
+        body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
+          Future.delayed(const Duration(seconds: 3), () {
+            if (planProvider.hasError || progressionProvider.hasError) {
+              planProvider.resetError();
+              progressionProvider.setError(false);
+              DialogUtils.showMessageDialog(
+                context,
+                text: word.unexpectedError,
+                primaryButtonText: AppLocalizations.of(context)!.reload,
+                primaryButtonColor: ColorsPallete.blue80,
+                secondaryButtonText: AppLocalizations.of(context)!.close,
+                dialogType: DialogType.error,
+                primaryButtonAction: (context) {
+                  getData();
+                },
+              );
+            }
+          });
+          return LoaderWrapper(
+            isLoading: progressionProvider.isLoading && !_isLoading,
+            child: SafeArea(
+              child: Column(
+                children: [
+                  Padding(
+                    padding: const EdgeInsets.only(bottom: 16),
+                    child: CustomAppBar(title: word.myTrainingNote),
+                  ),
+                  _isLoading
+                      ? const Expanded(
+                          child: Center(
+                            child: Loader(),
+                          ),
+                        )
+                      : Expanded(
+                          child: ListView(
+                            shrinkWrap: true,
+                            controller: _scrollController,
+                            key: const PageStorageKey("main-scroll-key"),
+                            children: [
+                              Padding(
+                                padding: const EdgeInsets.symmetric(horizontal: 16),
+                                child: Container(
+                                  padding: const EdgeInsets.all(16),
+                                  decoration: BoxDecoration(
+                                    color: ColorsPallete.blue,
+                                    borderRadius: BorderRadius.circular(16),
+                                  ),
+                                  child: Column(
+                                    crossAxisAlignment: CrossAxisAlignment.start,
+                                    children: [
+                                      Row(
+                                        children: [
+                                          SizedBox(
+                                            height: 50,
+                                            child: Image.asset(
+                                              widget.imageUrl,
+                                            ),
                                           ),
-                                        ),
-                                        Text(
-                                          StringUtils.gameSectorText(
-                                            widget.sector,
-                                            word,
+                                          Text(
+                                            StringUtils.gameSectorText(
+                                              widget.sector,
+                                              word,
+                                            ),
+                                            style: textTheme.titleSmall,
                                           ),
-                                          style: textTheme.titleSmall,
-                                        ),
-                                      ],
-                                    ),
-                                    position(
-                                      planProvider,
-                                      progressionProvider,
-                                      textTheme,
-                                      word,
-                                    ),
-                                    movement(
-                                      planProvider,
-                                      progressionProvider,
-                                      textTheme,
-                                      word,
-                                    ),
-                                    exerciseAndDrill(
-                                      planProvider,
-                                      progressionProvider,
-                                      textTheme,
-                                      word,
-                                    ),
-                                  ],
+                                        ],
+                                      ),
+                                      position(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      movement(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                      exerciseAndDrill(
+                                        planProvider,
+                                        progressionProvider,
+                                        textTheme,
+                                        word,
+                                      ),
+                                    ],
+                                  ),
                                 ),
                               ),
-                            ),
-                            const SizedBox(
-                              height: 30,
-                            )
-                          ],
+                              const SizedBox(
+                                height: 30,
+                              )
+                            ],
+                          ),
                         ),
-                      ),
-              ],
+                ],
+              ),
             ),
-          ),
-        );
-      }),
+          );
+        }),
+      ),
     );
   }
 
@@ -299,9 +301,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList
-                .map((element) => element.videoUuid)
-                .contains(video!.videoUuid)) {
+            if (videoList.map((element) => element.videoUuid).contains(video!.videoUuid)) {
               _videoAlreadyAddedDialog();
             } else {
               if (videoList.length >= 2) {
@@ -327,9 +327,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             onLongPress(video!);
           },
           onSelectVideo: (video) {
-            if (videoList
-                .map((element) => element.videoUuid)
-                .contains(video!.videoUuid)) {
+            if (videoList.map((element) => element.videoUuid).contains(video!.videoUuid)) {
               _videoAlreadyAddedDialog();
             } else {
               if (videoList.length >= 3) {
@@ -370,8 +368,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     return data;
   }
 
-  Future<void> sendData(Map<String, dynamic> data,
-      ProgressionProvider progressionProvider) async {
+  Future<void> sendData(Map<String, dynamic> data, ProgressionProvider progressionProvider) async {
     var body = FormData.fromMap(data);
     await progressionProvider.sendNote(body, fetchError: false).then((value) {
       getNote();
@@ -457,8 +454,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     ),
                   );
                   await sendData(data, progression).then((value) {
-                    _position!.details!.audios.removeWhere(
-                        (element) => element.audioKey == audio.audioKey);
+                    _position!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
                   });
                 },
               ),
@@ -473,9 +469,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             AreaTextField(
               key: const Key("note1"),
               label: "Note n°1",
-              initialText: _position!.details!.advices.isNotEmpty
-                  ? _position!.details!.advices.first
-                  : "",
+              initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _position!.details!,
@@ -495,9 +489,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _position!.details!.advices.length >= 2
-                  ? _position!.details!.advices.last
-                  : "",
+              initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
               onSubmit: (value) async {
                 if (_position!.details!.advices.length < 2) {
                   _position!.details!.advices.add("");
@@ -595,8 +587,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   );
 
                   await sendData(data, progression).then((value) {
-                    _movement!.details!.audios.removeWhere(
-                        (element) => element.audioKey == audio.audioKey);
+                    _movement!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
                   });
                 },
               ),
@@ -610,9 +601,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              initialText: _movement!.details!.advices.isNotEmpty
-                  ? _movement!.details!.advices.first
-                  : "",
+              initialText: _movement!.details!.advices.isNotEmpty ? _movement!.details!.advices.first : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _movement!.details!,
@@ -632,11 +621,9 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _movement!.details!.advices.length >= 2
-                  ? _movement!.details!.advices.last
-                  : "",
+              initialText: _movement!.details!.advices.length >= 2 ? _movement!.details!.advices.last : "",
               onSubmit: (value) async {
-                 if (_movement!.details!.advices.length < 2) {
+                if (_movement!.details!.advices.length < 2) {
                   _movement!.details!.advices.add("");
                 }
                 _addAdvicesText(
@@ -731,8 +718,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                   );
 
                   await sendData(data, progression).then((value) {
-                    _exercise!.details!.audios.removeWhere(
-                        (element) => element.audioKey == audio.audioKey);
+                    _exercise!.details!.audios.removeWhere((element) => element.audioKey == audio.audioKey);
                   });
                 },
               ),
@@ -746,9 +732,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
           children: [
             AreaTextField(
               label: "Note n°1",
-              initialText: _exercise!.details!.advices.isNotEmpty
-                  ? _exercise!.details!.advices.first
-                  : "",
+              initialText: _exercise!.details!.advices.isNotEmpty ? _exercise!.details!.advices.first : "",
               onSubmit: (value) async {
                 _addAdvicesText(
                   note: _exercise!.details!,
@@ -768,9 +752,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             ),
             AreaTextField(
               label: "Note n°2",
-              initialText: _exercise!.details!.advices.length >= 2
-                  ? _exercise!.details!.advices.last
-                  : "",
+              initialText: _exercise!.details!.advices.length >= 2 ? _exercise!.details!.advices.last : "",
               onSubmit: (value) async {
                 if (_exercise!.details!.advices.length < 2) {
                   _exercise!.details!.advices.add("");

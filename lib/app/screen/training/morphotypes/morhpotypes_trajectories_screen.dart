@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
@@ -51,73 +52,91 @@ class _MorphotypesTrajectoriesScreenState extends State<MorphotypesTrajectoriesS
           DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
         }
       });
-      return Scaffold(
-        appBar: AppBar(
-          toolbarHeight: 0,
-        ),
-        body: LoaderWrapper(
-          isLoading: provider.isLoading,
-          child: SafeArea(
+      return LoaderWrapper(
+        isLoading: provider.isLoading,
+        child: Scaffold(
+          appBar: AppBar(
+            toolbarHeight: 0,
+          ),
+          body: SafeArea(
             child: Column(
               children: [
                 CustomAppBar(title: word.trajectory),
+                const SizedBox(
+                  height: 16,
+                ),
                 Expanded(
-                  child: RefreshIndicator(
-                    onRefresh: () async => fetchTrajectories(),
-                    color: Colors.white,
-                    backgroundColor: ColorsPallete.green60,
-                    displacement: 0,
-                    edgeOffset: 10,
-                    child: Padding(
-                      padding: const EdgeInsets.all(16),
-                      child: Builder(builder: (context) {
-                        final width = MediaQuery.of(context).size.width;
-                        const height = 162;
-                        const double spacing = 16;
-                        final aspectRatio = ((width - spacing)) / height;
-                        if (!provider.isLoading && (widget.morphotype.trajectories!.isEmpty || widget.morphotype.trajectories == null)) {
-                          return const NoDataBloc();
-                        }
-                        return GridView.builder(
-                          itemCount: widget.morphotype.trajectories?.length ?? 0,
-                          gridDelegate:
-                              SliverGridDelegateWithFixedCrossAxisCount(crossAxisCount: 1, mainAxisSpacing: spacing, childAspectRatio: aspectRatio),
-                          itemBuilder: (context, index) {
-                            var trajectory = widget.morphotype.trajectories![index];
-                            return InsertWidget(
-                              background: CustomCachedImage(
-                                imageUrl: trajectory.imageUrl,
-                                onErrorWidget: Image.asset(
-                                  AppImageAssets.photo2,
-                                  fit: BoxFit.cover,
+                  child: SingleChildScrollView(
+                    physics: const BouncingScrollPhysics(),
+                    child: Column(
+                      children: [
+                        RefreshIndicator(
+                          onRefresh: () async => fetchTrajectories(),
+                          color: Colors.white,
+                          backgroundColor: ColorsPallete.green60,
+                          displacement: 0,
+                          edgeOffset: 10,
+                          child: Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Builder(builder: (context) {
+                              final width = MediaQuery.of(context).size.width;
+                              const height = 162;
+                              const double spacing = 16;
+                              final aspectRatio = ((width - spacing)) / height;
+                              if (!provider.isLoading && (widget.morphotype.trajectories!.isEmpty || widget.morphotype.trajectories == null)) {
+                                return const NoDataBloc();
+                              }
+                              return GridView.builder(
+                                itemCount: widget.morphotype.trajectories?.length ?? 0,
+                                physics: const NeverScrollableScrollPhysics(),
+                                shrinkWrap: true,
+                                gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+                                  crossAxisCount: 1,
+                                  mainAxisSpacing: spacing,
+                                  childAspectRatio: aspectRatio,
                                 ),
-                              ),
-                              text: Padding(
-                                padding: const EdgeInsets.all(8.0),
-                                child: Center(
-                                  child: Text(
-                                    trajectory.title,
-                                    textAlign: TextAlign.center,
-                                    overflow: TextOverflow.clip,
-                                    style: textTheme.titleSmall!.copyWith(
-                                      color: Colors.white,
-                                      fontWeight: FontWeight.bold,
+                                itemBuilder: (context, index) {
+                                  var trajectory = widget.morphotype.trajectories![index];
+                                  return InsertWidget(
+                                    background: CustomCachedImage(
+                                      imageUrl: trajectory.imageUrl,
+                                      onErrorWidget: Image.asset(
+                                        AppImageAssets.photo2,
+                                        fit: BoxFit.cover,
+                                      ),
                                     ),
-                                  ),
-                                ),
-                              ),
-                              onInsertPressed: () => pushScreenWithNavBar(
-                                context,
-                                MorphotypesDetailsScreen(
-                                  trajectory: trajectory,
-                                  title: widget.morphotype.title,
-                                ),
-                              ),
-                              value: null,
-                            );
-                          },
-                        );
-                      }),
+                                    text: Padding(
+                                      padding: const EdgeInsets.all(8.0),
+                                      child: Center(
+                                        child: Text(
+                                          trajectory.title,
+                                          textAlign: TextAlign.center,
+                                          overflow: TextOverflow.clip,
+                                          style: textTheme.titleSmall!.copyWith(
+                                            color: Colors.white,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                        ),
+                                      ),
+                                    ),
+                                    onInsertPressed: () => pushScreenWithNavBar(
+                                      context,
+                                      MorphotypesDetailsScreen(
+                                        trajectory: trajectory,
+                                        title: widget.morphotype.title,
+                                      ),
+                                    ),
+                                    value: null,
+                                  );
+                                },
+                              );
+                            }),
+                          ),
+                        ),
+                        const SizedBox(
+                          height: 50,
+                        )
+                      ],
                     ),
                   ),
                 )

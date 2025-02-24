@@ -65,9 +65,7 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
   }
 
   void _previousControllerListener(BetterPlayerEvent event) {
-    if ((event.betterPlayerEventType == BetterPlayerEventType.play) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.bufferingUpdate) ||
-        (event.betterPlayerEventType == BetterPlayerEventType.progress)) {
+    if (event.betterPlayerEventType == BetterPlayerEventType.initialized) {
       _previousController!.pause();
     }
   }
@@ -86,46 +84,51 @@ class _PhysicReportScreenState extends State<PhysicReportScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: SafeArea(
-            child: SingleChildScrollView(
-          child: Column(
-            children: [
-              _buildAppBar(context),
-              const Gap(24),
-              Container(
-                color: ColorsPallete.blue80,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    children: [
-                      ProAdvicesWidget(proTips: proTips),
-                      const Gap(32),
-                      _buildSliderProgression(textTheme),
-                      const Gap(16),
-                      (widget.isSpeed) ? SpeedBalanceScreen(physicReport!) : buildReportList()
-                    ],
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(.95),
+        ),
+        child: Scaffold(
+          body: SafeArea(
+              child: SingleChildScrollView(
+            child: Column(
+              children: [
+                _buildAppBar(context),
+                const Gap(24),
+                Container(
+                  color: ColorsPallete.blue80,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: Column(
+                      children: [
+                        ProAdvicesWidget(proTips: proTips),
+                        const Gap(32),
+                        _buildSliderProgression(textTheme),
+                        const Gap(16),
+                        (widget.isSpeed) ? SpeedBalanceScreen(physicReport!) : buildReportList()
+                      ],
+                    ),
                   ),
                 ),
-              ),
-              Visibility(
-                visible: boostModel != null,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: BoosterPage(
-                    textButton: word.ending,
-                    isOnlyPop: widget.isFromHome,
-                    goPopUntil: PhysicConstants.startPhysicTesting,
-                    recommendationMessage: word.physicRecommendation,
-                    suggestionMessage: word.subscriptionApp,
-                    recommendations: boostModel,
-                    isSubscription: true,
+                Visibility(
+                  visible: boostModel != null,
+                  child: Padding(
+                    padding: const EdgeInsets.all(16.0),
+                    child: BoosterPage(
+                      textButton: word.ending,
+                      isOnlyPop: widget.isFromHome,
+                      goPopUntil: PhysicConstants.startPhysicTesting,
+                      recommendationMessage: word.physicRecommendation,
+                      suggestionMessage: word.subscriptionApp,
+                      recommendations: boostModel,
+                      isSubscription: true,
+                    ),
                   ),
                 ),
-              ),
-            ],
-          ),
-        )),
+              ],
+            ),
+          )),
+        ),
       ),
     );
   }

@@ -33,15 +33,6 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen> with SingleTick
       BetterPlayerDataSourceType.network,
       widget.videoUrl,
       videoFormat: BetterPlayerVideoFormat.hls,
-      // cacheConfiguration: BetterPlayerCacheConfiguration(
-      //   useCache: true,
-      //   preCacheSize: 10 * 1024 * 1024,
-      //   maxCacheSize: 10 * 1024 * 1024,
-      //   maxCacheFileSize: 10 * 1024 * 1024,
-
-      //   ///Android only option to use cached video between app sessions
-      //   key: widget.videoUrl,
-      // ),
     );
     _betterPlayerController = BetterPlayerController(
       const BetterPlayerConfiguration(
@@ -84,62 +75,67 @@ class _WelcomeVideoScreenState extends State<WelcomeVideoScreen> with SingleTick
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return ScaleTransition(
-      scale: _scaleAnimation,
-      child: Consumer<QuestionProvider>(builder: (context, userProvider, _) {
-        return LoaderWrapper(
-          isLoading: userProvider.isLoading,
-          child: AlertDialog(
-            insetPadding: const EdgeInsets.all(20),
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
-            content: SizedBox(
-              height: 300,
-              width: double.maxFinite,
-              child: Column(
-                children: [
-                  Expanded(
-                    child: Row(
-                      children: [
-                        const Spacer(),
-                        IconButton(
-                          onPressed: () {
-                            _animationController.reverse();
-                            Future.delayed(const Duration(milliseconds: 700), () {
-                              Navigator.of(context).pop();
-                            });
-                          },
-                          icon: const Icon(FontAwesomeIcons.xmark),
-                        ),
-                      ],
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.95),
+      ),
+      child: ScaleTransition(
+        scale: _scaleAnimation,
+        child: Consumer<QuestionProvider>(builder: (context, userProvider, _) {
+          return LoaderWrapper(
+            isLoading: userProvider.isLoading,
+            child: AlertDialog(
+              insetPadding: const EdgeInsets.all(20),
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
+              ),
+              contentPadding: const EdgeInsets.symmetric(vertical: 16, horizontal: 16),
+              content: SizedBox(
+                height: 300,
+                width: double.maxFinite,
+                child: Column(
+                  children: [
+                    Expanded(
+                      child: Row(
+                        children: [
+                          const Spacer(),
+                          IconButton(
+                            onPressed: () {
+                              _animationController.reverse();
+                              Future.delayed(const Duration(milliseconds: 700), () {
+                                Navigator.of(context).pop();
+                              });
+                            },
+                            icon: const Icon(FontAwesomeIcons.xmark),
+                          ),
+                        ],
+                      ),
                     ),
-                  ),
-                  CustomBetterPlayer(
-                    controller: _betterPlayerController,
-                  ),
-                  Expanded(
-                    child: Padding(
-                      padding: const EdgeInsets.only(top: 15),
-                      child: Center(
-                        child: Text(
-                          word.welcome,
-                          style: textTheme.titleSmall!.copyWith(
-                            fontSize: 20,
-                            color: ColorsPallete.blue80,
+                    CustomBetterPlayer(
+                      controller: _betterPlayerController,
+                    ),
+                    Expanded(
+                      child: Padding(
+                        padding: const EdgeInsets.only(top: 15),
+                        child: Center(
+                          child: Text(
+                            word.welcome,
+                            style: textTheme.titleSmall!.copyWith(
+                              fontSize: 20,
+                              color: ColorsPallete.blue80,
+                            ),
                           ),
                         ),
                       ),
                     ),
-                  ),
-                ],
+                  ],
+                ),
               ),
             ),
-          ),
-        );
-      }),
+          );
+        }),
+      ),
     );
   }
 }

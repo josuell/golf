@@ -6,11 +6,13 @@ class PracticeSectorGame extends StatelessWidget {
   final Widget image;
   final String value;
   final Color? color;
+  final int maxLineTitle;
   final Color? indicatorColors;
   final TextStyle? titleStyle;
 
   const PracticeSectorGame(
       {super.key,
+        this.maxLineTitle = 2,
       required this.title,
       required this.value,
       this.color = ColorsPallete.orange60,
@@ -32,6 +34,7 @@ class PracticeSectorGame extends StatelessWidget {
           padding: const EdgeInsets.symmetric(horizontal: 8),
           child: Text(
             title,
+            maxLines: maxLineTitle,
             textAlign: TextAlign.center,
             style: titleStyle ?? textTheme.titleSmall!.copyWith(fontSize: 20, color: color),
           ),

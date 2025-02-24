@@ -93,101 +93,106 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
         }
       });
       return Scaffold(
-        body: PopScope(
-          canPop: true,
-          onPopInvoked: (didPop) {},
-          child: PersistentTabView(
-            key: navigatorKey,
-            navBarHeight: 70,
-            controller: controller,
-            hideNavigationBar: helperProvider.hideBottomNavbar,
-            onTabChanged: (value) {
-              setState(() {
-                tabIndex = value;
-                ConstantValue.currentTabIndex = tabIndex;
-              });
-            },
-            tabs: [
-              PersistentTabConfig(
-                screen: const PlanHomeScreen(),
-                item: ItemConfig(
-                  icon: Image.asset(
-                    AppIconAssets.calendarIcon,
-                    color: tabIndex == 0 ? ColorsPallete.green60 : ColorsPallete.gray60,
+        body: MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(.95),
+          ),
+          child: PopScope(
+            canPop: true,
+            onPopInvoked: (didPop) {},
+            child: PersistentTabView(
+              key: navigatorKey,
+              navBarHeight: 70,
+              controller: controller,
+              hideNavigationBar: helperProvider.hideBottomNavbar,
+              onTabChanged: (value) {
+                setState(() {
+                  tabIndex = value;
+                  ConstantValue.currentTabIndex = tabIndex;
+                });
+              },
+              tabs: [
+                PersistentTabConfig(
+                  screen: const PlanHomeScreen(),
+                  item: ItemConfig(
+                    icon: Image.asset(
+                      AppIconAssets.calendarIcon,
+                      color: tabIndex == 0 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    ),
+                    title: word.myPlan,
+                    textStyle: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    activeForegroundColor: ColorsPallete.green60,
+                    inactiveForegroundColor: ColorsPallete.gray60,
                   ),
-                  title: word.myPlan,
-                  textStyle: textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
-              ),
-              PersistentTabConfig(
-                screen:
-                // const PhysicsHomeScreen()
-                const TestingHomeScreen(),
-                item: ItemConfig(
-                  icon: Image.asset(
-                    AppIconAssets.testingIcon,
-                    color: tabIndex == 1 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                PersistentTabConfig(
+                  screen:
+                      // const PhysicsHomeScreen()
+                      const TestingHomeScreen(),
+                  item: ItemConfig(
+                    icon: Image.asset(
+                      AppIconAssets.testingIcon,
+                      color: tabIndex == 1 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    ),
+                    title: word.testing,
+                    textStyle: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    activeForegroundColor: ColorsPallete.green60,
+                    inactiveForegroundColor: ColorsPallete.gray60,
                   ),
-                  title: word.testing,
-                  textStyle: textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
-              ),
-              PersistentTabConfig(
-                screen: const TrainingHomeScreen(),
-                item: ItemConfig(
-                  icon: SvgPicture.asset(
-                    AppIconAssets.trainingIcon,
-                    color: tabIndex == 2 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                PersistentTabConfig(
+                  screen: const TrainingHomeScreen(),
+                  item: ItemConfig(
+                    icon: SvgPicture.asset(
+                      AppIconAssets.trainingIcon,
+                      color: tabIndex == 2 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    ),
+                    title: word.training,
+                    textStyle: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    activeForegroundColor: ColorsPallete.green60,
+                    inactiveForegroundColor: ColorsPallete.gray60,
                   ),
-                  title: word.training,
-                  textStyle: textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
-              ),
-              PersistentTabConfig(
-                screen: const VideoHomeScreen(),
-                item: ItemConfig(
-                  icon: Image.asset(
-                    AppIconAssets.videoIcon,
-                    color: tabIndex == 3 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                PersistentTabConfig(
+                  screen: const VideoHomeScreen(),
+                  item: ItemConfig(
+                    icon: Image.asset(
+                      AppIconAssets.videoIcon,
+                      color: tabIndex == 3 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                    ),
+                    title: word.video,
+                    textStyle: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    activeForegroundColor: ColorsPallete.green60,
+                    inactiveForegroundColor: ColorsPallete.gray60,
                   ),
-                  title: word.video,
-                  textStyle: textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
-              ),
-              PersistentTabConfig(
-                screen: const ProfilTabsScreen(),
-                item: ItemConfig(
-                  icon: NetworkCircleAvatar(
-                    imageUrl: profilProvider.profil.imageUrl,
-                    isActivate: tabIndex == 4,
+                PersistentTabConfig(
+                  screen: const ProfilTabsScreen(),
+                  item: ItemConfig(
+                    icon: NetworkCircleAvatar(
+                      imageUrl: profilProvider.profil.imageUrl,
+                      isActivate: tabIndex == 4,
+                    ),
+                    title: word.profil,
+                    textStyle: textTheme.displayMedium!.copyWith(
+                      fontWeight: FontWeight.bold,
+                    ),
+                    activeForegroundColor: ColorsPallete.green60,
+                    inactiveForegroundColor: ColorsPallete.gray60,
                   ),
-                  title: word.profil,
-                  textStyle: textTheme.displayMedium!.copyWith(
-                    fontWeight: FontWeight.bold,
-                  ),
-                  activeForegroundColor: ColorsPallete.green60,
-                  inactiveForegroundColor: ColorsPallete.gray60,
                 ),
+              ],
+              navBarBuilder: (navBarConfig) => Style1BottomNavBar(
+                navBarConfig: navBarConfig,
               ),
-            ],
-            navBarBuilder: (navBarConfig) => Style1BottomNavBar(
-              navBarConfig: navBarConfig,
             ),
           ),
         ),

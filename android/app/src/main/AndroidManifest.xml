@@ -79,7 +79,7 @@
             
             <!-- Deep link Intent and Metadata -->
 
-            <meta-data android:name="flutter_deeplinking_enabled" android:value="true" />
+            <meta-data android:name="flutter_deeplinking_enabled" android:value="false" />
             <intent-filter android:autoVerify="true">
                 <action android:name="android.intent.action.VIEW" />
                 <category android:name="android.intent.category.DEFAULT" />
@@ -98,6 +98,22 @@
                 
                 <data 
                     android:host="preprod.in-sidegolf.com" 
+                    android:pathPrefix="/share.*"
+                />
+
+
+                <data 
+                    android:host="in-sidegolf.com" 
+                    android:pathPrefix="/reset.*"
+                />
+
+                <data 
+                    android:host="in-sidegolf.com" 
+                    android:pathPrefix="/invited"
+                />
+                
+                <data 
+                    android:host="in-sidegolf.com" 
                     android:pathPrefix="/share.*"
                 />
                 

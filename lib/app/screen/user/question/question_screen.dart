@@ -31,6 +31,7 @@ class QuestionScreen extends StatefulWidget {
 class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProviderStateMixin {
   late AnimationController _controller;
   late Animation<double> _scaleAnimation;
+  late ScrollController scrollController = ScrollController();
 
   int questionIndex = 0;
   bool isValidate = false;
@@ -38,7 +39,6 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   @override
   void initState() {
     super.initState();
-
     _controller = AnimationController(
       vsync: this,
       duration: const Duration(milliseconds: 800),
@@ -56,6 +56,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   @override
   void dispose() {
     _controller.dispose();
+    scrollController.dispose();
     super.dispose();
   }
 
@@ -63,97 +64,105 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return ScaleTransition(
-      scale: _scaleAnimation,
-      child: Consumer<QuestionProvider>(builder: (context, userProvider, _) {
-        return LoaderWrapper(
-          isLoading: userProvider.isLoading,
-          child: AlertDialog(
-            insetPadding: const EdgeInsets.all(24),
-            backgroundColor: Colors.white,
-            shape: RoundedRectangleBorder(
-              borderRadius: BorderRadius.circular(16),
-            ),
-            title: Center(
-              child: Text(
-                word.questionWithParams(questionIndex + 1),
-                textAlign: TextAlign.center,
-                style: textTheme.titleMedium!.copyWith(
-                  color: ColorsPallete.blue80,
-                ),
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.95),
+      ),
+      child: ScaleTransition(
+        scale: _scaleAnimation,
+        child: Consumer<QuestionProvider>(builder: (context, userProvider, _) {
+          return LoaderWrapper(
+            isLoading: userProvider.isLoading,
+            child: AlertDialog(
+              insetPadding: const EdgeInsets.all(24),
+              backgroundColor: Colors.white,
+              shape: RoundedRectangleBorder(
+                borderRadius: BorderRadius.circular(16),
               ),
-            ),
-            contentPadding: EdgeInsets.zero,
-            surfaceTintColor: Colors.white,
-            elevation: 0,
-            content: SizedBox(
-              height: double.maxFinite,
-              width: double.maxFinite,
-              child: RawScrollbar(
-                child: Padding(
-                  padding: const EdgeInsets.symmetric(
-                    horizontal: 25,
-                    vertical: 16,
-                  ),
-                  child: SingleChildScrollView(
-                    child: currentQuestion(userProvider, widget.questionModel),
+              title: Center(
+                child: Text(
+                  word.questionWithParams(questionIndex + 1),
+                  textAlign: TextAlign.center,
+                  style: textTheme.titleMedium!.copyWith(
+                    color: ColorsPallete.blue80,
                   ),
                 ),
               ),
-            ),
-            actions: [
-              SizedBox(
-                width: MediaQuery.of(context).size.width,
-                child: CustomTextButton(
-                  text: questionIndex < ConstantValue.questionNumber - 1 ? word.next : word.send,
-                  backgroundColor: nextButtonColorStatus(userProvider),
-                  onPressed: () async {
-                    setState(() {
-                      if (questionIndex < (ConstantValue.questionNumber - 1)) {
-                        nextButtonAction(userProvider);
-                      } else {
-                        if (activeSendResponseButton(userProvider)) {
-                          userProvider.postQuestionResponse().then((value) {
-                            _controller.reverse();
-                            Navigator.of(context).pop();
-                            widget.onCallback();
-                          }).onError((error, stackTrace) {
-                            DialogUtils.showMessageDialog(
-                              context,
-                              text: word.unexpectedError,
-                              dialogType: DialogType.error,
-                            );
-                          });
-                        }
-                      }
-                    });
-                  },
+              contentPadding: EdgeInsets.zero,
+              surfaceTintColor: Colors.white,
+              elevation: 0,
+              content: SizedBox(
+                height: double.maxFinite,
+                width: double.maxFinite,
+                child: RawScrollbar(
+                  child: Padding(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 25,
+                      vertical: 16,
+                    ),
+                    child: SingleChildScrollView(
+                      controller: scrollController,
+                      child: currentQuestion(userProvider, widget.questionModel),
+                    ),
+                  ),
                 ),
               ),
-              const SizedBox(
-                height: 25,
-              ),
-              Visibility(
-                visible: questionIndex > 0,
-                child: SizedBox(
+              actions: [
+                SizedBox(
                   width: MediaQuery.of(context).size.width,
                   child: CustomTextButton(
-                    text: word.previous,
-                    backgroundColor: ColorsPallete.gray40,
-                    onPressed: () {
+                    text: questionIndex < ConstantValue.questionNumber - 1 ? word.next : word.send,
+                    backgroundColor: nextButtonColorStatus(userProvider),
+                    onPressed: () async {
                       setState(() {
-                        if (questionIndex > 0) {
-                          questionIndex--;
+                        if (questionIndex < (ConstantValue.questionNumber - 1)) {
+                          nextButtonAction(userProvider);
+                          scrollController.jumpTo(0.0);
+                        } else {
+                          if (activeSendResponseButton(userProvider)) {
+                            userProvider.postQuestionResponse().then((value) {
+                              _controller.reverse();
+                              Navigator.of(context).pop();
+                              widget.onCallback();
+                            }).onError((error, stackTrace) {
+                              DialogUtils.showMessageDialog(
+                                context,
+                                text: word.unexpectedError,
+                                dialogType: DialogType.error,
+                              );
+                            });
+                          }
                         }
                       });
                     },
                   ),
                 ),
-              ),
-            ],
-          ),
-        );
-      }),
+                const SizedBox(
+                  height: 25,
+                ),
+                Visibility(
+                  visible: questionIndex > 0,
+                  child: SizedBox(
+                    width: MediaQuery.of(context).size.width,
+                    child: CustomTextButton(
+                      text: word.previous,
+                      backgroundColor: ColorsPallete.gray40,
+                      onPressed: () {
+                        setState(() {
+                          if (questionIndex > 0) {
+                            questionIndex--;
+                          }
+                          scrollController.jumpTo(0.0);
+                        });
+                      },
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          );
+        }),
+      ),
     );
   }
 

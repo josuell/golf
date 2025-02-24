@@ -71,247 +71,218 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
     var utilsProvider = Provider.of<HelperProvider>(context, listen: false);
-    return Consumer<AuthProvider>(builder: (context, authProvider, _) {
-      return Scaffold(
-        key: _scaffoldKey,
-        body: LoaderWrapper(
-          isLoading: isLoading,
-          child: SizedBox(
-            width: MediaQuery.of(context).size.width,
-            height: MediaQuery.of(context).size.height,
-            child: Stack(
-              alignment: Alignment.center,
-              children: [
-                Positioned.fill(
-                  child: utilsProvider.onBoardingParameter.localBackgroundImagePath!.isEmpty
-                      ? Image.asset(
-                          AppImageAssets.backgroundGif,
-                          fit: BoxFit.cover,
-                        )
-                      : Image.file(
-                          File(utilsProvider.onBoardingParameter.localBackgroundImagePath!),
-                          errorBuilder: (context, error, stackTrace) => Image.asset(
+    return MediaQuery(
+      data: MediaQuery.of(context).copyWith(
+        textScaler: const TextScaler.linear(.95),
+      ),
+      child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
+        return Scaffold(
+          key: _scaffoldKey,
+          body: LoaderWrapper(
+            isLoading: isLoading,
+            child: SizedBox(
+              width: MediaQuery.of(context).size.width,
+              height: MediaQuery.of(context).size.height,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  Positioned.fill(
+                    child: utilsProvider.onBoardingParameter.localBackgroundImagePath!.isEmpty
+                        ? Image.asset(
                             AppImageAssets.backgroundGif,
                             fit: BoxFit.cover,
-                          ),
-                          fit: BoxFit.cover,
-                        ),
-                ),
-                Positioned.fill(
-                  child: Container(
-                    color: ColorsPallete.blue80.withOpacity(.6),
-                  ),
-                ),
-                SafeArea(
-                  bottom: false,
-                  child: SingleChildScrollView(
-                    child: Padding(
-                      padding: const EdgeInsets.symmetric(
-                        horizontal: 16,
-                        vertical: 16,
-                      ),
-                      child: Column(
-                        children: [
-                          Padding(
-                            padding: const EdgeInsets.symmetric(
-                              horizontal: 40,
+                          )
+                        : Image.file(
+                            File(utilsProvider.onBoardingParameter.localBackgroundImagePath!),
+                            errorBuilder: (context, error, stackTrace) => Image.asset(
+                              AppImageAssets.backgroundGif,
+                              fit: BoxFit.cover,
                             ),
-                            child: utilsProvider.onBoardingParameter.localLogoImagePath!.isEmpty
-                                ? Image.asset(
-                                    AppImageAssets.logo,
-                                    fit: BoxFit.cover,
-                                  )
-                                : Image.file(
-                                    File(utilsProvider.onBoardingParameter.localLogoImagePath!),
-                                    errorBuilder: (context, error, stackTrace) => Image.asset(
+                            fit: BoxFit.cover,
+                          ),
+                  ),
+                  Positioned.fill(
+                    child: Container(
+                      color: ColorsPallete.blue80.withOpacity(.6),
+                    ),
+                  ),
+                  SafeArea(
+                    bottom: false,
+                    child: SingleChildScrollView(
+                      child: Padding(
+                        padding: const EdgeInsets.symmetric(
+                          horizontal: 16,
+                          vertical: 16,
+                        ),
+                        child: Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(
+                                horizontal: 40,
+                              ),
+                              child: utilsProvider.onBoardingParameter.localLogoImagePath!.isEmpty
+                                  ? Image.asset(
                                       AppImageAssets.logo,
                                       fit: BoxFit.cover,
+                                    )
+                                  : Image.file(
+                                      File(utilsProvider.onBoardingParameter.localLogoImagePath!),
+                                      errorBuilder: (context, error, stackTrace) => Image.asset(
+                                        AppImageAssets.logo,
+                                        fit: BoxFit.cover,
+                                      ),
+                                      fit: BoxFit.cover,
                                     ),
-                                    fit: BoxFit.cover,
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            Padding(
+                              padding: const EdgeInsets.all(7),
+                              child: Column(
+                                children: [
+                                  Text(
+                                    utilsProvider.onBoardingParameter.title ?? word.onBoardingMotivation,
+                                    textAlign: TextAlign.center,
+                                    style: textTheme.titleLarge!.copyWith(
+                                      color: Colors.white,
+                                      fontSize: 30,
+                                    ),
                                   ),
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          Padding(
-                            padding: const EdgeInsets.all(7),
-                            child: Column(
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  SizedBox(
+                                    height: 50,
+                                    child: PageView(
+                                      onPageChanged: (value) {
+                                        setState(() {
+                                          instructionIndex = value;
+                                        });
+                                      },
+                                      children: utilsProvider.onBoardingParameter.description.isNotEmpty
+                                          ? List.generate(utilsProvider.onBoardingParameter.description.length, (index) {
+                                              return Center(
+                                                child: Text(
+                                                  utilsProvider.onBoardingParameter.description[index],
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme.displayMedium!.copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              );
+                                            })
+                                          : [
+                                              Center(
+                                                child: Text(
+                                                  word.onBoardingInformation,
+                                                  textAlign: TextAlign.center,
+                                                  style: textTheme.displayMedium!.copyWith(
+                                                    color: Colors.white,
+                                                    fontWeight: FontWeight.bold,
+                                                  ),
+                                                ),
+                                              ),
+                                            ],
+                                    ),
+                                  ),
+                                ],
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            AnimatedSmoothIndicator(
+                              activeIndex: instructionIndex,
+                              count:
+                                  utilsProvider.onBoardingParameter.description.isNotEmpty ? utilsProvider.onBoardingParameter.description.length : 1,
+                              effect: const ExpandingDotsEffect(
+                                expansionFactor: 3,
+                                dotHeight: 10,
+                                dotWidth: 10,
+                                dotColor: Colors.white,
+                                activeDotColor: ColorsPallete.green60,
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 28,
+                            ),
+                            CustomTextButton(
+                              text: word.wantConnect,
+                              onPressed: () {
+                                loginModalBottomSheet(authProvider);
+                              },
+                            ),
+                            const SizedBox(
+                              height: 28,
+                            ),
+                            Row(
                               children: [
-                                Text(
-                                  utilsProvider.onBoardingParameter.title ?? word.onBoardingMotivation,
-                                  textAlign: TextAlign.center,
-                                  style: textTheme.titleLarge!.copyWith(
+                                Expanded(
+                                  child: Container(
+                                    height: 1,
                                     color: Colors.white,
-                                    fontSize: 30,
                                   ),
                                 ),
                                 const SizedBox(
-                                  height: 16,
+                                  width: 16,
                                 ),
-                                SizedBox(
-                                  height: 50,
-                                  child: PageView(
-                                    onPageChanged: (value) {
-                                      setState(() {
-                                        instructionIndex = value;
-                                      });
-                                    },
-                                    children: utilsProvider.onBoardingParameter.description.isNotEmpty
-                                        ? List.generate(utilsProvider.onBoardingParameter.description.length, (index) {
-                                            return Center(
-                                              child: Text(
-                                                utilsProvider.onBoardingParameter.description[index],
-                                                textAlign: TextAlign.center,
-                                                style: textTheme.displayMedium!.copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            );
-                                          })
-                                        : [
-                                            Center(
-                                              child: Text(
-                                                word.onBoardingInformation,
-                                                textAlign: TextAlign.center,
-                                                style: textTheme.displayMedium!.copyWith(
-                                                  color: Colors.white,
-                                                  fontWeight: FontWeight.bold,
-                                                ),
-                                              ),
-                                            ),
-                                          ],
+                                Text(
+                                  word.or,
+                                  style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                ),
+                                const SizedBox(
+                                  width: 16,
+                                ),
+                                Expanded(
+                                  child: Container(
+                                    height: 1,
+                                    color: Colors.white,
                                   ),
                                 ),
                               ],
                             ),
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                          AnimatedSmoothIndicator(
-                            activeIndex: instructionIndex,
-                            count:
-                                utilsProvider.onBoardingParameter.description.isNotEmpty ? utilsProvider.onBoardingParameter.description.length : 1,
-                            effect: const ExpandingDotsEffect(
-                              expansionFactor: 3,
-                              dotHeight: 10,
-                              dotWidth: 10,
-                              dotColor: Colors.white,
-                              activeDotColor: ColorsPallete.green60,
+                            const SizedBox(
+                              height: 28,
                             ),
-                          ),
-                          const SizedBox(
-                            height: 28,
-                          ),
-                          CustomTextButton(
-                            text: word.wantConnect,
-                            onPressed: () {
-                              loginModalBottomSheet(authProvider);
-                            },
-                          ),
-                          const SizedBox(
-                            height: 28,
-                          ),
-                          Row(
-                            children: [
-                              Expanded(
-                                child: Container(
-                                  height: 1,
-                                  color: Colors.white,
-                                ),
-                              ),
-                              const SizedBox(
-                                width: 16,
-                              ),
-                              Text(
-                                word.or,
-                                style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
-                              ),
-                              const SizedBox(
-                                width: 16,
-                              ),
-                              Expanded(
-                                child: Container(
-                                  height: 1,
-                                  color: Colors.white,
-                                ),
-                              ),
-                            ],
-                          ),
-                          const SizedBox(
-                            height: 28,
-                          ),
-                          CustomTextButton(
-                            text: word.createAccount,
-                            backgroundColor: ColorsPallete.gray,
-                            foregroundColor: ColorsPallete.blue80,
-                            onPressed: () {
-                              signupModalBottomSheet();
-                            },
-                          ),
-                          const SizedBox(
-                            height: 12,
-                          ),
-                          IconTextButton(
-                            text: word.signInWithFacebook,
-                            backgroundColor: ColorsPallete.blueFacebook,
-                            icon: Image.asset(
-                              AppImageAssets.facebook,
+                            CustomTextButton(
+                              text: word.createAccount,
+                              backgroundColor: ColorsPallete.gray,
+                              foregroundColor: ColorsPallete.blue80,
+                              onPressed: () {
+                                signupModalBottomSheet();
+                              },
                             ),
-                            onPressed: () async {
-                              await authProvider.signingWithFacebook(context);
-                            },
-                          ),
-                          const SizedBox(
-                            height: 12,
-                          ),
-                          IconTextButton(
-                            text: word.signInWithGoogle,
-                            backgroundColor: Colors.white,
-                            foregroundColor: ColorsPallete.gray80,
-                            icon: Image.asset(
-                              AppImageAssets.google,
+                            const SizedBox(
+                              height: 12,
                             ),
-                            onPressed: () async {
-                              try {
-                                setState(() {
-                                  isLoading = true;
-                                });
-                                await authProvider.signingWithGoogle(context);
-                                // ignore: use_build_context_synchronously
-                                Navigator.of(context).pushReplacement(
-                                  MaterialPageRoute(
-                                    builder: (_) => const NavbarMainScreen(),
-                                  ),
-                                );
-                              } catch (e) {
-                                setState(() {
-                                  isLoading = false;
-                                });
-                                if (!e.toString().contains("Dissmiss")) {
-                                  errorDialog(authProvider.errorMessage);
-                                }
-                              }
-                            },
-                          ),
-                          const SizedBox(
-                            height: 12,
-                          ),
-                          Visibility(
-                            visible: Platform.isIOS,
-                            child: IconTextButton(
-                              text: word.signInWithApple,
-                              backgroundColor: Colors.black,
+                            IconTextButton(
+                              text: word.signInWithFacebook,
+                              backgroundColor: ColorsPallete.blueFacebook,
                               icon: Image.asset(
-                                AppImageAssets.apple,
+                                AppImageAssets.facebook,
+                              ),
+                              onPressed: () async {
+                                await authProvider.signingWithFacebook(context);
+                              },
+                            ),
+                            const SizedBox(
+                              height: 12,
+                            ),
+                            IconTextButton(
+                              text: word.signInWithGoogle,
+                              backgroundColor: Colors.white,
+                              foregroundColor: ColorsPallete.gray80,
+                              icon: Image.asset(
+                                AppImageAssets.google,
                               ),
                               onPressed: () async {
                                 try {
                                   setState(() {
                                     isLoading = true;
                                   });
-                                  await authProvider.sigingWithApple(context);
+                                  await authProvider.signingWithGoogle(context);
                                   // ignore: use_build_context_synchronously
                                   Navigator.of(context).pushReplacement(
                                     MaterialPageRoute(
@@ -322,44 +293,78 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                                   setState(() {
                                     isLoading = false;
                                   });
-                                  if (!e.toString().contains("canceled")) {
+                                  if (!e.toString().contains("Dissmiss")) {
                                     errorDialog(authProvider.errorMessage);
                                   }
                                 }
                               },
                             ),
-                          ),
-                          const SizedBox(
-                            height: 28,
-                          ),
-                          GestureDetector(
-                            onTap: () {
-                              resetModalBottomSheet();
-                            },
-                            child: Text(
-                              word.forgotPassword,
-                              style: textTheme.displayLarge!.copyWith(
-                                fontWeight: FontWeight.bold,
-                                decoration: TextDecoration.underline,
-                                decorationColor: Colors.white,
-                                color: Colors.white,
+                            const SizedBox(
+                              height: 12,
+                            ),
+                            Visibility(
+                              visible: Platform.isIOS,
+                              child: IconTextButton(
+                                text: word.signInWithApple,
+                                backgroundColor: Colors.black,
+                                icon: Image.asset(
+                                  AppImageAssets.apple,
+                                ),
+                                onPressed: () async {
+                                  try {
+                                    setState(() {
+                                      isLoading = true;
+                                    });
+                                    await authProvider.sigingWithApple(context);
+                                    // ignore: use_build_context_synchronously
+                                    Navigator.of(context).pushReplacement(
+                                      MaterialPageRoute(
+                                        builder: (_) => const NavbarMainScreen(),
+                                      ),
+                                    );
+                                  } catch (e) {
+                                    setState(() {
+                                      isLoading = false;
+                                    });
+                                    if (!e.toString().contains("canceled")) {
+                                      errorDialog(authProvider.errorMessage);
+                                    }
+                                  }
+                                },
                               ),
                             ),
-                          ),
-                          const SizedBox(
-                            height: 16,
-                          ),
-                        ],
+                            const SizedBox(
+                              height: 28,
+                            ),
+                            GestureDetector(
+                              onTap: () {
+                                resetModalBottomSheet();
+                              },
+                              child: Text(
+                                word.forgotPassword,
+                                style: textTheme.displayLarge!.copyWith(
+                                  fontWeight: FontWeight.bold,
+                                  decoration: TextDecoration.underline,
+                                  decorationColor: Colors.white,
+                                  color: Colors.white,
+                                ),
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                          ],
+                        ),
                       ),
                     ),
                   ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
-      );
-    });
+        );
+      }),
+    );
   }
 
   loginModalBottomSheet(AuthProvider authProvider) {

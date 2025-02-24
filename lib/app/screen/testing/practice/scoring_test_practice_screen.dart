@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/features/testing/provider/testing_provide
 import 'package:inside_golf_mobile/app/screen/testing/widget/booster_page.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/tee_shot_screen.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/my_score.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:provider/provider.dart';
 import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
@@ -37,6 +38,9 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   late String testName;
   final ScrollController _scrollController = ScrollController();
   bool forcePlay = false;
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
+  final GlobalKey<State<StatefulWidget>> _myScoreKey = GlobalKey();
+  final GlobalKey<State<StatefulWidget>> _teeShotKey = GlobalKey();
 
   @override
   void initState() {
@@ -49,7 +53,6 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
         test.videoUrl,
         videoFormat: BetterPlayerVideoFormat.hls,
       );
-
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(
           autoPlay: false,
@@ -92,18 +95,31 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
   @override
   void dispose() {
     super.dispose();
-    _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
-    _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
+    if (_betterPlayerController != null) {
+      _betterPlayerController!.removeEventsListener(_betterPlayerControllerListener);
+      _betterPlayerController!.pause();
+      _betterPlayerController!.dispose();
+    }
     if (_previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
   }
 
+  void _scrollToBottom() {
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (_scrollController.hasClients) {
+        _scrollController.animateTo(
+          _scrollController.position.maxScrollExtent,
+          duration: const Duration(milliseconds: 500),
+          curve: Curves.easeOut,
+        );
+      }
+    });
+  }
+
   @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
-
     return Scaffold(
       body: Consumer<TestingProvider>(
         builder: (context, testingProvider, child) {
@@ -119,78 +135,94 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
                   autoCloseOnPrimaryButtonClicked: true,
                 );
               }
-
-              if (testingProvider.recommendations != null) {
-                _scrollToBottom();
-              }
             },
           );
 
-          return PopScope(
-            canPop: true,
-            child: SafeArea(
-              child: SingleChildScrollView(
-                controller: _scrollController,
-                child: Column(
-                  mainAxisSize: MainAxisSize.min,
-                  children: [
-                    Column(
-                      children: [
-                        Padding(
-                          padding: const EdgeInsets.only(bottom: 13.0),
-                          child: SizedBox(
-                            width: MediaQuery.of(context).size.width,
-                            child: CustomAppBar(
-                              title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
-                              onPressed: () {
-                                _betterPlayerController!.pause();
-                              },
+          return MediaQuery(
+            data: MediaQuery.of(context).copyWith(
+              textScaler: const TextScaler.linear(.95),
+            ),
+            child: PopScope(
+              canPop: true,
+              child: LoaderWrapper(
+                isLoading: testingProvider.isLoading,
+                child: SafeArea(
+                  child: ListView(
+                    controller: _scrollController,
+                    shrinkWrap: true,
+                    children: [
+                      Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.only(bottom: 13.0),
+                            child: SizedBox(
+                              width: MediaQuery.of(context).size.width,
+                              child: CustomAppBar(
+                                title: "${testingProvider.optionModel?.nameTestSelected} - $testName",
+                                onPressed: () {
+                                  _betterPlayerController!.pause();
+                                },
+                              ),
                             ),
                           ),
-                        ),
-                        _betterPlayerController != null
-                            ? SafeArea(
-                                bottom: false,
-                                child: CustomBetterPlayer(
-                                  controller: _betterPlayerController!,
-                                ),
-                              )
-                            : AspectRatio(
-                                aspectRatio: 16 / 9,
-                                child: Container(
-                                  color: Colors.black,
-                                  height: double.maxFinite,
-                                  width: double.maxFinite,
-                                  child: const Center(
-                                    child: CircularProgressIndicator(
-                                      color: Colors.white,
+                          _betterPlayerController != null
+                              ? SafeArea(
+                                  bottom: false,
+                                  child: CustomBetterPlayer(
+                                    key: _betterPlayerKey,
+                                    controller: _betterPlayerController!,
+                                  ),
+                                )
+                              : AspectRatio(
+                                  aspectRatio: 16 / 9,
+                                  child: Container(
+                                    color: Colors.black,
+                                    height: double.maxFinite,
+                                    width: double.maxFinite,
+                                    child: const Center(
+                                      child: CircularProgressIndicator(
+                                        color: Colors.white,
+                                      ),
                                     ),
                                   ),
                                 ),
-                              ),
-                      ],
-                    ),
-                    (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
-                        ? const TeeShotScreen()
-                        : MyScore(
-                            testingProvider.optionModel,
-                          ),
-                    Visibility(
-                      visible: testingProvider.recommendations != null,
-                      child: Padding(
-                        padding: const EdgeInsets.all(16.0),
-                        child: BoosterPage(
-                          goPopUntil: word.start,
-                          textButton: word.endingTest,
-                          recommendationMessage: word.recommendation,
-                          recommendations: testingProvider.recommendations,
-                          suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
-                          isSubscription: false,
-                          previousController: _betterPlayerController,
-                        ),
+                        ],
                       ),
-                    )
-                  ],
+                      (testingProvider.isTeeShot != null && testingProvider.isTeeShot!)
+                          ? TeeShotScreen(
+                              key: _teeShotKey,
+                              onCallback: () {
+                                setState(() {
+                                  _scrollToBottom();
+                                });
+                              },
+                            )
+                          : MyScore(
+                              key: _myScoreKey,
+                              testingProvider.optionModel,
+                              onCallback: () {
+                                setState(() {
+                                  _scrollToBottom();
+                                });
+                              },
+                            ),
+                      Visibility(
+                        visible: testingProvider.recommendations != null,
+                        child: Padding(
+                          padding: const EdgeInsets.all(16.0),
+                          child: BoosterPage(
+                            goPopUntil: word.start,
+                            textButton: word.endingTest,
+                            recommendationMessage: word.recommendation,
+                            recommendations: testingProvider.recommendations,
+                            suggestionMessage: "${word.booster} ${testingProvider.executedTest!.nameTest!}",
+                            isSubscription: false,
+                            previousController: _betterPlayerController,
+                          ),
+                        ),
+                      )
+                    ],
+                  ),
                 ),
               ),
             ),
@@ -198,23 +230,5 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
         },
       ),
     );
-  }
-
-  void _scrollToBottom() {
-    WidgetsBinding.instance.addPostFrameCallback((_) {
-      if (_scrollController.hasClients) {
-        _scrollController.animateTo(
-          _scrollController.position.maxScrollExtent,
-          duration: const Duration(milliseconds: 500),
-          curve: Curves.easeOut,
-        );
-      }
-    });
-  }
-
-  @override
-  void didUpdateWidget(covariant ScoringTestPracticeScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _scrollToBottom();
   }
 }

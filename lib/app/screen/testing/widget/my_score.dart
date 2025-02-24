@@ -16,8 +16,9 @@ import '../../../widgets/dialog/message_dialog.dart';
 
 class MyScore extends StatefulWidget {
   final OptionModel? option;
+  final void Function()? onCallback;
 
-  const MyScore(this.option, {super.key});
+  const MyScore(this.option, {super.key, this.onCallback});
 
   @override
   State<MyScore> createState() => _MyScoreState();
@@ -27,11 +28,12 @@ class _MyScoreState extends State<MyScore> {
   late OptionModel option;
   Map<String, int> selectedScores = {};
   List<Map<String, int?>> listSelectedScores = [];
-  List<Map<String,List<int>>> metaData = [];
+  List<Map<String, List<int>>> metaData = [];
   bool areScoresValid = false;
   late List<bool> areToursValid;
   late int nbTour;
   int activeIndex = 0;
+  final GlobalKey<State<StatefulWidget>> _situationKey = GlobalKey();
 
   @override
   void initState() {
@@ -39,10 +41,10 @@ class _MyScoreState extends State<MyScore> {
     option = widget.option!;
     nbTour = option.nbTour ?? 1;
     metaData = option.metadata.metadata;
-      listSelectedScores = [
-        for (int i = 0; i < nbTour; i++)
-          for (var map in option.metadata.metadata) {for (var entry in map.entries) entry.key: null}
-      ];
+    listSelectedScores = [
+      for (int i = 0; i < nbTour; i++)
+        for (var map in option.metadata.metadata) {for (var entry in map.entries) entry.key: null}
+    ];
     areToursValid = List<bool>.filled(nbTour, false);
   }
 
@@ -51,7 +53,7 @@ class _MyScoreState extends State<MyScore> {
     AppLocalizations word = AppLocalizations.of(context)!;
     return Consumer<TestingProvider>(builder: (context, testingProvider, _) {
       SchedulerBinding.instance.addPostFrameCallback(
-            (_) {
+        (_) {
           if (testingProvider.hasError) {
             testingProvider.resetErrorValue();
             DialogUtils.showMessageDialog(
@@ -67,24 +69,26 @@ class _MyScoreState extends State<MyScore> {
       return Row(
         children: [
           Expanded(
-            child: SingleChildScrollView(
-              child: Container(
-                color: ColorsPallete.blue80,
-                child: Padding(
-                  padding: const EdgeInsets.all(16.0),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.start,
-                    mainAxisSize: MainAxisSize.min,
-                    children: [
-                      SituationScreen(testingProvider.optionModel?.metadata.situation, (key) {
+            child: Container(
+              color: ColorsPallete.blue80,
+              child: Padding(
+                padding: const EdgeInsets.all(16.0),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.start,
+                  mainAxisSize: MainAxisSize.min,
+                  children: [
+                    SituationScreen(
+                      key: _situationKey,
+                      situations: testingProvider.optionModel?.metadata.situation,
+                      onItemSelected: (key) {
                         testingProvider.optionModel!.situationKey = key;
-                      }),
-                      const Gap(32),
-                      const IndexScreen(),
-                      buildScore(nbTour, metaData),
-                      const Gap(24),
-                    ],
-                  ),
+                      },
+                    ),
+                    const Gap(32),
+                    const IndexScreen(),
+                    buildScore(nbTour, metaData),
+                    const Gap(24),
+                  ],
                 ),
               ),
             ),
@@ -103,7 +107,6 @@ class _MyScoreState extends State<MyScore> {
           shrinkWrap: true,
           physics: const NeverScrollableScrollPhysics(),
           children: List.generate(countTour, (index) {
-
             final isCurrentLevelActive = index <= activeIndex;
 
             return IgnorePointer(
@@ -124,14 +127,10 @@ class _MyScoreState extends State<MyScore> {
                           children: [
                             Text(
                               "${word.round} ${index + 1}",
-                              style: Theme
-                                  .of(context)
-                                  .textTheme
-                                  .displayLarge!
-                                  .copyWith(
-                                color: Colors.white,
-                                fontWeight: FontWeight.bold,
-                              ),
+                              style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                                    color: Colors.white,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                             ),
                             const Gap(15),
                           ],
@@ -146,8 +145,7 @@ class _MyScoreState extends State<MyScore> {
                             selectedScores[key] = value;
                             listSelectedScores[index][key] = value;
                           }
-                          areToursValid[index] =
-                              checkScores(listSelectedScores[index]);
+                          areToursValid[index] = checkScores(listSelectedScores[index]);
                         });
                       },
                       initialScores: listSelectedScores[index],
@@ -155,14 +153,9 @@ class _MyScoreState extends State<MyScore> {
                     const Gap(32),
                     CustomButton(
                       borderColor: Colors.transparent,
-                      backgroundColor: areToursValid[index]
-                          ? ColorsPallete.green60
-                          : ColorsPallete.gray10,
+                      backgroundColor: areToursValid[index] ? ColorsPallete.green60 : ColorsPallete.gray10,
                       text: Text(
-                        ((index + 1 < countTour)
-                            ? word.validateTour
-                            : word.validateScore)
-                            .toUpperCase(),
+                        ((index + 1 < countTour) ? word.validateTour : word.validateScore).toUpperCase(),
                         style: const TextStyle(
                           fontWeight: FontWeight.bold,
                           color: Colors.white,
@@ -176,7 +169,11 @@ class _MyScoreState extends State<MyScore> {
                         }
 
                         if (areToursValid.every((value) => value)) {
-                          provider.actionOnScoreValid(listSelectedScores);
+                          provider.actionOnScoreValid(listSelectedScores).then((value) {
+                            if (widget.onCallback != null) {
+                              widget.onCallback!();
+                            }
+                          });
                         }
                       },
                     ),
@@ -193,5 +190,4 @@ class _MyScoreState extends State<MyScore> {
   bool checkScores(Map<String, int?> myMap) {
     return !myMap.values.any((value) => value == null);
   }
-
 }

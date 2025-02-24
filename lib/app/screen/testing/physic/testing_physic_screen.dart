@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/screen/testing/physic/physic_report_scree
 import 'package:inside_golf_mobile/app/features/testing/provider/physic_testing_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/slider/slider_progression.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:provider/provider.dart';
@@ -59,6 +60,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool isSkillPowerAndGenderSelected = false;
   bool forcePlay = false;
 
+  final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
+
   @override
   void initState() {
     super.initState();
@@ -73,14 +76,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         });
       });
     });
-  }
-
-  @override
-  void didChangeDependencies() {
-    super.didChangeDependencies();
-    AppLocalizations word = AppLocalizations.of(context)!;
-    genders = [word.man, word.woman];
-    skillName = getSkillNameAndSetLabel(word);
   }
 
   void _setLabel(String label) => skillLabel = label;
@@ -218,39 +213,51 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   Widget build(BuildContext context) {
     var word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
+
+    genders = [word.man, word.woman];
+    skillName = getSkillNameAndSetLabel(word);
+
     return AnnotatedRegion<SystemUiOverlayStyle>(
       value: SystemUiOverlayStyle.dark,
-      child: Scaffold(
-        body: Consumer<PhysicTestingProvider>(
-          builder: (BuildContext context, provider, Widget? child) {
-            SchedulerBinding.instance.addPostFrameCallback(
-              (_) {
-                if (provider.hasError) {
-                  provider.resetErrorValue();
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.ok,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
-                }
-              },
-            );
-            return (provider.isLoading && currentStep == null)
-                ? const Center(child: Loader())
-                : SafeArea(
-                  child: Column(
-                    children: [
-                      _buildAppBar(currentStep != null ? currentStep!.title : ""),
-                      _buildVideoPlayer(),
-                      Expanded(child: _buildTestContent(word, textTheme)),
-                    ],
-                  ),
-                );
-          },
+      child: MediaQuery(
+        data: MediaQuery.of(context).copyWith(
+          textScaler: const TextScaler.linear(.95),
         ),
-        bottomNavigationBar: _buildFooter(word),
+        child: Scaffold(
+          body: Consumer<PhysicTestingProvider>(
+            builder: (BuildContext context, provider, Widget? child) {
+              SchedulerBinding.instance.addPostFrameCallback(
+                (_) {
+                  if (provider.hasError) {
+                    provider.resetErrorValue();
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.taskUnresolved,
+                      dialogType: DialogType.error,
+                      primaryButtonText: word.ok,
+                      autoCloseOnPrimaryButtonClicked: true,
+                    );
+                  }
+                },
+              );
+              return (provider.isLoading && currentStep == null)
+                  ? const Center(child: Loader())
+                  : LoaderWrapper(
+                      isLoading: provider.isLoading,
+                      child: SafeArea(
+                        child: Column(
+                          children: [
+                            _buildAppBar(currentStep != null ? currentStep!.title : ""),
+                            _buildVideoPlayer(),
+                            Expanded(child: _buildTestContent(word, textTheme)),
+                          ],
+                        ),
+                      ),
+                    );
+            },
+          ),
+          bottomNavigationBar: _buildFooter(word),
+        ),
       ),
     );
   }
@@ -272,6 +279,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       bottom: false,
       child: _betterPlayerController != null
           ? CustomBetterPlayer(
+              key: _betterPlayerKey,
               controller: _betterPlayerController!,
             )
           : AspectRatio(

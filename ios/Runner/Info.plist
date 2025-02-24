@@ -36,6 +36,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>NSUserActivityTypes</key>
+	<array>
+		<string>NSUserActivityTypeBrowsingWeb</string>
+	</array>
 	<key>CFBundleVersion</key>
 	<string>$(FLUTTER_BUILD_NUMBER)</string>
 	<key>FacebookAppID</key>
@@ -45,7 +49,7 @@
 	<key>FacebookDisplayName</key>
 	<string>Inside Golf</string>
 	<key>FlutterDeepLinkingEnabled</key>
-	<true/>
+	<false/>
 	<key>GIDClientID</key>
 	<string>769927311243-a8co14r7cliua21372aoa4def5d1vj8h.apps.googleusercontent.com</string>
 	<key>ITSAppUsesNonExemptEncryption</key>

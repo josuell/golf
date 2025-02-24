@@ -23,6 +23,8 @@ class UtilsService {
       return HomePageParameter.fromJson(response.data);
     } on DioException catch (error) {
       throw Exception(error);
+    } catch (e) {
+      throw Exception(e);
     }
   }
 
