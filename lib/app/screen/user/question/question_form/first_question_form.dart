@@ -1,6 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
+import 'package:inside_golf_mobile/app/models/question/objectives_model.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
@@ -11,7 +12,7 @@ import 'package:provider/provider.dart';
 
 class FirstQuestionForm extends StatefulWidget {
   final String question;
-  final Map<String, dynamic> objectives;
+  final List<QuestionObjectivesModel> objectives;
   final List<double> hcp;
   final String? videoUrl;
   const FirstQuestionForm({
@@ -126,11 +127,11 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
             ),
             itemBuilder: (context, index) {
               return SelectionTag(
-                isSelected: userProvider.objectifResponse == (index + 1),
+                isSelected: userProvider.objectifResponse == widget.objectives[index].id,
                 onTap: () {
-                  userProvider.setObjectifResponse(index + 1);
+                  userProvider.setObjectifResponse(widget.objectives[index].id, widget.objectives[index].improvement);
                 },
-                text: widget.objectives.values.elementAt(index),
+                text: widget.objectives[index].value,
               );
             },
           ),
@@ -140,11 +141,11 @@ class _FirstQuestionFormState extends State<FirstQuestionForm> {
           Visibility(
             visible: widget.objectives.length.isOdd,
             child: SelectionTag(
-              isSelected: userProvider.objectifResponse == widget.objectives.length,
+              isSelected: userProvider.objectifResponse == widget.objectives.last.id,
               onTap: () {
-                userProvider.setObjectifResponse(widget.objectives.length);
+                userProvider.setObjectifResponse(widget.objectives.last.id, widget.objectives.last.improvement);
               },
-              text: widget.objectives.values.last,
+              text: widget.objectives.last.value,
             ),
           ),
           const SizedBox(

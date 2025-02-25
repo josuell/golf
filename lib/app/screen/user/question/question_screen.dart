@@ -102,6 +102,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                     ),
                     child: SingleChildScrollView(
                       controller: scrollController,
+                      primary: false,
                       child: currentQuestion(userProvider, widget.questionModel),
                     ),
                   ),
@@ -117,7 +118,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                       setState(() {
                         if (questionIndex < (ConstantValue.questionNumber - 1)) {
                           nextButtonAction(userProvider);
-                          scrollController.jumpTo(0.0);
+                          _resetScroll();
                         } else {
                           if (activeSendResponseButton(userProvider)) {
                             userProvider.postQuestionResponse().then((value) {
@@ -152,7 +153,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                           if (questionIndex > 0) {
                             questionIndex--;
                           }
-                          scrollController.jumpTo(0.0);
+                          _resetScroll();
                         });
                       },
                     ),
@@ -164,6 +165,20 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
         }),
       ),
     );
+  }
+
+  @override
+  void didUpdateWidget(covariant QuestionScreen oldWidget) {
+    super.didUpdateWidget(oldWidget);
+    _resetScroll();
+  }
+
+  void _resetScroll() {
+    Future.delayed(const Duration(milliseconds: 500), () {
+      if (scrollController.hasClients) {
+        scrollController.jumpTo(0);
+      }
+    });
   }
 
   void nextButtonAction(QuestionProvider userProvider) {
@@ -234,8 +249,6 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
       ),
       FourthQuestionForm(
         question: questionModel.questionParameters!.section4!.sectionQuestion!,
-        gameSectorImprovement: questionModel.gameSectorImprovement!,
-        gameSectorImprovementValue: questionModel.gameSectorImprovementValue!,
         videoUrl: questionModel.questionParameters!.section4!.sectionVideoUrl!,
       ),
       FifthQuestionForm(

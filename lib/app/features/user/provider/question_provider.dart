@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/user/service/question/question_service.dart';
+import 'package:inside_golf_mobile/app/models/question/objective_improvement_response.dart';
+import 'package:inside_golf_mobile/app/models/question/objectives_model.dart';
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
 
 class QuestionProvider with ChangeNotifier {
@@ -9,12 +11,14 @@ class QuestionProvider with ChangeNotifier {
   String errorMessage = "";
   bool onFetchQuestionError = false;
 
+  List<ObjectiveImprovementModel> objectifImprovement = [];
+
   int objectifResponse = -1;
   double hcpResponse = 1;
   List<String> trainingDayResponse = [];
   Map<String, int> trainingTimeResponse = {};
   Map<String, int> trainingTimeHomeResponse = {"8": 32};
-  Map<String, int> gameSectorResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1};
+  List<ObjectiveImprovementResponse> objectiveImprovementResponse = [];
   List<int> technicResponse = [];
   List<int> tacticResponse = [];
   Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
@@ -38,7 +42,7 @@ class QuestionProvider with ChangeNotifier {
     trainingDayResponse = [];
     trainingTimeResponse = {};
     trainingTimeHomeResponse = {"8": 1};
-    gameSectorResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1, "6": 1};
+    objectiveImprovementResponse = [];
     technicResponse = [];
     tacticResponse = [];
     physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
@@ -68,7 +72,7 @@ class QuestionProvider with ChangeNotifier {
         objectif: objectifResponse,
         hcp: hcpResponse,
         trainingTime: trainingTime,
-        gameSector: gameSectorResponse,
+        objectiveImprovement: objectiveImprovementResponse,
         technic: technicResponse,
         physic: physicResponse,
         tactic: tacticResponse,
@@ -83,9 +87,26 @@ class QuestionProvider with ChangeNotifier {
     }
   }
 
-  void setObjectifResponse(int response) {
+  void setObjectifResponse(int response, List<ObjectiveImprovementModel> improvement) {
     objectifResponse = response;
+    objectifImprovement = improvement;
+
+    setObjectiveImprovementDefaultValue(improvement);
     notifyListeners();
+  }
+
+  void setObjectiveImprovementDefaultValue(List<ObjectiveImprovementModel> improvement) {
+    objectiveImprovementResponse = [];
+    for (var element in improvement) {
+      if (element.improvementType!.isNotEmpty) {
+        objectiveImprovementResponse.add(
+          ObjectiveImprovementResponse(
+            gameSectorID: element.id!,
+            responseImprovementID: element.improvementType!.first.id,
+          ),
+        );
+      }
+    }
   }
 
   void setHcpResponse(double response) {
@@ -121,9 +142,16 @@ class QuestionProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  void setGameSectorResponse(int index, response) {
-    gameSectorResponse[gameSectorResponse.keys.elementAt(index)] = response;
-    notifyListeners();
+  void setObjectiveImprovementResponse(int objectiveImpID, ImprovementTypeModel response) {
+    for (var i = 0; i < objectiveImprovementResponse.length; i++) {
+      if (objectiveImprovementResponse[i].gameSectorID == objectiveImpID) {
+        objectiveImprovementResponse[i].setParameters = ObjectiveImprovementResponse(
+          gameSectorID: objectiveImpID,
+          responseImprovementID: response.id,
+        );
+      }
+      notifyListeners();
+    }
   }
 
   void setTechnicResponse(int response) {
