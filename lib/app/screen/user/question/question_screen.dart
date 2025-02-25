@@ -91,19 +91,22 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
               contentPadding: EdgeInsets.zero,
               surfaceTintColor: Colors.white,
               elevation: 0,
-              content: SizedBox(
-                height: double.maxFinite,
-                width: double.maxFinite,
-                child: RawScrollbar(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 25,
-                      vertical: 16,
-                    ),
-                    child: SingleChildScrollView(
-                      controller: scrollController,
-                      primary: false,
-                      child: currentQuestion(userProvider, widget.questionModel),
+              content: PrimaryScrollController.none(
+                child: SizedBox(
+                  height: double.maxFinite,
+                  width: double.maxFinite,
+                  child: RawScrollbar(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 25,
+                        vertical: 16,
+                      ),
+                      child: ListView(
+                        primary: false,
+                        controller: scrollController,
+                        shrinkWrap: true,
+                        children: [currentQuestion(userProvider, widget.questionModel)],
+                      ),
                     ),
                   ),
                 ),
@@ -167,18 +170,10 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
     );
   }
 
-  @override
-  void didUpdateWidget(covariant QuestionScreen oldWidget) {
-    super.didUpdateWidget(oldWidget);
-    _resetScroll();
-  }
-
   void _resetScroll() {
-    Future.delayed(const Duration(milliseconds: 500), () {
-      if (scrollController.hasClients) {
-        scrollController.jumpTo(0);
-      }
-    });
+    if (scrollController.hasClients) {
+      scrollController.jumpTo(0);
+    }
   }
 
   void nextButtonAction(QuestionProvider userProvider) {

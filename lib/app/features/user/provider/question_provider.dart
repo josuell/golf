@@ -21,7 +21,7 @@ class QuestionProvider with ChangeNotifier {
   List<ObjectiveImprovementResponse> objectiveImprovementResponse = [];
   List<int> technicResponse = [];
   List<int> tacticResponse = [];
-  Map<String, int> physicResponse = {"1": 1, "2": 1, "3": 1, "4": 1, "5": 1};
+  Map<String, int> physicResponse = {};
   List<int> mentalResponse = [];
 
   String welcomeVideoUrl = "";
@@ -90,8 +90,8 @@ class QuestionProvider with ChangeNotifier {
   void setObjectifResponse(int response, List<ObjectiveImprovementModel> improvement) {
     objectifResponse = response;
     objectifImprovement = improvement;
-
     setObjectiveImprovementDefaultValue(improvement);
+    setPhysiqueImprovementDefaultValue();
     notifyListeners();
   }
 
@@ -106,6 +106,15 @@ class QuestionProvider with ChangeNotifier {
           ),
         );
       }
+    }
+  }
+
+  void setPhysiqueImprovementDefaultValue() {
+    physicResponse = {};
+    for (var element in questionModel!.improvementPhysic!.entries) {
+      physicResponse.addAll(
+        {element.key: 1},
+      );
     }
   }
 
