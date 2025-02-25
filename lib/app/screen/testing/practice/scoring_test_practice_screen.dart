@@ -12,7 +12,6 @@ import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
 import '../../../models/testing/practice/option_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class ScoringTestPracticeScreen extends StatefulWidget {
