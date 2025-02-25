@@ -64,7 +64,6 @@ class ProfilProvider with ChangeNotifier {
       profil = await _service.getProfil();
       connectedEmail = profil.email;
     } catch (error) {
-      // errorMessage = AppLocalizations.of(context)!.unexpectedError;
       throw Exception(error);
     } finally {
       onLoading(false);
