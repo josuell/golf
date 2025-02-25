@@ -1,11 +1,18 @@
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/helper/service/helper_end_point.dart';
 import 'package:inside_golf_mobile/app/models/helper/home_page_parameter.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 
+import '../../../../utils/shared_preference_utils.dart';
+import '../../../constants/shared_preference_key.dart';
+
 class UtilsService {
   final DioClient _client = DioClient();
+  final prefs = SharedPreferencesUtils.instance;
+
   Future<String> shareLink() async {
     try {
       Dio dio = await _client.dio();
@@ -14,6 +21,21 @@ class UtilsService {
     } on DioException catch (error) {
       throw Exception(error);
     }
+  }
+
+  Future<HomePageParameter> getParametersFromCache() async {
+    try {
+      var parameters = await prefs.getStringValue(SharedPreferenceKey.parameters);
+      return  HomePageParameter.fromJson(jsonDecode(parameters));
+    }catch(e){
+      rethrow;
+    }
+  }
+
+
+
+  Future<void> setParametersFromCache(HomePageParameter parameters) async {
+    await prefs.setStringValue(SharedPreferenceKey.parameters, jsonEncode(parameters.toJson()));
   }
 
   Future<HomePageParameter> getParameters() async {
@@ -25,6 +47,22 @@ class UtilsService {
       throw Exception(error);
     } catch (e) {
       throw Exception(e);
+    }
+  }
+
+  Future<HomePageParameter> getParametersOnBoarding() async {
+    try {
+      HomePageParameter parameters;
+      if(await prefs.isKeyExist(SharedPreferenceKey.parameters)) {
+        parameters= await getParametersFromCache();
+      }
+      else{
+       parameters = await getParameters();
+       setParametersFromCache(parameters);
+      }
+      return parameters;
+    } catch (e) {
+      rethrow;
     }
   }
 

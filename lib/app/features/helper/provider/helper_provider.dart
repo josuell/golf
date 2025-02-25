@@ -83,7 +83,7 @@ class HelperProvider with ChangeNotifier {
   Future<void> onBoarding() async {
     try {
       onLoading(true);
-      onBoardingParameter = await _service.getParameters();
+      onBoardingParameter = await _service.getParametersOnBoarding();
     } catch (error) {
       throw Exception(error);
     } finally {

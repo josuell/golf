@@ -44,6 +44,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
+      //todo: ts manao anty ref connecter(isnot first connection)
       await utilsProvider.onBoarding().then((value) async {
         await utilsProvider.downloadMedia(
           utilsProvider.onBoardingParameter.videoUrl,

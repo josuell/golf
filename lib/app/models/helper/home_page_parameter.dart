@@ -1,3 +1,8 @@
+import 'dart:convert';
+
+import 'package:json_annotation/json_annotation.dart';
+part 'home_page_parameter.g.dart';
+@JsonSerializable()
 class HomePageParameter {
   final String? title;
   final List<dynamic> description;
@@ -22,8 +27,11 @@ class HomePageParameter {
     localBackgroundImagePath = backgroundImagePath;
     localLogoImagePath = logoImagePath;
   }
+  factory HomePageParameter.fromJson(Map<String, dynamic> json) => _$HomePageParameterFromJson(json);
 
-  factory HomePageParameter.fromJson(Map<String, dynamic> json) {
+  Map<String, dynamic> toJson()=> _$HomePageParameterToJson(this);
+
+ /* factory HomePageParameter.fromJson(Map<String, dynamic> json) {
     return HomePageParameter(
       title: json["title"],
       description: json["description"] ?? [],
@@ -32,5 +40,5 @@ class HomePageParameter {
       localBackgroundImagePath: "",
       localLogoImagePath: "",
     );
-  }
+  }*/
 }
