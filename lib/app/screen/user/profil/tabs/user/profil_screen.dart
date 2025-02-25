@@ -8,6 +8,7 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -264,7 +265,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                   child: Column(
                                     children: [
                                       Text(
-                                        DateTimeUtils.formatSecondToHour(profilProvider.profil.trainingElapsedTime??0),
+                                        DateTimeUtils.formatSecondToHour(profilProvider.profil.trainingElapsedTime ?? 0),
                                         style: textTheme.titleSmall,
                                       ),
                                       Text(
@@ -286,6 +287,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                 text: word.myFavorites,
                                 isExpanded: false,
                                 onPressed: () {
+                                  ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
                                   pushWithoutNavBar(
                                     context,
                                     MaterialPageRoute(
@@ -293,7 +295,9 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                         isFromTraining: true,
                                       ),
                                     ),
-                                  );
+                                  ).then((value) {
+                                    ConstantValue.currentTabIndex = ConstantValue.profilIndex;
+                                  });
                                 },
                                 icon: const Icon(
                                   Icons.star,
@@ -382,12 +386,15 @@ class _ProfilScreenState extends State<ProfilScreen> {
                               child: CustomTextButton(
                                 text: word.updateInfo,
                                 onPressed: () {
+                                  ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
                                   pushWithoutNavBar(
                                     context,
                                     MaterialPageRoute(
                                       builder: (_) => const EditProfilScreen(),
                                     ),
-                                  );
+                                  ).then((value) {
+                                    ConstantValue.currentTabIndex = ConstantValue.profilIndex;
+                                  });
                                 },
                               ),
                             ),

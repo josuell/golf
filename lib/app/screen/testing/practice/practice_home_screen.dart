@@ -3,6 +3,7 @@ import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
@@ -108,13 +109,16 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                   CustomTextButton(
                                     text: word.startTest,
                                     onPressed: () {
+                                      ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
                                       pushWithoutNavBar(
                                         context,
                                         MaterialPageRoute(
                                           settings: RouteSettings(name: word.start),
                                           builder: (_) => const HomeTestPractice(),
                                         ),
-                                      );
+                                      ).then((value) {
+                                        ConstantValue.currentTabIndex = ConstantValue.testingIndex;
+                                      });
                                     },
                                   ),
                                   const Gap(16),

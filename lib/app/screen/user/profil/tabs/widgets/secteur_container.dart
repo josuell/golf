@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/progression/progression_note_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/button/square_image_button.dart';
@@ -68,6 +69,8 @@ class _SecteurContainerState extends State<SecteurContainer> {
                 setState(() {
                   selectedNoteIndex = index;
                 });
+
+                ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
                 pushWithNavBar(
                   context,
                   MaterialPageRoute(
@@ -77,7 +80,9 @@ class _SecteurContainerState extends State<SecteurContainer> {
                       imageUrl: imageAssets[index],
                     ),
                   ),
-                );
+                ).then((value) {
+                  ConstantValue.currentTabIndex = ConstantValue.profilIndex;
+                });
               },
             );
           },

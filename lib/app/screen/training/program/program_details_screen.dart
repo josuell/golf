@@ -31,7 +31,6 @@ import '../../../features/testing/provider/testing_provider.dart';
 
 class ProgramDetailsScreen extends StatefulWidget {
   final String subProgramTitle;
-  final int subProgramID;
   final String subProgramUuid;
   final bool? isFromTest;
   final BetterPlayerController? previousController;
@@ -39,7 +38,6 @@ class ProgramDetailsScreen extends StatefulWidget {
   const ProgramDetailsScreen({
     super.key,
     required this.subProgramTitle,
-    required this.subProgramID,
     required this.subProgramUuid,
     this.isFromTest = false,
     this.previousController,
@@ -299,8 +297,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                         ),
                                                         onPressed: () {
                                                           String title = widget.subProgramTitle;
-                                                          int id = widget.subProgramID;
-                                                          String url = "${ConstantValue.baseUrl}/share?program_title=$title&&program_id=$id";
+                                                          String uuid = widget.subProgramUuid;
+                                                          String url = "${ConstantValue.baseUrl}share?program_title=$title&&program_uuid=$uuid";
                                                           Uri uri = Uri.parse(url);
                                                           Share.shareUri(uri);
                                                         },

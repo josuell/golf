@@ -233,17 +233,27 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
           if (hasToken) {
             // ignore: use_build_context_synchronously
             HelperProvider helperProvider = Provider.of<HelperProvider>(context, listen: false);
-            helperProvider.redirectionTo(
-              ProgramDetailsScreen(
-                subProgramTitle: query["program_title"]!,
-                subProgramID: int.tryParse(query["program_id"]!)!,
-                subProgramUuid: query["program_uuid"]!,
-              ),
-            );
-            // ignore: use_build_context_synchronously
-            helperProvider.persistentTabController!.jumpToTab(
-              BottomTabbarConstants.training,
-            );
+            if (ConstantValue.currentTabIndex == ConstantValue.detailsScreenIndex) {
+              Navigator.of(navigatorKey.currentContext!).push(
+                MaterialPageRoute(
+                  builder: (_) => ProgramDetailsScreen(
+                    subProgramTitle: query["program_title"]!,
+                    subProgramUuid: query["program_uuid"]!,
+                  ),
+                ),
+              );
+            } else {
+              helperProvider.redirectionTo(
+                ProgramDetailsScreen(
+                  subProgramTitle: query["program_title"]!,
+                  subProgramUuid: query["program_uuid"]!,
+                ),
+              );
+              // ignore: use_build_context_synchronously
+              helperProvider.persistentTabController!.jumpToTab(
+                BottomTabbarConstants.training,
+              );
+            }
           }
         }
       });

@@ -100,7 +100,6 @@ class _BoosterPageState extends State<BoosterPage> {
                     builder: (_) => ProgramDetailsScreen(
                       isFromTest: true,
                       subProgramTitle: recommendation.name ?? "",
-                      subProgramID: recommendation.id ?? 0,
                       subProgramUuid: recommendation.uuid,
                       previousController: widget.previousController,
                     ),
