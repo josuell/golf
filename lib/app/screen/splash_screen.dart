@@ -4,6 +4,7 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/screen/navbar_main_screen.dart';
@@ -14,6 +15,7 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:provider/provider.dart';
+import '../../utils/shared_preference_utils.dart';
 import '../features/auth/provider/auth_provider.dart';
 
 class SplashScreen extends StatefulWidget {
@@ -26,6 +28,7 @@ class SplashScreen extends StatefulWidget {
 class _SplashScreenState extends State<SplashScreen> {
   bool hasError = false;
   bool isLoading = true;
+  final prefs = SharedPreferencesUtils.instance;
 
   @override
   void initState() {
@@ -44,8 +47,8 @@ class _SplashScreenState extends State<SplashScreen> {
 
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
-      //todo: ts manao anty ref connecter(isnot first connection)
-      await utilsProvider.onBoarding().then((value) async {
+
+        await utilsProvider.onBoarding().then((value) async {
         await utilsProvider.downloadMedia(
           utilsProvider.onBoardingParameter.videoUrl,
           utilsProvider.onBoardingParameter.imageUrl,
@@ -70,6 +73,7 @@ class _SplashScreenState extends State<SplashScreen> {
           });
         }
       });
+
     } else {
       DialogUtils.showMessageDialog(
         context,
