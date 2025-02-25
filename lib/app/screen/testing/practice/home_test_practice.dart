@@ -49,27 +49,9 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
               SchedulerBinding.instance.addPostFrameCallback(
                 (timeStamp) {
                   if (testingProvider.hasError) {
-                    // testingProvider.resetErrorValue();
-                    /*DialogUtils.showMessageDialog(
-                      context,
-                      text: word!.taskUnresolved,
-                      dialogType: DialogType.error,
-                      primaryButtonText: word.ok,
-                      autoCloseOnPrimaryButtonClicked: true,
-                    );*/
-                    // DialogUtils.snackBar(context, message: word.taskUnresolved);
-
-                    /*todo: test où s'affiche les toest d'erreur*/
-                    SnackBar(
-                      content: Text(word.taskUnresolved),
-                      action: SnackBarAction(
-                        label: word.retry,
-                        onPressed: () {
-                          testingProvider.resetErrorValue();
-                          testingProvider.getPracticeHomeList();
-                        },
-                      ),
-                    );
+                    DialogUtils.snackBar(context, message: word.taskUnresolved);
+                    testingProvider.resetErrorValue();
+                    /*todo: que faire lors des connection closed car j'obtient des reponse ainsi que des erreur*/
                   }
                 },
               );

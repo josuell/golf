@@ -127,13 +127,7 @@ class _ScoringTestPracticeScreenState extends State<ScoringTestPracticeScreen> {
             (_) {
               if (testingProvider.hasError) {
                 testingProvider.resetErrorValue();
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: word.taskUnresolved,
-                  dialogType: DialogType.error,
-                  primaryButtonText: word.ok,
-                  autoCloseOnPrimaryButtonClicked: true,
-                );
+                DialogUtils.snackBar(context, message: word.taskUnresolved);
               }
             },
           );

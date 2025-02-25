@@ -66,6 +66,7 @@ class TestingProvider with ChangeNotifier {
       _practiceHomeList = await testService.getPracticeHomeList();
     } on Exception catch (e) {
       hasError = true;
+      notifyListeners();
       throw Exception(e);
     } finally {
       changeLoading(false);
@@ -234,7 +235,8 @@ class TestingProvider with ChangeNotifier {
       startLoading();
       executedTest = await testService.getParameterTest(nameTest);
     } catch (e) {
-      hasError = true;notifyListeners();
+      hasError = true;
+      notifyListeners();
       throw Exception(e);
     } finally {
       stopLoading();
@@ -264,6 +266,7 @@ class TestingProvider with ChangeNotifier {
       optionModel = await testService.getTestDetail(uuid);
     } catch (e) {
       hasError = true;
+      notifyListeners();
       throw Exception(e);
     } finally {
       stopLoading();
