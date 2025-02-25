@@ -22,7 +22,7 @@ class DioClient {
 
   Future<void> accessToken() async {
     if (isRefreshing) {
-      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
+      await prefs.deletePreferencesKey(SharedPreferenceKey.accessToken);
     }
     _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
     _refreshToken = await prefs.getStringValue(SharedPreferenceKey.refreshToken);
@@ -36,13 +36,12 @@ class DioClient {
   }
 
   Future<void> deleteToken() async {
-    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
-    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+    await prefs.deletePreferencesKey(SharedPreferenceKey.accessToken);
+    await prefs.deletePreferencesKey(SharedPreferenceKey.refreshToken);
   }
 
   Future<Dio> dio({String? resetPasswordToken = "", String? contentType}) async {
     await accessToken();
-    // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
 
     api.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) async {
       if (!options.path.contains('https')) {

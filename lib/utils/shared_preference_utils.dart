@@ -30,4 +30,9 @@ class SharedPreferencesUtils {
     return preferences.containsKey(key);
   }
 
+  Future<void> deletePreferencesKey(String key)async{
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    preferences.remove(key);
+  }
+
 }

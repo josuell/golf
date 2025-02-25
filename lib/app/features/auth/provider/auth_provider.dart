@@ -110,9 +110,9 @@ class AuthProvider with ChangeNotifier {
 
   Future<void> deleteAuthToken() async {
     final prefs = SharedPreferencesUtils.instance;
-    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
-    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
-    await prefs.setStringValue(SharedPreferenceKey.firebaseToken, "");
+    await prefs.deletePreferencesKey(SharedPreferenceKey.accessToken);
+    await prefs.deletePreferencesKey(SharedPreferenceKey.refreshToken);
+    await prefs.deletePreferencesKey(SharedPreferenceKey.firebaseToken);
     notifyListeners();
   }
 
@@ -142,8 +142,9 @@ class AuthProvider with ChangeNotifier {
 
   Future<bool> hasToken() async {
     final prefs = SharedPreferencesUtils.instance;
-    String token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
-    bool hasTokenValue = token.isNotEmpty;
+    // String token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
+    // bool hasTokenValue = token.isNotEmpty;
+    bool hasTokenValue =await prefs.isKeyExist(SharedPreferenceKey.accessToken);
     notifyListeners();
     return hasTokenValue;
   }
