@@ -17,7 +17,7 @@ class QuestionProvider with ChangeNotifier {
   double hcpResponse = 1;
   List<String> trainingDayResponse = [];
   Map<String, int> trainingTimeResponse = {};
-  Map<String, int> trainingTimeHomeResponse = {"8": 32};
+  Map<String, int> trainingTimeHomeResponse = {};
   List<ObjectiveImprovementResponse> objectiveImprovementResponse = [];
   List<int> technicResponse = [];
   List<int> tacticResponse = [];
@@ -90,6 +90,7 @@ class QuestionProvider with ChangeNotifier {
   void setObjectifResponse(int response, List<ObjectiveImprovementModel> improvement) {
     objectifResponse = response;
     objectifImprovement = improvement;
+    trainingTimeHomeResponse = {"8": questionModel!.trainingTimeValue!.length};
     setObjectiveImprovementDefaultValue(improvement);
     setPhysiqueImprovementDefaultValue();
     notifyListeners();
