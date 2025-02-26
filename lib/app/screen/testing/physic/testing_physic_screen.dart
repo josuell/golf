@@ -230,13 +230,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                 (_) {
                   if (provider.hasError) {
                     provider.resetErrorValue();
-                    DialogUtils.showMessageDialog(
-                      context,
-                      text: word.taskUnresolved,
-                      dialogType: DialogType.error,
-                      primaryButtonText: word.ok,
-                      autoCloseOnPrimaryButtonClicked: true,
-                    );
+                    DialogUtils.snackBar(context, message: word.taskUnresolved);
                   }
                 },
               );

@@ -125,13 +125,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               SchedulerBinding.instance.addPostFrameCallback(
                 (timeStamp) {
                   if (provider.hasError) {
-                    DialogUtils.showMessageDialog(
-                      context,
-                      text: word.taskUnresolved,
-                      dialogType: DialogType.error,
-                      primaryButtonText: word.unexpectedError,
-                      autoCloseOnPrimaryButtonClicked: true,
-                    );
+                    DialogUtils.snackBar(context, message: word.taskUnresolved);
                   }
                 },
               );
