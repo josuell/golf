@@ -23,22 +23,43 @@ import '../../../../utils/shared_preference_utils.dart';
 class PlanService {
   final DioClient _api = DioClient();
 
+  Future<void> saveDataToCache(var data, String key) async {
+    try {
+      await SharedPreferencesUtils.instance.setStringValue(key, data.toString());
+    } catch (e) {
+      throw Exception(e);
+    }
+  }
+
   Future<List<TrainingTimePlanModel>> getTimePlanDuration() async {
     try {
-      Response response =
-          await _api.dio().then((value) => value.get(PlanEndpoint.planDuration)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      Map<String, dynamic> data = Map<String, dynamic>.from(response.data);
-      List<TrainingTimePlanModel> durations = data.entries
-          .map(
-            (entry) => TrainingTimePlanModel.fromJson(
-              {
-                "id": entry.key,
-                "duration": entry.value,
-              },
-            ),
-          )
-          .toList();
-      return durations;
+      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.hourPlanList);
+      if (isKeyExist) {
+        String data = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.hourPlanList);
+        List<dynamic> dataJson = json.decode(data);
+        return dataJson.map((value) => TrainingTimePlanModel.fromJson(value)).toList();
+      } else {
+        Response response = await _api
+            .dio()
+            .then(
+              (value) => value.get(PlanEndpoint.planDuration),
+            )
+            .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+        Map<String, dynamic> data = Map<String, dynamic>.from(response.data);
+        List<TrainingTimePlanModel> durations = data.entries
+            .map(
+              (entry) => TrainingTimePlanModel.fromJson(
+                {
+                  "id": entry.key,
+                  "duration": entry.value,
+                },
+              ),
+            )
+            .toList();
+        String durationsString = List.from(durations.map((e) => e.toJsonString())).toString();
+        await saveDataToCache(durationsString, SharedPreferenceKey.hourPlanList);
+        return durations;
+      }
     } catch (e) {
       throw Exception();
     }
@@ -46,19 +67,26 @@ class PlanService {
 
   Future<TrainingDataTypeModel> getSectorThemePlan() async {
     try {
-      Response response =
-          await _api.dio().then((value) => value.get(PlanEndpoint.sectornThemePlan)).timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      return TrainingDataTypeModel.fromJson(response.data);
+      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.sectorTheme);
+      if (isKeyExist) {
+        String data = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.sectorTheme);
+        var dataJson = json.decode(data);
+        return TrainingDataTypeModel.fromJson(dataJson);
+      } else {
+        Response response = await _api
+            .dio()
+            .then(
+              (value) => value.get(PlanEndpoint.sectornThemePlan),
+            )
+            .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+
+        TrainingDataTypeModel trainingDataTypeModel = TrainingDataTypeModel.fromJson(response.data);
+        String trainingDataToString = trainingDataTypeModel.toJsonString();
+        await saveDataToCache(trainingDataToString, SharedPreferenceKey.sectorTheme);
+        return trainingDataTypeModel;
+      }
     } catch (e) {
       throw Exception();
-    }
-  }
-
-  Future<void> saveDataToCache(var data, String key) async {
-    try {
-      await SharedPreferencesUtils.instance.setStringValue(key, data.toString());
-    } catch (e) {
-      throw Exception(e);
     }
   }
 
