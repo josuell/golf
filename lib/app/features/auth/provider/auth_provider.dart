@@ -152,27 +152,14 @@ class AuthProvider with ChangeNotifier {
   Future<void> signingWithFacebook(BuildContext context) async {
     try {
       onLoading(true);
-      final LoginResult result = await FacebookAuth.instance.login(
+      await FacebookAuth.instance.login(
         permissions: [
           'public_profile',
           'email',
         ],
       );
       onLoading(false);
-      // } on DioException catch (e) {
-      //   if (e.response!.statusCode == ConstantValue.emailExistStatusCode) {
-      //     // ignore: use_build_context_synchronously
-      //     errorMessage = AppLocalizations.of(context)!.emailExistGoogle;
-      //   } else if (e.response!.statusCode == 403) {
-      //     // ignore: use_build_context_synchronously
-      //     errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
-      //   } else {
-      //     // ignore: use_build_context_synchronously
-      //     errorMessage = AppLocalizations.of(context)!.unexpectedError;
-      //   }
-      //   throw Exception(e);
     } catch (e) {
-      // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
       String error = e.toString().contains("sign_in_failed") ? e.toString() : "Dissmiss";
       throw Exception(error);

@@ -22,7 +22,7 @@ class DioClient {
 
   Future<void> accessToken() async {
     if (isRefreshing) {
-      await prefs.deletePreferencesKey(SharedPreferenceKey.accessToken);
+      await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
     }
     _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
     _refreshToken = await prefs.getStringValue(SharedPreferenceKey.refreshToken);
@@ -31,7 +31,7 @@ class DioClient {
   Future<void> updateToken(newToken, newRefreshToken) async {
     await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
     await prefs.setStringValue(SharedPreferenceKey.refreshToken, newRefreshToken);
-    _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
+    _token =(await prefs.isKeyExist(SharedPreferenceKey.accessToken)==false)?"": await prefs.getStringValue(SharedPreferenceKey.accessToken);
     _refreshToken = await prefs.getStringValue(SharedPreferenceKey.refreshToken);
   }
 

@@ -53,7 +53,7 @@ class UtilsService {
   Future<HomePageParameter> getParametersOnBoarding() async {
     try {
       HomePageParameter parameters;
-      if((await prefs.isKeyExist(SharedPreferenceKey.accessToken))) {
+      if((await prefs.getStringValue(SharedPreferenceKey.accessToken)).compareTo('')==0) {
         parameters = await getParameters();
         setParametersFromCache(parameters);
       }
