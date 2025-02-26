@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/features/user/service/question/question_s
 import 'package:inside_golf_mobile/app/models/question/objective_improvement_response.dart';
 import 'package:inside_golf_mobile/app/models/question/objectives_model.dart';
 import 'package:inside_golf_mobile/app/models/question/question_model.dart';
+import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class QuestionProvider with ChangeNotifier {
   QuestionModel? questionModel;
@@ -53,8 +54,13 @@ class QuestionProvider with ChangeNotifier {
   Future<void> getQuestion() async {
     try {
       onLoading(true);
-      QuestionModel question = await userService.getQuestion();
-      questionModel = question;
+      bool isKeyExist = await SharedPreferencesUtils.instance.getBooleanValue("is_question_answered");
+      if (!isKeyExist) {
+        QuestionModel question = await userService.getQuestion();
+        questionModel = question;
+      } else {
+        questionModel = QuestionModel(isAnsweredQuestion: true);
+      }
       onLoading(false);
     } catch (e) {
       onFetchQuestionError = true;
@@ -79,6 +85,7 @@ class QuestionProvider with ChangeNotifier {
         mental: mentalResponse,
       );
       welcomeVideoUrl = await userService.postQuestion(data);
+      await SharedPreferencesUtils.instance.setBooleanValue("is_question_answered", true);
       resetQuestion();
     } catch (e) {
       throw Exception();

@@ -25,6 +25,7 @@ class QuestionModel {
     this.improvementPhysicValue,
     this.improvementTactic,
     this.improvementMental,
+    this.isAnsweredQuestion,
   });
 
   QuestionModel.fromJson(Map<String, dynamic> json) {

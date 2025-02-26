@@ -2,6 +2,7 @@ class SharedPreferenceKey {
   static const String accessToken = "access_token";
   static const String refreshToken = "refresh_token";
   static const String firebaseToken = "firebase_token";
+  static const String isQuestionAnswered = "is_question_answered";
   static const String parameters = "parameters";
   static const String menuImport = "menu_import";
   static const String hourPlanList = "hour_plan_list";
