@@ -153,6 +153,10 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             itemBuilder: (context, index) {
                               final plan = planProvider.trainingOfTheDay[index];
                               final DateFormat dateFormat = DateFormat("HH'h'mm");
+                              List<String> sector = [
+                                trainingType(word, plan.trainingType!),
+                              ];
+                              sector.addAll({plan.sector!, plan.theme!});
                               return Container(
                                 margin: const EdgeInsets.symmetric(
                                   vertical: 12,
@@ -172,7 +176,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                     ),
                                     TrainingPlanBloc(
                                       showDeleteing: showDeleting,
-                                      title: "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
+                                      title: sector.where((element) => element.isNotEmpty).join(" - "),
                                       content: PlanBloc(
                                         showOnDeleting: showDeleting,
                                         details: plan,
