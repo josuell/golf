@@ -55,7 +55,9 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
         progressionProvider.getCurveProgressionStats(),
         progressionProvider.getCurrentHCP(),
       ],
-    );
+    ).then((value) {
+      setState(() {});
+    });
   }
 
   Future<void> uploadVideo(
