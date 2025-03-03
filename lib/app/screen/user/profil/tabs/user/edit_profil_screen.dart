@@ -67,7 +67,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
       trainingElapsedTime: profilProvider.profil.trainingElapsedTime,
       trainingCount: profilProvider.profil.trainingCount,
       userParameters: UserParametersModel(
-        hcp: profilProvider.profil.userParameters!.hcp,
+        hcp: profilProvider.profil.userParameters != null ? profilProvider.profil.userParameters!.hcp : 1.0,
       ),
     );
     countryController.text = profilModel.country!.isNotEmpty ? FormatStringUtils.getCountryName(profilModel.country!) : "";
@@ -471,6 +471,10 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                     queue = profilProvider.editProfil(data, profil: profilModel).then((value) {
                                                       // ignore: use_build_context_synchronously
                                                       Navigator.of(context).pop();
+                                                    }).catchError((value) {
+                                                      setState(() {
+                                                        onEditError = true;
+                                                      });
                                                     });
                                                   });
                                                 }
@@ -609,17 +613,15 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
           );
 
           if (croppedImage != null) {
-            try {
-              setState(() {
-                queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
-                  profilModel.imageUrl = profilProvider.profil.imageUrl;
+            setState(() {
+              queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
+                profilModel.imageUrl = profilProvider.profil.imageUrl;
+              }).catchError((value) {
+                setState(() {
+                  onEditError = true;
                 });
               });
-            } catch (error) {
-              setState(() {
-                onEditError = true;
-              });
-            }
+            });
           }
         }
       }

@@ -50,7 +50,7 @@ class ProfilModel {
     this.city = "",
     this.subscription = "",
     this.createdAt,
-    this.trainingCount,
+    this.trainingCount = 0,
     this.trainingElapsedTime,
     this.userParameters,
   });
