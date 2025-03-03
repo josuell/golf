@@ -91,18 +91,22 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
               contentPadding: EdgeInsets.zero,
               surfaceTintColor: Colors.white,
               elevation: 0,
-              content: SizedBox(
-                height: double.maxFinite,
-                width: double.maxFinite,
-                child: RawScrollbar(
-                  child: Padding(
-                    padding: const EdgeInsets.symmetric(
-                      horizontal: 25,
-                      vertical: 16,
-                    ),
-                    child: SingleChildScrollView(
-                      controller: scrollController,
-                      child: currentQuestion(userProvider, widget.questionModel),
+              content: PrimaryScrollController.none(
+                child: SizedBox(
+                  height: double.maxFinite,
+                  width: double.maxFinite,
+                  child: RawScrollbar(
+                    child: Padding(
+                      padding: const EdgeInsets.symmetric(
+                        horizontal: 25,
+                        vertical: 16,
+                      ),
+                      child: ListView(
+                        primary: false,
+                        controller: scrollController,
+                        shrinkWrap: true,
+                        children: [currentQuestion(userProvider, widget.questionModel)],
+                      ),
                     ),
                   ),
                 ),
@@ -117,7 +121,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                       setState(() {
                         if (questionIndex < (ConstantValue.questionNumber - 1)) {
                           nextButtonAction(userProvider);
-                          scrollController.jumpTo(0.0);
+                          _resetScroll();
                         } else {
                           if (activeSendResponseButton(userProvider)) {
                             userProvider.postQuestionResponse().then((value) {
@@ -152,7 +156,7 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
                           if (questionIndex > 0) {
                             questionIndex--;
                           }
-                          scrollController.jumpTo(0.0);
+                          _resetScroll();
                         });
                       },
                     ),
@@ -164,6 +168,12 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
         }),
       ),
     );
+  }
+
+  void _resetScroll() {
+    if (scrollController.hasClients) {
+      scrollController.jumpTo(0);
+    }
   }
 
   void nextButtonAction(QuestionProvider userProvider) {
@@ -234,8 +244,6 @@ class _QuestionScreenState extends State<QuestionScreen> with SingleTickerProvid
       ),
       FourthQuestionForm(
         question: questionModel.questionParameters!.section4!.sectionQuestion!,
-        gameSectorImprovement: questionModel.gameSectorImprovement!,
-        gameSectorImprovementValue: questionModel.gameSectorImprovementValue!,
         videoUrl: questionModel.questionParameters!.section4!.sectionVideoUrl!,
       ),
       FifthQuestionForm(

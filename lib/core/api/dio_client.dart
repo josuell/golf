@@ -63,12 +63,19 @@ class DioClient {
           await refreshToken();
           return handler.resolve(await _retry(error.requestOptions));
         }
-      } else if (error.response!.data['message'].toString().contains("Connection reset by peer") && _retryAttempt < 3) {
-        _retryAttempt += 1;
-        return handler.resolve(await _retry(error.requestOptions));
       } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 2)) {
-      } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 3)) {}
-      return handler.next(error);
+      } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 3)) {
+      } else if (error.response?.statusCode == 500) {
+        return handler.next(error);
+      } else {
+        if (error.response != null) {
+          if ((error.response!.data['message'].toString().contains("Connection reset by peer") && _retryAttempt < 3)) {
+            _retryAttempt += 1;
+            return handler.resolve(await _retry(error.requestOptions));
+          }
+        }
+        return handler.next(error);
+      }
     }));
     return api;
   }
