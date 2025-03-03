@@ -36,6 +36,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
   bool isSelectionMode = false;
   final ScrollController _scrollController = ScrollController();
   List<String> months = [];
+  bool isLoading = false;
 
   @override
   void initState() {
@@ -47,6 +48,9 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
   }
 
   Future<void> getProgressionData() async {
+    setState(() {
+      isLoading = true;
+    });
     ProgressionProvider progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     Future.wait(
       [
@@ -56,7 +60,9 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
         progressionProvider.getCurrentHCP(),
       ],
     ).then((value) {
-      setState(() {});
+      setState(() {
+        isLoading = false;
+      });
     });
   }
 
@@ -132,7 +138,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
       });
       return SafeArea(
         child: LoaderWrapper(
-          isLoading: progressionProvider.isLoading,
+          isLoading: progressionProvider.isLoading || isLoading,
           child: RefreshIndicator(
             displacement: 100,
             edgeOffset: 10,
