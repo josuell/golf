@@ -1,4 +1,5 @@
 import 'package:better_player/better_player.dart';
+import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -419,13 +420,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return DropdownButtonHideUnderline(
       child: Container(
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButton<String>(
+        child: DropdownButtonFormField2<String>(
           value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
           hint: hint(hintValue),
-          icon: _buildArrowDown(),
-          iconSize: 24,
+          // icon: _buildArrowDown(),
+          // iconSize: 24,
           style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
+          // borderRadius: const BorderRadius.all(Radius.circular(16)),
+          decoration: InputDecoration(
+            border: OutlineInputBorder(
+              borderRadius: BorderRadius.circular(16),
+              borderSide: const BorderSide(color: Colors.transparent),
+            ),
+          ),
           onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
               ? null
               : (String? value) {

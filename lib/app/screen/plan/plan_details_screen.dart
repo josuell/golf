@@ -281,7 +281,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                           RichText(
                             text: TextSpan(
                               text:
-                                  "${provider.currentTraining!.navigation}${provider.currentTraining!.sector!.isNotEmpty ? "/" : ""}${provider.currentTraining!.theme!.isNotEmpty ? "/" : ""}",
+                                  "${provider.currentTraining!.navigation}${provider.currentTraining!.sector!.isNotEmpty ? "/${provider.currentTraining!.sector!}" : ""}${provider.currentTraining!.theme!.isNotEmpty ? "/" : ""}",
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),
