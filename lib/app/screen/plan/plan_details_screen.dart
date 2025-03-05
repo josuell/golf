@@ -281,7 +281,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                           RichText(
                             text: TextSpan(
                               text:
-                                  "${provider.currentTraining!.navigation}${provider.currentTraining!.sector!.isNotEmpty ? "/${provider.currentTraining!.sector!}" : ""}${provider.currentTraining!.theme!.isNotEmpty ? "/" : ""}",
+                                  "${trainingType(word, provider.currentTraining!.trainingType!)}${provider.currentTraining!.sector!.isNotEmpty ? "/${provider.currentTraining!.sector!}" : ""}${provider.currentTraining!.theme!.isNotEmpty ? "/" : ""}",
                               style: textTheme.displayMedium!.copyWith(
                                 color: Colors.white,
                               ),
@@ -484,6 +484,21 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
         ),
       );
     });
+  }
+
+  String trainingType(AppLocalizations word, PlanTrainingType trainingType) {
+    switch (trainingType) {
+      case PlanTrainingType.practice:
+        return word.practice;
+      case PlanTrainingType.parcours:
+        return word.course;
+      case PlanTrainingType.physics:
+        return word.physical;
+      case PlanTrainingType.other:
+        return word.mental;
+      default:
+        return word.practice;
+    }
   }
 
   void onPressSuccess(PlanProvider provider, AppLocalizations word) {
