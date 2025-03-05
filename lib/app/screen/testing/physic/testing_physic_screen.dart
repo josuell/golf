@@ -1,5 +1,4 @@
 import 'package:better_player/better_player.dart';
-import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
@@ -60,6 +59,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<ScoreRangeModel> scoreRanges = [];
   bool isSkillPowerAndGenderSelected = false;
   bool forcePlay = false;
+  late TextTheme textTheme;
+  late AppLocalizations word;
 
   final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
@@ -212,9 +213,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
-
+    word = AppLocalizations.of(context)!;
+    textTheme = Theme.of(context).textTheme;
     genders = [word.man, word.woman];
     skillName = getSkillNameAndSetLabel(word);
 
@@ -372,7 +372,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<Widget> _buildDropdownsList() => _buildWidgetList(_buildDropdown);
 
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
-    AppLocalizations word = AppLocalizations.of(context)!;
     if (isSkillPower()) {
       return [customCircularProgress(textTheme, word, scoreRanges[selectedGenderId])];
     }
@@ -395,7 +394,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   Expanded _buildDropdown(ScoreRangeModel scoreRange) {
-    AppLocalizations word = AppLocalizations.of(context)!;
     return Expanded(
       child: SizedBox(
         height: 48,
@@ -420,19 +418,19 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return DropdownButtonHideUnderline(
       child: Container(
         decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButtonFormField2<String>(
+        child: DropdownButton<String>(
           value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
           hint: hint(hintValue),
-          // icon: _buildArrowDown(),
-          // iconSize: 24,
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+          icon: _buildArrowDown(),
+          iconSize: 24,
+          style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
           // borderRadius: const BorderRadius.all(Radius.circular(16)),
-          decoration: InputDecoration(
+          /*decoration: InputDecoration(
             border: OutlineInputBorder(
               borderRadius: BorderRadius.circular(16),
               borderSide: const BorderSide(color: Colors.transparent),
             ),
-          ),
+          ),*/
           onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
               ? null
               : (String? value) {
@@ -465,7 +463,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Text(
         hintText,
-        style: Theme.of(context).textTheme.displayLarge!.copyWith(
+        style: textTheme.displayLarge!.copyWith(
               color: ColorsPallete.blue80,
               fontWeight: FontWeight.bold,
             ),
@@ -553,7 +551,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         borderColor: ColorsPallete.blue80,
         text: Text(
           word.previous.toUpperCase(),
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+          style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         onPressed: () {
           _previousSteps();
