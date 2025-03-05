@@ -263,7 +263,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       case PlanTrainingType.physics:
         return word.physical;
       case PlanTrainingType.other:
-        return word.others;
+        return word.mental;
       default:
         return word.practice;
     }
