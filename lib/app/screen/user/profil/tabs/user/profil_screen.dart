@@ -123,7 +123,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                             children: [
                               Stack(fit: StackFit.expand, children: [
                                 CustomCachedImage(
-                                  imageUrl: profilProvider.profil.imageUrl,
+                                  imageUrl: profilProvider.profil.imageUrl!,
                                   onErrorWidget: Image.asset(AppImageAssets.photo),
                                   defaultImageErrorPath: AppImageAssets.photo,
                                 ),

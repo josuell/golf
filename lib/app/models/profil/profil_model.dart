@@ -2,11 +2,11 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class ProfilModel {
   late String email;
-  late String firstname;
-  late String lastname;
+  late String? firstname;
+  late String? lastname;
   late String uuid;
   late String? phone;
-  String imageUrl;
+  String? imageUrl;
   late int? age;
   late String? birthDate;
   late String? country;
@@ -20,9 +20,9 @@ class ProfilModel {
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
       email: json["email"],
-      firstname: json["firstname"],
-      lastname: json["lastname"],
-      uuid: json["uuid"],
+      firstname: json["firstname"] ?? "",
+      lastname: json["lastname"] ?? "",
+      uuid: json["uuid"] ?? "",
       phone: json["phone"] ?? "",
       imageUrl: json["imageUrl"] ?? "",
       age: json["age"] ?? 0,
@@ -51,7 +51,7 @@ class ProfilModel {
     this.subscription = "",
     this.createdAt,
     this.trainingCount = 0,
-    this.trainingElapsedTime,
+    this.trainingElapsedTime = 0,
     this.userParameters,
   });
 }
