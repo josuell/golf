@@ -24,6 +24,7 @@ class AddPlanScreen extends StatefulWidget {
   final String navigationType;
   final DateTime start;
   final DateTime end;
+  final DateTime? selectedDate;
   final VideoModel? selectVideo;
 
   const AddPlanScreen({
@@ -32,6 +33,7 @@ class AddPlanScreen extends StatefulWidget {
     required this.start,
     required this.end,
     required this.selectVideo,
+    this.selectedDate,
   });
 
   @override
@@ -339,7 +341,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                                           endDate: widget.end,
                                         ),
                                         planProvider.getTrainingsOfTheDay(
-                                          date: DateTime.now(),
+                                          date: widget.selectedDate ?? DateTime.now(),
                                         ),
                                       ],
                                     ).then((value) {

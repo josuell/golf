@@ -57,16 +57,19 @@ class _PlanHomeScreenState extends State<PlanHomeScreen> {
                 InlineCalendar(
                   selectedDate: selectedDate,
                   onSelectedDate: (DateTime date, DateTime start, DateTime end) {
-                    selectedDate = date;
-                    startWeek = startWeek;
-                    endWeek = end;
-                    _getTrainingOfTheDay();
+                    setState(() {
+                      selectedDate = date;
+                      startWeek = startWeek;
+                      endWeek = end;
+                      _getTrainingOfTheDay();
+                    });
                   },
                 ),
                 Expanded(
                   child: PlanHomeLayout(
                     start: startWeek,
                     end: endWeek,
+                    selectedDate: selectedDate,
                   ),
                 ),
               ],

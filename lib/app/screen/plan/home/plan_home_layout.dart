@@ -21,10 +21,12 @@ import 'package:provider/provider.dart';
 class PlanHomeLayout extends StatefulWidget {
   final DateTime start;
   final DateTime end;
+  final DateTime? selectedDate;
   const PlanHomeLayout({
     super.key,
     required this.start,
     required this.end,
+    this.selectedDate,
   });
 
   @override
@@ -87,6 +89,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                   selectVideo: null,
                                   start: widget.start,
                                   end: widget.end,
+                                  selectedDate: widget.selectedDate,
                                 ),
                               ),
                             );
