@@ -229,7 +229,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                   } else {
                     DialogUtils.showMessageDialog(
                       context,
-                      text: word.noDataSet,
+                      text: word.noDataAvailable,
                       dialogType: DialogType.info,
                     );
                   }
