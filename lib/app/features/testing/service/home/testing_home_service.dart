@@ -22,13 +22,13 @@ class TestingHomeService {
     }
   }
 
-  Future<PhysicReport> getBalanceData(String name) async {
+  Future<PhysicReport?> getBalanceData(String name) async {
     try {
       String url = '${TestingHomeEndPoint.testingBalance}/$name/result';
       Response response = await _api.dio().then(
             (method) => method.get(url),
           );
-      return PhysicReport.fromJson(response.data);
+      return response.data != null ? PhysicReport.fromJson(response.data) : null;
     } catch (e) {
       throw Exception(e);
     }
