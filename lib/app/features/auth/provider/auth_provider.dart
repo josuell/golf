@@ -113,6 +113,7 @@ class AuthProvider with ChangeNotifier {
     await prefs.deletePreferencesKey(SharedPreferenceKey.accessToken);
     await prefs.deletePreferencesKey(SharedPreferenceKey.refreshToken);
     await prefs.deletePreferencesKey(SharedPreferenceKey.firebaseToken);
+    await prefs.deletePreferencesKey(SharedPreferenceKey.isQuestionAnswered);
     notifyListeners();
   }
 
@@ -144,7 +145,7 @@ class AuthProvider with ChangeNotifier {
     final prefs = SharedPreferencesUtils.instance;
     // String token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
     // bool hasTokenValue = token.isNotEmpty;
-    bool hasTokenValue =await prefs.isKeyExist(SharedPreferenceKey.accessToken);
+    bool hasTokenValue = await prefs.isKeyExist(SharedPreferenceKey.accessToken);
     notifyListeners();
     return hasTokenValue;
   }

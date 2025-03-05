@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/user/service/question/question_service.dart';
 import 'package:inside_golf_mobile/app/models/question/objective_improvement_response.dart';
 import 'package:inside_golf_mobile/app/models/question/objectives_model.dart';
@@ -54,7 +55,7 @@ class QuestionProvider with ChangeNotifier {
   Future<void> getQuestion() async {
     try {
       onLoading(true);
-      bool isKeyExist = await SharedPreferencesUtils.instance.getBooleanValue("is_question_answered");
+      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.isQuestionAnswered);
       if (!isKeyExist) {
         QuestionModel question = await userService.getQuestion();
         questionModel = question;
@@ -85,7 +86,7 @@ class QuestionProvider with ChangeNotifier {
         mental: mentalResponse,
       );
       welcomeVideoUrl = await userService.postQuestion(data);
-      await SharedPreferencesUtils.instance.setBooleanValue("is_question_answered", true);
+      await SharedPreferencesUtils.instance.setBooleanValue(SharedPreferenceKey.isQuestionAnswered, true);
       resetQuestion();
     } catch (e) {
       throw Exception();
