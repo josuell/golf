@@ -463,7 +463,33 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                           itemCount: dropdownItems.length,
                           separatorBuilder: (_, __) => const Divider(height: 1, color: Colors.white),
                           itemBuilder: (context, index) {
-                            return Row(
+                            final value = dropdownItems[index];
+                            return ListTile(
+                              title:  Text(
+                                value,
+                                softWrap: true,
+                                maxLines: null,
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              onTap: () {
+                              setState(() {
+                                if (isRangeNotNull) {
+                                  scoreRange.selectedValue = dropdownItems[index];
+                                  if (selectedGender != null) {
+                                    currentStep!.setPercentage(genderId: selectedGenderId);
+                                  } else {
+                                    currentStep!.setPercentage();
+                                  }
+                                } else {
+                                  selectedGender = dropdownItems[index];
+                                  selectedGenderId = genders.indexOf(dropdownItems[index]);
+                                }
+                                updateIsReadyToNext();
+                              });
+
+                              removeOverlay();
+                            },
+                            ) /*Row(
                               children: [
                                 Padding(
                                   padding: const EdgeInsets.symmetric(horizontal: 8.0),
@@ -476,28 +502,11 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                                       dropdownItems[index],
                                       style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
                                     ),
-                                    onPressed: () {
-                                      setState(() {
-                                        if (isRangeNotNull) {
-                                          scoreRange.selectedValue = dropdownItems[index];
-                                          if (selectedGender != null) {
-                                            currentStep!.setPercentage(genderId: selectedGenderId);
-                                          } else {
-                                            currentStep!.setPercentage();
-                                          }
-                                        } else {
-                                          selectedGender = dropdownItems[index];
-                                          selectedGenderId = genders.indexOf(dropdownItems[index]);
-                                        }
-                                        updateIsReadyToNext();
-                                      });
-
-                                      removeOverlay();
-                                    },
+                                    ,
                                   ),
                                 ),
                               ],
-                            );
+                            )*/;
                           },
                         ),
                       ),
