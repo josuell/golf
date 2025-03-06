@@ -201,30 +201,38 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 bool isIndexTestFirst = indexTest == 0;
                 String titleReport = isIndexTestFirst ? "${word.report} ${word.speed}" : "${word.report} $title ";
                 provider.getBalance(title.toLowerCase()).then((onValue) {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => PhysicReportScreen(
-                        isFromHome: true,
-                        physicReport: provider.physicReport,
-                        title: titleReport,
-                        totalHcpLevel: isIndexTestFirst
-                            ? const [
-                                '',
-                                '0Hcp',
-                                '5Hcp',
-                                '10Hcp',
-                                '15Hcp',
-                                '20Hcp',
-                                '25Hcp',
-                                '30Hcp',
-                                '36 et +',
-                              ]
-                            : const ['', '', ''],
-                        isSpeed: isIndexTestFirst,
+                  if (provider.physicReport != null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PhysicReportScreen(
+                          isFromHome: true,
+                          physicReport: provider.physicReport,
+                          title: titleReport,
+                          totalHcpLevel: isIndexTestFirst
+                              ? const [
+                                  '',
+                                  '0Hcp',
+                                  '5Hcp',
+                                  '10Hcp',
+                                  '15Hcp',
+                                  '20Hcp',
+                                  '25Hcp',
+                                  '30Hcp',
+                                  '36 et +',
+                                ]
+                              : const ['', '', ''],
+                          isSpeed: isIndexTestFirst,
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  } else {
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.noDataAvailable,
+                      dialogType: DialogType.info,
+                    );
+                  }
                 });
               },
               child: PracticeSectorGame(

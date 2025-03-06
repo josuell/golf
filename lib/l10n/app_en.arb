@@ -262,6 +262,7 @@
   "noTraining": "Pas d'entrainement",
   "trainingSheet": "Fiche d'entrainement",
   "noDataSet": "Aucune donnée Ajouter",
+  "noDataAvailable": "Aucune donnée disponible",
   "annualPayment": "Paiement annuelle",
   "monthlyPayment": "Paiement annuelle",
   "subscriptionPayFor": "Paiement pour {interval} mois de {price}",
