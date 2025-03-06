@@ -402,7 +402,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  DropdownButtonHideUnderline _buildDropdownGender(AppLocalizations word) => dropdownHideUnderline(null, word.categoryHint);
+  GestureDetector _buildDropdownGender(AppLocalizations word) => dropdownHideUnderline(null, word.categoryHint);
 
   String getHintText(ScoreRangeModel? scoreRange, String hint) {
     String hintText = hint;
@@ -412,51 +412,139 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return hintText;
   }
 
-  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
+
+  OverlayEntry? overlayEntry;
+
+  GestureDetector dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
-    return DropdownButtonHideUnderline(
+    final buttonKey = GlobalKey();
+
+    void removeOverlay() {
+      overlayEntry?.remove();
+      overlayEntry = null;
+    }
+
+    void showOverlayMenu(BuildContext context) {
+      removeOverlay();
+
+      final overlay = Overlay.of(context);
+      final renderBox = buttonKey.currentContext!.findRenderObject() as RenderBox;
+      final buttonPosition = renderBox.localToGlobal(Offset.zero);
+      final buttonSize = renderBox.size;
+
+      overlayEntry = OverlayEntry(
+        builder: (context) {
+          return Stack(
+            children: [
+              GestureDetector(
+                onTap: removeOverlay,
+                behavior: HitTestBehavior.translucent,
+                child: Container(color: Colors.transparent),
+              ),
+              Positioned(
+                top: buttonPosition.dy + buttonSize.height,
+                left: 0,
+                width: MediaQuery.of(context).size.width,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(context).size.height * 0.4,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Card(
+                      color: Colors.white,
+                      margin: EdgeInsets.zero,
+                      child: ScrollConfiguration(
+                        behavior: const ScrollBehavior().copyWith(overscroll: false),
+                        child: ListView.separated(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          itemCount: dropdownItems.length,
+                          separatorBuilder: (_, __) => const Divider(height: 1, color: Colors.white),
+                          itemBuilder: (context, index) {
+                            return Row(
+                              children: [
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
+                                  child: TextButton(
+                                    style: TextButton.styleFrom(
+                                      padding: const EdgeInsets.symmetric(vertical: 12),
+                                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
+                                    ),
+                                    child: Text(
+                                      dropdownItems[index],
+                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                                    ),
+                                    onPressed: () {
+                                      setState(() {
+                                        if (isRangeNotNull) {
+                                          scoreRange.selectedValue = dropdownItems[index];
+                                          if (selectedGender != null) {
+                                            currentStep!.setPercentage(genderId: selectedGenderId);
+                                          } else {
+                                            currentStep!.setPercentage();
+                                          }
+                                        } else {
+                                          selectedGender = dropdownItems[index];
+                                          selectedGenderId = genders.indexOf(dropdownItems[index]);
+                                        }
+                                        updateIsReadyToNext();
+                                      });
+
+                                      removeOverlay();
+                                    },
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+      overlay.insert(overlayEntry!);
+    }
+
+    return GestureDetector(
+      key: buttonKey,
+      onTap: () {
+        if (isSkillPowerAndGenderSelected && !isRangeNotNull) return;
+        showOverlayMenu(context);
+      },
       child: Container(
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButton<String>(
-          value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
-          hint: hint(hintValue),
-          icon: _buildArrowDown(),
-          iconSize: 24,
-          style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-          // borderRadius: const BorderRadius.all(Radius.circular(16)),
-          /*decoration: InputDecoration(
-            border: OutlineInputBorder(
-              borderRadius: BorderRadius.circular(16),
-              borderSide: const BorderSide(color: Colors.transparent),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white),
+          color: Colors.white,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 12,
+              child: Text(
+                isRangeNotNull ? scoreRange.selectedValue ?? hintValue : selectedGender ?? hintValue,
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
             ),
-          ),*/
-          onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
-              ? null
-              : (String? value) {
-                  setState(() {
-                    if (isRangeNotNull) {
-                      scoreRange.selectedValue = value;
-                      if (selectedGender != null) {
-                        currentStep!.setPercentage(genderId: selectedGenderId);
-                      } else {
-                        currentStep!.setPercentage();
-                      }
-                    } else {
-                      selectedGender = value!;
-                      selectedGenderId = genders.indexOf(value);
-                    }
-                    updateIsReadyToNext();
-                  });
-                },
-          isExpanded: true,
-          items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
-            return dropdownMenuItem(value);
-          }).toList(),
+            Expanded(flex: 1, child: _buildArrowDown()),
+          ],
         ),
       ),
     );
   }
+
 
   Padding hint(String hintText) {
     return Padding(
@@ -464,9 +552,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       child: Text(
         hintText,
         style: textTheme.displayLarge!.copyWith(
-              color: ColorsPallete.blue80,
-              fontWeight: FontWeight.bold,
-            ),
+          color: ColorsPallete.blue80,
+          fontWeight: FontWeight.bold,
+        ),
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
         softWrap: true,
