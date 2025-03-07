@@ -388,30 +388,38 @@ class _SpeedTestState extends State<SpeedTest> {
                     ),
                     child: Scrollbar(
                       child: ListView.builder(
+                        padding: EdgeInsets.zero, // Supprime le padding du ListView
                         itemCount: categories.length,
                         itemBuilder: (context, index) {
                           final category = categories[index];
-                          return ListTile(
-                            title: Text(
-                              category.category,
-                              style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                                color: ColorsPallete.blue80,
-                                fontWeight: FontWeight.bold,
+                          return Column(
+                            mainAxisSize: MainAxisSize.min, // Empêche l'expansion verticale
+                            children: [
+                              ListTile(
+                                dense: true, // Réduit l'espacement vertical
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 8), // Ajuste le padding horizontal
+                                title: Text(
+                                  category.category,
+                                  style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                                    color: ColorsPallete.blue80,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
+                                ),
+                                onTap: () {
+                                  setState(() {
+                                    provider.setCategory(category);
+                                    provider.setListSpeeds();
+                                    selectedCategory = category;
+                                    selectedSpeed = null;
+                                    updateReadyToValidate();
+                                  });
+                                  removeOverlay();
+                                },
                               ),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              softWrap: true,
-                            ),
-                            onTap: () {
-                              setState(() {
-                                provider.setCategory(category);
-                                provider.setListSpeeds();
-                                selectedCategory = category;
-                                selectedSpeed = null;
-                                updateReadyToValidate();
-                              });
-                              removeOverlay();
-                            },
+                            ],
                           );
                         },
                       ),
@@ -422,9 +430,7 @@ class _SpeedTestState extends State<SpeedTest> {
             ],
           );
         },
-      );
-
-      overlay.insert(overlayEntryCategory!);
+      );  overlay.insert(overlayEntryCategory!);
     }
 
     return GestureDetector(
@@ -496,25 +502,36 @@ class _SpeedTestState extends State<SpeedTest> {
                     ),
                     child: Scrollbar(
                       child: ListView.builder(
+                        padding: EdgeInsets.zero,
                         itemCount: speeds.length,
                         itemBuilder: (context, index) {
                           final value = speeds[index];
-                          return ListTile(
-                            title: Text(value,style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                              color: ColorsPallete.blue80,
-                              fontWeight: FontWeight.bold,
-                            ),
-                              maxLines: 3,
-                              overflow: TextOverflow.ellipsis,
-                              softWrap: true,),
-                            onTap: () {
-                              setState(() {
-                                provider.setSpeedFromString(value);
-                                selectedSpeed = value;
-                                updateReadyToValidate();
-                              });
-                              removeOverlay();
-                            },
+                          return Column(
+                            mainAxisSize: MainAxisSize.min,
+                            children: [
+                              ListTile(
+                                dense: true,
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
+                                title: Text(
+                                  value,
+                                  style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                                    color: ColorsPallete.blue80,
+                                    fontWeight: FontWeight.bold,
+                                  ),
+                                  maxLines: 3,
+                                  overflow: TextOverflow.ellipsis,
+                                  softWrap: true,
+                                ),
+                                onTap: () {
+                                  setState(() {
+                                    provider.setSpeedFromString(value);
+                                    selectedSpeed = value;
+                                    updateReadyToValidate();
+                                  });
+                                  removeOverlay();
+                                },
+                              ),
+                            ],
                           );
                         },
                       ),
@@ -556,6 +573,7 @@ class _SpeedTestState extends State<SpeedTest> {
       ),
     );
   }
+
 
 
   Padding dropdownText(String value) {
