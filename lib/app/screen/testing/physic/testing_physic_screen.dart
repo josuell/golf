@@ -457,56 +457,42 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                       margin: EdgeInsets.zero,
                       child: ScrollConfiguration(
                         behavior: const ScrollBehavior().copyWith(overscroll: false),
-                        child: ListView.separated(
+                        child: ListView.builder(
                           physics: const AlwaysScrollableScrollPhysics(),
                           shrinkWrap: true,
+                          padding: EdgeInsets.zero, // Supprime le padding global de la liste
                           itemCount: dropdownItems.length,
-                          separatorBuilder: (_, __) => const Divider(height: 1, color: Colors.white),
                           itemBuilder: (context, index) {
                             final value = dropdownItems[index];
                             return ListTile(
-                              title:  Text(
+                              contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 16), // Ajuster si nécessaire
+                              visualDensity: VisualDensity.compact, // Réduit l’espace interne
+                              dense: true, // Comprime encore plus la hauteur
+                              title: Text(
                                 value,
                                 softWrap: true,
                                 maxLines: null,
                                 style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
                               ),
                               onTap: () {
-                              setState(() {
-                                if (isRangeNotNull) {
-                                  scoreRange.selectedValue = dropdownItems[index];
-                                  if (selectedGender != null) {
-                                    currentStep!.setPercentage(genderId: selectedGenderId);
+                                setState(() {
+                                  if (isRangeNotNull) {
+                                    scoreRange.selectedValue = dropdownItems[index];
+                                    if (selectedGender != null) {
+                                      currentStep!.setPercentage(genderId: selectedGenderId);
+                                    } else {
+                                      currentStep!.setPercentage();
+                                    }
                                   } else {
-                                    currentStep!.setPercentage();
+                                    selectedGender = dropdownItems[index];
+                                    selectedGenderId = genders.indexOf(dropdownItems[index]);
                                   }
-                                } else {
-                                  selectedGender = dropdownItems[index];
-                                  selectedGenderId = genders.indexOf(dropdownItems[index]);
-                                }
-                                updateIsReadyToNext();
-                              });
+                                  updateIsReadyToNext();
+                                });
 
-                              removeOverlay();
-                            },
-                            ) /*Row(
-                              children: [
-                                Padding(
-                                  padding: const EdgeInsets.symmetric(horizontal: 8.0),
-                                  child: TextButton(
-                                    style: TextButton.styleFrom(
-                                      padding: const EdgeInsets.symmetric(vertical: 12),
-                                      tapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    ),
-                                    child: Text(
-                                      dropdownItems[index],
-                                      style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
-                                    ),
-                                    ,
-                                  ),
-                                ),
-                              ],
-                            )*/;
+                                removeOverlay();
+                              },
+                            );
                           },
                         ),
                       ),
