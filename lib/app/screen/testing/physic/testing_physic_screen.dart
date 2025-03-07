@@ -61,6 +61,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   bool forcePlay = false;
   late TextTheme textTheme;
   late AppLocalizations word;
+  bool isLoading = true;
 
   final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
@@ -75,6 +76,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           setCurrentData();
           _initializeVideoPlayer(currentStep!.video?.videoUrl ?? '');
           scoreRanges = currentStep!.metaData!;
+          isLoading = false;
         });
       });
     });
@@ -241,7 +243,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                   }
                 },
               );
-              return (provider.isLoading && currentStep == null)
+              return (provider.isLoading && currentStep == null) || isLoading
                   ? const Center(child: Loader())
                   : LoaderWrapper(
                       isLoading: provider.isLoading,
@@ -412,7 +414,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return hintText;
   }
 
-
   OverlayEntry? overlayEntry;
 
   GestureDetector dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
@@ -539,7 +540,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       ),
     );
   }
-
 
   Padding hint(String hintText) {
     return Padding(
