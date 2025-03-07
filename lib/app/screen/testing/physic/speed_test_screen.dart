@@ -346,86 +346,217 @@ class _SpeedTestState extends State<SpeedTest> {
     );
   }
 
-  DropdownButtonHideUnderline categoryDropdown() {
+  OverlayEntry? overlayEntryCategory;
+  final GlobalKey categoryButtonKey = GlobalKey();
+
+  GestureDetector categoryDropdown() {
     AppLocalizations word = AppLocalizations.of(context)!;
     List<SpeedMetadata> categories = provider.categories;
-    return DropdownButtonHideUnderline(
-      child: Container(
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButton<SpeedMetadata>(
-          hint: dropdownText(word.categoryHint),
-          value: selectedCategory,
-          icon: const Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: ColorsPallete.blue80,
-            ),
-          ),
-          iconSize: 24,
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: (SpeedMetadata? value) {
-            setState(() {
-              provider.setCategory(value!);
-              provider.setListSpeeds();
-              selectedCategory = value;
-              selectedSpeed = null;
-              updateReadyToValidate();
-            });
-          },
-          isExpanded: true,
-          items: categories.map<DropdownMenuItem<SpeedMetadata>>((SpeedMetadata value) {
-            return DropdownMenuItem<SpeedMetadata>(
-              value: value,
-              child: Padding(
-                padding: const EdgeInsets.only(left: 16.0),
-                child: Container(alignment: Alignment.centerLeft, child: Text(value.category)),
+
+    void removeOverlay() {
+      overlayEntryCategory?.remove();
+      overlayEntryCategory = null;
+    }
+
+    void showOverlayMenu(BuildContext context) {
+      removeOverlay();
+      final overlay = Overlay.of(context);
+      final renderBox = categoryButtonKey.currentContext!.findRenderObject() as RenderBox;
+      final buttonPosition = renderBox.localToGlobal(Offset.zero);
+      final buttonSize = renderBox.size;
+
+      overlayEntryCategory = OverlayEntry(
+        builder: (context) {
+          return Stack(
+            children: [
+              GestureDetector(
+                onTap: removeOverlay,
+                behavior: HitTestBehavior.translucent,
+                child: Container(color: Colors.transparent),
               ),
-            );
-          }).toList(),
+              Positioned(
+                top: buttonPosition.dy + buttonSize.height,
+                left: buttonPosition.dx,
+                width: buttonSize.width,
+                child: Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  elevation: 4,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: MediaQuery.of(context).size.height / 2,
+                    ),
+                    child: Scrollbar(
+                      child: ListView.builder(
+                        itemCount: categories.length,
+                        itemBuilder: (context, index) {
+                          final category = categories[index];
+                          return ListTile(
+                            title: Text(
+                              category.category,
+                              style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                                color: ColorsPallete.blue80,
+                                fontWeight: FontWeight.bold,
+                              ),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,
+                            ),
+                            onTap: () {
+                              setState(() {
+                                provider.setCategory(category);
+                                provider.setListSpeeds();
+                                selectedCategory = category;
+                                selectedSpeed = null;
+                                updateReadyToValidate();
+                              });
+                              removeOverlay();
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+      overlay.insert(overlayEntryCategory!);
+    }
+
+    return GestureDetector(
+      key: categoryButtonKey,
+      onTap: () => showOverlayMenu(context),
+      child: Container(
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white),
+          color: Colors.white,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                selectedCategory?.category ?? word.categoryHint,
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+              ),
+            ),
+            const Icon(Icons.keyboard_arrow_down_rounded, color: ColorsPallete.blue80),
+          ],
         ),
       ),
     );
   }
 
-  DropdownButtonHideUnderline speedDropdown() {
+  OverlayEntry? overlayEntrySpeed;
+  final GlobalKey speedButtonKey = GlobalKey();
+
+  GestureDetector speedDropdown() {
     AppLocalizations word = AppLocalizations.of(context)!;
     List<String> speeds = provider.category != null ? provider.getListSpeeds() : [""];
-    return DropdownButtonHideUnderline(
+
+    void removeOverlay() {
+      overlayEntrySpeed?.remove();
+      overlayEntrySpeed = null;
+    }
+
+    void showOverlayMenu(BuildContext context) {
+      removeOverlay();
+      final overlay = Overlay.of(context);
+      final renderBox = speedButtonKey.currentContext!.findRenderObject() as RenderBox;
+      final buttonPosition = renderBox.localToGlobal(Offset.zero);
+      final buttonSize = renderBox.size;
+
+      overlayEntrySpeed = OverlayEntry(
+        builder: (context) {
+          return Stack(
+            children: [
+              GestureDetector(
+                onTap: removeOverlay,
+                behavior: HitTestBehavior.translucent,
+                child: Container(color: Colors.transparent),
+              ),
+              Positioned(
+                top: buttonPosition.dy + buttonSize.height,
+                left: buttonPosition.dx,
+                width: buttonSize.width,
+                child: Material(
+                  color: Colors.white,
+                  borderRadius: BorderRadius.circular(16),
+                  elevation: 4,
+                  child: ConstrainedBox(
+                    constraints: BoxConstraints(
+                      maxHeight: MediaQuery.of(context).size.height / 2,
+                    ),
+                    child: Scrollbar(
+                      child: ListView.builder(
+                        itemCount: speeds.length,
+                        itemBuilder: (context, index) {
+                          final value = speeds[index];
+                          return ListTile(
+                            title: Text(value,style: Theme.of(context).textTheme.displayLarge!.copyWith(
+                              color: ColorsPallete.blue80,
+                              fontWeight: FontWeight.bold,
+                            ),
+                              maxLines: 3,
+                              overflow: TextOverflow.ellipsis,
+                              softWrap: true,),
+                            onTap: () {
+                              setState(() {
+                                provider.setSpeedFromString(value);
+                                selectedSpeed = value;
+                                updateReadyToValidate();
+                              });
+                              removeOverlay();
+                            },
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+      overlay.insert(overlayEntrySpeed!);
+    }
+
+    return GestureDetector(
+      key: speedButtonKey,
+      onTap: () => showOverlayMenu(context),
       child: Container(
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButton<String>(
-          value: selectedSpeed,
-          hint: dropdownText(word.dropDownChoice),
-          icon: const Padding(
-            padding: EdgeInsets.only(right: 16.0),
-            child: Icon(
-              Icons.keyboard_arrow_down_rounded,
-              color: ColorsPallete.blue80,
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white),
+          color: Colors.white,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              child: Text(
+                selectedSpeed ?? word.dropDownChoice,
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+              ),
             ),
-          ),
-          iconSize: 24,
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: (String? value) {
-            setState(() {
-              provider.setSpeedFromString(value!);
-              selectedSpeed = value;
-              updateReadyToValidate();
-            });
-          },
-          isExpanded: true,
-          items: speeds.map<DropdownMenuItem<String>>((String value) {
-            return DropdownMenuItem<String>(
-              value: value,
-              child: dropdownText(value),
-            );
-          }).toList(),
+            const Icon(Icons.keyboard_arrow_down_rounded, color: ColorsPallete.blue80),
+          ],
         ),
       ),
     );
   }
+
 
   Padding dropdownText(String value) {
     return Padding(
