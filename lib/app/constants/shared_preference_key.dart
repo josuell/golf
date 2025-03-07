@@ -7,4 +7,5 @@ class SharedPreferenceKey {
   static const String menuImport = "menu_import";
   static const String hourPlanList = "hour_plan_list";
   static const String sectorTheme = "sector_theme";
+  static const String hcpList = "hcp_list";
 }

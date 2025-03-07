@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/user/service/question/question_service.dart';
@@ -59,8 +61,10 @@ class QuestionProvider with ChangeNotifier {
       if (!isKeyExist) {
         QuestionModel question = await userService.getQuestion();
         questionModel = question;
+        await SharedPreferencesUtils.instance.setStringValue(SharedPreferenceKey.hcpList, json.encode(question.hcp));
       } else {
-        questionModel = QuestionModel(isAnsweredQuestion: true);
+        dynamic hcpList = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.hcpList);
+        questionModel = QuestionModel(isAnsweredQuestion: true, hcp: json.decode(hcpList));
       }
       onLoading(false);
     } catch (e) {

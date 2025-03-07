@@ -4,8 +4,6 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
@@ -42,7 +40,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
   bool isLoading = true;
   File? pickedImage;
   bool onEditError = false;
-  final ImagePicker _picker = ImagePicker();
   bool isEditableMode = false;
 
   @override
@@ -161,54 +158,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                   ),
                                 ),
                               ),
-                              Positioned(
-                                bottom: 5,
-                                right: 5,
-                                child: GestureDetector(
-                                  onTap: () {
-                                    DialogUtils.showMessageDialog(
-                                      context,
-                                      text: word.choosePhoto,
-                                      dialogType: DialogType.custom,
-                                      barrierDismissible: true,
-                                      customIcon: const Icon(
-                                        FontAwesomeIcons.camera,
-                                        size: 100,
-                                        color: ColorsPallete.green60,
-                                      ),
-                                      primaryButtonText: word.fromGallery,
-                                      primaryButtonColor: ColorsPallete.blue80,
-                                      secondaryButtonText: word.fromCamera,
-                                      secondaryButtonColor: ColorsPallete.blue80,
-                                      primaryButtonAction: (ctx) => editImage(
-                                        source: ImageSource.gallery,
-                                        profilProvider: profilProvider,
-                                        word: word,
-                                        context: context,
-                                      ),
-                                      secondaryButtonAction: (ctx) => editImage(
-                                        source: ImageSource.camera,
-                                        profilProvider: profilProvider,
-                                        word: word,
-                                        context: context,
-                                      ),
-                                    );
-                                  },
-                                  child: Container(
-                                    width: 50,
-                                    height: 50,
-                                    decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(30)),
-                                    child: const Center(
-                                      child: Icon(
-                                        FontAwesomeIcons.pen,
-                                        color: Colors.white,
-                                        size: 20,
-                                        weight: 50,
-                                      ),
-                                    ),
-                                  ),
-                                ),
-                              )
                             ],
                           ),
                         ),
@@ -492,53 +441,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
           },
         );
       }
-    }
-  }
-
-  editImage({
-    required ImageSource source,
-    required ProfilProvider profilProvider,
-    required AppLocalizations word,
-    required BuildContext context,
-  }) async {
-    try {
-      cameraAndPhotoPermission(source, word);
-      final XFile? image = await _picker.pickImage(source: source);
-      if (image != null) {
-        final file = File(image.path);
-        int sizeInBytes = file.lengthSync();
-        double sizeInMb = sizeInBytes / (1024 * 1024);
-        if (sizeInMb > 10) {
-          if (context.mounted) {
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.fileTooLarge,
-              dialogType: DialogType.error,
-            );
-          }
-          return;
-        }
-        if (context.mounted) {
-          var imageCropper = ImageCropper();
-          var croppedImage = await imageCropper.cropImage(
-            sourcePath: image.path,
-            cropStyle: CropStyle.rectangle,
-            aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
-          );
-
-          if (croppedImage != null) {
-            try {
-              await profilProvider.editProfilImage(croppedImage.path);
-            } catch (error) {
-              setState(() {
-                onEditError = true;
-              });
-            }
-          }
-        }
-      }
-    } catch (e) {
-      throw Exception(e);
     }
   }
 }
