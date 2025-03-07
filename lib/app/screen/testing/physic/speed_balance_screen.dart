@@ -60,7 +60,7 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
                   const Gap(20),
                   detailSpeedTest(
                       word, word.total, physicReport.getDistanceTotalString(), physicReport.getDriverTotal(), physicReport.getTotalTooltip(),
-                      // physicReport.getIronSeven(),
+
                       ironSeven: null),
                 ],
               ),
@@ -101,7 +101,6 @@ class _SpeedBalanceScreenState extends State<SpeedBalanceScreen> {
           height: 7,
         ),
         Row(
-          // mainAxisAlignment: MainAxisAlignment.start,
           children: [
             Expanded(
                 child: speedContainer(

@@ -382,13 +382,12 @@ class _SpeedTestState extends State<SpeedTest> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   elevation: 4,
-                  child: ConstrainedBox( // Utilisation de ConstrainedBox au lieu de SizedBox
+                  child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      maxHeight: MediaQuery.of(context).size.height / 2, // Ajuster la hauteur maximale
+                      maxHeight: MediaQuery.of(context).size.height / 2,
                     ),
                     child: Scrollbar(
                       child: ListView.builder(
-                        // shrinkWrap: false, // Suppression de shrinkWrap: true
                         itemCount: categories.length,
                         itemBuilder: (context, index) {
                           final category = categories[index];
@@ -491,13 +490,12 @@ class _SpeedTestState extends State<SpeedTest> {
                   color: Colors.white,
                   borderRadius: BorderRadius.circular(16),
                   elevation: 4,
-                  child: ConstrainedBox( // Utilisation de ConstrainedBox
+                  child: ConstrainedBox(
                     constraints: BoxConstraints(
                       maxHeight: MediaQuery.of(context).size.height / 2,
                     ),
                     child: Scrollbar(
-                      child: ListView.builder( // Utilisation de ListView.builder
-                        // shrinkWrap: false, // Suppression de shrinkWrap: true
+                      child: ListView.builder(
                         itemCount: speeds.length,
                         itemBuilder: (context, index) {
                           final value = speeds[index];
