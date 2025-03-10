@@ -461,13 +461,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         child: ListView.builder(
                           physics: const AlwaysScrollableScrollPhysics(),
                           shrinkWrap: true,
-                          padding: EdgeInsets.zero, // Supprime le padding global de la liste
+                          padding: EdgeInsets.zero,
                           itemCount: dropdownItems.length,
                           itemBuilder: (context, index) {
                             final value = dropdownItems[index];
                             return ListTile(
-                              contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 16), // Ajuster si nécessaire
-                              visualDensity: VisualDensity.compact, // Réduit l’espace interne
+                              contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                              visualDensity: VisualDensity.compact,
                               dense: true, // Comprime encore plus la hauteur
                               title: Text(
                                 value,
