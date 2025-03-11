@@ -57,14 +57,16 @@ class QuestionProvider with ChangeNotifier {
   Future<void> getQuestion() async {
     try {
       onLoading(true);
-      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.isQuestionAnswered);
+      bool isKeyExist = (await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.isQuestionAnswered) ||
+          await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.hcpList));
       if (!isKeyExist) {
         QuestionModel question = await userService.getQuestion();
         questionModel = question;
         await SharedPreferencesUtils.instance.setStringValue(SharedPreferenceKey.hcpList, json.encode(question.hcp));
       } else {
-        dynamic hcpList = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.hcpList);
-        questionModel = QuestionModel(isAnsweredQuestion: true, hcp: json.decode(hcpList));
+        dynamic hcpDynamic = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.hcpList);
+        List<double> hcpList = (json.decode(hcpDynamic) as List).map((element) => double.parse(element.toString())).toList();
+        questionModel = QuestionModel(isAnsweredQuestion: true, hcp: hcpList);
       }
       onLoading(false);
     } catch (e) {

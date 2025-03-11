@@ -40,6 +40,7 @@ class ProgressionNoteScreen extends StatefulWidget {
 class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   bool modeSelection = false;
   final ScrollController _scrollController = ScrollController();
+  final _formKey1 = GlobalKey<FormState>();
   ProgressionNoteModel? _position = ProgressionNoteModel(
     noteType: ProgressionNoteType.position,
     details: NoteModel(
@@ -134,6 +135,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         textScaler: const TextScaler.linear(.95),
       ),
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
           Future.delayed(const Duration(seconds: 3), () {
             if (planProvider.hasError || progressionProvider.hasError) {
@@ -464,50 +466,53 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         const SizedBox(
           height: 10,
         ),
-        Column(
-          children: [
-            AreaTextField(
-              key: const Key("note1"),
-              label: "Note n°1",
-              initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
-              onSubmit: (value) async {
-                _addAdvicesText(
-                  note: _position!.details!,
-                  index: 0,
-                  text: value,
-                );
-                Map<String, dynamic> data = {
-                  "technicId1": widget.sector.gameSectorIndex,
-                  "sectionId1": 1,
-                  "advices1[]": _position!.details!.advices,
-                };
-                await sendData(data, progression);
-              },
-            ),
-            const SizedBox(
-              height: 16,
-            ),
-            AreaTextField(
-              label: "Note n°2",
-              initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
-              onSubmit: (value) async {
-                if (_position!.details!.advices.length < 2) {
-                  _position!.details!.advices.add("");
-                }
-                _addAdvicesText(
-                  note: _position!.details!,
-                  index: 1,
-                  text: value,
-                );
-                Map<String, dynamic> data = {
-                  "technicId1": widget.sector.gameSectorIndex,
-                  "sectionId1": 1,
-                  "advices1[]": _position!.details!.advices,
-                };
-                await sendData(data, progression);
-              },
-            ),
-          ],
+        Form(
+          key: _formKey1,
+          child: Column(
+            children: [
+              AreaTextField(
+                key: const Key("note1"),
+                label: "Note n°1",
+                initialText: _position!.details!.advices.isNotEmpty ? _position!.details!.advices.first : "",
+                onSubmit: (value) async {
+                  _addAdvicesText(
+                    note: _position!.details!,
+                    index: 0,
+                    text: value,
+                  );
+                  Map<String, dynamic> data = {
+                    "technicId1": widget.sector.gameSectorIndex,
+                    "sectionId1": 1,
+                    "advices1[]": _position!.details!.advices,
+                  };
+                  await sendData(data, progression);
+                },
+              ),
+              const SizedBox(
+                height: 16,
+              ),
+              AreaTextField(
+                label: "Note n°2",
+                initialText: _position!.details!.advices.length >= 2 ? _position!.details!.advices.last : "",
+                onSubmit: (value) async {
+                  if (_position!.details!.advices.length < 2) {
+                    _position!.details!.advices.add("");
+                  }
+                  _addAdvicesText(
+                    note: _position!.details!,
+                    index: 1,
+                    text: value,
+                  );
+                  Map<String, dynamic> data = {
+                    "technicId1": widget.sector.gameSectorIndex,
+                    "sectionId1": 1,
+                    "advices1[]": _position!.details!.advices,
+                  };
+                  await sendData(data, progression);
+                },
+              ),
+            ],
+          ),
         ),
         const SizedBox(
           height: 10,
