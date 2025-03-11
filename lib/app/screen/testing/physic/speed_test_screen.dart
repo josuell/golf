@@ -40,6 +40,7 @@ class _SpeedTestState extends State<SpeedTest> {
   String? selectedSpeed;
   bool isReadyToValidate = false;
   bool forcePlay = false;
+  FocusNode node = FocusNode();
 
   final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
@@ -200,6 +201,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                                   borderRadius: BorderRadius.circular(16),
                                                 ),
                                                 child: TextFormField(
+                                                  focusNode: node,
                                                   controller: controller,
                                                   decoration: InputDecoration(
                                                     focusedBorder: OutlineInputBorder(
@@ -401,9 +403,9 @@ class _SpeedTestState extends State<SpeedTest> {
                                 title: Text(
                                   category.category,
                                   style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                                    color: ColorsPallete.blue80,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                        color: ColorsPallete.blue80,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                   softWrap: true,
@@ -430,12 +432,16 @@ class _SpeedTestState extends State<SpeedTest> {
             ],
           );
         },
-      );  overlay.insert(overlayEntryCategory!);
+      );
+      overlay.insert(overlayEntryCategory!);
     }
 
     return GestureDetector(
       key: categoryButtonKey,
-      onTap: () => showOverlayMenu(context),
+      onTap: () {
+        node.unfocus();
+        showOverlayMenu(context);
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
@@ -515,9 +521,9 @@ class _SpeedTestState extends State<SpeedTest> {
                                 title: Text(
                                   value,
                                   style: Theme.of(context).textTheme.displayLarge!.copyWith(
-                                    color: ColorsPallete.blue80,
-                                    fontWeight: FontWeight.bold,
-                                  ),
+                                        color: ColorsPallete.blue80,
+                                        fontWeight: FontWeight.bold,
+                                      ),
                                   maxLines: 3,
                                   overflow: TextOverflow.ellipsis,
                                   softWrap: true,
@@ -549,7 +555,10 @@ class _SpeedTestState extends State<SpeedTest> {
 
     return GestureDetector(
       key: speedButtonKey,
-      onTap: () => showOverlayMenu(context),
+      onTap: () {
+        node.unfocus();
+        showOverlayMenu(context);
+      },
       child: Container(
         padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
         decoration: BoxDecoration(
@@ -573,8 +582,6 @@ class _SpeedTestState extends State<SpeedTest> {
       ),
     );
   }
-
-
 
   Padding dropdownText(String value) {
     return Padding(
