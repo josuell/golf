@@ -132,7 +132,9 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                                   indicator: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
                                     color: Colors.white,
-                                    boxShadow: [BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))],
+                                    boxShadow: [
+                                      BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))
+                                    ],
                                   ),
                                   unselectedLabelColor: ColorsPallete.gray70,
                                   labelColor: ColorsPallete.green60,
@@ -165,21 +167,23 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     children: [
-                      CustomTextButton(
-                          text: word.chooseOffer,
-                          onPressed: () {
-                            // pushWithNavBar(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (builder) => PurchaseScreen(
-                            //       offerModel: OfferModel(
-                            //         title: "Premium",
-                            //         description: "Description de l'abonnement",
-                            //       ),
-                            //     ),
-                            //   ),
-                            // );
-                          }),
+                      Expanded(
+                        child: CustomTextButton(
+                            text: word.chooseOffer,
+                            onPressed: () {
+                              // pushWithNavBar(
+                              //   context,
+                              //   MaterialPageRoute(
+                              //     builder: (builder) => PurchaseScreen(
+                              //       offerModel: OfferModel(
+                              //         title: "Premium",
+                              //         description: "Description de l'abonnement",
+                              //       ),
+                              //     ),
+                              //   ),
+                              // );
+                            }),
+                      ),
                       const SizedBox(
                         height: 10,
                       ),
