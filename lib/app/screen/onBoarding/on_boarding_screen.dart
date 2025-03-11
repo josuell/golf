@@ -77,6 +77,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
       ),
       child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
         return Scaffold(
+          resizeToAvoidBottomInset: true,
           key: _scaffoldKey,
           body: LoaderWrapper(
             isLoading: isLoading,

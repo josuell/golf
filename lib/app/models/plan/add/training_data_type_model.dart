@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:inside_golf_mobile/app/models/plan/add/sector_plan_model.dart';
 
 class TrainingDataTypeModel {
@@ -20,5 +22,18 @@ class TrainingDataTypeModel {
       physics: (json['physique'] as List).map((e) => SectorPlanModel.fromJson(e)).toList(),
       other: (json['other'] as List).map((e) => SectorPlanModel.fromJson(e)).toList(),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'practice': practice!.map((e) => e.toJson()).toList(),
+      'parcours': parcours!.map((e) => e.toJson()).toList(),
+      'physique': physics!.map((e) => e.toJson()).toList(),
+      'other': other!.map((e) => e.toJson()).toList(),
+    };
+  }
+
+  String toJsonString() {
+    return json.encode(toJson());
   }
 }

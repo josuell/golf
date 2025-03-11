@@ -86,7 +86,7 @@ void main() async {
   FirebaseMessaging.onMessage.listen((message) {
     if (message.notification != null) {
       notificationTemplate.showSimpleNotification(
-        id: 0, // int.parse(message.messageId!),
+        id: 0,
         title: message.notification!.title,
         body: message.notification!.body,
         flutterNotification: notificationsPlugin,
@@ -182,7 +182,6 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   var isDeviceConnected = false;
   bool isAlertSet = false;
   void changeStatusBarColor() {
-    // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
     FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitDown,
@@ -225,25 +224,35 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   void listenDeepLink() async {
     linkSubscription = _appLinks.uriLinkStream.listen((link) {
       SchedulerBinding.instance.addPostFrameCallback((_) async {
-        Uri deepLink = link;
-        if (deepLink.path == "/share") {
+        Uri? deepLink = await _appLinks.getLatestLink();
+        if ((deepLink != null) && (deepLink.path == "/share")) {
           Map<String, String> query = deepLink.queryParameters;
           // ignore: use_build_context_synchronously
           bool hasToken = await Provider.of<AuthProvider>(context, listen: false).hasToken();
           if (hasToken) {
             // ignore: use_build_context_synchronously
             HelperProvider helperProvider = Provider.of<HelperProvider>(context, listen: false);
-            helperProvider.redirectionTo(
-              ProgramDetailsScreen(
-                subProgramTitle: query["program_title"]!,
-                subProgramID: int.tryParse(query["program_id"]!)!,
-                subProgramUuid: query["program_uuid"]!,
-              ),
-            );
-            // ignore: use_build_context_synchronously
-            helperProvider.persistentTabController!.jumpToTab(
-              BottomTabbarConstants.training,
-            );
+            if (ConstantValue.currentTabIndex == ConstantValue.detailsScreenIndex) {
+              Navigator.of(navigatorKey.currentContext!).push(
+                MaterialPageRoute(
+                  builder: (_) => ProgramDetailsScreen(
+                    subProgramTitle: query["program_title"]!,
+                    subProgramUuid: query["program_uuid"]!,
+                  ),
+                ),
+              );
+            } else {
+              helperProvider.redirectionTo(
+                ProgramDetailsScreen(
+                  subProgramTitle: query["program_title"]!,
+                  subProgramUuid: query["program_uuid"]!,
+                ),
+              );
+              // ignore: use_build_context_synchronously
+              helperProvider.persistentTabController!.jumpToTab(
+                BottomTabbarConstants.training,
+              );
+            }
           }
         }
       });
@@ -276,22 +285,32 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
       data: MediaQuery.of(context).copyWith(
         textScaler: const TextScaler.linear(.95),
       ),
-      child: MaterialApp(
-        navigatorKey: navigatorKey,
-        debugShowCheckedModeBanner: false,
-        theme: TextAppTheme.appTheme,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          CountryLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('en'),
-          Locale('fr'),
-        ],
-        home: const SplashScreen(),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusScopeNode currentFocus = FocusScope.of(context);
+
+          if (!currentFocus.hasPrimaryFocus && currentFocus.focusedChild != null) {
+            FocusManager.instance.primaryFocus!.unfocus();
+          }
+        },
+        child: MaterialApp(
+          navigatorKey: navigatorKey,
+          debugShowCheckedModeBanner: false,
+          theme: TextAppTheme.appTheme,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            CountryLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: const [
+            Locale('en'),
+            Locale('fr'),
+          ],
+          home: const SplashScreen(),
+        ),
       ),
     );
   }

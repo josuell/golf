@@ -24,4 +24,15 @@ class SharedPreferencesUtils {
     SharedPreferences preferences = await SharedPreferences.getInstance();
     return preferences.getString(key) ?? "";
   }
+
+  Future<bool> isKeyExist(String key) async {
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    return preferences.containsKey(key);
+  }
+
+  Future<void> deletePreferencesKey(String key)async{
+    SharedPreferences preferences = await SharedPreferences.getInstance();
+    preferences.remove(key);
+  }
+
 }

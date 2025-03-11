@@ -21,10 +21,12 @@ import 'package:provider/provider.dart';
 class PlanHomeLayout extends StatefulWidget {
   final DateTime start;
   final DateTime end;
+  final DateTime? selectedDate;
   const PlanHomeLayout({
     super.key,
     required this.start,
     required this.end,
+    this.selectedDate,
   });
 
   @override
@@ -87,6 +89,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                   selectVideo: null,
                                   start: widget.start,
                                   end: widget.end,
+                                  selectedDate: widget.selectedDate,
                                 ),
                               ),
                             );
@@ -153,6 +156,10 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                             itemBuilder: (context, index) {
                               final plan = planProvider.trainingOfTheDay[index];
                               final DateFormat dateFormat = DateFormat("HH'h'mm");
+                              List<String> sector = [
+                                trainingType(word, plan.trainingType!),
+                              ];
+                              sector.addAll({plan.sector!, plan.theme!});
                               return Container(
                                 margin: const EdgeInsets.symmetric(
                                   vertical: 12,
@@ -172,7 +179,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
                                     ),
                                     TrainingPlanBloc(
                                       showDeleteing: showDeleting,
-                                      title: "${trainingType(word, plan.trainingType!)} - ${plan.sector!.isNotEmpty ? plan.sector : plan.theme}",
+                                      title: sector.where((element) => element.isNotEmpty).join(" - "),
                                       content: PlanBloc(
                                         showOnDeleting: showDeleting,
                                         details: plan,
@@ -259,7 +266,7 @@ class _PlanHomeLayoutState extends State<PlanHomeLayout> {
       case PlanTrainingType.physics:
         return word.physical;
       case PlanTrainingType.other:
-        return word.others;
+        return word.mental;
       default:
         return word.practice;
     }

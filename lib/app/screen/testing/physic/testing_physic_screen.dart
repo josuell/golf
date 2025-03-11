@@ -59,6 +59,9 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<ScoreRangeModel> scoreRanges = [];
   bool isSkillPowerAndGenderSelected = false;
   bool forcePlay = false;
+  late TextTheme textTheme;
+  late AppLocalizations word;
+  bool isLoading = true;
 
   final GlobalKey<State<StatefulWidget>> _betterPlayerKey = GlobalKey();
 
@@ -73,6 +76,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           setCurrentData();
           _initializeVideoPlayer(currentStep!.video?.videoUrl ?? '');
           scoreRanges = currentStep!.metaData!;
+          isLoading = false;
         });
       });
     });
@@ -211,9 +215,8 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
 
   @override
   Widget build(BuildContext context) {
-    var word = AppLocalizations.of(context)!;
-    TextTheme textTheme = Theme.of(context).textTheme;
-
+    word = AppLocalizations.of(context)!;
+    textTheme = Theme.of(context).textTheme;
     genders = [word.man, word.woman];
     skillName = getSkillNameAndSetLabel(word);
 
@@ -224,6 +227,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           textScaler: const TextScaler.linear(.95),
         ),
         child: Scaffold(
+          // resizeToAvoidBottomInset: false,
           body: Consumer<PhysicTestingProvider>(
             builder: (BuildContext context, provider, Widget? child) {
               SchedulerBinding.instance.addPostFrameCallback(
@@ -240,7 +244,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                   }
                 },
               );
-              return (provider.isLoading && currentStep == null)
+              return (provider.isLoading && currentStep == null) || isLoading
                   ? const Center(child: Loader())
                   : LoaderWrapper(
                       isLoading: provider.isLoading,
@@ -371,7 +375,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   List<Widget> _buildDropdownsList() => _buildWidgetList(_buildDropdown);
 
   List<Widget> _buildCircularProgressList(TextTheme textTheme) {
-    AppLocalizations word = AppLocalizations.of(context)!;
     if (isSkillPower()) {
       return [customCircularProgress(textTheme, word, scoreRanges[selectedGenderId])];
     }
@@ -394,7 +397,6 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
   }
 
   Expanded _buildDropdown(ScoreRangeModel scoreRange) {
-    AppLocalizations word = AppLocalizations.of(context)!;
     return Expanded(
       child: SizedBox(
         height: 48,
@@ -403,7 +405,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     );
   }
 
-  DropdownButtonHideUnderline _buildDropdownGender(AppLocalizations word) => dropdownHideUnderline(null, word.categoryHint);
+  GestureDetector _buildDropdownGender(AppLocalizations word) => dropdownHideUnderline(null, word.categoryHint);
 
   String getHintText(ScoreRangeModel? scoreRange, String hint) {
     String hintText = hint;
@@ -413,41 +415,128 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return hintText;
   }
 
-  DropdownButtonHideUnderline dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
+
+
+  GestureDetector dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
-    return DropdownButtonHideUnderline(
+    final buttonKey = GlobalKey();
+    OverlayEntry? overlayEntry;
+    void removeOverlay() {
+      overlayEntry?.remove();
+      overlayEntry = null;
+    }
+
+    void showOverlayMenu(BuildContext context) {
+      removeOverlay();
+
+      final overlay = Overlay.of(context);
+      final renderBox = buttonKey.currentContext!.findRenderObject() as RenderBox;
+      final buttonPosition = renderBox.localToGlobal(Offset.zero);
+      final buttonSize = renderBox.size;
+
+      overlayEntry = OverlayEntry(
+        builder: (context) {
+          return Stack(
+            children: [
+              GestureDetector(
+                onTap: removeOverlay,
+                behavior: HitTestBehavior.translucent,
+                child: Container(color: Colors.transparent),
+              ),
+              Positioned(
+                top: buttonPosition.dy + buttonSize.height,
+                left: 0,
+                width: MediaQuery.of(context).size.width,
+                child: ConstrainedBox(
+                  constraints: BoxConstraints(
+                    maxHeight: MediaQuery.of(context).size.height * 0.4,
+                  ),
+                  child: ClipRRect(
+                    borderRadius: BorderRadius.circular(16),
+                    child: Card(
+                      color: Colors.white,
+                      margin: EdgeInsets.zero,
+                      child: ScrollConfiguration(
+                        behavior: const ScrollBehavior().copyWith(overscroll: false),
+                        child: ListView.builder(
+                          physics: const AlwaysScrollableScrollPhysics(),
+                          shrinkWrap: true,
+                          padding: EdgeInsets.zero,
+                          itemCount: dropdownItems.length,
+                          itemBuilder: (context, index) {
+                            final value = dropdownItems[index];
+                            return ListTile(
+                              contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                              visualDensity: VisualDensity.compact,
+                              dense: true,
+                              title: Text(
+                                value,
+                                softWrap: true,
+                                maxLines: null,
+                                style: Theme.of(context).textTheme.bodyMedium?.copyWith(fontWeight: FontWeight.bold),
+                              ),
+                              onTap: () {
+                                setState(() {
+                                  if (isRangeNotNull) {
+                                    scoreRange.selectedValue = dropdownItems[index];
+                                    if (selectedGender != null) {
+                                      currentStep!.setPercentage(genderId: selectedGenderId);
+                                    } else {
+                                      currentStep!.setPercentage();
+                                    }
+                                  } else {
+                                    selectedGender = dropdownItems[index];
+                                    selectedGenderId = genders.indexOf(dropdownItems[index]);
+                                  }
+                                  updateIsReadyToNext();
+                                });
+
+                                removeOverlay();
+                              },
+                            );
+                          },
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+            ],
+          );
+        },
+      );
+
+      overlay.insert(overlayEntry!);
+    }
+
+    return GestureDetector(
+      key: buttonKey,
+      onTap: () {
+        if (isSkillPowerAndGenderSelected && !isRangeNotNull) return;
+        showOverlayMenu(context);
+      },
       child: Container(
-        decoration: BoxDecoration(color: Colors.white, borderRadius: BorderRadius.circular(16)),
-        child: DropdownButton<String>(
-          value: isRangeNotNull ? scoreRange.selectedValue : selectedGender,
-          hint: hint(hintValue),
-          icon: _buildArrowDown(),
-          iconSize: 24,
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
-          borderRadius: const BorderRadius.all(Radius.circular(16)),
-          onChanged: isSkillPowerAndGenderSelected && !isRangeNotNull
-              ? null
-              : (String? value) {
-                  setState(() {
-                    if (isRangeNotNull) {
-                      scoreRange.selectedValue = value;
-                      if (selectedGender != null) {
-                        currentStep!.setPercentage(genderId: selectedGenderId);
-                      } else {
-                        currentStep!.setPercentage();
-                      }
-                    } else {
-                      selectedGender = value!;
-                      selectedGenderId = genders.indexOf(value);
-                    }
-                    updateIsReadyToNext();
-                  });
-                },
-          isExpanded: true,
-          items: dropdownItems.map<DropdownMenuItem<String>>((String value) {
-            return dropdownMenuItem(value);
-          }).toList(),
+        padding: const EdgeInsets.symmetric(horizontal: 16, vertical: 12),
+        decoration: BoxDecoration(
+          borderRadius: BorderRadius.circular(16),
+          border: Border.all(color: Colors.white),
+          color: Colors.white,
+        ),
+        child: Row(
+          mainAxisAlignment: MainAxisAlignment.spaceBetween,
+          children: [
+            Expanded(
+              flex: 12,
+              child: Text(
+                isRangeNotNull ? scoreRange.selectedValue ?? hintValue : selectedGender ?? hintValue,
+                style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold),
+                overflow: TextOverflow.ellipsis,
+                maxLines: 1,
+              ),
+            ),
+            Expanded(flex: 1, child: _buildArrowDown()),
+          ],
         ),
       ),
     );
@@ -458,10 +547,10 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       padding: const EdgeInsets.symmetric(horizontal: 16.0),
       child: Text(
         hintText,
-        style: Theme.of(context).textTheme.displayLarge!.copyWith(
-              color: ColorsPallete.blue80,
-              fontWeight: FontWeight.bold,
-            ),
+        style: textTheme.displayLarge!.copyWith(
+          color: ColorsPallete.blue80,
+          fontWeight: FontWeight.bold,
+        ),
         maxLines: 3,
         overflow: TextOverflow.ellipsis,
         softWrap: true,
@@ -546,7 +635,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         borderColor: ColorsPallete.blue80,
         text: Text(
           word.previous.toUpperCase(),
-          style: Theme.of(context).textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
+          style: textTheme.displayLarge!.copyWith(fontWeight: FontWeight.bold, fontSize: 16),
         ),
         onPressed: () {
           _previousSteps();

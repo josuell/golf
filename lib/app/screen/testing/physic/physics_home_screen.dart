@@ -3,6 +3,7 @@ import 'package:flutter/scheduler.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/home/stats_value_model.dart';
@@ -82,17 +83,16 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   ),
                                   percentValue: provider.resultPhysic.map((physic) {
                                     return PercentTestingModel(
-                                      value: physic.average,
-                                      color: (physic.average < 25)
-                                          ? ColorsPallete.red40
-                                          : (physic.average < 50)
-                                              ? ColorsPallete.orange60
-                                              : (physic.average < 75)
-                                                  ? ColorsPallete.yellow80
-                                                  : ColorsPallete.green90,
-                                      label: physic.typeTestName,
-                                      percent: physic.average,
-                                    );
+                                        value: physic.average,
+                                        color: (physic.average < 25)
+                                            ? ColorsPallete.red40
+                                            : (physic.average < 50)
+                                                ? ColorsPallete.orange60
+                                                : (physic.average < 75)
+                                                    ? ColorsPallete.yellow80
+                                                    : ColorsPallete.green90,
+                                        label: physic.typeTestName,
+                                        percent: physic.average);
                                   }).toList(),
                                   title: word.physical,
                                   value: provider.avaragePhysic,
@@ -102,13 +102,16 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 CustomTextButton(
                                   text: word.startTest,
                                   onPressed: () {
+                                    ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
                                     pushWithoutNavBar(
                                       context,
                                       MaterialPageRoute(
                                         settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
                                         builder: (_) => const StartPhysicTesting(),
                                       ),
-                                    );
+                                    ).then((value) {
+                                      ConstantValue.currentTabIndex = ConstantValue.testingIndex;
+                                    });
                                   },
                                 ),
                                 const Gap(16),
@@ -183,30 +186,38 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 bool isIndexTestFirst = indexTest == 0;
                 String titleReport = isIndexTestFirst ? "${word.report} ${word.speed}" : "${word.report} $title ";
                 provider.getBalance(title.toLowerCase()).then((onValue) {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => PhysicReportScreen(
-                        isFromHome: true,
-                        physicReport: provider.physicReport,
-                        title: titleReport,
-                        totalHcpLevel: isIndexTestFirst
-                            ? const [
-                                '',
-                                '0Hcp',
-                                '5Hcp',
-                                '10Hcp',
-                                '15Hcp',
-                                '20Hcp',
-                                '25Hcp',
-                                '30Hcp',
-                                '36 et +',
-                              ]
-                            : const ['', '', ''],
-                        isSpeed: isIndexTestFirst,
+                  if (provider.physicReport != null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PhysicReportScreen(
+                          isFromHome: true,
+                          physicReport: provider.physicReport,
+                          title: titleReport,
+                          totalHcpLevel: isIndexTestFirst
+                              ? const [
+                                  '',
+                                  '0Hcp',
+                                  '5Hcp',
+                                  '10Hcp',
+                                  '15Hcp',
+                                  '20Hcp',
+                                  '25Hcp',
+                                  '30Hcp',
+                                  '36 et +',
+                                ]
+                              : const ['', '', ''],
+                          isSpeed: isIndexTestFirst,
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  } else {
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.noDataAvailable,
+                      dialogType: DialogType.info,
+                    );
+                  }
                 });
               },
               child: PracticeSectorGame(
@@ -220,7 +231,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                         ? ColorsPallete.orange60
                         : ColorsPallete.green90,
                 titleStyle: Theme.of(context).textTheme.displayLarge!.copyWith(
-                  overflow: TextOverflow.ellipsis,
+                      overflow: TextOverflow.ellipsis,
                       fontSize: 18,
                       color: textColor,
                     ),

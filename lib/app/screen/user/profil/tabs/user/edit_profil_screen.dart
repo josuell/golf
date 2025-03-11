@@ -55,19 +55,19 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
     profilModel = ProfilModel(
-      age: profilProvider.profil.age,
-      email: profilProvider.profil.imageUrl,
-      imageUrl: profilProvider.profil.imageUrl,
-      lastname: profilProvider.profil.lastname,
-      firstname: profilProvider.profil.firstname,
-      birthDate: profilProvider.profil.birthDate,
-      phone: profilProvider.profil.phone,
-      country: profilProvider.profil.country,
-      city: profilProvider.profil.city,
+      age: profilProvider.profil.age ?? 0,
+      email: profilProvider.profil.email,
+      imageUrl: profilProvider.profil.imageUrl ?? "",
+      lastname: profilProvider.profil.lastname ?? "",
+      firstname: profilProvider.profil.firstname ?? "",
+      birthDate: profilProvider.profil.birthDate ?? DateTime.now().toString(),
+      phone: profilProvider.profil.phone ?? "",
+      country: profilProvider.profil.country ?? "",
+      city: profilProvider.profil.city ?? "",
       trainingElapsedTime: profilProvider.profil.trainingElapsedTime,
       trainingCount: profilProvider.profil.trainingCount,
       userParameters: UserParametersModel(
-        hcp: profilProvider.profil.userParameters!.hcp,
+        hcp: profilProvider.profil.userParameters != null ? profilProvider.profil.userParameters!.hcp : 1.0,
       ),
     );
     countryController.text = profilModel.country!.isNotEmpty ? FormatStringUtils.getCountryName(profilModel.country!) : "";
@@ -158,7 +158,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                     child: Stack(
                                       children: [
                                         CustomCachedImage(
-                                          imageUrl: profilModel.imageUrl,
+                                          imageUrl: profilModel.imageUrl!,
                                           onErrorWidget: Image.asset(AppImageAssets.photo),
                                           defaultImageErrorPath: AppImageAssets.photo,
                                         ),
@@ -461,16 +461,20 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                             padding: const EdgeInsets.symmetric(vertical: 8.0),
                                             child: CustomTextButton(
                                               text: word.save,
-                                              backgroundColor: (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty)
+                                              backgroundColor: (isEdited && profilModel.lastname!.isNotEmpty && profilModel.lastname!.isNotEmpty)
                                                   ? ColorsPallete.green60
                                                   : ColorsPallete.gray50,
                                               onPressed: () {
-                                                if (isEdited && profilModel.lastname.isNotEmpty && profilModel.lastname.isNotEmpty) {
+                                                if (isEdited && profilModel.lastname!.isNotEmpty && profilModel.lastname!.isNotEmpty) {
                                                   Map<String, dynamic> data = createPostData(profilProvider);
                                                   setState(() {
                                                     queue = profilProvider.editProfil(data, profil: profilModel).then((value) {
                                                       // ignore: use_build_context_synchronously
                                                       Navigator.of(context).pop();
+                                                    }).catchError((value) {
+                                                      setState(() {
+                                                        onEditError = true;
+                                                      });
                                                     });
                                                   });
                                                 }
@@ -609,17 +613,15 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
           );
 
           if (croppedImage != null) {
-            try {
-              setState(() {
-                queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
-                  profilModel.imageUrl = profilProvider.profil.imageUrl;
+            setState(() {
+              queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
+                profilModel.imageUrl = profilProvider.profil.imageUrl;
+              }).catchError((value) {
+                setState(() {
+                  onEditError = true;
                 });
               });
-            } catch (error) {
-              setState(() {
-                onEditError = true;
-              });
-            }
+            });
           }
         }
       }

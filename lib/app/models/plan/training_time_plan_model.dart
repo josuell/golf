@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class TrainingTimePlanModel {
   final int id;
   final String duration;
@@ -12,5 +14,16 @@ class TrainingTimePlanModel {
       id: int.parse(json['id']),
       duration: json['duration'],
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'id': id.toString(),
+      'duration': duration.toString(),
+    };
+  }
+
+  String toJsonString() {
+    return json.encode(toJson());
   }
 }

@@ -132,9 +132,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                                   indicator: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
                                     color: Colors.white,
-                                    boxShadow: [
-                                      BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))
-                                    ],
+                                    boxShadow: [BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))],
                                   ),
                                   unselectedLabelColor: ColorsPallete.gray70,
                                   labelColor: ColorsPallete.green60,
@@ -214,34 +212,40 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
           word.questionsTitle,
           style: textTheme.titleSmall,
         ),
-        Column(
-          //List of question here
-          children: List.generate(10, (index) {
-            return Column(
-              children: [
-                const SizedBox(
-                  height: 10,
-                ),
-                CollapsibleBloc(
-                    //Widget used for the question
-                    heading: Text("Put your question here", style: textTheme.titleSmall!.copyWith(fontSize: 16, color: ColorsPallete.blue80)),
-                    //Content of the question
-                    content: Padding(
-                        padding: const EdgeInsets.symmetric(vertical: 10),
-                        child: Text(
-                          "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements.",
-                          overflow: TextOverflow.clip,
-                          style: textTheme.displayMedium!.copyWith(
-                            fontSize: 14,
-                          ),
-                        ))),
-                const SizedBox(
-                  height: 10,
-                )
-              ],
-            );
-          }),
-        )
+        const SizedBox(height: 16),
+        Column(children: [
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion1, word.subscriptionAnswer1),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion2, word.subscriptionAnswer2),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion3, word.subscriptionAnswer3),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion4, word.subscriptionAnswer4),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion5, word.subscriptionAnswer5),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion6, word.subscriptionAnswer6),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion7, word.subscriptionAnswer7),
+          questionAndAnswerColumn(textTheme, word.subscriptionQuestion7, word.subscriptionAnswer8),
+        ]),
+      ],
+    );
+  }
+
+  Column questionAndAnswerColumn(TextTheme textTheme, String question, String answer) {
+    return Column(
+      children: [
+        CollapsibleBloc(
+            heading: Text(question,
+                style: textTheme.titleSmall!.copyWith(
+                  fontSize: 16,
+                  color: ColorsPallete.blue80,
+                  height: 1.0,
+                )),
+            content: Padding(
+                padding: const EdgeInsets.symmetric(vertical: 8),
+                child: Text(
+                  answer,
+                  overflow: TextOverflow.clip,
+                  style: textTheme.displayMedium!.copyWith(
+                    fontSize: 14,
+                  ),
+                ))),
       ],
     );
   }

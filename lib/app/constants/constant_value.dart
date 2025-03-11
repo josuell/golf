@@ -4,7 +4,7 @@ class ConstantValue {
   static int questionNumber = 5;
   static int emailExistStatusCode = 409;
 
-  static const int timeoutDuration = 60;
+  static const int timeoutDuration = 20;
 
   static String vimeoCredential = dotenv.env['VIMEO_CREDENTIAL']!;
 
@@ -30,6 +30,7 @@ class ConstantValue {
   static const int trainingIndex = 2;
   static const int videoIndex = 3;
   static const int profilIndex = 4;
+  static const int detailsScreenIndex = 5;
 
   static int currentTabIndex = trainingIndex;
 }

@@ -33,8 +33,7 @@ class DynamicTabNav extends StatefulWidget {
   State<DynamicTabNav> createState() => _DynamicTabNavState();
 }
 
-class _DynamicTabNavState extends State<DynamicTabNav>
-    with SingleTickerProviderStateMixin {
+class _DynamicTabNavState extends State<DynamicTabNav> with SingleTickerProviderStateMixin {
   late TabController tabController;
   List<Widget> tabs = [];
   double borderRadius = 10;
@@ -99,7 +98,7 @@ class _DynamicTabNavState extends State<DynamicTabNav>
                 height: 4,
               ),
               Text(
-                word.others,
+                word.mental,
                 maxLines: 1,
                 overflow: TextOverflow.ellipsis,
                 style: Theme.of(context).textTheme.displaySmall?.copyWith(
@@ -164,7 +163,7 @@ class _DynamicTabNavState extends State<DynamicTabNav>
         Container(
           decoration: BoxDecoration(
             color: widget.backgroundColor,
-            borderRadius:  BorderRadius.only(
+            borderRadius: BorderRadius.only(
               topLeft: Radius.circular(borderRadius),
               topRight: Radius.circular(borderRadius),
             ),
@@ -172,7 +171,7 @@ class _DynamicTabNavState extends State<DynamicTabNav>
           child: TabBar(
             controller: tabController,
             indicator: BoxDecoration(
-              borderRadius:  BorderRadius.only(
+              borderRadius: BorderRadius.only(
                 topLeft: Radius.circular(borderRadius),
                 topRight: Radius.circular(borderRadius),
               ),
@@ -192,13 +191,18 @@ class _DynamicTabNavState extends State<DynamicTabNav>
             return Container(
                 width: double.maxFinite,
                 decoration: BoxDecoration(
-                  color: (index == 0 ||
-                          index == sizeTab - 1)
-                      ? widget.selectedColor
-                      : widget.backgroundColor,
+                  color: (index == 0 || index == sizeTab - 1) ? widget.selectedColor : widget.backgroundColor,
                   borderRadius: BorderRadius.only(
-                    topLeft: (sizeTab==1)?Radius.zero:(index==sizeTab - 1)?Radius.circular(borderRadius):Radius.zero,
-                    topRight: (sizeTab==1)?Radius.zero:(index==0)?Radius.circular(borderRadius):Radius.zero,
+                    topLeft: (sizeTab == 1)
+                        ? Radius.zero
+                        : (index == sizeTab - 1)
+                            ? Radius.circular(borderRadius)
+                            : Radius.zero,
+                    topRight: (sizeTab == 1)
+                        ? Radius.zero
+                        : (index == 0)
+                            ? Radius.circular(borderRadius)
+                            : Radius.zero,
                     bottomLeft: Radius.circular(borderRadius), // ajustez le rayon selon votre préférence
                     bottomRight: Radius.circular(borderRadius),
                   ),

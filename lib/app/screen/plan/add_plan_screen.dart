@@ -24,6 +24,7 @@ class AddPlanScreen extends StatefulWidget {
   final String navigationType;
   final DateTime start;
   final DateTime end;
+  final DateTime? selectedDate;
   final VideoModel? selectVideo;
 
   const AddPlanScreen({
@@ -32,6 +33,7 @@ class AddPlanScreen extends StatefulWidget {
     required this.start,
     required this.end,
     required this.selectVideo,
+    this.selectedDate,
   });
 
   @override
@@ -45,6 +47,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
   bool isGetInfoLoading = true;
   UnderSubThemeModel? _underSubThemeModel;
   bool hasError = false;
+  bool isLoading = false;
 
   @override
   void initState() {
@@ -112,6 +115,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
             if (planProvider.hasError || hasError) {
               setState(() {
                 hasError = false;
+                isLoading = false;
               });
               planProvider.resetError();
               DialogUtils.showMessageDialog(
@@ -136,7 +140,7 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                   child: Loader(),
                 )
               : LoaderWrapper(
-                  isLoading: planProvider.isLoading,
+                  isLoading: planProvider.isLoading || isLoading,
                   child: SafeArea(
                     child: Stack(
                       children: [
@@ -322,6 +326,9 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                                   ),
                                 ),
                                 onPressed: () async {
+                                  setState(() {
+                                    isLoading = true;
+                                  });
                                   await planProvider
                                       .createPlan(
                                     planProvider.preCreatedPlanData,
@@ -334,10 +341,13 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                                           endDate: widget.end,
                                         ),
                                         planProvider.getTrainingsOfTheDay(
-                                          date: DateTime.now(),
+                                          date: widget.selectedDate ?? DateTime.now(),
                                         ),
                                       ],
                                     ).then((value) {
+                                      setState(() {
+                                        isLoading = false;
+                                      });
                                       planProvider.clearPreCreatedPlanData();
                                       Navigator.of(context).pop();
                                     });

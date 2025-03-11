@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 class MenuImportListModel {
   final int id;
   final String uuid;
@@ -20,8 +22,12 @@ class MenuImportListModel {
   Map<String, dynamic> toJson() {
     return {
       'id': id,
-      'uuid': uuid,
-      'title': title,
+      'uuid': uuid.toString(),
+      'title': title.toString(),
     };
+  }
+
+  String toJsonString() {
+    return json.encode(toJson());
   }
 }
