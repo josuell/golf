@@ -227,6 +227,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           textScaler: const TextScaler.linear(.95),
         ),
         child: Scaffold(
+          // resizeToAvoidBottomInset: false,
           body: Consumer<PhysicTestingProvider>(
             builder: (BuildContext context, provider, Widget? child) {
               SchedulerBinding.instance.addPostFrameCallback(
@@ -414,13 +415,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return hintText;
   }
 
-  OverlayEntry? overlayEntry;
+
 
   GestureDetector dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
     final buttonKey = GlobalKey();
-
+    OverlayEntry? overlayEntry;
     void removeOverlay() {
       overlayEntry?.remove();
       overlayEntry = null;
@@ -461,14 +462,14 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                         child: ListView.builder(
                           physics: const AlwaysScrollableScrollPhysics(),
                           shrinkWrap: true,
-                          padding: EdgeInsets.zero, // Supprime le padding global de la liste
+                          padding: EdgeInsets.zero,
                           itemCount: dropdownItems.length,
                           itemBuilder: (context, index) {
                             final value = dropdownItems[index];
                             return ListTile(
-                              contentPadding: EdgeInsets.symmetric(vertical: 0, horizontal: 16), // Ajuster si nécessaire
-                              visualDensity: VisualDensity.compact, // Réduit l’espace interne
-                              dense: true, // Comprime encore plus la hauteur
+                              contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
+                              visualDensity: VisualDensity.compact,
+                              dense: true,
                               title: Text(
                                 value,
                                 softWrap: true,

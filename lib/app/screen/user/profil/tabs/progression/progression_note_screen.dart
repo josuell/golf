@@ -141,6 +141,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             if (planProvider.hasError || progressionProvider.hasError) {
               planProvider.resetError();
               progressionProvider.setError(false);
+
               DialogUtils.showMessageDialog(
                 context,
                 text: word.unexpectedError,
