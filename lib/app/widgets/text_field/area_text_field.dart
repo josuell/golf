@@ -57,7 +57,6 @@ class _AreaTextFieldState extends State<AreaTextField> {
                 onChanged: (value) {
                   initialValue = value;
                   if (widget.onChange != null) {
-
                     widget.onChange!(value);
                   }
                 },
