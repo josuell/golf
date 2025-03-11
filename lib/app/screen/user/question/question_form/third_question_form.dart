@@ -29,13 +29,13 @@ class ThirdQuestionForm extends StatefulWidget {
 
 class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
   late BetterPlayerController _betterPlayerController;
-  List trainingTimeHome = [];
+  List<String> trainingTimeHome = [];
   Map<String, dynamic> trainingTimeValue = {};
 
   @override
   void initState() {
     trainingTimeValue.addAll(widget.trainingTimeValue);
-    trainingTimeHome.addAll([...widget.trainingTimeValue.values]);
+    trainingTimeHome.addAll([...(widget.trainingTimeValue.values).toList().map((e) => e.toString())]);
     trainingTimeValue.remove(
       widget.trainingTimeValue.keys.last,
     );
@@ -45,15 +45,6 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
         BetterPlayerDataSourceType.network,
         widget.videoUrl!,
         videoFormat: BetterPlayerVideoFormat.hls,
-        // cacheConfiguration: BetterPlayerCacheConfiguration(
-        //   useCache: true,
-        //   preCacheSize: 10 * 1024 * 1024,
-        //   maxCacheSize: 10 * 1024 * 1024,
-        //   maxCacheFileSize: 10 * 1024 * 1024,
-
-        //   ///Android only option to use cached video between app sessions
-        //   key: widget.videoUrl,
-        // ),
       );
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(
@@ -160,10 +151,10 @@ class _ThirdQuestionFormState extends State<ThirdQuestionForm> {
           ),
           LabelWithDropdown(
             dropdownList: List.generate(trainingTimeHome.length, (index) => trainingTimeHome[index].toString()),
-            selectedValue: trainingTimeHome[(userProvider.trainingTimeHomeResponse["8"]!)],
+            selectedValue: trainingTimeHome.elementAt(userProvider.trainingTimeHomeResponse["8"]! - 1),
             autoSelectLastIndex: true,
             onChange: (dropIndex, value) {
-              userProvider.setTrainingTimeHomeResponse(dropIndex);
+              userProvider.setTrainingTimeHomeResponse(dropIndex + 1);
             },
           ),
           const SizedBox(

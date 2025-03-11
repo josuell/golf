@@ -2,6 +2,7 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
+import 'package:inside_golf_mobile/app/models/question/objectives_model.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/label_with_dropdown.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -10,14 +11,10 @@ import 'package:provider/provider.dart';
 
 class FourthQuestionForm extends StatefulWidget {
   final String question;
-  final Map<String, dynamic> gameSectorImprovement;
-  final Map<String, dynamic> gameSectorImprovementValue;
   final String? videoUrl;
   const FourthQuestionForm({
     super.key,
     required this.question,
-    required this.gameSectorImprovement,
-    required this.gameSectorImprovementValue,
     this.videoUrl = "",
   });
 
@@ -36,15 +33,6 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
         BetterPlayerDataSourceType.network,
         widget.videoUrl!,
         videoFormat: BetterPlayerVideoFormat.hls,
-        // cacheConfiguration: BetterPlayerCacheConfiguration(
-        //   useCache: true,
-        //   preCacheSize: 10 * 1024 * 1024,
-        //   maxCacheSize: 10 * 1024 * 1024,
-        //   maxCacheFileSize: 10 * 1024 * 1024,
-
-        //   ///Android only option to use cached video between app sessions
-        //   key: widget.videoUrl,
-        // ),
       );
       _betterPlayerController = BetterPlayerController(
         const BetterPlayerConfiguration(
@@ -111,19 +99,25 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
           ListView.builder(
             shrinkWrap: true,
             physics: const NeverScrollableScrollPhysics(),
-            itemCount: userProvider.gameSectorResponse.length,
+            itemCount: userProvider.objectifImprovement.length,
             itemBuilder: (context, sectorIndex) {
+              List<ImprovementTypeModel> improvementTypes = userProvider.objectifImprovement[sectorIndex].improvementType!;
               return Container(
                 margin: const EdgeInsets.only(bottom: 20),
                 child: LabelWithDropdown(
+                  key: UniqueKey(),
                   dropdownList: List.generate(
-                      widget.gameSectorImprovementValue.length, (valueIndex) => widget.gameSectorImprovementValue.values.elementAt(valueIndex)),
-                  labelText: widget.gameSectorImprovement.values.elementAt(sectorIndex),
+                    improvementTypes.length,
+                    (valueIndex) => improvementTypes[valueIndex].value,
+                  ),
+                  labelText: userProvider.objectifImprovement[sectorIndex].value!,
                   labelIndex: sectorIndex,
-                  selectedValue:
-                      widget.gameSectorImprovementValue.values.elementAt((userProvider.gameSectorResponse.values.elementAt(sectorIndex)) - 1),
+                  selectedValue: getSelectedValue(sectorIndex, userProvider),
                   onChange: (dropIndex, labelIndex) {
-                    userProvider.setGameSectorResponse(labelIndex, (dropIndex + 1));
+                    userProvider.setObjectiveImprovementResponse(
+                      userProvider.objectifImprovement[sectorIndex].id!,
+                      userProvider.objectifImprovement[sectorIndex].improvementType![dropIndex],
+                    );
                   },
                 ),
               );
@@ -135,5 +129,15 @@ class _FourthQuestionFormState extends State<FourthQuestionForm> {
         ],
       );
     });
+  }
+
+  String getSelectedValue(int index, QuestionProvider userProvider) {
+    String value = "";
+    for (var element in userProvider.objectifImprovement[index].improvementType!) {
+      if (element.id == userProvider.objectiveImprovementResponse[index].responseImprovementID) {
+        value = element.value;
+      }
+    }
+    return value;
   }
 }

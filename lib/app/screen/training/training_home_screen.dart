@@ -147,6 +147,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         return LoaderWrapper(
           isLoading: questionProvider.isLoading,
           child: Scaffold(
+            resizeToAvoidBottomInset: true,
             backgroundColor: ColorsPallete.blue80,
             appBar: AppBar(
               backgroundColor: ColorsPallete.blue80,

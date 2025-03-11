@@ -48,6 +48,7 @@ class _TestingHomeScreenState extends State<TestingHomeScreen> with SingleTicker
         }
       });
       return Scaffold(
+        // resizeToAvoidBottomInset: false,
         backgroundColor: ColorsPallete.white,
         body: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.light,

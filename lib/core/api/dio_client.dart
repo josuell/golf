@@ -31,18 +31,17 @@ class DioClient {
   Future<void> updateToken(newToken, newRefreshToken) async {
     await prefs.setStringValue(SharedPreferenceKey.accessToken, newToken);
     await prefs.setStringValue(SharedPreferenceKey.refreshToken, newRefreshToken);
-    _token = await prefs.getStringValue(SharedPreferenceKey.accessToken);
+    _token = (await prefs.isKeyExist(SharedPreferenceKey.accessToken) == false) ? "" : await prefs.getStringValue(SharedPreferenceKey.accessToken);
     _refreshToken = await prefs.getStringValue(SharedPreferenceKey.refreshToken);
   }
 
   Future<void> deleteToken() async {
-    await prefs.setStringValue(SharedPreferenceKey.accessToken, "");
-    await prefs.setStringValue(SharedPreferenceKey.refreshToken, "");
+    await prefs.deletePreferencesKey(SharedPreferenceKey.accessToken);
+    await prefs.deletePreferencesKey(SharedPreferenceKey.refreshToken);
   }
 
   Future<Dio> dio({String? resetPasswordToken = "", String? contentType}) async {
     await accessToken();
-    // api.options.headers['app-version'] = "${ConstantValue.appVersion}";
 
     api.interceptors.add(InterceptorsWrapper(onRequest: (options, handler) async {
       if (!options.path.contains('https')) {
@@ -64,14 +63,19 @@ class DioClient {
           await refreshToken();
           return handler.resolve(await _retry(error.requestOptions));
         }
-      } else if ((error.response!.data['message'].toString().contains("Connection closed") ||
-              error.response!.data['message'].toString().contains("Connection reset by peer")) &&
-          _retryAttempt < 3) {
-        _retryAttempt += 1;
-        return handler.resolve(await _retry(error.requestOptions));
       } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 2)) {
-      } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 3)) {}
-      return handler.next(error);
+      } else if (error.response?.statusCode == 401 && (error.response?.data['errorCode'] == 3)) {
+      } else if (error.response?.statusCode == 500) {
+        return handler.next(error);
+      } else {
+        if (error.response != null) {
+          if ((error.response!.data['message'].toString().contains("Connection reset by peer") && _retryAttempt < 3)) {
+            _retryAttempt += 1;
+            return handler.resolve(await _retry(error.requestOptions));
+          }
+        }
+        return handler.next(error);
+      }
     }));
     return api;
   }

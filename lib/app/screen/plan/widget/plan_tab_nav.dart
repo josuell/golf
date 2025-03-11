@@ -243,7 +243,7 @@ class _PlanTabNavState extends State<PlanTabNav> with SingleTickerProviderStateM
                               height: 4,
                             ),
                             Text(
-                              word.others,
+                              word.mental,
                               style: textTheme.labelLarge?.copyWith(
                                 overflow: TextOverflow.ellipsis,
                                 fontWeight: (selectedTypePlan == PlanTrainingType.other) ? FontWeight.bold : FontWeight.normal,

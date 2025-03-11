@@ -86,7 +86,7 @@ void main() async {
   FirebaseMessaging.onMessage.listen((message) {
     if (message.notification != null) {
       notificationTemplate.showSimpleNotification(
-        id: 0, // int.parse(message.messageId!),
+        id: 0,
         title: message.notification!.title,
         body: message.notification!.body,
         flutterNotification: notificationsPlugin,
@@ -182,7 +182,6 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   var isDeviceConnected = false;
   bool isAlertSet = false;
   void changeStatusBarColor() {
-    // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
     FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitDown,
@@ -286,22 +285,32 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
       data: MediaQuery.of(context).copyWith(
         textScaler: const TextScaler.linear(.95),
       ),
-      child: MaterialApp(
-        navigatorKey: navigatorKey,
-        debugShowCheckedModeBanner: false,
-        theme: TextAppTheme.appTheme,
-        localizationsDelegates: const [
-          AppLocalizations.delegate,
-          CountryLocalizations.delegate,
-          GlobalMaterialLocalizations.delegate,
-          GlobalCupertinoLocalizations.delegate,
-          GlobalWidgetsLocalizations.delegate,
-        ],
-        supportedLocales: const [
-          Locale('en'),
-          Locale('fr'),
-        ],
-        home: const SplashScreen(),
+      child: GestureDetector(
+        behavior: HitTestBehavior.opaque,
+        onTap: () {
+          FocusScopeNode currentFocus = FocusScope.of(context);
+
+          if (!currentFocus.hasPrimaryFocus && currentFocus.focusedChild != null) {
+            FocusManager.instance.primaryFocus!.unfocus();
+          }
+        },
+        child: MaterialApp(
+          navigatorKey: navigatorKey,
+          debugShowCheckedModeBanner: false,
+          theme: TextAppTheme.appTheme,
+          localizationsDelegates: const [
+            AppLocalizations.delegate,
+            CountryLocalizations.delegate,
+            GlobalMaterialLocalizations.delegate,
+            GlobalCupertinoLocalizations.delegate,
+            GlobalWidgetsLocalizations.delegate,
+          ],
+          supportedLocales: const [
+            Locale('en'),
+            Locale('fr'),
+          ],
+          home: const SplashScreen(),
+        ),
       ),
     );
   }

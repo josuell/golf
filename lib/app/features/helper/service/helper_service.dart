@@ -26,16 +26,16 @@ class UtilsService {
   Future<HomePageParameter> getParametersFromCache() async {
     try {
       var parameters = await prefs.getStringValue(SharedPreferenceKey.parameters);
-      return  HomePageParameter.fromJson(jsonDecode(parameters));
-    }catch(e){
+      dynamic jsonDecode = json.decode(parameters);
+      return HomePageParameter.fromJson(jsonDecode);
+    } catch (e) {
       rethrow;
     }
   }
 
-
-
   Future<void> setParametersFromCache(HomePageParameter parameters) async {
-    await prefs.setStringValue(SharedPreferenceKey.parameters, jsonEncode(parameters.toJson()));
+    String jsonEncode = json.encode(parameters.toJson());
+    await prefs.setStringValue(SharedPreferenceKey.parameters, jsonEncode);
   }
 
   Future<HomePageParameter> getParameters() async {
@@ -53,12 +53,11 @@ class UtilsService {
   Future<HomePageParameter> getParametersOnBoarding() async {
     try {
       HomePageParameter parameters;
-      if((await prefs.getStringValue(SharedPreferenceKey.accessToken)).compareTo('')==0) {
+      if ((await prefs.getStringValue(SharedPreferenceKey.accessToken)).compareTo('') == 0) {
         parameters = await getParameters();
-        setParametersFromCache(parameters);
-      }
-      else{
-        parameters= await getParametersFromCache();
+        await setParametersFromCache(parameters);
+      } else {
+        parameters = await getParametersFromCache();
       }
       return parameters;
     } catch (e) {

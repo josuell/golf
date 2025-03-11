@@ -49,12 +49,15 @@ class _TrainingPlanBlocState extends State<TrainingPlanBloc> {
                 ),
               ),
             ),
-            Text(
-              widget.title.toUpperCase(),
-              style: textTheme.titleSmall!.copyWith(
-                fontSize: 16,
+            Expanded(
+              child: Text(
+                widget.title.toUpperCase(),
+                maxLines: 1,
+                style: textTheme.titleSmall!.copyWith(
+                  fontSize: 16,
+                ),
+                overflow: TextOverflow.ellipsis,
               ),
-              overflow: TextOverflow.clip,
             ),
           ],
         ),

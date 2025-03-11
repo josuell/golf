@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:font_awesome_flutter/font_awesome_flutter.dart';
+import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 
 class AreaTextField extends StatefulWidget {
   final String? hintText;
@@ -52,16 +54,13 @@ class _AreaTextFieldState extends State<AreaTextField> {
               TextFormField(
                 controller: widget.controller,
                 initialValue: widget.initialText,
-                // onFieldSubmitted: ,
                 onChanged: (value) {
                   initialValue = value;
                   if (widget.onChange != null) {
-
                     widget.onChange!(value);
                   }
                 },
                 maxLines: null,
-                // minLines: 4,
                 style: widget.textStyle ?? textTheme.displayMedium,
                 keyboardType: TextInputType.multiline,
                 textInputAction: TextInputAction.newline,
@@ -78,13 +77,27 @@ class _AreaTextFieldState extends State<AreaTextField> {
               ),
               Positioned(
                 right: 1,
-                child: IconButton(
-                    onPressed: () {
-                      if (widget.onSubmit != null) {
-                        widget.onSubmit!(initialValue!);
-                      }
-                    },
-                    icon: const Icon(Icons.send)),
+                child: Padding(
+                  padding: const EdgeInsets.all(8.0),
+                  child: InkWell(
+                     onTap: (){
+                       if (widget.onSubmit != null) {
+                         widget.onSubmit!(initialValue!);
+                       }
+                     },
+                      child:
+                    ClipRRect(
+                      borderRadius: BorderRadius.circular(30.0),
+                      child: Container(
+                        alignment: Alignment.center,
+                        constraints: const BoxConstraints(maxWidth: 50, maxHeight: 30),
+                        color: ColorsPallete.green60,
+                        child: const Icon(FontAwesomeIcons.circleCheck,color: Colors.white,
+                        ),
+                      ),
+                    ),
+                  ),
+                ),
               ),
             ],
           ),
