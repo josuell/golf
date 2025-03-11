@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/svg.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-
 import '../../constants/app_icon_assets.dart';
 
 class AreaTextField extends StatefulWidget {
@@ -80,7 +78,7 @@ class _AreaTextFieldState extends State<AreaTextField> {
               Positioned(
                 right: 1,
                 child: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: InkWell(
                      onTap: (){
                        if (widget.onSubmit != null) {
@@ -88,21 +86,9 @@ class _AreaTextFieldState extends State<AreaTextField> {
                        }
                      },
                       child:
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(12.0),
-                      child: Container(
-                        alignment: Alignment.center,
-                        constraints: const BoxConstraints(maxWidth: 30, maxHeight: 30),
-                        color: ColorsPallete.green60,
-                        child:
-                        SvgPicture.asset(
-                          AppIconAssets.checkNote,
-                          colorFilter: const ColorFilter.mode(ColorsPallete.white , BlendMode.srcIn),
-                          height: 16,
-
-                        ),
+                      SvgPicture.asset(
+                        AppIconAssets.checkNote,
                       ),
-                    ),
                   ),
                 ),
               ),
