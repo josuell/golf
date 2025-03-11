@@ -38,6 +38,8 @@ class CustomTextButton extends StatelessWidget {
           child: Text(
             isUpperCase! ? text.toUpperCase() : text,
             textAlign: TextAlign.center,
+            maxLines: 1,
+            overflow: TextOverflow.ellipsis,
             style: (textStyle ?? Theme.of(context).textTheme.displayLarge!).copyWith(
               fontWeight: FontWeight.bold,
               color: foregroundColor,
