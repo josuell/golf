@@ -346,13 +346,11 @@ class _SpeedTestState extends State<SpeedTest> {
     );
   }
 
-  OverlayEntry? overlayEntryCategory;
-  final GlobalKey categoryButtonKey = GlobalKey();
-
   GestureDetector categoryDropdown() {
     AppLocalizations word = AppLocalizations.of(context)!;
     List<SpeedMetadata> categories = provider.categories;
-
+    OverlayEntry? overlayEntryCategory;
+    final GlobalKey categoryButtonKey = GlobalKey();
     void removeOverlay() {
       overlayEntryCategory?.remove();
       overlayEntryCategory = null;
@@ -388,16 +386,16 @@ class _SpeedTestState extends State<SpeedTest> {
                     ),
                     child: Scrollbar(
                       child: ListView.builder(
-                        padding: EdgeInsets.zero, // Supprime le padding du ListView
+                        padding: EdgeInsets.zero,
                         itemCount: categories.length,
                         itemBuilder: (context, index) {
                           final category = categories[index];
                           return Column(
-                            mainAxisSize: MainAxisSize.min, // Empêche l'expansion verticale
+                            mainAxisSize: MainAxisSize.min,
                             children: [
                               ListTile(
-                                dense: true, // Réduit l'espacement vertical
-                                contentPadding: const EdgeInsets.symmetric(horizontal: 8), // Ajuste le padding horizontal
+                                dense: true,
+                                contentPadding: const EdgeInsets.symmetric(horizontal: 8),
                                 title: Text(
                                   category.category,
                                   style: Theme.of(context).textTheme.displayLarge!.copyWith(
@@ -460,12 +458,11 @@ class _SpeedTestState extends State<SpeedTest> {
     );
   }
 
-  OverlayEntry? overlayEntrySpeed;
-  final GlobalKey speedButtonKey = GlobalKey();
-
   GestureDetector speedDropdown() {
     AppLocalizations word = AppLocalizations.of(context)!;
     List<String> speeds = provider.category != null ? provider.getListSpeeds() : [""];
+    OverlayEntry? overlayEntrySpeed;
+    final GlobalKey speedButtonKey = GlobalKey();
 
     void removeOverlay() {
       overlayEntrySpeed?.remove();
@@ -573,8 +570,6 @@ class _SpeedTestState extends State<SpeedTest> {
       ),
     );
   }
-
-
 
   Padding dropdownText(String value) {
     return Padding(

@@ -227,6 +227,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
           textScaler: const TextScaler.linear(.95),
         ),
         child: Scaffold(
+          // resizeToAvoidBottomInset: false,
           body: Consumer<PhysicTestingProvider>(
             builder: (BuildContext context, provider, Widget? child) {
               SchedulerBinding.instance.addPostFrameCallback(
@@ -414,13 +415,13 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
     return hintText;
   }
 
-  OverlayEntry? overlayEntry;
+
 
   GestureDetector dropdownHideUnderline(ScoreRangeModel? scoreRange, String hintValue) {
     bool isRangeNotNull = scoreRange != null;
     List<String> dropdownItems = isRangeNotNull ? scoreRange.getDropdownList() : genders;
     final buttonKey = GlobalKey();
-
+    OverlayEntry? overlayEntry;
     void removeOverlay() {
       overlayEntry?.remove();
       overlayEntry = null;
@@ -468,7 +469,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                             return ListTile(
                               contentPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 16),
                               visualDensity: VisualDensity.compact,
-                              dense: true, // Comprime encore plus la hauteur
+                              dense: true,
                               title: Text(
                                 value,
                                 softWrap: true,

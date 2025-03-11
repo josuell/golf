@@ -134,11 +134,13 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         textScaler: const TextScaler.linear(.95),
       ),
       child: Scaffold(
+        resizeToAvoidBottomInset: false,
         body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
           Future.delayed(const Duration(seconds: 3), () {
             if (planProvider.hasError || progressionProvider.hasError) {
               planProvider.resetError();
               progressionProvider.setError(false);
+
               DialogUtils.showMessageDialog(
                 context,
                 text: word.unexpectedError,

@@ -86,7 +86,7 @@ void main() async {
   FirebaseMessaging.onMessage.listen((message) {
     if (message.notification != null) {
       notificationTemplate.showSimpleNotification(
-        id: 0, // int.parse(message.messageId!),
+        id: 0,
         title: message.notification!.title,
         body: message.notification!.body,
         flutterNotification: notificationsPlugin,
@@ -182,7 +182,6 @@ class _InsideGolfAppState extends State<InsideGolfApp> {
   var isDeviceConnected = false;
   bool isAlertSet = false;
   void changeStatusBarColor() {
-    // FlutterStatusbarcolor.setStatusBarColor(Colors.transparent);
     FlutterStatusbarcolor.setNavigationBarColor(Colors.transparent);
     SystemChrome.setPreferredOrientations([
       DeviceOrientation.portraitDown,

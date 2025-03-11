@@ -93,6 +93,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
         }
       });
       return Scaffold(
+        resizeToAvoidBottomInset: true,
         body: MediaQuery(
           data: MediaQuery.of(context).copyWith(
             textScaler: const TextScaler.linear(.95),
