@@ -412,6 +412,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      key: const PageStorageKey('position-col'),
       children: [
         const SizedBox(
           height: 10,
@@ -544,6 +545,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      key: const PageStorageKey('move-col'),
       children: [
         const SizedBox(
           height: 10,
@@ -675,6 +677,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      key: const PageStorageKey('exercise-col'),
       children: [
         const SizedBox(
           height: 10,
