@@ -151,6 +151,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
               controller: _scrollController,
               children: [
                 GestureDetector(
+                  behavior: HitTestBehavior.translucent,
                   onTap: () {
                     setState(() {
                       isSelectionMode = false;

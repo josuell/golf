@@ -167,23 +167,21 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                   padding: const EdgeInsets.all(18),
                   child: Column(
                     children: [
-                      Expanded(
-                        child: CustomTextButton(
-                            text: word.chooseOffer,
-                            onPressed: () {
-                              // pushWithNavBar(
-                              //   context,
-                              //   MaterialPageRoute(
-                              //     builder: (builder) => PurchaseScreen(
-                              //       offerModel: OfferModel(
-                              //         title: "Premium",
-                              //         description: "Description de l'abonnement",
-                              //       ),
-                              //     ),
-                              //   ),
-                              // );
-                            }),
-                      ),
+                      CustomTextButton(
+                          text: word.chooseOffer,
+                          onPressed: () {
+                            // pushWithNavBar(
+                            //   context,
+                            //   MaterialPageRoute(
+                            //     builder: (builder) => PurchaseScreen(
+                            //       offerModel: OfferModel(
+                            //         title: "Premium",
+                            //         description: "Description de l'abonnement",
+                            //       ),
+                            //     ),
+                            //   ),
+                            // );
+                          }),
                       const SizedBox(
                         height: 10,
                       ),

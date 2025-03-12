@@ -13,7 +13,6 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/upload_video_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/dropdown/recorder_with_dropdown.dart';
-import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/area_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -134,7 +133,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         textScaler: const TextScaler.linear(.95),
       ),
       child: Scaffold(
-        resizeToAvoidBottomInset: false,
         body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
           Future.delayed(const Duration(seconds: 3), () {
             if (planProvider.hasError || progressionProvider.hasError) {
@@ -155,7 +153,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
             }
           });
           return LoaderWrapper(
-            isLoading: progressionProvider.isLoading && !_isLoading,
+            isLoading: progressionProvider.isLoading || _isLoading,
             child: SafeArea(
               child: Column(
                 children: [
@@ -163,74 +161,73 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     padding: const EdgeInsets.only(bottom: 16),
                     child: CustomAppBar(title: word.myTrainingNote),
                   ),
-                  _isLoading
-                      ? const Expanded(
-                          child: Center(
-                            child: Loader(),
-                          ),
-                        )
-                      : Expanded(
-                          child: ListView(
-                            shrinkWrap: true,
-                            controller: _scrollController,
-                            key: const PageStorageKey("main-scroll-key"),
-                            children: [
-                              Padding(
-                                padding: const EdgeInsets.symmetric(horizontal: 16),
-                                child: Container(
-                                  padding: const EdgeInsets.all(16),
-                                  decoration: BoxDecoration(
-                                    color: ColorsPallete.blue,
-                                    borderRadius: BorderRadius.circular(16),
-                                  ),
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.start,
-                                    children: [
-                                      Row(
-                                        children: [
-                                          SizedBox(
-                                            height: 50,
-                                            child: Image.asset(
-                                              widget.imageUrl,
-                                            ),
+                  Expanded(
+                    child: ListView.builder(
+                      // shrinkWrap: true,
+                      // controller: _scrollController,
+                      key: const PageStorageKey<String>("progression-note-main-scroll-key"),
+                      itemCount: 1,
+                      itemBuilder: (context, index) {
+                        return Column(
+                          children: [
+                            Padding(
+                              padding: const EdgeInsets.symmetric(horizontal: 16),
+                              child: Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  color: ColorsPallete.blue,
+                                  borderRadius: BorderRadius.circular(16),
+                                ),
+                                child: Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Row(
+                                      children: [
+                                        SizedBox(
+                                          height: 50,
+                                          child: Image.asset(
+                                            widget.imageUrl,
                                           ),
-                                          Text(
-                                            StringUtils.gameSectorText(
-                                              widget.sector,
-                                              word,
-                                            ),
-                                            style: textTheme.titleSmall,
+                                        ),
+                                        Text(
+                                          StringUtils.gameSectorText(
+                                            widget.sector,
+                                            word,
                                           ),
-                                        ],
-                                      ),
-                                      position(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      movement(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                      exerciseAndDrill(
-                                        planProvider,
-                                        progressionProvider,
-                                        textTheme,
-                                        word,
-                                      ),
-                                    ],
-                                  ),
+                                          style: textTheme.titleSmall,
+                                        ),
+                                      ],
+                                    ),
+                                    position(
+                                      planProvider,
+                                      progressionProvider,
+                                      textTheme,
+                                      word,
+                                    ),
+                                    movement(
+                                      planProvider,
+                                      progressionProvider,
+                                      textTheme,
+                                      word,
+                                    ),
+                                    exerciseAndDrill(
+                                      planProvider,
+                                      progressionProvider,
+                                      textTheme,
+                                      word,
+                                    ),
+                                  ],
                                 ),
                               ),
-                              const SizedBox(
-                                height: 30,
-                              )
-                            ],
-                          ),
-                        ),
+                            ),
+                            const SizedBox(
+                              height: 30,
+                            ),
+                          ],
+                        );
+                      },
+                    ),
+                  ),
                 ],
               ),
             ),
@@ -259,7 +256,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
         crossAxisCount: 3,
         crossAxisSpacing: 16,
       ),
-      key: const PageStorageKey("scrol-key-grid"),
+      key: PageStorageKey("scrol-$key-grid"),
       shrinkWrap: true,
       physics: const NeverScrollableScrollPhysics(),
       children: [

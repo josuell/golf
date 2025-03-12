@@ -80,15 +80,16 @@ class _AreaTextFieldState extends State<AreaTextField> {
                 child: Padding(
                   padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: InkWell(
-                     onTap: (){
-                       if (widget.onSubmit != null) {
-                         widget.onSubmit!(initialValue!);
-                       }
-                     },
-                      child:
-                      SvgPicture.asset(
-                        AppIconAssets.checkNote,
-                      ),
+                    onTap: () {
+                      if (widget.onSubmit != null) {
+                        if (initialValue != null) {
+                          widget.onSubmit!(initialValue!);
+                        }
+                      }
+                    },
+                    child: SvgPicture.asset(
+                      AppIconAssets.checkNote,
+                    ),
                   ),
                 ),
               ),
