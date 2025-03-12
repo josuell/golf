@@ -156,7 +156,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(8),
                         child: VideoDetailsPreview(
-                          isLocked: video!.isEnabled!,
+                          isLocked: !video!.isEnabled!,
                           defaultImageUrl: video!.videoThumbnail!,
                           onThumbnailClicked: () async {
                             String filename = video!.videoUrl!.split("/").last;
