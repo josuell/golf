@@ -204,6 +204,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
                                           child: ClipRRect(
                                             borderRadius: BorderRadius.circular(16),
                                             child: VideoDetailsPreview(
+                                              isLocked: false,
                                               defaultImageUrl: video.thumbnail!,
                                               onThumbnailClicked: () {
                                                 VideoUtils.displayVideo(
