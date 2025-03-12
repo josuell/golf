@@ -1,5 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
+import 'package:syncfusion_flutter_charts/charts.dart';
 
 class CustomBetterPlayer extends StatefulWidget {
   final BetterPlayerController controller;
@@ -36,8 +38,13 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
 
   @override
   Widget build(BuildContext context) {
-    return BetterPlayer(
-      controller: _betterPlayerController,
-    );
+    return Stack(children: [
+      BetterPlayer(
+        controller: _betterPlayerController,
+      ),
+      Positioned.fill(
+        child: LockedWidget(isLocal: true, defaultImageUrl: widget.thumbnailUrl!),
+      ),
+    ]);
   }
 }
