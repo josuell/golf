@@ -196,6 +196,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
                                             videoUuid: progressionProvider.swingVideos.first.uuid,
                                             videoUrl: progressionProvider.swingVideos.first.videoUrl,
                                             videoThumbnail: progressionProvider.swingVideos.first.videoThumbnail,
+                                            isEnabled: true,
                                           )
                                         : null,
                                     onSelectionMode: (mode) {
@@ -220,6 +221,7 @@ class _ProgressionScreenState extends State<ProgressionScreen> with TickerProvid
                                             videoUuid: progressionProvider.swingVideos.last.uuid,
                                             videoUrl: progressionProvider.swingVideos.last.videoUrl,
                                             videoThumbnail: progressionProvider.swingVideos.last.videoThumbnail,
+                                            isEnabled: true,
                                           )
                                         : null,
                                     onSelectionMode: (mode) {
