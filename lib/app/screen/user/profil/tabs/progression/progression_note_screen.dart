@@ -38,7 +38,7 @@ class ProgressionNoteScreen extends StatefulWidget {
 
 class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   bool modeSelection = false;
-  final ScrollController _scrollController = ScrollController();
+  final ScrollController _scrollController = ScrollController(keepScrollOffset: true);
   ProgressionNoteModel? _position = ProgressionNoteModel(
     noteType: ProgressionNoteType.position,
     details: NoteModel(
@@ -63,7 +63,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
       videos: [],
     ),
   );
-  bool _isLoading = true;
 
   @override
   void initState() {
@@ -84,32 +83,27 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
     Future.wait([
       planProvider.getMenuImportList(),
       getNote(),
-    ]).then((value) {
-      setState(() {
-        _isLoading = false;
-      });
-    });
+    ]);
   }
 
   Future<void> getNote() async {
     var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     await progressionProvider.getNote(widget.sector).then((value) {
-      setState(() {
-        for (var element in progressionProvider.progressionNoteList) {
-          switch (element.noteType) {
-            case ProgressionNoteType.position:
-              _position = element;
-              break;
-            case ProgressionNoteType.movement:
-              _movement = element;
-              break;
-            case ProgressionNoteType.exerciseAndDrill:
-              _exercise = element;
-              break;
-            default:
-          }
+
+      for (var element in progressionProvider.progressionNoteList) {
+        switch (element.noteType) {
+          case ProgressionNoteType.position:
+            _position = element;
+            break;
+          case ProgressionNoteType.movement:
+            _movement = element;
+            break;
+          case ProgressionNoteType.exerciseAndDrill:
+            _exercise = element;
+            break;
+          default:
         }
-      });
+      }
     });
   }
 
@@ -128,112 +122,108 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return MediaQuery(
-      data: MediaQuery.of(context).copyWith(
-        textScaler: const TextScaler.linear(.95),
-      ),
-      child: Scaffold(
-        body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
-          Future.delayed(const Duration(seconds: 3), () {
-            if (planProvider.hasError || progressionProvider.hasError) {
-              planProvider.resetError();
-              progressionProvider.setError(false);
+    return Scaffold(
+      body: Consumer2<PlanProvider, ProgressionProvider>(builder: (context, planProvider, progressionProvider, _) {
+        Future.delayed(const Duration(seconds: 3), () {
+          if (planProvider.hasError || progressionProvider.hasError) {
+            planProvider.resetError();
+            progressionProvider.setError(false);
 
-              DialogUtils.showMessageDialog(
-                context,
-                text: word.unexpectedError,
-                primaryButtonText: AppLocalizations.of(context)!.reload,
-                primaryButtonColor: ColorsPallete.blue80,
-                secondaryButtonText: AppLocalizations.of(context)!.close,
-                dialogType: DialogType.error,
-                primaryButtonAction: (context) {
-                  getData();
-                },
-              );
-            }
-          });
-          return LoaderWrapper(
-            isLoading: progressionProvider.isLoading || _isLoading,
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.unexpectedError,
+              primaryButtonText: AppLocalizations.of(context)!.reload,
+              primaryButtonColor: ColorsPallete.blue80,
+              secondaryButtonText: AppLocalizations.of(context)!.close,
+              dialogType: DialogType.error,
+              primaryButtonAction: (context) {
+                getData();
+              },
+            );
+          }
+        });
+        return MediaQuery(
+          data: MediaQuery.of(context).copyWith(
+            textScaler: const TextScaler.linear(.95),
+          ),
+          child: LoaderWrapper(
+            isLoading: progressionProvider.isLoading || planProvider.isLoading,
             child: SafeArea(
               child: Column(
+                key: const PageStorageKey("first-col"),
                 children: [
                   Padding(
                     padding: const EdgeInsets.only(bottom: 16),
                     child: CustomAppBar(title: word.myTrainingNote),
                   ),
                   Expanded(
-                    child: ListView.builder(
-                      // shrinkWrap: true,
-                      // controller: _scrollController,
-                      key: const PageStorageKey<String>("progression-note-main-scroll-key"),
-                      itemCount: 1,
-                      itemBuilder: (context, index) {
-                        return Column(
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.symmetric(horizontal: 16),
-                              child: Container(
-                                padding: const EdgeInsets.all(16),
-                                decoration: BoxDecoration(
-                                  color: ColorsPallete.blue,
-                                  borderRadius: BorderRadius.circular(16),
-                                ),
-                                child: Column(
-                                  crossAxisAlignment: CrossAxisAlignment.start,
-                                  children: [
-                                    Row(
-                                      children: [
-                                        SizedBox(
-                                          height: 50,
-                                          child: Image.asset(
-                                            widget.imageUrl,
-                                          ),
+                    child:SingleChildScrollView(
+                        key: const PageStorageKey('progression-note-child-scroll-key'),
+                      child: Column(
+                        children: [
+                          Padding(
+                            padding: const EdgeInsets.symmetric(horizontal: 16),
+                            child: Container(
+                              padding: const EdgeInsets.all(16),
+                              decoration: BoxDecoration(
+                                color: ColorsPallete.blue,
+                                borderRadius: BorderRadius.circular(16),
+                              ),
+                              child: Column(
+                                crossAxisAlignment: CrossAxisAlignment.start,
+                                children: [
+                                  Row(
+                                    children: [
+                                      SizedBox(
+                                        height: 50,
+                                        child: Image.asset(
+                                          widget.imageUrl,
                                         ),
-                                        Text(
-                                          StringUtils.gameSectorText(
-                                            widget.sector,
-                                            word,
-                                          ),
-                                          style: textTheme.titleSmall,
+                                      ),
+                                      Text(
+                                        StringUtils.gameSectorText(
+                                          widget.sector,
+                                          word,
                                         ),
-                                      ],
-                                    ),
-                                    position(
-                                      planProvider,
-                                      progressionProvider,
-                                      textTheme,
-                                      word,
-                                    ),
-                                    movement(
-                                      planProvider,
-                                      progressionProvider,
-                                      textTheme,
-                                      word,
-                                    ),
-                                    exerciseAndDrill(
-                                      planProvider,
-                                      progressionProvider,
-                                      textTheme,
-                                      word,
-                                    ),
-                                  ],
-                                ),
+                                        style: textTheme.titleSmall,
+                                      ),
+                                    ],
+                                  ),
+                                  position(
+                                    planProvider,
+                                    progressionProvider,
+                                    textTheme,
+                                    word,
+                                  ),
+                                  movement(
+                                    planProvider,
+                                    progressionProvider,
+                                    textTheme,
+                                    word,
+                                  ),
+                                  exerciseAndDrill(
+                                    planProvider,
+                                    progressionProvider,
+                                    textTheme,
+                                    word,
+                                  ),
+                                ],
                               ),
                             ),
-                            const SizedBox(
-                              height: 30,
-                            ),
-                          ],
-                        );
-                      },
+                          ),
+                          const SizedBox(
+                            height: 30,
+                          ),
+                        ],
+                      ),
                     ),
                   ),
                 ],
               ),
             ),
-          );
-        }),
-      ),
+          ),
+        );
+      }),
     );
   }
 
@@ -258,6 +248,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
       ),
       key: PageStorageKey("scrol-$key-grid"),
       shrinkWrap: true,
+      controller: _scrollController,
       physics: const NeverScrollableScrollPhysics(),
       children: [
         UploadVideoButton(
@@ -369,6 +360,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
 
   Future<void> sendData(Map<String, dynamic> data, ProgressionProvider progressionProvider) async {
     var body = FormData.fromMap(data);
+
     await progressionProvider.sendNote(body, fetchError: false).then((value) {
       getNote();
     }).catchError((value) {
@@ -412,6 +404,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      key: const PageStorageKey('position-col'),
       children: [
         const SizedBox(
           height: 10,
@@ -544,6 +537,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      key: const PageStorageKey('move-col'),
       children: [
         const SizedBox(
           height: 10,
@@ -675,6 +669,7 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   ) {
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
+      key: const PageStorageKey('exercise-col'),
       children: [
         const SizedBox(
           height: 10,
