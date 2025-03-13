@@ -50,8 +50,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
             Container(
               padding: const EdgeInsets.all(12),
               width: double.maxFinite,
-              decoration: BoxDecoration(
-                  color: Colors.white, border: Border.all(color: ColorsPallete.green60, width: 2), borderRadius: BorderRadius.circular(16)),
+              decoration: BoxDecoration(color: Colors.white, border: Border.all(color: ColorsPallete.green60, width: 2), borderRadius: BorderRadius.circular(16)),
               child: Column(
                 children: [
                   Text(
@@ -137,6 +136,8 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: List.generate(list.length, (index) {
                             OfferPlanModel plan = list[index];
+                            bool isOnlyTitle = plan.descriptions.isEmpty;
+                            String title = isOnlyTitle ? plan.title : "${plan.title} :";
                             return Row(
                               mainAxisAlignment: MainAxisAlignment.spaceBetween,
                               crossAxisAlignment: CrossAxisAlignment.start,
@@ -154,7 +155,7 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                       ),
                                       Expanded(
                                         child: Text(
-                                          "${plan.title} :",
+                                          title,
                                           overflow: TextOverflow.clip,
                                           style: theme.displayMedium!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
                                         ),
@@ -162,19 +163,20 @@ class _SubscriptionTabScreenState extends State<SubscriptionTabScreen> {
                                     ],
                                   ),
                                 ),
-                                SizedBox(
-                                  width: (MediaQuery.of(context).size.width / 2) - 50,
-                                  child: Column(
-                                    crossAxisAlignment: CrossAxisAlignment.end,
-                                    children: List.generate(plan.descriptions.length, (index) {
-                                      return Text(
-                                        plan.descriptions[index],
-                                        textAlign: TextAlign.end,
-                                        style: theme.labelSmall!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
-                                      );
-                                    }),
-                                  ),
-                                )
+                                if (!isOnlyTitle)
+                                  SizedBox(
+                                    width: (MediaQuery.of(context).size.width / 2) - 50,
+                                    child: Column(
+                                      crossAxisAlignment: CrossAxisAlignment.end,
+                                      children: List.generate(plan.descriptions.length, (index) {
+                                        return Text(
+                                          plan.descriptions[index],
+                                          textAlign: TextAlign.end,
+                                          style: theme.labelSmall!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                                        );
+                                      }),
+                                    ),
+                                  )
                               ],
                             );
                           })),

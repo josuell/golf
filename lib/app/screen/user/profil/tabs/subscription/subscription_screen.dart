@@ -29,22 +29,24 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
   int _index = 0;
   List<Widget>? subscriptionScreens;
   List<List<SubscriptionOfferModel>>? lastOffersSelected;
+  late List<SubscriptionModel> details;
 
   @override
   void initState() {
     super.initState();
-    lastOffersSelected = List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
-      var subscription = SubscriptionModel.defaultSubscriptions[index];
+    details = SubscriptionModel.getSubscriptionDetails(context);
+    lastOffersSelected = List.generate(details.length, (index) {
+      var subscription = details[index];
       if (subscription.fixedPrice) {
         return subscription.offers!;
       }
       return [subscription.offers!.first];
     });
-    subscriptionScreens = List.generate(SubscriptionModel.defaultSubscriptions.length, (index) {
+    subscriptionScreens = List.generate(details.length, (index) {
       return SubscriptionTabScreen(
-        subscription: SubscriptionModel.defaultSubscriptions[index],
+        subscription: details[index],
         offerSelected: (value) {
-          var subscription = SubscriptionModel.defaultSubscriptions[index];
+          var subscription = details[index];
           if (!subscription.fixedPrice) {
             setState(() {
               lastOffersSelected![index] = [value];
@@ -54,7 +56,7 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
         },
       );
     });
-    offers = SubscriptionModel.defaultSubscriptions[0].offers!;
+    offers = details[0].offers!;
     _tabController = TabController(length: 2, vsync: this);
     _tabController.addListener(_tabIndexChanged);
   }
@@ -78,7 +80,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-
     return MediaQuery(
       data: MediaQuery.of(context).copyWith(
         textScaler: const TextScaler.linear(.95),
@@ -132,18 +133,16 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
                                   indicator: BoxDecoration(
                                     borderRadius: BorderRadius.circular(12),
                                     color: Colors.white,
-                                    boxShadow: [
-                                      BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))
-                                    ],
+                                    boxShadow: [BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))],
                                   ),
                                   unselectedLabelColor: ColorsPallete.gray70,
                                   labelColor: ColorsPallete.green60,
                                   labelStyle: textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
                                   tabAlignment: TabAlignment.fill,
                                   tabs: List.generate(
-                                    SubscriptionModel.defaultSubscriptions.length,
+                                    details.length,
                                     (index) {
-                                      return Text(SubscriptionModel.defaultSubscriptions[index].name.toUpperCase());
+                                      return Text(details[index].name.toUpperCase());
                                     },
                                   ),
                                 ),
