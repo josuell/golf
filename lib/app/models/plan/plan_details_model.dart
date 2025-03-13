@@ -50,7 +50,7 @@ class PlanDetailsModel {
     this.isWeekly = false,
     this.navigation,
     this.trainingType,
-    this.isEnabled = true,
+    this.isEnabled = false,
   });
 
   PlanDetailsModel.fromJson(Map<String, dynamic> json) {
@@ -76,7 +76,7 @@ class PlanDetailsModel {
     trainingRemainingDuration = json["trainingRemainingDuration"] ?? 0;
     isWeekly = json["isWeekly"];
     navigation = json["navigation"];
-    isEnabled = json["isEnabled"] ?? true;
+    isEnabled = json["isEnabled"] ?? false;
     trainingType = navigationType(json["navigationId"]);
   }
 
