@@ -8,43 +8,55 @@ import '../../constants/app_icon_assets.dart';
 import 'custom_cached_image.dart';
 
 class LockedWidget extends StatelessWidget {
-  final bool isLocal;
-  final String defaultImageUrl;
-  final double lockIconSize;
-  const LockedWidget({super.key, required this.isLocal, required this.defaultImageUrl, this.lockIconSize = 65});
+  final bool? isLocal;
+  final String? defaultImageUrl;
+  final double? lockIconSize;
+  final void Function()? onLockedClicked;
+  const LockedWidget({
+    super.key,
+    this.isLocal = false,
+    this.defaultImageUrl = "",
+    this.lockIconSize = 65,
+    this.onLockedClicked,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Stack(
-      fit: StackFit.expand,
-      children: [
-        ClipRRect(
-          borderRadius: BorderRadius.circular(16),
-          child: isLocal
-              ? Image.file(
-                  File(defaultImageUrl),
-                  fit: BoxFit.cover,
+    return GestureDetector(
+      onTap: onLockedClicked,
+      child: Stack(
+        fit: StackFit.expand,
+        children: [
+          defaultImageUrl!.isNotEmpty
+              ? ClipRRect(
+                  borderRadius: BorderRadius.circular(16),
+                  child: isLocal!
+                      ? Image.file(
+                          File(defaultImageUrl!),
+                          fit: BoxFit.cover,
+                        )
+                      : CustomCachedImage(
+                          imageUrl: defaultImageUrl!,
+                        ),
                 )
-              : CustomCachedImage(
-                  imageUrl: defaultImageUrl,
-                ),
-        ),
-        Container(
-          decoration: BoxDecoration(
-            borderRadius: BorderRadius.circular(16),
-            color: ColorsPallete.blue80.withOpacity(.6),
-          ),
-        ),
-        Positioned.fill(
-          child: Center(
-            child: SvgPicture.asset(
-              AppIconAssets.lockIcon2,
-              width: lockIconSize,
-              height: lockIconSize,
+              : Container(),
+          Container(
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              color: ColorsPallete.blue80.withOpacity(.6),
             ),
           ),
-        )
-      ],
+          Positioned.fill(
+            child: Center(
+              child: SvgPicture.asset(
+                AppIconAssets.lockIcon2,
+                width: lockIconSize,
+                height: lockIconSize,
+              ),
+            ),
+          )
+        ],
+      ),
     );
   }
 }

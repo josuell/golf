@@ -98,10 +98,10 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
         _betterPlayerController.pause();
       }
     } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
-      _betterPlayerController.play();
-      setState(() {
+      if (widget.trajectory.details!.video!.isFavorite!) {
         forcePlay = true;
-      });
+        _betterPlayerController.play();
+      }
     }
   }
 

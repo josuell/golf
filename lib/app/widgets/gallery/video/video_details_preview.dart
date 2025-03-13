@@ -1,13 +1,12 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:provider/provider.dart';
 
 class VideoDetailsPreview extends StatefulWidget {
   final bool? isLocked;
@@ -67,6 +66,18 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
         isLocal: isLocal,
         defaultImageUrl: widget.defaultImageUrl,
         lockIconSize: widget.lockIconSize,
+        onLockedClicked: () {
+          var provider = Provider.of<HelperProvider>(context, listen: false);
+          var tabController = provider.persistentTabController;
+          if (tabController != null) {
+            tabController.jumpToTab(
+              BottomTabbarConstants.profil,
+            );
+            provider.jumpToTab(
+              ProfilTabbarConstants.subscribe,
+            );
+          }
+        },
       ),
     );
   }
