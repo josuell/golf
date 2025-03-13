@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
@@ -6,6 +7,7 @@ import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -25,7 +27,7 @@ class SubscriptionScreen extends StatefulWidget {
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTickerProviderStateMixin {
   List<SubscriptionOfferModel> offers = [];
-  late TabController _tabController;
+  TabController? _tabController;
   int _index = 0;
   List<Widget>? subscriptionScreens;
   List<List<SubscriptionOfferModel>>? lastOffersSelected;
@@ -34,44 +36,46 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
   @override
   void initState() {
     super.initState();
-    details = SubscriptionModel.getSubscriptionDetails(context);
-    lastOffersSelected = List.generate(details.length, (index) {
-      var subscription = details[index];
-      if (subscription.fixedPrice) {
-        return subscription.offers!;
-      }
-      return [subscription.offers!.first];
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      details = SubscriptionModel.getSubscriptionDetails(context);
+      lastOffersSelected = List.generate(details.length, (index) {
+        var subscription = details[index];
+        if (subscription.fixedPrice) {
+          return subscription.offers!;
+        }
+        return [subscription.offers!.first];
+      });
+      subscriptionScreens = List.generate(details.length, (index) {
+        return SubscriptionTabScreen(
+          subscription: details[index],
+          offerSelected: (value) {
+            var subscription = details[index];
+            if (!subscription.fixedPrice) {
+              setState(() {
+                lastOffersSelected![index] = [value];
+                offers = [value];
+              });
+            }
+          },
+        );
+      });
+      offers = details[0].offers!;
+      _tabController = TabController(length: 2, vsync: this);
+      _tabController!.addListener(_tabIndexChanged);
     });
-    subscriptionScreens = List.generate(details.length, (index) {
-      return SubscriptionTabScreen(
-        subscription: details[index],
-        offerSelected: (value) {
-          var subscription = details[index];
-          if (!subscription.fixedPrice) {
-            setState(() {
-              lastOffersSelected![index] = [value];
-              offers = [value];
-            });
-          }
-        },
-      );
-    });
-    offers = details[0].offers!;
-    _tabController = TabController(length: 2, vsync: this);
-    _tabController.addListener(_tabIndexChanged);
   }
 
   @override
   void dispose() {
-    _tabController.removeListener(_tabIndexChanged);
+    _tabController!.removeListener(_tabIndexChanged);
     super.dispose();
   }
 
   _tabIndexChanged() {
-    if (_tabController.indexIsChanging) {
+    if (_tabController!.indexIsChanging) {
       setState(() {
-        _index = _tabController.index;
-        offers = lastOffersSelected![_tabController.index];
+        _index = _tabController!.index;
+        offers = lastOffersSelected![_tabController!.index];
       });
     }
   }
@@ -87,118 +91,125 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> with SingleTick
       child: Scaffold(
         body: AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.dark,
-          child: Column(
-            children: [
-              Expanded(
-                child: CustomScrollView(
-                  slivers: [
-                    SliverAppBar(
-                      expandedHeight: MediaQuery.of(context).size.height * 0.35,
-                      pinned: true,
-                      automaticallyImplyLeading: false,
-                      elevation: 0,
-                      flexibleSpace: Stack(children: [
-                        FlexibleSpaceBar(
-                          background: Image.asset(
-                            AppImageAssets.photo2,
-                            fit: BoxFit.cover,
-                          ),
-                        ),
-                        if (widget.isFromPhysic!)
-                          Padding(
-                            padding: const EdgeInsets.symmetric(vertical: 30.0),
-                            child: CustomAppBar(
-                              onPressed: () {
-                                Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
-                              },
-                            ),
-                          ),
-                      ]),
-                    ),
-                    SliverList(
-                      delegate: SliverChildListDelegate(
-                        [
-                          Column(
-                            children: [
-                              Container(
-                                height: 49,
-                                width: double.maxFinite,
-                                margin: const EdgeInsets.all(15),
-                                padding: const EdgeInsets.all(8),
-                                decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.gray),
-                                child: TabBar(
-                                  controller: _tabController,
-                                  dividerColor: Colors.transparent,
-                                  indicatorSize: TabBarIndicatorSize.tab,
-                                  indicator: BoxDecoration(
-                                    borderRadius: BorderRadius.circular(12),
-                                    color: Colors.white,
-                                    boxShadow: [BoxShadow(blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))],
-                                  ),
-                                  unselectedLabelColor: ColorsPallete.gray70,
-                                  labelColor: ColorsPallete.green60,
-                                  labelStyle: textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
-                                  tabAlignment: TabAlignment.fill,
-                                  tabs: List.generate(
-                                    details.length,
-                                    (index) {
-                                      return Text(details[index].name.toUpperCase());
+          child: _tabController == null
+              ? const Center(
+                  child: Loader(),
+                )
+              : Column(
+                  children: [
+                    Expanded(
+                      child: CustomScrollView(
+                        slivers: [
+                          SliverAppBar(
+                            expandedHeight: MediaQuery.of(context).size.height * 0.35,
+                            pinned: true,
+                            automaticallyImplyLeading: false,
+                            elevation: 0,
+                            flexibleSpace: Stack(children: [
+                              FlexibleSpaceBar(
+                                background: Image.asset(
+                                  AppImageAssets.photo2,
+                                  fit: BoxFit.cover,
+                                ),
+                              ),
+                              if (widget.isFromPhysic!)
+                                Padding(
+                                  padding: const EdgeInsets.symmetric(vertical: 30.0),
+                                  child: CustomAppBar(
+                                    onPressed: () {
+                                      Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
                                     },
                                   ),
                                 ),
-                              ),
-                              subscriptionScreens![_index],
-                              Padding(
-                                padding: const EdgeInsets.all(8),
-                                child: questionsContainer(context: context),
-                              )
-                            ],
+                            ]),
+                          ),
+                          SliverList(
+                            delegate: SliverChildListDelegate(
+                              [
+                                Column(
+                                  children: [
+                                    Container(
+                                      height: 49,
+                                      width: double.maxFinite,
+                                      margin: const EdgeInsets.all(15),
+                                      padding: const EdgeInsets.all(8),
+                                      decoration: BoxDecoration(borderRadius: BorderRadius.circular(16), color: ColorsPallete.gray),
+                                      child: TabBar(
+                                        controller: _tabController,
+                                        dividerColor: Colors.transparent,
+                                        indicatorSize: TabBarIndicatorSize.tab,
+                                        indicator: BoxDecoration(
+                                          borderRadius: BorderRadius.circular(12),
+                                          color: Colors.white,
+                                          boxShadow: [
+                                            BoxShadow(
+                                                blurRadius: 5, offset: const Offset(0, 4), spreadRadius: 0, color: Colors.black.withOpacity(0.06))
+                                          ],
+                                        ),
+                                        unselectedLabelColor: ColorsPallete.gray70,
+                                        labelColor: ColorsPallete.green60,
+                                        labelStyle: textTheme.displaySmall!.copyWith(color: ColorsPallete.green60),
+                                        tabAlignment: TabAlignment.fill,
+                                        tabs: List.generate(
+                                          details.length,
+                                          (index) {
+                                            return Text(details[index].name.toUpperCase());
+                                          },
+                                        ),
+                                      ),
+                                    ),
+                                    subscriptionScreens![_index],
+                                    Padding(
+                                      padding: const EdgeInsets.all(8),
+                                      child: questionsContainer(context: context),
+                                    )
+                                  ],
+                                ),
+                              ],
+                            ),
                           ),
                         ],
                       ),
                     ),
+                    SafeArea(
+                      top: false,
+                      child: Padding(
+                        padding: const EdgeInsets.all(18),
+                        child: Column(
+                          children: [
+                            CustomTextButton(
+                                text: word.chooseOffer,
+                                onPressed: () {
+                                  // pushWithNavBar(
+                                  //   context,
+                                  //   MaterialPageRoute(
+                                  //     builder: (builder) => PurchaseScreen(
+                                  //       offerModel: OfferModel(
+                                  //         title: "Premium",
+                                  //         description: "Description de l'abonnement",
+                                  //       ),
+                                  //     ),
+                                  //   ),
+                                  // );
+                                }),
+                            const SizedBox(
+                              height: 10,
+                            ),
+                            SizedBox(
+                              width: MediaQuery.of(context).size.width * 0.8,
+                              child: Text(
+                                word.chooseOfferDescription,
+                                style: textTheme.displaySmall,
+                                textAlign: TextAlign.center,
+                                overflow: TextOverflow.clip,
+                              ),
+                            )
+                          ],
+                        ),
+                      ),
+                    ),
                   ],
                 ),
-              ),
-              SafeArea(
-                top: false,
-                child: Padding(
-                  padding: const EdgeInsets.all(18),
-                  child: Column(
-                    children: [
-                      CustomTextButton(
-                          text: word.chooseOffer,
-                          onPressed: () {
-                            // pushWithNavBar(
-                            //   context,
-                            //   MaterialPageRoute(
-                            //     builder: (builder) => PurchaseScreen(
-                            //       offerModel: OfferModel(
-                            //         title: "Premium",
-                            //         description: "Description de l'abonnement",
-                            //       ),
-                            //     ),
-                            //   ),
-                            // );
-                          }),
-                      const SizedBox(
-                        height: 10,
-                      ),
-                      SizedBox(
-                        width: MediaQuery.of(context).size.width * 0.8,
-                        child: Text(
-                          word.chooseOfferDescription,
-                          style: textTheme.displaySmall,
-                          textAlign: TextAlign.center,
-                          overflow: TextOverflow.clip,
-                        ),
-                      )
-                    ],
-                  ),
-                ),
-              ),
-            ],
-          ),
         ),
       ),
     );

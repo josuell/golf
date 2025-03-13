@@ -117,7 +117,7 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
                       imageUrl: stepPlan.thumbnail,
                       videoUuid: "",
                       title: stepPlan.title,
-                      checkList:const [] /*stepPlan.informations*/,
+                      checkList: const [] /*stepPlan.informations*/,
                       checkAll: true,
                       isFavorite: false,
                       duration: stepPlan.totalVideoDuration,

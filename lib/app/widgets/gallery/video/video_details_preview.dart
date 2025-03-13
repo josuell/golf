@@ -70,11 +70,11 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
           var provider = Provider.of<HelperProvider>(context, listen: false);
           var tabController = provider.persistentTabController;
           if (tabController != null) {
-            tabController.jumpToTab(
-              BottomTabbarConstants.profil,
-            );
             provider.jumpToTab(
               ProfilTabbarConstants.subscribe,
+            );
+            tabController.jumpToTab(
+              BottomTabbarConstants.profil,
             );
           }
         },

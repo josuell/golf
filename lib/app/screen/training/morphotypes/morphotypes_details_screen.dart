@@ -98,7 +98,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
         _betterPlayerController.pause();
       }
     } else if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
-      if (widget.trajectory.details!.video!.isFavorite!) {
+      if (widget.trajectory.details!.video!.isEnabled!) {
         forcePlay = true;
         _betterPlayerController.play();
       }
@@ -161,6 +161,7 @@ class _MorphotypesDetailsScreenState extends State<MorphotypesDetailsScreen> {
                           child: ListView(
                             children: [
                               CustomBetterPlayer(
+                                isLocked: !widget.trajectory.details!.video!.isEnabled!,
                                 controller: _betterPlayerController,
                                 thumbnailUrl: widget.trajectory.details!.video!.thumbnail!,
                               ),

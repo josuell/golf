@@ -50,16 +50,17 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
         visible: widget.isLocked!,
         child: Positioned.fill(
           child: LockedWidget(
+            borderRadius: BorderRadius.zero,
             defaultImageUrl: widget.thumbnailUrl,
             onLockedClicked: () {
               var provider = Provider.of<HelperProvider>(context, listen: false);
               var tabController = provider.persistentTabController;
               if (tabController != null) {
-                tabController.jumpToTab(
-                  BottomTabbarConstants.profil,
-                );
                 provider.jumpToTab(
                   ProfilTabbarConstants.subscribe,
+                );
+                tabController.jumpToTab(
+                  BottomTabbarConstants.profil,
                 );
               }
             },

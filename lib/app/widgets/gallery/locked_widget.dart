@@ -12,12 +12,14 @@ class LockedWidget extends StatelessWidget {
   final String? defaultImageUrl;
   final double? lockIconSize;
   final void Function()? onLockedClicked;
+  final BorderRadiusGeometry? borderRadius;
   const LockedWidget({
     super.key,
     this.isLocal = false,
     this.defaultImageUrl = "",
     this.lockIconSize = 65,
     this.onLockedClicked,
+    this.borderRadius,
   });
 
   @override
@@ -29,7 +31,7 @@ class LockedWidget extends StatelessWidget {
         children: [
           defaultImageUrl!.isNotEmpty
               ? ClipRRect(
-                  borderRadius: BorderRadius.circular(16),
+                  borderRadius: borderRadius ?? BorderRadius.circular(16),
                   child: isLocal!
                       ? Image.file(
                           File(defaultImageUrl!),
@@ -42,7 +44,7 @@ class LockedWidget extends StatelessWidget {
               : Container(),
           Container(
             decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
+              borderRadius: borderRadius ?? BorderRadius.circular(16),
               color: ColorsPallete.blue80.withOpacity(.6),
             ),
           ),
