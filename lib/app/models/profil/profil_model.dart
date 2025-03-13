@@ -16,6 +16,7 @@ class ProfilModel {
   late int? trainingCount;
   late int? trainingElapsedTime;
   late UserParametersModel? userParameters;
+  bool? isSubscribed ;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -34,6 +35,7 @@ class ProfilModel {
       trainingElapsedTime: json["trainingElapsedTime"] ?? 0,
       createdAt: FormatStringUtils.formattedDateString(json["createdAt"] ?? DateTime.now().toString()),
       userParameters: json["userParameters"] != null ? UserParametersModel.fromJson(json["userParameters"]) : UserParametersModel(),
+      // isSubscribed: json["isSubscribed"] ?? false,
     );
   }
 
@@ -53,6 +55,7 @@ class ProfilModel {
     this.trainingCount = 0,
     this.trainingElapsedTime = 0,
     this.userParameters,
+    this.isSubscribed=false,
   });
 }
 
