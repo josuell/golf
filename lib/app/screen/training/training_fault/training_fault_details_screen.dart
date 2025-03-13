@@ -215,6 +215,7 @@ class _TrainingFaultDetailsScreenState extends State<TrainingFaultDetailsScreen>
                                           margin: const EdgeInsets.only(bottom: 16),
                                           child: CorrectionListTile(
                                             title: solution.title,
+                                            isEnabled: solution.video.isEnabled,
                                             onFavorite: (isFavorite) async {
                                               setState(() {
                                                 solution.video.setFavorite = isFavorite;
