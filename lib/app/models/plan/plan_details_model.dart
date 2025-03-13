@@ -76,7 +76,7 @@ class PlanDetailsModel {
     trainingRemainingDuration = json["trainingRemainingDuration"] ?? 0;
     isWeekly = json["isWeekly"];
     navigation = json["navigation"];
-    navigation = json["isEnabled"] ?? true;
+    isEnabled = json["isEnabled"] ?? true;
     trainingType = navigationType(json["navigationId"]);
   }
 

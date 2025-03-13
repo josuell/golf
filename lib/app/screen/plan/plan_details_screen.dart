@@ -273,6 +273,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                             child: Positioned.fill(
                               child: LockedWidget(
                                 defaultImageUrl: planProvider.currentTraining!.videoThumbnail,
+                                borderRadius: BorderRadius.zero,
                                 onLockedClicked: () {
                                   var provider = Provider.of<HelperProvider>(context, listen: false);
                                   var tabController = provider.persistentTabController;
