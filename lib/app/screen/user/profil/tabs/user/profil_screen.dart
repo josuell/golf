@@ -366,8 +366,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       final helperProvider = Provider.of<HelperProvider>(context, listen: false);
                                       helperProvider.tabController = null;
                                       await authProvider.logOut().then((value) {
-                                        // profilProvider.resetProfil();
-                                        // profilProvider.onLoading(false);
                                         pushReplacementWithoutNavBar(
                                           context,
                                           MaterialPageRoute(
@@ -403,7 +401,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                     decorationThickness: 2.0,
                                   ),
                                 ),
-                                child: const Text('Condition general d\'utilisation'))
+                                child: Text(word.condition))
                           ]),
                         ),
                       ],
