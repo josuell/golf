@@ -4,6 +4,7 @@ import 'package:inside_golf_mobile/app/features/user/service/profil/profil_servi
 import 'package:inside_golf_mobile/app/models/profil/favorite_model.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfilProvider with ChangeNotifier {
   bool isLoading = false;
@@ -22,7 +23,15 @@ class ProfilProvider with ChangeNotifier {
     this.hasError = hasError;
     notifyListeners();
   }
-
+  Future<void> launchURL(String urlString) async {
+    final Uri url = Uri.parse(urlString);
+    if (!await launchUrl(
+      url,
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw Exception('Could not launch $url');
+    }
+  }
   List<FavoriteModel> trainingFavoriteList = [];
   List<FavoriteModel> videoAnalyzerFavoriteList = [];
 
