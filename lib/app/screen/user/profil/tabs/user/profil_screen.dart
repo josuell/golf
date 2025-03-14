@@ -28,6 +28,7 @@ import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import 'package:url_launcher/url_launcher.dart';
 
 class ProfilScreen extends StatefulWidget {
   const ProfilScreen({super.key});
@@ -388,7 +389,21 @@ class _ProfilScreenState extends State<ProfilScreen> {
                             const Padding(
                               padding: EdgeInsets.symmetric(vertical: 8),
                               child: ShareWithFriendsButton(),
-                            )
+                            ),
+                            TextButton(
+                                onPressed: () {
+                                  _launchURL('https://insidegolf.fr/politique-de-confidentialite/');
+                                },
+                                style: TextButton.styleFrom(
+                                  foregroundColor: ColorsPallete.blue80,
+                                  textStyle: const TextStyle(
+                                    fontSize: 16,
+                                    decoration: TextDecoration.underline,
+                                    decorationStyle: TextDecorationStyle.solid,
+                                    decorationThickness: 2.0,
+                                  ),
+                                ),
+                                child: const Text('Condition general d\'utilisation'))
                           ]),
                         ),
                       ],
@@ -401,6 +416,16 @@ class _ProfilScreenState extends State<ProfilScreen> {
         ),
       );
     });
+  }
+
+  Future<void> _launchURL(String urlString) async {
+    final Uri url = Uri.parse(urlString);
+    if (!await launchUrl(
+      url,
+      mode: LaunchMode.externalApplication,
+    )) {
+      throw Exception('Could not launch $url');
+    }
   }
 
   void errorDialog(String message, {void Function()? onCallback}) {
