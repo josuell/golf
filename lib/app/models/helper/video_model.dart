@@ -12,6 +12,7 @@ class VideoModel {
   final String? goal;
   final DateTimeZoneModel? dateTimeZoneModel;
   bool? isFavorite;
+  bool? isEnabled;
 
   VideoModel({
     this.title,
@@ -24,6 +25,7 @@ class VideoModel {
     this.goal,
     this.dateTimeZoneModel,
     this.isFavorite = false,
+    this.isEnabled = false,
   });
 
   set setFavorite(bool isFavorite) {
@@ -53,6 +55,7 @@ class VideoModel {
       drill: json["drill"] ?? "",
       goal: json["objectif"] ?? "",
       isFavorite: json["isFavorite"] ?? false,
+      isEnabled: json["isEnabled"] ?? false,
       dateTimeZoneModel: DateTimeZoneModel.fromJson(json["createdAt"]),
     );
   }

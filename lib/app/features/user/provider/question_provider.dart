@@ -57,21 +57,40 @@ class QuestionProvider with ChangeNotifier {
   Future<void> getQuestion() async {
     try {
       onLoading(true);
-      bool isKeyExist = (await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.isQuestionAnswered) ||
-          await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.hcpList));
+      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.isQuestionAnswered);
       if (!isKeyExist) {
-        QuestionModel question = await userService.getQuestion();
-        questionModel = question;
-        await SharedPreferencesUtils.instance.setStringValue(SharedPreferenceKey.hcpList, json.encode(question.hcp));
+        await fetchQuestionFromServer();
       } else {
-        dynamic hcpDynamic = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.hcpList);
-        List<double> hcpList = (json.decode(hcpDynamic) as List).map((element) => double.parse(element.toString())).toList();
-        questionModel = QuestionModel(isAnsweredQuestion: true, hcp: hcpList);
+        await fetchHcpListFromCache();
       }
       onLoading(false);
     } catch (e) {
       onFetchQuestionError = true;
       onLoading(false);
+    }
+  }
+
+  Future<void> fetchQuestionFromServer() async {
+    try {
+      QuestionModel question = await userService.getQuestion();
+      questionModel = question;
+      await SharedPreferencesUtils.instance.setStringValue(SharedPreferenceKey.hcpList, json.encode(question.hcp));
+    } catch (e) {
+      rethrow;
+    }
+  }
+
+  Future<void> fetchHcpListFromCache() async {
+    try {
+      bool isHcpListExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.hcpList);
+      if (!isHcpListExist) {
+        await fetchQuestionFromServer();
+      }
+      dynamic hcpDynamic = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.hcpList);
+      List<double> hcpList = (json.decode(hcpDynamic) as List).map((element) => double.parse(element.toString())).toList();
+      questionModel = QuestionModel(isAnsweredQuestion: true, hcp: hcpList);
+    } catch (e) {
+      rethrow;
     }
   }
 

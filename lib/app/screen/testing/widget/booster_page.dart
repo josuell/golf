@@ -2,6 +2,7 @@ import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/features/testing/provider/testing_home_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/testing/practice/detail_recommendation.dart';
 import 'package:inside_golf_mobile/app/models/training/speed_training/speed_training_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/program_details_screen.dart';
@@ -88,6 +89,14 @@ class _BoosterPageState extends State<BoosterPage> {
   }
 
   Row _buildBoost(DetailRecommendation? recommendation, Boost? boost, bool isSubscription, AppLocalizations word) {
+    ProfilProvider provider = Provider.of<ProfilProvider>(context, listen: false);
+    print('user is subscribed : ${provider.profil.isSubscribed!}');
+    bool isSubscribed = provider.profil.isSubscribed!;
+    final bool shouldDisplayWidgets =
+        (isSubscription && !isSubscribed) || (!isSubscription);
+
+    final bool hasData = recommendation != null && boost != null;
+
     return Row(
       mainAxisAlignment: MainAxisAlignment.spaceBetween,
       children: [
@@ -125,8 +134,10 @@ class _BoosterPageState extends State<BoosterPage> {
                   Container(
                       height: 94,
                       width: 300,
-                      decoration: const BoxDecoration(
+                      decoration: BoxDecoration(
                         color: Colors.white,
+                        borderRadius: BorderRadius.circular(16),
+                        border: Border.all(color: Colors.grey),
                       ),
                       child: ClipRRect(
                         borderRadius: BorderRadius.circular(16),
@@ -139,7 +150,7 @@ class _BoosterPageState extends State<BoosterPage> {
               ),
             ),
           ),
-        if (recommendation != null && boost != null)
+        if (hasData && shouldDisplayWidgets)
           Padding(
             padding: const EdgeInsets.all(8.0),
             child: Column(
@@ -149,7 +160,11 @@ class _BoosterPageState extends State<BoosterPage> {
                   height: 60,
                   color: ColorsPallete.blue80,
                 ),
-                Center(child: Text(word.where, style: const TextStyle(color: ColorsPallete.blue80, fontWeight: FontWeight.bold))),
+                Center(
+                    child: Text(word.where,
+                        style: const TextStyle(
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.bold))),
                 Container(
                   width: 1,
                   height: 60,
@@ -158,7 +173,7 @@ class _BoosterPageState extends State<BoosterPage> {
               ],
             ),
           ),
-        if (boost != null)
+        if (boost != null && shouldDisplayWidgets)
           Expanded(
             child: InkWell(
               onTap: () async {
@@ -200,12 +215,15 @@ class _BoosterPageState extends State<BoosterPage> {
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child: Center(
                       child: Text(
-                        " ${widget.suggestionMessage}",
+                         widget.suggestionMessage,
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
+                        style: const TextStyle(
+                            wordSpacing: 2.0,
+                            color: ColorsPallete.blue80,
+                            fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -228,4 +246,24 @@ class _BoosterPageState extends State<BoosterPage> {
       ],
     );
   }
+
+  String padTextToTwoLines(String text) {
+    // Estimate the number of characters per line (adjust as needed)
+    const int charactersPerLine = 20; // You might need to adjust this based on your font and screen size
+
+    // Calculate the number of lines the text currently occupies
+    int currentLines = (text.length / charactersPerLine).ceil();
+
+    // If the text already occupies two lines or more, no padding is needed
+    if (currentLines >= 2) {
+      return text;
+    }
+
+    // Calculate how many spaces are needed to fill the second line
+    int spacesNeeded = charactersPerLine * (2 - currentLines);
+
+    // Add spaces to the end of the text
+    return text + " " * spacesNeeded;
+  }
+  
 }

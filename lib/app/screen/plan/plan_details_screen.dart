@@ -7,6 +7,8 @@ import 'package:flutter/services.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
@@ -14,6 +16,7 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -100,10 +103,13 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
       _betterPlayerController.pause();
     }
     if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
-      _betterPlayerController.play();
-      setState(() {
-        forcePlay = true;
-      });
+      planProvider = Provider.of<PlanProvider>(context, listen: false);
+      if (planProvider.currentTraining!.isEnabled!) {
+        _betterPlayerController.play();
+        setState(() {
+          forcePlay = true;
+        });
+      }
     }
   }
 
@@ -256,9 +262,35 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                   height: 24,
                 ),
                 planProvider.currentTraining!.videoUrl != null
-                    ? BetterPlayer(
-                        key: _betterPlayerKey,
-                        controller: _betterPlayerController,
+                    ? Stack(
+                        children: [
+                          BetterPlayer(
+                            key: _betterPlayerKey,
+                            controller: _betterPlayerController,
+                          ),
+                          Visibility(
+                            //visible: !planProvider.currentTraining!.isEnabled!,
+                            visible: false,
+                            child: Positioned.fill(
+                              child: LockedWidget(
+                                defaultImageUrl: planProvider.currentTraining!.videoThumbnail,
+                                borderRadius: BorderRadius.zero,
+                                onLockedClicked: () {
+                                  var provider = Provider.of<HelperProvider>(context, listen: false);
+                                  var tabController = provider.persistentTabController;
+                                  if (tabController != null) {
+                                    tabController.jumpToTab(
+                                      BottomTabbarConstants.profil,
+                                    );
+                                    provider.jumpToTab(
+                                      ProfilTabbarConstants.subscribe,
+                                    );
+                                  }
+                                },
+                              ),
+                            ),
+                          ),
+                        ],
                       )
                     : AspectRatio(
                         aspectRatio: 16 / 9,

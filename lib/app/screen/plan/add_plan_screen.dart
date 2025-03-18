@@ -125,11 +125,6 @@ class _AddPlanScreenState extends State<AddPlanScreen> with SingleTickerProvider
                 primaryButtonText: word.ok,
                 primaryButtonColor: ColorsPallete.green60,
                 autoCloseOnPrimaryButtonClicked: true,
-                primaryButtonAction: (context) {
-                  if (hasError) {
-                    Navigator.of(context).pop();
-                  }
-                },
               );
             }
           },

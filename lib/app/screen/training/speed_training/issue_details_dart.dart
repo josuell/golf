@@ -209,6 +209,7 @@ class _IssueDetailsScreenState extends State<IssueDetailsScreen> {
                                               ),
                                               child: CorrectionListTile(
                                                 title: solution.title,
+                                                isEnabled: solution.video.isEnabled,
                                                 onFavorite: (isFavorite) {
                                                   setState(() {
                                                     solution.video.setFavorite = isFavorite;

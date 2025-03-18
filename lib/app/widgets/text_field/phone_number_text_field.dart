@@ -148,7 +148,6 @@ class _PhoneNumberTextFieldState extends State<PhoneNumberTextField> {
                 maxLength: 15,
                 inputType: TextInputType.phone,
                 inputFormateurs: [
-                  // LengthLimitingTextInputFormatter(10),
                   nationalFormat
                 ],
                 onChange: (value) => widget.onValueChanged(dialCode + value),

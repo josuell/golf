@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:flutter_svg/svg.dart';
+import '../../constants/app_icon_assets.dart';
 
 class AreaTextField extends StatefulWidget {
   final String? hintText;
@@ -78,23 +78,17 @@ class _AreaTextFieldState extends State<AreaTextField> {
               Positioned(
                 right: 1,
                 child: Padding(
-                  padding: const EdgeInsets.all(8.0),
+                  padding: const EdgeInsets.symmetric(vertical: 8.0),
                   child: InkWell(
-                     onTap: (){
-                       if (widget.onSubmit != null) {
-                         widget.onSubmit!(initialValue!);
-                       }
-                     },
-                      child:
-                    ClipRRect(
-                      borderRadius: BorderRadius.circular(30.0),
-                      child: Container(
-                        alignment: Alignment.center,
-                        constraints: const BoxConstraints(maxWidth: 50, maxHeight: 30),
-                        color: ColorsPallete.green60,
-                        child: const Icon(FontAwesomeIcons.circleCheck,color: Colors.white,
-                        ),
-                      ),
+                    onTap: () {
+                      if (widget.onSubmit != null) {
+                        if (initialValue != null) {
+                          widget.onSubmit!(initialValue!);
+                        }
+                      }
+                    },
+                    child: SvgPicture.asset(
+                      AppIconAssets.checkNote,
                     ),
                   ),
                 ),

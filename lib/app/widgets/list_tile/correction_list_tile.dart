@@ -18,6 +18,7 @@ class CorrectionListTile extends StatelessWidget {
   final String videoUrl;
   final String thumbnail;
   final String videoUuid;
+  final bool? isEnabled;
   final int duration;
   final List<String> description;
   final TrainingType trainingType;
@@ -37,6 +38,7 @@ class CorrectionListTile extends StatelessWidget {
     this.isFavorite = false,
     required this.duration,
     this.onFavorite,
+    this.isEnabled = false,
   });
 
   @override
@@ -62,6 +64,8 @@ class CorrectionListTile extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
+                      // isLocked: !isEnabled!,
+                      isLocked: false,
                       defaultImageUrl: thumbnail,
                       onThumbnailClicked: () {
                         onThumbnailClicked();

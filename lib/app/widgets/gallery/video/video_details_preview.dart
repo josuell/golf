@@ -1,18 +1,18 @@
 import 'dart:io';
-
 import 'package:flutter/material.dart';
-import 'package:flutter_svg/flutter_svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
-import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
+import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
-import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
+import 'package:provider/provider.dart';
 
 class VideoDetailsPreview extends StatefulWidget {
   final bool? isLocked;
   final double? playIconSize;
   final Widget? firstVisual;
-  final double? lockIconSize;
+  final double lockIconSize;
   final double? height;
   final String defaultImageUrl;
   final void Function() onThumbnailClicked;
@@ -43,9 +43,9 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
 
   @override
   Widget build(BuildContext context) {
-    if (widget.isLocked!) {
+    /* if (widget.isLocked!) {
       return isLocked();
-    }
+    }*/
     return unlockedAndToFullScreen();
   }
 
@@ -62,36 +62,22 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
     return SizedBox(
       width: double.maxFinite,
       height: widget.height ?? 60,
-      child: Stack(
-        fit: StackFit.expand,
-        children: [
-          ClipRRect(
-            borderRadius: BorderRadius.circular(16),
-            child: isLocal
-                ? Image.file(
-                    File(widget.defaultImageUrl),
-                    fit: BoxFit.cover,
-                  )
-                : CustomCachedImage(
-                    imageUrl: widget.defaultImageUrl,
-                  ),
-          ),
-          Container(
-            decoration: BoxDecoration(
-              borderRadius: BorderRadius.circular(16),
-              color: ColorsPallete.blue80.withOpacity(.6),
-            ),
-          ),
-          Positioned.fill(
-            child: Center(
-              child: SvgPicture.asset(
-                AppIconAssets.lockIcon2,
-                width: widget.lockIconSize,
-                height: widget.lockIconSize,
-              ),
-            ),
-          )
-        ],
+      child: LockedWidget(
+        isLocal: isLocal,
+        defaultImageUrl: widget.defaultImageUrl,
+        lockIconSize: widget.lockIconSize,
+        onLockedClicked: () {
+          var provider = Provider.of<HelperProvider>(context, listen: false);
+          var tabController = provider.persistentTabController;
+          if (tabController != null) {
+            provider.jumpToTab(
+              ProfilTabbarConstants.subscribe,
+            );
+            tabController.jumpToTab(
+              BottomTabbarConstants.profil,
+            );
+          }
+        },
       ),
     );
   }
