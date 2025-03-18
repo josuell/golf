@@ -1,9 +1,7 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:flutter_svg/svg.dart';
 import 'package:flutter_timezone/flutter_timezone.dart';
-import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/morphotypes_provider.dart';
@@ -38,7 +36,6 @@ import 'package:inside_golf_mobile/app/widgets/gallery/training/small_gallery.da
 import 'package:inside_golf_mobile/app/widgets/gallery/training/training_fautes_gallery.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_preview_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
-import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
@@ -149,7 +146,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
           child: Scaffold(
             resizeToAvoidBottomInset: true,
             backgroundColor: ColorsPallete.blue80,
-            appBar: AppBar(
+            /*appBar: AppBar(
               backgroundColor: ColorsPallete.blue80,
               scrolledUnderElevation: 0,
               title: CustomTextField(
@@ -168,9 +165,9 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   ),
                 ),
               ),
-            ),
+            ),*/
             body: Padding(
-              padding: const EdgeInsets.only(top: 16),
+              padding: const EdgeInsets.only(top: 32),
               child: RefreshIndicator(
                 onRefresh: fetchData,
                 child: SingleChildScrollView(
