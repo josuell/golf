@@ -64,8 +64,7 @@ class CorrectionListTile extends StatelessWidget {
                   child: ClipRRect(
                     borderRadius: BorderRadius.circular(8),
                     child: VideoDetailsPreview(
-                      // isLocked: !isEnabled!,
-                      isLocked: false,
+                      isLocked: !isEnabled!,
                       defaultImageUrl: thumbnail,
                       onThumbnailClicked: () {
                         onThumbnailClicked();

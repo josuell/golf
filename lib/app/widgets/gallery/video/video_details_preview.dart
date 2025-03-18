@@ -43,9 +43,9 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
 
   @override
   Widget build(BuildContext context) {
-    /* if (widget.isLocked!) {
+    if (widget.isLocked!) {
       return isLocked();
-    }*/
+    }
     return unlockedAndToFullScreen();
   }
 
