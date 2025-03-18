@@ -8,4 +8,6 @@ class SharedPreferenceKey {
   static const String hourPlanList = "hour_plan_list";
   static const String sectorTheme = "sector_theme";
   static const String hcpList = "hcp_list";
+  static const String topTen = "top_ten";
+  static const String topTenDate = "top_ten_date";
 }
