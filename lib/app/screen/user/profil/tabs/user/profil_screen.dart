@@ -365,8 +365,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       final helperProvider = Provider.of<HelperProvider>(context, listen: false);
                                       helperProvider.tabController = null;
                                       await authProvider.logOut().then((value) {
-                                        // profilProvider.resetProfil();
-                                        // profilProvider.onLoading(false);
                                         pushReplacementWithoutNavBar(
                                           context,
                                           MaterialPageRoute(
@@ -388,7 +386,21 @@ class _ProfilScreenState extends State<ProfilScreen> {
                             const Padding(
                               padding: EdgeInsets.symmetric(vertical: 8),
                               child: ShareWithFriendsButton(),
-                            )
+                            ),
+                            TextButton(
+                                onPressed: () {
+                                  profilProvider.launchURL('https://insidegolf.fr/politique-de-confidentialite/');
+                                },
+                                style: TextButton.styleFrom(
+                                  foregroundColor: ColorsPallete.blue80,
+                                  textStyle: const TextStyle(
+                                    fontSize: 16,
+                                    decoration: TextDecoration.underline,
+                                    decorationStyle: TextDecorationStyle.solid,
+                                    decorationThickness: 2.0,
+                                  ),
+                                ),
+                                child: Text(word.condition))
                           ]),
                         ),
                       ],
@@ -402,6 +414,8 @@ class _ProfilScreenState extends State<ProfilScreen> {
       );
     });
   }
+
+
 
   void errorDialog(String message, {void Function()? onCallback}) {
     DialogUtils.showMessageDialog(

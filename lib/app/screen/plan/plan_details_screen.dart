@@ -104,7 +104,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
     }
     if ((event.betterPlayerEventType == BetterPlayerEventType.initialized) && !forcePlay) {
       planProvider = Provider.of<PlanProvider>(context, listen: false);
-      if (!planProvider.currentTraining!.isEnabled!) {
+      if (planProvider.currentTraining!.isEnabled!) {
         _betterPlayerController.play();
         setState(() {
           forcePlay = true;
@@ -269,7 +269,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                             controller: _betterPlayerController,
                           ),
                           Visibility(
-                            visible: planProvider.currentTraining!.isEnabled!,
+                            visible: !planProvider.currentTraining!.isEnabled!,
                             child: Positioned.fill(
                               child: LockedWidget(
                                 defaultImageUrl: planProvider.currentTraining!.videoThumbnail,

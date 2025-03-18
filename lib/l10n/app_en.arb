@@ -42,6 +42,7 @@
   "name": "Nom",
   "phone": "Téléphone",
   "id": "Identifiant",
+  "condition": "Conditions générales d'utilisation",
   "userCreatedSuccess": "Votre compte a été créé avec succès",
   "badCredentialMessage": "Identifiant ou mot de passe erroné.\nVeuillez réessayer!",
   "emailExist": "L'Email que vous avez saisi a déjà été utilisé",
