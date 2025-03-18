@@ -47,8 +47,7 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
         controller: _betterPlayerController,
       ),
       Visibility(
-        //visible: widget.isLocked!,
-        visible: false,
+        visible: widget.isLocked!,
         child: Positioned.fill(
           child: LockedWidget(
             borderRadius: BorderRadius.zero,

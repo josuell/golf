@@ -269,8 +269,7 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                             controller: _betterPlayerController,
                           ),
                           Visibility(
-                            //visible: !planProvider.currentTraining!.isEnabled!,
-                            visible: false,
+                            visible: !planProvider.currentTraining!.isEnabled!,
                             child: Positioned.fill(
                               child: LockedWidget(
                                 defaultImageUrl: planProvider.currentTraining!.videoThumbnail,
