@@ -235,7 +235,7 @@ class _TubeChartState extends State<TubeChart> {
                           alignment: Alignment.center,
                           width: widget.tubeSpace,
                           child: Text(
-                            _dataValues[index].reference,
+                            (_dataValues[index].shortName!=null && _dataValues[index].shortName!.isNotEmpty)?_dataValues[index].shortName!:_dataValues[index].reference,
                             maxLines: 3,
                             overflow: TextOverflow.clip,
                             style: textTheme.displaySmall!.copyWith(fontSize: 12, color: widget.primaryColor, height: 1,fontFamily: _fontFamilyBottom,fontWeight: widget.fontWeight),

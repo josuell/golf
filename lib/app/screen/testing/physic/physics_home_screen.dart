@@ -154,7 +154,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                         topChartTitle: (index == 0) ? word.mph : "",
                                         nameImage: provider.resultPhysic[index].imageUrl ?? '',
                                         dataStat: provider.resultPhysic[index].data.map((stat) {
-                                          return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%');
+                                          return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%', shortName: stat.shortName);
                                         }).toList(),
                                         barem: provider.resultPhysic[index].average.toInt(),
                                         bottomChartTitle: "",

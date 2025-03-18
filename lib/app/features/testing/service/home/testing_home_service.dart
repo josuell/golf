@@ -50,6 +50,7 @@ class TestingHomeService {
             data: (entry.value.data).map((item) {
               return StatsValueModel(
                 reference: item.testName,
+                shortName: item.shortName,
                 situationType: null,
                 value: item.value.toDouble(),
                 index: null,
