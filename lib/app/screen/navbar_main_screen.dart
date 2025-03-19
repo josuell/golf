@@ -100,7 +100,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
           ),
           child: PopScope(
             canPop: true,
-            onPopInvoked: (didPop) {},
+            onPopInvokedWithResult: (ctx,res) {},
             child: PersistentTabView(
               key: navigatorKey,
               navBarHeight: 70,
@@ -130,7 +130,6 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                 ),
                 PersistentTabConfig(
                   screen:
-                      // const PhysicsHomeScreen()
                       const TestingHomeScreen(),
                   item: ItemConfig(
                     icon: Image.asset(
@@ -150,7 +149,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                   item: ItemConfig(
                     icon: SvgPicture.asset(
                       AppIconAssets.trainingIcon,
-                      color: tabIndex == 2 ? ColorsPallete.green60 : ColorsPallete.gray60,
+                      colorFilter: ColorFilter.mode(tabIndex == 2 ? ColorsPallete.green60 : ColorsPallete.gray60, BlendMode.srcIn),
                     ),
                     title: word.training,
                     textStyle: textTheme.displayMedium!.copyWith(

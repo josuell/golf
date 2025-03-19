@@ -14,7 +14,6 @@ import '../../../../utils/dialog_utils.dart';
 import '../../../models/testing/practice/test_model.dart';
 import '../../../models/testing/practice/testing_model.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 class StartingTestPracticeScreen extends StatefulWidget {
@@ -118,13 +117,7 @@ class _StartingTestPracticeScreenState extends State<StartingTestPracticeScreen>
               (_) {
                 if (provider.hasError) {
                   provider.resetErrorValue();
-                  DialogUtils.showMessageDialog(
-                    context,
-                    text: word.taskUnresolved,
-                    dialogType: DialogType.error,
-                    primaryButtonText: word.ok,
-                    autoCloseOnPrimaryButtonClicked: true,
-                  );
+                  DialogUtils.snackBar(context, message: word.taskUnresolved);
                 }
               },
             );

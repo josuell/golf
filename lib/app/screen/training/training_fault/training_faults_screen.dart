@@ -10,7 +10,6 @@ import 'package:inside_golf_mobile/app/models/training/training_faults/section_t
 import 'package:inside_golf_mobile/app/screen/training/training_fault/training_fault_details_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/training_fault_widget.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/custom_better_player.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
@@ -19,7 +18,6 @@ import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
-// import 'package:inside_golf_mobile/utils/common.dart';
 
 class TrainingFaultsScreen extends StatefulWidget {
   const TrainingFaultsScreen({super.key});
@@ -110,22 +108,7 @@ class _TrainingFaultsScreenState extends State<TrainingFaultsScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (provider.hasError) {
             provider.resetError();
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              secondaryButtonAction: (context) {
-                _betterPlayerController.pause();
-              },
-              primaryButtonAction: (ctx) {
-                _betterPlayerController.pause();
-
-                _fetchData();
-              },
-            );
+            DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
           }
         });
         return Scaffold(

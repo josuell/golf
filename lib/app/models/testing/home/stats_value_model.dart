@@ -2,12 +2,14 @@ import 'package:inside_golf_mobile/app/screen/testing/practice/constant/enum.dar
 
 class StatsValueModel {
   final String reference;
+  final String? shortName;
   final SituationType? situationType;
   double? value;
   final String? index;
 
   StatsValueModel({
     required this.reference,
+    this.shortName,
     this.value,
     this.situationType,
     this.index = "hcp",
@@ -21,6 +23,7 @@ class StatsValueModel {
     return StatsValueModel(
       reference: json["case"],
       situationType: json["situation"] != null ? _setSituationType(json["situation"]) : null,
+      shortName: json["shortName"],
       value: json["hcp"] != null ? double.tryParse(json["hcp"].toString()) : null,
       index: json["index"] ?? "hcp",
     );

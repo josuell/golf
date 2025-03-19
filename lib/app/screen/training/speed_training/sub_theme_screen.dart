@@ -7,7 +7,6 @@ import 'package:inside_golf_mobile/app/models/training/speed_training/speed_trai
 import 'package:inside_golf_mobile/app/screen/training/speed_training/issue_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -79,19 +78,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.resetError();
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.errorOnLoadingPrograms,
-            dialogType: DialogType.error,
-            primaryButtonText: word.yes,
-            primaryButtonColor: ColorsPallete.green60,
-            secondaryButtonText: word.no,
-            autoCloseOnPrimaryButtonClicked: true,
-            autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: (ctx) {
-              fetchSubThemes(refetch: true);
-            },
-          );
+          DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
         }
       });
       return LoaderWrapper(

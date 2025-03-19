@@ -12,7 +12,6 @@ import '../../../../utils/common.dart';
 import '../../../../utils/dialog_utils.dart';
 import '../../../models/testing/practice/option_model.dart';
 import '../../../widgets/button/custom_button.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 
 class MyScore extends StatefulWidget {
   final OptionModel? option;
@@ -56,13 +55,7 @@ class _MyScoreState extends State<MyScore> {
         (_) {
           if (testingProvider.hasError) {
             testingProvider.resetErrorValue();
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.taskUnresolved,
-              dialogType: DialogType.error,
-              primaryButtonText: word.ok,
-              autoCloseOnPrimaryButtonClicked: true,
-            );
+            DialogUtils.snackBar(context, message: word.taskUnresolved);
           }
         },
       );

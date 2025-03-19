@@ -57,19 +57,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
           setState(() {
             onEditError = false;
           });
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.editProfileImageError,
-            dialogType: DialogType.error,
-            primaryButtonAction: (ctx) {
-              setState(() {
-                onEditError = false;
-              });
-              if (pickedImage != null) {
-                profilProvider.editProfilImage(pickedImage!.path);
-              }
-            },
-          );
+          DialogUtils.snackBar(context, message: word.editProfileImageError);
         }
       });
       return LoaderWrapper(

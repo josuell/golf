@@ -17,7 +17,6 @@ import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
 import '../../../models/testing/physic/test_step.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 import '../../../widgets/loader/loader.dart';
 import '../../../widgets/progress/custom_circular_progress.dart';
@@ -234,13 +233,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
                 (_) {
                   if (provider.hasError) {
                     provider.resetErrorValue();
-                    DialogUtils.showMessageDialog(
-                      context,
-                      text: word.taskUnresolved,
-                      dialogType: DialogType.error,
-                      primaryButtonText: word.ok,
-                      autoCloseOnPrimaryButtonClicked: true,
-                    );
+                    DialogUtils.snackBar(context, message: word.taskUnresolved);
                   }
                 },
               );

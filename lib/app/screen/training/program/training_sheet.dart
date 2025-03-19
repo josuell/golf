@@ -32,8 +32,7 @@ class _TrainingSheetState extends State<TrainingSheet> {
 
   Future<void> _getPath() async {
     var provider = Provider.of<ProgramProvider>(context, listen: false);
-    String? path =
-        await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
+    String? path = await provider.trainingSheetPath(stepPlanId: widget.stepPlanId);
     setState(() {
       this.path = path;
     });
@@ -116,8 +115,6 @@ class _TrainingSheetState extends State<TrainingSheet> {
         ),
       );
     }
-    return Expanded(
-        child: SfPdfViewer.asset(path,
-            canShowPaginationDialog: true, initialZoomLevel: 0));
+    return Expanded(child: SfPdfViewer.asset(path, canShowPaginationDialog: true, initialZoomLevel: 0));
   }
 }

@@ -14,13 +14,13 @@ import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_testin
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
-import '../../../../utils/dialog_utils.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 import '../widget/tube_chart.dart';
 
 class PhysicsHomeScreen extends StatefulWidget {
@@ -53,19 +53,6 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
-        SchedulerBinding.instance.addPostFrameCallback(
-          (timeStamp) {
-            if (provider.hasError) {
-              DialogUtils.showMessageDialog(
-                context,
-                text: word.taskUnresolved,
-                dialogType: DialogType.error,
-                primaryButtonText: word.unexpectedError,
-                autoCloseOnPrimaryButtonClicked: true,
-              );
-            }
-          },
-        );
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())
@@ -98,16 +85,17 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                   ),
                                   percentValue: provider.resultPhysic.map((physic) {
                                     return PercentTestingModel(
-                                        value: physic.average,
-                                        color: (physic.average < 25)
-                                            ? ColorsPallete.red40
-                                            : (physic.average < 50)
-                                                ? ColorsPallete.orange60
-                                                : (physic.average < 75)
-                                                    ? ColorsPallete.yellow80
-                                                    : ColorsPallete.green90,
-                                        label: physic.typeTestName,
-                                        percent: physic.average);
+                                      value: physic.average,
+                                      color: (physic.average < 25)
+                                          ? ColorsPallete.red40
+                                          : (physic.average < 50)
+                                              ? ColorsPallete.orange60
+                                              : (physic.average < 75)
+                                                  ? ColorsPallete.yellow80
+                                                  : ColorsPallete.green90,
+                                      label: physic.typeTestName,
+                                      percent: physic.average,
+                                    );
                                   }).toList(),
                                   title: word.physical,
                                   value: provider.avaragePhysic,
@@ -117,15 +105,13 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 CustomTextButton(
                                   text: word.startTest,
                                   onPressed: () {
-                                    ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
-                                    pushWithoutNavBar(
+                                    ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;pushWithoutNavBar(
                                       context,
                                       MaterialPageRoute(
                                         settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
                                         builder: (_) => const StartPhysicTesting(),
-                                      ),
-                                    ).then((value) {
-                                      ConstantValue.currentTabIndex = ConstantValue.testingIndex;
+                                      ),).then((value) {
+                                    ConstantValue.currentTabIndex = ConstantValue.testingIndex;
                                     });
                                   },
                                 ),
@@ -154,7 +140,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                         topChartTitle: (index == 0) ? word.mph : "",
                                         nameImage: provider.resultPhysic[index].imageUrl ?? '',
                                         dataStat: provider.resultPhysic[index].data.map((stat) {
-                                          return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%');
+                                          return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%', shortName: stat.shortName);
                                         }).toList(),
                                         barem: provider.resultPhysic[index].average.toInt(),
                                         bottomChartTitle: "",
@@ -201,38 +187,30 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 bool isIndexTestFirst = indexTest == 0;
                 String titleReport = isIndexTestFirst ? "${word.report} ${word.speed}" : "${word.report} $title ";
                 provider.getBalance(title.toLowerCase()).then((onValue) {
-                  if (provider.physicReport != null) {
-                    Navigator.push(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => PhysicReportScreen(
-                          isFromHome: true,
-                          physicReport: provider.physicReport,
-                          title: titleReport,
-                          totalHcpLevel: isIndexTestFirst
-                              ? const [
-                                  '',
-                                  '0Hcp',
-                                  '5Hcp',
-                                  '10Hcp',
-                                  '15Hcp',
-                                  '20Hcp',
-                                  '25Hcp',
-                                  '30Hcp',
-                                  '36 et +',
-                                ]
-                              : const ['', '', ''],
-                          isSpeed: isIndexTestFirst,
-                        ),
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(
+                      builder: (_) => PhysicReportScreen(
+                        isFromHome: true,
+                        physicReport: provider.physicReport,
+                        title: titleReport,
+                        totalHcpLevel: isIndexTestFirst
+                            ? const [
+                                '',
+                                '0Hcp',
+                                '5Hcp',
+                                '10Hcp',
+                                '15Hcp',
+                                '20Hcp',
+                                '25Hcp',
+                                '30Hcp',
+                                '36 et +',
+                              ]
+                            : const ['', '', ''],
+                        isSpeed: isIndexTestFirst,
                       ),
-                    );
-                  } else {
-                    DialogUtils.showMessageDialog(
-                      context,
-                      text: word.noDataAvailable,
-                      dialogType: DialogType.info,
-                    );
-                  }
+                    ),
+                  );
                 });
               },
               child: PracticeSectorGame(

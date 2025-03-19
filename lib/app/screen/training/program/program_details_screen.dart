@@ -141,9 +141,11 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
     if (widget.previousController != null) {
       _previousController!.removeEventsListener(_previousControllerListener);
     }
-    _betterPlayerController!.pause();
-    _betterPlayerController!.dispose();
-    _betterPlayerController!.removeEventsListener(_globalControllerListener);
+    if (_betterPlayerController != null) {
+      _betterPlayerController!.pause();
+      _betterPlayerController!.dispose();
+      _betterPlayerController!.removeEventsListener(_globalControllerListener);
+    }
     super.dispose();
   }
 
