@@ -1,29 +1,26 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/promotion_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
-import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
 class PurchaseSubscriptionCard extends StatefulWidget {
   final String title;
-  final List<PriceModel> priceList;
+  final SubscriptionModel subscriptionModel;
+  final PromotionModel? promotionModel;
   final bool? isPromo;
-  final bool? isOffer;
-  final String? imageUrl;
-  final void Function(PriceModel price) onCallback;
+  final void Function() onCallback;
 
   const PurchaseSubscriptionCard({
     super.key,
     required this.title,
     this.isPromo = false,
-    required this.priceList,
-    this.isOffer = true,
+    this.promotionModel,
     required this.onCallback,
-    this.imageUrl,
+    required this.subscriptionModel,
   });
 
   @override
@@ -31,32 +28,13 @@ class PurchaseSubscriptionCard extends StatefulWidget {
 }
 
 class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
-  PriceModel _selectedValue = PriceModel(price: 0);
-
-  double calculateHT(double ttc, double tvaPourcentage) {
-    return ttc / (1 + (tvaPourcentage / 100));
+  double currencyWithPromo() {
+    double promoRate = widget.promotionModel != null ? widget.promotionModel!.promoReductionRate! : 1;
+    return ((promoRate) * widget.subscriptionModel.price!) / 100;
   }
 
-  double calculateTVA(double ttc, double tvaPourcentage) {
-    return ttc - calculateHT(ttc, tvaPourcentage);
-  }
-
-  double calculateTTC(double ht, double tvaPourcentage) {
-    return ht * (1 + (tvaPourcentage / 100));
-  }
-
-  double currencyWithPromo(PriceModel price) {
-    return ((price.promoReductionRate ?? 1) * price.price) / 100;
-  }
-
-  double totalPrice(PriceModel price) {
-    return price.price - currencyWithPromo(price);
-  }
-
-  @override
-  void initState() {
-    super.initState();
-    _selectedValue = widget.priceList[0];
+  double totalPrice() {
+    return widget.subscriptionModel.price! - currencyWithPromo();
   }
 
   @override
@@ -71,132 +49,78 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           Text(
-            widget.isOffer! ? "${word.subscription} ${widget.title.toUpperCase()}" : widget.title,
+            "${word.subscription} ${widget.title}",
             style: textTheme.titleSmall!.copyWith(
               fontSize: 18,
               color: Colors.white,
             ),
           ),
-          SizedBox(
-            height: widget.imageUrl != null ? 36 : 10,
-          ),
-          Row(
-            mainAxisAlignment: MainAxisAlignment.spaceEvenly,
-            children: [
-              widget.imageUrl != null
-                  ? SizedBox(
-                      height: 70,
-                      child: CustomCachedImage(
-                        imageUrl: widget.imageUrl!,
-                        onErrorWidget: Image.asset(
-                          AppImageAssets.swing,
+          const SizedBox(height: 16),
+          Container(
+            width: double.maxFinite,
+            height: 136,
+            padding: const EdgeInsets.all(16),
+            decoration: BoxDecoration(
+              borderRadius: BorderRadius.circular(16),
+              border: Border.all(
+                color: ColorsPallete.green60,
+              ),
+              color: ColorsPallete.white,
+            ),
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Visibility(
+                  visible: widget.subscriptionModel.reducedPrice! > 0,
+                  child: Column(
+                    children: [
+                      Text(
+                        "${FormatStringUtils.formatCurrencyToEuro(
+                          widget.subscriptionModel.reducedPrice!,
+                        )} / an",
+                        style: textTheme.titleSmall!.copyWith(
+                          fontSize: 20,
+                          color: ColorsPallete.blue80,
                         ),
                       ),
-                    )
-                  : Container(
-                      width: 136,
-                      height: 136,
-                      padding: const EdgeInsets.all(16),
-                      decoration: BoxDecoration(
-                        borderRadius: BorderRadius.circular(16),
-                        border: Border.all(
-                          color: ColorsPallete.green60,
-                        ),
-                        color: ColorsPallete.white,
-                      ),
-                      child: Column(
+                      Row(
                         mainAxisAlignment: MainAxisAlignment.center,
+                        crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            FormatStringUtils.formatCurrencyToEuro(
-                              _selectedValue.price,
-                            ),
+                            "au lieu de ",
                             style: textTheme.titleSmall!.copyWith(
                               fontSize: 20,
                               color: ColorsPallete.blue80,
                             ),
                           ),
                           Text(
-                            "(${_selectedValue.interval!})",
-                            style: textTheme.displaySmall!.copyWith(
-                              fontSize: 8,
+                            FormatStringUtils.formatCurrencyToEuro(widget.subscriptionModel.price!),
+                            style: textTheme.titleSmall!.copyWith(
+                              fontSize: 20,
+                              decoration: TextDecoration.lineThrough,
                               color: ColorsPallete.blue80,
                             ),
                           ),
                         ],
                       ),
-                    ),
-              Expanded(
-                child: Container(
-                  margin: const EdgeInsets.only(left: 24),
-                  child: SingleChildScrollView(
-                    child: Column(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: List.generate(
-                        widget.priceList.length,
-                        (index) {
-                          return Column(
-                            mainAxisAlignment: MainAxisAlignment.center,
-                            children: [
-                              Row(
-                                children: [
-                                  Radio<PriceModel>(
-                                    value: widget.priceList[index],
-                                    groupValue: _selectedValue,
-                                    onChanged: (value) {
-                                      setState(() {
-                                        _selectedValue = value!;
-                                      });
-                                      widget.onCallback(_selectedValue);
-                                    },
-                                    materialTapTargetSize: MaterialTapTargetSize.shrinkWrap,
-                                    activeColor: ColorsPallete.green60,
-                                    autofocus: true,
-                                  ),
-                                  Expanded(
-                                    child: Text(
-                                      priceText(
-                                        price: widget.priceList[index].price,
-                                        index: index,
-                                        interval: widget.priceList[index].interval!,
-                                      ),
-                                      style: textTheme.displaySmall!.copyWith(
-                                        fontWeight: FontWeight.bold,
-                                        color: ColorsPallete.white,
-                                      ),
-                                    ),
-                                  ),
-                                ],
-                              ),
-                              Visibility(
-                                visible: widget.priceList.length > 1,
-                                child: Container(
-                                  margin: const EdgeInsets.only(left: 10),
-                                  child: Text(
-                                    FormatStringUtils.formatCurrencyToEuro(
-                                      widget.priceList[index].price,
-                                    ),
-                                    style: textTheme.displaySmall!.copyWith(
-                                      color: ColorsPallete.white,
-                                    ),
-                                  ),
-                                ),
-                              ),
-                              const SizedBox(
-                                height: 16,
-                              ),
-                            ],
-                          );
-                        },
-                      ),
+                    ],
+                  ),
+                ),
+                Visibility(
+                  visible: widget.subscriptionModel.reducedPrice! == 0,
+                  child: Text(
+                    "${FormatStringUtils.formatCurrencyToEuro(
+                      widget.subscriptionModel.price!,
+                    )} / an",
+                    style: textTheme.titleSmall!.copyWith(
+                      fontSize: 20,
+                      color: ColorsPallete.blue80,
                     ),
                   ),
                 ),
-              ),
-            ],
-          ),
-          SizedBox(
-            height: widget.imageUrl != null ? 16 : 5,
+              ],
+            ),
           ),
           CollapsibleBloc(
             iconSize: 25,
@@ -206,7 +130,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                 ExpandedTextsBloc(
                   height: 50,
                   leading: Text(
-                    word.priceTTC,
+                    word.ht,
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,
@@ -214,15 +138,10 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                   ),
                   ending: Text(
                     FormatStringUtils.formatCurrencyToEuro(
-                      _selectedValue.price,
-                    ),
-                    textAlign: TextAlign.center,
+                        widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!),
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,
-                      decorationColor: ColorsPallete.white,
-                      decorationThickness: 2,
-                      decoration: widget.isPromo! ? TextDecoration.lineThrough : TextDecoration.none,
                     ),
                   ),
                 ),
@@ -246,7 +165,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                         children: [
                           Text(
                             FormatStringUtils.formatCurrencyToEuro(
-                              totalPrice(_selectedValue),
+                              totalPrice(),
                             ),
                             style: textTheme.displayMedium!.copyWith(
                               color: ColorsPallete.green40,
@@ -255,8 +174,8 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                           ),
                           Text(
                             "·\t${word.promoText(
-                              _selectedValue.promoReductionRate!,
-                              currencyWithPromo(_selectedValue),
+                              widget.promotionModel != null ? widget.promotionModel!.promoReductionRate!.toInt() : 1,
+                              currencyWithPromo(),
                             )}",
                             textAlign: TextAlign.end,
                             overflow: TextOverflow.clip,
@@ -267,51 +186,6 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                           ),
                         ],
                       ),
-                    ),
-                  ),
-                ),
-                ExpandedTextsBloc(
-                  height: 50,
-                  leading: Text(
-                    word.ht,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  ending: Text(
-                    FormatStringUtils.formatCurrencyToEuro(
-                      calculateHT(
-                        _selectedValue.price,
-                        20,
-                      ),
-                    ),
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                ExpandedTextsBloc(
-                  height: 50,
-                  addDivider: widget.isPromo,
-                  leading: Text(
-                    word.tva,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  ending: Text(
-                    FormatStringUtils.formatCurrencyToEuro(
-                      calculateTVA(
-                        _selectedValue.price,
-                        20,
-                      ),
-                    ),
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
                     ),
                   ),
                 ),
@@ -329,7 +203,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                     ),
                     ending: Text(
                       FormatStringUtils.formatCurrencyToEuro(
-                        totalPrice(_selectedValue),
+                        totalPrice(),
                       ),
                       style: textTheme.titleSmall!.copyWith(
                         fontSize: 18,
@@ -344,26 +218,5 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
         ],
       ),
     );
-  }
-
-  String priceText({required double price, required int index, required int interval}) {
-    if (widget.priceList.length <= 1) {
-      if (widget.isOffer!) {
-        return AppLocalizations.of(context)!.subscriptionPayFor(
-          interval,
-          FormatStringUtils.formatCurrencyToEuro(price),
-        );
-      } else {
-        return AppLocalizations.of(context)!.payFormationFor(
-          FormatStringUtils.formatCurrencyToEuro(price),
-        );
-      }
-    } else {
-      if (index == 0) {
-        return AppLocalizations.of(context)!.annualPayment;
-      } else {
-        return AppLocalizations.of(context)!.monthlyPayment;
-      }
-    }
   }
 }

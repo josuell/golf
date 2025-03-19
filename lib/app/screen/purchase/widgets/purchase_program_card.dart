@@ -33,18 +33,6 @@ class PurchaseProgramCard extends StatefulWidget {
 class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
   PriceModel _selectedValue = PriceModel(price: 0);
 
-  double calculateHT(double ttc, double tvaPourcentage) {
-    return ttc / (1 + (tvaPourcentage / 100));
-  }
-
-  double calculateTVA(double ttc, double tvaPourcentage) {
-    return ttc - calculateHT(ttc, tvaPourcentage);
-  }
-
-  double calculateTTC(double ht, double tvaPourcentage) {
-    return ht * (1 + (tvaPourcentage / 100));
-  }
-
   double currencyWithPromo(PriceModel price) {
     return ((price.promoReductionRate ?? 1) * price.price) / 100;
   }
@@ -206,7 +194,7 @@ class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
                 ExpandedTextsBloc(
                   height: 50,
                   leading: Text(
-                    word.priceTTC,
+                    word.ht,
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,
@@ -216,13 +204,9 @@ class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
                     FormatStringUtils.formatCurrencyToEuro(
                       _selectedValue.price,
                     ),
-                    textAlign: TextAlign.center,
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,
-                      decorationColor: ColorsPallete.white,
-                      decorationThickness: 2,
-                      decoration: widget.isPromo! ? TextDecoration.lineThrough : TextDecoration.none,
                     ),
                   ),
                 ),
@@ -267,51 +251,6 @@ class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
                           ),
                         ],
                       ),
-                    ),
-                  ),
-                ),
-                ExpandedTextsBloc(
-                  height: 50,
-                  leading: Text(
-                    word.ht,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  ending: Text(
-                    FormatStringUtils.formatCurrencyToEuro(
-                      calculateHT(
-                        _selectedValue.price,
-                        20,
-                      ),
-                    ),
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                ExpandedTextsBloc(
-                  height: 50,
-                  addDivider: widget.isPromo,
-                  leading: Text(
-                    word.tva,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  ending: Text(
-                    FormatStringUtils.formatCurrencyToEuro(
-                      calculateTVA(
-                        _selectedValue.price,
-                        20,
-                      ),
-                    ),
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
                     ),
                   ),
                 ),

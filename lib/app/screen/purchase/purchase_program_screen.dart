@@ -201,7 +201,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                                               text: word.validate,
                                               backgroundColor: promoCode.text.isEmpty ? ColorsPallete.gray40 : ColorsPallete.green60,
                                               onPressed: () {
-                                                int ellapsedTime = _selectedValue!.promoExpireAt!.difference(DateTime.now()).inSeconds;
+                                                int ellapsedTime = _selectedValue!.promoExpireAt!.dateTime!.difference(DateTime.now()).inSeconds;
                                                 if (_formKey.currentState!.validate()) {
                                                   if (((_selectedValue!.promoCodeMaxUsage != null) && ellapsedTime <= 0) ||
                                                       ((_selectedValue!.promoCodeMaxUsage != null) &&

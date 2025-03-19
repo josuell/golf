@@ -5,6 +5,7 @@ import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_subscription_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_tab_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/collapsible_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -12,6 +13,7 @@ import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 import '../../../../../widgets/bar/custom_app_bar.dart';
@@ -64,20 +66,22 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer<SubscriptionProvider>(builder: (context, subscriptionProvider, _) {
-        if (subscriptionProvider.hasError) {
-          subscriptionProvider.resetErrorState();
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.unexpectedError,
-            primaryButtonText: word.reload,
-            dialogType: DialogType.error,
-            addCancelButton: true,
-            primaryButtonColor: ColorsPallete.blue80,
-            primaryButtonAction: (ctx) {
-              _getSubscriptionDetails();
-            },
-          );
-        }
+        SchedulerBinding.instance.addPostFrameCallback((_) {
+          if (subscriptionProvider.hasError) {
+            subscriptionProvider.resetErrorState();
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.unexpectedError,
+              primaryButtonText: word.reload,
+              dialogType: DialogType.error,
+              addCancelButton: true,
+              primaryButtonColor: ColorsPallete.blue80,
+              primaryButtonAction: (ctx) {
+                _getSubscriptionDetails();
+              },
+            );
+          }
+        });
 
         return Scaffold(
           body: AnnotatedRegion<SystemUiOverlayStyle>(
@@ -121,12 +125,24 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                     children: [
                                       SubscriptionTabScreen(
                                         subscription: details!,
-                                        onSubscribe: () {},
+                                        onSubscribe: () {
+                                          pushWithoutNavBar(
+                                            context,
+                                            MaterialPageRoute(
+                                              builder: (_) => PurchaseSubscriptionScreen(
+                                                subscriptionModel: details!,
+                                              ),
+                                            ),
+                                          );
+                                        },
                                       ),
                                       Padding(
                                         padding: const EdgeInsets.all(8),
                                         child: questionsContainer(context: context),
-                                      )
+                                      ),
+                                      const SizedBox(
+                                        height: 100,
+                                      ),
                                     ],
                                   ),
                                 ],

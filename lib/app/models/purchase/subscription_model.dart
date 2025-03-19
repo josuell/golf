@@ -13,6 +13,7 @@ class SubscriptionModel {
   String? reducedPriceUuid;
   String? reducedPriceStripePriceId;
   int? reducedPriceMaxUsage;
+  String? customerID;
   DateTimeZoneModel? reducedPriceExpiryDate;
   List<PromotionModel>? promotionOffer = [];
   List<OfferDescriptionModel>? plans = [];
@@ -30,6 +31,7 @@ class SubscriptionModel {
     this.reducedPriceMaxUsage = 0,
     this.reducedPriceExpiryDate,
     this.promotionOffer,
+    this.customerID,
     this.plans,
   });
 
@@ -41,6 +43,7 @@ class SubscriptionModel {
     return SubscriptionModel(
       uuid: json["uuid"] ?? "",
       name: json["title"] ?? "",
+      customerID: json["customerID"] ?? "",
       price: json["price"] != null ? double.parse(json["price"].toString()) : 0.0,
       reducedPrice: json["reducedPrice"] != null ? double.parse(json["reducedPrice"].toString()) : 0.0,
       priceUuid: json["priceUuid"] ?? "",
