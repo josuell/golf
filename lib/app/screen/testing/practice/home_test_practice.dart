@@ -51,7 +51,6 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                   if (testingProvider.hasError) {
                     DialogUtils.snackBar(context, message: word.taskUnresolved);
                     testingProvider.resetErrorValue();
-                    /*todo: que faire lors des connection closed car j'obtient des reponse ainsi que des erreur*/
                   }
                 },
               );

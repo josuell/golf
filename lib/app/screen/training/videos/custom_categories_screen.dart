@@ -50,18 +50,7 @@ class _CustomCategoriesScreenState extends State<CustomCategoriesScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (videoProvider.hasError) {
             videoProvider.resetError();
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: (ctx) {
-                videoProvider.getCustomVideoCategories(sectionId: widget.sectionID!);
-              },
-            );
+            DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
           }
         });
         return LoaderWrapper(

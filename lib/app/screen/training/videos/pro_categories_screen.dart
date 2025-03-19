@@ -7,7 +7,6 @@ import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type
 import 'package:inside_golf_mobile/app/screen/training/videos/list_videos_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
@@ -47,18 +46,7 @@ class _ProCategoriesScreenState extends State<ProCategoriesScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (coachProvider.hasError) {
             coachProvider.resetError();
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: (ctx) {
-                coachProvider.getAllCoaches();
-              },
-            );
+            DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
           }
         });
         return LoaderWrapper(

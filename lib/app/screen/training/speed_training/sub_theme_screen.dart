@@ -79,19 +79,7 @@ class _SubThemeScreenState extends State<SubThemeScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (provider.hasError) {
           provider.resetError();
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.errorOnLoadingPrograms,
-            dialogType: DialogType.error,
-            primaryButtonText: word.yes,
-            primaryButtonColor: ColorsPallete.green60,
-            secondaryButtonText: word.no,
-            autoCloseOnPrimaryButtonClicked: true,
-            autoCloseOnSencondButtonClicked: true,
-            primaryButtonAction: (ctx) {
-              fetchSubThemes(refetch: true);
-            },
-          );
+          DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
         }
       });
       return LoaderWrapper(
