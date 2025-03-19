@@ -342,6 +342,8 @@
   "drive": "Drive",
   "mph": "mph",
   "carry": "carry",
+  "chooseCoachForPremium" : "Choisir votre Coaching Premium",
+  "premiumPaymentDescription" : "Vous serez redirigé vers notre site afin de choisir votre stage et validé l’abonnement.",
   "subscriptionQuestion1": "Que comprend un abonnement chez \nInsideGolf ?",
   "subscriptionAnswer1": "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements. ",
   "subscriptionQuestion2": "Quelles différences existent-ils entres les formules d’abonnement",

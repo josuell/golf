@@ -3,13 +3,21 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/features/subscription/service/subscription_service.dart';
+import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 
 class SubscriptionProvider with ChangeNotifier {
   bool isLoading = false;
+  bool hasError = false;
+  SubscriptionModel subscriptionModel = SubscriptionModel();
   final SubscriptionService _subscriptionService = SubscriptionService();
 
   void onLoading(bool isLoading) {
     this.isLoading = isLoading;
+    notifyListeners();
+  }
+
+  void resetErrorState() {
+    hasError = false;
     notifyListeners();
   }
 
@@ -66,6 +74,20 @@ class SubscriptionProvider with ChangeNotifier {
       onLoading(false);
     } catch (e) {
       throw Exception("Activate Error");
+    }
+  }
+
+  Future<void> getSubscriptionDetails(BuildContext context) async {
+    try {
+      onLoading(true);
+      subscriptionModel = await _subscriptionService.getSubscription();
+      onLoading(false);
+    } catch (e) {
+      hasError = true;
+      notifyListeners();
+      throw Exception(e);
+    } finally {
+      onLoading(false);
     }
   }
 }

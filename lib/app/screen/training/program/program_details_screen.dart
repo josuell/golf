@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -583,7 +583,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                           MaterialPageRoute(
                                             maintainState: false,
                                             builder: (_) {
-                                              return PurchaseScreen(
+                                              return PurchaseProgramScreen(
                                                 isOffer: false,
                                                 offerModel: programProvider.subProgramDetails!.offer!,
                                                 imageUrl: programProvider.subProgramDetails!.imageUrl!,

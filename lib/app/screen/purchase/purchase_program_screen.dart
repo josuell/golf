@@ -9,7 +9,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_card.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_program_card.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
@@ -24,14 +24,14 @@ import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class PurchaseScreen extends StatefulWidget {
+class PurchaseProgramScreen extends StatefulWidget {
   final OfferModel offerModel;
   final SubProgramDetailsModel? subProgramDetails;
   final String? title;
   final bool? isOffer;
   final String? imageUrl;
   final BetterPlayerController? previousController;
-  const PurchaseScreen({
+  const PurchaseProgramScreen({
     super.key,
     required this.offerModel,
     this.isOffer = true,
@@ -42,10 +42,10 @@ class PurchaseScreen extends StatefulWidget {
   });
 
   @override
-  State<PurchaseScreen> createState() => _PurchaseScreenState();
+  State<PurchaseProgramScreen> createState() => _PurchaseProgramScreenState();
 }
 
-class _PurchaseScreenState<T> extends State<PurchaseScreen> {
+class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
   bool isPromo = false;
   bool isPromoCodeValidate = false;
   TextEditingController promoCode = TextEditingController();
@@ -132,7 +132,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            PurchaseCard(
+                            PurchaseProgramCard(
                               title: widget.isOffer!
                                   ? "${word.subscription} ${widget.offerModel.title}"
                                   : "${word.formation} ${widget.offerModel.title}",

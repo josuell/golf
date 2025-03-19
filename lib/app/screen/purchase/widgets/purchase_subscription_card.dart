@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
-class PurchaseCard extends StatefulWidget {
+class PurchaseSubscriptionCard extends StatefulWidget {
   final String title;
   final List<PriceModel> priceList;
   final bool? isPromo;
@@ -16,7 +16,7 @@ class PurchaseCard extends StatefulWidget {
   final String? imageUrl;
   final void Function(PriceModel price) onCallback;
 
-  const PurchaseCard({
+  const PurchaseSubscriptionCard({
     super.key,
     required this.title,
     this.isPromo = false,
@@ -27,10 +27,10 @@ class PurchaseCard extends StatefulWidget {
   });
 
   @override
-  State<PurchaseCard> createState() => _PurchaseCardState();
+  State<PurchaseSubscriptionCard> createState() => _PurchaseSubscriptionCardState();
 }
 
-class _PurchaseCardState extends State<PurchaseCard> {
+class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
   PriceModel _selectedValue = PriceModel(price: 0);
 
   double calculateHT(double ttc, double tvaPourcentage) {

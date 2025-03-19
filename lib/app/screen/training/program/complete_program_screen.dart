@@ -13,7 +13,7 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/purchase_screen.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/purchase_program_screen.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
@@ -345,7 +345,7 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                 context,
                                 MaterialPageRoute(
                                   builder: (_) {
-                                    return PurchaseScreen(
+                                    return PurchaseProgramScreen(
                                       isOffer: false,
                                       offerModel: widget.subProgramDetails.offer!,
                                       title: widget.subProgramTitle,
