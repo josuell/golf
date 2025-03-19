@@ -82,7 +82,9 @@ class ProgramProvider with ChangeNotifier {
       programsFromSearch.clear();
       programsFromSearch = programs;
     } catch (error) {
+      isLoading = false;
       setErrorValue(hasError: true);
+      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -96,7 +98,9 @@ class ProgramProvider with ChangeNotifier {
       subProgramsFromSearch.clear();
       subProgramsFromSearch = subPrograms;
     } catch (error) {
+      isLoading = false;
       setErrorValue(hasError: true);
+      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -117,7 +121,9 @@ class ProgramProvider with ChangeNotifier {
       subProgramDetails = await _service.getSubProgramDetails(subProgramUuid: uuid);
     } catch (error) {
       subProgramDetails = null;
+      isLoading = false;
       setErrorValue(hasError: true);
+      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -128,7 +134,9 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(true);
       details.plans = await _service.getCompletePlan(programUuid: details.uuid!);
     } catch (error) {
+      isLoading = false;
       setErrorValue(hasError: true);
+      throw Exception(error);
     } finally {
       changeLoading(false);
     }
@@ -139,6 +147,7 @@ class ProgramProvider with ChangeNotifier {
       changeLoading(true);
       videoPlan = await _service.patchVideoToCompleted(videoUuId: videoPlan.uuid);
     } catch (error) {
+      isLoading = false;
       setErrorValue(hasError: true);
       throw Exception(error);
     } finally {
@@ -183,7 +192,9 @@ class ProgramProvider with ChangeNotifier {
         isAcquired: isAcquired!,
       );
     } catch (e) {
+      isLoading = false;
       setErrorValue(hasError: true);
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }

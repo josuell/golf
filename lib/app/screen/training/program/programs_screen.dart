@@ -6,7 +6,6 @@ import 'package:inside_golf_mobile/app/features/training/provider/program_provid
 import 'package:inside_golf_mobile/app/screen/training/program/sub_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/encart/encart_middle.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
@@ -39,18 +38,7 @@ class _ProgramsScreenState extends State<ProgramsScreen> {
       SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
         if (programProvider.hasError) {
           programProvider.setErrorValue(hasError: false);
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.errorOnLoadingPrograms,
-            dialogType: DialogType.error,
-            primaryButtonText: word.yes,
-            primaryButtonColor: ColorsPallete.green60,
-            secondaryButtonText: word.no,
-            primaryButtonAction: (ctx) {
-              programProvider.setErrorValue(hasError: false);
-              programProvider.getAllPrograms();
-            },
-          );
+          DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
         }
       });
       return LoaderWrapper(

@@ -19,6 +19,7 @@ class TestingHomeProvider with ChangeNotifier {
   List<PhysicRefact> resultPhysic = [];
   PhysicReport? physicReport;
   double avaragePhysic = 0.0;
+  List<PercentTestingModel> practicePercentList = [];
   TestingHomeModel testingHome = TestingHomeModel(
     practice: [],
   );
@@ -51,8 +52,6 @@ class TestingHomeProvider with ChangeNotifier {
       changeLoading(false);
     }
   }
-
-  List<PercentTestingModel> practicePercentList = [];
 
   int getBarremPosition(int index) {
     int percentage = 0;

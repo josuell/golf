@@ -121,6 +121,8 @@ class _InlineCalendarState extends State<InlineCalendar> {
             ),
             Text(
               "${months[selectedDate.month - 1]} ${selectedDate.year}",
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
               style: textTheme.titleMedium,
             ),
             IconButton(

@@ -38,7 +38,7 @@ class ProgressionNoteScreen extends StatefulWidget {
 
 class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   bool modeSelection = false;
-  final ScrollController _scrollController = ScrollController(keepScrollOffset: true);
+  final ScrollController _scrollController = ScrollController();
   ProgressionNoteModel? _position = ProgressionNoteModel(
     noteType: ProgressionNoteType.position,
     details: NoteModel(
@@ -89,7 +89,6 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
   Future<void> getNote() async {
     var progressionProvider = Provider.of<ProgressionProvider>(context, listen: false);
     await progressionProvider.getNote(widget.sector).then((value) {
-
       for (var element in progressionProvider.progressionNoteList) {
         switch (element.noteType) {
           case ProgressionNoteType.position:
@@ -157,8 +156,8 @@ class _ProgressionNoteScreenState extends State<ProgressionNoteScreen> {
                     child: CustomAppBar(title: word.myTrainingNote),
                   ),
                   Expanded(
-                    child:SingleChildScrollView(
-                        key: const PageStorageKey('progression-note-child-scroll-key'),
+                    child: SingleChildScrollView(
+                      key: const PageStorageKey('progression-note-child-scroll-key'),
                       child: Column(
                         children: [
                           Padding(
