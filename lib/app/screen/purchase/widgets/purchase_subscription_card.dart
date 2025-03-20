@@ -12,14 +12,14 @@ class PurchaseSubscriptionCard extends StatefulWidget {
   final SubscriptionModel subscriptionModel;
   final PromotionModel? promotionModel;
   final bool? isPromo;
-  final void Function() onCallback;
+  final void Function()? onCallback;
 
   const PurchaseSubscriptionCard({
     super.key,
     required this.title,
     this.isPromo = false,
     this.promotionModel,
-    required this.onCallback,
+    this.onCallback,
     required this.subscriptionModel,
   });
 
@@ -77,7 +77,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                       Text(
                         "${FormatStringUtils.formatCurrencyToEuro(
                           widget.subscriptionModel.reducedPrice!,
-                        )} / an",
+                        )} / ${word.year}",
                         style: textTheme.titleSmall!.copyWith(
                           fontSize: 20,
                           color: ColorsPallete.blue80,
@@ -88,7 +88,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                         crossAxisAlignment: CrossAxisAlignment.center,
                         children: [
                           Text(
-                            "au lieu de ",
+                            "${word.insteadOf} ",
                             style: textTheme.titleSmall!.copyWith(
                               fontSize: 20,
                               color: ColorsPallete.blue80,
@@ -112,7 +112,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                   child: Text(
                     "${FormatStringUtils.formatCurrencyToEuro(
                       widget.subscriptionModel.price!,
-                    )} / an",
+                    )} / ${word.year}",
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 20,
                       color: ColorsPallete.blue80,
@@ -130,7 +130,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                 ExpandedTextsBloc(
                   height: 50,
                   leading: Text(
-                    word.ht,
+                    word.priceTTC,
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,

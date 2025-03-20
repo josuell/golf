@@ -1,4 +1,5 @@
 import 'package:inside_golf_mobile/app/models/helper/date_time_zone_model.dart';
+import 'package:inside_golf_mobile/app/models/profil/coach_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/promotion_model.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 
@@ -14,6 +15,7 @@ class SubscriptionModel {
   String? reducedPriceStripePriceId;
   int? reducedPriceMaxUsage;
   String? customerID;
+  List<CoachModel>? coachList = [];
   DateTimeZoneModel? reducedPriceExpiryDate;
   List<PromotionModel>? promotionOffer = [];
   List<OfferDescriptionModel>? plans = [];
@@ -33,6 +35,7 @@ class SubscriptionModel {
     this.promotionOffer,
     this.customerID,
     this.plans,
+    this.coachList,
   });
 
   set setPlans(List<OfferDescriptionModel> plans) {
@@ -51,9 +54,10 @@ class SubscriptionModel {
       stripePriceId: json["stripePriceId"] ?? "",
       reducedPriceUuid: json["reducedPriceUuid"] ?? "",
       reducedPriceStripePriceId: json["reducedPriceStripePriceId"] ?? "",
-      reducedPriceMaxUsage: json["reducedPriceMaxUsage"] != null ? int.parse(json["reducedPriceMaxUsage"].toString()) : 0,
-      reducedPriceExpiryDate: DateTimeZoneModel.fromJson(json["reducedPriceExpiryDate"]),
+      reducedPriceMaxUsage: json["reducedPriceMaxUsage"] != null ? int.parse(json["reducedPriceMaxUsage"].toString()) : null,
+      reducedPriceExpiryDate: json["reducedPriceExpiryDate"] != null ? DateTimeZoneModel.fromJson(json["reducedPriceExpiryDate"]) : null,
       promotionOffer: (json["promotionCodes"] as List).map((value) => PromotionModel.fromJson(value)).toList(),
+      coachList: (json["coaches"] as List).map((value) => CoachModel.fromJson(value)).toList(),
     );
   }
 
@@ -77,10 +81,6 @@ class SubscriptionModel {
         ])
       ]),
       OfferDescriptionModel(list: [OfferPlanModel(title: word.subscriptionSilverVideoAnalysis, include: true, descriptions: [])]),
-      // OfferDescriptionModel(list: [
-      //   OfferPlanModel(title: word.subscriptionVideoCoaching, include: false, descriptions: [word.subscriptionSilverVideoCoachingValue]),
-      //   OfferPlanModel(title: word.subscriptionCoachingStages, include: false, descriptions: [word.subscriptionSilverCoachingStagesValue])
-      // ])
     ];
   }
 }

@@ -194,7 +194,7 @@ class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
                 ExpandedTextsBloc(
                   height: 50,
                   leading: Text(
-                    word.ht,
+                    word.priceTTC,
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,

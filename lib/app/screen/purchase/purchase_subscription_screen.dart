@@ -76,7 +76,6 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
                               subscriptionModel: widget.subscriptionModel,
                               promotionModel: _selectedPromotionValue,
                               isPromo: isPromoCodeValidate,
-                              onCallback: () {},
                             ),
                             const SizedBox(
                               height: 16,

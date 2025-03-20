@@ -44,14 +44,7 @@ class SubscriptionProvider with ChangeNotifier {
           merchantDisplayName: description,
           paymentIntentClientSecret: data['client_secret'],
           customerEphemeralKeySecret: data['ephemeralKey'],
-          customerId: data['customer_id'],
-          // applePay: const PaymentSheetApplePay(
-          //   merchantCountryCode: "FR",
-          // ),
-          // googlePay: const PaymentSheetGooglePay(
-          //   merchantCountryCode: "FR",
-          //   testEnv: true,
-          // ),
+          customerId: data['customer'],
           style: ThemeMode.light,
         ),
       );

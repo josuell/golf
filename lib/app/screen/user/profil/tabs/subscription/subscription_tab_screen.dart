@@ -51,32 +51,60 @@ class SubscriptionTabScreen extends StatelessWidget {
                         Column(
                           children: [
                             Text(
-                              "${subscription.price}\$/mois",
+                              "${FormatStringUtils.formatCurrencyToEuro(subscription.price!)}/${word.mounthWord.toLowerCase()}",
                               style: textTheme.titleSmall!.copyWith(
                                 fontSize: 18,
-                                decoration: (subscription.reducedPrice! >= 0) ? TextDecoration.lineThrough : TextDecoration.none,
+                                decoration: (subscription.reducedPrice! > 0) ? TextDecoration.lineThrough : TextDecoration.none,
                               ),
                             ),
                             Visibility(
-                              visible: subscription.reducedPrice! >= 0,
+                              visible: subscription.reducedPrice! > 0,
                               child: Text(
-                                "${subscription.reducedPrice}\$/mois",
+                                "${FormatStringUtils.formatCurrencyToEuro(subscription.price!)}${word.mounthWord.toLowerCase()}",
                                 style: textTheme.titleSmall!.copyWith(fontSize: 18, color: ColorsPallete.red40),
                               ),
                             ),
                           ],
                         ),
                         Text(
-                          "soit ${(subscription.price! * 12).toStringAsFixed(2)} pour 1 ans",
+                          word.priceInYear(FormatStringUtils.formatCurrencyToEuro(
+                              (subscription.reducedPrice! > 0 ? subscription.reducedPrice! : subscription.price!) * 12)),
                           style: textTheme.labelSmall,
                         ),
-                        Text(
-                          "offre valable pour les ${subscription.reducedPriceMaxUsage!} "
-                          "premiers inscrits avant le ${FormatStringUtils.formatDateToLong(
-                            subscription.reducedPriceExpiryDate!.dateTime!,
-                            Localizations.localeOf(context),
-                          )}",
-                          style: textTheme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
+                        const SizedBox(
+                          height: 16,
+                        ),
+                        Visibility(
+                          visible: subscription.reducedPrice! > 0,
+                          child: Column(
+                            children: [
+                              subscription.reducedPriceMaxUsage != null && subscription.reducedPriceExpiryDate != null
+                                  ? Text(
+                                      "${word.offerValidForAllFirst(subscription.reducedPriceMaxUsage ?? 0)} "
+                                      "${word.until} ${FormatStringUtils.formatDateToLong(
+                                        subscription.reducedPriceExpiryDate!.dateTime!,
+                                        Localizations.localeOf(context),
+                                      )}",
+                                      style: textTheme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
+                                    )
+                                  : Container(),
+                              subscription.reducedPriceMaxUsage != null && subscription.reducedPriceExpiryDate == null
+                                  ? Text(
+                                      word.offerValidForAllFirst(subscription.reducedPriceMaxUsage ?? 0),
+                                      style: textTheme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
+                                    )
+                                  : Container(),
+                              subscription.reducedPriceMaxUsage == null && subscription.reducedPriceExpiryDate != null
+                                  ? Text(
+                                      "${word.offerValid} ${word.until} ${FormatStringUtils.formatDateToLong(
+                                        subscription.reducedPriceExpiryDate!.dateTime!,
+                                        Localizations.localeOf(context),
+                                      )}",
+                                      style: textTheme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
+                                    )
+                                  : Container(),
+                            ],
+                          ),
                         ),
                       ],
                     ),
@@ -188,9 +216,9 @@ class SubscriptionTabScreen extends StatelessWidget {
                       height: 60,
                       child: ListView.builder(
                         scrollDirection: Axis.horizontal,
-                        itemCount: coachProvider.coachList.length,
+                        itemCount: subscription.coachList!.length,
                         itemBuilder: (context, index) {
-                          var coach = coachProvider.coachList[index];
+                          var coach = subscription.coachList![index];
                           return Container(
                             margin: const EdgeInsets.only(right: 15),
                             child: Column(

@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
@@ -29,11 +28,11 @@ class _ProfilTabsScreenState extends State<ProfilTabsScreen> with SingleTickerPr
     _controller = TabController(length: 3, vsync: this);
     final provider = Provider.of<HelperProvider>(context, listen: false);
     provider.tabController = _controller;
-    SchedulerBinding.instance.addPostFrameCallback((_) {
-      if (provider.defaultTabIndex != null) {
-        provider.jumpToTab(provider.defaultTabIndex!);
-      }
-    });
+    // SchedulerBinding.instance.addPostFrameCallback((_) {
+    //   if (provider.defaultTabIndex != null) {
+    //     provider.jumpToTab(provider.defaultTabIndex!);
+    //   }
+    // });
   }
 
   @override
