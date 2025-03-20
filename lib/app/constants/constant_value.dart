@@ -15,6 +15,9 @@ class ConstantValue {
 
   static bool isTestMode = true;
   static String supportEmail = "support@in-sidegolf.fr";
+  static String analyserVideoTitle = "Parce que nous voulons le meilleur pour vous !";
+  static String analyserVideoDescription = 'Découvrir prochainement l’analyseur vidéo pour ajuster votre sensation et la réalité de votre swing.';
+  static String analyserVideoCoach = 'La Team InsideGolf';
 
   static const int programTrainingLayoutIndex = 0;
   static const int topTrainingLayoutIndex = 1;
