@@ -1,3 +1,4 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -15,6 +16,7 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/main.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
@@ -299,14 +301,20 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
         customerID: widget.subscriptionModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider.activateProgram(
-        programUuid: widget.subscriptionModel.uuid!,
+      await subscriptionProvider.subscription(
+        offerUuid: widget.subscriptionModel.uuid!,
         promoCode: _selectedPromotionValue!.promoCode ?? "",
         reducedPrice: priceF,
       );
       successDialog(
         word.paymentSucces,
-        onCallback: (ctx) async {},
+        onCallback: (ctx) async {
+          Navigator.of(context).popUntil((route) => false);
+          Navigator.push(
+            context,
+            MaterialPageRoute(builder: (context) => const InsideGolfApp()),
+          );
+        },
       );
     } on StripeException catch (e) {
       if (e.error.code.name.toLowerCase().contains("canceled")) {

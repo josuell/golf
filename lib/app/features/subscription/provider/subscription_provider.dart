@@ -22,7 +22,7 @@ class SubscriptionProvider with ChangeNotifier {
   }
 
   Future<void> initPaymentSheet({
-    String? customerID,
+    String? customerID = "",
     required String currency,
     required double amount,
     required String priceId,
@@ -61,6 +61,23 @@ class SubscriptionProvider with ChangeNotifier {
     try {
       await _subscriptionService.activateProgram(
         programUuid: programUuid,
+        promoCode: promoCode,
+        reducedPrice: reducedPrice,
+      );
+      onLoading(false);
+    } catch (e) {
+      throw Exception("Activate Error");
+    }
+  }
+
+  Future<void> subscription({
+    required String offerUuid,
+    required String promoCode,
+    required double reducedPrice,
+  }) async {
+    try {
+      await _subscriptionService.subscription(
+        offerUuid: offerUuid,
         promoCode: promoCode,
         reducedPrice: reducedPrice,
       );

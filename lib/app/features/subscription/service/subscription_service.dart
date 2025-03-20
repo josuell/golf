@@ -50,6 +50,29 @@ class SubscriptionService {
     }
   }
 
+  Future<Map<String, dynamic>> subscription({
+    required String offerUuid,
+    required String promoCode,
+    required double reducedPrice,
+  }) async {
+    try {
+      Response response = await api.dio().then(
+            (method) => method.post(
+              SubscriptionEndPoint.subscriptionPurchased,
+              data: {
+                "offer_uuid": offerUuid,
+                "subscribed": true,
+                "promoCodeUsed": promoCode,
+                "reducedPrice": reducedPrice,
+              },
+            ),
+          );
+      return response.data;
+    } catch (e) {
+      throw Exception("Notify Error");
+    }
+  }
+
   Future<Map<String, dynamic>> activateProgram({
     required String programUuid,
     required String promoCode,
