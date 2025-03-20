@@ -258,19 +258,19 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
                             const SizedBox(
                               height: 12,
                             ),
-                            IconTextButton(
-                              text: word.signInWithFacebook,
-                              backgroundColor: ColorsPallete.blueFacebook,
-                              icon: Image.asset(
-                                AppImageAssets.facebook,
-                              ),
-                              onPressed: () async {
-                                await authProvider.signingWithFacebook(context);
-                              },
-                            ),
-                            const SizedBox(
-                              height: 12,
-                            ),
+                            // IconTextButton(
+                            //   text: word.signInWithFacebook,
+                            //   backgroundColor: ColorsPallete.blueFacebook,
+                            //   icon: Image.asset(
+                            //     AppImageAssets.facebook,
+                            //   ),
+                            //   onPressed: () async {
+                            //     await authProvider.signingWithFacebook(context);
+                            //   },
+                            // ),
+                            // const SizedBox(
+                            //   height: 12,
+                            // ),
                             IconTextButton(
                               text: word.signInWithGoogle,
                               backgroundColor: Colors.white,
