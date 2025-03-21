@@ -1,4 +1,3 @@
-import 'package:flutter/cupertino.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -9,6 +8,7 @@ import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.da
 import 'package:inside_golf_mobile/app/models/purchase/promotion_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_subscription_card.dart';
+import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -308,7 +308,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
       );
       successDialog(
         word.paymentSucces,
-        onCallback: (ctx) async {},
+        onCallback: (ctx) async {
+          restartApp();
+        },
       );
     } on StripeException catch (e) {
       if (e.error.code.name.toLowerCase().contains("canceled")) {
@@ -357,7 +359,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
             Future.delayed(const Duration(milliseconds: 700), () {
               successDialog(
                 word.paymentSucces,
-                onCallback: (ctx) async {},
+                onCallback: (ctx) async {
+                  restartApp();
+                },
               );
             });
           }).onError((error, stackTrace) {
@@ -366,6 +370,13 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
         },
       );
     });
+  }
+
+  void restartApp() {
+    Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const SplashScreen()),
+      (route) => false,
+    );
   }
 
   void successDialog(

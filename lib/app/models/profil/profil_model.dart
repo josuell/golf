@@ -16,7 +16,7 @@ class ProfilModel {
   late int? trainingCount;
   late int? trainingElapsedTime;
   late UserParametersModel? userParameters;
-  bool? isSubscribed;
+  bool? isSubscribed = false;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -35,7 +35,7 @@ class ProfilModel {
       trainingElapsedTime: json["trainingElapsedTime"] ?? 0,
       createdAt: DateTimeZoneModel.fromJson(json["createdAt"]),
       userParameters: json["userParameters"] != null ? UserParametersModel.fromJson(json["userParameters"]) : UserParametersModel(),
-      // isSubscribed: json["isSubscribed"] ?? false,
+      isSubscribed: json["isSubscribed"] ?? false,
     );
   }
 
