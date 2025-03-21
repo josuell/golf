@@ -9,6 +9,7 @@ class ProfilModel {
   String? imageUrl;
   late int? age;
   late String? birthDate;
+  late String? countryCode;
   late String? country;
   late String? city;
   late String? subscription;
@@ -28,7 +29,8 @@ class ProfilModel {
       imageUrl: json["imageUrl"] ?? "",
       age: json["age"] ?? 0,
       birthDate: json["birthdate"] ?? "",
-      country: json["countryCode"] ?? "",
+      countryCode: json["countryCode"] ?? "",
+      country: json["country"] ?? "",
       city: json["city"] ?? "",
       subscription: json["subscription"] ?? "",
       trainingCount: json["trainingCount"] ?? 0,
@@ -48,6 +50,7 @@ class ProfilModel {
     this.imageUrl = "",
     this.birthDate,
     this.age = 0,
+    this.countryCode = "",
     this.country = "",
     this.city = "",
     this.subscription = "",

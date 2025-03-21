@@ -56,7 +56,7 @@ class ProfilProvider with ChangeNotifier {
       birthDate: profil.birthDate,
       age: profil.age,
       phone: profil.phone,
-      country: profil.country,
+      countryCode: profil.countryCode,
       city: profil.city,
       trainingElapsedTime: profil.trainingElapsedTime,
       trainingCount: profil.trainingCount,
@@ -90,7 +90,7 @@ class ProfilProvider with ChangeNotifier {
       age: 0,
       birthDate: "",
       city: "",
-      country: "",
+      countryCode: "",
       subscription: "",
       userParameters: UserParametersModel(hcp: 1.0),
     );
@@ -113,8 +113,8 @@ class ProfilProvider with ChangeNotifier {
   Future<void> editProfil(Map<String, dynamic> data, {ProfilModel? profil}) async {
     try {
       onLoading(true);
-      await _service.editProfil(data);
-      setProfil(profil!);
+      await _service.editProfil(data).then((onValue){setProfil(profil!);});
+
     } catch (error) {
       hasError = true;
       throw Exception(error);

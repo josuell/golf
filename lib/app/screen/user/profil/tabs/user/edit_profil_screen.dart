@@ -62,7 +62,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
       firstname: profilProvider.profil.firstname ?? "",
       birthDate: profilProvider.profil.birthDate ?? DateTime.now().toString(),
       phone: profilProvider.profil.phone ?? "",
-      country: profilProvider.profil.country ?? "",
+      countryCode: profilProvider.profil.countryCode ?? "",
       city: profilProvider.profil.city ?? "",
       trainingElapsedTime: profilProvider.profil.trainingElapsedTime,
       trainingCount: profilProvider.profil.trainingCount,
@@ -70,7 +70,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         hcp: profilProvider.profil.userParameters != null ? profilProvider.profil.userParameters!.hcp : 1.0,
       ),
     );
-    countryController.text = profilModel.country!.isNotEmpty ? FormatStringUtils.getCountryName(profilModel.country!) : "";
+    countryController.text = profilModel.countryCode!.isNotEmpty ? FormatStringUtils.getCountryName(profilModel.countryCode!) : "";
 
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback((_) {
@@ -232,6 +232,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                   labelText: word.name,
                                                   hintText: word.yourName,
                                                   initialValue: profilModel.lastname,
+                                                  isRequired: true,
                                                   onChange: (value) {
                                                     setState(() {
                                                       profilModel.lastname = value;
@@ -243,6 +244,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                   labelText: word.firstName,
                                                   hintText: word.firstName,
                                                   initialValue: profilModel.firstname,
+                                                  isRequired: true,
                                                   onChange: (value) {
                                                     setState(() {
                                                       profilModel.firstname = value;
@@ -348,7 +350,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                       useRootNavigator: true,
                                                       onSelect: (country) {
                                                         setState(() {
-                                                          profilModel.country = country.countryCode;
+                                                          profilModel.countryCode = country.countryCode;
                                                           countryController.text = FormatStringUtils.getCountryName(country.countryCode);
                                                           isEdited = true;
                                                         });
@@ -369,7 +371,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                     controller: countryController,
                                                     enableInput: false,
                                                     initialValue:
-                                                        profilModel.country!.isEmpty ? "" : FormatStringUtils.getCountryName(profilModel.country!),
+                                                        profilModel.countryCode!.isEmpty ? "" : FormatStringUtils.getCountryName(profilModel.countryCode!),
                                                     labelText: word.country,
                                                     hintText: word.yourCountry,
                                                     onChange: (value) {},
@@ -533,9 +535,9 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         "city": profilModel.city,
       });
     }
-    if (profilModel.country != recentInfo.country) {
+    if (profilModel.countryCode != recentInfo.countryCode) {
       data.addAll({
-        "country": profilModel.country,
+        "countryCode": profilModel.countryCode,
       });
     }
     return data;

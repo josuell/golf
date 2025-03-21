@@ -18,6 +18,7 @@ class ExpandedTextField extends StatefulWidget {
   final TextStyle? textStyle;
   final bool? obscureText;
   final bool? enableInput;
+  final bool isRequired;
   final Widget? suffixIcon;
   final void Function(String value)? onChange;
   final void Function(String value)? onSubmit;
@@ -42,6 +43,7 @@ class ExpandedTextField extends StatefulWidget {
     this.enableInput = true,
     this.controller,
     this.onSubmit,
+    this.isRequired = false,
     this.inputAction,
     this.inputFormateurs,
     this.contentPadding = const EdgeInsets.all(16),
@@ -88,9 +90,17 @@ class _ExpandedTextFieldState extends State<ExpandedTextField> {
               crossAxisAlignment: CrossAxisAlignment.center,
               children: [
                 Expanded(
-                  child: Text(
-                    widget.labelText,
-                    style: widget.labelStyle ?? textTheme.displayMedium,
+                  child: Row(
+                    children: [
+                      Text(
+                        widget.labelText,
+                        style: widget.labelStyle ?? textTheme.displayMedium,
+                      ),
+                    if(widget.isRequired) const Text(
+                        ' *',
+                        style: TextStyle(color: Colors.red),
+                      ),
+                    ],
                   ),
                 ),
                 Expanded(
