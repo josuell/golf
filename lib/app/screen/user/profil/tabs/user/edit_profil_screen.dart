@@ -517,14 +517,15 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         "birthdate": profilModel.birthDate,
       });
     }
-    if (profilModel.userParameters!.hcp != recentInfo.userParameters!.hcp) {
+    if (profilModel.userParameters!.hcp !=
+        recentInfo.userParameters?.hcp) {
       data.addAll({
-        "hcp": profilModel.userParameters!.hcp,
+        "hcp": profilModel.userParameters?.hcp,
       });
     }
     if (profilModel.phone != recentInfo.phone) {
       data.addAll({
-        "phone": profilModel.phone!.trim(),
+        "phone": profilModel.phone?.trim(),
       });
     }
     if (profilModel.city != recentInfo.city) {
@@ -557,26 +558,30 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     if (source == ImageSource.camera) {
       var status = await Permission.camera.request();
       if (!status.isGranted) {
-        DialogUtils.showMessageDialog(
-          context,
-          dialogType: DialogType.error,
-          text: word.permissionsSettingsMessage,
-          primaryButtonAction: (context) {
-            openAppSettings();
-          },
-        );
+        if(mounted) {
+          DialogUtils.showMessageDialog(
+            context,
+            dialogType: DialogType.error,
+            text: word.permissionsSettingsMessage,
+            primaryButtonAction: (context) {
+              openAppSettings();
+            },
+          );
+        }
       }
     } else {
       var status = await Permission.photos.request();
       if (!status.isGranted) {
-        DialogUtils.showMessageDialog(
-          context,
-          text: word.permissionsSettingsMessage,
-          dialogType: DialogType.error,
-          primaryButtonAction: (context) {
-            openAppSettings();
-          },
-        );
+        if(mounted) {
+          DialogUtils.showMessageDialog(
+            context,
+            text: word.permissionsSettingsMessage,
+            dialogType: DialogType.error,
+            primaryButtonAction: (context) {
+              openAppSettings();
+            },
+          );
+        }
       }
     }
   }

@@ -35,7 +35,7 @@ class ProfilModel {
       trainingElapsedTime: json["trainingElapsedTime"] ?? 0,
       createdAt: FormatStringUtils.formattedDateString(json["createdAt"] ?? DateTime.now().toString()),
       userParameters: json["userParameters"] != null ? UserParametersModel.fromJson(json["userParameters"]) : UserParametersModel(),
-      // isSubscribed: json["isSubscribed"] ?? false,
+      isSubscribed: json["isSubscribed"] ?? false,
     );
   }
 
