@@ -501,7 +501,7 @@ class _SpeedTestState extends State<SpeedTest> {
                   elevation: 4,
                   child: ConstrainedBox(
                     constraints: BoxConstraints(
-                      maxHeight: MediaQuery.of(context).size.height / 2,
+                      maxHeight: MediaQuery.of(context).size.height / 3,
                     ),
                     child: Scrollbar(
                       child: ListView.builder(

@@ -10,7 +10,7 @@ TestResultModel _$TestResultModelFromJson(Map<String, dynamic> json) =>
     TestResultModel(
       testName: json['testName'] as String,
       shortName: json['shortName'] as String?,
-      value: (json['value'] as num).toInt(),
+      value: (json['value'] as num?)?.toInt() ?? 0,
     );
 
 Map<String, dynamic> _$TestResultModelToJson(TestResultModel instance) =>

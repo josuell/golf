@@ -17,7 +17,7 @@ class ProfilModel {
   late int? trainingCount;
   late int? trainingElapsedTime;
   late UserParametersModel? userParameters;
-  bool? isSubscribed = false;
+  bool isSubscribed ;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(

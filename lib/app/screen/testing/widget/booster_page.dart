@@ -90,10 +90,9 @@ class _BoosterPageState extends State<BoosterPage> {
 
   Row _buildBoost(DetailRecommendation? recommendation, Boost? boost, bool isSubscription, AppLocalizations word) {
     ProfilProvider provider = Provider.of<ProfilProvider>(context, listen: false);
-    print('user is subscribed : ${provider.profil.isSubscribed!}');
-    bool isSubscribed = provider.profil.isSubscribed!;
+    bool isSubscribed = provider.profil.isSubscribed;
     final bool shouldDisplayWidgets =
-        (isSubscription && !isSubscribed) || (!isSubscription);
+        (isSubscription && isSubscribed==false) || (!isSubscription);
 
     final bool hasData = recommendation != null && boost != null;
 
@@ -122,7 +121,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child: Center(
                       child: Text(
-                        widget.recommendationMessage,
+                        padTextToTwoLines(widget.recommendationMessage),
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         softWrap: true,
@@ -215,7 +214,7 @@ class _BoosterPageState extends State<BoosterPage> {
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child: Center(
                       child: Text(
-                         widget.suggestionMessage,
+                         padTextToTwoLines(widget.suggestionMessage),
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         softWrap: true,

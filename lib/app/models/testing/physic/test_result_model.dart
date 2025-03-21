@@ -7,7 +7,7 @@ class TestResultModel{
   String? shortName;
   int value;
 
-  TestResultModel({required this.testName,this.shortName,required this.value});
+  TestResultModel({required this.testName,this.shortName, this.value = 0});
 
   factory TestResultModel.fromJson(Map<String, dynamic> json) => _$TestResultModelFromJson(json);
 //
