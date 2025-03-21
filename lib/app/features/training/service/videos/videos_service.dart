@@ -9,9 +9,7 @@ import 'package:inside_golf_mobile/app/models/training/videos/custom_category_mo
 import 'package:inside_golf_mobile/app/models/training/videos/enum_category_type.dart';
 import 'package:inside_golf_mobile/app/models/training/videos/free_category_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
-import 'package:intl/intl.dart';
-import 'package:shared_preferences/shared_preferences.dart';
-
+import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 
 class VideosService {
   final DioClient _api = DioClient();
@@ -20,33 +18,52 @@ class VideosService {
     var topTenKey = SharedPreferenceKey.topTen;
     var topTenDate = SharedPreferenceKey.topTenDate;
     try {
-      final prefs = await SharedPreferences.getInstance();
-      final cachedData = prefs.getString(topTenKey);
-      final cachedDate = prefs.getString(topTenDate);
-      DateTime today = DateTime.now();
-      String formattedDate = DateFormat('yyyy-MM-dd').format(today);
-      if (cachedData != null && (cachedDate!=null && cachedDate.compareTo(formattedDate.toString())==0)) {
-        final decodedData = jsonDecode(cachedData) as List;
-        return decodedData.map((json) => VideoModel.fromJson(json)).toList();
+      final prefs = SharedPreferencesUtils.instance;
+      String cachedTop10Data = "";
+      DateTime cachedDate = DateTime.now();
+      List<VideoModel> videos = [];
+      bool dataCachedExist = await prefs.isKeyExist(topTenKey) && await prefs.isKeyExist(topTenDate);
+      if (dataCachedExist) {
+        cachedTop10Data = await prefs.getStringValue(topTenKey);
+        String date = await prefs.getStringValue(topTenDate);
+        cachedDate = DateTime.tryParse(date)!;
+
+        DateTime today = DateTime.now();
+
+        int dateDiff = cachedDate.difference(today).inDays;
+
+        if (dateDiff == 0) {
+          final decodedData = jsonDecode(cachedTop10Data) as List;
+          videos = decodedData.map((json) => VideoModel.fromJson(json)).toList();
+        } else {
+          videos = await getVideoTop10FromServer();
+        }
+      } else {
+        videos = await getVideoTop10FromServer();
       }
-
-      Response response = await _api.dio().then(
-            (value) => value.get(
-          VideosEndpoint.top10,
-        ),
-      );
-
-      final videos = (response.data["hydra:member"] as List)
-          .map((json) => VideoModel.fromJson(json))
-          .toList();
-
-      final encodedData = jsonEncode(videos.map((video) => video.toJson()).toList());
-      prefs.setString(topTenKey, encodedData);
-      prefs.setString(topTenDate, formattedDate.toString());
-
       return videos;
     } catch (e) {
       throw Exception(e);
+    }
+  }
+
+  Future<List<VideoModel>> getVideoTop10FromServer() async {
+    try {
+      Response response = await _api.dio().then(
+            (value) => value.get(
+              VideosEndpoint.top10,
+            ),
+          );
+
+      final videos = (response.data["hydra:member"] as List).map((json) => VideoModel.fromJson(json)).toList();
+
+      final today = DateTime.now();
+      final encodedData = jsonEncode(videos.map((video) => video.toJson()).toList());
+      await SharedPreferencesUtils.instance.setStringValue(SharedPreferenceKey.topTen, encodedData);
+      await SharedPreferencesUtils.instance.setStringValue(SharedPreferenceKey.topTenDate, today.toString());
+      return videos;
+    } catch (e) {
+      rethrow;
     }
   }
 

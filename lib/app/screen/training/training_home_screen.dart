@@ -142,7 +142,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         } else {
           showQuestionDialog(questionProvider, word);
         }
-        return  AnnotatedRegion<SystemUiOverlayStyle>(
+        return AnnotatedRegion<SystemUiOverlayStyle>(
           value: SystemUiOverlayStyle.light,
           child: LoaderWrapper(
             isLoading: questionProvider.isLoading,
