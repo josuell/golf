@@ -288,7 +288,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       style: textTheme.displayMedium,
                                     ),
                                     ending: Text(
-                                      FormatStringUtils.getCountryName(profilProvider.profil.country!),
+                                      FormatStringUtils.getCountryName(profilProvider.profil.countryCode!),
                                       style: textTheme.displayMedium,
                                     ),
                                     height: 50,
