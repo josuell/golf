@@ -24,6 +24,15 @@ class DateTimeZoneModel {
     );
   }
 
+
+  Map<String, dynamic> toJson() {
+    return {
+      "dateTime": dateTime?.toIso8601String(),
+      "timezoneType": timezoneType,
+      "timeZone": timeZone,
+    };
+  }
+
   static DateTime _parseStringToDateTime(String dateTimeString) {
     DateTime dateTime = DateTime.tryParse(dateTimeString)!;
     return dateTime;

@@ -17,6 +17,7 @@ class DurationText extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return RichText(
+      overflow: TextOverflow.ellipsis,
       text: TextSpan(
         text: FormatStringUtils.formatDuration(duration),
         style: style ??

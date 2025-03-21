@@ -30,5 +30,7 @@ class AppImageAssets {
   static const String avatar2 = "$imageBasePath/avatar2.png";
   static const String avatar3 = "$imageBasePath/avatar3.png";
   static const String avatar4 = "$imageBasePath/avatar4.png";
+  static const String analyserVideo = "$imageBasePath/video_icon.png";
+  static const String coach = "$imageBasePath/coach.png";
   static const String userDefaultAvatar = "$imageBasePath/user_default_avatar.png";
 }

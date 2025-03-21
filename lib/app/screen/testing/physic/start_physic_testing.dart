@@ -14,7 +14,6 @@ import 'package:provider/provider.dart';
 import '../../../../core/theme/color_pallete.dart';
 import '../../../../utils/dialog_utils.dart';
 import '../../../widgets/bar/custom_app_bar.dart';
-import '../../../widgets/dialog/message_dialog.dart';
 import '../../../widgets/gallery/video/custom_better_player.dart';
 
 import '../../../widgets/loader/loader.dart';
@@ -125,13 +124,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               SchedulerBinding.instance.addPostFrameCallback(
                 (timeStamp) {
                   if (provider.hasError) {
-                    DialogUtils.showMessageDialog(
-                      context,
-                      text: word.taskUnresolved,
-                      dialogType: DialogType.error,
-                      primaryButtonText: word.unexpectedError,
-                      autoCloseOnPrimaryButtonClicked: true,
-                    );
+                    DialogUtils.snackBar(context, message: word.taskUnresolved);
                   }
                 },
               );

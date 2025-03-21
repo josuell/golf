@@ -17,7 +17,6 @@ import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/no_data_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/button/icon_text_button.dart';
-import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/video/video_details_preview.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
@@ -70,33 +69,42 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
     setState(() {
       _isLoading = true;
     });
+
     if (widget.categoryType == CategoryType.free) {
       await Provider.of<VideosProvider>(context, listen: false).getFreeCategories();
-      Provider.of<VideosProvider>(context, listen: false).setFreeVideoList(
-        widget.freeCategoryModel!,
-      );
+      if(mounted) {
+        Provider.of<VideosProvider>(context, listen: false).setFreeVideoList(
+          widget.freeCategoryModel!,
+        );
+
       globalList = Provider.of<VideosProvider>(context, listen: false).freeVideoList;
       globalListSearch = Provider.of<VideosProvider>(context, listen: false).freeVideoList;
-      trainingType = TrainingType.free;
+      trainingType = TrainingType.free; }
     } else if (widget.categoryType == CategoryType.pro) {
       await Provider.of<CoachProvider>(context, listen: false).getCoachVideos(
         widget.coachModel!,
       );
-      globalList = Provider.of<CoachProvider>(context, listen: false).coachVideoList;
-      globalListSearch = Provider.of<CoachProvider>(context, listen: false).coachVideoList;
-      trainingType = TrainingType.pro;
+      if(mounted) {
+        globalList = Provider.of<CoachProvider>(context, listen: false).coachVideoList;
+        globalListSearch = Provider.of<CoachProvider>(context, listen: false).coachVideoList;
+        trainingType = TrainingType.pro;
+      }
     } else if (widget.categoryType == CategoryType.custom) {
       await Provider.of<VideosProvider>(context, listen: false).getCustomVideos(
         customCategory: widget.customCategoryModel!,
       );
-      globalList = Provider.of<VideosProvider>(context, listen: false).customVideoList;
-      globalListSearch = Provider.of<VideosProvider>(context, listen: false).customVideoList;
-      trainingType = TrainingType.customSection;
+      if(mounted){
+        globalList = Provider.of<VideosProvider>(context, listen: false).customVideoList;
+        globalListSearch = Provider.of<VideosProvider>(context, listen: false).customVideoList;
+        trainingType = TrainingType.customSection;
+      }
     } else if (widget.categoryType == CategoryType.top) {
-      await Provider.of<VideosProvider>(context, listen: false).getTop10();
-      globalList = Provider.of<VideosProvider>(context, listen: false).top10;
-      globalListSearch = Provider.of<VideosProvider>(context, listen: false).top10;
-      trainingType = TrainingType.top10;
+        await Provider.of<VideosProvider>(context, listen: false).getTop10();
+      if(mounted){
+        globalList = Provider.of<VideosProvider>(context, listen: false).top10;
+        globalListSearch = Provider.of<VideosProvider>(context, listen: false).top10;
+        trainingType = TrainingType.top10;
+      }
     }
     setState(() {
       _isLoading = false;
@@ -120,18 +128,7 @@ class _ListVideosScreenState extends State<ListVideosScreen> {
         SchedulerBinding.instance.addPostFrameCallback((timeStamp) {
           if (videoProvider.hasError) {
             videoProvider.resetError();
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.errorOnLoadingPrograms,
-              dialogType: DialogType.error,
-              primaryButtonText: word.yes,
-              primaryButtonColor: ColorsPallete.green60,
-              secondaryButtonText: word.no,
-              autoCloseOnSencondButtonClicked: true,
-              primaryButtonAction: (ctx) {
-                fetchData();
-              },
-            );
+            DialogUtils.snackBar(context, message: word.errorOnLoadingPrograms);
           }
         });
         return LoaderWrapper(

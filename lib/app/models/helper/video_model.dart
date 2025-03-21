@@ -56,7 +56,24 @@ class VideoModel {
       goal: json["objectif"] ?? "",
       isFavorite: json["isFavorite"] ?? false,
       isEnabled: json["isEnabled"] ?? false,
-      dateTimeZoneModel: DateTimeZoneModel.fromJson(json["createdAt"]),
+      dateTimeZoneModel: (json['createAt']==null)? DateTimeZoneModel.fromJson(null):DateTimeZoneModel.fromJson(json["createdAt"]),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      "title": title,
+      "videoUrl": videoUrl,
+      "thumbnail": thumbnail,
+      "uuid": uuid,
+      "duration": duration,
+      "isPlaying": isPlaying,
+      "isViewed": isViewed,
+      "drill": drill,
+      "goal": goal,
+      "dateTimeZoneModel": dateTimeZoneModel?.toJson(),
+      "isFavorite": isFavorite,
+      "isEnabled": isEnabled,
+    };
   }
 }

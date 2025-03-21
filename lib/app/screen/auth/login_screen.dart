@@ -241,17 +241,17 @@ class _LoginScreenState extends State<LoginScreen> {
               const SizedBox(
                 height: 28,
               ),
-              IconTextButton(
-                text: word.signInWithFacebook,
-                backgroundColor: ColorsPallete.blueFacebook,
-                icon: Image.asset(
-                  AppImageAssets.facebook,
-                ),
-                onPressed: () {},
-              ),
-              const SizedBox(
-                height: 12,
-              ),
+              // IconTextButton(
+              //   text: word.signInWithFacebook,
+              //   backgroundColor: ColorsPallete.blueFacebook,
+              //   icon: Image.asset(
+              //     AppImageAssets.facebook,
+              //   ),
+              //   onPressed: () {},
+              // ),
+              // const SizedBox(
+              //   height: 12,
+              // ),
               IconTextButton(
                 borderColor: ColorsPallete.blue80,
                 text: word.signInWithGoogle,
