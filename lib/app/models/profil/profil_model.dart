@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:inside_golf_mobile/app/models/helper/date_time_zone_model.dart';
 
 class ProfilModel {
   late String email;
@@ -12,11 +12,11 @@ class ProfilModel {
   late String? country;
   late String? city;
   late String? subscription;
-  late String? createdAt;
+  late DateTimeZoneModel? createdAt;
   late int? trainingCount;
   late int? trainingElapsedTime;
   late UserParametersModel? userParameters;
-  bool? isSubscribed ;
+  bool? isSubscribed;
 
   factory ProfilModel.fromJson(Map<String, dynamic> json) {
     return ProfilModel(
@@ -33,7 +33,7 @@ class ProfilModel {
       subscription: json["subscription"] ?? "",
       trainingCount: json["trainingCount"] ?? 0,
       trainingElapsedTime: json["trainingElapsedTime"] ?? 0,
-      createdAt: FormatStringUtils.formattedDateString(json["createdAt"] ?? DateTime.now().toString()),
+      createdAt: DateTimeZoneModel.fromJson(json["createdAt"]),
       userParameters: json["userParameters"] != null ? UserParametersModel.fromJson(json["userParameters"]) : UserParametersModel(),
       // isSubscribed: json["isSubscribed"] ?? false,
     );
@@ -55,7 +55,7 @@ class ProfilModel {
     this.trainingCount = 0,
     this.trainingElapsedTime = 0,
     this.userParameters,
-    this.isSubscribed=false,
+    this.isSubscribed = false,
   });
 }
 

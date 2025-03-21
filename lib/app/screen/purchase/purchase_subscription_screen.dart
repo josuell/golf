@@ -303,18 +303,12 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
       await Stripe.instance.presentPaymentSheet();
       await subscriptionProvider.subscription(
         offerUuid: widget.subscriptionModel.uuid!,
-        promoCode: _selectedPromotionValue!.promoCode ?? "",
+        promoCode: _selectedPromotionValue != null ? _selectedPromotionValue!.promoCode! : "",
         reducedPrice: priceF,
       );
       successDialog(
         word.paymentSucces,
-        onCallback: (ctx) async {
-          Navigator.of(context).popUntil((route) => false);
-          Navigator.push(
-            context,
-            MaterialPageRoute(builder: (context) => const InsideGolfApp()),
-          );
-        },
+        onCallback: (ctx) async {},
       );
     } on StripeException catch (e) {
       if (e.error.code.name.toLowerCase().contains("canceled")) {
