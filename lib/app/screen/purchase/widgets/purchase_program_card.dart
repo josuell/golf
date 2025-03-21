@@ -8,7 +8,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 
-class PurchaseCard extends StatefulWidget {
+class PurchaseProgramCard extends StatefulWidget {
   final String title;
   final List<PriceModel> priceList;
   final bool? isPromo;
@@ -16,7 +16,7 @@ class PurchaseCard extends StatefulWidget {
   final String? imageUrl;
   final void Function(PriceModel price) onCallback;
 
-  const PurchaseCard({
+  const PurchaseProgramCard({
     super.key,
     required this.title,
     this.isPromo = false,
@@ -27,23 +27,11 @@ class PurchaseCard extends StatefulWidget {
   });
 
   @override
-  State<PurchaseCard> createState() => _PurchaseCardState();
+  State<PurchaseProgramCard> createState() => _PurchaseProgramCardState();
 }
 
-class _PurchaseCardState extends State<PurchaseCard> {
+class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
   PriceModel _selectedValue = PriceModel(price: 0);
-
-  double calculateHT(double ttc, double tvaPourcentage) {
-    return ttc / (1 + (tvaPourcentage / 100));
-  }
-
-  double calculateTVA(double ttc, double tvaPourcentage) {
-    return ttc - calculateHT(ttc, tvaPourcentage);
-  }
-
-  double calculateTTC(double ht, double tvaPourcentage) {
-    return ht * (1 + (tvaPourcentage / 100));
-  }
 
   double currencyWithPromo(PriceModel price) {
     return ((price.promoReductionRate ?? 1) * price.price) / 100;
@@ -216,13 +204,9 @@ class _PurchaseCardState extends State<PurchaseCard> {
                     FormatStringUtils.formatCurrencyToEuro(
                       _selectedValue.price,
                     ),
-                    textAlign: TextAlign.center,
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,
-                      decorationColor: ColorsPallete.white,
-                      decorationThickness: 2,
-                      decoration: widget.isPromo! ? TextDecoration.lineThrough : TextDecoration.none,
                     ),
                   ),
                 ),
@@ -267,51 +251,6 @@ class _PurchaseCardState extends State<PurchaseCard> {
                           ),
                         ],
                       ),
-                    ),
-                  ),
-                ),
-                ExpandedTextsBloc(
-                  height: 50,
-                  leading: Text(
-                    word.ht,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  ending: Text(
-                    FormatStringUtils.formatCurrencyToEuro(
-                      calculateHT(
-                        _selectedValue.price,
-                        20,
-                      ),
-                    ),
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                ),
-                ExpandedTextsBloc(
-                  height: 50,
-                  addDivider: widget.isPromo,
-                  leading: Text(
-                    word.tva,
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
-                    ),
-                  ),
-                  ending: Text(
-                    FormatStringUtils.formatCurrencyToEuro(
-                      calculateTVA(
-                        _selectedValue.price,
-                        20,
-                      ),
-                    ),
-                    style: textTheme.titleSmall!.copyWith(
-                      fontSize: 18,
-                      color: Colors.white,
                     ),
                   ),
                 ),

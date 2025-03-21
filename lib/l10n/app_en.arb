@@ -185,6 +185,7 @@
   "yes": "Oui",
   "no": "Non",
   "years": "ans",
+  "year": "an",
   "programs": "Tous nos programmes",
   "program": "Programmes",
   "programsHint": "Trouve ton programme / ta séance",
@@ -427,6 +428,8 @@
   "drive": "Drive",
   "carry": "carry",
   "mph": "mph",
+  "chooseCoachForPremium" : "Choisir votre Coaching Premium",
+  "premiumPaymentDescription" : "Vous serez redirigé vers notre site afin de choisir votre stage et validé l’abonnement.",
   "subscriptionQuestion1": "Que comprend un abonnement chez \nInsideGolf ?",
   "subscriptionAnswer1": "Un abonnement chez Insidegolf donna accès à 100% des contenus training vidéos, plan d’entrainement,analyseur vidéo et testing d’entrainements. ",
   "subscriptionQuestion2": "Quelles différences existent-ils entres les formules d’abonnement",
@@ -467,5 +470,29 @@
   "subscriptionPremiumVideoAnalysis": "Analyseur vidéo pour s’analyser, corriger progresser rapidement ",
   "subscriptionPremiumProfile": "Profil, carnet de notes digitales et progression ",
   "subscriptionPremiumVideoCoachingValue": "L’un des 3 pros vous contactera pour votre coaching personnalisé ",
-  "subscriptionPremiumCoachingStagesValue": "Vous pourrez participer à l’une des dates proposées sur le site internet \n(votre stage est valable pendant un an)"
+  "subscriptionPremiumCoachingStagesValue": "Vous pourrez participer à l’une des dates proposées sur le site internet \n(votre stage est valable pendant un an)",
+  "insteadOf": "au lieu de",
+  "priceInYear": "soit {price} pour 1 an",
+  "@priceInYear": {
+    "description": "soit {price} pour 1 an",
+    "placeholders": {
+      "price": {
+        "type": "String",
+        "example": "text"
+      }
+    }
+  },
+  "offerValidForAllFirst": "offre valable pour les {number} premiers inscrits",
+  "@offerValidForAllFirst": {
+    "description": "offre valable pour les {number} premiers inscrits",
+    "placeholders": {
+      "number": {
+        "type": "int",
+        "example": "1"
+      }
+    }
+  },
+  "before": "avant le",
+  "until": "jusqu'au",
+  "offerValid": "offre valable"
 }

@@ -46,8 +46,7 @@ class _SplashScreenState extends State<SplashScreen> {
 
     bool permissionAccepted = await utilsProvider.permissionAccess();
     if (permissionAccepted) {
-
-        await utilsProvider.onBoarding().then((value) async {
+      await utilsProvider.onBoarding().then((value) async {
         await utilsProvider.downloadMedia(
           utilsProvider.onBoardingParameter.videoUrl,
           utilsProvider.onBoardingParameter.imageUrl,
@@ -72,7 +71,6 @@ class _SplashScreenState extends State<SplashScreen> {
           });
         }
       });
-
     } else {
       DialogUtils.showMessageDialog(
         context,

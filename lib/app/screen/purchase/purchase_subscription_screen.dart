@@ -1,4 +1,3 @@
-import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -6,11 +5,10 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
-import 'package:inside_golf_mobile/app/models/purchase/offer_model.dart';
-import 'package:inside_golf_mobile/app/models/purchase/price_model.dart';
-import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
-import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_card.dart';
-import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
+import 'package:inside_golf_mobile/app/models/purchase/promotion_model.dart';
+import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
+import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_subscription_card.dart';
+import 'package:inside_golf_mobile/app/screen/splash_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -18,78 +16,38 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
+import 'package:inside_golf_mobile/main.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
-class PurchaseScreen extends StatefulWidget {
-  final OfferModel offerModel;
-  final SubProgramDetailsModel? subProgramDetails;
-  final String? title;
-  final bool? isOffer;
-  final String? imageUrl;
-  final BetterPlayerController? previousController;
-  const PurchaseScreen({
+class PurchaseSubscriptionScreen extends StatefulWidget {
+  final SubscriptionModel subscriptionModel;
+  const PurchaseSubscriptionScreen({
     super.key,
-    required this.offerModel,
-    this.isOffer = true,
-    this.imageUrl,
-    this.subProgramDetails,
-    this.title,
-    this.previousController,
+    required this.subscriptionModel,
   });
 
   @override
-  State<PurchaseScreen> createState() => _PurchaseScreenState();
+  State<PurchaseSubscriptionScreen> createState() => _PurchaseSubscriptionScreenState();
 }
 
-class _PurchaseScreenState<T> extends State<PurchaseScreen> {
+class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScreen> {
   bool isPromo = false;
   bool isPromoCodeValidate = false;
   TextEditingController promoCode = TextEditingController();
-  PriceModel? _selectedValue;
+  PromotionModel? _selectedPromotionValue;
   String code = "";
   double finalPrice = 0;
 
   final _formKey = GlobalKey<FormState>();
 
   bool wrongPromoCode = true;
-  BetterPlayerController? _previousController;
 
-  @override
-  void initState() {
-    super.initState();
-    _selectedValue = widget.offerModel.prices!.isNotEmpty
-        ? widget.offerModel.prices![0]
-        : PriceModel(
-            price: 50,
-            interval: 3,
-            promoReductionRate: 10,
-          );
-    _previousController = widget.previousController;
-    if (_previousController != null) {
-      _previousController!.addEventsListener(_previousControllerListener);
-    }
-  }
-
-  void _previousControllerListener(BetterPlayerEvent event) {
-    if (event.betterPlayerEventType == BetterPlayerEventType.play) {
-      _previousController!.pause();
-    }
-  }
-
-  @override
-  void dispose() {
-    if (_previousController != null) {
-      _previousController!.removeEventsListener(_previousControllerListener);
-    }
-    super.dispose();
-  }
-
-  double currencyWithPromo(PriceModel price) {
-    return ((price.promoReductionRate ?? 1) * price.price) / 100;
+  double currencyWithPromo(PromotionModel price) {
+    return ((price.promoReductionRate ?? 1) * price.promoReductionRate!) / 100;
   }
 
   @override
@@ -106,24 +64,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
           body: SafeArea(
             child: Column(
               children: [
-                const CustomAppBar(
-                    // title: word.confirmOffer,
-                    // autoPop: widget.isOffer,
-                    // onPressed: () {
-                    //   if (!widget.isOffer!) {
-                    //     pushReplacementWithNavBar(
-                    //       context,
-                    //       MaterialPageRoute(
-                    //         builder: (_) => ProgramDetailsScreen(
-                    //           subProgramTitle: widget.title!,
-                    //           subProgramID: widget.subProgramDetails!.id!,
-                    //           subProgramUuid: widget.subProgramDetails!.uuid!,
-                    //         ),
-                    //       ),
-                    //     );
-                    //   }
-                    // },
-                    ),
+                const CustomAppBar(),
                 Expanded(
                   child: ListView(
                     children: [
@@ -132,32 +73,17 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                         child: Column(
                           crossAxisAlignment: CrossAxisAlignment.start,
                           children: [
-                            PurchaseCard(
-                              title: widget.isOffer!
-                                  ? "${word.subscription} ${widget.offerModel.title}"
-                                  : "${word.formation} ${widget.offerModel.title}",
-                              priceList: widget.offerModel.prices ??
-                                  [
-                                    PriceModel(
-                                      price: 0,
-                                      interval: 0,
-                                      promoReductionRate: 0,
-                                    ),
-                                  ],
-                              isOffer: widget.isOffer,
+                            PurchaseSubscriptionCard(
+                              title: widget.subscriptionModel.name!,
+                              subscriptionModel: widget.subscriptionModel,
+                              promotionModel: _selectedPromotionValue,
                               isPromo: isPromoCodeValidate,
-                              imageUrl: widget.imageUrl,
-                              onCallback: (price) {
-                                setState(() {
-                                  _selectedValue = price;
-                                });
-                              },
                             ),
                             const SizedBox(
                               height: 16,
                             ),
                             Visibility(
-                              visible: _selectedValue!.promoCode!.isNotEmpty,
+                              visible: widget.subscriptionModel.promotionOffer!.isNotEmpty,
                               child: Form(
                                 key: _formKey,
                                 child: Column(
@@ -175,12 +101,27 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                         });
                                       },
                                       validator: (validator) {
-                                        if (validator!.toLowerCase() != _selectedValue!.promoCode!.toLowerCase()) {
+                                        bool isPromoCodeExist = false;
+                                        PromotionModel promotionValue = PromotionModel();
+                                        for (var element in widget.subscriptionModel.promotionOffer!) {
+                                          if (validator! == element.promoCode!) {
+                                            isPromoCodeExist = true;
+                                            promotionValue = element;
+                                          }
+                                        }
+
+                                        if (!isPromoCodeExist) {
                                           return {
                                             InputFormType.error: word.wrongPromoCode,
                                           };
+                                        } else {
+                                          setState(() {
+                                            _selectedPromotionValue = promotionValue;
+                                          });
+                                          return {
+                                            InputFormType.normal: "",
+                                          };
                                         }
-                                        return {InputFormType.normal: ""};
                                       },
                                       fieldValidatorStatus: (hasError) {
                                         setState(() {
@@ -201,13 +142,14 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
                                               text: word.validate,
                                               backgroundColor: promoCode.text.isEmpty ? ColorsPallete.gray40 : ColorsPallete.green60,
                                               onPressed: () {
-                                                int ellapsedTime = _selectedValue!.promoExpireAt!.difference(DateTime.now()).inSeconds;
+                                                int ellapsedTime =
+                                                    _selectedPromotionValue!.promoExpireAt!.dateTime!.difference(DateTime.now()).inSeconds;
                                                 if (_formKey.currentState!.validate()) {
-                                                  if (((_selectedValue!.promoCodeMaxUsage != null) && ellapsedTime <= 0) ||
-                                                      ((_selectedValue!.promoCodeMaxUsage != null) &&
-                                                          (_selectedValue!.timesRedeemed! >= _selectedValue!.promoCodeMaxUsage!))) {
+                                                  if (((_selectedPromotionValue!.promoCodeMaxUsage != null) && ellapsedTime <= 0) ||
+                                                      ((_selectedPromotionValue!.promoCodeMaxUsage != null) &&
+                                                          (_selectedPromotionValue!.timesRedeemed! >= _selectedPromotionValue!.promoCodeMaxUsage!))) {
                                                     errorDialog(word.invalidPromoCode);
-                                                  } else if ((_selectedValue!.promoCodeMaxUsage == null) && (ellapsedTime <= 0)) {
+                                                  } else if ((_selectedPromotionValue!.promoCodeMaxUsage == null) && (ellapsedTime <= 0)) {
                                                     errorDialog(word.invalidPromoCode);
                                                   } else {
                                                     setState(() {
@@ -349,35 +291,25 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     ProgramProvider programProvider,
   ) async {
     try {
-      double priceF = isPromo ? (_selectedValue!.price - currencyWithPromo(_selectedValue!)) : _selectedValue!.price;
+      double price = widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!;
+      double priceF = isPromo ? (price - _selectedPromotionValue!.promoReductionRate!) : price;
       await subscriptionProvider.initPaymentSheet(
         currency: "eur",
         amount: priceF,
-        description: widget.offerModel.title,
-        priceId: _selectedValue!.stripePriceId!,
-        customerID: widget.offerModel.customerID,
+        description: widget.subscriptionModel.name!,
+        priceId: widget.subscriptionModel.stripePriceId!,
+        customerID: widget.subscriptionModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
-      await subscriptionProvider.activateProgram(
-        programUuid: widget.subProgramDetails!.uuid!,
-        promoCode: _selectedValue!.promoCode ?? "",
+      await subscriptionProvider.subscription(
+        offerUuid: widget.subscriptionModel.uuid!,
+        promoCode: _selectedPromotionValue != null ? _selectedPromotionValue!.promoCode! : "",
         reducedPrice: priceF,
       );
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
-          await programProvider.getSubProgramDetails(
-            widget.subProgramDetails!.uuid!,
-          );
-          subscriptionProvider.onLoading(false);
-          Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!.enabled();
-          navigateTo(
-            CompleteProgram(
-              subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
-              subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
-              isFromPayment: true,
-            ),
-          );
+          restartApp();
         },
       );
     } on StripeException catch (e) {
@@ -410,9 +342,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
     SubscriptionProvider subscriptionProvider,
     ProgramProvider programProvider,
   ) async {
-    double priceF = (isPromo && promoCode.text.isNotEmpty && (code == promoCode.text))
-        ? (_selectedValue!.price - currencyWithPromo(_selectedValue!))
-        : _selectedValue!.price;
+    double price = widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!;
+    double priceF = isPromo ? (price - _selectedPromotionValue!.promoReductionRate!) : price;
     Future.delayed(const Duration(seconds: 2), () {
       errorDialog(
         word.errorOnActivateProgram,
@@ -420,8 +351,8 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         onCallback: () async {
           await subscriptionProvider
               .activateProgram(
-            programUuid: widget.subProgramDetails!.uuid!,
-            promoCode: _selectedValue!.promoCode ?? "",
+            programUuid: widget.subscriptionModel.uuid!,
+            promoCode: _selectedPromotionValue!.promoCode ?? "",
             reducedPrice: priceF,
           )
               .then((value) {
@@ -429,16 +360,7 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
               successDialog(
                 word.paymentSucces,
                 onCallback: (ctx) async {
-                  await programProvider.getSubProgramDetails(widget.subProgramDetails!.uuid!);
-                  subscriptionProvider.onLoading(false);
-                  Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!.enabled();
-                  navigateTo(
-                    CompleteProgram(
-                      subProgramTitle: widget.title!.isNotEmpty ? widget.title! : widget.offerModel.title,
-                      subProgramDetails: Provider.of<ProgramProvider>(context, listen: false).subProgramDetails!,
-                      isFromPayment: true,
-                    ),
-                  );
+                  restartApp();
                 },
               );
             });
@@ -448,6 +370,13 @@ class _PurchaseScreenState<T> extends State<PurchaseScreen> {
         },
       );
     });
+  }
+
+  void restartApp() {
+    Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
+      MaterialPageRoute(builder: (_) => const SplashScreen()),
+      (route) => false,
+    );
   }
 
   void successDialog(

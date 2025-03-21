@@ -1,9 +1,24 @@
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/subscription/service/subscription_end_point.dart';
+import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
 class SubscriptionService {
   DioClient api = DioClient();
+
+  Future<SubscriptionModel> getSubscription() async {
+    try {
+      Response response = await api.dio().then(
+            (method) => method.get(
+              SubscriptionEndPoint.subscriptionList,
+            ),
+          );
+      return SubscriptionModel.fromJson((response.data!["data"] as List).first);
+    } catch (e) {
+      throw Exception();
+    }
+  }
+
   Future<Map<String, dynamic>> createPaymentIntent({
     String? customerId,
     required double amount,
@@ -32,6 +47,29 @@ class SubscriptionService {
       return response.data!["data"];
     } catch (e) {
       throw Exception();
+    }
+  }
+
+  Future<Map<String, dynamic>> subscription({
+    required String offerUuid,
+    required String promoCode,
+    required double reducedPrice,
+  }) async {
+    try {
+      Response response = await api.dio().then(
+            (method) => method.post(
+              SubscriptionEndPoint.subscriptionPurchased,
+              data: {
+                "offer_uuid": offerUuid,
+                "subscribed": true,
+                "promoCodeUsed": promoCode,
+                "reducedPrice": reducedPrice,
+              },
+            ),
+          );
+      return response.data;
+    } catch (e) {
+      throw Exception("Notify Error");
     }
   }
 

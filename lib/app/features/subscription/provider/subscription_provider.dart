@@ -3,9 +3,12 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/features/subscription/service/subscription_service.dart';
+import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 
 class SubscriptionProvider with ChangeNotifier {
   bool isLoading = false;
+  bool hasError = false;
+  SubscriptionModel subscriptionModel = SubscriptionModel();
   final SubscriptionService _subscriptionService = SubscriptionService();
 
   void onLoading(bool isLoading) {
@@ -13,8 +16,13 @@ class SubscriptionProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  void resetErrorState() {
+    hasError = false;
+    notifyListeners();
+  }
+
   Future<void> initPaymentSheet({
-    String? customerID,
+    String? customerID = "",
     required String currency,
     required double amount,
     required String priceId,
@@ -36,14 +44,7 @@ class SubscriptionProvider with ChangeNotifier {
           merchantDisplayName: description,
           paymentIntentClientSecret: data['client_secret'],
           customerEphemeralKeySecret: data['ephemeralKey'],
-          customerId: data['customer_id'],
-          // applePay: const PaymentSheetApplePay(
-          //   merchantCountryCode: "FR",
-          // ),
-          // googlePay: const PaymentSheetGooglePay(
-          //   merchantCountryCode: "FR",
-          //   testEnv: true,
-          // ),
+          customerId: data['customer'],
           style: ThemeMode.light,
         ),
       );
@@ -66,6 +67,37 @@ class SubscriptionProvider with ChangeNotifier {
       onLoading(false);
     } catch (e) {
       throw Exception("Activate Error");
+    }
+  }
+
+  Future<void> subscription({
+    required String offerUuid,
+    required String promoCode,
+    required double reducedPrice,
+  }) async {
+    try {
+      await _subscriptionService.subscription(
+        offerUuid: offerUuid,
+        promoCode: promoCode,
+        reducedPrice: reducedPrice,
+      );
+      onLoading(false);
+    } catch (e) {
+      throw Exception("Activate Error");
+    }
+  }
+
+  Future<void> getSubscriptionDetails(BuildContext context) async {
+    try {
+      onLoading(true);
+      subscriptionModel = await _subscriptionService.getSubscription();
+      onLoading(false);
+    } catch (e) {
+      hasError = true;
+      notifyListeners();
+      throw Exception(e);
+    } finally {
+      onLoading(false);
     }
   }
 }

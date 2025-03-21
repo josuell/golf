@@ -1,4 +1,4 @@
-import 'package:inside_golf_mobile/utils/date_time_utils.dart';
+import 'package:inside_golf_mobile/app/models/helper/date_time_zone_model.dart';
 
 class PriceModel {
   final String? uuid;
@@ -8,7 +8,7 @@ class PriceModel {
   final String? promoCode;
   final double? promoPercent;
   final int? promoReductionRate;
-  final DateTime? promoExpireAt;
+  final DateTimeZoneModel? promoExpireAt;
   final String? stripePriceId;
   final int? timesRedeemed;
   final int? promoCodeMaxUsage;
@@ -36,7 +36,7 @@ class PriceModel {
       promoCode: json["promoCode"] ?? "",
       promoPercent: double.tryParse(json["promoPrice"].toString()) ?? 0.0,
       promoReductionRate: json["promoReductionRate"] ?? 1,
-      promoExpireAt: json["promoExpireAt"] != null ? DateTimeUtils.parseStringToDateTime(json["promoExpireAt"]) : DateTime.now(),
+      promoExpireAt: DateTimeZoneModel.fromJson(json["promoExpireAt"]),
       stripePriceId: json["stripePriceId"] ?? "",
       timesRedeemed: json["timesRedeemed"] ?? 0,
       promoCodeMaxUsage: json["promoCodeMaxUsageInteger"],

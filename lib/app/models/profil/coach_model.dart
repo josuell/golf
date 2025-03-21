@@ -1,3 +1,4 @@
+import 'package:inside_golf_mobile/app/models/helper/date_time_zone_model.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 
 class CoachModel {
@@ -10,7 +11,7 @@ class CoachModel {
   final String? phone;
   final int? age;
   final String? subscription;
-  final String? createdAt;
+  final DateTimeZoneModel? createdAt;
   final Map<String, dynamic>? userParameters;
   List<VideoModel>? videos = [];
 
@@ -40,7 +41,7 @@ class CoachModel {
       imageUrl: json["imageUrl"] ?? "",
       age: json["age"] ?? 0,
       subscription: json["subscription"] ?? "",
-      createdAt: json["createdAt"] ?? "",
+      createdAt: DateTimeZoneModel.fromJson(json["createdAt"]),
       userParameters: json["userParameters"] ?? {"hcp": 1},
       videos: json["coachVideo"] != null ? (json["coachVideo"] as List).map((json) => VideoModel.fromJson(json)).toList() : [],
     );
