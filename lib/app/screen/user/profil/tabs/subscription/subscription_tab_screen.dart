@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/features/user/provider/coach_provider.dart';
+import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
@@ -25,7 +25,7 @@ class SubscriptionTabScreen extends StatelessWidget {
       data: MediaQuery.of(context).copyWith(
         textScaler: const TextScaler.linear(.95),
       ),
-      child: Consumer<CoachProvider>(builder: (context, coachProvider, _) {
+      child: Consumer<ProfilProvider>(builder: (context, profilProvider, _) {
         return Container(
           margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.all(20),
@@ -111,16 +111,23 @@ class SubscriptionTabScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              CustomTextButton(
-                text: word.toSubscribe,
-                onPressed: () {
-                  if (onSubscribe != null) {
-                    onSubscribe!();
-                  }
-                },
+              Visibility(
+                visible: !profilProvider.profil.isSubscribed!,
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    CustomTextButton(
+                      text: word.toSubscribe,
+                      onPressed: () {
+                        if (onSubscribe != null) {
+                          onSubscribe!();
+                        }
+                      },
+                    ),
+                  ],
+                ),
               ),
               const SizedBox(
                 height: 20,
@@ -195,7 +202,7 @@ class SubscriptionTabScreen extends StatelessWidget {
                 }),
               ),
               Visibility(
-                visible: coachProvider.coachList.isNotEmpty,
+                visible: subscription.coachList!.isNotEmpty,
                 child: Column(
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
@@ -245,16 +252,23 @@ class SubscriptionTabScreen extends StatelessWidget {
                   ],
                 ),
               ),
-              const SizedBox(
-                height: 20,
-              ),
-              CustomTextButton(
-                text: word.toSubscribe,
-                onPressed: () {
-                  if (onSubscribe != null) {
-                    onSubscribe!();
-                  }
-                },
+              Visibility(
+                visible: !profilProvider.profil.isSubscribed!,
+                child: Column(
+                  children: [
+                    const SizedBox(
+                      height: 20,
+                    ),
+                    CustomTextButton(
+                      text: word.toSubscribe,
+                      onPressed: () {
+                        if (onSubscribe != null) {
+                          onSubscribe!();
+                        }
+                      },
+                    ),
+                  ],
+                ),
               ),
             ],
           ),

@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
+import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
@@ -19,6 +20,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/main.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -309,6 +311,8 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
       successDialog(
         word.paymentSucces,
         onCallback: (ctx) async {
+          await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
+          await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
           restartApp();
         },
       );
