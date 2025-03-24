@@ -7,7 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
-		1241F65570BF7DFC9B512093 /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 017E5C44C1533345F57AD543 /* Pods_Runner.framework */; };
+		001DACD4AC69D3D169E2FA5E /* Pods_Runner.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = 017E5C44C1533345F57AD543 /* Pods_Runner.framework */; };
 		1498D2341E8E89220040F4C2 /* GeneratedPluginRegistrant.m in Sources */ = {isa = PBXBuildFile; fileRef = 1498D2331E8E89220040F4C2 /* GeneratedPluginRegistrant.m */; };
 		331C808B294A63AB00263BE5 /* RunnerTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 331C807B294A618700263BE5 /* RunnerTests.swift */; };
 		3B3967161E833CAA004F5970 /* AppFrameworkInfo.plist in Resources */ = {isa = PBXBuildFile; fileRef = 3B3967151E833CAA004F5970 /* AppFrameworkInfo.plist */; };
@@ -80,7 +80,7 @@
 			isa = PBXFrameworksBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
-				1241F65570BF7DFC9B512093 /* Pods_Runner.framework in Frameworks */,
+				001DACD4AC69D3D169E2FA5E /* Pods_Runner.framework in Frameworks */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
