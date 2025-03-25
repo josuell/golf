@@ -92,7 +92,7 @@ class SubscriptionTabScreen extends StatelessWidget {
                               subscription.reducedPriceMaxUsage != null && subscription.reducedPriceExpiryDate != null
                                   ? Text(
                                       "${word.offerValidForAllFirst(subscription.reducedPriceMaxUsage ?? 0)} "
-                                      "${word.until} ${FormatStringUtils.formatDateToLong(
+                                      "${word.until} ${FormatStringUtils.formatDateToLongWithoutDay(
                                         subscription.reducedPriceExpiryDate!.dateTime!,
                                         Localizations.localeOf(context),
                                       )}",
@@ -254,7 +254,8 @@ class SubscriptionTabScreen extends StatelessWidget {
                           return Container(
                             margin: const EdgeInsets.only(right: 15),
                             child: Column(
-                              crossAxisAlignment: CrossAxisAlignment.start,
+                              crossAxisAlignment: CrossAxisAlignment.center,
+                              mainAxisAlignment: MainAxisAlignment.center,
                               children: [
                                 NetworkCircleAvatar(
                                   borderColor: Colors.white,

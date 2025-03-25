@@ -500,7 +500,8 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                         return Container(
                                                           margin: const EdgeInsets.only(right: 15),
                                                           child: Column(
-                                                            crossAxisAlignment: CrossAxisAlignment.start,
+                                                            crossAxisAlignment: CrossAxisAlignment.center,
+                                                            mainAxisAlignment: MainAxisAlignment.center,
                                                             children: [
                                                               NetworkCircleAvatar(
                                                                 borderColor: Colors.white,

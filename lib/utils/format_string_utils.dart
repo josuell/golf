@@ -67,6 +67,15 @@ class FormatStringUtils {
     return toPascalCase(dateFormatterString);
   }
 
+  static String formatDateToLongWithoutDay(DateTime dateTime, Locale local) {
+    final DateFormat dateFormatter = DateFormat(
+      'dd MMMM yyyy',
+      local.languageCode,
+    );
+    String dateFormatterString = dateFormatter.format(dateTime);
+    return toPascalCase(dateFormatterString);
+  }
+
   static String formatTime(DateTime dateTime) {
     final DateFormat formatter = DateFormat('H:m');
     String formattedString = formatter.format(dateTime);
