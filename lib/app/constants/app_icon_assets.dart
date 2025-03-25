@@ -7,6 +7,7 @@ class AppIconAssets {
   static String cheveronDownIcon = "$iconBasePath/cheveron_down.png";
   static String checkIcon = "$iconBasePath/check_icon.png";
   static String checkNote = "$iconBasePath/check-note.svg";
+  static String checkNoteGray = "$iconBasePath/button-check-Gray.svg";
   static String errorIcon = "$iconBasePath/error_icon.png";
   static String questionIcon = "$iconBasePath/question_icon.png";
   static String calendarIcon = "$iconBasePath/calendar_icon.png";

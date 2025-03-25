@@ -28,7 +28,7 @@ class TubeChart extends StatefulWidget {
     required this.barremPosition,
     this.primaryColor = ColorsPallete.orange60,
     this.secondaryColor = ColorsPallete.blue,
-    this.tubeSpace = 35,
+    this.tubeSpace = 40,
     this.tubeWidth = 20,
     this.tubeIndicationHeight = 25,
     this.fontFamilyBottom = 'roboto',

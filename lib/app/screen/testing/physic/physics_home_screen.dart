@@ -148,7 +148,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                         barem: provider.resultPhysic[index].average.toInt(),
                                         bottomChartTitle: "",
                                         dataReference: index == 0 ? [0, 20, 40, 50, 70, 90, 100, 120] : [0, 20, 40, 50, 70, 90, 100],
-                                        spaceBetweenTube: (index == 1) ? 35 : 68),
+                                        spaceBetweenTube: (index == 1) ? 45 : 68),
                                     const Gap(24),
                                   ],
                                 );
