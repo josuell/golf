@@ -19,6 +19,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
+import '../../../../utils/dialog_utils.dart';
 import '../widget/tube_chart.dart';
 
 class PhysicsHomeScreen extends StatefulWidget {
@@ -51,6 +52,10 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
+        if (provider.hasError) {
+          DialogUtils.snackBar(context, message: word.noDataAvailable);
+          provider.hasError = false;
+        }
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())
@@ -143,7 +148,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                         barem: provider.resultPhysic[index].average.toInt(),
                                         bottomChartTitle: "",
                                         dataReference: index == 0 ? [0, 20, 40, 50, 70, 90, 100, 120] : [0, 20, 40, 50, 70, 90, 100],
-                                        spaceBetweenTube: (index == 1) ? 35 : 68),
+                                        spaceBetweenTube: (index == 1) ? 45 : 68),
                                     const Gap(24),
                                   ],
                                 );
@@ -185,30 +190,35 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 bool isIndexTestFirst = indexTest == 0;
                 String titleReport = isIndexTestFirst ? "${word.report} ${word.speed}" : "${word.report} $title ";
                 provider.getBalance(title.toLowerCase()).then((onValue) {
-                  Navigator.push(
-                    context,
-                    MaterialPageRoute(
-                      builder: (_) => PhysicReportScreen(
-                        isFromHome: true,
-                        physicReport: provider.physicReport,
-                        title: titleReport,
-                        totalHcpLevel: isIndexTestFirst
-                            ? const [
-                                '',
-                                '0Hcp',
-                                '5Hcp',
-                                '10Hcp',
-                                '15Hcp',
-                                '20Hcp',
-                                '25Hcp',
-                                '30Hcp',
-                                '36 et +',
-                              ]
-                            : const ['', '', ''],
-                        isSpeed: isIndexTestFirst,
+                  if(provider.physicReport!=null) {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => PhysicReportScreen(
+                          isFromHome: true,
+                          physicReport: provider.physicReport,
+                          title: titleReport,
+                          totalHcpLevel: isIndexTestFirst
+                              ? const [
+                                  '',
+                                  '0Hcp',
+                                  '5Hcp',
+                                  '10Hcp',
+                                  '15Hcp',
+                                  '20Hcp',
+                                  '25Hcp',
+                                  '30Hcp',
+                                  '36 et +',
+                                ]
+                              : const ['', '', ''],
+                          isSpeed: isIndexTestFirst,
+                        ),
                       ),
-                    ),
-                  );
+                    );
+                  }
+                  else{
+                    DialogUtils.snackBar(context, message: word.noDataAvailable);
+                  }
                 });
               },
               child: PracticeSectorGame(
