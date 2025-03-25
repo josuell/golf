@@ -492,6 +492,9 @@
       }
     }
   },
+  "activate": "Activer",
+  "activateThisProgram": "Activer ce programme",
+  "activateSubscription": "Activer mon abonnement",
   "before": "avant le",
   "until": "jusqu'au",
   "offerValid": "offre valable",

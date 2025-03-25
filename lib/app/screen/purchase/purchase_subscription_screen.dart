@@ -4,7 +4,6 @@ import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
-import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/promotion_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
@@ -47,10 +46,6 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   final _formKey = GlobalKey<FormState>();
 
   bool wrongPromoCode = true;
-
-  double currencyWithPromo(PromotionModel price) {
-    return ((price.promoReductionRate ?? 1) * price.promoReductionRate!) / 100;
-  }
 
   @override
   Widget build(BuildContext context) {
@@ -173,93 +168,119 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
                             const SizedBox(
                               height: 16,
                             ),
-                            Column(
-                              children: [
-                                Text(
-                                  word.paymentMethod,
-                                  style: textTheme.titleMedium,
-                                ),
-                                const SizedBox(
-                                  height: 4,
-                                ),
-                                Text(
-                                  word.paymentMethodDescription,
-                                  style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
-                                ),
-                                const SizedBox(
-                                  height: 24,
-                                ),
-                                CustomButton(
-                                  text: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        word.payWith,
-                                        style: textTheme.displayMedium,
-                                      ),
-                                      SvgPicture.asset(AppIconAssets.stripe),
-                                    ],
+                            Visibility(
+                              visible: isPromo && (_selectedPromotionValue!.promoReductionRate! == 100),
+                              child: Column(
+                                children: [
+                                  const SizedBox(
+                                    height: 16,
                                   ),
-                                  onPressed: () async {
-                                    await stripeOperation(
-                                      word,
-                                      subscriptionProvider,
-                                      Provider.of<ProgramProvider>(
-                                        context,
-                                        listen: false,
-                                      ),
-                                    );
-                                  },
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                CustomButton(
-                                  text: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        word.payWith,
-                                        style: textTheme.displayMedium,
-                                      ),
-                                      SvgPicture.asset(AppIconAssets.paypal)
-                                    ],
+                                  Text(
+                                    word.activateSubscription,
+                                    style: textTheme.titleMedium,
                                   ),
-                                  onPressed: () {},
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                CustomButton(
-                                  text: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        word.payWith,
-                                        style: textTheme.displayMedium,
-                                      ),
-                                      SvgPicture.asset(AppIconAssets.googlePay)
-                                    ],
+                                  const SizedBox(
+                                    height: 16,
                                   ),
-                                  onPressed: () {},
-                                ),
-                                const SizedBox(
-                                  height: 16,
-                                ),
-                                CustomButton(
-                                  text: Row(
-                                    mainAxisAlignment: MainAxisAlignment.center,
-                                    children: [
-                                      Text(
-                                        word.payWith,
-                                        style: textTheme.displayMedium,
-                                      ),
-                                      SvgPicture.asset(AppIconAssets.applePay)
-                                    ],
+                                  CustomTextButton(
+                                    text: word.activate,
+                                    backgroundColor: ColorsPallete.blue80,
+                                    onPressed: () async {
+                                      await activateSubscription(word, subscriptionProvider);
+                                    },
+                                  )
+                                ],
+                              ),
+                            ),
+                            const SizedBox(
+                              height: 16,
+                            ),
+                            Visibility(
+                              visible: (isPromo && (_selectedPromotionValue!.promoReductionRate! < 100)) || !isPromo,
+                              child: Column(
+                                children: [
+                                  Text(
+                                    word.paymentMethod,
+                                    style: textTheme.titleMedium,
                                   ),
-                                  onPressed: () {},
-                                ),
-                              ],
+                                  const SizedBox(
+                                    height: 4,
+                                  ),
+                                  Text(
+                                    word.paymentMethodDescription,
+                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
+                                  ),
+                                  const SizedBox(
+                                    height: 24,
+                                  ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.stripe),
+                                      ],
+                                    ),
+                                    onPressed: () async {
+                                      await stripeOperation(
+                                        word,
+                                        subscriptionProvider,
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.paypal)
+                                      ],
+                                    ),
+                                    onPressed: () {},
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.googlePay)
+                                      ],
+                                    ),
+                                    onPressed: () {},
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.applePay)
+                                      ],
+                                    ),
+                                    onPressed: () {},
+                                  ),
+                                ],
+                              ),
                             ),
                             const SizedBox(
                               height: 16,
@@ -287,26 +308,26 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     );
   }
 
-  Future<void> stripeOperation(
+  double currencyWithPromo() {
+    double promoRate = _selectedPromotionValue != null ? _selectedPromotionValue!.promoReductionRate! : 1;
+    return ((promoRate) * (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!)) /
+        100;
+  }
+
+  double totalPrice() {
+    return (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) -
+        currencyWithPromo();
+  }
+
+  Future<void> activateSubscription(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
-    ProgramProvider programProvider,
   ) async {
     try {
-      double price = widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!;
-      double priceF = isPromo ? (price - _selectedPromotionValue!.promoReductionRate!) : price;
-      await subscriptionProvider.initPaymentSheet(
-        currency: "eur",
-        amount: priceF,
-        description: widget.subscriptionModel.name!,
-        priceId: widget.subscriptionModel.stripePriceId!,
-        customerID: widget.subscriptionModel.customerID,
-      );
-      await Stripe.instance.presentPaymentSheet();
       await subscriptionProvider.subscription(
         offerUuid: widget.subscriptionModel.uuid!,
         promoCode: _selectedPromotionValue != null ? _selectedPromotionValue!.promoCode! : "",
-        reducedPrice: priceF,
+        reducedPrice: totalPrice(),
       );
       successDialog(
         word.paymentSucces,
@@ -316,20 +337,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
           restartApp();
         },
       );
-    } on StripeException catch (e) {
-      if (e.error.code.name.toLowerCase().contains("canceled")) {
-        subscriptionProvider.onLoading(false);
-      } else {
-        errorDialog(
-          word.paymentError,
-          onCallback: () {
-            subscriptionProvider.onLoading(false);
-          },
-        );
-      }
     } catch (e) {
       if (e.toString().contains("Activate Error")) {
-        refetch(word, subscriptionProvider, programProvider);
+        refetch(word, subscriptionProvider);
       } else {
         errorDialog(
           word.paymentErrorOnInit,
@@ -341,10 +351,37 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     }
   }
 
+  Future<void> stripeOperation(
+    AppLocalizations word,
+    SubscriptionProvider subscriptionProvider,
+  ) async {
+    try {
+      await subscriptionProvider.initPaymentSheet(
+        currency: "eur",
+        amount: totalPrice(),
+        description: widget.subscriptionModel.name!,
+        priceId: widget.subscriptionModel.stripePriceId!,
+        customerID: widget.subscriptionModel.customerID,
+      );
+      await Stripe.instance.presentPaymentSheet();
+      await activateSubscription(word, subscriptionProvider);
+    } on StripeException catch (e) {
+      if (e.error.code.name.toLowerCase().contains("canceled")) {
+        subscriptionProvider.onLoading(false);
+      } else {
+        errorDialog(
+          word.paymentError,
+          onCallback: () {
+            subscriptionProvider.onLoading(false);
+          },
+        );
+      }
+    }
+  }
+
   Future<void> refetch(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
-    ProgramProvider programProvider,
   ) async {
     double price = widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!;
     double priceF = isPromo ? (price - _selectedPromotionValue!.promoReductionRate!) : price;
@@ -369,7 +406,7 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
               );
             });
           }).onError((error, stackTrace) {
-            refetch(word, subscriptionProvider, programProvider);
+            refetch(word, subscriptionProvider);
           });
         },
       );
