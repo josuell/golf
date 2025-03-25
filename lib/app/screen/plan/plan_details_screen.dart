@@ -8,10 +8,10 @@ import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
-import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
 import 'package:inside_golf_mobile/app/features/plan/provider/plan_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/plan/plan_details_model.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/profil_tabs_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -22,6 +22,7 @@ import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 
@@ -275,16 +276,14 @@ class _PlanDetailsScreenState extends State<PlanDetailsScreen> {
                                 defaultImageUrl: planProvider.currentTraining!.videoThumbnail,
                                 borderRadius: BorderRadius.zero,
                                 onLockedClicked: () {
-                                  var provider = Provider.of<HelperProvider>(context, listen: false);
-                                  var tabController = provider.persistentTabController;
-                                  if (tabController != null) {
-                                    tabController.jumpToTab(
-                                      BottomTabbarConstants.profil,
-                                    );
-                                    provider.jumpToTab(
-                                      ProfilTabbarConstants.subscribe,
-                                    );
-                                  }
+                                  pushWithoutNavBar(
+                                    context,
+                                    MaterialPageRoute(
+                                      builder: (_) => const ProfilTabsScreen(
+                                        tabIndex: ProfilTabbarConstants.subscribe,
+                                      ),
+                                    ),
+                                  );
                                 },
                               ),
                             ),
