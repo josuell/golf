@@ -20,10 +20,12 @@ import '../../../../../widgets/bar/custom_app_bar.dart';
 
 class SubscriptionScreen extends StatefulWidget {
   final bool? isFromPhysic;
+  final bool? showReturnButton;
 
   const SubscriptionScreen({
     super.key,
     this.isFromPhysic = false,
+    this.showReturnButton = false,
   });
 
   @override
@@ -107,12 +109,13 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
                                     fit: BoxFit.cover,
                                   ),
                                 ),
-                                if (widget.isFromPhysic!)
-                                  Padding(
-                                    padding: const EdgeInsets.symmetric(vertical: 30.0),
+                                if (widget.isFromPhysic! || widget.showReturnButton!)
+                                  SafeArea(
                                     child: CustomAppBar(
                                       onPressed: () {
-                                        Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+                                        if (widget.isFromPhysic!) {
+                                          Navigator.of(context).popUntil(ModalRoute.withName(PhysicConstants.startPhysicTesting));
+                                        }
                                       },
                                     ),
                                   ),
