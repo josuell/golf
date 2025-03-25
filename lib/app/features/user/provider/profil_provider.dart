@@ -17,6 +17,8 @@ class ProfilProvider with ChangeNotifier {
   bool loadingTraining = false;
   bool loadingAnalyse = false;
 
+  bool isSuppressionDone = false;
+
   ProfilModel profil = ProfilModel();
   final ProfilService _service = ProfilService();
 
@@ -107,7 +109,6 @@ class ProfilProvider with ChangeNotifier {
       profil.imageUrl = imageUrl;
       notifyListeners();
     } catch (error) {
-      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);
@@ -121,7 +122,6 @@ class ProfilProvider with ChangeNotifier {
         setProfil(profil!);
       });
     } catch (error) {
-      hasError = true;
       throw Exception(error);
     } finally {
       onLoading(false);
@@ -197,6 +197,11 @@ class ProfilProvider with ChangeNotifier {
     }
   }
 
+  void resetSuppressionState() {
+    isSuppressionDone = false;
+    notifyListeners();
+  }
+
   Future<void> sendMailToRequestDeletion() async {
     try {
       onLoading(true);
@@ -212,19 +217,24 @@ class ProfilProvider with ChangeNotifier {
     try {
       onLoading(true);
       await _service.confirmAccountDeletion(confirmationToken);
+      isSuppressionDone = true;
+      onLoading(false);
     } on DioException catch (error) {
-      if (error.response!.statusCode == 401) {
+      if ((error.response!.statusCode! >= 400)) {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.linkExpired;
       } else {
         // ignore: use_build_context_synchronously
         errorMessage = AppLocalizations.of(context)!.unexpectedError;
       }
+      hasError = true;
       onLoading(false);
       throw Exception(error);
-    } catch (e) {
+    } catch (error) {
       // ignore: use_build_context_synchronously
       errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      hasError = true;
+      onLoading(false);
     } finally {
       onLoading(false);
     }

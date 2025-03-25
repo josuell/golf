@@ -127,8 +127,10 @@ class ProfilService {
             }),
           )
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    } catch (error, stacktrace) {
+    } on DioException catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    } catch (error) {
+      rethrow;
     }
   }
 }

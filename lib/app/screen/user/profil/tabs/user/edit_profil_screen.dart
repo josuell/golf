@@ -57,6 +57,8 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
   final _appLinks = AppLinks();
   late StreamSubscription<Uri> linkSubscription;
 
+  bool isDialogOnScreen = false;
+
   @override
   void initState() {
     listenDeepLink();
@@ -101,42 +103,25 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
       SchedulerBinding.instance.addPostFrameCallback((_) async {
         Uri? deepLink = await _appLinks.getLatestLink();
         if ((deepLink != null) && (deepLink.path == "/remove")) {
+          setState(() {
+            isDialogOnScreen = true;
+          });
           Map<String, String> query = deepLink.queryParameters;
-          DialogUtils.showMessageDialog(
-            context,
-            text: AppLocalizations.of(context)!.confirmDeletionAccount,
-            dialogType: DialogType.info,
-            autoCloseOnPrimaryButtonClicked: false,
-            addCancelButton: true,
-            primaryButtonAction: (ctx) {
-              ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
-              profilProvider.confirmAccountDeletion(ctx, confirmationToken: query["access_token"].toString()).then((value) {
-                Future.delayed(const Duration(milliseconds: 700), () {
-                  Navigator.of(ctx).pop();
-                });
-                AuthProvider auth = Provider.of<AuthProvider>(context, listen: false);
-                auth.logOut();
-                DialogUtils.showMessageDialog(
-                  context,
-                  text: AppLocalizations.of(context)!.accountDeletionSucceded,
-                  dialogType: DialogType.success,
-                  primaryButtonAction: (ctx2) {
-                    pushWithoutNavBar(
-                      context,
-                      MaterialPageRoute(
-                        builder: (_) => const OnBoardingScreen(),
-                      ),
-                    );
-                  },
-                );
-              }).catchError((value) {
-                Future.delayed(const Duration(milliseconds: 700), () {
-                  Navigator.of(ctx).pop();
-                });
-                errorDialog(profilProvider.errorMessage);
-              });
-            },
-          );
+          if (isDialogOnScreen) {
+            setState(() {
+              isDialogOnScreen = false;
+            });
+            DialogUtils.showMessageDialog(
+              context,
+              text: AppLocalizations.of(context)!.confirmDeletionAccount,
+              dialogType: DialogType.info,
+              addCancelButton: true,
+              primaryButtonAction: (ctx) async {
+                ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+                await profilProvider.confirmAccountDeletion(context, confirmationToken: query["access_token"].toString());
+              },
+            );
+          }
         }
       });
     });
@@ -157,14 +142,16 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer2<ProfilProvider, QuestionProvider>(builder: (context, profilProvider, questionProvider, _) {
-        SchedulerBinding.instance.addPostFrameCallback((_) {
-          if (onEditError) {
+        SchedulerBinding.instance.addPostFrameCallback((_) async {
+          if (onEditError || profilProvider.hasError) {
+            bool isMessageFromService = profilProvider.hasError;
+            profilProvider.setError(false);
             setState(() {
               onEditError = false;
             });
             DialogUtils.showMessageDialog(
               context,
-              text: word.editProfileImageError,
+              text: isMessageFromService ? profilProvider.errorMessage : word.editProfileImageError,
               dialogType: DialogType.error,
               primaryButtonAction: (ctx) {
                 setState(() {
@@ -172,6 +159,19 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                 });
                 queue;
               },
+            );
+          }
+          if (profilProvider.isSuppressionDone) {
+            profilProvider.resetSuppressionState();
+            AuthProvider auth = Provider.of<AuthProvider>(context, listen: false);
+            auth.logOut();
+            pushWithoutNavBar(
+              context,
+              MaterialPageRoute(
+                builder: (_) => const OnBoardingScreen(
+                  isAccountDeleted: true,
+                ),
+              ),
             );
           }
         });

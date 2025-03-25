@@ -24,7 +24,11 @@ import 'package:smooth_page_indicator/smooth_page_indicator.dart';
 import '../../features/auth/provider/auth_provider.dart';
 
 class OnBoardingScreen extends StatefulWidget {
-  const OnBoardingScreen({super.key});
+  final bool? isAccountDeleted;
+  const OnBoardingScreen({
+    super.key,
+    this.isAccountDeleted = false,
+  });
 
   @override
   State<OnBoardingScreen> createState() => _OnBoardingScreenState();
@@ -37,11 +41,13 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   bool isLoading = false;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
   bool isSheetOpen = false;
+  bool isAccountDeleted = false;
 
   @override
   void initState() {
     super.initState();
     listenDeepLink();
+    isAccountDeleted = widget.isAccountDeleted!;
   }
 
   void listenDeepLink() async {
@@ -77,6 +83,14 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         textScaler: const TextScaler.linear(.95),
       ),
       child: Consumer<AuthProvider>(builder: (context, authProvider, _) {
+        SchedulerBinding.instance.addPostFrameCallback((value) {
+          if (isAccountDeleted) {
+            setState(() {
+              isAccountDeleted = false;
+            });
+            successDialog(word.accountDeletionSucceded);
+          }
+        });
         return Scaffold(
           resizeToAvoidBottomInset: true,
           key: _scaffoldKey,

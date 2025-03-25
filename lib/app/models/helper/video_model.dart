@@ -12,7 +12,7 @@ class VideoModel {
   final String? goal;
   final DateTimeZoneModel? dateTimeZoneModel;
   bool? isFavorite;
-  bool? isEnabled;
+  bool? isEnabled = false;
 
   VideoModel({
     this.title,
@@ -56,7 +56,7 @@ class VideoModel {
       goal: json["objectif"] ?? "",
       isFavorite: json["isFavorite"] ?? false,
       isEnabled: json["isEnabled"] ?? false,
-      dateTimeZoneModel: (json['createAt']==null)? DateTimeZoneModel.fromJson(null):DateTimeZoneModel.fromJson(json["createdAt"]),
+      dateTimeZoneModel: (json['createAt'] == null) ? DateTimeZoneModel.fromJson(null) : DateTimeZoneModel.fromJson(json["createdAt"]),
     );
   }
 

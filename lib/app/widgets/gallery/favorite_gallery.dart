@@ -6,6 +6,7 @@ import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
 
@@ -21,6 +22,7 @@ class FavoriteGallery extends StatefulWidget {
   final VideoModel? videoModel;
   final bool? showCheckbox;
   final bool? isChecked;
+  final bool? isLocked;
   final void Function(bool isChecked)? onChange;
 
   const FavoriteGallery({
@@ -37,6 +39,7 @@ class FavoriteGallery extends StatefulWidget {
     this.videoModel,
     this.isChecked = false,
     required this.title,
+    this.isLocked = true,
   });
 
   @override
@@ -73,6 +76,44 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
           //     height: 25,
           //   ),
           // ),
+          Positioned.fill(
+            child: Stack(
+              children: [
+                Visibility(
+                  visible: widget.isLocked!,
+                  child: Positioned.fill(
+                    child: LockedWidget(
+                      borderRadius: BorderRadius.circular(8),
+                    ),
+                  ),
+                ),
+                Visibility(
+                  visible: !widget.isLocked!,
+                  child: Positioned.fill(
+                    child: Center(
+                      child: IconButton(
+                        icon: const Icon(
+                          FontAwesomeIcons.play,
+                          color: Colors.white,
+                          size: 65,
+                        ),
+                        onPressed: () {
+                          VideoUtils.displayVideo(
+                            context: context,
+                            videoUrl: widget.videoUrl,
+                            defaultImageUrl: widget.imageUrl,
+                            videoModel: widget.videoModel,
+                            format: BetterPlayerVideoFormat.hls,
+                          );
+                        },
+                      ),
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ),
+
           Positioned(
             left: 8,
             right: 8,
@@ -113,26 +154,6 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
                   ],
                 )
               ],
-            ),
-          ),
-          Positioned.fill(
-            child: Center(
-              child: IconButton(
-                icon: const Icon(
-                  FontAwesomeIcons.play,
-                  color: Colors.white,
-                  size: 65,
-                ),
-                onPressed: () {
-                  VideoUtils.displayVideo(
-                    context: context,
-                    videoUrl: widget.videoUrl,
-                    defaultImageUrl: widget.imageUrl,
-                    videoModel: widget.videoModel,
-                    format: BetterPlayerVideoFormat.hls,
-                  );
-                },
-              ),
             ),
           ),
           widget.showCheckbox!

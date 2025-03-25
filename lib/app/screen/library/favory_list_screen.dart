@@ -427,6 +427,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
                                                                 itemBuilder: (context, itemIndex) {
                                                                   VideoModel video = favorite.items![itemIndex];
                                                                   return FavoriteGallery(
+                                                                    isLocked: !video.isEnabled!,
                                                                     imageUrl: video.thumbnail!,
                                                                     videoUrl: video.videoUrl!,
                                                                     title: video.title!,

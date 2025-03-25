@@ -139,7 +139,7 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       Visibility(
                                           visible: profilProvider.profil.createdAt != null,
                                           child: Text(
-                                            "${word.membership} ${profilProvider.profil.createdAt}",
+                                            "${word.membership} ${FormatStringUtils.formattedDateString(profilProvider.profil.createdAt!.dateTime!.toString())}",
                                             style: textTheme.labelLarge,
                                           ))
                                     ],
@@ -402,8 +402,6 @@ class _ProfilScreenState extends State<ProfilScreen> {
       );
     });
   }
-
-
 
   void errorDialog(String message, {void Function()? onCallback}) {
     DialogUtils.showMessageDialog(

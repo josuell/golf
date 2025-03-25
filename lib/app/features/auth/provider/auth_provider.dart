@@ -122,11 +122,6 @@ class AuthProvider with ChangeNotifier {
       final prefs = SharedPreferencesUtils.instance;
       await prefs.deletePreferencesKey(SharedPreferenceKey.topTen);
       await prefs.deletePreferencesKey(SharedPreferenceKey.topTenDate);
-      String token = await prefs.getStringValue(SharedPreferenceKey.firebaseToken);
-      if (token.isNotEmpty) {
-        await authService.deleteFirebaseToken(token);
-      }
-
       await deleteAuthToken();
 
       switch (signinMethod) {
@@ -137,6 +132,12 @@ class AuthProvider with ChangeNotifier {
           break;
       }
       isConnected = false;
+
+      String token = await prefs.getStringValue(SharedPreferenceKey.firebaseToken);
+      if (token.isNotEmpty) {
+        await authService.deleteFirebaseToken(token);
+      }
+
       notifyListeners();
     } catch (e) {
       throw Exception();
