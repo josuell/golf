@@ -392,5 +392,9 @@
   "offerValidForAllFirst": "offre valable pour les {number} premiers inscrits",
   "before": "avant le",
   "until": "jusqu'au",
-  "offerValid": "offre valable"
+  "offerValid": "offre valable",
+  "iSubscribed": "Je m'abonne",
+  "deleteMyAccount": "Supprimer mon compte",
+  "confirmDeletionAccount": "Voulez vous vraiment supprimer votre compte ?",
+  "accountDeletionSucceded": "Votre a été supprimer avec succès!"
 }

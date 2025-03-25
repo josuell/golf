@@ -36,6 +36,7 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
   late StreamSubscription<Uri> linkSubscription;
   bool isLoading = false;
   final GlobalKey<ScaffoldState> _scaffoldKey = GlobalKey<ScaffoldState>();
+  bool isSheetOpen = false;
 
   @override
   void initState() {

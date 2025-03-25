@@ -1,4 +1,6 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/svg.dart';
+import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/widgets/avatar/network_circle_avatar.dart';
@@ -29,7 +31,10 @@ class SubscriptionTabScreen extends StatelessWidget {
         return Container(
           margin: const EdgeInsets.all(12),
           padding: const EdgeInsets.all(20),
-          decoration: BoxDecoration(color: ColorsPallete.blue80, borderRadius: BorderRadius.circular(18)),
+          decoration: BoxDecoration(
+            color: ColorsPallete.blue80,
+            borderRadius: BorderRadius.circular(18),
+          ),
           child: Column(
             children: [
               Container(
@@ -53,15 +58,18 @@ class SubscriptionTabScreen extends StatelessWidget {
                             Text(
                               "${FormatStringUtils.formatCurrencyToEuro(subscription.price!)}/${word.mounthWord.toLowerCase()}",
                               style: textTheme.titleSmall!.copyWith(
-                                fontSize: 18,
+                                fontSize: 22,
                                 decoration: (subscription.reducedPrice! > 0) ? TextDecoration.lineThrough : TextDecoration.none,
                               ),
                             ),
                             Visibility(
                               visible: subscription.reducedPrice! > 0,
                               child: Text(
-                                "${FormatStringUtils.formatCurrencyToEuro(subscription.price!)}${word.mounthWord.toLowerCase()}",
-                                style: textTheme.titleSmall!.copyWith(fontSize: 18, color: ColorsPallete.red40),
+                                "${FormatStringUtils.formatCurrencyToEuro(subscription.reducedPrice!)}/${word.mounthWord.toLowerCase()}",
+                                style: textTheme.titleSmall!.copyWith(
+                                  fontSize: 22,
+                                  color: ColorsPallete.red40,
+                                ),
                               ),
                             ),
                           ],
@@ -69,7 +77,10 @@ class SubscriptionTabScreen extends StatelessWidget {
                         Text(
                           word.priceInYear(FormatStringUtils.formatCurrencyToEuro(
                               (subscription.reducedPrice! > 0 ? subscription.reducedPrice! : subscription.price!) * 12)),
-                          style: textTheme.labelSmall,
+                          style: textTheme.labelSmall!.copyWith(
+                            fontWeight: FontWeight.bold,
+                            fontSize: 10,
+                          ),
                         ),
                         const SizedBox(
                           height: 16,
@@ -119,7 +130,7 @@ class SubscriptionTabScreen extends StatelessWidget {
                       height: 20,
                     ),
                     CustomTextButton(
-                      text: word.toSubscribe,
+                      text: word.iSubscribed,
                       onPressed: () {
                         if (onSubscribe != null) {
                           onSubscribe!();
@@ -136,68 +147,82 @@ class SubscriptionTabScreen extends StatelessWidget {
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: List.generate(subscription.plans!.length, (index) {
                   List<OfferPlanModel> list = subscription.plans![index].list;
-                  return Container(
-                    margin: const EdgeInsets.symmetric(vertical: 10),
-                    child: Column(
-                      children: [
-                        Column(
+                  return Column(
+                    children: [
+                      Padding(
+                        padding: const EdgeInsets.symmetric(vertical: 10),
+                        child: Column(
                             mainAxisAlignment: MainAxisAlignment.start,
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: List.generate(list.length, (index) {
                               OfferPlanModel plan = list[index];
                               bool isOnlyTitle = plan.descriptions.isEmpty;
                               String title = isOnlyTitle ? plan.title : "${plan.title} :";
-                              return Row(
-                                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Expanded(
-                                    child: Row(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Icon(
-                                          plan.include ? Icons.check : Icons.close,
-                                          color: plan.include ? ColorsPallete.green60 : ColorsPallete.red70,
-                                        ),
-                                        const SizedBox(
-                                          width: 10,
-                                        ),
-                                        Expanded(
-                                          child: Text(
-                                            title,
-                                            overflow: TextOverflow.clip,
-                                            style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
+                              return Padding(
+                                padding: const EdgeInsets.symmetric(vertical: 3),
+                                child: Row(
+                                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Expanded(
+                                      child: Row(
+                                        crossAxisAlignment: CrossAxisAlignment.start,
+                                        children: [
+                                          plan.include
+                                              ? SizedBox(
+                                                  height: 15,
+                                                  width: 11,
+                                                  child: SvgPicture.asset(
+                                                    AppIconAssets.checkIcon,
+                                                  ),
+                                                )
+                                              : const Icon(
+                                                  Icons.close,
+                                                  color: ColorsPallete.red70,
+                                                ),
+                                          const SizedBox(
+                                            width: 10,
                                           ),
-                                        ),
-                                      ],
-                                    ),
-                                  ),
-                                  if (!isOnlyTitle)
-                                    SizedBox(
-                                      width: (MediaQuery.of(context).size.width / 2) - 50,
-                                      child: Column(
-                                        crossAxisAlignment: CrossAxisAlignment.end,
-                                        children: List.generate(plan.descriptions.length, (index) {
-                                          return Text(
-                                            plan.descriptions[index],
-                                            textAlign: TextAlign.end,
-                                            style: textTheme.labelSmall!.copyWith(fontWeight: FontWeight.bold, color: Colors.white),
-                                          );
-                                        }),
+                                          Expanded(
+                                            child: Text(
+                                              title,
+                                              overflow: TextOverflow.clip,
+                                              style: textTheme.displayMedium!.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                color: Colors.white,
+                                              ),
+                                            ),
+                                          ),
+                                        ],
                                       ),
-                                    )
-                                ],
+                                    ),
+                                    if (!isOnlyTitle)
+                                      SizedBox(
+                                        width: (MediaQuery.of(context).size.width / 2) - 50,
+                                        child: Column(
+                                          crossAxisAlignment: CrossAxisAlignment.end,
+                                          children: List.generate(plan.descriptions.length, (index) {
+                                            return Text(
+                                              plan.descriptions[index],
+                                              textAlign: TextAlign.end,
+                                              style: textTheme.labelSmall!.copyWith(
+                                                fontWeight: FontWeight.bold,
+                                                color: ColorsPallete.gray10,
+                                              ),
+                                            );
+                                          }),
+                                        ),
+                                      )
+                                  ],
+                                ),
                               );
                             })),
-                        const SizedBox(
-                          height: 10,
-                        ),
-                        const Divider(
-                          height: 1,
-                          color: Colors.white,
-                        ),
-                      ],
-                    ),
+                      ),
+                      const Divider(
+                        height: 1,
+                        color: Colors.white,
+                      ),
+                    ],
                   );
                 }),
               ),
@@ -260,7 +285,7 @@ class SubscriptionTabScreen extends StatelessWidget {
                       height: 20,
                     ),
                     CustomTextButton(
-                      text: word.toSubscribe,
+                      text: word.iSubscribed,
                       onPressed: () {
                         if (onSubscribe != null) {
                           onSubscribe!();

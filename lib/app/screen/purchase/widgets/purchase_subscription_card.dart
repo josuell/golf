@@ -76,7 +76,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                     children: [
                       Text(
                         "${FormatStringUtils.formatCurrencyToEuro(
-                          widget.subscriptionModel.reducedPrice!,
+                          widget.subscriptionModel.reducedPrice! * 12,
                         )} / ${word.year}",
                         style: textTheme.titleSmall!.copyWith(
                           fontSize: 20,
@@ -95,7 +95,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                             ),
                           ),
                           Text(
-                            FormatStringUtils.formatCurrencyToEuro(widget.subscriptionModel.price!),
+                            "${FormatStringUtils.formatCurrencyToEuro(widget.subscriptionModel.price! * 12)}/ ${word.year}",
                             style: textTheme.titleSmall!.copyWith(
                               fontSize: 20,
                               decoration: TextDecoration.lineThrough,
@@ -111,7 +111,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                   visible: widget.subscriptionModel.reducedPrice! == 0,
                   child: Text(
                     "${FormatStringUtils.formatCurrencyToEuro(
-                      widget.subscriptionModel.price!,
+                      widget.subscriptionModel.price! * 12,
                     )} / ${word.year}",
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 20,

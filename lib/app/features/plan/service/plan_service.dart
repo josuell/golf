@@ -92,26 +92,25 @@ class PlanService {
 
   Future<List<MenuImportListModel>> getMenuImportList() async {
     try {
-      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.menuImport);
-      if (isKeyExist) {
-        String data = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.menuImport);
-        List<dynamic> dataJson = json.decode(data);
-        return dataJson.map((value) => MenuImportListModel.fromJson(value)).toList();
-      } else {
-        Response response = await _api
-            .dio()
-            .then(
-              (value) => value.get(PlanEndpoint.listImportVideo),
-            )
-            .timeout(
-              const Duration(seconds: ConstantValue.timeoutDuration),
-            );
-        List<MenuImportListModel> menuImportList =
-            (response.data["hydra:member"] as List).map((value) => MenuImportListModel.fromJson(value)).toList();
-        String menuImportListString = List.from(menuImportList.map((e) => e.toJsonString())).toString();
-        await saveDataToCache(menuImportListString, SharedPreferenceKey.menuImport);
-        return menuImportList;
-      }
+      // bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.menuImport);
+      // if (isKeyExist) {
+      //   String data = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.menuImport);
+      //   List<dynamic> dataJson = json.decode(data);
+      //   return dataJson.map((value) => MenuImportListModel.fromJson(value)).toList();
+      // } else {
+      Response response = await _api
+          .dio()
+          .then(
+            (value) => value.get(PlanEndpoint.listImportVideo),
+          )
+          .timeout(
+            const Duration(seconds: ConstantValue.timeoutDuration),
+          );
+      List<MenuImportListModel> menuImportList = (response.data["hydra:member"] as List).map((value) => MenuImportListModel.fromJson(value)).toList();
+      // String menuImportListString = List.from(menuImportList.map((e) => e.toJsonString())).toString();
+      // await saveDataToCache(menuImportListString, SharedPreferenceKey.menuImport);
+      return menuImportList;
+      // }
     } catch (e) {
       throw Exception();
     }
@@ -132,7 +131,9 @@ class PlanService {
               },
             ),
           );
-      final groupedData = (response.data as List).map((json) => PlanDayModel.fromJson(json)).toList().groupBy((plan) => plan.trainingDate);
+      final groupedData = (response.data as List).map((json) => PlanDayModel.fromJson(json)).toList().groupBy(
+            (plan) => plan.trainingDate,
+          );
 
       final result = groupedData.keys.map((key) {
         final date = DateTime.parse(key!);

@@ -107,16 +107,15 @@ class StepListTile extends StatelessWidget {
                                   alignment: WrapAlignment.start,
                                   direction: Axis.horizontal,
                                   children: List.generate(checkList.length, (index) {
-                                    bool? check = (checkAll!=null && checkAll!)?checkAll:checkList[index].video.isViewed!;
+                                    bool? check = (checkAll != null && checkAll!) ? checkAll : checkList[index].video.isViewed!;
                                     return SizedBox(
                                       width: constraints.maxWidth / 2,
                                       child: Row(
                                         crossAxisAlignment: CrossAxisAlignment.center,
                                         children: [
-
                                           check!
                                               ? Image.asset(
-                                                  AppIconAssets.checkIcon,
+                                                  AppIconAssets.circleCheckIcon,
                                                   width: 12,
                                                   height: 12,
                                                   fit: BoxFit.cover,

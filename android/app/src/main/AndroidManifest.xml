@@ -97,6 +97,11 @@
                     android:pathPrefix="/share"
                 />
                 
+                <data 
+                    android:host="in-sidegolf.com"
+                    android:pathPrefix="/remove"
+                />
+                
             </intent-filter>
 
             <!-- Notification Metadata and Intent -->

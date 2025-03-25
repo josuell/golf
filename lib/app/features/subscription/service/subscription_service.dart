@@ -13,7 +13,8 @@ class SubscriptionService {
               SubscriptionEndPoint.subscriptionList,
             ),
           );
-      return SubscriptionModel.fromJson((response.data!["data"] as List).first);
+      SubscriptionModel subscriptionModel = SubscriptionModel.fromJson((response.data!["data"] as List).first);
+      return subscriptionModel;
     } catch (e) {
       throw Exception();
     }

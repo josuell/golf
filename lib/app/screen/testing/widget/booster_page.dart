@@ -90,9 +90,8 @@ class _BoosterPageState extends State<BoosterPage> {
 
   Row _buildBoost(DetailRecommendation? recommendation, Boost? boost, bool isSubscription, AppLocalizations word) {
     ProfilProvider provider = Provider.of<ProfilProvider>(context, listen: false);
-    bool isSubscribed = provider.profil.isSubscribed;
-    final bool shouldDisplayWidgets =
-        (isSubscription && isSubscribed==false) || (!isSubscription);
+    bool isSubscribed = provider.profil.isSubscribed!;
+    final bool shouldDisplayWidgets = (isSubscription && isSubscribed == false) || (!isSubscription);
 
     final bool hasData = recommendation != null && boost != null;
 
@@ -159,11 +158,7 @@ class _BoosterPageState extends State<BoosterPage> {
                   height: 60,
                   color: ColorsPallete.blue80,
                 ),
-                Center(
-                    child: Text(word.where,
-                        style: const TextStyle(
-                            color: ColorsPallete.blue80,
-                            fontWeight: FontWeight.bold))),
+                Center(child: Text(word.where, style: const TextStyle(color: ColorsPallete.blue80, fontWeight: FontWeight.bold))),
                 Container(
                   width: 1,
                   height: 60,
@@ -214,15 +209,12 @@ class _BoosterPageState extends State<BoosterPage> {
                     padding: const EdgeInsets.only(bottom: 8.0),
                     child: Center(
                       child: Text(
-                         padTextToTwoLines(widget.suggestionMessage),
+                        padTextToTwoLines(widget.suggestionMessage),
                         maxLines: 2,
                         textAlign: TextAlign.center,
                         softWrap: true,
                         overflow: TextOverflow.ellipsis,
-                        style: const TextStyle(
-                            wordSpacing: 2.0,
-                            color: ColorsPallete.blue80,
-                            fontWeight: FontWeight.bold),
+                        style: const TextStyle(wordSpacing: 2.0, color: ColorsPallete.blue80, fontWeight: FontWeight.bold),
                       ),
                     ),
                   ),
@@ -264,5 +256,4 @@ class _BoosterPageState extends State<BoosterPage> {
     // Add spaces to the end of the text
     return text + " " * spacesNeeded;
   }
-  
 }

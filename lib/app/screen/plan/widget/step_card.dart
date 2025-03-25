@@ -49,7 +49,7 @@ class _StepCardState extends State<StepCard> {
                       const SizedBox(
                         width: 9,
                       ),
-                      SvgPicture.asset(AppIconAssets.checkIcon)
+                      SvgPicture.asset(AppIconAssets.circleCheckIcon)
                     ],
                   );
                 },

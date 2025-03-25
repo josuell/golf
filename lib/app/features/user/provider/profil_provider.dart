@@ -1,9 +1,11 @@
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
 import 'package:inside_golf_mobile/app/features/user/service/profil/profil_service.dart';
 import 'package:inside_golf_mobile/app/models/profil/favorite_model.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 import 'package:inside_golf_mobile/app/models/progression/progression_note_model.dart';
+import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:url_launcher/url_launcher.dart';
 
 class ProfilProvider with ChangeNotifier {
@@ -23,6 +25,7 @@ class ProfilProvider with ChangeNotifier {
     this.hasError = hasError;
     notifyListeners();
   }
+
   Future<void> launchURL(String urlString) async {
     final Uri url = Uri.parse(urlString);
     if (!await launchUrl(
@@ -32,6 +35,7 @@ class ProfilProvider with ChangeNotifier {
       throw Exception('Could not launch $url');
     }
   }
+
   List<FavoriteModel> trainingFavoriteList = [];
   List<FavoriteModel> videoAnalyzerFavoriteList = [];
 
@@ -113,8 +117,9 @@ class ProfilProvider with ChangeNotifier {
   Future<void> editProfil(Map<String, dynamic> data, {ProfilModel? profil}) async {
     try {
       onLoading(true);
-      await _service.editProfil(data).then((onValue){setProfil(profil!);});
-
+      await _service.editProfil(data).then((onValue) {
+        setProfil(profil!);
+      });
     } catch (error) {
       hasError = true;
       throw Exception(error);
@@ -187,6 +192,39 @@ class ProfilProvider with ChangeNotifier {
         hasError = true;
       }
       throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> sendMailToRequestDeletion() async {
+    try {
+      onLoading(true);
+      await _service.sendMailToRequestDeletion();
+    } catch (error) {
+      throw Exception(error);
+    } finally {
+      onLoading(false);
+    }
+  }
+
+  Future<void> confirmAccountDeletion(BuildContext context, {required String confirmationToken}) async {
+    try {
+      onLoading(true);
+      await _service.confirmAccountDeletion(confirmationToken);
+    } on DioException catch (error) {
+      if (error.response!.statusCode == 401) {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.linkExpired;
+      } else {
+        // ignore: use_build_context_synchronously
+        errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      }
+      onLoading(false);
+      throw Exception(error);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
     } finally {
       onLoading(false);
     }

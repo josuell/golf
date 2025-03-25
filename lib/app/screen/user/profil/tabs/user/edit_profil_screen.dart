@@ -1,4 +1,6 @@
+import 'dart:async';
 import 'dart:io';
+import 'package:app_links/app_links.dart';
 import 'package:country_picker/country_picker.dart';
 import 'package:dropdown_button2/dropdown_button2.dart';
 import 'package:flutter/material.dart';
@@ -9,10 +11,12 @@ import 'package:image_cropper/image_cropper.dart';
 import 'package:image_picker/image_picker.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/constant_value.dart';
+import 'package:inside_golf_mobile/app/features/auth/provider/auth_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/question_provider.dart';
 import 'package:inside_golf_mobile/app/models/profil/profil_model.dart';
 import 'package:inside_golf_mobile/app/screen/auth/reset_password_screen.dart';
+import 'package:inside_golf_mobile/app/screen/onBoarding/on_boarding_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/expanded_text_bloc.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
@@ -28,6 +32,7 @@ import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
 import 'package:inside_golf_mobile/utils/format_string_utils.dart';
 import 'package:permission_handler/permission_handler.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
 
 class EditProfilScreen extends StatefulWidget {
@@ -49,8 +54,12 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
   Future<void>? queue;
   final ScrollController _scrollController = ScrollController();
 
+  final _appLinks = AppLinks();
+  late StreamSubscription<Uri> linkSubscription;
+
   @override
   void initState() {
+    listenDeepLink();
     QuestionProvider questionProvider = Provider.of<QuestionProvider>(context, listen: false);
     ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
 
@@ -84,6 +93,52 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
           });
         });
       }
+    });
+  }
+
+  void listenDeepLink() async {
+    linkSubscription = _appLinks.uriLinkStream.listen((link) {
+      SchedulerBinding.instance.addPostFrameCallback((_) async {
+        Uri? deepLink = await _appLinks.getLatestLink();
+        if ((deepLink != null) && (deepLink.path == "/remove")) {
+          Map<String, String> query = deepLink.queryParameters;
+          DialogUtils.showMessageDialog(
+            context,
+            text: AppLocalizations.of(context)!.confirmDeletionAccount,
+            dialogType: DialogType.info,
+            autoCloseOnPrimaryButtonClicked: false,
+            addCancelButton: true,
+            primaryButtonAction: (ctx) {
+              ProfilProvider profilProvider = Provider.of<ProfilProvider>(context, listen: false);
+              profilProvider.confirmAccountDeletion(ctx, confirmationToken: query["access_token"].toString()).then((value) {
+                Future.delayed(const Duration(milliseconds: 700), () {
+                  Navigator.of(ctx).pop();
+                });
+                AuthProvider auth = Provider.of<AuthProvider>(context, listen: false);
+                auth.logOut();
+                DialogUtils.showMessageDialog(
+                  context,
+                  text: AppLocalizations.of(context)!.accountDeletionSucceded,
+                  dialogType: DialogType.success,
+                  primaryButtonAction: (ctx2) {
+                    pushWithoutNavBar(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const OnBoardingScreen(),
+                      ),
+                    );
+                  },
+                );
+              }).catchError((value) {
+                Future.delayed(const Duration(milliseconds: 700), () {
+                  Navigator.of(ctx).pop();
+                });
+                errorDialog(profilProvider.errorMessage);
+              });
+            },
+          );
+        }
+      });
     });
   }
 
@@ -370,8 +425,9 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                   child: ExpandedTextField(
                                                     controller: countryController,
                                                     enableInput: false,
-                                                    initialValue:
-                                                        profilModel.countryCode!.isEmpty ? "" : FormatStringUtils.getCountryName(profilModel.countryCode!),
+                                                    initialValue: profilModel.countryCode!.isEmpty
+                                                        ? ""
+                                                        : FormatStringUtils.getCountryName(profilModel.countryCode!),
                                                     labelText: word.country,
                                                     hintText: word.yourCountry,
                                                     onChange: (value) {},
@@ -483,6 +539,24 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                               },
                                             ),
                                           ),
+                                          Padding(
+                                            padding: const EdgeInsets.symmetric(vertical: 8.0),
+                                            child: CustomTextButton(
+                                              text: word.deleteMyAccount,
+                                              backgroundColor: ColorsPallete.red40,
+                                              onPressed: () {
+                                                profilProvider.sendMailToRequestDeletion().then((value) {
+                                                  DialogUtils.showMessageDialog(
+                                                    context,
+                                                    text: word.emailSendedSuccess,
+                                                    dialogType: DialogType.success,
+                                                  );
+                                                }).catchError((value) {
+                                                  errorDialog(word.unexpectedError);
+                                                });
+                                              },
+                                            ),
+                                          ),
                                         ],
                                       ),
                                     ),
@@ -519,8 +593,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
         "birthdate": profilModel.birthDate,
       });
     }
-    if (profilModel.userParameters!.hcp !=
-        recentInfo.userParameters?.hcp) {
+    if (profilModel.userParameters!.hcp != recentInfo.userParameters?.hcp) {
       data.addAll({
         "hcp": profilModel.userParameters?.hcp,
       });
@@ -560,7 +633,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     if (source == ImageSource.camera) {
       var status = await Permission.camera.request();
       if (!status.isGranted) {
-        if(mounted) {
+        if (mounted) {
           DialogUtils.showMessageDialog(
             context,
             dialogType: DialogType.error,
@@ -574,7 +647,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     } else {
       var status = await Permission.photos.request();
       if (!status.isGranted) {
-        if(mounted) {
+        if (mounted) {
           DialogUtils.showMessageDialog(
             context,
             text: word.permissionsSettingsMessage,

@@ -102,4 +102,33 @@ class ProfilService {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
   }
+
+  Future<void> sendMailToRequestDeletion() async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProfilEndPoint.sendMailForDeletion),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      print("mety");
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
+
+  Future<void> confirmAccountDeletion(String confirmationToken) async {
+    try {
+      await api
+          .dio()
+          .then(
+            (method) => method.post(ProfilEndPoint.confirmDeletion, data: {
+              "access_token": confirmationToken,
+            }),
+          )
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+    } catch (error, stacktrace) {
+      throw Exception("Exception occured: $error stackTrace: $stacktrace");
+    }
+  }
 }

@@ -120,6 +120,8 @@ class AuthProvider with ChangeNotifier {
   Future<void> logOut() async {
     try {
       final prefs = SharedPreferencesUtils.instance;
+      await prefs.deletePreferencesKey(SharedPreferenceKey.topTen);
+      await prefs.deletePreferencesKey(SharedPreferenceKey.topTenDate);
       String token = await prefs.getStringValue(SharedPreferenceKey.firebaseToken);
       if (token.isNotEmpty) {
         await authService.deleteFirebaseToken(token);
