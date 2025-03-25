@@ -140,7 +140,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                   ),
                   ending: Text(
                     FormatStringUtils.formatCurrencyToEuro(
-                        widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!),
+                        (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) * 12),
                     style: textTheme.titleSmall!.copyWith(
                       fontSize: 18,
                       color: Colors.white,

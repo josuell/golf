@@ -77,6 +77,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
       city: profilProvider.profil.city ?? "",
       trainingElapsedTime: profilProvider.profil.trainingElapsedTime,
       trainingCount: profilProvider.profil.trainingCount,
+      createdAt: profilProvider.profil.createdAt,
       userParameters: UserParametersModel(
         hcp: profilProvider.profil.userParameters != null ? profilProvider.profil.userParameters!.hcp : 1.0,
       ),

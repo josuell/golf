@@ -64,6 +64,7 @@ class ProfilProvider with ChangeNotifier {
       phone: profil.phone,
       countryCode: profil.countryCode,
       city: profil.city,
+      createdAt: profil.createdAt,
       trainingElapsedTime: profil.trainingElapsedTime,
       trainingCount: profil.trainingCount,
       userParameters: UserParametersModel(

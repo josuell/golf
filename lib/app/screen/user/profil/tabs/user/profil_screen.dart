@@ -137,11 +137,12 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                         height: 10,
                                       ),
                                       Visibility(
-                                          visible: profilProvider.profil.createdAt != null,
-                                          child: Text(
-                                            "${word.membership} ${FormatStringUtils.formattedDateString(profilProvider.profil.createdAt!.dateTime!.toString())}",
-                                            style: textTheme.labelLarge,
-                                          ))
+                                        visible: profilProvider.profil.createdAt != null,
+                                        child: Text(
+                                          "${word.membership} ${FormatStringUtils.formattedDateString(profilProvider.profil.createdAt!.dateTime!.toString())}",
+                                          style: textTheme.labelLarge,
+                                        ),
+                                      )
                                     ],
                                   ),
                                 ),

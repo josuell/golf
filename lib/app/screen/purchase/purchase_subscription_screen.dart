@@ -315,8 +315,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   }
 
   double totalPrice() {
-    return (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) -
-        currencyWithPromo();
+    return ((widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) -
+            currencyWithPromo()) *
+        12;
   }
 
   Future<void> activateSubscription(
@@ -371,6 +372,17 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
       } else {
         errorDialog(
           word.paymentError,
+          onCallback: () {
+            subscriptionProvider.onLoading(false);
+          },
+        );
+      }
+    } catch (e) {
+      if (e.toString().contains("Activate Error")) {
+        refetch(word, subscriptionProvider);
+      } else {
+        errorDialog(
+          word.paymentErrorOnInit,
           onCallback: () {
             subscriptionProvider.onLoading(false);
           },

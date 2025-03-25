@@ -434,6 +434,17 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
           },
         );
       }
+    } catch (e) {
+      if (e.toString().contains("Activate Error")) {
+        refetch(word, subscriptionProvider, programProvider);
+      } else {
+        errorDialog(
+          word.paymentErrorOnInit,
+          onCallback: () {
+            subscriptionProvider.onLoading(false);
+          },
+        );
+      }
     }
   }
 
