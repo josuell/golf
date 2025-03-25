@@ -55,7 +55,7 @@ class SubscriptionModel {
       reducedPriceUuid: json["reducedPriceUuid"] ?? "",
       reducedPriceStripePriceId: json["reducedPriceStripePriceId"] ?? "",
       reducedPriceMaxUsage: json["reducedPriceMaxUsage"] != null ? int.parse(json["reducedPriceMaxUsage"].toString()) : null,
-      reducedPriceExpiryDate: json["reducedPriceExpiryDate"] != null ? DateTimeZoneModel.fromJson(json["reducedPriceExpiryDate"]) : null,
+      reducedPriceExpiryDate: json["reducedPriceExpireAt"] != null ? DateTimeZoneModel.fromJson(json["reducedPriceExpireAt"]) : null,
       promotionOffer: (json["promotionCodes"] as List).map((value) => PromotionModel.fromJson(value)).toList(),
       coachList: (json["coaches"] as List).map((value) => CoachModel.fromJson(value)).toList(),
     );

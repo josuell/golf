@@ -23,7 +23,7 @@ class PromotionModel {
     return PromotionModel(
       uuid: json["uuid"] ?? "",
       promoCode: json["code"] ?? "",
-      timesRedeemed: json["timesRedeemed"] != null ? int.tryParse(json["maxUsage"].toString()) : 0,
+      timesRedeemed: json["timesRedeemed"] != null ? int.tryParse(json["timesRedeemed"].toString()) : 0,
       promoPercent: json["promoPrice"] != null ? double.tryParse(json["promoPrice"].toString()) : 0.0,
       promoReductionRate: json["reductionRate"] != null ? double.tryParse(json["reductionRate"].toString()) : 1.0,
       promoExpireAt: DateTimeZoneModel.fromJson(json["expireAt"]),

@@ -30,11 +30,13 @@ class PurchaseSubscriptionCard extends StatefulWidget {
 class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
   double currencyWithPromo() {
     double promoRate = widget.promotionModel != null ? widget.promotionModel!.promoReductionRate! : 1;
-    return ((promoRate) * widget.subscriptionModel.price!) / 100;
+    return ((promoRate) * (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!)) /
+        100;
   }
 
   double totalPrice() {
-    return widget.subscriptionModel.price! - currencyWithPromo();
+    return (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) -
+        currencyWithPromo();
   }
 
   @override
