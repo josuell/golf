@@ -234,8 +234,12 @@ class _BoosterPageState extends State<BoosterPage> {
                       borderRadius: BorderRadius.circular(16),
                       border: Border.all(color: Colors.grey),
                     ),
-                    child: Image.network(
-                      boost.imageUrl,
+                    child: ClipRRect(
+                      borderRadius: BorderRadius.circular(16),
+                      child: Image.network(
+                        boost.imageUrl,
+                        fit: BoxFit.cover,
+                      ),
                     ),
                   )
                 ],

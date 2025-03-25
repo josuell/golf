@@ -29,8 +29,35 @@ class AreaTextField extends StatefulWidget {
 }
 
 class _AreaTextFieldState extends State<AreaTextField> {
+  late FocusNode _focusNode;
+  bool isClicked = false;
   String? initialValue;
 
+  @override
+  void initState() {
+    super.initState();
+    _focusNode = FocusNode();
+    _focusNode.addListener(_onFocusChange);
+    initialValue = widget.initialText;
+  }
+
+  @override
+  void dispose() {
+    _focusNode.removeListener(_onFocusChange);
+    _focusNode.dispose();
+    super.dispose();
+  }
+
+  void _onFocusChange() {
+    setState(() {
+      isClicked = _focusNode.hasFocus;
+    });
+    if (isClicked) {
+      print('TextField is clicked');
+    } else {
+      print('TextField is not clicked');
+    }
+  }
   @override
   Widget build(BuildContext context) {
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -51,28 +78,36 @@ class _AreaTextFieldState extends State<AreaTextField> {
           ),
           Stack(
             children: [
-              TextFormField(
-                controller: widget.controller,
-                initialValue: widget.initialText,
-                onChanged: (value) {
-                  initialValue = value;
-                  if (widget.onChange != null) {
-                    widget.onChange!(value);
-                  }
+              GestureDetector(
+                onTap: () {
+                  FocusScope.of(context).requestFocus(_focusNode);
                 },
-                maxLines: null,
-                style: widget.textStyle ?? textTheme.displayMedium,
-                keyboardType: TextInputType.multiline,
-                textInputAction: TextInputAction.newline,
-                decoration: InputDecoration(
-                  hintText: widget.hintText,
-                  border: OutlineInputBorder(
-                    borderSide: BorderSide.none,
-                    borderRadius: BorderRadius.circular(16),
+                child:  TextFormField(
+                  focusNode: _focusNode,
+                  controller: widget.controller,
+                  initialValue: initialValue,
+                  onChanged: (value) {
+                    setState(() {
+                      initialValue = value;
+                      if (widget.onChange != null) {
+                        widget.onChange!(value);
+                      }
+                    });
+                  },
+                  maxLines: null,
+                  style: widget.textStyle ?? textTheme.displayMedium,
+                  keyboardType: TextInputType.multiline,
+                  textInputAction: TextInputAction.newline,
+                  decoration: InputDecoration(
+                    hintText: widget.hintText,
+                    border: OutlineInputBorder(
+                      borderSide: BorderSide.none,
+                      borderRadius: BorderRadius.circular(16),
+                    ),
+                    fillColor: Colors.white,
+                    filled: true,
+                    hintStyle: widget.textStyle ?? textTheme.displayMedium,
                   ),
-                  fillColor: Colors.white,
-                  filled: true,
-                  hintStyle: widget.textStyle ?? textTheme.displayMedium,
                 ),
               ),
               Positioned(
@@ -84,11 +119,15 @@ class _AreaTextFieldState extends State<AreaTextField> {
                       if (widget.onSubmit != null) {
                         if (initialValue != null) {
                           widget.onSubmit!(initialValue!);
+                         setState(() {
+                           isClicked = false;
+                         });
                         }
                       }
                     },
                     child: SvgPicture.asset(
-                      AppIconAssets.checkNote,
+                      isClicked?AppIconAssets.checkNote:
+                      AppIconAssets.checkNoteGray,
                     ),
                   ),
                 ),
