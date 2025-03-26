@@ -56,6 +56,7 @@ class ProfilProvider with ChangeNotifier {
 
   void setProfil(ProfilModel profil) {
     this.profil = ProfilModel(
+      email: profil.email,
       imageUrl: profil.imageUrl,
       lastname: profil.lastname,
       firstname: profil.firstname,

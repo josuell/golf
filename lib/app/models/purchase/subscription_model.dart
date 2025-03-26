@@ -14,6 +14,7 @@ class SubscriptionModel {
   String? reducedPriceUuid;
   String? reducedPriceStripePriceId;
   int? reducedPriceMaxUsage;
+  int? reducedPriceTimesRedeemed;
   String? customerID;
   List<CoachModel>? coachList = [];
   DateTimeZoneModel? reducedPriceExpiryDate;
@@ -31,6 +32,7 @@ class SubscriptionModel {
     this.reducedPriceUuid = "",
     this.reducedPriceStripePriceId = "",
     this.reducedPriceMaxUsage = 0,
+    this.reducedPriceTimesRedeemed,
     this.reducedPriceExpiryDate,
     this.promotionOffer,
     this.customerID,
@@ -55,6 +57,7 @@ class SubscriptionModel {
       reducedPriceUuid: json["reducedPriceUuid"] ?? "",
       reducedPriceStripePriceId: json["reducedPriceStripePriceId"] ?? "",
       reducedPriceMaxUsage: json["reducedPriceMaxUsage"] != null ? int.parse(json["reducedPriceMaxUsage"].toString()) : null,
+      reducedPriceTimesRedeemed: json["reducedPriceTimesRedeemed"] != null ? int.parse(json["reducedPriceTimesRedeemed"].toString()) : null,
       reducedPriceExpiryDate: json["reducedPriceExpireAt"] != null ? DateTimeZoneModel.fromJson(json["reducedPriceExpireAt"]) : null,
       promotionOffer: (json["promotionCodes"] as List).map((value) => PromotionModel.fromJson(value)).toList(),
       coachList: (json["coaches"] as List).map((value) => CoachModel.fromJson(value)).toList(),

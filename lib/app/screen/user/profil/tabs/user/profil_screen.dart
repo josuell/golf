@@ -139,7 +139,8 @@ class _ProfilScreenState extends State<ProfilScreen> {
                                       Visibility(
                                         visible: profilProvider.profil.createdAt != null,
                                         child: Text(
-                                          "${word.membership} ${FormatStringUtils.formattedDateString(profilProvider.profil.createdAt!.dateTime!.toString())}",
+                                          "${word.membership} "
+                                          "${FormatStringUtils.formattedDateString(profilProvider.profil.createdAt != null ? profilProvider.profil.createdAt!.dateTime!.toString() : DateTime.now().toString())}",
                                           style: textTheme.labelLarge,
                                         ),
                                       )

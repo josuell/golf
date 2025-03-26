@@ -89,9 +89,9 @@ class SubscriptionTabScreen extends StatelessWidget {
                           visible: subscription.reducedPrice! > 0,
                           child: Column(
                             children: [
-                              subscription.reducedPriceMaxUsage != null && subscription.reducedPriceExpiryDate != null
+                              subscription.reducedPriceTimesRedeemed != null && subscription.reducedPriceTimesRedeemed != null
                                   ? Text(
-                                      "${word.offerValidForAllFirst(subscription.reducedPriceMaxUsage ?? 0)} "
+                                      "${word.offerValidForAllFirst(subscription.reducedPriceTimesRedeemed ?? 0)} "
                                       "${word.until} ${FormatStringUtils.formatDateToLongWithoutDay(
                                         subscription.reducedPriceExpiryDate!.dateTime!,
                                         Localizations.localeOf(context),
@@ -99,13 +99,13 @@ class SubscriptionTabScreen extends StatelessWidget {
                                       style: textTheme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
                                     )
                                   : Container(),
-                              subscription.reducedPriceMaxUsage != null && subscription.reducedPriceExpiryDate == null
+                              subscription.reducedPriceTimesRedeemed != null && subscription.reducedPriceExpiryDate == null
                                   ? Text(
-                                      word.offerValidForAllFirst(subscription.reducedPriceMaxUsage ?? 0),
+                                      word.offerValidForAllFirst(subscription.reducedPriceTimesRedeemed ?? 0),
                                       style: textTheme.labelMedium!.copyWith(color: ColorsPallete.red40, fontSize: 8),
                                     )
                                   : Container(),
-                              subscription.reducedPriceMaxUsage == null && subscription.reducedPriceExpiryDate != null
+                              subscription.reducedPriceTimesRedeemed == null && subscription.reducedPriceExpiryDate != null
                                   ? Text(
                                       "${word.offerValid} ${word.until} ${FormatStringUtils.formatDateToLong(
                                         subscription.reducedPriceExpiryDate!.dateTime!,

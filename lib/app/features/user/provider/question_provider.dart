@@ -57,12 +57,7 @@ class QuestionProvider with ChangeNotifier {
   Future<void> getQuestion() async {
     try {
       onLoading(true);
-      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.isQuestionAnswered);
-      if (!isKeyExist) {
-        await fetchQuestionFromServer();
-      } else {
-        await fetchHcpListFromCache();
-      }
+      await fetchQuestionFromServer();
       onLoading(false);
     } catch (e) {
       onFetchQuestionError = true;

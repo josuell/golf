@@ -41,7 +41,6 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   TextEditingController promoCode = TextEditingController();
   PromotionModel? _selectedPromotionValue;
   String code = "";
-  double finalPrice = 0;
 
   final _formKey = GlobalKey<FormState>();
 
@@ -309,7 +308,7 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   }
 
   double currencyWithPromo() {
-    double promoRate = _selectedPromotionValue != null ? _selectedPromotionValue!.promoReductionRate! : 1;
+    double promoRate = _selectedPromotionValue != null ? _selectedPromotionValue!.promoReductionRate! : 0;
     return ((promoRate) * (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!)) /
         100;
   }
@@ -332,9 +331,8 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
       );
       successDialog(
         word.paymentSucces,
+        autoClosed: false,
         onCallback: (ctx) async {
-          await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
-          await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
           restartApp();
         },
       );
@@ -361,7 +359,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
         currency: "eur",
         amount: totalPrice(),
         description: widget.subscriptionModel.name!,
-        priceId: widget.subscriptionModel.stripePriceId!,
+        priceId: widget.subscriptionModel.reducedPrice! > 0
+            ? widget.subscriptionModel.reducedPriceStripePriceId!
+            : widget.subscriptionModel.stripePriceId!,
         customerID: widget.subscriptionModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
@@ -412,6 +412,7 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
             Future.delayed(const Duration(milliseconds: 700), () {
               successDialog(
                 word.paymentSucces,
+                autoClosed: false,
                 onCallback: (ctx) async {
                   restartApp();
                 },
@@ -425,7 +426,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     });
   }
 
-  void restartApp() {
+  Future<void> restartApp() async {
+    await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
+    await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
     Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const SplashScreen()),
       (route) => false,
@@ -442,6 +445,7 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     DialogUtils.showMessageDialog(
       context,
       text: message,
+      autoCloseOnPrimaryButtonClicked: autoClosed,
       primaryButtonText: buttonText ?? "OK",
       dialogType: DialogType.success,
       primaryButtonAction: (ctx) => onCallback!(ctx),

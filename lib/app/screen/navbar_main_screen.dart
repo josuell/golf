@@ -99,8 +99,8 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
             textScaler: const TextScaler.linear(.95),
           ),
           child: PopScope(
-            canPop: true,
-            onPopInvokedWithResult: (ctx,res) {},
+            canPop: false,
+            onPopInvokedWithResult: (ctx, res) {},
             child: PersistentTabView(
               key: navigatorKey,
               navBarHeight: 70,
@@ -129,8 +129,7 @@ class _NavbarMainScreenState extends State<NavbarMainScreen> {
                   ),
                 ),
                 PersistentTabConfig(
-                  screen:
-                      const TestingHomeScreen(),
+                  screen: const TestingHomeScreen(),
                   item: ItemConfig(
                     icon: Image.asset(
                       AppIconAssets.testingIcon,

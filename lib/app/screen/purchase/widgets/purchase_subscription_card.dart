@@ -29,14 +29,15 @@ class PurchaseSubscriptionCard extends StatefulWidget {
 
 class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
   double currencyWithPromo() {
-    double promoRate = widget.promotionModel != null ? widget.promotionModel!.promoReductionRate! : 1;
+    double promoRate = widget.promotionModel != null ? widget.promotionModel!.promoReductionRate! : 0;
     return ((promoRate) * (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!)) /
         100;
   }
 
   double totalPrice() {
-    return (widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) -
-        currencyWithPromo();
+    return ((widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!) -
+            currencyWithPromo()) *
+        12;
   }
 
   @override
@@ -177,7 +178,7 @@ class _PurchaseSubscriptionCardState extends State<PurchaseSubscriptionCard> {
                           Text(
                             "·\t${word.promoText(
                               widget.promotionModel != null ? widget.promotionModel!.promoReductionRate!.toInt() : 1,
-                              currencyWithPromo(),
+                              (currencyWithPromo() * 12),
                             )}",
                             textAlign: TextAlign.end,
                             overflow: TextOverflow.clip,
