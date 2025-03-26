@@ -51,7 +51,7 @@ class SubscriptionService {
     }
   }
 
-  Future<Map<String, dynamic>> subscription({
+  Future<Map<String, dynamic>> activateSubscription({
     required String offerUuid,
     required String promoCode,
     required double reducedPrice,

@@ -324,14 +324,13 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     SubscriptionProvider subscriptionProvider,
   ) async {
     try {
-      await subscriptionProvider.subscription(
+      await subscriptionProvider.activateSubscription(
         offerUuid: widget.subscriptionModel.uuid!,
         promoCode: _selectedPromotionValue != null ? _selectedPromotionValue!.promoCode! : "",
         reducedPrice: totalPrice(),
       );
       successDialog(
         word.paymentSucces,
-        autoClosed: false,
         onCallback: (ctx) async {
           restartApp();
         },
@@ -412,7 +411,6 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
             Future.delayed(const Duration(milliseconds: 700), () {
               successDialog(
                 word.paymentSucces,
-                autoClosed: false,
                 onCallback: (ctx) async {
                   restartApp();
                 },
@@ -427,8 +425,8 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   }
 
   Future<void> restartApp() async {
-    await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
-    await SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
+    SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
+    SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
     Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const SplashScreen()),
       (route) => false,

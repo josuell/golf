@@ -70,13 +70,13 @@ class SubscriptionProvider with ChangeNotifier {
     }
   }
 
-  Future<void> subscription({
+  Future<void> activateSubscription({
     required String offerUuid,
     required String promoCode,
     required double reducedPrice,
   }) async {
     try {
-      await _subscriptionService.subscription(
+      await _subscriptionService.activateSubscription(
         offerUuid: offerUuid,
         promoCode: promoCode,
         reducedPrice: reducedPrice,

@@ -36,7 +36,7 @@ class FavoriteModel {
       case "PROGRAM":
         return TrainingType.program;
       default:
-        return TrainingType.pro;
+        return TrainingType.program;
     }
   }
 }

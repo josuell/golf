@@ -219,7 +219,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                                     height: 16,
                                   ),
                                   Text(
-                                    word.activateSubscription,
+                                    word.activateThisProgram,
                                     style: textTheme.titleMedium,
                                   ),
                                   const SizedBox(
@@ -423,6 +423,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
         customerID: widget.offerModel.customerID,
       );
       await Stripe.instance.presentPaymentSheet();
+      await activateProgram(word, subscriptionProvider, programProvider);
     } on StripeException catch (e) {
       if (e.error.code.name.toLowerCase().contains("canceled")) {
         subscriptionProvider.onLoading(false);
