@@ -30,12 +30,9 @@ class ProgressionService {
 
   Future<void> sendNote(FormData data) async {
     try {
-      await api
-          .dio()
-          .then(
+      await api.dio().then(
             (method) => method.post(ProgressionEndPoint.sendNotes, data: data),
-          )
-          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+          );
     } catch (error, stacktrace) {
       throw Exception("Exception occured: $error stackTrace: $stacktrace");
     }
