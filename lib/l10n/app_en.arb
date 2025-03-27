@@ -498,8 +498,10 @@
   "before": "avant le",
   "until": "jusqu'au",
   "offerValid": "offre valable",
+  "programActivationSuccess": "Votre programme a été activé avec succès!",
+  "subscriptionActivationSuccess": "Votre abonnement a été activé avec succès!",
   "iSubscribed": "Je m'abonne",
   "deleteMyAccount": "Supprimer mon compte",
   "confirmDeletionAccount": "Voulez vous vraiment supprimer votre compte ?",
-  "accountDeletionSucceded": "Votre compte a été supprimer avec succès!"
+  "accountDeletionSucceded": "Votre compte a été supprimé avec succès!"
 }

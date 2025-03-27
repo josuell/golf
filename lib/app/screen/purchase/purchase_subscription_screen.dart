@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
-import 'package:inside_golf_mobile/app/constants/shared_preference_key.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/purchase/promotion_model.dart';
@@ -16,10 +15,8 @@ import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
 import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
-import 'package:inside_golf_mobile/main.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
-import 'package:inside_golf_mobile/utils/shared_preference_utils.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -185,7 +182,11 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
                                     text: word.activate,
                                     backgroundColor: ColorsPallete.blue80,
                                     onPressed: () async {
-                                      await activateSubscription(word, subscriptionProvider);
+                                      await activateSubscription(
+                                        word,
+                                        subscriptionProvider,
+                                        isActivation: true,
+                                      );
                                     },
                                   )
                                 ],
@@ -321,8 +322,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
 
   Future<void> activateSubscription(
     AppLocalizations word,
-    SubscriptionProvider subscriptionProvider,
-  ) async {
+    SubscriptionProvider subscriptionProvider, {
+    bool? isActivation = false,
+  }) async {
     try {
       await subscriptionProvider.activateSubscription(
         offerUuid: widget.subscriptionModel.uuid!,
@@ -330,14 +332,15 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
         reducedPrice: totalPrice(),
       );
       successDialog(
-        word.paymentSucces,
+        isActivation! ? word.programActivationSuccess : word.paymentSucces,
+        autoClosed: false,
         onCallback: (ctx) async {
           restartApp();
         },
       );
     } catch (e) {
       if (e.toString().contains("Activate Error")) {
-        refetch(word, subscriptionProvider);
+        refetch(word, subscriptionProvider, isActivation: isActivation);
       } else {
         errorDialog(
           word.paymentErrorOnInit,
@@ -392,8 +395,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
 
   Future<void> refetch(
     AppLocalizations word,
-    SubscriptionProvider subscriptionProvider,
-  ) async {
+    SubscriptionProvider subscriptionProvider, {
+    bool? isActivation = false,
+  }) async {
     double price = widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!;
     double priceF = isPromo ? (price - _selectedPromotionValue!.promoReductionRate!) : price;
     Future.delayed(const Duration(seconds: 2), () {
@@ -410,14 +414,15 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {
               successDialog(
-                word.paymentSucces,
+                isActivation! ? word.programActivationSuccess : word.paymentSucces,
+                autoClosed: false,
                 onCallback: (ctx) async {
                   restartApp();
                 },
               );
             });
           }).onError((error, stackTrace) {
-            refetch(word, subscriptionProvider);
+            refetch(word, subscriptionProvider, isActivation: isActivation);
           });
         },
       );
@@ -425,9 +430,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   }
 
   Future<void> restartApp() async {
-    SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
-    SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
-    Navigator.of(navigatorKey.currentContext!).pushAndRemoveUntil(
+    // SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTen);
+    // SharedPreferencesUtils.instance.deletePreferencesKey(SharedPreferenceKey.topTenDate);
+    Navigator.of(context).pushAndRemoveUntil(
       MaterialPageRoute(builder: (_) => const SplashScreen()),
       (route) => false,
     );

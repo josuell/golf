@@ -120,8 +120,8 @@ class AuthProvider with ChangeNotifier {
   Future<void> logOut() async {
     try {
       final prefs = SharedPreferencesUtils.instance;
-      await prefs.deletePreferencesKey(SharedPreferenceKey.topTen);
-      await prefs.deletePreferencesKey(SharedPreferenceKey.topTenDate);
+      // await prefs.deletePreferencesKey(SharedPreferenceKey.topTen);
+      // await prefs.deletePreferencesKey(SharedPreferenceKey.topTenDate);
       await deleteAuthToken();
 
       switch (signinMethod) {

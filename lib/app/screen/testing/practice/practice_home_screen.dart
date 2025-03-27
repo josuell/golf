@@ -197,7 +197,6 @@ class _PracticeHomeScreenState extends State<PracticeHomeScreen> {
                                           refenceValues: PracticeConstantData.referenceValues,
                                           primaryColor: ColorsPallete.green60,
                                           fontFamilyBottom: "Red Hat Display",
-                                          fontWeight: FontWeight.bold,
                                         ),
                                       ),
                                     ],

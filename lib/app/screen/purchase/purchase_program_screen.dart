@@ -236,6 +236,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                                           context,
                                           listen: false,
                                         ),
+                                        isActivation: true,
                                       );
                                     },
                                   )
@@ -370,8 +371,9 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
   Future<void> activateProgram(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
-    ProgramProvider programProvider,
-  ) async {
+    ProgramProvider programProvider, {
+    bool? isActivation = false,
+  }) async {
     try {
       await subscriptionProvider.activateProgram(
         programUuid: widget.subProgramDetails!.uuid!,
@@ -379,7 +381,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
         reducedPrice: finalPrice(),
       );
       successDialog(
-        word.paymentSucces,
+        isActivation! ? word.programActivationSuccess : word.paymentSucces,
         onCallback: (ctx) async {
           await programProvider.getSubProgramDetails(
             widget.subProgramDetails!.uuid!,
@@ -397,7 +399,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
       );
     } catch (e) {
       if (e.toString().contains("Activate Error")) {
-        refetch(word, subscriptionProvider, programProvider);
+        refetch(word, subscriptionProvider, programProvider, isActivation: isActivation);
       } else {
         errorDialog(
           word.paymentErrorOnInit,
@@ -452,8 +454,9 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
   Future<void> refetch(
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider,
-    ProgramProvider programProvider,
-  ) async {
+    ProgramProvider programProvider, {
+    bool? isActivation = false,
+  }) async {
     Future.delayed(const Duration(seconds: 2), () {
       errorDialog(
         word.errorOnActivateProgram,
@@ -468,7 +471,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {
               successDialog(
-                word.paymentSucces,
+                isActivation! ? word.programActivationSuccess : word.paymentSucces,
                 onCallback: (ctx) async {
                   await programProvider.getSubProgramDetails(widget.subProgramDetails!.uuid!);
                   subscriptionProvider.onLoading(false);
@@ -484,7 +487,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
               );
             });
           }).onError((error, stackTrace) {
-            refetch(word, subscriptionProvider, programProvider);
+            refetch(word, subscriptionProvider, programProvider, isActivation: isActivation);
           });
         },
       );

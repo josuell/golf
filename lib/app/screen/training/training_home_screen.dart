@@ -412,7 +412,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
               : BigGallery(
                   imageUrl: programProvider.programs[index].imageUrl,
                   title: programProvider.programs[index].name,
-                  isLocked: true,
+                  isLocked: !programProvider.programs[index].isEnabled!,
                   isLoading: programProvider.isLoading,
                   showInfo: allProgramIndexSelected == index,
                   infoList: programProvider.programs[index].specifications,

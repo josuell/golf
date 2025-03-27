@@ -89,7 +89,7 @@ class SubscriptionTabScreen extends StatelessWidget {
                           visible: subscription.reducedPrice! > 0,
                           child: Column(
                             children: [
-                              subscription.reducedPriceMaxUsage != null && subscription.reducedPriceMaxUsage != null
+                              subscription.reducedPriceMaxUsage != null && subscription.reducedPriceExpiryDate != null
                                   ? Text(
                                       "${word.offerValidForAllFirst(subscription.reducedPriceMaxUsage ?? 0)} "
                                       "${word.until} ${FormatStringUtils.formatDateToLongWithoutDay(

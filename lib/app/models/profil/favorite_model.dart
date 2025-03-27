@@ -35,8 +35,10 @@ class FavoriteModel {
         return TrainingType.speedTraining;
       case "PROGRAM":
         return TrainingType.program;
+      case "OTHER":
+        return TrainingType.other;
       default:
-        return TrainingType.program;
+        return TrainingType.other;
     }
   }
 }

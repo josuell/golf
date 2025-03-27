@@ -25,7 +25,7 @@ class BigGallery extends StatefulWidget {
   const BigGallery({
     super.key,
     required this.imageUrl,
-    this.isLocked,
+    this.isLocked = true,
     required this.title,
     this.infoList,
     this.showInfo = false,
@@ -78,14 +78,17 @@ class _BigGalleryState extends State<BigGallery> {
               ),
             ),
           ),
-          Positioned(
-            top: 16,
-            right: 16,
-            child: Skeletonizer(
-              enabled: widget.isLoading!,
-              child: Skeleton.ignore(
-                child: SvgPicture.asset(
-                  AppIconAssets.lockBadgeIcon,
+          Visibility(
+            visible: widget.isLocked!,
+            child: Positioned(
+              top: 16,
+              right: 16,
+              child: Skeletonizer(
+                enabled: widget.isLoading!,
+                child: Skeleton.ignore(
+                  child: SvgPicture.asset(
+                    AppIconAssets.lockBadgeIcon,
+                  ),
                 ),
               ),
             ),

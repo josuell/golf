@@ -87,6 +87,7 @@ class _FavoriteListScreenState extends State<FavoriteListScreen> {
       TrainingType.speedTraining: word.speedTraining,
       TrainingType.program: word.program,
       TrainingType.customSection: word.sector,
+      TrainingType.other: word.others,
       TrainingType.top10: word.top(10),
     };
 

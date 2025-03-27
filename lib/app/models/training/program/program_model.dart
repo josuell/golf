@@ -6,6 +6,7 @@ class ProgramModel {
   final String imageUrl;
   final String uuid;
   final List<String> specifications;
+  final bool? isEnabled;
   List<SubProgramModel>? subPrograms;
 
   ProgramModel({
@@ -14,6 +15,7 @@ class ProgramModel {
     required this.imageUrl,
     required this.specifications,
     required this.uuid,
+    this.isEnabled = false,
   });
 
   factory ProgramModel.fromJson(Map<String, dynamic> json) {
@@ -25,6 +27,7 @@ class ProgramModel {
         json["specifications"] as List,
       ),
       uuid: json["uuid"],
+      isEnabled: json["isEnabled"] ?? false,
     );
   }
 }

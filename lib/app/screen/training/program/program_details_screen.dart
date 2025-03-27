@@ -287,7 +287,7 @@ class _ProgramDetailsScreenState extends State<ProgramDetailsScreen> {
                                                 onPressed: () {
                                                   String title = widget.subProgramTitle;
                                                   String uuid = widget.subProgramUuid;
-                                                  String url = "${ConstantValue.baseUrl}share?program_title=$title&&program_uuid=$uuid";
+                                                  String url = "${ConstantValue.baseUrl}/share?program_title=$title&&program_uuid=$uuid";
                                                   Uri uri = Uri.parse(url);
                                                   Share.shareUri(uri);
                                                 },
