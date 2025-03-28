@@ -257,7 +257,8 @@ class TestingProvider with ChangeNotifier {
   }
 
   resetErrorValue() {
-    hasError = !hasError;
+    hasError = false;
+    notifyListeners();
   }
 
   Future<void> getTestDetail(String uuid) async {

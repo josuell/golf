@@ -49,8 +49,8 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
               SchedulerBinding.instance.addPostFrameCallback(
                 (timeStamp) {
                   if (testingProvider.hasError) {
-                    DialogUtils.snackBar(context, message: word.taskUnresolved);
                     testingProvider.resetErrorValue();
+                    DialogUtils.snackBar(context, message: word.taskUnresolved);
                   }
                 },
               );
@@ -98,7 +98,8 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
                                     onTap: () {
                                       testingProvider.resetTestOptions();
                                       testingProvider.gameId = index;
-                                      redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon, word.taskUnresolved);
+                                      redirectOnTest(testingProvider.practiceHomeList[index].link, testingProvider.practiceHomeList[index].icon,
+                                          word.taskUnresolved);
                                     },
                                     child: Column(
                                       children: [
@@ -132,7 +133,7 @@ class _HomeTestPracticeState extends State<HomeTestPractice> {
     );
   }
 
-  redirectOnTest(String testType, String urlImage,String errorMessage) async {
+  redirectOnTest(String testType, String urlImage, String errorMessage) async {
     var provider = Provider.of<TestingProvider>(context, listen: false);
     await provider.getTest(testType);
     if (provider.executedTest != null) {

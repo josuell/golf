@@ -53,8 +53,8 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
         if (provider.hasError) {
+          provider.resetErrorValue();
           DialogUtils.snackBar(context, message: word.noDataAvailable);
-          provider.hasError = false;
         }
         return SafeArea(
           child: provider.isLoading
@@ -108,13 +108,15 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                 CustomTextButton(
                                   text: word.startTest,
                                   onPressed: () {
-                                    ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;pushWithoutNavBar(
+                                    ConstantValue.currentTabIndex = ConstantValue.detailsScreenIndex;
+                                    pushWithoutNavBar(
                                       context,
                                       MaterialPageRoute(
                                         settings: const RouteSettings(name: PhysicConstants.startPhysicTesting),
                                         builder: (_) => const StartPhysicTesting(),
-                                      ),).then((value) {
-                                    ConstantValue.currentTabIndex = ConstantValue.testingIndex;
+                                      ),
+                                    ).then((value) {
+                                      ConstantValue.currentTabIndex = ConstantValue.testingIndex;
                                     });
                                   },
                                 ),
@@ -143,7 +145,11 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                                         topChartTitle: (index == 0) ? word.mph : "",
                                         nameImage: provider.resultPhysic[index].imageUrl ?? '',
                                         dataStat: provider.resultPhysic[index].data.map((stat) {
-                                          return StatsValueModel(reference: stat.reference, value: stat.value, index: (index == 0) ? word.mph : '%', shortName: stat.shortName);
+                                          return StatsValueModel(
+                                              reference: stat.reference,
+                                              value: stat.value,
+                                              index: (index == 0) ? word.mph : '%',
+                                              shortName: stat.shortName);
                                         }).toList(),
                                         barem: provider.resultPhysic[index].average.toInt(),
                                         bottomChartTitle: "",
@@ -190,7 +196,7 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                 bool isIndexTestFirst = indexTest == 0;
                 String titleReport = isIndexTestFirst ? "${word.report} ${word.speed}" : "${word.report} $title ";
                 provider.getBalance(title.toLowerCase()).then((onValue) {
-                  if(provider.physicReport!=null) {
+                  if (provider.physicReport != null) {
                     Navigator.push(
                       context,
                       MaterialPageRoute(
@@ -215,8 +221,8 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                         ),
                       ),
                     );
-                  }
-                  else{
+                  } else {
+                    provider.resetErrorValue();
                     DialogUtils.snackBar(context, message: word.noDataAvailable);
                   }
                 });

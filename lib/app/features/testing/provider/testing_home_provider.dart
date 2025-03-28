@@ -24,6 +24,11 @@ class TestingHomeProvider with ChangeNotifier {
     practice: [],
   );
 
+  void resetErrorValue() {
+    hasError = false;
+    notifyListeners();
+  }
+
   Future<void> getAverageTestingPhysic() async {
     changeLoading(true);
     double sum = 0.0;

@@ -124,6 +124,7 @@ class _StartPhysicTestingState extends State<StartPhysicTesting> {
               SchedulerBinding.instance.addPostFrameCallback(
                 (timeStamp) {
                   if (provider.hasError) {
+                    provider.resetErrorValue();
                     DialogUtils.snackBar(context, message: word.taskUnresolved);
                   }
                 },

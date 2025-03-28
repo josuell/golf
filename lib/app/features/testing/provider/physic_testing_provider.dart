@@ -27,7 +27,10 @@ class PhysicTestingProvider with ChangeNotifier {
     notifyListeners();
   }
 
-  resetErrorValue() => hasError = !hasError;
+  resetErrorValue() {
+    hasError = false;
+    notifyListeners();
+  }
 
   setCategories() => categories = speedData!.metaData;
 
@@ -44,7 +47,6 @@ class PhysicTestingProvider with ChangeNotifier {
   }
 
   List<String> getListSpeeds() => speeds;
-
 
   hideTheSpeedDetail() {
     showSpeedDetail = null;
