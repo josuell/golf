@@ -549,7 +549,7 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
                                                 profilProvider.sendMailToRequestDeletion().then((value) {
                                                   DialogUtils.showMessageDialog(
                                                     context,
-                                                    text: word.emailSendedSuccess,
+                                                    text: word.emailDeletionSendedSuccess,
                                                     dialogType: DialogType.success,
                                                   );
                                                 }).catchError((value) {

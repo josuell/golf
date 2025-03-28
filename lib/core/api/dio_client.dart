@@ -68,7 +68,7 @@ class DioClient {
       } else if (error.response?.statusCode == 500) {
         return handler.next(error);
       } else {
-        if (error.response != null) {
+        if (error.response!.data["message"] != null) {
           if ((error.response!.data['message'].toString().contains("Connection reset by peer") && _retryAttempt < 3)) {
             _retryAttempt += 1;
             return handler.resolve(await _retry(error.requestOptions));

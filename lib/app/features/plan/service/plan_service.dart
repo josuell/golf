@@ -92,12 +92,6 @@ class PlanService {
 
   Future<List<MenuImportListModel>> getMenuImportList() async {
     try {
-      // bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.menuImport);
-      // if (isKeyExist) {
-      //   String data = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.menuImport);
-      //   List<dynamic> dataJson = json.decode(data);
-      //   return dataJson.map((value) => MenuImportListModel.fromJson(value)).toList();
-      // } else {
       Response response = await _api
           .dio()
           .then(
@@ -107,12 +101,18 @@ class PlanService {
             const Duration(seconds: ConstantValue.timeoutDuration),
           );
       List<MenuImportListModel> menuImportList = (response.data["hydra:member"] as List).map((value) => MenuImportListModel.fromJson(value)).toList();
-      // String menuImportListString = List.from(menuImportList.map((e) => e.toJsonString())).toString();
-      // await saveDataToCache(menuImportListString, SharedPreferenceKey.menuImport);
+      String menuImportListString = List.from(menuImportList.map((e) => e.toJsonString())).toString();
+      await saveDataToCache(menuImportListString, SharedPreferenceKey.menuImport);
       return menuImportList;
-      // }
     } catch (e) {
-      throw Exception();
+      bool isKeyExist = await SharedPreferencesUtils.instance.isKeyExist(SharedPreferenceKey.menuImport);
+      if (isKeyExist) {
+        String data = await SharedPreferencesUtils.instance.getStringValue(SharedPreferenceKey.menuImport);
+        List<dynamic> dataJson = json.decode(data);
+        return dataJson.map((value) => MenuImportListModel.fromJson(value)).toList();
+      } else {
+        throw Exception();
+      }
     }
   }
 

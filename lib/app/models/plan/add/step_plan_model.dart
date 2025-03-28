@@ -1,9 +1,9 @@
 class StepPlanModel {
   int? id;
-  String uuid;
-  String title;
-  String thumbnail;
-  String category;
+  String? uuid;
+  String? title;
+  String? thumbnail;
+  String? category;
   List<String> informations;
   List<UnderSubThemeModel> underSubTheme;
 
@@ -20,10 +20,10 @@ class StepPlanModel {
   factory StepPlanModel.fromJson(Map<String, dynamic> json) {
     return StepPlanModel(
       id: json['id'] ?? 0,
-      uuid: json['uuid'],
-      title: json['title'],
-      thumbnail: json['thumbnail'],
-      category: json['category'],
+      uuid: json['uuid'] ?? "",
+      title: json['title'] ?? "",
+      thumbnail: json['thumbnail'] ?? "",
+      category: json['category'] ?? "'",
       informations: List<String>.from(json['informations']),
       underSubTheme: (json['underSubTheme'] as List).map((e) => UnderSubThemeModel.fromJson(e)).toList(),
     );
@@ -70,7 +70,7 @@ class UnderSubThemeModel {
       videoUrl: json['videoUrl'] ?? "",
       videoThumbnail: json['videoThumbnail'] ?? "",
       videoDuration: json['videoDuration'] ?? 0,
-      isEnabled: json['enabled'] ?? false,
+      isEnabled: json['isEnabled'] ?? false,
     );
   }
 }

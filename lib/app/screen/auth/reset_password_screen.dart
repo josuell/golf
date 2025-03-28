@@ -182,7 +182,7 @@ class _ResetPasswordScreenState extends State<ResetPasswordScreen> {
                         })
                         .then(
                           (value) => successDialog(
-                            word.emailSendedSuccess,
+                            word.emailPasswordSendedSuccess,
                             onCallback: () {
                               Future.delayed(const Duration(milliseconds: 700), () {
                                 Navigator.of(context).pop();

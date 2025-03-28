@@ -60,7 +60,8 @@ class _CourseHomeScreenState extends State<CourseHomeScreen> {
                               ),
                               const Gap(16),
                               CustomTextButton(
-                                text: word.startTest,
+                                text: "prochainement disponible",
+                                backgroundColor: ColorsPallete.gray30,
                                 onPressed: () {},
                               ),
                               const Gap(16),

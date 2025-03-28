@@ -234,51 +234,51 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
                                   const SizedBox(
                                     height: 16,
                                   ),
-                                  CustomButton(
-                                    text: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          word.payWith,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                        SvgPicture.asset(AppIconAssets.paypal)
-                                      ],
-                                    ),
-                                    onPressed: () {},
-                                  ),
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  CustomButton(
-                                    text: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          word.payWith,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                        SvgPicture.asset(AppIconAssets.googlePay)
-                                      ],
-                                    ),
-                                    onPressed: () {},
-                                  ),
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  CustomButton(
-                                    text: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          word.payWith,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                        SvgPicture.asset(AppIconAssets.applePay)
-                                      ],
-                                    ),
-                                    onPressed: () {},
-                                  ),
+                                  // CustomButton(
+                                  //   text: Row(
+                                  //     mainAxisAlignment: MainAxisAlignment.center,
+                                  //     children: [
+                                  //       Text(
+                                  //         word.payWith,
+                                  //         style: textTheme.displayMedium,
+                                  //       ),
+                                  //       SvgPicture.asset(AppIconAssets.paypal)
+                                  //     ],
+                                  //   ),
+                                  //   onPressed: () {},
+                                  // ),
+                                  // const SizedBox(
+                                  //   height: 16,
+                                  // ),
+                                  // CustomButton(
+                                  //   text: Row(
+                                  //     mainAxisAlignment: MainAxisAlignment.center,
+                                  //     children: [
+                                  //       Text(
+                                  //         word.payWith,
+                                  //         style: textTheme.displayMedium,
+                                  //       ),
+                                  //       SvgPicture.asset(AppIconAssets.googlePay)
+                                  //     ],
+                                  //   ),
+                                  //   onPressed: () {},
+                                  // ),
+                                  // const SizedBox(
+                                  //   height: 16,
+                                  // ),
+                                  // CustomButton(
+                                  //   text: Row(
+                                  //     mainAxisAlignment: MainAxisAlignment.center,
+                                  //     children: [
+                                  //       Text(
+                                  //         word.payWith,
+                                  //         style: textTheme.displayMedium,
+                                  //       ),
+                                  //       SvgPicture.asset(AppIconAssets.applePay)
+                                  //     ],
+                                  //   ),
+                                  //   onPressed: () {},
+                                  // ),
                                 ],
                               ),
                             ),

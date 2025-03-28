@@ -158,7 +158,15 @@ class _BoosterPageState extends State<BoosterPage> {
                   height: 60,
                   color: ColorsPallete.blue80,
                 ),
-                Center(child: Text(word.where, style: const TextStyle(color: ColorsPallete.blue80, fontWeight: FontWeight.bold))),
+                Center(
+                  child: Text(
+                    word.or,
+                    style: const TextStyle(
+                      color: ColorsPallete.blue80,
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                ),
                 Container(
                   width: 1,
                   height: 60,

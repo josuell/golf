@@ -67,7 +67,7 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
     setState(() {
       stepPlanSearchList = stepPlanList
           .where(
-            (element) => element.title.toLowerCase().contains(text.toLowerCase()),
+            (element) => element.title!.toLowerCase().contains(text.toLowerCase()),
           )
           .toList();
     });
@@ -114,9 +114,9 @@ class _StepPlanScreenState extends State<StepPlanScreen> {
                       onTap: () {
                         widget.onTap(stepPlan.underSubTheme);
                       },
-                      imageUrl: stepPlan.thumbnail,
+                      imageUrl: stepPlan.thumbnail!,
                       videoUuid: "",
-                      title: stepPlan.title,
+                      title: stepPlan.title!,
                       checkList: const [] /*stepPlan.informations*/,
                       checkAll: true,
                       isFavorite: false,

@@ -335,13 +335,13 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
     });
   }
 
-  void _openVideoLibraryDialog(String uuid) async {
+  void _openVideoLibraryDialog(MenuImportListModel menuModel) async {
     showGeneralDialog(
       context: context,
       useRootNavigator: false,
       pageBuilder: (BuildContext ctx, animation, secondaryAnimation) {
         return ChoiceVideoScreen(
-          videoCategoriesUuid: uuid,
+          menuModel: menuModel,
           onCallback: (video) {
             setState(() {
               this.video = video;
@@ -363,7 +363,7 @@ class _UploadVideoButtonState extends State<UploadVideoButton> {
           libraryList: menuImportData.map((element) => element.title).toList(),
           onTap: (index, value) async {
             Navigator.of(ctx).pop();
-            _openVideoLibraryDialog(menuImportData[index].uuid);
+            _openVideoLibraryDialog(menuImportData[index]);
           },
         );
       },
