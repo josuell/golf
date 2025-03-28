@@ -460,19 +460,22 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                   title: videosProvider.top10[index].title!,
                   isLoading: videosProvider.isLoading,
                   showBadge: false,
+                  isLocked: !videosProvider.top10[index].isEnabled!,
                   index: index + 1,
                   onTap: () {
-                    pushWithoutNavBar(
-                      context,
-                      MaterialPageRoute(
-                        builder: ((_) => VideoPreviewPlayer(
-                              videoUrl: videosProvider.top10[index].videoUrl!,
-                              defaultImageUrl: videosProvider.top10[index].thumbnail!,
-                              video: videosProvider.top10[index],
-                              format: BetterPlayerVideoFormat.hls,
-                            )),
-                      ),
-                    );
+                    if (videosProvider.top10[index].isEnabled!) {
+                      pushWithoutNavBar(
+                        context,
+                        MaterialPageRoute(
+                          builder: ((_) => VideoPreviewPlayer(
+                                videoUrl: videosProvider.top10[index].videoUrl!,
+                                defaultImageUrl: videosProvider.top10[index].thumbnail!,
+                                video: videosProvider.top10[index],
+                                format: BetterPlayerVideoFormat.hls,
+                              )),
+                        ),
+                      );
+                    }
                   },
                 );
         },

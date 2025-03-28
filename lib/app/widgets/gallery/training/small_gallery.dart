@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
+import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/shimmer/background_shimmer.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/text_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
@@ -19,6 +20,7 @@ class SmallGallery extends StatelessWidget {
   final bool? isLoading;
   final Function()? onTap;
   final Widget? tag;
+  final bool? isLocked;
   const SmallGallery({
     super.key,
     this.width = 155,
@@ -32,6 +34,7 @@ class SmallGallery extends StatelessWidget {
     this.isLoading = false,
     this.onTap,
     this.tag,
+    this.isLocked = false,
   });
 
   @override
@@ -60,6 +63,14 @@ class SmallGallery extends StatelessWidget {
                         defaultImageErrorPath: AppImageAssets.swing,
                       )
                     : const SizedBox.expand(),
+              ),
+            ),
+            Visibility(
+              visible: isLocked!,
+              child: Positioned.fill(
+                child: LockedWidget(
+                  borderRadius: BorderRadius.circular(24),
+                ),
               ),
             ),
             Visibility(
