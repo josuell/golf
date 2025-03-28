@@ -197,7 +197,7 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
                               ),
                             ),
                             Visibility(
-                              visible: videosProvider.top10.isNotEmpty || videosProvider.isLoading,
+                              visible: videosProvider.top10.isNotEmpty || videosProvider.isTop10Loading,
                               child: TrainingLayout(
                                 layoutIndex: ConstantValue.topTrainingLayoutIndex,
                                 heigthCard: MediaQuery.of(context).size.height / 3.5,
@@ -447,18 +447,18 @@ class _TrainingHomeScreenState extends State<TrainingHomeScreen> {
         itemCount: videosProvider.isLoading ? 3 : videosProvider.top10.length,
         scrollDirection: Axis.horizontal,
         itemBuilder: (context, index) {
-          return videosProvider.isLoading
+          return videosProvider.isTop10Loading
               ? SmallGallery(
                   imageUrl: '',
                   title: 'Chipping',
-                  isLoading: videosProvider.isLoading,
+                  isLoading: videosProvider.isTop10Loading,
                   showBadge: false,
                   index: index + 1,
                 )
               : SmallGallery(
                   imageUrl: videosProvider.top10[index].thumbnail!,
                   title: videosProvider.top10[index].title!,
-                  isLoading: videosProvider.isLoading,
+                  isLoading: videosProvider.isTop10Loading,
                   showBadge: false,
                   isLocked: !videosProvider.top10[index].isEnabled!,
                   index: index + 1,

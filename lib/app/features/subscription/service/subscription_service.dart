@@ -55,17 +55,26 @@ class SubscriptionService {
     required String offerUuid,
     required String promoCode,
     required double reducedPrice,
+    String? stripePriceId = "",
   }) async {
     try {
+      Map<String, dynamic> data = {
+        "offer_uuid": offerUuid,
+        "subscribed": true,
+        "promoCodeUsed": promoCode,
+        "reducedPrice": reducedPrice,
+      };
+
+      if (stripePriceId!.isNotEmpty) {
+        data.addAll({
+          "stripePriceId": stripePriceId,
+        });
+      }
+
       Response response = await api.dio().then(
             (method) => method.post(
               SubscriptionEndPoint.subscriptionPurchased,
-              data: {
-                "offer_uuid": offerUuid,
-                "subscribed": true,
-                "promoCodeUsed": promoCode,
-                "reducedPrice": reducedPrice,
-              },
+              data: data,
             ),
           );
       return response.data;
@@ -78,17 +87,24 @@ class SubscriptionService {
     required String programUuid,
     required String promoCode,
     required double reducedPrice,
+    String? stripePriceId = "",
   }) async {
+    Map<String, dynamic> data = {
+      "sub_program_uuid": programUuid,
+      "subscribed": true,
+      "promoCodeUsed": promoCode,
+      "reducedPrice": reducedPrice,
+    };
+    if (stripePriceId!.isNotEmpty) {
+      data.addAll({
+        "stripePriceId": stripePriceId,
+      });
+    }
     try {
       Response response = await api.dio().then(
             (method) => method.post(
               SubscriptionEndPoint.programPurchased,
-              data: {
-                "sub_program_uuid": programUuid,
-                "subscribed": true,
-                "promoCodeUsed": promoCode,
-                "reducedPrice": reducedPrice,
-              },
+              data: data,
             ),
           );
       return response.data;

@@ -295,6 +295,7 @@
   },
   "noData": "Aucune donnée disponible pour le moment",
   "errorOnActivateProgram": "Une erreur s'est produite lors de l'activation du programme",
+  "errorOnActivateSubscription": "Une erreur s'est produite lors de l'activation de l'abonnement",
   "noDescription": "Aucune description",
   "deleteTrainings": "Supprimer des entrainement",
   "addTraining": "Ajouter un entrainement",

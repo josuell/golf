@@ -186,6 +186,9 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
                                         word,
                                         subscriptionProvider,
                                         isActivation: true,
+                                        stripePriceId: widget.subscriptionModel.reducedPrice! > 0
+                                            ? widget.subscriptionModel.reducedPriceStripePriceId
+                                            : widget.subscriptionModel.stripePriceId,
                                       );
                                     },
                                   )
@@ -324,12 +327,14 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider, {
     bool? isActivation = false,
+    String? stripePriceId = "",
   }) async {
     try {
       await subscriptionProvider.activateSubscription(
         offerUuid: widget.subscriptionModel.uuid!,
         promoCode: _selectedPromotionValue != null ? _selectedPromotionValue!.promoCode! : "",
         reducedPrice: totalPrice(),
+        stripePriceId: stripePriceId,
       );
       successDialog(
         isActivation! ? word.programActivationSuccess : word.paymentSucces,
@@ -340,7 +345,7 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
       );
     } catch (e) {
       if (e.toString().contains("Activate Error")) {
-        refetch(word, subscriptionProvider, isActivation: isActivation);
+        refetch(word, subscriptionProvider, isActivation: isActivation, stripePriceId: stripePriceId);
       } else {
         errorDialog(
           word.paymentErrorOnInit,
@@ -397,19 +402,25 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
     AppLocalizations word,
     SubscriptionProvider subscriptionProvider, {
     bool? isActivation = false,
+    String? stripePriceId = "",
   }) async {
     double price = widget.subscriptionModel.reducedPrice! > 0 ? widget.subscriptionModel.reducedPrice! : widget.subscriptionModel.price!;
     double priceF = isPromo ? (price - _selectedPromotionValue!.promoReductionRate!) : price;
     Future.delayed(const Duration(seconds: 2), () {
-      errorDialog(
-        word.errorOnActivateProgram,
-        textButton: word.reload,
-        onCallback: () async {
+      DialogUtils.showMessageDialog(
+        context,
+        text: word.errorOnActivateSubscription,
+        primaryButtonText: word.reload,
+        primaryButtonColor: ColorsPallete.blue80,
+        dialogType: DialogType.error,
+        addCancelButton: true,
+        primaryButtonAction: (ctx) async {
           await subscriptionProvider
-              .activateProgram(
-            programUuid: widget.subscriptionModel.uuid!,
+              .activateSubscription(
+            offerUuid: widget.subscriptionModel.uuid!,
             promoCode: _selectedPromotionValue!.promoCode ?? "",
             reducedPrice: priceF,
+            stripePriceId: stripePriceId,
           )
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {

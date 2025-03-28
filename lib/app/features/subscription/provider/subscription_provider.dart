@@ -57,12 +57,14 @@ class SubscriptionProvider with ChangeNotifier {
     required String programUuid,
     required String promoCode,
     required double reducedPrice,
+    String? stripePriceId = "",
   }) async {
     try {
       await _subscriptionService.activateProgram(
         programUuid: programUuid,
         promoCode: promoCode,
         reducedPrice: reducedPrice,
+        stripePriceId: stripePriceId,
       );
       onLoading(false);
     } catch (e) {
@@ -74,12 +76,14 @@ class SubscriptionProvider with ChangeNotifier {
     required String offerUuid,
     required String promoCode,
     required double reducedPrice,
+    String? stripePriceId = "",
   }) async {
     try {
       await _subscriptionService.activateSubscription(
         offerUuid: offerUuid,
         promoCode: promoCode,
         reducedPrice: reducedPrice,
+        stripePriceId: stripePriceId,
       );
       onLoading(false);
     } catch (e) {

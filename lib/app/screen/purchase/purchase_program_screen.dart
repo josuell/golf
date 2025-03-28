@@ -237,6 +237,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                                           listen: false,
                                         ),
                                         isActivation: true,
+                                        stripePriceId: _selectedValue!.stripePriceId,
                                       );
                                     },
                                   )
@@ -373,12 +374,14 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
     SubscriptionProvider subscriptionProvider,
     ProgramProvider programProvider, {
     bool? isActivation = false,
+    String? stripePriceId = "",
   }) async {
     try {
       await subscriptionProvider.activateProgram(
         programUuid: widget.subProgramDetails!.uuid!,
         promoCode: _selectedValue!.promoCode ?? "",
         reducedPrice: finalPrice(),
+        stripePriceId: stripePriceId,
       );
       successDialog(
         isActivation! ? word.programActivationSuccess : word.paymentSucces,
@@ -399,7 +402,13 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
       );
     } catch (e) {
       if (e.toString().contains("Activate Error")) {
-        refetch(word, subscriptionProvider, programProvider, isActivation: isActivation);
+        refetch(
+          word,
+          subscriptionProvider,
+          programProvider,
+          isActivation: isActivation,
+          stripePriceId: stripePriceId,
+        );
       } else {
         errorDialog(
           word.paymentErrorOnInit,
@@ -456,6 +465,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
     SubscriptionProvider subscriptionProvider,
     ProgramProvider programProvider, {
     bool? isActivation = false,
+    String? stripePriceId = "",
   }) async {
     Future.delayed(const Duration(seconds: 2), () {
       errorDialog(
@@ -467,6 +477,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
             programUuid: widget.subProgramDetails!.uuid!,
             promoCode: _selectedValue!.promoCode ?? "",
             reducedPrice: finalPrice(),
+            stripePriceId: stripePriceId,
           )
               .then((value) {
             Future.delayed(const Duration(milliseconds: 700), () {

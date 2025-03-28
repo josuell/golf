@@ -8,6 +8,7 @@ import 'package:inside_golf_mobile/app/models/training/videos/free_category_mode
 class VideosProvider with ChangeNotifier {
   final VideosService _service = VideosService();
   bool isLoading = false;
+  bool isTop10Loading = false;
   bool hasError = false;
 
   List<FreeCategoryModel> freeCategoryList = [];
@@ -27,6 +28,11 @@ class VideosProvider with ChangeNotifier {
     notifyListeners();
   }
 
+  changeTop10Loading(bool isLoading) {
+    isTop10Loading = isLoading;
+    notifyListeners();
+  }
+
   void resetError() {
     hasError = false;
     notifyListeners();
@@ -34,12 +40,16 @@ class VideosProvider with ChangeNotifier {
 
   Future<void> getTop10() async {
     try {
-      changeLoading(true);
+      changeTop10Loading(true);
+      if (top10.isNotEmpty) {
+        top10.clear();
+      }
+      notifyListeners();
       top10 = await _service.getTop10();
     } catch (error) {
       hasError = true;
     } finally {
-      changeLoading(false);
+      changeTop10Loading(false);
     }
   }
 
