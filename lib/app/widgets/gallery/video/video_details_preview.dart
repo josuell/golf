@@ -2,11 +2,10 @@ import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
-import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
-import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
-import 'package:provider/provider.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class VideoDetailsPreview extends StatefulWidget {
   final bool? isLocked;
@@ -67,16 +66,14 @@ class _VideoDetailsPreviewState extends State<VideoDetailsPreview> {
         defaultImageUrl: widget.defaultImageUrl,
         lockIconSize: widget.lockIconSize,
         onLockedClicked: () {
-          var provider = Provider.of<HelperProvider>(context, listen: false);
-          var tabController = provider.persistentTabController;
-          if (tabController != null) {
-            provider.jumpToTab(
-              ProfilTabbarConstants.subscribe,
-            );
-            tabController.jumpToTab(
-              BottomTabbarConstants.profil,
-            );
-          }
+          pushWithoutNavBar(
+            context,
+            MaterialPageRoute(
+              builder: (_) => const SubscriptionScreen(
+                showReturnButton: true,
+              ),
+            ),
+          );
         },
       ),
     );

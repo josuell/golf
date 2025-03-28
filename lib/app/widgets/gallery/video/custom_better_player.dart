@@ -1,9 +1,8 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
-import 'package:inside_golf_mobile/app/constants/tab_bar_constants.dart';
-import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
-import 'package:provider/provider.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class CustomBetterPlayer extends StatefulWidget {
   final BetterPlayerController controller;
@@ -53,16 +52,14 @@ class _CustomBetterPlayerState extends State<CustomBetterPlayer> {
             borderRadius: BorderRadius.zero,
             defaultImageUrl: widget.thumbnailUrl,
             onLockedClicked: () {
-              var provider = Provider.of<HelperProvider>(context, listen: false);
-              var tabController = provider.persistentTabController;
-              if (tabController != null) {
-                provider.jumpToTab(
-                  ProfilTabbarConstants.subscribe,
-                );
-                tabController.jumpToTab(
-                  BottomTabbarConstants.profil,
-                );
-              }
+              pushWithoutNavBar(
+                context,
+                MaterialPageRoute(
+                  builder: (_) => const SubscriptionScreen(
+                    showReturnButton: true,
+                  ),
+                ),
+              );
             },
           ),
         ),

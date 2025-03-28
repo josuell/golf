@@ -4,11 +4,13 @@ import 'package:flutter_svg/svg.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/models/helper/video_model.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bloc/duration_text.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/video_utils.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 
 class FavoriteGallery extends StatefulWidget {
   final String imageUrl;
@@ -84,6 +86,16 @@ class _FavoriteGalleryState extends State<FavoriteGallery> {
                   child: Positioned.fill(
                     child: LockedWidget(
                       borderRadius: BorderRadius.circular(8),
+                      onLockedClicked: () {
+                        pushWithoutNavBar(
+                          context,
+                          MaterialPageRoute(
+                            builder: (_) => const SubscriptionScreen(
+                              showReturnButton: true,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),

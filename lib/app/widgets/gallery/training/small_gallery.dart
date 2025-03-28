@@ -1,11 +1,13 @@
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
+import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/custom_cached_image.dart';
 import 'package:inside_golf_mobile/app/widgets/gallery/locked_widget.dart';
 import 'package:inside_golf_mobile/app/widgets/shimmer/background_shimmer.dart';
 import 'package:inside_golf_mobile/app/widgets/tag/text_tag.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
+import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:skeletonizer/skeletonizer.dart';
 
 class SmallGallery extends StatelessWidget {
@@ -70,6 +72,16 @@ class SmallGallery extends StatelessWidget {
               child: Positioned.fill(
                 child: LockedWidget(
                   borderRadius: BorderRadius.circular(24),
+                  onLockedClicked: () {
+                    pushWithoutNavBar(
+                      context,
+                      MaterialPageRoute(
+                        builder: (_) => const SubscriptionScreen(
+                          showReturnButton: true,
+                        ),
+                      ),
+                    );
+                  },
                 ),
               ),
             ),
