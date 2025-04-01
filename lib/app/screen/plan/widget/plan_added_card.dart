@@ -159,6 +159,7 @@ class _PlanAddedCardState extends State<PlanAddedCard> {
                             width: 90,
                             child: VideoDetailsPreview(
                               defaultImageUrl: widget.planCreatedModel.video!.videoThumbnail!,
+                              isLocked: !widget.planCreatedModel.video!.isEnabled!,
                               playIconSize: 30,
                               onThumbnailClicked: () {
                                 VideoUtils.displayVideo(
