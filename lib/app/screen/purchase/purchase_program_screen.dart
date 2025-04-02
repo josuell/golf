@@ -306,35 +306,53 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                                   // const SizedBox(
                                   //   height: 16,
                                   // ),
-                                  // CustomButton(
-                                  //   text: Row(
-                                  //     mainAxisAlignment: MainAxisAlignment.center,
-                                  //     children: [
-                                  //       Text(
-                                  //         word.payWith,
-                                  //         style: textTheme.displayMedium,
-                                  //       ),
-                                  //       SvgPicture.asset(AppIconAssets.googlePay)
-                                  //     ],
-                                  //   ),
-                                  //   onPressed: () {},
-                                  // ),
-                                  // const SizedBox(
-                                  //   height: 16,
-                                  // ),
-                                  // CustomButton(
-                                  //   text: Row(
-                                  //     mainAxisAlignment: MainAxisAlignment.center,
-                                  //     children: [
-                                  //       Text(
-                                  //         word.payWith,
-                                  //         style: textTheme.displayMedium,
-                                  //       ),
-                                  //       SvgPicture.asset(AppIconAssets.applePay)
-                                  //     ],
-                                  //   ),
-                                  //   onPressed: () {},
-                                  // ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.googlePay)
+                                      ],
+                                    ),
+                                    onPressed: () async {
+                                      await stripeOperation(
+                                        word,
+                                        subscriptionProvider,
+                                        Provider.of<ProgramProvider>(
+                                          context,
+                                          listen: false,
+                                        ),
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.applePay)
+                                      ],
+                                    ),
+                                    onPressed: () async {
+                                      await stripeOperation(
+                                        word,
+                                        subscriptionProvider,
+                                        Provider.of<ProgramProvider>(
+                                          context,
+                                          listen: false,
+                                        ),
+                                      );
+                                    },
+                                  ),
                                 ],
                               ),
                             ),

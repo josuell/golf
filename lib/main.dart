@@ -68,6 +68,7 @@ void main() async {
   await init();
 
   Stripe.publishableKey = ConstantValue.stripePublishKey;
+  Stripe.merchantIdentifier = "merchant.com.idevshop.oppgolf";
   await Stripe.instance.applySettings();
 
   await Firebase.initializeApp(

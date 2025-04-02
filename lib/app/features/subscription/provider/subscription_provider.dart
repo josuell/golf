@@ -46,6 +46,16 @@ class SubscriptionProvider with ChangeNotifier {
           customerEphemeralKeySecret: data['ephemeralKey'],
           customerId: data['customer'],
           style: ThemeMode.light,
+          applePay: const PaymentSheetApplePay(
+            buttonType: PlatformButtonType.pay,
+            merchantCountryCode: 'FR',
+          ),
+          googlePay: const PaymentSheetGooglePay(
+            buttonType: PlatformButtonType.pay,
+            merchantCountryCode: 'FR',
+            currencyCode: 'EUR',
+            testEnv: false,
+          ),
         ),
       );
     } catch (e) {

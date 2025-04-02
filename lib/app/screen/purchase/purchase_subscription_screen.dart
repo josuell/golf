@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:flutter_svg/svg.dart';
@@ -17,6 +19,7 @@ import 'package:inside_golf_mobile/app/widgets/text_field/custom_text_field.dart
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
 import 'package:inside_golf_mobile/utils/dialog_utils.dart';
+import 'package:inside_golf_mobile/utils/payment_configuration.dart';
 import 'package:inside_golf_mobile/utils/text_field_utils.dart';
 import 'package:persistent_bottom_nav_bar_v2/persistent_bottom_nav_bar_v2.dart';
 import 'package:provider/provider.dart';
@@ -42,6 +45,16 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
   final _formKey = GlobalKey<FormState>();
 
   bool wrongPromoCode = true;
+
+  String defaultGooglePayConfiguration = "";
+  String defaultApplePayConfiguration = "";
+
+  @override
+  initState() {
+    super.initState();
+    defaultGooglePayConfiguration = jsonEncode(defaultGooglePay);
+    defaultApplePayConfiguration = jsonEncode(defaultApplePay);
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -253,35 +266,45 @@ class _PurchaseSubscriptionScreenState<T> extends State<PurchaseSubscriptionScre
                                   // const SizedBox(
                                   //   height: 16,
                                   // ),
-                                  // CustomButton(
-                                  //   text: Row(
-                                  //     mainAxisAlignment: MainAxisAlignment.center,
-                                  //     children: [
-                                  //       Text(
-                                  //         word.payWith,
-                                  //         style: textTheme.displayMedium,
-                                  //       ),
-                                  //       SvgPicture.asset(AppIconAssets.googlePay)
-                                  //     ],
-                                  //   ),
-                                  //   onPressed: () {},
-                                  // ),
-                                  // const SizedBox(
-                                  //   height: 16,
-                                  // ),
-                                  // CustomButton(
-                                  //   text: Row(
-                                  //     mainAxisAlignment: MainAxisAlignment.center,
-                                  //     children: [
-                                  //       Text(
-                                  //         word.payWith,
-                                  //         style: textTheme.displayMedium,
-                                  //       ),
-                                  //       SvgPicture.asset(AppIconAssets.applePay)
-                                  //     ],
-                                  //   ),
-                                  //   onPressed: () {},
-                                  // ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.googlePay)
+                                      ],
+                                    ),
+                                    onPressed: () async {
+                                      await stripeOperation(
+                                        word,
+                                        subscriptionProvider,
+                                      );
+                                    },
+                                  ),
+                                  const SizedBox(
+                                    height: 16,
+                                  ),
+                                  CustomButton(
+                                    text: Row(
+                                      mainAxisAlignment: MainAxisAlignment.center,
+                                      children: [
+                                        Text(
+                                          word.payWith,
+                                          style: textTheme.displayMedium,
+                                        ),
+                                        SvgPicture.asset(AppIconAssets.applePay)
+                                      ],
+                                    ),
+                                    onPressed: () async {
+                                      await stripeOperation(
+                                        word,
+                                        subscriptionProvider,
+                                      );
+                                    },
+                                  ),
                                 ],
                               ),
                             ),
