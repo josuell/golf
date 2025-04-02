@@ -1,8 +1,6 @@
 import 'package:better_player/better_player.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
-import 'package:flutter_svg/svg.dart';
-import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
@@ -12,7 +10,6 @@ import 'package:inside_golf_mobile/app/models/training/program/sub_program_detai
 import 'package:inside_golf_mobile/app/screen/purchase/widgets/purchase_program_card.dart';
 import 'package:inside_golf_mobile/app/screen/training/program/complete_program_screen.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
-import 'package:inside_golf_mobile/app/widgets/button/custom_button.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
 import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader_wrapper.dart';
@@ -249,111 +246,18 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                             ),
                             Visibility(
                               visible: (isPromo && (_selectedValue!.promoReductionRate! < 100)) || !isPromo,
-                              child: Column(
-                                children: [
-                                  Text(
-                                    word.paymentMethod,
-                                    style: textTheme.titleMedium,
-                                  ),
-                                  const SizedBox(
-                                    height: 4,
-                                  ),
-                                  Text(
-                                    word.paymentMethodDescription,
-                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
-                                  ),
-                                  const SizedBox(
-                                    height: 24,
-                                  ),
-                                  CustomButton(
-                                    text: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          word.payWith,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                        SvgPicture.asset(AppIconAssets.stripe),
-                                      ],
+                              child: CustomTextButton(
+                                text: word.iPurchased,
+                                onPressed: () async {
+                                  await stripeOperation(
+                                    word,
+                                    subscriptionProvider,
+                                    Provider.of<ProgramProvider>(
+                                      context,
+                                      listen: false,
                                     ),
-                                    onPressed: () async {
-                                      await stripeOperation(
-                                        word,
-                                        subscriptionProvider,
-                                        Provider.of<ProgramProvider>(
-                                          context,
-                                          listen: false,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  // CustomButton(
-                                  //   text: Row(
-                                  //     mainAxisAlignment: MainAxisAlignment.center,
-                                  //     children: [
-                                  //       Text(
-                                  //         word.payWith,
-                                  //         style: textTheme.displayMedium,
-                                  //       ),
-                                  //       SvgPicture.asset(AppIconAssets.paypal)
-                                  //     ],
-                                  //   ),
-                                  //   onPressed: () {},
-                                  // ),
-                                  // const SizedBox(
-                                  //   height: 16,
-                                  // ),
-                                  CustomButton(
-                                    text: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          word.payWith,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                        SvgPicture.asset(AppIconAssets.googlePay)
-                                      ],
-                                    ),
-                                    onPressed: () async {
-                                      await stripeOperation(
-                                        word,
-                                        subscriptionProvider,
-                                        Provider.of<ProgramProvider>(
-                                          context,
-                                          listen: false,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  CustomButton(
-                                    text: Row(
-                                      mainAxisAlignment: MainAxisAlignment.center,
-                                      children: [
-                                        Text(
-                                          word.payWith,
-                                          style: textTheme.displayMedium,
-                                        ),
-                                        SvgPicture.asset(AppIconAssets.applePay)
-                                      ],
-                                    ),
-                                    onPressed: () async {
-                                      await stripeOperation(
-                                        word,
-                                        subscriptionProvider,
-                                        Provider.of<ProgramProvider>(
-                                          context,
-                                          listen: false,
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
+                                  );
+                                },
                               ),
                             ),
                             const SizedBox(
