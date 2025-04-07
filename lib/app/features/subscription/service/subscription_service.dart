@@ -1,5 +1,9 @@
+
+import 'dart:convert';
+
 import 'package:dio/dio.dart';
 import 'package:inside_golf_mobile/app/features/subscription/service/subscription_end_point.dart';
+import 'package:inside_golf_mobile/app/models/profil/faq_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
 
@@ -17,6 +21,26 @@ class SubscriptionService {
       return subscriptionModel;
     } catch (e) {
       throw Exception();
+    }
+  }
+
+  Future<List<FaqModel>> getFaqList()async{
+    try {
+      Response response = await api.dio().then(
+            (method) => method.get(
+          SubscriptionEndPoint.faqList,
+        ),
+      );
+      List<FaqModel> faqs = [];
+      if (response.statusCode == 200 && response.data != null) {
+
+        final List<dynamic> memberList = response.data['hydra:member'];
+
+        return memberList.map((item) => FaqModel.fromJson(item)).toList();
+      }
+      return faqs;
+    } catch (e) {
+      rethrow;
     }
   }
 

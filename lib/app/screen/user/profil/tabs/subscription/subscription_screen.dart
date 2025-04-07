@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/physic_constants.dart';
 import 'package:inside_golf_mobile/app/features/subscription/provider/subscription_provider.dart';
+import 'package:inside_golf_mobile/app/models/profil/faq_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 import 'package:inside_golf_mobile/app/screen/purchase/purchase_subscription_screen.dart';
 import 'package:inside_golf_mobile/app/screen/user/profil/tabs/subscription/subscription_tab_screen.dart';
@@ -34,6 +36,7 @@ class SubscriptionScreen extends StatefulWidget {
 
 class _SubscriptionScreenState extends State<SubscriptionScreen> {
   SubscriptionModel? details;
+  late List<FaqModel> faqs;
   bool _isLoading = true;
 
   @override
@@ -48,9 +51,12 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
     SubscriptionProvider subscriptionProvider = Provider.of<SubscriptionProvider>(context, listen: false);
     await subscriptionProvider.getSubscriptionDetails(context).then((value) {
       details = subscriptionProvider.subscriptionModel;
+     subscriptionProvider.faqList().then((onValue) {
+      faqs = subscriptionProvider.faqModels!;
       setState(() {
         _isLoading = false;
       });
+    });
     });
   }
 
@@ -84,7 +90,6 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
             );
           }
         });
-
         return Scaffold(
           body: AnnotatedRegion<SystemUiOverlayStyle>(
             value: SystemUiOverlayStyle.dark,
@@ -173,15 +178,14 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
         ),
         const SizedBox(height: 16),
         Column(children: [
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion1, word.subscriptionAnswer1),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion2, word.subscriptionAnswer2),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion3, word.subscriptionAnswer3),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion4, word.subscriptionAnswer4),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion5, word.subscriptionAnswer5),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion6, word.subscriptionAnswer6),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion7, word.subscriptionAnswer7),
-          questionAndAnswerColumn(textTheme, word.subscriptionQuestion7, word.subscriptionAnswer8),
+          for (var i = 0; i < faqs.length; i++)
+            questionAndAnswerColumn(
+              textTheme,
+              faqs[i].title,
+              faqs[i].content,
+            ),
         ]),
+       const Gap(16),
       ],
     );
   }
