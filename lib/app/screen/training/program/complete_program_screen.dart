@@ -50,6 +50,7 @@ class CompleteProgram extends StatefulWidget {
 
 class _CompleteProgramState extends State<CompleteProgram> {
   BetterPlayerController? _previousController;
+  int? maxLines = 6;
 
   @override
   void initState() {
@@ -123,7 +124,6 @@ class _CompleteProgramState extends State<CompleteProgram> {
                           child: SizedBox(
                             width: MediaQuery.of(context).size.width,
                             child: CustomAppBar(
-                              // title: ""/*widget.subProgramTitle[0].toUpperCase() + widget.subProgramTitle.substring(1).toLowerCase()*/,
                               isWhite: true,
                               // autoPop: !widget.isFromPayment!,
                               onPressed: () {
@@ -171,11 +171,75 @@ class _CompleteProgramState extends State<CompleteProgram> {
                                   Text(
                                     widget.subProgramDetails.description!,
                                     overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
+                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold,fontSize: 16, overflow: TextOverflow.clip, height: 1.3),
                                   ),
+
                                   const SizedBox(
                                     height: 20,
                                   ),
+                                  /*todo: add this for see more*/
+                                  LayoutBuilder(builder: (context, constaints) {
+                                    var text = widget.subProgramDetails.description!;
+                                    var textSpan = TextSpan(
+                                      text: text,
+                                      style: textTheme.displaySmall!.copyWith(
+                                        color: ColorsPallete.blue80,
+                                        fontWeight: FontWeight.bold,
+                                      ),
+                                    );
+                                    var textPainter = TextPainter(
+                                      text: textSpan,
+                                      textDirection: TextDirection.ltr,
+                                    );
+
+                                    textPainter.layout(
+                                      maxWidth: constaints.maxWidth,
+                                    );
+
+                                    var lineMetrics = textPainter.computeLineMetrics();
+                                    int lineCount = lineMetrics.length;
+                                    return Column(
+                                      crossAxisAlignment: CrossAxisAlignment.start,
+                                      children: [
+                                        Text(
+                                          text,
+                                          style: textTheme.displaySmall!.copyWith(
+                                            color: ColorsPallete.blue80,
+                                            fontWeight: FontWeight.bold,
+                                          ),
+                                          maxLines: maxLines,
+                                          overflow: TextOverflow.clip,
+                                        ),
+                                        const SizedBox(
+                                          height: 20,
+                                        ),
+                                        Visibility(
+                                          visible: lineCount > 6,
+                                          child: GestureDetector(
+                                            onTap: () {
+                                              if (maxLines == null) {
+                                                setState(() {
+                                                  maxLines = 6;
+                                                });
+                                              } else {
+                                                setState(() {
+                                                  maxLines = null;
+                                                });
+                                              }
+                                            },
+                                            child: Text(
+                                              maxLines == null ? word.seeLess : word.seeMore,
+                                              style: textTheme.displayMedium!.copyWith(
+                                                decoration: TextDecoration.underline,
+                                                fontWeight: FontWeight.bold,
+                                              ),
+                                            ),
+                                          ),
+                                        ),
+                                      ],
+                                    );
+                                  }),
+                                  /**/
                                   Container(
                                     padding: const EdgeInsets.all(16),
                                     decoration: BoxDecoration(
