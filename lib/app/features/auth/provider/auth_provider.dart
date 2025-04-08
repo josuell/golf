@@ -48,6 +48,10 @@ class AuthProvider with ChangeNotifier {
         errorMessage = AppLocalizations.of(context)!.userNotCreatedError;
       }
       throw Exception(e);
+    } catch (e) {
+      // ignore: use_build_context_synchronously
+      errorMessage = AppLocalizations.of(context)!.unexpectedError;
+      throw Exception(e);
     } finally {
       onLoading(false);
     }
