@@ -170,48 +170,46 @@ class _SubscriptionScreenState extends State<SubscriptionScreen> {
   Widget questionsContainer({required BuildContext context}) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
-    return Column(
-      children: [
-        Text(
-          word.questionsTitle,
-          style: textTheme.titleSmall,
-        ),
-        const SizedBox(height: 16),
-        Column(children: [
-          for (var i = 0; i < faqs.length; i++)
-            questionAndAnswerColumn(
-              textTheme,
-              faqs[i].title,
-              faqs[i].content,
-            ),
-        ]),
-       const Gap(16),
-      ],
+    return Padding(
+      padding: const EdgeInsets.all(8.0),
+      child: Column(
+        children: [
+          Text(
+            word.questionsTitle,
+            style: textTheme.titleSmall,
+          ),
+          const SizedBox(height: 16),
+          Column(children: [
+            for (var i = 0; i < faqs.length; i++)
+              questionAndAnswerColumn(
+                textTheme,
+                faqs[i].title,
+                faqs[i].content,
+              ),
+          ]),
+        ],
+      ),
     );
   }
 
-  Column questionAndAnswerColumn(TextTheme textTheme, String question, String answer) {
-    return Column(
-      children: [
-        CollapsibleBloc(
-          heading: Text(question,
-              style: textTheme.titleSmall!.copyWith(
-                fontSize: 16,
-                color: ColorsPallete.blue80,
-                height: 1.0,
-              )),
-          content: Padding(
-            padding: const EdgeInsets.symmetric(vertical: 8),
-            child: Text(
-              answer,
-              overflow: TextOverflow.clip,
-              style: textTheme.displayMedium!.copyWith(
-                fontSize: 14,
-              ),
-            ),
+  CollapsibleBloc questionAndAnswerColumn(TextTheme textTheme, String question, String answer) {
+    return CollapsibleBloc(
+      heading: Text(question,
+          style: textTheme.titleSmall!.copyWith(
+            fontSize: 16,
+            color: ColorsPallete.blue80,
+            height: 1.0,
+          )),
+      content: Padding(
+        padding: const EdgeInsets.symmetric(vertical: 8),
+        child: Text(
+          answer,
+          overflow: TextOverflow.clip,
+          style: textTheme.displayMedium!.copyWith(
+            fontSize: 14,
           ),
         ),
-      ],
+      ),
     );
   }
 }

@@ -5,6 +5,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import 'package:flutter/services.dart';
 import 'package:flutter_svg/flutter_svg.dart';
+import 'package:gap/gap.dart';
 import 'package:inside_golf_mobile/app/constants/app_icon_assets.dart';
 import 'package:inside_golf_mobile/app/constants/app_image_assets.dart';
 import 'package:inside_golf_mobile/app/constants/enum.dart';
@@ -159,224 +160,207 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         physics: const AlwaysScrollableScrollPhysics(
                           parent: BouncingScrollPhysics(),
                         ),
-                        child: Column(
-                          mainAxisAlignment: MainAxisAlignment.start,
-                          crossAxisAlignment: CrossAxisAlignment.start,
-                          children: [
-                            Padding(
-                              padding: const EdgeInsets.all(16),
-                              child: Column(
-                                crossAxisAlignment: CrossAxisAlignment.start,
-                                children: [
-                                  Text(
-                                    widget.subProgramDetails.description!,
-                                    overflow: TextOverflow.clip,
-                                    style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold,fontSize: 16, overflow: TextOverflow.clip, height: 1.3),
-                                  ),
+                        child:Padding(
+                          padding: const EdgeInsets.all(16),
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
 
-                                  const SizedBox(
-                                    height: 20,
-                                  ),
-                                  /*todo: add this for see more*/
-                                  LayoutBuilder(builder: (context, constaints) {
-                                    var text = widget.subProgramDetails.description!;
-                                    var textSpan = TextSpan(
-                                      text: text,
+                              LayoutBuilder(builder: (context, constaints) {
+                                var text = widget.subProgramDetails.description!;
+                                var textSpan = TextSpan(
+                                  text: text,
+                                  style:textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold,fontSize: 16, overflow: TextOverflow.clip, height: 1.3),
+                                );
+                                var textPainter = TextPainter(
+                                  text: textSpan,
+                                  textDirection: TextDirection.ltr,
+                                );
+
+                                textPainter.layout(
+                                  maxWidth: constaints.maxWidth,
+                                );
+
+                                var lineMetrics = textPainter.computeLineMetrics();
+                                int lineCount = lineMetrics.length;
+                                return Column(
+                                  crossAxisAlignment: CrossAxisAlignment.start,
+                                  children: [
+                                    Text(
+                                      text,
                                       style: textTheme.displaySmall!.copyWith(
                                         color: ColorsPallete.blue80,
                                         fontWeight: FontWeight.bold,
                                       ),
-                                    );
-                                    var textPainter = TextPainter(
-                                      text: textSpan,
-                                      textDirection: TextDirection.ltr,
-                                    );
-
-                                    textPainter.layout(
-                                      maxWidth: constaints.maxWidth,
-                                    );
-
-                                    var lineMetrics = textPainter.computeLineMetrics();
-                                    int lineCount = lineMetrics.length;
-                                    return Column(
-                                      crossAxisAlignment: CrossAxisAlignment.start,
-                                      children: [
-                                        Text(
-                                          text,
-                                          style: textTheme.displaySmall!.copyWith(
-                                            color: ColorsPallete.blue80,
+                                      maxLines: maxLines,
+                                      overflow: TextOverflow.clip,
+                                    ),
+                                    const SizedBox(
+                                      height: 20,
+                                    ),
+                                    Visibility(
+                                      visible: lineCount > 6,
+                                      child: GestureDetector(
+                                        onTap: () {
+                                          if (maxLines == null) {
+                                            setState(() {
+                                              maxLines = 6;
+                                            });
+                                          } else {
+                                            setState(() {
+                                              maxLines = null;
+                                            });
+                                          }
+                                        },
+                                        child: Text(
+                                          maxLines == null ? word.seeLess : word.seeMore,
+                                          style: textTheme.displayMedium!.copyWith(
+                                            decoration: TextDecoration.underline,
                                             fontWeight: FontWeight.bold,
                                           ),
-                                          maxLines: maxLines,
-                                          overflow: TextOverflow.clip,
+                                        ),
+                                      ),
+                                    ),
+                                  ],
+                                );
+                              }),
+                              const Gap(20),
+                              /**/
+                              Container(
+                                padding: const EdgeInsets.all(16),
+                                decoration: BoxDecoration(
+                                  borderRadius: BorderRadius.circular(16),
+                                  color: ColorsPallete.blue,
+                                ),
+                                child: Column(
+                                  children: [
+                                    Row(
+                                      crossAxisAlignment: CrossAxisAlignment.center,
+                                      mainAxisAlignment: MainAxisAlignment.start,
+                                      children: [
+                                        SizedBox(
+                                          height: 60,
+                                          child: CoachContainer(
+                                            coaches: widget.subProgramDetails.coachs!,
+                                          ),
+                                        ),
+                                        verticalDivider(),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Text(
+                                          "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
+                                          style: textTheme.displayLarge!.copyWith(
+                                            fontWeight: FontWeight.bold,
+                                          ),
                                         ),
                                         const SizedBox(
-                                          height: 20,
+                                          width: 8,
                                         ),
-                                        Visibility(
-                                          visible: lineCount > 6,
-                                          child: GestureDetector(
-                                            onTap: () {
-                                              if (maxLines == null) {
-                                                setState(() {
-                                                  maxLines = 6;
-                                                });
-                                              } else {
-                                                setState(() {
-                                                  maxLines = null;
-                                                });
-                                              }
-                                            },
-                                            child: Text(
-                                              maxLines == null ? word.seeLess : word.seeMore,
-                                              style: textTheme.displayMedium!.copyWith(
-                                                decoration: TextDecoration.underline,
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
+                                        verticalDivider(),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        SvgPicture.asset(
+                                          AppIconAssets.browserIcon,
+                                          height: 15,
+                                          width: 17,
+                                          fit: BoxFit.cover,
+                                        ),
+                                        const SizedBox(
+                                          width: 8,
+                                        ),
+                                        Expanded(
+                                          child: DurationText(
+                                            duration: widget.subProgramDetails.programDuration(),
                                           ),
                                         ),
                                       ],
-                                    );
-                                  }),
-                                  /**/
-                                  Container(
-                                    padding: const EdgeInsets.all(16),
-                                    decoration: BoxDecoration(
-                                      borderRadius: BorderRadius.circular(16),
-                                      color: ColorsPallete.blue,
                                     ),
-                                    child: Column(
+                                    const SizedBox(
+                                      height: 8,
+                                    ),
+                                    Row(
+                                      crossAxisAlignment: CrossAxisAlignment.end,
                                       children: [
-                                        Row(
-                                          crossAxisAlignment: CrossAxisAlignment.center,
-                                          mainAxisAlignment: MainAxisAlignment.start,
-                                          children: [
-                                            SizedBox(
-                                              height: 60,
-                                              child: CoachContainer(
-                                                coaches: widget.subProgramDetails.coachs!,
-                                              ),
-                                            ),
-                                            verticalDivider(),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            Text(
-                                              "${word.steps[0].toUpperCase() + word.steps.substring(1)} : ${widget.subProgramDetails.plans.length.toString()}",
-                                              style: textTheme.displayLarge!.copyWith(
-                                                fontWeight: FontWeight.bold,
-                                              ),
-                                            ),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            verticalDivider(),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            SvgPicture.asset(
-                                              AppIconAssets.browserIcon,
-                                              height: 15,
-                                              width: 17,
-                                              fit: BoxFit.cover,
-                                            ),
-                                            const SizedBox(
-                                              width: 8,
-                                            ),
-                                            Expanded(
-                                              child: DurationText(
-                                                duration: widget.subProgramDetails.programDuration(),
-                                              ),
-                                            ),
-                                          ],
+                                        Text(
+                                          word.realize,
+                                          style: textTheme.displayMedium,
                                         ),
                                         const SizedBox(
-                                          height: 8,
+                                          width: 6,
                                         ),
-                                        Row(
-                                          crossAxisAlignment: CrossAxisAlignment.end,
-                                          children: [
-                                            Text(
-                                              word.realize,
-                                              style: textTheme.displayMedium,
-                                            ),
-                                            const SizedBox(
-                                              width: 6,
-                                            ),
-                                            Expanded(child: Builder(builder: (context) {
-                                              var percent = widget.subProgramDetails.percentCompleted().round();
-                                              return Column(
-                                                mainAxisAlignment: MainAxisAlignment.end,
-                                                children: [
-                                                  Text(
-                                                    "$percent%",
-                                                    style: textTheme.displayMedium!.copyWith(
-                                                      fontWeight: FontWeight.bold,
-                                                      color: ColorsPallete.orange60,
-                                                    ),
-                                                  ),
-                                                  LinearPercentIndicator(
-                                                    lineHeight: 15,
-                                                    backgroundColor: Colors.white,
-                                                    percent: percent / 100,
-                                                    barRadius: const Radius.circular(8),
-                                                    progressColor: ColorsPallete.orange60,
-                                                  )
-                                                ],
-                                              );
-                                            })),
-                                            const SizedBox(
-                                              width: 6,
-                                            ),
-                                            Text(
-                                              word.realize2,
-                                              style: textTheme.displayMedium,
-                                            ),
-                                          ],
-                                        )
+                                        Expanded(child: Builder(builder: (context) {
+                                          var percent = widget.subProgramDetails.percentCompleted().round();
+                                          return Column(
+                                            mainAxisAlignment: MainAxisAlignment.end,
+                                            children: [
+                                              Text(
+                                                "$percent%",
+                                                style: textTheme.displayMedium!.copyWith(
+                                                  fontWeight: FontWeight.bold,
+                                                  color: ColorsPallete.orange60,
+                                                ),
+                                              ),
+                                              LinearPercentIndicator(
+                                                lineHeight: 15,
+                                                backgroundColor: Colors.white,
+                                                percent: percent / 100,
+                                                barRadius: const Radius.circular(8),
+                                                progressColor: ColorsPallete.orange60,
+                                              )
+                                            ],
+                                          );
+                                        })),
+                                        const SizedBox(
+                                          width: 6,
+                                        ),
+                                        Text(
+                                          word.realize2,
+                                          style: textTheme.displayMedium,
+                                        ),
                                       ],
-                                    ),
-                                  ),
-                                  const SizedBox(
-                                    height: 16,
-                                  ),
-                                  ListView.builder(
-                                    itemCount: widget.subProgramDetails.plans.length,
-                                    shrinkWrap: true,
-                                    padding: EdgeInsets.zero,
-                                    physics: const NeverScrollableScrollPhysics(),
-                                    itemBuilder: (context, index) {
-                                      if (widget.subProgramDetails.plans.isEmpty && !programProvider.isLoading) {
-                                        return const NoDataBloc();
-                                      }
-                                      return Container(
-                                        margin: const EdgeInsets.symmetric(
-                                          vertical: 8,
-                                        ),
-                                        child: StepWidget(
-                                          plan: widget.subProgramDetails.plans[index],
-                                          isEnabled: widget.subProgramDetails.isEnabled ?? false,
-                                          trainingType: TrainingType.program,
-                                          onRefresh: () async {
-                                            fetchPlan(refetchOnNull: true);
-                                          },
-                                          onFavorite: (isFavorite) {
-                                            setState(() {
-                                              for (var element in widget.subProgramDetails.plans[index].stepPlanList) {
-                                                element.video.setFavorite = isFavorite;
-                                              }
-                                            });
-                                          },
-                                        ),
-                                      );
-                                    },
-                                  ),
-                                ],
+                                    )
+                                  ],
+                                ),
                               ),
-                            ),
-                            const SizedBox(height: 100),
-                          ],
+                              const SizedBox(
+                                height: 16,
+                              ),
+                              ListView.builder(
+                                itemCount: widget.subProgramDetails.plans.length,
+                                shrinkWrap: true,
+                                padding: EdgeInsets.zero,
+                                physics: const NeverScrollableScrollPhysics(),
+                                itemBuilder: (context, index) {
+                                  if (widget.subProgramDetails.plans.isEmpty && !programProvider.isLoading) {
+                                    return const NoDataBloc();
+                                  }
+                                  return Container(
+                                    margin: const EdgeInsets.symmetric(
+                                      vertical: 8,
+                                    ),
+                                    child: StepWidget(
+                                      plan: widget.subProgramDetails.plans[index],
+                                      isEnabled: widget.subProgramDetails.isEnabled ?? false,
+                                      trainingType: TrainingType.program,
+                                      onRefresh: () async {
+                                        fetchPlan(refetchOnNull: true);
+                                      },
+                                      onFavorite: (isFavorite) {
+                                        setState(() {
+                                          for (var element in widget.subProgramDetails.plans[index].stepPlanList) {
+                                            element.video.setFavorite = isFavorite;
+                                          }
+                                        });
+                                      },
+                                    ),
+                                  );
+                                },
+                              ),
+                              const Gap(100),
+                            ],
+                          ),
                         ),
                       ),
                     ),
