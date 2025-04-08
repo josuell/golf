@@ -1,3 +1,5 @@
+import 'dart:convert';
+
 const Map<String, dynamic> defaultGooglePay = {
   "provider": "google_pay",
   "data": {
@@ -44,3 +46,6 @@ const Map<String, dynamic> defaultApplePay = {
     "requiredShippingContactFields": [],
   }
 };
+
+String googlePayEncodedJson = jsonEncode(defaultGooglePay);
+String applePayEncodedJson = jsonEncode(defaultApplePay);
