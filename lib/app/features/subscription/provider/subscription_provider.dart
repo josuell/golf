@@ -3,12 +3,14 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:flutter_stripe/flutter_stripe.dart';
 import 'package:inside_golf_mobile/app/features/subscription/service/subscription_service.dart';
+import 'package:inside_golf_mobile/app/models/profil/faq_model.dart';
 import 'package:inside_golf_mobile/app/models/purchase/subscription_model.dart';
 
 class SubscriptionProvider with ChangeNotifier {
   bool isLoading = false;
   bool hasError = false;
   SubscriptionModel subscriptionModel = SubscriptionModel();
+  List<FaqModel>? faqModels ;
   final SubscriptionService _subscriptionService = SubscriptionService();
 
   void onLoading(bool isLoading) {
@@ -62,7 +64,15 @@ class SubscriptionProvider with ChangeNotifier {
       throw Exception();
     }
   }
-
+Future<void> faqList()async {
+try{
+  onLoading(true);
+  faqModels = await _subscriptionService.getFaqList();
+  onLoading(false);
+}catch(e){
+  rethrow;
+}
+}
   Future<void> activateProgram({
     required String programUuid,
     required String promoCode,

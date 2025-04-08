@@ -94,7 +94,8 @@ class _SubProgramScreenState extends State<SubProgramScreen> {
                         ),
                         Text(
                           word.programTextZone,
-                          style: textTheme.titleSmall!.copyWith(fontSize: 16),
+                          overflow: TextOverflow.clip,
+                          style: textTheme.titleSmall!.copyWith(fontSize: 16, overflow: TextOverflow.clip, height: 1.3),
                         ),
                         const SizedBox(
                           height: 10,

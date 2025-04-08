@@ -145,7 +145,7 @@ class _PurchaseProgramScreenState<T> extends State<PurchaseProgramScreen> {
                                       controller: promoCode,
                                       hintText: word.enterCodePlaceholder,
                                       labelText: word.reductionCode,
-                                      tooltipMessage: "Misy tooltip",
+                                      tooltipMessage: "tooltip",
                                       showInfoIcon: false,
                                       enableInput: !isPromo,
                                       onChange: (value) {

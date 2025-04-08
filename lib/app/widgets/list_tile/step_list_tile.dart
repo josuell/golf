@@ -46,7 +46,7 @@ class StepListTile extends StatelessWidget {
     return InkWell(
       onTap: onTap,
       child: SizedBox(
-        height: 120,
+        height: 140,
         width: MediaQuery.of(context).size.width,
         child: Row(
           crossAxisAlignment: CrossAxisAlignment.start,

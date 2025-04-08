@@ -29,7 +29,6 @@ class StepWidget extends StatefulWidget {
 class _StepWidgetState extends State<StepWidget> {
   @override
   Widget build(BuildContext context) {
-    // final checkIfAllViewed = widget.plan.stepPlanList.where((plan) => plan.video.isViewed!).length == widget.plan.stepPlanList.length;
 
     final isFavorite = widget.plan.stepPlanList.where((plan) => plan.video.isFavorite!).length == widget.plan.stepPlanList.length;
 
@@ -38,7 +37,6 @@ class _StepWidgetState extends State<StepWidget> {
       title: widget.plan.name,
       videoUuid: "",
       checkList: widget.plan.stepPlanList,
-      // checkAll: checkIfAllViewed,
       isEnabled: widget.isEnabled,
       duration: widget.plan.planDuration(),
       trainingType: widget.trainingType,

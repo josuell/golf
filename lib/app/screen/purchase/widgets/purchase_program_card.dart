@@ -60,6 +60,7 @@ class _PurchaseProgramCardState extends State<PurchaseProgramCard> {
         children: [
           Text(
             widget.isOffer! ? "${word.subscription} ${widget.title.toUpperCase()}" : widget.title,
+
             style: textTheme.titleSmall!.copyWith(
               fontSize: 18,
               color: Colors.white,

@@ -44,11 +44,12 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
 
     return Consumer2<HelperProvider, ProgramProvider>(builder: (context, provider, child, programProvider) {
       return SizedBox(
-        height: 104,
+        height: 120,
         child: Row(
           children: [
             SizedBox(
               width: 104,
+              height: 104,
               child: ClipRRect(
                 borderRadius: BorderRadius.circular(16),
                 child: VideoDetailsPreview(
@@ -110,9 +111,6 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                             ),
                           ],
                         ),
-                        // const SizedBox(
-                        //   width: 30,
-                        // ),
                         InkWell(
                           onTap: widget.onCompleted,
                           child: Container(
