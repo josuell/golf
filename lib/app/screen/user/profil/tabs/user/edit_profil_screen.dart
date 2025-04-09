@@ -630,36 +630,19 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     );
   }
 
-  void cameraAndPhotoPermission(ImageSource source, AppLocalizations word) async {
+  Future<bool> cameraAndPhotoPermission(ImageSource source, AppLocalizations word) async {
     if (source == ImageSource.camera) {
       var status = await Permission.camera.request();
-      if (!status.isGranted) {
-        if (mounted) {
-          DialogUtils.showMessageDialog(
-            context,
-            dialogType: DialogType.error,
-            text: word.permissionsSettingsMessage,
-            primaryButtonAction: (context) {
-              openAppSettings();
-            },
-          );
-        }
+      if (status.isPermanentlyDenied) {
+        return false;
       }
     } else {
       var status = await Permission.photos.request();
-      if (!status.isGranted) {
-        if (mounted) {
-          DialogUtils.showMessageDialog(
-            context,
-            text: word.permissionsSettingsMessage,
-            dialogType: DialogType.error,
-            primaryButtonAction: (context) {
-              openAppSettings();
-            },
-          );
-        }
+      if (status.isPermanentlyDenied) {
+        return false;
       }
     }
+    return true;
   }
 
   editImage({
@@ -669,40 +652,51 @@ class _EditProfilScreenState extends State<EditProfilScreen> {
     required BuildContext context,
   }) async {
     try {
-      cameraAndPhotoPermission(source, word);
-      final XFile? image = await _picker.pickImage(source: source);
-      if (image != null) {
-        final file = File(image.path);
-        int sizeInBytes = file.lengthSync();
-        double sizeInMb = sizeInBytes / (1024 * 1024);
-        if (sizeInMb > 10) {
-          if (context.mounted) {
-            DialogUtils.showMessageDialog(
-              context,
-              text: word.fileTooLarge,
-              dialogType: DialogType.error,
-            );
+      bool isAccepted = await cameraAndPhotoPermission(source, word);
+      if (!isAccepted) {
+        DialogUtils.showMessageDialog(
+          context,
+          text: word.permissionsSettingsMessage,
+          dialogType: DialogType.error,
+          primaryButtonAction: (context) {
+            openAppSettings();
+          },
+        );
+      } else {
+        final XFile? image = await _picker.pickImage(source: source);
+        if (image != null) {
+          final file = File(image.path);
+          int sizeInBytes = file.lengthSync();
+          double sizeInMb = sizeInBytes / (1024 * 1024);
+          if (sizeInMb > 10) {
+            if (context.mounted) {
+              DialogUtils.showMessageDialog(
+                context,
+                text: word.fileTooLarge,
+                dialogType: DialogType.error,
+              );
+            }
+            return;
           }
-          return;
-        }
-        if (context.mounted) {
-          var imageCropper = ImageCropper();
-          var croppedImage = await imageCropper.cropImage(
-            sourcePath: image.path,
-            cropStyle: CropStyle.rectangle,
-            aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
-          );
+          if (context.mounted) {
+            var imageCropper = ImageCropper();
+            var croppedImage = await imageCropper.cropImage(
+              sourcePath: image.path,
+              cropStyle: CropStyle.rectangle,
+              aspectRatio: CropAspectRatio(ratioX: MediaQuery.of(context).size.width, ratioY: MediaQuery.of(context).size.height / 3),
+            );
 
-          if (croppedImage != null) {
-            setState(() {
-              queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
-                profilModel.imageUrl = profilProvider.profil.imageUrl;
-              }).catchError((value) {
-                setState(() {
-                  onEditError = true;
+            if (croppedImage != null) {
+              setState(() {
+                queue = profilProvider.editProfilImage(croppedImage.path).then((value) {
+                  profilModel.imageUrl = profilProvider.profil.imageUrl;
+                }).catchError((value) {
+                  setState(() {
+                    onEditError = true;
+                  });
                 });
               });
-            });
+            }
           }
         }
       }

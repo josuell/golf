@@ -160,17 +160,17 @@ class _CompleteProgramState extends State<CompleteProgram> {
                         physics: const AlwaysScrollableScrollPhysics(
                           parent: BouncingScrollPhysics(),
                         ),
-                        child:Padding(
+                        child: Padding(
                           padding: const EdgeInsets.all(16),
                           child: Column(
                             crossAxisAlignment: CrossAxisAlignment.start,
                             children: [
-
                               LayoutBuilder(builder: (context, constaints) {
                                 var text = widget.subProgramDetails.description!;
                                 var textSpan = TextSpan(
                                   text: text,
-                                  style:textTheme.titleMedium!.copyWith(fontWeight: FontWeight.bold,fontSize: 16, overflow: TextOverflow.clip, height: 1.3),
+                                  style: textTheme.titleMedium!
+                                      .copyWith(fontWeight: FontWeight.bold, fontSize: 16, overflow: TextOverflow.clip, height: 1.3),
                                 );
                                 var textPainter = TextPainter(
                                   text: textSpan,
@@ -327,37 +327,36 @@ class _CompleteProgramState extends State<CompleteProgram> {
                               const SizedBox(
                                 height: 16,
                               ),
-                              ListView.builder(
-                                itemCount: widget.subProgramDetails.plans.length,
-                                shrinkWrap: true,
-                                padding: EdgeInsets.zero,
-                                physics: const NeverScrollableScrollPhysics(),
-                                itemBuilder: (context, index) {
-                                  if (widget.subProgramDetails.plans.isEmpty && !programProvider.isLoading) {
-                                    return const NoDataBloc();
-                                  }
-                                  return Container(
-                                    margin: const EdgeInsets.symmetric(
-                                      vertical: 8,
-                                    ),
-                                    child: StepWidget(
-                                      plan: widget.subProgramDetails.plans[index],
-                                      isEnabled: widget.subProgramDetails.isEnabled ?? false,
-                                      trainingType: TrainingType.program,
-                                      onRefresh: () async {
-                                        fetchPlan(refetchOnNull: true);
+                              (widget.subProgramDetails.plans.isEmpty && !programProvider.isLoading)
+                                  ? const NoDataBloc()
+                                  : ListView.builder(
+                                      itemCount: widget.subProgramDetails.plans.length,
+                                      shrinkWrap: true,
+                                      padding: EdgeInsets.zero,
+                                      physics: const NeverScrollableScrollPhysics(),
+                                      itemBuilder: (context, index) {
+                                        return Container(
+                                          margin: const EdgeInsets.symmetric(
+                                            vertical: 8,
+                                          ),
+                                          child: StepWidget(
+                                            plan: widget.subProgramDetails.plans[index],
+                                            isEnabled: widget.subProgramDetails.isEnabled ?? false,
+                                            trainingType: TrainingType.program,
+                                            onRefresh: () async {
+                                              fetchPlan(refetchOnNull: true);
+                                            },
+                                            onFavorite: (isFavorite) {
+                                              setState(() {
+                                                for (var element in widget.subProgramDetails.plans[index].stepPlanList) {
+                                                  element.video.setFavorite = isFavorite;
+                                                }
+                                              });
+                                            },
+                                          ),
+                                        );
                                       },
-                                      onFavorite: (isFavorite) {
-                                        setState(() {
-                                          for (var element in widget.subProgramDetails.plans[index].stepPlanList) {
-                                            element.video.setFavorite = isFavorite;
-                                          }
-                                        });
-                                      },
                                     ),
-                                  );
-                                },
-                              ),
                               const Gap(100),
                             ],
                           ),

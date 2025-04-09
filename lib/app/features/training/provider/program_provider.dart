@@ -4,6 +4,7 @@ import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_service.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/step_video_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
@@ -18,7 +19,7 @@ class ProgramProvider with ChangeNotifier {
   bool hasError = false;
   String errorMessage = "";
   List<ProgramModel> programs = [];
-  Map<String, dynamic> stepPrograms = {};
+  List<ProgramStepPlanModel> stepPrograms = [];
   final Random _random = Random();
   ProgramModel defaultProgram = ProgramModel(
     id: 0,
@@ -133,6 +134,19 @@ class ProgramProvider with ChangeNotifier {
     try {
       changeLoading(true);
       details.plans = await _service.getCompletePlan(programUuid: details.uuid!);
+    } catch (error) {
+      isLoading = false;
+      setErrorValue(hasError: true);
+      throw Exception(error);
+    } finally {
+      changeLoading(false);
+    }
+  }
+
+  Future<void> getStepProgramList({required String stepUuid}) async {
+    try {
+      changeLoading(true);
+      stepPrograms = await _service.getStepProgramList(programUuid: stepUuid);
     } catch (error) {
       isLoading = false;
       setErrorValue(hasError: true);

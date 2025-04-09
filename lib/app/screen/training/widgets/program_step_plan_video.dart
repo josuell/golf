@@ -75,7 +75,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.stepPlan.name,
+                      widget.stepPlan.video.title!,
                       style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                       overflow: TextOverflow.clip,
                     ),
@@ -177,7 +177,9 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                                     ),
                                     contentPadding: EdgeInsets.zero,
                                     insetPadding: const EdgeInsets.symmetric(vertical: 0, horizontal: 0),
-                                    content: TrainingSheet(stepPlanId: widget.stepPlan.id),
+                                    content: TrainingSheet(
+                                      stepPlanId: widget.stepPlan.id,
+                                    ),
                                   );
                                 },
                               );

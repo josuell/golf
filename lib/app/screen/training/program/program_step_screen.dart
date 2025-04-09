@@ -42,6 +42,18 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
   bool onError = false;
 
   @override
+  initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback((_) {
+      getAllPlanSteps();
+    });
+  }
+
+  Future<void> getAllPlanSteps() async {
+    await Provider.of<ProgramProvider>(context, listen: false).getStepProgramList(stepUuid: widget.completeProgramNstep.uuid!);
+  }
+
+  @override
   Widget build(BuildContext context) {
     AppLocalizations word = AppLocalizations.of(context)!;
     TextTheme textTheme = Theme.of(context).textTheme;
@@ -83,7 +95,9 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                   ),
                   Expanded(
                     child: RefreshIndicator(
-                      onRefresh: widget.onRefresh,
+                      onRefresh: () async {
+                        await getAllPlanSteps();
+                      },
                       child: SingleChildScrollView(
                         physics: const AlwaysScrollableScrollPhysics(
                           parent: BouncingScrollPhysics(),
@@ -190,44 +204,43 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                 ],
                               ),
                             ),
-                            ListView.builder(
-                              padding: const EdgeInsets.all(16),
-                              shrinkWrap: true,
-                              physics: const NeverScrollableScrollPhysics(),
-                              itemCount: widget.completeProgramNstep.stepPlanList.length,
-                              itemBuilder: (context, index) {
-                                if (widget.completeProgramNstep.stepPlanList.isEmpty && !programProvider.isLoading) {
-                                  return const NoDataBloc();
-                                }
-                                return Container(
-                                  margin: const EdgeInsets.only(bottom: 16),
-                                  child: ProgramStepPlanVideo(
-                                    stepPlan: widget.completeProgramNstep.stepPlanList[index],
-                                    isEnabled: widget.isEnabled,
-                                    onFavorite: (isFavorite) {
-                                      setState(() {
-                                        widget.completeProgramNstep.stepPlanList[index].video.setFavorite = isFavorite;
-                                      });
-                                    },
-                                    onCompleted: () async {
-                                      await Provider.of<ProgramProvider>(context, listen: false)
-                                          .changeVideAcquiredValue(
-                                        video: widget.completeProgramNstep.stepPlanList[index].video,
-                                        isAcquired: !widget.completeProgramNstep.stepPlanList[index].video.isCompleted,
-                                      )
-                                          .then(
-                                        (value) {
-                                          setState(() {
-                                            widget.completeProgramNstep.stepPlanList[index].video.setComplete =
-                                                !widget.completeProgramNstep.stepPlanList[index].video.isCompleted;
-                                          });
-                                        },
+                            (programProvider.stepPrograms.isEmpty && !programProvider.isLoading)
+                                ? NoDataBloc()
+                                : ListView.builder(
+                                    padding: const EdgeInsets.all(16),
+                                    shrinkWrap: true,
+                                    physics: const NeverScrollableScrollPhysics(),
+                                    itemCount: programProvider.stepPrograms.length,
+                                    itemBuilder: (context, index) {
+                                      return Container(
+                                        margin: const EdgeInsets.only(bottom: 16),
+                                        child: ProgramStepPlanVideo(
+                                          stepPlan: programProvider.stepPrograms[index],
+                                          isEnabled: widget.isEnabled,
+                                          onFavorite: (isFavorite) {
+                                            setState(() {
+                                              programProvider.stepPrograms[index].video.setFavorite = isFavorite;
+                                            });
+                                          },
+                                          onCompleted: () async {
+                                            await Provider.of<ProgramProvider>(context, listen: false)
+                                                .changeVideAcquiredValue(
+                                              video: programProvider.stepPrograms[index].video,
+                                              isAcquired: !programProvider.stepPrograms[index].video.isCompleted,
+                                            )
+                                                .then(
+                                              (value) {
+                                                setState(() {
+                                                  widget.completeProgramNstep.stepPlanList[index].video.setComplete =
+                                                      !programProvider.stepPrograms[index].video.isCompleted;
+                                                });
+                                              },
+                                            );
+                                          },
+                                        ),
                                       );
                                     },
                                   ),
-                                );
-                              },
-                            ),
                             const SizedBox(
                               height: 100,
                             )

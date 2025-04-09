@@ -3,6 +3,7 @@ import 'package:inside_golf_mobile/app/constants/constant_value.dart';
 import 'package:inside_golf_mobile/app/features/training/service/program/program_endpoint.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_details_model.dart';
 import 'package:inside_golf_mobile/app/models/training/program/sub_program_model.dart';
 import 'package:inside_golf_mobile/core/api/dio_client.dart';
@@ -62,12 +63,17 @@ class ProgramService {
     }
   }
 
-  Future<dynamic> getStepProgramList({required programId}) async {
-    Response response = await _api
-        .dio()
-        .then((value) => value.get(ProgramEndPoint.stepProgram(programUuid: programId)))
-        .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-    return response.data;
+  Future<List<ProgramStepPlanModel>> getStepProgramList({required String programUuid}) async {
+    try {
+      Response response = await _api
+          .dio()
+          .then((value) => value.get(ProgramEndPoint.stepProgram(programUuid: programUuid)))
+          .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
+      print(response);
+      return (response.data["stepPlans"] as List<dynamic>).map((e) => ProgramStepPlanModel.fromJson(e)).toList();
+    } catch (e) {
+      throw Exception();
+    }
   }
 
   Future<dynamic> patchVideoToCompleted({required videoUuId}) async {

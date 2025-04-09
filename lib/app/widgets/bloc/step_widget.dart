@@ -29,7 +29,6 @@ class StepWidget extends StatefulWidget {
 class _StepWidgetState extends State<StepWidget> {
   @override
   Widget build(BuildContext context) {
-
     final isFavorite = widget.plan.stepPlanList.where((plan) => plan.video.isFavorite!).length == widget.plan.stepPlanList.length;
 
     return StepListTile(
@@ -53,8 +52,7 @@ class _StepWidgetState extends State<StepWidget> {
               widget.onFavorite!(false);
             }
           });
-        }
-        else {
+        } else {
           await profilProvider
               .addToFavorite(
             uuidList: widget.plan.stepPlanList.where((element) => !element.video.isFavorite!).map((element) => element.video.uuid).toList(),

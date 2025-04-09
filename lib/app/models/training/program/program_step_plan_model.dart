@@ -14,7 +14,7 @@ class ProgramStepPlanModel {
     required this.description,
     required this.video,
     required this.name,
-    this.form,
+    this.form = "",
   });
 
   factory ProgramStepPlanModel.fromJson(Map<String, dynamic> json) {
