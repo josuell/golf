@@ -9,6 +9,7 @@ import 'package:inside_golf_mobile/app/features/helper/provider/helper_provider.
 import 'package:inside_golf_mobile/app/features/training/provider/program_provider.dart';
 import 'package:inside_golf_mobile/app/features/user/provider/profil_provider.dart';
 import 'package:inside_golf_mobile/app/models/training/program/program_plan_model.dart';
+import 'package:inside_golf_mobile/app/models/training/program/program_step_plan_model.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/coach_container.dart';
 import 'package:inside_golf_mobile/app/screen/training/widgets/program_step_plan_video.dart';
 import 'package:inside_golf_mobile/app/widgets/bar/custom_app_bar.dart';
@@ -51,6 +52,11 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
 
   Future<void> getAllPlanSteps() async {
     await Provider.of<ProgramProvider>(context, listen: false).getStepProgramList(stepUuid: widget.completeProgramNstep.uuid!);
+  }
+
+  double stepCompletedInPercent(List<ProgramStepPlanModel> stepPrograms) {
+    var completed = stepPrograms.where((element) => element.video.isViewed!).length;
+    return (completed / (stepPrograms.isEmpty ? 1 : stepPrograms.length)) * 100;
   }
 
   @override
@@ -179,7 +185,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                                 mainAxisAlignment: MainAxisAlignment.end,
                                                 children: [
                                                   Text(
-                                                    "${widget.completeProgramNstep.stepCompletedInPercent().toStringAsFixed(2)}%",
+                                                    "${stepCompletedInPercent(programProvider.stepPrograms).toStringAsFixed(2)}%",
                                                     style: textTheme.displayMedium!.copyWith(
                                                       fontWeight: FontWeight.bold,
                                                       color: ColorsPallete.orange60,
@@ -188,7 +194,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                                   LinearPercentIndicator(
                                                     lineHeight: 15,
                                                     backgroundColor: Colors.white,
-                                                    percent: widget.completeProgramNstep.stepCompletedInPercent() / 100,
+                                                    percent: stepCompletedInPercent(programProvider.stepPrograms) / 100,
                                                     barRadius: const Radius.circular(8),
                                                     progressColor: ColorsPallete.orange60,
                                                   )
@@ -231,7 +237,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                                                 .then(
                                               (value) {
                                                 setState(() {
-                                                  widget.completeProgramNstep.stepPlanList[index].video.setComplete =
+                                                  programProvider.stepPrograms[index].video.setComplete =
                                                       !programProvider.stepPrograms[index].video.isCompleted;
                                                 });
                                               },

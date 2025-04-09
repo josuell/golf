@@ -69,7 +69,6 @@ class ProgramService {
           .dio()
           .then((value) => value.get(ProgramEndPoint.stepProgram(programUuid: programUuid)))
           .timeout(const Duration(seconds: ConstantValue.timeoutDuration));
-      print(response);
       return (response.data["stepPlans"] as List<dynamic>).map((e) => ProgramStepPlanModel.fromJson(e)).toList();
     } catch (e) {
       throw Exception();
