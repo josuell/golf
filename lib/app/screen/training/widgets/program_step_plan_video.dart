@@ -75,7 +75,7 @@ class _ProgramStepPlanVideoState extends State<ProgramStepPlanVideo> {
                   crossAxisAlignment: CrossAxisAlignment.start,
                   children: [
                     Text(
-                      widget.stepPlan.video.title!,
+                      widget.stepPlan.name,
                       style: textTheme.displayMedium!.copyWith(fontWeight: FontWeight.bold),
                       overflow: TextOverflow.clip,
                     ),

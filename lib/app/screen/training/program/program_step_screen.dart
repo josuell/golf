@@ -205,7 +205,7 @@ class _ProgramStepScreenState extends State<ProgramStepScreen> {
                               ),
                             ),
                             (programProvider.stepPrograms.isEmpty && !programProvider.isLoading)
-                                ? NoDataBloc()
+                                ? const NoDataBloc()
                                 : ListView.builder(
                                     padding: const EdgeInsets.all(16),
                                     shrinkWrap: true,
