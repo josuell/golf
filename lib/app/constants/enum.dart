@@ -135,6 +135,7 @@ enum TrainingType {
   program,
   customSection,
   top10,
+  thematic,
   other,
 }
 
@@ -159,6 +160,8 @@ extension TrainingTypeExtension on TrainingType {
         return "PROGRAM";
       case TrainingType.other:
         return "OTHER";
+      case TrainingType.thematic:
+        return "THEMATIC";
       default:
         return "OTHER";
     }

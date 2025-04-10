@@ -264,6 +264,7 @@
   "failed": "Non Réussi",
   "uncompleted": "Non Terminé",
   "others": "Autres",
+  "thematic": "Thématique",
   "deleteTraining": "Supprimer des entrainements",
   "congratulationMessage": "Bravo vous avez réussi votre exercice !",
   "deceptionMessage": "Dommage, vous n'avez pas réussi votre exercice !",
