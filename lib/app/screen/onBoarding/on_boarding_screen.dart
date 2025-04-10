@@ -56,7 +56,16 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         Uri? deepLink = await _appLinks.getLatestLink();
         if ((deepLink != null) && (deepLink.path == "/reset")) {
           String token = getResetPasswordToken(deepLink);
-          resetModalBottomSheet(token: token, isEmailScreen: false);
+          if (!isSheetOpen) {
+            setState(() {
+              isSheetOpen = true;
+            });
+            resetModalBottomSheet(token: token, isEmailScreen: false).then((value) {
+              setState(() {
+                isSheetOpen = false;
+              });
+            });
+          }
         }
       });
     });
@@ -417,8 +426,8 @@ class _OnBoardingScreenState extends State<OnBoardingScreen> {
         });
   }
 
-  resetModalBottomSheet({String? token, bool? isEmailScreen = true}) {
-    showModalBottomSheet(
+  Future<void> resetModalBottomSheet({String? token, bool? isEmailScreen = true}) async {
+    await showModalBottomSheet(
         isScrollControlled: true,
         context: (context),
         clipBehavior: Clip.antiAlias,
