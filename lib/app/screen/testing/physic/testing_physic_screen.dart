@@ -130,6 +130,7 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
         resetPercentage();
         updateIsReadyToNext();
         updateIsGenderSelected();
+        nextVideo(currentStep!.video?.videoUrl ?? '');
       }
     });
   }
@@ -142,7 +143,17 @@ class _TestingPhysicScreenState extends State<TestingPhysicScreen> {
       updateIsFirstStep();
       updateIsReadyToNext();
       updateIsGenderSelected();
+      nextVideo(currentStep!.video?.videoUrl ?? '');
     });
+  }
+  void nextVideo(String videoUrl) {
+    _betterPlayerController?.setupDataSource(
+      BetterPlayerDataSource(
+        BetterPlayerDataSourceType.network,
+        videoUrl,
+      ),
+    );
+    _betterPlayerController?.play();
   }
 
   void setCurrentData() {
