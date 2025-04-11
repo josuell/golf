@@ -14,6 +14,7 @@ import 'package:inside_golf_mobile/app/screen/testing/physic/start_physic_testin
 import 'package:inside_golf_mobile/app/screen/testing/practice/widget/practice_sector_game.dart';
 import 'package:inside_golf_mobile/app/screen/testing/widget/home_header_page.dart';
 import 'package:inside_golf_mobile/app/widgets/button/custom_text_button.dart';
+import 'package:inside_golf_mobile/app/widgets/dialog/message_dialog.dart';
 import 'package:inside_golf_mobile/app/widgets/loader/loader.dart';
 import 'package:inside_golf_mobile/core/theme/color_pallete.dart';
 import 'package:inside_golf_mobile/utils/common.dart';
@@ -52,10 +53,16 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
         scrolledUnderElevation: 0,
       ),
       body: Consumer<TestingHomeProvider>(builder: (context, provider, _) {
-        if (provider.hasError) {
-          provider.resetErrorValue();
-          DialogUtils.snackBar(context, message: word.noDataAvailable);
-        }
+        SchedulerBinding.instance.addPersistentFrameCallback((_) {
+          if (provider.hasError) {
+            provider.setErrorState(false);
+            DialogUtils.showMessageDialog(
+              context,
+              text: word.unexpectedError,
+              dialogType: DialogType.error,
+            );
+          }
+        });
         return SafeArea(
           child: provider.isLoading
               ? const Center(child: Loader())
@@ -223,7 +230,11 @@ class _PhysicsHomeScreenState extends State<PhysicsHomeScreen> {
                     );
                   } else {
                     provider.resetErrorValue();
-                    DialogUtils.snackBar(context, message: word.noDataAvailable);
+                    DialogUtils.showMessageDialog(
+                      context,
+                      text: word.noDataAvailable,
+                      dialogType: DialogType.info,
+                    );
                   }
                 });
               },

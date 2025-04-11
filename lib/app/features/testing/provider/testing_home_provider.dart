@@ -52,7 +52,7 @@ class TestingHomeProvider with ChangeNotifier {
       physicReport = await service.getBalanceData(nameTest);
     } catch (e) {
       setErrorState(true);
-      rethrow;
+      throw Exception(e);
     } finally {
       changeLoading(false);
     }
