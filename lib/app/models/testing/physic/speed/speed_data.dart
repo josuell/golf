@@ -17,7 +17,6 @@ class SpeedData {
   String? distanceInformation;
   String? speedInformation;
 
-
   SpeedData({
     required this.uuid,
     required this.title,
@@ -34,8 +33,8 @@ class SpeedData {
     return categories;
   }
 
-  List<String> getDistancesByCategory(int idCategory){
-     SpeedMetadata speedMetadata = metaData[idCategory];
-     return speedMetadata.speeds.keys.toList();
+  List<String> getDistancesByCategory(int idCategory) {
+    SpeedMetadata speedMetadata = metaData[idCategory];
+    return speedMetadata.speeds.keys.toList();
   }
 }

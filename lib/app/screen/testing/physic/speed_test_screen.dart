@@ -245,7 +245,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                         ),
                                         const Gap(16),
                                         Tooltip(
-                                          message: provider.speedData?.distanceInformation!,
+                                          message: provider.speedData?.distanceInformation ?? "",
                                           triggerMode: TooltipTriggerMode.tap,
                                           child: SizedBox(
                                             width: 24,
@@ -264,7 +264,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                           Expanded(child: speedDropdown()),
                                           const Gap(16),
                                           Tooltip(
-                                            message: provider.speedData?.speedInformation!,
+                                            message: provider.speedData?.speedInformation ?? "",
                                             triggerMode: TooltipTriggerMode.tap,
                                             child: SizedBox(
                                               width: 24,
