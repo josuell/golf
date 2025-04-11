@@ -177,7 +177,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                         Expanded(child: categoryDropdown()),
                                         const Gap(16),
                                         Tooltip(
-                                          message: provider.speedData?.categoryInformation!,
+                                          message: provider.speedData?.categoryInformation ?? "",
                                           triggerMode: TooltipTriggerMode.tap,
                                           child: SizedBox(
                                             width: 24,
@@ -284,7 +284,7 @@ class _SpeedTestState extends State<SpeedTest> {
                                         .copyWith(fontSize: 16, color: Colors.white, fontWeight: FontWeight.bold),
                                   ),
                                   Text(
-                                    provider.speedData!.description!,
+                                    provider.speedData!.description ?? "",
                                     style: Theme.of(context).textTheme.displaySmall!.copyWith(fontSize: 12.8, color: Colors.white),
                                   ),
                                 ],
