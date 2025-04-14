@@ -1,4 +1,5 @@
 import 'dart:async';
+import 'dart:io';
 import 'dart:ui';
 
 import 'package:app_links/app_links.dart';
@@ -69,6 +70,7 @@ void main() async {
 
   Stripe.publishableKey = ConstantValue.stripePublishKey;
   Stripe.merchantIdentifier = "merchant.com.idevshop.oppgolf";
+
   await Stripe.instance.applySettings();
 
   await Firebase.initializeApp(

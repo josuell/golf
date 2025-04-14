@@ -110,6 +110,14 @@ dev_dependencies:
   flutter_launcher_icons: ^0.13.1
   build_runner: ^2.4.13
   json_serializable: ^6.8.0
+  flutter_native_splash: any
+
+flutter_native_splash:
+  color: "#ffffff"
+  image: assets/images/logo2.png
+  android: true
+  ios: true
+  web: false
 
 flutter_launcher_icons:
   android: "launcher_icon"
