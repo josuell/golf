@@ -1,5 +1,5 @@
-"NSPhotoLibraryUsageDescription"="Nous avons besoin d'acceder à votre gallery";
-"NSCameraUsageDescription"="Nous avons besoin d'acceder à votre gallery";
-"NSMicrophoneUsageDescription"="Nous avons besoin d'acceder à votre gallery";
-"NSPhotoLibraryAddUsageDescription"="We need to access to write in your photo library";
-"NSPhotoLibraryUsageDescription"="We need to access to read in your photo library";
+"NSPhotoLibraryUsageDescription"="Nous avons besoin d'acceder à votre gallerie afin de changer la photo de profile";
+"NSCameraUsageDescription"="Nous avons besoin d'acceder à votre caméra pour la prise de vidéo ou photo";
+"NSMicrophoneUsageDescription"="Nous avons besoin d'acceder à votre microphone pour la prise de vidéo et audio";
+"NSPhotoLibraryAddUsageDescription"="Nous avons besoin d'acceder à votre gallerie afin de changer la photo de profile";
+"NSPhotoLibraryUsageDescription"="Nous avons besoin d'acceder à votre gallerie afin de changer la photo de profile";
